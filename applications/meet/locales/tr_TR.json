@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Sizin görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } katılımcı daha",
+        "${ hiddenCount } katılımcı daha"
+      ],
+      "hand raised": [
+        "el kaldırıldı"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Kendi arka planınız uygulandı"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Grup çalışma odaları 10 saniyeden daha kısa bir sürede kapanır"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Grup çalışma odaları bir dakikadan daha kısa bir süre içinde kapanacak"
+      ],
+      "You’re back in the main room": [
+        "Ana odaya geri döndünüz"
+      ],
+      "You’re in ${ roomLabel }": [
+        "${ roomLabel } odasındasınız"
       ]
     },
     "Action": {
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Allow whiteboard": [
+        "Yazı tahtasına izin ver"
+      ],
+      "Breakout rooms": [
+        "Grup çalışma odaları"
+      ],
+      "Close breakout rooms": [
+        "Grup çalışma odalarını kapat"
+      ],
+      "Dismiss message from the host": [
+        "Sunucudan gelen mesajı yok say"
+      ],
+      "Hide preview": [
+        "Ön izlemeyi gizle"
+      ],
+      "Join ${ roomLabel }": [
+        "${ roomLabel } odasına katıl"
+      ],
+      "Move": [
+        "Taşı"
+      ],
+      "Move ${ participantName }": [
+        "${ participantName } adlı katılımcıyı taşı"
+      ],
+      "Open breakout rooms": [
+        "Grup çalışma odalarını aç"
+      ],
+      "Open picture-in-picture": [
+        "Resim içinde resim olarak aç"
+      ],
+      "Return to main room": [
+        "Ana odaya geri dön"
+      ],
+      "Send to all rooms": [
+        "Tüm odalara gönder"
       ]
     },
     "Action for camera": {
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Bekleme odası"
+      ],
+      "Allow whiteboard": [
+        "Yazı tahtasına izin ver"
       ]
     },
     "Apps dropdown": {
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Dosyaları çok hızlı gönderiyorsunuz. Bir dakika bekleyin ve tekrar deneyin."
+      ],
+      "Breakout rooms are already open": [
+        "Grup çalışma odaları zaten açık"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Grup çalışma odaları kapatılamadı. Lütfen tekrar deneyin."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Grup çalışma odaları açılamadı. Tekrar deneyin."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "1 ile ${ maxRooms } arasında bir sayı girin"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Dakika sayısını tam sayı olarak girin ya da boş bırakın"
+      ],
+      "The message could not be sent. Try again.": [
+        "Mesaj gönderilemedi. Lütfen tekrar deneyin."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Katılımcı taşınamadı. Tekrar deneyin."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Bu mesaj çok uzun. Mesajı kısaltın ve tekrar deneyin."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Çok fazla deneme yapıldı. Bir süre bekleyin ve tekrar deneyin."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Çok fazla mesaj var. Bir süre bekleyin ve tekrar deneyin."
       ]
     },
     "Error message": {
@@ -4153,6 +4241,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Bu dosya ${ limit } değerini aşıyor ve bu çağrı sırasında indirilemez."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } adlı katılımcı ${ roomLabel } odasına taşındı"
+      ],
+      "Breakout rooms are closing": [
+        "Grup çalışma odaları kapanıyor"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Grup çalışma odaları ${ countdown } içinde kapanacak"
+      ],
+      "Breakout rooms opened": [
+        "Grup çalışma odaları açıldı"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Toplantıya katılan herkes yazı tahtasını kullanabilir"
+      ],
+      "In a breakout room": [
+        "Grup çalışma odasında"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Grup çalışma odasında · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Mesaj tüm odalara gönderildi"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "${ roomLabel } odasına taşınıyor…"
+      ],
+      "No one can use the whiteboard": [
+        "Kimse yazı tahtasını kullanamaz"
+      ],
+      "Optional": [
+        "İsteğe bağlı"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Katılımcılar odalara eşit bir şekilde dağıltıldı."
+      ],
+      "Returning to the main room…": [
+        "Ana odaya geri dönülüyor…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Ön izlemenizi göstermeniz sonsuz bir ayna etkisi yaratabilir."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Sunucu bu toplantı için yazı tahtasını kapattı"
+      ],
+      "You’re here": [
+        "Buradasınız"
+      ],
+      "You’re in ${ roomLabel }": [
+        "${ roomLabel } odasındasınız"
+      ],
+      "You’re sharing your screen": [
+        "Ekranınızı paylaşıyorsunuz"
       ]
     },
     "Keyboard key": {
@@ -4590,6 +4732,42 @@
       ],
       "Scrollable content": [
         "Kaydırılabilir içerik"
+      ],
+      "Allow participants to return to the main room": [
+        "Katılımcıların ana odaya geri dönmelerine izin ver"
+      ],
+      "Assignment": [
+        "Atama"
+      ],
+      "Automatic": [
+        "Otomatik"
+      ],
+      "Automatic picture-in-picture": [
+        "Otomatik resim içinde resim"
+      ],
+      "Breakout room": [
+        "Grup çalışma odası"
+      ],
+      "Main room": [
+        "Ana oda"
+      ],
+      "Manual": [
+        "Manuel"
+      ],
+      "Message to all rooms": [
+        "Tüm odalara mesaj"
+      ],
+      "Number of rooms": [
+        "Oda sayısı"
+      ],
+      "Room ${ roomNumber }": [
+        "${ roomNumber } numaralı oda"
+      ],
+      "Room ${ roomNumber } name": [
+        "${ roomNumber } numaralı odanın adı"
+      ],
+      "Timer in minutes": [
+        "Dakika cinsinden zamanlayıcı"
       ]
     },
     "Link": {
@@ -4873,6 +5051,18 @@
       ],
       "Video quality was poor": [
         "Video kalitesi düşüktü"
+      ],
+      "Always": [
+        "Her aman"
+      ],
+      "Never": [
+        "Asla"
+      ],
+      "When I share my screen": [
+        "Ekranımı paylaştığımda"
+      ],
+      "When I switch tabs": [
+        "Sekmeleri değiştirdiğimde"
       ]
     },
     "passwordless": {
@@ -5491,6 +5681,12 @@
       ],
       "You’re offline": [
         "Çevrimdışınız"
+      ],
+      "Breakout rooms": [
+        "Grup çalışma odaları"
+      ],
+      "Message from the host": [
+        "Sunucudan bir mesaj"
       ]
     },
     "Today icon tooltip in mini calendar": {

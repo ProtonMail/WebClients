@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Din egen vy. Använd piltangenterna, eller tryck på den, för att flytta den till ett annat hörn."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } deltagare till",
+        "${ hiddenCount } deltagare till"
+      ],
+      "hand raised": [
+        "hand uppräckt"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Din egen bakgrund tillämpad"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Grupprummen stängs om mindre än 10 sekunder"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Grupprummen stängs om mindre än en minut"
+      ],
+      "You’re back in the main room": [
+        "Du är tillbaka i huvudrummet"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du är i ${ roomLabel }"
       ]
     },
     "Action": {
@@ -406,25 +425,25 @@
         "Ladda ner ${ attachment.name }"
       ],
       "Download app": [
-        "Ladda ned app"
+        "Ladda ner app"
       ],
       "Download local participant report": [
-        "Ladda ned lokal deltagarrapport"
+        "Ladda ner lokal deltagarrapport"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Download now": [
         "Ladda ner nu"
       ],
       "Download participant report": [
-        "Ladda ned deltagarrapport"
+        "Ladda ner deltagarrapport"
       ],
       "Download recording": [
-        "Ladda ned inspelning"
+        "Ladda ner inspelning"
       ],
       "Download room level report": [
-        "Ladda ned rapport på rumsnivå"
+        "Ladda ner rapport på rumsnivå"
       ],
       "Edit": [
         "Redigera"
@@ -880,7 +899,7 @@
         "Stoppa inspelning"
       ],
       "Stop recording and download video": [
-        "Stoppa inspelning och ladda ned video"
+        "Stoppa inspelning och ladda ner video"
       ],
       "Stop Recording Track Stats": [
         "Sluta spela in spårningsstatistik"
@@ -964,7 +983,7 @@
         "Visa"
       ],
       "View ${ presenterName }’s presentation": [
-        "Visa ${ presenterName }s presentationer"
+        "Visa ${ presenterName }s presentation"
       ],
       "View invoice": [
         "Visa faktura"
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Allow whiteboard": [
+        "Tillåt whiteboard"
+      ],
+      "Breakout rooms": [
+        "Grupprum"
+      ],
+      "Close breakout rooms": [
+        "Stäng grupprum"
+      ],
+      "Dismiss message from the host": [
+        "Avfärda meddelande från värden"
+      ],
+      "Hide preview": [
+        "Dölj förhandsgranskning"
+      ],
+      "Join ${ roomLabel }": [
+        "Gå med i ${ roomLabel }"
+      ],
+      "Move": [
+        "Flytta"
+      ],
+      "Move ${ participantName }": [
+        "Flytta ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Öppna grupprum"
+      ],
+      "Open picture-in-picture": [
+        "Öppna bild-i-bild"
+      ],
+      "Return to main room": [
+        "Återvänd till huvudrummet"
+      ],
+      "Send to all rooms": [
+        "Skicka till alla rum"
       ]
     },
     "Action for camera": {
@@ -1098,7 +1153,7 @@
         "Egenvy"
       ],
       "Stop recording and download.": [
-        "Stoppa inspelning och ladda ned."
+        "Stoppa inspelning och ladda ner."
       ],
       "Toggle chat": [
         "Slå på/av chatt"
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Väntrum"
+      ],
+      "Allow whiteboard": [
+        "Tillåt whiteboard"
       ]
     },
     "Apps dropdown": {
@@ -2201,7 +2259,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ned en mapp"
+        "Kan inte ladda ner en mapp"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
@@ -2688,7 +2746,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ned"
+        "Denna fil har ingen version tillgänglig att ladda ner"
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Denna filen är för stor. Välj en som är under ${ maxMegabytes } MB."
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Du skickar filer för fort. Vänta ett ögonblick och försök igen."
+      ],
+      "Breakout rooms are already open": [
+        "Grupprummen är redan öppna"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Grupprummen kunde inte stängas. Försök igen."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Grupprummen kunde inte öppnas. Försök igen."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Ange ett tal från 1 till ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Ange ett heltal i minuter, eller lämna fältet tomt"
+      ],
+      "The message could not be sent. Try again.": [
+        "Meddelandet kunde inte skickas. Försök igen."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Deltagaren kunde inte flyttas. Försök igen."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Detta meddelande är för långt. Förkorta det och försök igen."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "För många försök. Vänta en stund och försök igen."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "För många meddelanden. Vänta en stund och försök igen."
       ]
     },
     "Error message": {
@@ -3297,7 +3385,7 @@
         "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
       ],
       "Download current logs": [
-        "Ladda ned nuvarande loggar"
+        "Ladda ner nuvarande loggar"
       ],
       "Each code can only be used once": [
         "Varje kod kan endast användas en gång"
@@ -3465,7 +3553,7 @@
         "Laddar bilaga"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+        "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading captions…": [
         "Laddar textning i realtid"
@@ -3480,7 +3568,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading recordings…": [
-        "Laddar inspelningar…"
+        "Laddar inspelningar …"
       ],
       "Loading...": [
         "Laddar …"
@@ -3663,7 +3751,7 @@
         "Klistra in din ${ MEET_APP_NAME }-länk för att gå med i ett säkert möte."
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
-        "${ downloadLink } installera appen, klicka sedan på Gå med i ${ MEET_APP_NAME } appen igen."
+        "${ downloadLink } och installera appen, klicka sedan på ”Gå med” i ${ MEET_APP_NAME }-appen igen."
       ],
       "Please ask the owner to directly invite you to the document.": [
         "Be ägaren att direkt bjuda in dig till dokumentet."
@@ -3687,7 +3775,7 @@
         "Uppdatera ${ MEET_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ned filen."
+        "Använd en annan webbläsare eller ladda ner filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -3744,7 +3832,7 @@
         "Spela in dina möten"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Spela in ditt råa kameraflöde och produktionens bakgrundsoskärpa sida vid sida. Om du stoppar laddas båda klippen ned."
+        "Spela in ditt råa kameraflöde och produktionens bakgrundsoskärpa sida vid sida. Om du stoppar laddas båda klippen ner."
       ],
       "Recording": [
         "Spelar in"
@@ -3759,7 +3847,7 @@
         "Inspelning kommer starta och deltagare kommer att aviseras."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Inspelningar lagras lokalt i din webbläsare. Ladda ned de som du vill behålla, de tas automatiskt bort efter 30 dagar."
+        "Inspelningar lagras lokalt i din webbläsare. Ladda ner dem som du vill behålla, de tas automatiskt bort efter 30 dagar."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "Återställningsinformation kommer finnas kvar på denna enhet om du inte väljer att ta bort den."
@@ -4152,7 +4240,61 @@
         "Logga in och gå med i samtalet på nytt för att dela filer"
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
-        "Denna fil är över ${ limit } och kan inte laddas ned i samtalet."
+        "Denna fil är över ${ limit } och kan inte laddas ner i samtalet."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } flyttades till ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Grupprummen stängs"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Grupprummen stängs om ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Grupprummen öppnades"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Alla i mötet kan använda whiteboarden"
+      ],
+      "In a breakout room": [
+        "I ett grupprum"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "I ett grupprum · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Meddelande skickat till alla rum"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Flyttar till ${ roomLabel } …"
+      ],
+      "No one can use the whiteboard": [
+        "Ingen kan använda whiteboarden"
+      ],
+      "Optional": [
+        "Valfritt"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Deltagarna är jämnt fördelade över rummen."
+      ],
+      "Returning to the main room…": [
+        "Återvänder till huvudrummet …"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Att visa din förhandsgranskning kan skapa en oändlig spegeleffekt."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Värden stängde av whiteboarden för detta möte"
+      ],
+      "You’re here": [
+        "Du är här"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du är i ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Du delar din skärm"
       ]
     },
     "Keyboard key": {
@@ -4349,7 +4491,7 @@
         "Visa inte detta meddelande igen"
       ],
       "Download .ics": [
-        "Ladda ned .ics"
+        "Ladda ner .ics"
       ],
       "Downloading ${ attachment.name }": [
         "Laddar ner ${ attachment.name }"
@@ -4593,6 +4735,39 @@
       ],
       "Automatic picture-in-picture": [
         "Automatisk bild-i-bild"
+      ],
+      "Allow participants to return to the main room": [
+        "Tillåt deltagare att återvända till huvudrummet"
+      ],
+      "Assignment": [
+        "Tilldelning"
+      ],
+      "Automatic": [
+        "Automatiskt"
+      ],
+      "Breakout room": [
+        "Grupprum"
+      ],
+      "Main room": [
+        "Huvudrum"
+      ],
+      "Manual": [
+        "Manuellt"
+      ],
+      "Message to all rooms": [
+        "Meddelande till alla rum"
+      ],
+      "Number of rooms": [
+        "Antal rum"
+      ],
+      "Room ${ roomNumber }": [
+        "Rum ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Namn på rum ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Timer i minuter"
       ]
     },
     "Link": {
@@ -4600,7 +4775,7 @@
         "rensar din webbläsares cache"
       ],
       "download": [
-        "ladda ned"
+        "ladda ner"
       ],
       "Learn more": [
         "Lär dig mer"
@@ -5463,10 +5638,10 @@
         "Rubrik"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ned det."
+        "För att förhandsgranska detta kalkylblad, ladda ner det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
       ],
       "Two-factor authentication": [
         "Tvåfaktorsautentisering"
@@ -5506,6 +5681,12 @@
       ],
       "You’re offline": [
         "Du är offline"
+      ],
+      "Breakout rooms": [
+        "Grupprum"
+      ],
+      "Message from the host": [
+        "Meddelande från värden"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Votre propre vue. Utilisez les touches fléchées ou appuyez dessus pour la déplacer dans un autre coin."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participant supplémentaire",
+        "${ hiddenCount } participants supplémentaires"
+      ],
+      "hand raised": [
+        "Main levée"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Arrière-plan personnel appliqué"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Les salles annexes ferment dans moins de 10 secondes"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Les salles annexes ferment dans moins d'une minute"
+      ],
+      "You’re back in the main room": [
+        "Vous êtes de retour dans la salle principale."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Vous êtes dans ${ roomLabel }."
       ]
     },
     "Action": {
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Allow whiteboard": [
+        "Autoriser le tableau blanc"
+      ],
+      "Breakout rooms": [
+        "Salles annexes"
+      ],
+      "Close breakout rooms": [
+        "Fermer les salles annexes"
+      ],
+      "Dismiss message from the host": [
+        "Fermer le message de l'hôte"
+      ],
+      "Hide preview": [
+        "Masquer l'aperçu"
+      ],
+      "Join ${ roomLabel }": [
+        "Rejoindre ${ roomLabel }"
+      ],
+      "Move": [
+        "Déplacer"
+      ],
+      "Move ${ participantName }": [
+        "Déplacer ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Ouvrir les salles annexes"
+      ],
+      "Open picture-in-picture": [
+        "Activer le mode « image dans l'image »"
+      ],
+      "Return to main room": [
+        "Revenir à la salle principale"
+      ],
+      "Send to all rooms": [
+        "Envoyer dans toutes les salles"
       ]
     },
     "Action for camera": {
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Salle d'attente"
+      ],
+      "Allow whiteboard": [
+        "Autoriser le tableau blanc"
       ]
     },
     "Apps dropdown": {
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Vous envoyez des fichiers trop rapidement. Patientez un instant, puis réessayez."
+      ],
+      "Breakout rooms are already open": [
+        "Les salles annexes sont déjà ouvertes"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Les salles annexes n'ont pas pu être fermées. Veuillez réessayer."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Les salles annexes n'ont pas pu être ouvertes. Nous vous invitons à réessayer."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Saisissez un nombre compris entre 1 et ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Saisissez un nombre entier de minutes ou laissez le champ vide."
+      ],
+      "The message could not be sent. Try again.": [
+        "Le message n'a pas pu être envoyé. Veuillez réessayer."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Le participant n'a pas pu être déplacé. Veuillez réessayer."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Ce message est trop long. Raccourcissez-le et réessayez."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Il y a eu trop de tentatives. Patientez un moment et réessayez."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Vous envoyez trop de messages. Patientez un instant, puis réessayez."
       ]
     },
     "Error message": {
@@ -4153,6 +4241,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Ce fichier dépasse ${ limit } et ne peut pas être téléchargé pendant l'appel."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } a rejoint ${ roomLabel }."
+      ],
+      "Breakout rooms are closing": [
+        "Fermeture des salles annexes en cours"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Les salles annexes ferment dans ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Les salles annexes sont ouvertes"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tous les participants à la réunion peuvent utiliser le tableau blanc"
+      ],
+      "In a breakout room": [
+        "Dans une salle annexe"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Dans une salle annexe · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Message envoyé dans toutes les salles"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Déplacement vers ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Personne ne peut utiliser le tableau blanc"
+      ],
+      "Optional": [
+        "Facultatif"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Les participants sont répartis équitablement entre les salles."
+      ],
+      "Returning to the main room…": [
+        "Retour à la salle principale…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "L’affichage de votre aperçu peut créer un effet de miroir infini."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "L'hôte a désactivé le tableau blanc pour cette réunion"
+      ],
+      "You’re here": [
+        "Vous êtes ici"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Vous êtes dans ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Vous partagez votre écran"
       ]
     },
     "Keyboard key": {
@@ -4590,6 +4732,42 @@
       ],
       "Scrollable content": [
         "Contenu défilable"
+      ],
+      "Allow participants to return to the main room": [
+        "Autoriser les participants à revenir dans la salle principale"
+      ],
+      "Assignment": [
+        "Répartition"
+      ],
+      "Automatic": [
+        "Automatique"
+      ],
+      "Automatic picture-in-picture": [
+        "Incrustation d'image automatique"
+      ],
+      "Breakout room": [
+        "Salle annexe"
+      ],
+      "Main room": [
+        "Salle principale"
+      ],
+      "Manual": [
+        "Manuel"
+      ],
+      "Message to all rooms": [
+        "Message à toutes les salles"
+      ],
+      "Number of rooms": [
+        "Nombre de pièces"
+      ],
+      "Room ${ roomNumber }": [
+        "Salle ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nom de la salle ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Minuteur en minutes"
       ]
     },
     "Link": {
@@ -4873,6 +5051,18 @@
       ],
       "Video quality was poor": [
         "La qualité vidéo était médiocre."
+      ],
+      "Always": [
+        "Toujours"
+      ],
+      "Never": [
+        "Jamais"
+      ],
+      "When I share my screen": [
+        "Lorsque je partage mon écran"
+      ],
+      "When I switch tabs": [
+        "Quand je change d'onglet"
       ]
     },
     "passwordless": {
@@ -5491,6 +5681,12 @@
       ],
       "You’re offline": [
         "Vous êtes hors ligne"
+      ],
+      "Breakout rooms": [
+        "Salles annexes"
+      ],
+      "Message from the host": [
+        "Message de l'hôte"
       ]
     },
     "Today icon tooltip in mini calendar": {

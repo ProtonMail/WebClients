@@ -46,6 +46,15 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Váš vlastný náhľad. Ak ho chcete presunúť do iného rohu, použite klávesy so šípkami alebo naň ťuknite."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } ďalší účastník",
+        "${ hiddenCount } ďalší účastníci",
+        "${ hiddenCount } ďalších účastníkov",
+        "${ hiddenCount } ďalších účastníkov"
+      ],
+      "hand raised": [
+        "zdvihnutá ruka"
       ]
     },
     "Accessibility announcement": {
@@ -213,6 +222,18 @@
       ],
       "Your own background applied": [
         "Vaše vlastné pozadie bolo použité"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Vedľajšie miestnosti sa zatvoria o menej ako 10 sekúnd"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Vedľajšie miestnosti sa zatvoria o menej ako minútu"
+      ],
+      "You’re back in the main room": [
+        "Ste späť v hlavnej miestnosti"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ste tu: ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1013,6 +1034,39 @@
       ],
       "View your presentation": [
         "Zobraziť vašu prezentáciu"
+      ],
+      "Allow whiteboard": [
+        "Povoliť tabuľu"
+      ],
+      "Breakout rooms": [
+        "Vedľajšie miestnosti"
+      ],
+      "Close breakout rooms": [
+        "Zatvoriť vedľajšie miestnosti"
+      ],
+      "Dismiss message from the host": [
+        "Zavrieť správu od organizátora"
+      ],
+      "Join ${ roomLabel }": [
+        "Pripojiť sa: ${ roomLabel }"
+      ],
+      "Move": [
+        "Presun"
+      ],
+      "Move ${ participantName }": [
+        "Presunúť účastníka ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Otvoriť vedľajšie miestnosti"
+      ],
+      "Open picture-in-picture": [
+        "Otvoriť obraz v obraze"
+      ],
+      "Return to main room": [
+        "Vrátiť sa do hlavnej miestnosti"
+      ],
+      "Send to all rooms": [
+        "Odoslať do všetkých miestností"
       ]
     },
     "Action for camera": {
@@ -1129,6 +1183,9 @@
       ],
       "Waiting room": [
         "Čakáreň"
+      ],
+      "Allow whiteboard": [
+        "Povoliť tabuľu"
       ]
     },
     "Apps dropdown": {
@@ -2826,6 +2883,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Súbory odosielate príliš rýchlo. Chvíľu počkajte a skúste to znova."
+      ],
+      "Breakout rooms are already open": [
+        "Vedľajšie miestnosti sú už otvorené"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Vedľajšie miestnosti sa nepodarilo zatvoriť. Skúste to znova."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Vedľajšie miestnosti sa nepodarilo otvoriť. Skúste to znova."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Zadajte číslo od 1 do ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Zadajte celý počet minút alebo pole nechajte prázdne"
+      ],
+      "The message could not be sent. Try again.": [
+        "Správu sa nepodarilo odoslať. Skúste to znova."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Účastníka sa nepodarilo presunúť. Skúste to znova."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Táto správa je príliš dlhá. Skráťte ju a skúste to znova."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Príliš veľa pokusov. Chvíľu počkajte a skúste to znova."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Príliš veľa správ. Chvíľu počkajte a skúste to znova."
       ]
     },
     "Error message": {
@@ -4191,6 +4278,54 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Tento súbor má viac ako ${ limit } a počas hovoru ho nie je možné stiahnuť."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } je teraz v miestnosti: ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Vedľajšie miestnosti sa zatvárajú"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Vedľajšie miestnosti sa zatvoria o ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Vedľajšie miestnosti sú otvorené"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tabuľu môžu používať všetci účastníci schôdze"
+      ],
+      "In a breakout room": [
+        "Vo vedľajšej miestnosti"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Vo vedľajšej miestnosti · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Správa bola odoslaná do všetkých miestností"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Prechod do: ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Tabuľu nemôže používať nikto"
+      ],
+      "Optional": [
+        "Voliteľné"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Účastníci sa rovnomerne rozdelia do miestností."
+      ],
+      "Returning to the main room…": [
+        "Návrat do hlavnej miestnosti…"
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Organizátor vypol tabuľu pre túto schôdzu"
+      ],
+      "You’re here": [
+        "Ste tu"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ste tu: ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4622,6 +4757,42 @@
       ],
       "Whiteboard menu": [
         "Ponuka tabule"
+      ],
+      "Allow participants to return to the main room": [
+        "Povoliť účastníkom návrat do hlavnej miestnosti"
+      ],
+      "Assignment": [
+        "Priradenie"
+      ],
+      "Automatic": [
+        "Automaticky"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatický obraz v obraze"
+      ],
+      "Breakout room": [
+        "Vedľajšia miestnosť"
+      ],
+      "Main room": [
+        "Hlavná miestnosť"
+      ],
+      "Manual": [
+        "Manuálne"
+      ],
+      "Message to all rooms": [
+        "Správa pre všetky miestnosti"
+      ],
+      "Number of rooms": [
+        "Počet miestností"
+      ],
+      "Room ${ roomNumber }": [
+        "Miestnosť ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Názov miestnosti ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Časovač v minútach"
       ]
     },
     "Link": {
@@ -4915,6 +5086,18 @@
       ],
       "Video quality was poor": [
         "Kvalita videa bola zlá"
+      ],
+      "Always": [
+        "Vždy"
+      ],
+      "Never": [
+        "Nikdy"
+      ],
+      "When I share my screen": [
+        "Keď zdieľam obrazovku"
+      ],
+      "When I switch tabs": [
+        "Pri prepnutí karty"
       ]
     },
     "passwordless": {
@@ -5537,6 +5720,12 @@
       ],
       "Leave and delete the whiteboard?": [
         "Odísť a vymazať tabuľu?"
+      ],
+      "Breakout rooms": [
+        "Vedľajšie miestnosti"
+      ],
+      "Message from the host": [
+        "Správa od organizátora"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5641,6 +5830,11 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
       ]
     }
   }

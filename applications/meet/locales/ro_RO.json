@@ -46,6 +46,14 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Imagine proprie. Folosiți tastele săgeată sau atingeți-l pentru a-l muta într-un alt colț."
+      ],
+      "${ hiddenCount } more participant": [
+        "Participanți: ${ hiddenCount }",
+        "Participanți: ${ hiddenCount }",
+        "Participanți: ${ hiddenCount }"
+      ],
+      "hand raised": [
+        "mână ridicată"
       ]
     },
     "Accessibility announcement": {
@@ -212,6 +220,18 @@
       ],
       "Your own background applied": [
         "Vi s-a aplicat fundalul personal."
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Sălile separate se închid în mai puțin de 10 minute."
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Sălile de grup se închid în mai puțin de un minut."
+      ],
+      "You’re back in the main room": [
+        "Ați revenit în camera principală."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sunteți în ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1007,6 +1027,42 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Allow whiteboard": [
+        "Permitere panou de desenare"
+      ],
+      "Breakout rooms": [
+        "Săli separate"
+      ],
+      "Close breakout rooms": [
+        "Închidere săli separate"
+      ],
+      "Dismiss message from the host": [
+        "Închidere mesaj de la gazdă"
+      ],
+      "Hide preview": [
+        "Ascundere vizualizare"
+      ],
+      "Join ${ roomLabel }": [
+        "Intrare în ${ roomLabel }"
+      ],
+      "Move": [
+        "Mutare"
+      ],
+      "Move ${ participantName }": [
+        "Mutare ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Deschidere săli de lucru în grup"
+      ],
+      "Open picture-in-picture": [
+        "Deschidere imagine-în-imagine"
+      ],
+      "Return to main room": [
+        "Revenire la sala principală"
+      ],
+      "Send to all rooms": [
+        "Trimitere la toate sălile"
       ]
     },
     "Action for camera": {
@@ -1123,6 +1179,9 @@
       ],
       "Waiting room": [
         "Sală de așteptare"
+      ],
+      "Allow whiteboard": [
+        "Permitere panou de desenare"
       ]
     },
     "Apps dropdown": {
@@ -2819,6 +2878,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Trimiteți fișierele prea repede. Așteptați puțin și reîncercați."
+      ],
+      "Breakout rooms are already open": [
+        "Sălile de grup sunt deja deschise."
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Sălile separate nu s-au putut închide. Reîncercați."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Sălile separate nu s-au putut deschide. Reîncercați."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Introduceți un număr de la 1 la ${ maxRooms }."
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Introduceți un număr întreg de minute sau lăsați câmpul gol."
+      ],
+      "The message could not be sent. Try again.": [
+        "Mesajul nu a putut fi trimis. Reîncercați."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Participantul nu a putut fi mutat. Reîncercați."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Acest mesaj este prea lung. Scurtați-l și reîncercați."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Prea multe încercări. Așteptați puțin și reîncercați."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Prea multe mesaje. Așteptați puțin și reîncercați."
       ]
     },
     "Error message": {
@@ -4172,6 +4261,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Acest fișier depășește ${ limit } și nu poate fi descărcat în cadrul apelului."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } s-a mutat în ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Sălile separate se închid."
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Sălile separate se închid peste ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Sălile separate s-au deschis"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Toți cei prezenți în conferință pot folosi panoul de desenare"
+      ],
+      "In a breakout room": [
+        "Într-o sală separată"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Într-o sală separată · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Mesaj trimis la toate sălile"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Se mută în ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Nimeni nu poate utiliza panoul de desenare"
+      ],
+      "Optional": [
+        "Opțional"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Participanții sunt repartizați uniform în săli."
+      ],
+      "Returning to the main room…": [
+        "Se revine în sala separată…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Afișându-vă vizualizarea poate duce la un efect de oglindire infinit."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Gazda a dezactivat panoul de desenare pentru această conferință."
+      ],
+      "You’re here": [
+        "Sunteți aici"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sunteți în ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Vă partajați ecranul"
       ]
     },
     "Keyboard key": {
@@ -4613,6 +4756,39 @@
       ],
       "Automatic picture-in-picture": [
         "Imagine-în-imagine automată"
+      ],
+      "Allow participants to return to the main room": [
+        "Permitere ca participanții să revină în sala principală"
+      ],
+      "Assignment": [
+        "Atribuire"
+      ],
+      "Automatic": [
+        "Automat"
+      ],
+      "Breakout room": [
+        "Sală separată"
+      ],
+      "Main room": [
+        "Sala principală"
+      ],
+      "Manual": [
+        "Manual"
+      ],
+      "Message to all rooms": [
+        "Mesaj pentru toate sălile"
+      ],
+      "Number of rooms": [
+        "Număr de săli"
+      ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Numele sălii ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Cronometru în minute"
       ]
     },
     "Link": {
@@ -5533,6 +5709,12 @@
       ],
       "You’re offline": [
         "Conexiune lipsă"
+      ],
+      "Breakout rooms": [
+        "Săli separate"
+      ],
+      "Message from the host": [
+        "Mesaj de la gazdă"
       ]
     },
     "Today icon tooltip in mini calendar": {

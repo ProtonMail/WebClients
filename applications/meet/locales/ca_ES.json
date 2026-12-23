@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "La vostra pròpia vista. Utilitzeu les tecles de fletxa, o toqueu-la, per a moure-la a una altra cantonada."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participant més",
+        "${ hiddenCount } participants més"
+      ],
+      "hand raised": [
+        "mà aixecada"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "S'ha aplicat el vostre propi fons"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Les sales per a grups reduïts es tancaran en menys de 10 segons"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Les sales per a grups reduïts es tancaran en menys d'un minut"
+      ],
+      "You’re back in the main room": [
+        "Heu tornat a la sala principal"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sou a ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Allow whiteboard": [
+        "Permeteu la pissarra"
+      ],
+      "Breakout rooms": [
+        "Sales per a grups reduïts"
+      ],
+      "Close breakout rooms": [
+        "Tanca les sales per a grups reduïts"
+      ],
+      "Dismiss message from the host": [
+        "Descarta el missatge de l'amfitrió"
+      ],
+      "Hide preview": [
+        "Amaga la previsualització"
+      ],
+      "Join ${ roomLabel }": [
+        "Uneix-te a ${ roomLabel }"
+      ],
+      "Move": [
+        "Mou"
+      ],
+      "Move ${ participantName }": [
+        "Moveu ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Obriu les sales per a grups reduïts"
+      ],
+      "Open picture-in-picture": [
+        "Obre la imatge dins de la imatge"
+      ],
+      "Return to main room": [
+        "Torneu a la sala principal"
+      ],
+      "Send to all rooms": [
+        "Envieu-ho a totes les sales"
       ]
     },
     "Action for camera": {
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Sala d'espera"
+      ],
+      "Allow whiteboard": [
+        "Permeteu la pissarra"
       ]
     },
     "Apps dropdown": {
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Esteu enviant fitxers massa ràpid. Espereu un moment i torneu-ho a provar."
+      ],
+      "Breakout rooms are already open": [
+        "Les sales per a grups reduïts ja estan obertes"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "No s'han pogut tancar les sales per a grups reduïts. Torneu-ho a provar."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "No s'han pogut obrir les sales per a grups reduïts. Torneu-ho a provar."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Introduïu un nombre de l'1 al ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Introduïu un nombre enter de minuts o deixeu-lo en blanc"
+      ],
+      "The message could not be sent. Try again.": [
+        "No s'ha pogut enviar el missatge. Torneu-ho a provar."
+      ],
+      "The participant could not be moved. Try again.": [
+        "No s'ha pogut moure el participant. Torneu-ho a provar."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Aquest missatge és massa llarg. Escurceu-lo i torneu-ho a provar."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Massa intents. Espereu un moment i torneu-ho a provar."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Hi ha massa missatges. Espereu una estona i torneu-ho a provar."
       ]
     },
     "Error message": {
@@ -4153,6 +4241,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Aquest fitxer supera ${ limit } i no es pot descarregar durant la trucada."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } s'ha mogut a ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "S'estan tancant les sales per a grups reduïts"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Les sales per a grups reduïts es tancaran d'aquí a ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "S'han obert les sales per a grups reduïts"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tothom de la reunió pot fer servir la pissarra"
+      ],
+      "In a breakout room": [
+        "En una sala per a grups reduïts"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "En una sala per a grups reduïts · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "S'ha enviat el missatge a totes les sales"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "S'està movent a ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Ningú no pot fer servir la pissarra"
+      ],
+      "Optional": [
+        "Opcional"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Els participants estan distribuïts de manera uniforme entre les sales."
+      ],
+      "Returning to the main room…": [
+        "S'està tornant a la sala principal…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Mostrar la previsualització pot crear un efecte mirall infinit."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "L'amfitrió ha desactivat la pissarra per a aquesta reunió"
+      ],
+      "You’re here": [
+        "Sou aquí"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sou a ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Esteu compartint la pantalla"
       ]
     },
     "Keyboard key": {
@@ -4593,6 +4735,39 @@
       ],
       "Automatic picture-in-picture": [
         "Imatge sobre imatge automàtica"
+      ],
+      "Allow participants to return to the main room": [
+        "Permeteu que els participants tornin a la sala principal"
+      ],
+      "Assignment": [
+        "Assignació"
+      ],
+      "Automatic": [
+        "Automàtic"
+      ],
+      "Breakout room": [
+        "Sala per a grups reduïts"
+      ],
+      "Main room": [
+        "Sala principal"
+      ],
+      "Manual": [
+        "Manual"
+      ],
+      "Message to all rooms": [
+        "Missatge a totes les sales"
+      ],
+      "Number of rooms": [
+        "Nombre de sales"
+      ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nom de la sala ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Temporitzador en minuts"
       ]
     },
     "Link": {
@@ -5506,6 +5681,12 @@
       ],
       "You’re offline": [
         "Esteu fora de línia"
+      ],
+      "Breakout rooms": [
+        "Sales per a grups reduïts"
+      ],
+      "Message from the host": [
+        "Missatge de l'amfitrió"
       ]
     },
     "Today icon tooltip in mini calendar": {

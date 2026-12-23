@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Η προβολή του εαυτού σας. Χρησιμοποιήστε τα βέλη ή αγγίξτε το για να το μετακινήσετε σε άλλη γωνία."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } ακόμη συμμετέχων",
+        "${ hiddenCount } ακόμη συμμετέχοντες"
+      ],
+      "hand raised": [
+        "σηκωμένο χέρι"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Εφαρμόστηκε το δικό σας φόντο"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Οι αίθουσες συζήτησης κλείνουν σε λιγότερο από 10 δευτερόλεπτα"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Οι αίθουσες συζήτησης κλείνουν σε λιγότερο από ένα λεπτό"
+      ],
+      "You’re back in the main room": [
+        "Είστε πίσω στην κεντρική αίθουσα"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Βρίσκεστε στο ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Allow whiteboard": [
+        "Να επιτρέπεται ο λευκοπίνακας"
+      ],
+      "Breakout rooms": [
+        "Αίθουσες συζήτησης"
+      ],
+      "Close breakout rooms": [
+        "Κλείσιμο αιθουσών συζήτησης"
+      ],
+      "Dismiss message from the host": [
+        "Απόρριψη μηνύματος από τον οικοδεσπότη"
+      ],
+      "Hide preview": [
+        "Απόκρυψη προεπισκόπησης"
+      ],
+      "Join ${ roomLabel }": [
+        "Συμμετοχή ${ roomLabel }"
+      ],
+      "Move": [
+        "Μετακίνηση"
+      ],
+      "Move ${ participantName }": [
+        "Μετακίνηση ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Άνοιγμα αιθουσών συζήτησης"
+      ],
+      "Open picture-in-picture": [
+        "Άνοιγμα σε λειτουργία εικόνα μέσα σε εικόνα"
+      ],
+      "Return to main room": [
+        "Επιστροφή στην κεντρική αίθουσα"
+      ],
+      "Send to all rooms": [
+        "Αποστολή σε όλες τις αίθουσες"
       ]
     },
     "Action for camera": {
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Αίθουσα αναμονής"
+      ],
+      "Allow whiteboard": [
+        "Να επιτρέπεται ο λευκοπίνακας"
       ]
     },
     "Apps dropdown": {
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Στέλνεις αρχεία πολύ γρήγορα. Περίμενε λίγο και δοκίμασε ξανά."
+      ],
+      "Breakout rooms are already open": [
+        "Οι αίθουσες συζήτησης είναι ήδη ανοιχτές"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Δεν ήταν δυνατό το κλείσιμο των αιθουσών συζήτησης. Δοκιμάστε ξανά."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Δεν ήταν δυνατό το άνοιγμα των αιθουσών συζήτησης. Δοκιμάστε ξανά."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Εισαγάγετε έναν αριθμό από το 1 έως το ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Εισαγάγετε έναν ακέραιο αριθμό λεπτών ή αφήστε το κενό"
+      ],
+      "The message could not be sent. Try again.": [
+        "Το μήνυμα δεν ήταν δυνατό να σταλεί. Προσπαθήστε ξανά."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Ο συμμετέχων δεν μπόρεσε να μετακινηθεί. Προσπαθήστε ξανά."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Αυτό το μήνυμα είναι πολύ μεγάλο. Συντομεύστε το και προσπαθήστε ξανά."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Πάρα πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Πάρα πολλά μηνύματα. Περιμένετε λίγο και δοκιμάστε ξανά."
       ]
     },
     "Error message": {
@@ -4153,6 +4241,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Αυτό το αρχείο υπερβαίνει το ${ limit } και δεν μπορεί να ληφθεί κατά την κλήση."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "Ο ${ participantName } μετακινήθηκε στην ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Οι αίθουσες συζήτησης κλείνουν"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Οι αίθουσες συζήτησης κλείνουν σε ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Οι αίθουσες συζήτησης άνοιξαν"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Όλοι στη σύσκεψη μπορούν να χρησιμοποιήσουν τον πίνακα"
+      ],
+      "In a breakout room": [
+        "Σε μια αίθουσα συζήτησης"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Σε αίθουσα συζήτησης · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Το μήνυμα στάλθηκε σε όλες τις αίθουσες"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Μετάβαση στην ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Κανείς δεν μπορεί να χρησιμοποιήσει τον πίνακα"
+      ],
+      "Optional": [
+        "Προαιρετικό"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Οι συμμετέχοντες είναι κατανεμημένοι ομοιόμορφα στα δωμάτια."
+      ],
+      "Returning to the main room…": [
+        "Επιστροφή στην κεντρική αίθουσα…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Η προβολή της προεπισκόπησής σας ενδέχεται να δημιουργήσει ένα φαινόμενο άπειρων καθρεφτών."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Ο διοργανωτής απενεργοποίησε τον λευκοπίνακα για αυτή τη σύσκεψη."
+      ],
+      "You’re here": [
+        "Είστε εδώ"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Βρίσκεστε στο ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Μοιράζεστε την οθόνη σας"
       ]
     },
     "Keyboard key": {
@@ -4593,6 +4735,39 @@
       ],
       "Automatic picture-in-picture": [
         "Αυτόματη εικόνα σε εικόνα"
+      ],
+      "Allow participants to return to the main room": [
+        "Επιτρέψτε στους συμμετέχοντες να επιστρέψουν στην κύρια αίθουσα"
+      ],
+      "Assignment": [
+        "Ανάθεση εργασίας"
+      ],
+      "Automatic": [
+        "Αυτόματο"
+      ],
+      "Breakout room": [
+        "Αίθουσα συζήτησης"
+      ],
+      "Main room": [
+        "Κύρια αίθουσα"
+      ],
+      "Manual": [
+        "Χειροκίνητο"
+      ],
+      "Message to all rooms": [
+        "Μήνυμα προς όλες τις αίθουσες"
+      ],
+      "Number of rooms": [
+        "Αριθμός αιθουσών"
+      ],
+      "Room ${ roomNumber }": [
+        "Αίθουσα ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Όνομα αίθουσας ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Χρονοδιακόπτης σε λεπτά"
       ]
     },
     "Link": {
@@ -5506,6 +5681,12 @@
       ],
       "You’re offline": [
         "Είστε εκτός σύνδεσης"
+      ],
+      "Breakout rooms": [
+        "Αίθουσες συζήτησης"
+      ],
+      "Message from the host": [
+        "Μήνυμα από τον οικοδεσπότη"
       ]
     },
     "Today icon tooltip in mini calendar": {

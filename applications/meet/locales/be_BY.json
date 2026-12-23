@@ -43,6 +43,15 @@
       ],
       "speaking": [
         "прамоўца"
+      ],
+      "${ hiddenCount } more participant": [
+        "Яшчэ ${ hiddenCount } удзельнік",
+        "Яшчэ ${ hiddenCount } удзельнікі",
+        "Яшчэ ${ hiddenCount } удзельнікаў",
+        "Яшчэ ${ hiddenCount } удзельнікаў"
+      ],
+      "hand raised": [
+        "рука паднятая"
       ]
     },
     "Accessibility announcement": {
@@ -210,6 +219,15 @@
       ],
       "Your own background applied": [
         "Ваш уласны фон прыменены"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Пакоі для групавых сустрэч закрыюцца менш чым праз адну хвіліну"
+      ],
+      "You’re back in the main room": [
+        "Вы вярнуліся ў асноўны пакой"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы ў ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1001,6 +1019,51 @@
       ],
       "Continue without it": [
         "Працягнуць як ёсць"
+      ],
+      "Allow whiteboard": [
+        "Дазволіць дошку"
+      ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
+      "Close breakout rooms": [
+        "Закрыць пакоі для групавых сустрэч"
+      ],
+      "Continue without them": [
+        "Працягнуць без іх"
+      ],
+      "Dismiss message from the host": [
+        "Адхіліць паведамленне ад арганізатара"
+      ],
+      "Hide preview": [
+        "Схаваць папярэдні прагляд"
+      ],
+      "Join ${ roomLabel }": [
+        "Далучыцца да ${ roomLabel }"
+      ],
+      "Move": [
+        "Перамясціць"
+      ],
+      "Move ${ participantName }": [
+        "Перамясціць ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Адкрыць пакоі для групавых сустрэч"
+      ],
+      "Open picture-in-picture": [
+        "Адкрыць відарыс у відарысе"
+      ],
+      "Return to main room": [
+        "Вярнуцца ў галоўны пакой"
+      ],
+      "Send to all rooms": [
+        "Адправіць ва ўсе пакоі"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Паглядзець прэзентацыю ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Паглядзець прэзентацыю"
       ]
     },
     "Action: Sheets": {
@@ -1107,6 +1170,9 @@
       ],
       "Waiting room": [
         "Пакой чакання"
+      ],
+      "Allow whiteboard": [
+        "Дазволіць дошку"
       ]
     },
     "Apps dropdown": {
@@ -1264,6 +1330,9 @@
       ],
       "Website access problem": [
         "Праблема з доступам да вэб-сайта"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ]
     },
     "Collapsible tooltip": {
@@ -2293,7 +2362,7 @@
         "Падзея не выдалена. Паўтарыце спробу."
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Не ўдалося расшыфраваць ключ закладкі: ${ message }"
@@ -2524,7 +2593,7 @@
         "Выберыце відарыс JPEG, PNG або WebP"
       ],
       "Picture-in-picture failed. Try again.": [
-        "Збой функцыі «Малюнак у малюнку». Паўтарыце спробу."
+        "Збой функцыі відарыс у відарысе. Паўтарыце спробу."
       ],
       "Reaction not sent. Try again.": [
         "Рэакцыя не адпраўлена. Паўтарыце спробу."
@@ -2711,6 +2780,33 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Здаецца, што гадзіннік вашай прылады не сінхранізаваны. Праверце сістэмны час і паўтарыце спробу."
+      ],
+      "Breakout rooms are already open": [
+        "Пакой для групавых сустрэч ужо адкрыты"
+      ],
+      "Couldn’t upload the file.": [
+        "Немагчыма запампаваць файл."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Увядзіце лічбу ад 1 да ${ maxRooms }"
+      ],
+      "Send or remove the attached file first": [
+        "Спачатку адправіць або выдаліць далучаны файл"
+      ],
+      "The message could not be sent. Try again.": [
+        "Немагчыма адправіць паведамленне. Паўтарыце спробу."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Гэты эмодзі нельга выкарыстоўваць у якасці рэакцыі. Выберыце іншы."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Занадта вялікі файл. Максімальны памер файла: ${ maxSize }"
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Занадта доўгае паведамленне. Скараціце яго і паўтарыце спробу."
+      ],
+      "Wait for the attached file to be sent": [
+        "Пачакайце, пакуль будзе адпраўлены далучаны файл"
       ]
     },
     "Error message": {
@@ -3911,6 +4007,54 @@
       ],
       "Get the desktop app": [
         "Атрымаць праграму для працоўнага стала"
+      ],
+      "A participant started the whiteboard": [
+        "Удзельнік запусціў дошку"
+      ],
+      "Breakout rooms are closing": [
+        "Пакоі для групавых сустрэч закрыты"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Пакоі для групавых сустрэч закрываюцца праз ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Пакоі для групавых сустрэч адкрыты"
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Падключыце мікрафон або праверце свае сістэмныя налады."
+      ],
+      "In a breakout room": [
+        "У пакоі для групавых сустрэч"
+      ],
+      "Message sent to all rooms": [
+        "Паведамленне адпраўлена ва ўсе пакоі"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Перамяшчэнне ў ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Ніхто не можа выкарыстоўваць дошку"
+      ],
+      "Optional": [
+        "Неабавязкова"
+      ],
+      "Returning to the main room…": [
+        "Вяртанне ў галоўны пакой…"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Увайдзіце ў сістэму і паўторна далучыцеся да выкліку, каб абагуліць файлы"
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Арганізатар адключыў дошку для гэтай сустрэчы"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Вы зможаце завяршыць сустрэчу для кожнага ўдзельніка, як толькі зноў падключыцеся да яе."
+      ],
+      "You’re here": [
+        "Вы знаходзіцеся тут"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы ў ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4342,6 +4486,42 @@
       ],
       "Scrollable content": [
         "Змесціва з прагорткай"
+      ],
+      "Assignment": [
+        "Прызначэнне"
+      ],
+      "Automatic": [
+        "Аўтаматычна"
+      ],
+      "Automatic picture-in-picture": [
+        "Аўтаматычна відарыс у відарысе"
+      ],
+      "Breakout room": [
+        "Пакой для групавых сустрэч"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Спампоўванне ${ attachment.name }"
+      ],
+      "Main room": [
+        "Галоўны пакой"
+      ],
+      "Manual": [
+        "Уручную"
+      ],
+      "Message to all rooms": [
+        "Паведамленне ўсім пакоям"
+      ],
+      "Number of rooms": [
+        "Колькасць пакояў"
+      ],
+      "Room ${ roomNumber }": [
+        "Пакой ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Назва пакоя ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Таймер у хвілінах"
       ]
     },
     "Link": {
@@ -4558,6 +4738,9 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Заўтра · ${ monthDay }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } у ${ endTimeLabel }"
       ]
     },
     "Meeting schedule, several weekdays": {
@@ -4626,6 +4809,18 @@
       ],
       "Video quality was poor": [
         "Нізкая якасць відэа"
+      ],
+      "Always": [
+        "Заўсёды"
+      ],
+      "Never": [
+        "Ніколі"
+      ],
+      "When I share my screen": [
+        "Калі я абагульваю свой экран"
+      ],
+      "When I switch tabs": [
+        "Калі я пераключаю ўкладкі"
       ]
     },
     "passwordless": {
@@ -5242,6 +5437,18 @@
       ],
       "No microphone detected": [
         "Мікрафон не выяўлены"
+      ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Выйсці і выдаліць дошку?"
+      ],
+      "Message from the host": [
+        "Паведамленне ад арганізатара"
+      ],
+      "Use your microphone?": [
+        "Выкарыстоўваць ваш мікрафон?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5345,6 +5552,16 @@
     "Action for microphone": {
       "Continue without it": [
         "Працягнуць як ёсць"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } або ${ secondKeys }"
       ]
     }
   }

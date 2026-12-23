@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "La tua immagine. Usa i tasti freccia o toccala per spostarla in un altro angolo."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } partecipante in più",
+        "${ hiddenCount } partecipanti in più"
+      ],
+      "hand raised": [
+        "mano alzata"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Il tuo background personale applicato"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Le stanze di discussione di gruppo chiuderanno fra meno di 10 secondi"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Le stanze di discussione di gruppo chiuderanno fra meno di un minuto"
+      ],
+      "You’re back in the main room": [
+        "Sei tornato nella stanza principale"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ti trovi in ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1001,6 +1020,42 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Allow whiteboard": [
+        "Consenti l'uso della lavagna"
+      ],
+      "Breakout rooms": [
+        "Stanze di discussioni di gruppo"
+      ],
+      "Close breakout rooms": [
+        "Chiudi stanze di discussione di gruppo"
+      ],
+      "Dismiss message from the host": [
+        "Ignora il messaggio dell'amministratore"
+      ],
+      "Hide preview": [
+        "Nascondi anteprima"
+      ],
+      "Join ${ roomLabel }": [
+        "Unisciti a ${ roomLabel }"
+      ],
+      "Move": [
+        "Sposta"
+      ],
+      "Move ${ participantName }": [
+        "Sposta ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Apri stanze di discussioni di gruppo"
+      ],
+      "Open picture-in-picture": [
+        "Apri picture-in-picture"
+      ],
+      "Return to main room": [
+        "Ritorna alla stanza principale"
+      ],
+      "Send to all rooms": [
+        "Inviato a tutte le stanze"
       ]
     },
     "Action for camera": {
@@ -1117,6 +1172,9 @@
       ],
       "Waiting room": [
         "Sala d'attesa"
+      ],
+      "Allow whiteboard": [
+        "Consenti l'uso della lavagna"
       ]
     },
     "Apps dropdown": {
@@ -2812,6 +2870,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Stai inviando file troppo velocemente. Attendi un momento e riprova."
+      ],
+      "Breakout rooms are already open": [
+        "Le stanze di discussione di gruppo sono già aperte"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Impossibile chiudere le stanze di discussione di gruppo. Riprova."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Impossibile aprire le stanze di discussione di gruppo. Riprova."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Inserisci un numero da 1 a ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Inserisci un numero intero di minuti o lascia il campo vuoto"
+      ],
+      "The message could not be sent. Try again.": [
+        "Impossibile inviare il messaggio. Riprova."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Impossibile spostare il partecipante. Riprova."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Questo messaggio è troppo lungo. Accorcialo e riprova."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Troppi tentativi effettuati. Attendi un momento e riprova."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Troppi messaggi inviati. Attendi un momento e riprova."
       ]
     },
     "Error message": {
@@ -4153,6 +4241,60 @@
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
         "Questo file supera il limite di ${ limit } e non può essere scaricato durante la chiamata."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } spostato in ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Le stanze di discussione di gruppo stanno chiudendo"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Le stanze di discussioni di gruppo chiuderanno tra ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Stanze di discussione di gruppo aperte"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tutti i partecipanti alla riunione possono utilizzare la lavagna"
+      ],
+      "In a breakout room": [
+        "In una stanza di discussioni di gruppo"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "In una stanza di discussione di gruppo · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Messaggio inviato a tutte le stanze"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Spostamento in ${ roomLabel } in corso…"
+      ],
+      "No one can use the whiteboard": [
+        "Nessuno può usare la lavagna"
+      ],
+      "Optional": [
+        "Opzionale"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "I partecipanti sono distribuiti uniformemente nelle varie stanze."
+      ],
+      "Returning to the main room…": [
+        "Ritorno alla stanza principale in corso…"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "La visualizzazione dell'anteprima potrebbe creare un effetto specchio infinito."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "L'organizzatore ha disattivato la lavagna per questa riunione"
+      ],
+      "You’re here": [
+        "Ti trovi qui"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ti trovi in ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Stai condividendo lo schermo"
       ]
     },
     "Keyboard key": {
@@ -4593,6 +4735,39 @@
       ],
       "Automatic picture-in-picture": [
         "Picture-in-picture automatica"
+      ],
+      "Allow participants to return to the main room": [
+        "Consenti ai partecipanti di tornare alla stanza principale"
+      ],
+      "Assignment": [
+        "Compito"
+      ],
+      "Automatic": [
+        "Automatico"
+      ],
+      "Breakout room": [
+        "Stanza di discussione di gruppo"
+      ],
+      "Main room": [
+        "Stanza principale"
+      ],
+      "Manual": [
+        "Manuale"
+      ],
+      "Message to all rooms": [
+        "Messaggio a tutte le stanze"
+      ],
+      "Number of rooms": [
+        "Numero di stanze"
+      ],
+      "Room ${ roomNumber }": [
+        "Stanza ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nome stanza ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Timer in minuti"
       ]
     },
     "Link": {
@@ -5506,6 +5681,12 @@
       ],
       "You’re offline": [
         "Sei offline"
+      ],
+      "Breakout rooms": [
+        "Stanze di discussioni di gruppo"
+      ],
+      "Message from the host": [
+        "Messaggio dall'amministratore"
       ]
     },
     "Today icon tooltip in mini calendar": {
