@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
+import { TimeIntl } from '@proton/atoms/TimeIntl/TimeIntl';
 import CollapsingBreadcrumbs from '@proton/components/components/collapsingBreadcrumbs/CollapsingBreadcrumbs';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
@@ -11,7 +12,6 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import TimeIntl from '@proton/components/components/time/TimeIntl';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';

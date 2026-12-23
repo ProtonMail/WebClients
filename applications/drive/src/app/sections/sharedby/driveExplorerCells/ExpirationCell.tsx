@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import TimeIntl from '@proton/components/components/time/TimeIntl';
+import { TimeIntl } from '@proton/atoms/TimeIntl/TimeIntl';
 import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
 import { dateComparator, nodeTypeComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
