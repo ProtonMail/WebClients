@@ -9,8 +9,8 @@ import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import MeetB2CPlanLayout from '../components/MeetB2CPlanLayout';
 
 const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Promise<void> }) => {
     const [loading, withLoading] = useLoading();
@@ -21,8 +21,8 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
     const handleError = useErrorHandler();
 
     return (
-        <Layout>
-            <Header />
+        <MeetB2CPlanLayout>
+            <SignupHeader />
 
             <div
                 className="flex flex-column flex-nowrap accountDetailsStep min-h-custom justify-center"
@@ -75,7 +75,7 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
                     </div>
                 </div>
             </div>
-        </Layout>
+        </MeetB2CPlanLayout>
     );
 };
 

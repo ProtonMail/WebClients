@@ -1,11 +1,11 @@
 import RecoveryStepContent from '../../../containers/recovery/RecoveryStepContent';
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import MeetB2CPlanLayout from '../components/MeetB2CPlanLayout';
 
 const RecoveryPhraseStep = ({ onContinue }: { onContinue: () => void }) => {
     return (
-        <Layout>
-            <Header />
+        <MeetB2CPlanLayout>
+            <SignupHeader />
             <div
                 className="flex flex-column flex-nowrap accountDetailsStep min-h-custom justify-center"
                 style={{ '--min-h-custom': 'calc(100vh - 9rem)' }}
@@ -18,7 +18,7 @@ const RecoveryPhraseStep = ({ onContinue }: { onContinue: () => void }) => {
                     </div>
                 </div>
             </div>
-        </Layout>
+        </MeetB2CPlanLayout>
     );
 };
 
