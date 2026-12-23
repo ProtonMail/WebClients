@@ -1918,6 +1918,9 @@
       ],
       "Start free trial": [
         "Începeți evaluarea gratuită"
+      ],
+      "Check email": [
+        "Verificare e-mail"
       ]
     },
     "action": {
@@ -5988,6 +5991,12 @@
       ],
       "We couldn't verify your card. Check the details or try another card.": [
         "Cardul nu vi s-a putut verifica. Verificați detaliile și reîncercați cu alt card."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Pentru a salva aceste atașamente nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME }. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } și reîncercați."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME } pentru a salva aceste atașamente. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } sau contactați administratorul pentru a obține mai mult spațiu de stocare."
       ]
     },
     "error": {
@@ -12086,6 +12095,9 @@
       ],
       "Unlocks free trial": [
         "Deblocați probarea gratuită"
+      ],
+      "Open ${ row.name }": [
+        "Deschidere ${ row.name }"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17265,6 +17277,11 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "„${ shownFileName }” salvat în siguranță în ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } fișier s-a salvat în siguranță în ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } fișiere s-au salvat în siguranță în ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } de fișiere s-au salvat în siguranță în ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18703,6 +18720,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "Perioada de probare a ${ mailPlusName } este activă!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Verificare siguranță cu ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -19605,6 +19625,55 @@
       ],
       "Name must not contain slashes (/)": [
         "Numele nu trebuie să conțină bare oblice (/)"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "Deschidere ${ DRIVE_SHORT_APP_NAME }"
+      ]
+    },
+    "Lumo safety check": {
+      "Attachment names": [
+        "Numele atașamentelor"
+      ],
+      "Be careful": [
+        "Aveți grijă"
+      ],
+      "Checks": [
+        "Verificări"
+      ],
+      "Likely phishing": [
+        "Probabil înșelăciune"
+      ],
+      "Likely scam": [
+        "Posibil înșelătorie"
+      ],
+      "No clear signs": [
+        "Fără semne clare de înșelăciune"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Considerați acest e-mail nesigur? Lăsați-l pe ${ LUMO_SHORT_APP_NAME } să arunce o privire."
+      ],
+      "Not sure about this one": [
+        "Nu sunt sigur de acesta"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Solicitări de bani, parole sau acțiuni rapide"
+      ],
+      "Sent encrypted.": [
+        "Trimis criptat."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Ceva nu a funcționat bine. Reîncercați peste câteva momente."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Acest e-mail conține instrucțiuni ascunse, destinate instrumentelor de inteligență artificială. Acesta este un truc frecvent utilizat în atacurile de tip înșelăciune."
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Acest lucru durează, de obicei, câteva secunde. Închiderea acestei ferestre oprește verificarea."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Prea multe verificări în acest moment sau ați atins limita pentru moment. Reîncercați mai târziu."
       ]
     }
   }

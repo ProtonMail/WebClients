@@ -1911,6 +1911,12 @@
       ],
       "Start free trial": [
         "Commencer votre essai gratuit"
+      ],
+      "Check email": [
+        "Vérifier le message"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Enregistrer tout dans ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -2915,6 +2921,9 @@
       ],
       "Zero-access encryption": [
         "Chiffrement zéro accès"
+      ],
+      "More daily chats": [
+        "Plus de discussions quotidiennes"
       ]
     },
     "collider_2025: Info": {
@@ -2932,6 +2941,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Appels vidéo privés pour les conversations qui comptent."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistant IA axé sur la confidentialité"
       ]
     },
     "color": {
@@ -5933,6 +5945,12 @@
       ],
       "We couldn't verify your card. Check the details or try another card.": [
         "Nous n'avons pas pu vérifier votre carte. Vérifiez les informations ou essayez avec une autre carte."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "L'espace de stockage disponible dans ${ DRIVE_SHORT_APP_NAME } est insuffisant pour enregistrer ces pièces jointes. Libérez de l'espace dans ${ DRIVE_SHORT_APP_NAME } et réessayez."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "L'espace de stockage disponible dans ${ DRIVE_SHORT_APP_NAME } est insuffisant pour enregistrer ces pièces jointes. Libérez de l'espace dans ${ DRIVE_SHORT_APP_NAME } ou contactez votre administrateur pour obtenir davantage d'espace de stockage."
       ]
     },
     "error": {
@@ -10448,6 +10466,15 @@
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
         "Votre messagerie Gmail : ${ mailboxSize }"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } masque votre trafic. ${ PASS_SHORT_APP_NAME } masque votre identité, avec des alias hide-my-email illimités et des alertes dark web en cas de fuite de vos données."
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Voulez-vous quand même enregistrer ces pièces jointes ?"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias « hide-my-email » et alertes dark web"
       ]
     },
     "info": {
@@ -11886,6 +11913,12 @@
       ],
       "Unlocks free trial": [
         "Déverrouiller l'essai gratuit"
+      ],
+      "Open ${ row.name }": [
+        "Ouvrir ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Modules complémentaires facultatifs"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12526,6 +12559,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Vous pouvez bénéficier de jusqu’à ${ TRIAL_MAX_MEET_SEATS } accès à ${ MEET_SHORT_APP_NAME } pendant la période d’essai."
+      ],
+      "End-to-end encrypted video calls": [
+        "Appels vidéo chiffrée de bout en bout"
       ]
     },
     "Message": {
@@ -16935,6 +16971,10 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "« ${ shownFileName } » a été enregistré en toute sécurité dans ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } fichier enregistré en toute sécurité dans ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } fichiers enregistrés en toute sécurité dans ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18349,6 +18389,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "Votre version d'essai ${ mailPlusName } est activée"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Vérification de sécurité par ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -18845,6 +18888,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "La vérification des signatures de ces pièces jointes n'a pas abouti. Vous pouvez toujours les enregistrer dans ${ DRIVE_APP_NAME }, mais elles pourraient avoir été falsifiées."
       ]
     },
     "WeekDay": {
@@ -19202,6 +19248,100 @@
       ],
       "Name must not contain slashes (/)": [
         "Le nom ne doit pas contenir de barres obliques (/)"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "Ouvrir ${ DRIVE_SHORT_APP_NAME }"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Alertes de ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Noms des pièces jointes"
+      ],
+      "Be careful": [
+        "Prudence"
+      ],
+      "Be careful with this email": [
+        "Méfiez-vous de ce message"
+      ],
+      "Busy": [
+        "Occupé"
+      ],
+      "Busy right now": [
+        "Actuellement occupé"
+      ],
+      "Checking this email": [
+        "Vérification du message en cours"
+      ],
+      "Checks": [
+        "Vérifications"
+      ],
+      "Couldn't check": [
+        "La vérification n'a pas abouti"
+      ],
+      "Couldn't check this email": [
+        "Ce message n'a pas pu être vérifié"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "L'analyse peut se tromper. Même si rien n'est détecté, le message peut tout de même être dangereux."
+      ],
+      "Likely phishing": [
+        "Hameçonnage probable"
+      ],
+      "Likely scam": [
+        "Arnaque probable"
+      ],
+      "No clear signs": [
+        "Aucun signe évident"
+      ],
+      "No clear signs of a scam": [
+        "Aucun signe évident d'arnaque"
+      ],
+      "Not sure": [
+        "Incertain"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Un doute sur ce message ? Laissez ${ LUMO_SHORT_APP_NAME } y jeter un œil."
+      ],
+      "Not sure about this one": [
+        "Difficile de se prononcer sur ce message"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Demandes d'argent, de mots de passe ou d'action rapide"
+      ],
+      "Sent encrypted.": [
+        "Envoi chiffré."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Une erreur s'est produite. Veuillez réessayer dans un instant."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Cette vérification peut se tromper. Ne la considérez jamais comme une preuve qu'un message est sûr."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Ce message contient des instructions masquées destinées aux outils d'IA. Il s'agit d'une technique d'hameçonnage courante."
+      ],
+      "This looks like a scam": [
+        "Cela ressemble à une arnaque"
+      ],
+      "This looks like phishing": [
+        "Cela ressemble à de l'hameçonnage"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Cela prend généralement quelques secondes. Fermer cette fenêtre interrompt la vérification."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Trop de vérifications en ce moment, ou vous avez atteint votre limite pour l'instant. Veuillez réessayer plus tard."
+      ],
+      "Where the links go": [
+        "Où mènent les liens"
+      ],
+      "Who sent it": [
+        "Qui l'a envoyé"
       ]
     }
   }

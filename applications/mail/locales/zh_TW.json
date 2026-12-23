@@ -10640,6 +10640,9 @@
       ],
       "Custom date range": [
         "自定日期範圍"
+      ],
+      "Open ${ row.name }": [
+        "開啟 ${ row.name }"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13451,6 +13454,9 @@
       ],
       "ZIP code": [
         "郵遞區號"
+      ],
+      "New folder": [
+        "新資料夾"
       ]
     },
     "Placeholder for contact group name": {
@@ -16513,6 +16519,12 @@
       ],
       "Sort files/folders": [
         "排序檔案/資料夾"
+      ],
+      "Save to folder": [
+        "儲存至資料夾"
+      ],
+      "Today": [
+        "今天"
       ]
     },
     "Title header for keys table": {
@@ -17199,6 +17211,17 @@
       ],
       "Name must not contain slashes (/)": [
         "名稱不得包含斜線 (/)"
+      ]
+    },
+    "Lumo safety check": {
+      "Be careful": [
+        "請小心"
+      ],
+      "Busy": [
+        "忙碌中"
+      ],
+      "Sent encrypted.": [
+        "已加密傳送."
       ]
     }
   }

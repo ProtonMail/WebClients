@@ -1911,6 +1911,12 @@
       ],
       "Start free trial": [
         "Ücretsiz deneme süresini başlat"
+      ],
+      "Check email": [
+        "E-postayı kontrol et"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Hepsini ${ DRIVE_APP_NAME } uygulamasına kaydet"
       ]
     },
     "action": {
@@ -2915,6 +2921,9 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
       ]
     },
     "collider_2025: Info": {
@@ -2932,6 +2941,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ]
     },
     "color": {
@@ -5933,6 +5945,12 @@
       ],
       "We couldn't verify your card. Check the details or try another card.": [
         "Kartınızı doğrulayamadık. Bilgileri kontrol edin veya başka bir kart deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Bu ek dosyaları kaydetmek için ${ DRIVE_SHORT_APP_NAME } uygulamasında yeterli depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } uygulamasında yer açın ve tekrar deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Bu ek dosyaları kaydetmek için ${ DRIVE_SHORT_APP_NAME } uygulamasında yeterli depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } uygulamasında yer açın veya daha fazla depolama alanı almak için yöneticinize başvurun."
       ]
     },
     "error": {
@@ -10448,6 +10466,15 @@
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
         "Gmail e-posta kutunuz: ${ mailboxSize }"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Bu ek dosyaları yine de kaydetmek istiyor musunuz?"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
       ]
     },
     "info": {
@@ -11886,6 +11913,12 @@
       ],
       "Unlocks free trial": [
         "Ücretsiz denemenin kilidini açar"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12526,6 +12559,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ]
     },
     "Message": {
@@ -16935,6 +16971,10 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "“${ shownFileName }” dosyası ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } dosya ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi",
+        "${ savedFileCount } dosya ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi"
       ]
     },
     "Success notification": {
@@ -18349,6 +18389,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "${ mailPlusName } denemeniz başladı!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } Güvenlik Kontrolü"
       ]
     },
     "Title header for keys table": {
@@ -18845,6 +18888,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Bu ek dosyaların imzaları doğrulama sürecinden geçemedi. Yine de ${ DRIVE_APP_NAME } uygulamasına kaydedebilirsiniz ancak üzerinde değişiklik yapılmış olabilir."
       ]
     },
     "WeekDay": {
@@ -19202,6 +19248,100 @@
       ],
       "Name must not contain slashes (/)": [
         "Ad içinde bölü karakteri bulunmamalıdır (/)"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } uygulamasını aç"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } uyarıları"
+      ],
+      "Attachment names": [
+        "Ek dosya adları"
+      ],
+      "Be careful": [
+        "Dikkatli olun"
+      ],
+      "Be careful with this email": [
+        "Bu e-postaya dikkat edin"
+      ],
+      "Busy": [
+        "Meşgul"
+      ],
+      "Busy right now": [
+        "Şu anda meşgul"
+      ],
+      "Checking this email": [
+        "Bu e-posta kontrol ediliyor"
+      ],
+      "Checks": [
+        "Kontrol etme"
+      ],
+      "Couldn't check": [
+        "Kontrol edilemedi"
+      ],
+      "Couldn't check this email": [
+        "Bu e-postayı kontrol edilemedi"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Bu yanlış olabilir. Herhangi bir şey bulunmasa bile e-posta yine de güvenli olmayabilir."
+      ],
+      "Likely phishing": [
+        "Muhtemelen bir kimlik avı girişimi"
+      ],
+      "Likely scam": [
+        "Muhtemelen dolandırıcılık"
+      ],
+      "No clear signs": [
+        "Belirgin bir işaret yok"
+      ],
+      "No clear signs of a scam": [
+        "Dolandırıcılıkla ilgili belirgin bir işaret yok"
+      ],
+      "Not sure": [
+        "Emin değilim"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Bu e-postadan emin değil misiniz? Bırakın ${ LUMO_SHORT_APP_NAME } bir göz atsın."
+      ],
+      "Not sure about this one": [
+        "Bundan pek emin değilim"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Para, parola veya acil eylem talepleri"
+      ],
+      "Sent encrypted.": [
+        "Şifrelenmiş olarak gönderildi."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Bir hata oluştu. Bir süre sonra tekrar deneyin."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Bu kontrol hatalı olabilir. Bunus asla e-postanın güvenli olduğunun kanıtı olarak kabul etmeyin."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Bu e-postada yapay zeka araçlarına yönelik gizli talimatlar bulunuyor. Bu yaygın bir kimlik avı girişimidir."
+      ],
+      "This looks like a scam": [
+        "Bu dolandırıcılık gibi görünüyor"
+      ],
+      "This looks like phishing": [
+        "Kimlik avı girişimi gibi görünüyor"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Bu işlem genellikle birkaç saniye sürer. Bu pencereyi kapatmak kontrolü durdurur."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Şu anda çok fazla deneme yapıldı ya da şimdilik limitinize ulaştınız. Daha sonra tekrar deneyin."
+      ],
+      "Where the links go": [
+        "Bağlantılar nereye yönlendiriyor"
+      ],
+      "Who sent it": [
+        "Bunu kim gönderdi"
       ]
     }
   }

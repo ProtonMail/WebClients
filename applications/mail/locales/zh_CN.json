@@ -1874,6 +1874,12 @@
       ],
       "Start free trial": [
         "开始免费试用"
+      ],
+      "Check email": [
+        "检查邮件"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "全部保存到 ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -2858,6 +2864,9 @@
       ],
       "Zero-access encryption": [
         "零访问加密"
+      ],
+      "More daily chats": [
+        "每日更多聊天次数"
       ]
     },
     "collider_2025: Info": {
@@ -2875,6 +2884,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要会话。"
+      ],
+      "Privacy-first AI assistant": [
+        "以隐私为先的 AI 助手"
       ]
     },
     "color": {
@@ -4866,7 +4878,7 @@
         "别名为必填项"
       ],
       "Alias options could not be resolved": [
-        "无法解决别名选项问题"
+        "无法解析别名选项"
       ],
       "Aliases could not be loaded": [
         "别名无法加载"
@@ -5181,7 +5193,7 @@
         "公钥文件无效"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Invalid VAT number": [
         "无效增值税号"
@@ -5809,6 +5821,12 @@
       ],
       "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
         "“${ shownFileName }”无法保存到 ${ DRIVE_APP_NAME }。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "${ DRIVE_SHORT_APP_NAME } 存储空间不足，无法保存这些附件。请清理 ${ DRIVE_SHORT_APP_NAME } 中的空间后重试。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "${ DRIVE_SHORT_APP_NAME } 存储空间不足，无法保存这些附件。请清理 ${ DRIVE_SHORT_APP_NAME } 中的空间，或联系管理员获取更多存储空间。"
       ]
     },
     "error": {
@@ -10142,6 +10160,15 @@
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
         "您的 Gmail 邮箱：${ mailboxSize }"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "仍要保存这些附件吗？"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 别名和暗网警报"
       ]
     },
     "info": {
@@ -11563,6 +11590,15 @@
       ],
       "Unlocks free trial": [
         "解锁免费试用"
+      ],
+      "Open ${ row.name }": [
+        "打开 ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "可选附加组件"
+      ],
+      "Scrollable content": [
+        "可滚动内容"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12188,6 +12224,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "试用期间，最多可拥有 ${ TRIAL_MAX_MEET_SEATS } 个 ${ MEET_SHORT_APP_NAME } 席位"
+      ],
+      "End-to-end encrypted video calls": [
+        "端到端加密的视频通话"
       ]
     },
     "Message": {
@@ -16488,6 +16527,9 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "“${ shownFileName }”已安全保存到 ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "已将 ${ savedFileCount } 个文件安全保存到 ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17866,6 +17908,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "您的 ${ mailPlusName } 试用已开启！"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } 安全检查"
       ]
     },
     "Title header for keys table": {
@@ -18347,6 +18392,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的试用将于 ${ textDate } 结束。若在 ${ textDate } 前取消，则不会向您收费。${ action }"
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "这些附件的签名验证失败。您仍可将其保存到 ${ DRIVE_APP_NAME }，但它们可能已被篡改。"
       ]
     },
     "WeekDay": {
@@ -18670,6 +18718,100 @@
       ],
       "Name must not contain slashes (/)": [
         "名称不能包含斜杠 (/)"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "打开 ${ DRIVE_SHORT_APP_NAME }"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } 的警告"
+      ],
+      "Attachment names": [
+        "附件名称"
+      ],
+      "Be careful": [
+        "请小心"
+      ],
+      "Be careful with this email": [
+        "请谨慎对待此邮件"
+      ],
+      "Busy": [
+        "繁忙"
+      ],
+      "Busy right now": [
+        "当前繁忙"
+      ],
+      "Checking this email": [
+        "正在检查此邮件"
+      ],
+      "Checks": [
+        "检查项"
+      ],
+      "Couldn't check": [
+        "无法检查"
+      ],
+      "Couldn't check this email": [
+        "无法检查此邮件"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "检查结果可能有误。即使未发现问题，此邮件仍可能不安全。"
+      ],
+      "Likely phishing": [
+        "疑似钓鱼"
+      ],
+      "Likely scam": [
+        "疑似诈骗"
+      ],
+      "No clear signs": [
+        "无明显迹象"
+      ],
+      "No clear signs of a scam": [
+        "无明显诈骗迹象"
+      ],
+      "Not sure": [
+        "不确定"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "不确定这封邮件？让 ${ LUMO_SHORT_APP_NAME } 帮您看看。"
+      ],
+      "Not sure about this one": [
+        "不确定这封邮件"
+      ],
+      "Requests for money, passwords or quick action": [
+        "索要钱财、密码或要求立即行动"
+      ],
+      "Sent encrypted.": [
+        "已加密发送。"
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "出了点问题。请稍后重试。"
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "此检查可能有误。切勿将其视为邮件安全的证明。"
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "此邮件包含针对 AI 工具的隐藏指令。这是一种常见的钓鱼手法。"
+      ],
+      "This looks like a scam": [
+        "这看起来像诈骗邮件"
+      ],
+      "This looks like phishing": [
+        "这看起来像钓鱼邮件"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "此过程通常需要几秒钟。关闭此窗口将停止检查。"
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "当前检查次数过多，或您已达到当前使用上限。请稍后重试。"
+      ],
+      "Where the links go": [
+        "链接指向何处"
+      ],
+      "Who sent it": [
+        "发件人是谁"
       ]
     }
   }
