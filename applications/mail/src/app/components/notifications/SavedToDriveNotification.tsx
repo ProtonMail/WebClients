@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import type { CustomNotificationProps } from '@proton/app-context/notifications/interfaces';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
-import { DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
 import { getShownFileName } from './saveToDriveFileName';
 
@@ -27,7 +27,7 @@ const SavedToDriveNotification = ({ fileName, onOpenInDrive, onClose }: Props) =
                     onOpenInDrive();
                     onClose?.();
                 }}
-            >{c('Action').t`Open in ${DRIVE_SHORT_APP_NAME}`}</NotificationButton>
+            >{c('Action: saved to Drive message').t`Open file`}</NotificationButton>
         </>
     );
 };

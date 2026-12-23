@@ -44,6 +44,8 @@ vi.mock('./DriveStarter', async () => {
 
 // Drive's picker loads once Drive starts with Send from Drive on; its own tests are in useMailDriveFilePicker.test.tsx.
 vi.mock('./MailDriveFilePicker', () => ({ __esModule: true, default: () => null }));
+// Drive's Move dialog loads once Drive starts with Save to Drive on; its own tests are in MailDriveMoveModal.test.tsx.
+vi.mock('./MailDriveMoveModal', () => ({ __esModule: true, default: () => null }));
 
 let readDrive: ProtonDriveClient | null = null;
 

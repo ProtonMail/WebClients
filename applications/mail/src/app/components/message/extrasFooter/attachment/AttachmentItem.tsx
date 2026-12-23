@@ -16,6 +16,7 @@ import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 import { IcCross } from '@proton/icons/icons/IcCross';
+import { IcFolderArrowIn } from '@proton/icons/icons/IcFolderArrowIn';
 import type { AttachmentHandler } from '@proton/mail-composer/attachments/attachmentListTypes';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { PendingUpload } from '@proton/mail-composer/attachments/uploadTypes';
@@ -28,6 +29,7 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 import clsx from '@proton/utils/clsx';
 
+import { useShowDriveMoveModal } from '../../../../drive/MailDriveProvider';
 import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
 import SaveToDriveButtonContent, { getSaveToDriveTitle, getSavingToDriveTitle } from './SaveToDriveButtonContent';
@@ -104,6 +106,8 @@ const AttachmentItem = ({
     const savingPercentage = driveSave?.status === 'saving' ? driveSave.percentage : undefined;
     const savedNodeUid = canSaveToDrive && driveSave?.status === 'saved' ? driveSave.nodeUid : undefined;
     const isSavedToDrive = savedNodeUid !== undefined;
+    const showDriveMoveModal = useShowDriveMoveModal();
+    const canMoveToFolder = isSavedToDrive && showDriveMoveModal !== undefined;
     const appLink = useAppLink();
     const busy = loading || saving;
     // Synchronous lock: every control on the chip (icon, name, secondary and Save to Drive buttons) can trigger an action,
@@ -199,6 +203,14 @@ const AttachmentItem = ({
         appLink(getDriveNodePath(savedNodeUid), APPS.PROTONDRIVE, true);
     };
 
+    const handleMoveToFolder = () => {
+        if (savedNodeUid === undefined || !showDriveMoveModal || actionInProgressRef.current) {
+            return;
+        }
+
+        showDriveMoveModal(savedNodeUid);
+    };
+
     const getDriveButtonTitle = () => {
         if (isSavedToDrive) {
             return c('Tooltip').t`Open in ${DRIVE_APP_NAME}`;
@@ -218,6 +230,8 @@ const AttachmentItem = ({
         }
         return c('Action').t`Save ${name} to ${DRIVE_APP_NAME}`;
     };
+
+    const moveToFolderLabel = c('Action').t`Move to a folder in ${DRIVE_APP_NAME}`;
 
     const AttachmentIcon = getFileIcon(attachment?.MIMEType || 'unknown');
 
@@ -264,6 +278,22 @@ const AttachmentItem = ({
                     </span>
                 </button>
             </Tooltip>
+            {canMoveToFolder && (
+                <Tooltip title={moveToFolderLabel}>
+                    <button
+                        type="button"
+                        className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
+                        onClick={handleMoveToFolder}
+                        aria-label={moveToFolderLabel}
+                        disabled={loading}
+                        data-testid={`attachment-item:${name}--move-to-folder`}
+                    >
+                        <span className="message-attachmentSecondaryAction-download flex shrink-0">
+                            <IcFolderArrowIn className="m-auto" />
+                        </span>
+                    </button>
+                </Tooltip>
+            )}
             <button
                 type="button"
                 className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
@@ -333,6 +363,7 @@ const AttachmentItem = ({
                                 isSaveToDriveSpotlightShown &&
                                 'message-attachmentSecondaryAction--spotlight',
                             isSavedToDrive && 'message-attachmentSecondaryAction--saved',
+                            canMoveToFolder && 'message-attachmentSecondaryAction--with-move',
                         ])}
                         aria-busy={busy}
                     >

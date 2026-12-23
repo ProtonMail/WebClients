@@ -210,13 +210,13 @@ describe('useSaveAttachmentToDrive', () => {
         screen.getByText('“invoice (1).pdf” saved securely to Proton Drive');
     });
 
-    it("the saved message's Open in Drive opens the saved file in Drive in a new tab", async () => {
+    it("the saved message's Open file opens the saved file in Drive in a new tab", async () => {
         vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
         await setup();
 
         await onSaveToDrive!(attachment);
         renderLastMessage();
-        fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
 
         expect(appLink).toHaveBeenCalledWith('/n/volume~file', APPS.PROTONDRIVE, true);
     });
@@ -774,7 +774,7 @@ describe('useSaveAttachmentToDrive', () => {
             expect(successMessages()).toHaveLength(1);
         });
 
-        it('ends with one message counting the saved files, shown once the last save ends, whose Open Drive opens My files', async () => {
+        it('ends with one message counting the saved files, shown once the last save ends, whose Open opens My files', async () => {
             const { store } = await setup();
             const upload = holdUploads();
 
@@ -800,7 +800,7 @@ describe('useSaveAttachmentToDrive', () => {
             });
             renderLastMessage();
             expect(screen.getByText('2 files saved securely to Proton Drive')).toBeInTheDocument();
-            fireEvent.click(screen.getByRole('button', { name: 'Open Drive' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Open' }));
             expect(appLink).toHaveBeenCalledWith('/', APPS.PROTONDRIVE, true);
         });
 
@@ -817,7 +817,7 @@ describe('useSaveAttachmentToDrive', () => {
             expect(successMessages()).toHaveLength(1);
             renderLastMessage();
             expect(screen.getByText('“budget.xlsx” saved securely to Proton Drive')).toBeInTheDocument();
-            fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
             expect(appLink).toHaveBeenCalledWith('/n/volume~budget', APPS.PROTONDRIVE, true);
         });
 

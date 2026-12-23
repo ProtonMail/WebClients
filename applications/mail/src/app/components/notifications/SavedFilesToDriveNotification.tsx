@@ -2,7 +2,7 @@ import { c, msgid } from 'ttag';
 
 import type { CustomNotificationProps } from '@proton/app-context/notifications/interfaces';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
-import { DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
 interface Props extends CustomNotificationProps {
     savedFileCount: number;
@@ -27,7 +27,7 @@ const SavedFilesToDriveNotification = ({ savedFileCount, onOpenDrive, onClose }:
                     onOpenDrive();
                     onClose?.();
                 }}
-            >{c('Action: saved to Drive message').t`Open ${DRIVE_SHORT_APP_NAME}`}</NotificationButton>
+            >{c('Action: saved to Drive message').t`Open`}</NotificationButton>
         </>
     );
 };

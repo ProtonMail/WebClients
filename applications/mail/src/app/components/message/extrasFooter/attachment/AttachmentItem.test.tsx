@@ -2,11 +2,14 @@ import { act, fireEvent, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import useAppLink from '@proton/components/components/link/useAppLink';
+import { IcFolderArrowIn } from '@proton/icons/icons/IcFolderArrowIn';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { PendingUpload } from '@proton/mail-composer/attachments/uploadTypes';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
+import { useShowDriveMoveModal } from '../../../../drive/MailDriveProvider';
+import { assertIconComponent } from '../../../../helpers/tests/assertion';
 import { clearAll } from '../../../../helpers/tests/helper';
 import { mailTestRender } from '../../../../helpers/tests/render';
 import type { AttachmentDriveSavesState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
@@ -15,6 +18,11 @@ import { useSaveToDriveSpotlight } from './useSaveToDriveSpotlight';
 
 vi.mock('./useSaveToDriveSpotlight', () => ({ useSaveToDriveSpotlight: vi.fn() }));
 vi.mock('@proton/components/components/link/useAppLink');
+// Without a provider, Drive's Move dialog isn't available, as the mock's default undefined says
+vi.mock('../../../../drive/MailDriveProvider', async (importOriginal) => ({
+    ...(await importOriginal()),
+    useShowDriveMoveModal: vi.fn(),
+}));
 
 const archive = { ID: 'ID1', Name: 'archive.zip', MIMEType: 'application/zip', Size: 10 } as Attachment;
 
@@ -359,6 +367,88 @@ describe('AttachmentItem', () => {
             const { zone } = await renderWithSave({ saves: savedArchive });
 
             expect(zone).toHaveClass('message-attachmentSecondaryAction--saved');
+        });
+
+        describe('Move to folder', () => {
+            const moveToFolderTestId = 'attachment-item:archive.zip--move-to-folder';
+            const showDriveMoveModal = vi.fn();
+
+            beforeEach(() => {
+                vi.mocked(useShowDriveMoveModal).mockReturnValue(showDriveMoveModal);
+            });
+
+            afterEach(() => {
+                vi.mocked(useShowDriveMoveModal).mockReset();
+            });
+
+            it('once saved, shows Move to folder between the open icon and download, named Move to a folder in Proton Drive, with that tooltip on focus', async () => {
+                const { driveButton, download, getByRole, getByTestId, findByText } = await renderWithSave({
+                    saves: savedArchive,
+                });
+
+                const moveToFolder = getByRole('button', { name: 'Move to a folder in Proton Drive' });
+                expect(moveToFolder).toBe(getByTestId(moveToFolderTestId));
+                expect(driveButton.compareDocumentPosition(moveToFolder)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+                expect(moveToFolder.compareDocumentPosition(download)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+                assertIconComponent(moveToFolder.querySelector('svg'), IcFolderArrowIn);
+
+                act(() => moveToFolder.focus());
+
+                await findByText('Move to a folder in Proton Drive');
+            });
+
+            it("Move to folder opens Drive's Move dialog for the saved file", async () => {
+                const { getByTestId } = await renderWithSave({ saves: savedArchive });
+
+                fireEvent.click(getByTestId(moveToFolderTestId));
+
+                expect(showDriveMoveModal).toHaveBeenCalledTimes(1);
+                expect(showDriveMoveModal).toHaveBeenCalledWith('volume~file');
+            });
+
+            it("shows no Move to folder on an attachment that isn't saved", async () => {
+                const { queryByTestId } = await renderWithSave({ saves: savingArchive });
+
+                expect(queryByTestId(moveToFolderTestId)).toBe(null);
+            });
+
+            it("a saved attachment shows only its open icon when Drive's Move dialog isn't available", async () => {
+                vi.mocked(useShowDriveMoveModal).mockReturnValue(undefined);
+
+                const { queryByTestId } = await renderWithSave({ saves: savedArchive });
+
+                expect(queryByTestId(moveToFolderTestId)).toBe(null);
+            });
+
+            it('disables Move to folder while a download runs', async () => {
+                const downloading = deferred();
+                const { download, getByTestId } = await renderWithSave({
+                    onSecondary: vi.fn(() => downloading.promise),
+                    saves: savedArchive,
+                });
+                const moveToFolder = getByTestId(moveToFolderTestId);
+
+                fireEvent.click(download);
+
+                expect(moveToFolder).toBeDisabled();
+
+                await act(async () => downloading.resolve());
+                await waitFor(() => expect(moveToFolder).toBeEnabled());
+
+                fireEvent.click(moveToFolder);
+                expect(showDriveMoveModal).toHaveBeenCalledTimes(1);
+            });
+
+            it('widens the button zone only when Move to folder shows', async () => {
+                const withMoveZoneClass = 'message-attachmentSecondaryAction--with-move';
+                const withMove = await renderWithSave({ saves: savedArchive });
+                expect(withMove.zone).toHaveClass(withMoveZoneClass);
+                withMove.unmount();
+
+                vi.mocked(useShowDriveMoveModal).mockReturnValue(undefined);
+                const withoutMove = await renderWithSave({ saves: savedArchive });
+                expect(withoutMove.zone).not.toHaveClass(withMoveZoneClass);
+            });
         });
 
         it('ignores download and preview clicks while the attachment is saving', async () => {
