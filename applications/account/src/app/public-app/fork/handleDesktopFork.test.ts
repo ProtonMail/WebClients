@@ -74,6 +74,10 @@ describe('handleDesktopFork', () => {
         expect((await getForkParameters('app=drive', 'external-drive')).app).toBe(APPS.PROTONDRIVE);
     });
 
+    it.each(['macos-lumo-cli', 'windows-lumo-cli', 'linux-lumo-cli'])('signs %s in', async (childClientId) => {
+        expect((await getForkParameters('app=lumo', childClientId)).app).toBe(APPS.PROTONLUMO);
+    });
+
     it('rejects an app that is not forkable', async () => {
         await expect(setup('app=account', 'macos-account')).rejects.toThrow('Invalid app specified');
     });
@@ -92,7 +96,7 @@ describe('handleDesktopFork', () => {
         ['app=mail', 'macos-pass'],
         ['app=pass', 'macos-mail'],
         ['app=pass', 'browser-pass'],
-        ['app=pass', 'web-pass-windows'],
+        ['app=pass', 'macos-lumo-cli'],
         ['app=pass', 'ios-passport'],
         ['app=pass', 'evilpass'],
         ['app=pass', 'external-drive'],

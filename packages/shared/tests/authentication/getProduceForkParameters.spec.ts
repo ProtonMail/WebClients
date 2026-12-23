@@ -120,6 +120,7 @@ describe('getProduceForkParameters', () => {
             { name: 'should parse an ios client id', app: 'proton-calendar', value: 'ios-calendar' },
             { name: 'should parse an android client id', app: 'proton-calendar', value: 'android-calendar' },
             { name: 'should parse a cli client id', app: 'proton-pass', value: 'cli-pass' },
+            { name: 'should parse a client id with a section', app: 'proton-lumo', value: 'macos-lumo-cli' },
             {
                 name: "should parse a browser extension's client id for it",
                 app: 'proton-pass-extension',
@@ -140,7 +141,7 @@ describe('getProduceForkParameters', () => {
             { name: 'should be undefined for a differently cased platform', value: 'iOS-mail' },
             { name: 'should be undefined for a platform prefixed value', value: 'not-ios-mail' },
             { name: 'should be undefined for another app', value: 'web-calendar' },
-            { name: 'should be undefined for a longer product', value: 'web-mail-evil' },
+            { name: 'should be undefined for a longer product', value: 'web-mails' },
             { name: "should be undefined for a browser extension's client id", value: 'browser-pass' },
             { name: 'should be undefined for a browser client id of the app', value: 'browser-mail' },
             { name: 'should be undefined without a valid app', value: 'web-mail', app: '' },
