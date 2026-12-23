@@ -5,10 +5,10 @@ import debounce from 'lodash/debounce';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Label } from '@proton/atoms/Label/Label';
 import FileButton from '@proton/components/components/button/FileButton';
 import Form from '@proton/components/components/form/Form';
 import Input from '@proton/components/components/input/Input';
-import Label from '@proton/components/components/label/Label';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';

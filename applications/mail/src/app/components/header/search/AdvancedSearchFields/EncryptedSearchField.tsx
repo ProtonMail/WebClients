@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import Info from '@proton/components/components/link/Info';
 import type { ESIndexingState } from '@proton/encrypted-search/models/interfaces';
 

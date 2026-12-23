@@ -1,9 +1,8 @@
 import type { ReactElement, ReactNode } from 'react';
 
+import { Label } from '@proton/atoms/Label/Label';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
-
-import Label from '../label/Label';
 
 interface IconRowProps {
     className?: string;

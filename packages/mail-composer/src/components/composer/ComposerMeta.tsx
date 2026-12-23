@@ -4,8 +4,8 @@ import { forwardRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Input } from '@proton/atoms/Input/Input';
+import { Label } from '@proton/atoms/Label/Label';
 import { inertProps } from '@proton/atoms/helpers/inertProps';
-import Label from '@proton/components/components/label/Label';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';

@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Label } from '@proton/atoms/Label/Label';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import Label from '@proton/components/components/label/Label';
 import { IcMinus } from '@proton/icons/icons/IcMinus';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import type { CountryOptions } from '@proton/payments/core/countries';

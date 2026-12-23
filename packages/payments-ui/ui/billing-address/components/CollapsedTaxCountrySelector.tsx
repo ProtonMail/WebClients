@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import { getStateName, isCountryWithRequiredPostalCode, isCountryWithStates } from '@proton/payments/core/countries';
 import clsx from '@proton/utils/clsx';
 

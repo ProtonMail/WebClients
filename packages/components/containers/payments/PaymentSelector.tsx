@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Label } from '@proton/atoms/Label/Label';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import {
     getAvailableCurrencies,
@@ -12,7 +13,6 @@ import {
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { isNumber } from '@proton/shared/lib/helpers/validators';
 
-import Label from '../../components/label/Label';
 import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import AmountButton from './AmountButton';
 import CurrencySelector from './CurrencySelector';

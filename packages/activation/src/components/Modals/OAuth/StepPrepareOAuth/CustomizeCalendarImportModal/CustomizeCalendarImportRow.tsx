@@ -1,5 +1,5 @@
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import clsx from '@proton/utils/clsx';
 

@@ -4,7 +4,7 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import AppLink from '@proton/components/components/link/AppLink';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
@@ -67,6 +67,7 @@ const BlockSenderModal = ({ senders, onConfirm, mailSettings, onResolve, onRejec
     }, [mailSettings.BlockSenderConfirmation]);
 
     return (
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- only stops clicks bubbling from the modal
         <div onClick={(e) => e.stopPropagation()}>
             <Prompt
                 title={c('Title').t`Block sender`}

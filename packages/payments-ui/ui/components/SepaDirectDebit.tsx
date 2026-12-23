@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { ChargebeeDirectDebitProcessorHook } from '@proton/payments-hooks/react-extensions/useSepaDirectDebit';
 import { SepaAuthorizationText } from '@proton/payments-hooks/ui/components/SepaAuthorizationText';

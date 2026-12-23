@@ -3,7 +3,7 @@ import { type ChangeEvent, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Input } from '@proton/atoms/Input/Input';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import { isCountryWithRequiredPostalCode, isCountryWithStates } from '@proton/payments/core/countries';
 import clsx from '@proton/utils/clsx';
 

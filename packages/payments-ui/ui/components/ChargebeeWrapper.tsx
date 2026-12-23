@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import SkeletonPaymentsForm from '@proton/components/containers/payments/SkeletonPaymentsForm';
 import useElementBreakpoints from '@proton/components/hooks/useElementBreakpoints';
 import type { ThemeCode } from '@proton/payments-hooks/client-extensions/helpers';

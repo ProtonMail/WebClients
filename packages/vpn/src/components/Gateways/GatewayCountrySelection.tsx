@@ -4,8 +4,8 @@ import { useRef } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Label } from '@proton/atoms/Label/Label';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import Label from '@proton/components/components/label/Label';
 import Info from '@proton/components/components/link/Info';
 import { useNow } from '@proton/components/hooks/useNow';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';

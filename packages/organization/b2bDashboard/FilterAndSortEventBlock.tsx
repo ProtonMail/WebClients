@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { Label } from '@proton/atoms/Label/Label';
 import DateInput from '@proton/components/components/input/DateInput';
-import Label from '@proton/components/components/label/Label';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';

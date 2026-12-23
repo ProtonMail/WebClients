@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
+import { Label } from '@proton/atoms/Label/Label';
 import {
     BorderedContainer,
     BorderedContainerItem,
 } from '@proton/components/components/BorderedStackedGroup/BorderedContainer';
-import Label from '@proton/components/components/label/Label';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { IcEnvelopes } from '@proton/icons/icons/IcEnvelopes';
 import { IcPerson2 } from '@proton/icons/icons/IcPerson2';

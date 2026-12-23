@@ -4,8 +4,8 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Label } from '@proton/atoms/Label/Label';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Label from '@proton/components/components/label/Label';
 import { IcUserPlus } from '@proton/icons/icons/IcUserPlus';
 import type { RecipientType } from '@proton/mail-message/models/address';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';

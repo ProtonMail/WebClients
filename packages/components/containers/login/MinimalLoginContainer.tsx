@@ -9,6 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Label } from '@proton/atoms/Label/Label';
 import useLoading from '@proton/hooks/useLoading';
 import type { TwoFactorCredentials } from '@proton/shared/lib/api/auth';
 import { PasswordError, TOTPError } from '@proton/shared/lib/authentication/error';
@@ -19,7 +20,6 @@ import { getAuthentication } from '@proton/shared/lib/webauthn/get';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
-import Label from '../../components/label/Label';
 import { Tabs } from '../../components/tabs/Tabs';
 import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import PasswordInputTwo from '../../components/v2/input/PasswordInput';
