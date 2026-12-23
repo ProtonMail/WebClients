@@ -2,21 +2,13 @@ import { dateComparator, numberComparator, type SortConfig, SortField } from '@p
 import { NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
+import { defaultCreatedCellConfig } from './driveExplorerCells/CreatedCell';
 import { defaultSharedByMeSortConfig } from './sharedByMe.sorting';
-import type { SharedByMeItem } from './sharedByMe.types';
+import { makeSharedByMeItem } from './sharedByMe.testUtils';
 import { useSharedByMeStore } from './useSharedByMe.store';
 
-const makeItem = (nodeUid: string, overrides: Partial<SharedByMeItem> = {}): SharedByMeItem => ({
-    nodeUid,
-    name: nodeUid,
-    type: NodeType.File,
-    mediaType: 'text/plain',
-    activeRevisionUid: undefined,
-    size: undefined,
-    parentUid: undefined,
-    haveSignatureIssues: false,
-    ...overrides,
-});
+// The sort config of the Created column of the Shared by me view
+const creationTimeSortConfig = defaultCreatedCellConfig.sortConfig as SortConfig;
 
 const sortBy = (sortField: SortField, sortConfig: SortConfig, direction = SORT_DIRECTION.ASC) =>
     useSharedByMeStore.getState().setSorting({ sortField, direction, sortConfig });
@@ -38,7 +30,7 @@ describe('useSharedByMeStore sorting', () => {
         useSharedByMeStore
             .getState()
             .applyChanges([
-                { item: makeItem('a') },
+                { item: makeSharedByMeItem('a') },
                 { uid: 'a', updates: { location: 'Folder' } },
                 { uid: 'removed', updates: { location: 'Folder' } },
             ]);
@@ -46,11 +38,81 @@ describe('useSharedByMeStore sorting', () => {
         expect(useSharedByMeStore.getState().getSharedByMeItem('a')?.location).toBe('Folder');
     });
 
+    describe('setSorting', () => {
+        const addItemsWithCreationTime = () => {
+            const store = useSharedByMeStore.getState();
+            store.setSharedByMeItem(
+                makeSharedByMeItem('new', { name: 'Alpha', creationTime: new Date('2024-03-01T00:00:00Z') })
+            );
+            store.setSharedByMeItem(
+                makeSharedByMeItem('old', { name: 'Beta', creationTime: new Date('2024-01-01T00:00:00Z') })
+            );
+            store.setSharedByMeItem(
+                makeSharedByMeItem('mid', { name: 'Gamma', creationTime: new Date('2024-02-01T00:00:00Z') })
+            );
+        };
+
+        it('stores the sort field, the direction and the sort config', () => {
+            sortBy(SortField.creationTime, creationTimeSortConfig, SORT_DIRECTION.DESC);
+
+            const { sortField, direction, sortConfig } = useSharedByMeStore.getState();
+            expect(sortField).toBe(SortField.creationTime);
+            expect(direction).toBe(SORT_DIRECTION.DESC);
+            expect(sortConfig).toBe(creationTimeSortConfig);
+        });
+
+        it('re-sorts the items by creation time descending', () => {
+            addItemsWithCreationTime();
+
+            sortBy(SortField.creationTime, creationTimeSortConfig, SORT_DIRECTION.DESC);
+
+            expect(getOrder()).toEqual(['new', 'mid', 'old']);
+        });
+
+        it('lists the items without a creation time last when ascending', () => {
+            addItemsWithCreationTime();
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('none', { name: 'Aardvark' }));
+
+            sortBy(SortField.creationTime, creationTimeSortConfig);
+
+            expect(getOrder()).toEqual(['old', 'mid', 'new', 'none']);
+        });
+
+        it('breaks creation time ties by type, then by name', () => {
+            const creationTime = new Date('2024-01-01T00:00:00Z');
+            const store = useSharedByMeStore.getState();
+            store.setSharedByMeItem(makeSharedByMeItem('file-b', { name: 'Beta', creationTime }));
+            store.setSharedByMeItem(makeSharedByMeItem('file-a', { name: 'Alpha', creationTime }));
+            store.setSharedByMeItem(
+                makeSharedByMeItem('folder', { name: 'Zeta', type: NodeType.Folder, creationTime })
+            );
+
+            sortBy(SortField.creationTime, creationTimeSortConfig);
+
+            expect(getOrder()).toEqual(['folder', 'file-a', 'file-b']);
+        });
+
+        it('re-sorts the items by name descending', () => {
+            // Alpha, Beta, Gamma
+            addItemsWithCreationTime();
+
+            sortBy(SortField.name, defaultSharedByMeSortConfig, SORT_DIRECTION.DESC);
+
+            expect(getOrder()).toEqual(['mid', 'old', 'new']);
+        });
+
+        it('keeps an empty list empty', () => {
+            sortBy(SortField.name, defaultSharedByMeSortConfig, SORT_DIRECTION.DESC);
+
+            expect(getOrder()).toEqual([]);
+        });
+    });
+
     describe('applyChanges', () => {
         it('orders the items by creation time once their sharing info arrives', () => {
             sortBy(SortField.creationTime, [{ field: SortField.creationTime, comparator: dateComparator }]);
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b'));
 
             useSharedByMeStore.getState().applyChanges([{ uid: 'b', updates: { creationTime: new Date(1000) } }]);
             useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { creationTime: new Date(2000) } }]);
@@ -64,8 +126,8 @@ describe('useSharedByMeStore sorting', () => {
                 [{ field: SortField.numberOfInitializedDownloads, comparator: numberComparator }],
                 SORT_DIRECTION.DESC
             );
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b'));
 
             useSharedByMeStore.getState().applyChanges([
                 {
@@ -88,8 +150,8 @@ describe('useSharedByMeStore sorting', () => {
         });
 
         it('orders the items by name after a rename', () => {
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a', { name: 'alpha' }));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b', { name: 'beta' }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a', { name: 'alpha' }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b', { name: 'beta' }));
 
             useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { name: 'zeta' } }]);
 
@@ -97,8 +159,8 @@ describe('useSharedByMeStore sorting', () => {
         });
 
         it('keeps the same sorted Set when the update changes no sorted value', () => {
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b'));
             const sortedItemUids = useSharedByMeStore.getState().sortedItemUids;
 
             useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { location: '/My files' } }]);
@@ -110,8 +172,8 @@ describe('useSharedByMeStore sorting', () => {
             // Same creation time: tied items stay in insertion order, not uid order.
             const creationTime = new Date(1000);
             sortBy(SortField.creationTime, [{ field: SortField.creationTime, comparator: dateComparator }]);
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b', { creationTime }));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a', { creationTime }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b', { creationTime }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a', { creationTime }));
             expect(getOrder()).toEqual(['b', 'a']);
 
             useSharedByMeStore.getState().applyChanges([{ uid: 'b', updates: { location: '/My files' } }]);
@@ -147,8 +209,8 @@ describe('useSharedByMeStore sorting', () => {
             );
             useSharedByMeStore.getState().clearAll();
 
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a', { name: 'alpha' }));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b', { name: 'beta' }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a', { name: 'alpha' }));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b', { name: 'beta' }));
 
             expect(useSharedByMeStore.getState().sortField).toBe(SortField.name);
             expect(useSharedByMeStore.getState().direction).toBe(SORT_DIRECTION.ASC);

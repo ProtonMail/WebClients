@@ -9,9 +9,9 @@ import { AlbumsPageTypes, usePhotoLayoutStore } from './layout.store';
 import { loadCurrentAlbum } from './loaders/loadAlbum';
 import { loadAllAlbums } from './loaders/loadAlbums';
 import { loadTimelinePhotos } from './loaders/loadPhotos';
+import { makePhotoItem } from './photos.testUtils';
 import { subscribeToPhotosEvents } from './subscribeToPhotosEvents';
 import { type AlbumItem, useAlbumsStore } from './useAlbums.store';
-import type { PhotoItem } from './usePhotos.store';
 import { usePhotosStore } from './usePhotos.store';
 
 vi.mock('@proton/drive/sdk', async () => ({
@@ -57,14 +57,6 @@ const album = (uid: string): CachedNode => ({ uid, type: NodeType.Album });
 
 // Declare all nodes that tests will ever need — mirrors the SDK in-memory cache
 const KNOWN_NODES = [photo('photo-1'), photo('photo-2'), album(ALBUM_UID), album(SHARED_ALBUM_UID)];
-
-const makePhotoItem = (uid: string, overrides?: Partial<PhotoItem>): PhotoItem => ({
-    nodeUid: uid,
-    captureTime: new Date(0),
-    tags: [],
-    relatedPhotoNodeUids: [],
-    ...overrides,
-});
 
 const resetStores = () => {
     usePhotosStore.setState({
