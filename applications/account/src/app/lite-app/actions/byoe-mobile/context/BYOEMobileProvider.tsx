@@ -1,10 +1,10 @@
 import { type PropsWithChildren, createContext, useContext, useEffect, useRef, useState } from 'react';
 
-import type { ConnectBYOEAddressFailure } from '@proton/activation/src/byoe/connectBYOEAddress.interface';
 import { useBYOEGating } from '@proton/activation/src/byoe/useBYOEGating';
 import { useOAuthRedirectFlow } from '@proton/activation/src/byoe/useOAuthRedirectFlow';
 import { getBYOEDisabledNotification, getGenericLimitReached } from '@proton/activation/src/constants';
-import type { BYOEAddressLimit } from '@proton/activation/src/helpers/byoeAddresses';
+import { type BYOEAddressLimit, getIsActiveBYOEAddress } from '@proton/activation/src/helpers/byoeAddresses';
+import { useBYOEAddresses } from '@proton/activation/src/hooks/useBYOEAddresses';
 import { EASY_SWITCH_FEATURES, EASY_SWITCH_SOURCES } from '@proton/activation/src/interface';
 import {
     getAccountImportBYOEStartedAt,
@@ -20,7 +20,7 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { resolveNativeRedirect } from '../persistedRedirect';
 import { getNativeUpsellUrl } from '../redirectToNative';
 import { useBYOEMobileTelemetry } from '../telemetry/useBYOEMobileTelemetry';
-import { type BYOEMobileStatus, REDIRECT_PATH } from './interface';
+import { type BYOEMobileConnectionError, type BYOEMobileStatus, REDIRECT_PATH } from './interface';
 import { type ClaimableFailure, useBYOEMobileConnection } from './useBYOEMobileConnection';
 
 interface BYOEMobileContextValue {
@@ -31,7 +31,7 @@ interface BYOEMobileContextValue {
     limitReached: BYOEAddressLimit | undefined;
     connectingEmail: string | undefined;
     /** Why the last attempt failed, until the user dismisses it. */
-    error: ConnectBYOEAddressFailure | null;
+    error: BYOEMobileConnectionError | null;
     dismissError: () => void;
     /** Starts the OAuth flow again with the choices of the previous attempt. */
     retry: () => void;
@@ -40,6 +40,7 @@ interface BYOEMobileContextValue {
     canStartOAuthFlow: () => boolean;
     /** Reconnects a disconnected address. Reconnecting counts as adding one, so the same checks apply. */
     reconnectAddress: (address: Address) => Promise<void>;
+    confirmReconnect: (addressID: string) => Promise<void>;
     startOAuthFlowIfAllowed: (importEmails: boolean) => void;
 }
 
@@ -72,6 +73,7 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
     const { createNotification } = useNotifications();
 
     const { isLoadingGating, checkGating } = useBYOEGating();
+    const { addresses } = useBYOEAddresses();
 
     const { callback, redirectUri, startOAuthFlow } = useOAuthRedirectFlow({
         features: [EASY_SWITCH_FEATURES.BYOE],
@@ -257,6 +259,14 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
         }
     };
 
+    const confirmReconnect = async (addressID: string) => {
+        dismissError();
+        const address = addresses.find(({ ID }) => ID === addressID);
+        if (address && !getIsActiveBYOEAddress(address)) {
+            await reconnectAddress(address);
+        }
+    };
+
     const retry = () => {
         dismissError();
         startOAuthFlowIfAllowed(getLastImportEmails());
@@ -268,6 +278,7 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
                 status,
                 canStartOAuthFlow,
                 reconnectAddress,
+                confirmReconnect,
                 connectingEmail,
                 error,
                 dismissError,

@@ -212,12 +212,16 @@ describe('useConnectBYOEAddress', () => {
         });
 
         it('should return already-added and not call the import API when the address already is a BYOE address', async () => {
-            mockFindUserAddress.mockReturnValue(buildAddress({ Email: mockToken.Account }));
+            const byoeAddress = buildAddress({ Email: mockToken.Account });
+            mockFindUserAddress.mockReturnValue(byoeAddress);
             mockGetIsBYOEAddress.mockReturnValue(true);
 
             const outcome = await connect();
 
-            expect(outcome).toEqual({ status: 'failure', reason: { type: 'already-added' } });
+            expect(outcome).toEqual({
+                status: 'failure',
+                reason: { type: 'already-added', addressID: byoeAddress.ID },
+            });
             expect(mockDispatch).not.toHaveBeenCalled();
             expect(mockApi).not.toHaveBeenCalled();
         });
@@ -545,6 +549,29 @@ describe('useConnectBYOEAddress', () => {
             expect(outcome).toEqual({ status: 'failure', reason: { type: 'token-failed' } });
             expect(mockApi).not.toHaveBeenCalled();
             expect(mockDispatch).not.toHaveBeenCalled();
+        });
+
+        it('should return unsupported-account when the API refuses a Google account that is not a gmail.com address', async () => {
+            mockEasySwitchDispatch.mockResolvedValue({
+                type: 'token/create/rejected',
+                meta: { requestStatus: 'rejected' },
+                payload: { Code: 2011, Error: 'Addresses from this email provider are not supported', httpStatus: 422 },
+            });
+
+            const outcome = await connectWithCode();
+
+            expect(outcome).toEqual({ status: 'failure', reason: { type: 'unsupported-account' } });
+            expect(mockApi).not.toHaveBeenCalled();
+        });
+
+        it('keeps the retryable result for NOT_ALLOWED outside OAuth domain validation', async () => {
+            mockEasySwitchDispatch.mockResolvedValue({
+                type: 'token/create/rejected',
+                meta: { requestStatus: 'rejected' },
+                payload: { Code: 2011, Error: 'Not allowed', httpStatus: 403 },
+            });
+
+            expect(await connectWithCode()).toEqual({ status: 'failure', reason: { type: 'token-failed' } });
         });
 
         it('should return token-failed when the rejection has no payload', async () => {

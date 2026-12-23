@@ -11,6 +11,7 @@ import { useConnectBYOEAddress } from '@proton/activation/src/byoe/useConnectBYO
 import type { OAuthCallbackResult, OAuthRedirectState } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import { useReconnectBYOEAddress } from '@proton/activation/src/byoe/useReconnectBYOEAddress';
 import { getBYOEDisabledNotification } from '@proton/activation/src/constants';
+import { getIsActiveBYOEAddress } from '@proton/activation/src/helpers/byoeAddresses';
 import { useBYOEAddresses } from '@proton/activation/src/hooks/useBYOEAddresses';
 import { EASY_SWITCH_SOURCES } from '@proton/activation/src/interface';
 import { trackAccountImportBYOEError } from '@proton/activation/src/telemetry/accountImportFlow';
@@ -20,7 +21,7 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 
 import { getNativeSuccessUrl } from '../redirectToNative';
 import { useBYOEMobileTelemetry } from '../telemetry/useBYOEMobileTelemetry';
-import type { BYOEMobileStatus } from './interface';
+import type { BYOEMobileConnectionError, BYOEMobileStatus } from './interface';
 
 export type ClaimableFailure = Extract<ConnectBYOEAddressFailure, { type: 'claimable-address' }>;
 
@@ -51,14 +52,23 @@ export const useBYOEMobileConnection = ({ redirectUri, defaultImportEmails, setS
     const oauthStateRef = useRef<OAuthRedirectState | undefined>(undefined);
 
     const [connectingEmail, setConnectingEmail] = useState<string | undefined>();
-    const [error, setError] = useState<ConnectBYOEAddressFailure | null>(null);
+    const [error, setError] = useState<BYOEMobileConnectionError | null>(null);
 
     /** Returns true when the user is being handed back to the native app. */
     const handleResult = (result: ConnectBYOEAddressResult): boolean => {
         if (result.status === 'failure') {
-            setError(result.reason);
-            if (result.reason.type !== 'claimable-address') {
-                trackConnectFailed(result.reason.type);
+            const { reason } = result;
+            if (reason.type === 'already-added') {
+                const address = addresses.find(({ ID }) => ID === reason.addressID);
+                if (address && !getIsActiveBYOEAddress(address)) {
+                    setError({ type: 'previously-connected', addressID: address.ID });
+                    return false;
+                }
+            }
+
+            setError(reason);
+            if (reason.type !== 'claimable-address') {
+                trackConnectFailed(reason.type === 'unsupported-account' ? 'token-failed' : reason.type);
             }
             return false;
         }

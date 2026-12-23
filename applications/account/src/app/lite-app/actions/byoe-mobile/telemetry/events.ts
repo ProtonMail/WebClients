@@ -17,7 +17,11 @@ export type DaysSinceAccountCreation = (typeof DAYS_SINCE_ACCOUNT_CREATION)[numb
 const AUDIENCES = ['b2c', 'free'] as const;
 export type BYOEMobileAudience = (typeof AUDIENCES)[number];
 
-export type BYOEMobileConnectErrorType = Exclude<ConnectBYOEAddressFailure['type'], 'claimable-address'>;
+// `unsupported-account` is reported as `token-failed`, the step that failed, until the events know this type
+export type BYOEMobileConnectErrorType = Exclude<
+    ConnectBYOEAddressFailure['type'],
+    'claimable-address' | 'unsupported-account'
+>;
 
 // A type is erased at runtime, so the list is built from a record keyed by the failure types: adding or removing
 // a failure type fails the compilation until this record is updated.

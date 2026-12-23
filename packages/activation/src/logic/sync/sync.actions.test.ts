@@ -39,7 +39,7 @@ describe('createTokenItem', () => {
 
     describe('when the api fails', () => {
         beforeEach(() => {
-            mockApi.mockRejectedValue({ data: { Code: 2000, Error: 'Invalid code' } });
+            mockApi.mockRejectedValue({ status: 422, data: { Code: 2000, Error: 'Invalid code' } });
         });
 
         it('should show the error notification', async () => {
@@ -53,7 +53,8 @@ describe('createTokenItem', () => {
             const result = await run({ silent: true });
 
             expect(result.type).toBe('token/create/rejected');
-            expect(result.payload).toEqual({ Code: 2000, Error: 'Invalid code' });
+            expect(result.payload).toEqual({ Code: 2000, Error: 'Invalid code', httpStatus: 422 });
+            expect(mockApi).toHaveBeenCalledWith(expect.objectContaining({ silence: true }));
             expect(mockCreateNotification).not.toHaveBeenCalled();
         });
     });

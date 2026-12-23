@@ -5,6 +5,7 @@ import type { ReconnectBYOEAddressResult } from '@proton/activation/src/byoe/rec
 import type { OAuthCallbackResult } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import type { ImportToken } from '@proton/activation/src/interface';
 import { trackAccountImportBYOEError } from '@proton/activation/src/telemetry/accountImportFlow';
+import { ADDRESS_FLAGS, ADDRESS_STATUS } from '@proton/shared/lib/constants';
 
 import { useBYOEMobileConnection } from './useBYOEMobileConnection';
 
@@ -44,9 +45,19 @@ vi.mock('@proton/activation/src/byoe/useReconnectBYOEAddress', () => ({
     }),
 }));
 
-const disconnectedAddress = buildAddress({ ID: 'address-id', Email: 'Jane@gmail.com' });
+const disconnectedAddress = buildAddress({
+    ID: 'address-id',
+    Email: 'Jane@gmail.com',
+    Status: ADDRESS_STATUS.STATUS_ENABLED,
+    Flags: ADDRESS_FLAGS.BYOE | ADDRESS_FLAGS.FLAG_DISABLE_E2EE | ADDRESS_FLAGS.FLAG_DISABLE_EXPECTED_SIGNED,
+});
+const connectedAddress = buildAddress({
+    ID: 'active-id',
+    Status: ADDRESS_STATUS.STATUS_ENABLED,
+    Flags: ADDRESS_FLAGS.BYOE,
+});
 vi.mock('@proton/activation/src/hooks/useBYOEAddresses', () => ({
-    useBYOEAddresses: () => ({ addresses: [disconnectedAddress], loading: false }),
+    useBYOEAddresses: () => ({ addresses: [disconnectedAddress, connectedAddress], loading: false }),
 }));
 
 vi.mock('@proton/activation/src/telemetry/accountImportFlow', () => ({ trackAccountImportBYOEError: vi.fn() }));
@@ -195,6 +206,31 @@ describe('useBYOEMobileConnection reconnection', () => {
             expect(mockTrackConnectSucceeded).toHaveBeenCalledTimes(1);
         });
 
+        it('asks before reconnecting a previously connected address', async () => {
+            mockConnectBYOEAddressWithCode.mockResolvedValue({
+                status: 'failure',
+                reason: { type: 'already-added', addressID: disconnectedAddress.ID },
+            });
+            const { result } = setup();
+
+            await act(() => result.current.handleOAuthCallback(getReconnectCallback('code', 'unknown-id')));
+
+            expect(result.current.error).toEqual({ type: 'previously-connected', addressID: disconnectedAddress.ID });
+            expect(mockGetExistingToken).not.toHaveBeenCalled();
+            expect(mockReconnectWithToken).not.toHaveBeenCalled();
+            expect(mockTrackConnectFailed).not.toHaveBeenCalled();
+        });
+
+        it('keeps the already connected response for an active address', async () => {
+            const reason = { type: 'already-added', addressID: connectedAddress.ID };
+            mockConnectBYOEAddressWithCode.mockResolvedValue({ status: 'failure', reason });
+            const { result } = setup();
+
+            await act(() => result.current.handleOAuthCallback(getReconnectCallback('code', 'unknown-id')));
+
+            expect(result.current.error).toEqual(reason);
+        });
+
         it('does not track a success when the connection fails', async () => {
             mockConnectBYOEAddressWithCode.mockResolvedValue({ status: 'failure', reason: { type: 'unknown' } });
             const { result } = setup();
@@ -315,6 +351,28 @@ describe('useBYOEMobileConnection reconnection', () => {
 
             expect(mockReplaceUrl).not.toHaveBeenCalled();
             expect(result.current.error).toEqual({ type: 'unknown' });
+            expect(setStatus).toHaveBeenLastCalledWith('idle');
+        });
+    });
+
+    describe('account that is not a gmail.com address', () => {
+        it('shows the dedicated prompt and reports the step that failed', async () => {
+            mockConnectBYOEAddressWithCode.mockResolvedValue({
+                status: 'failure',
+                reason: { type: 'unsupported-account' },
+            });
+            const { result, setStatus } = setup();
+
+            await act(() =>
+                result.current.handleOAuthCallback({
+                    type: 'code',
+                    code: 'google-code',
+                    state: { uid: 'uid', importEmails: true },
+                })
+            );
+
+            expect(result.current.error).toEqual({ type: 'unsupported-account' });
+            expect(mockTrackConnectFailed).toHaveBeenCalledWith('token-failed');
             expect(setStatus).toHaveBeenLastCalledWith('idle');
         });
     });
