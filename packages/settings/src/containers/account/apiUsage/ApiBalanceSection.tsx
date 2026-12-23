@@ -8,7 +8,6 @@ import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { getBalanceEstimate, getSpendingLimitSummary } from '@proton/lumo-usage/apiKeysHelpers';
 import { formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import { getAverageDailySpend, getPeriodDates } from '@proton/lumo-usage/apiUsage';
@@ -52,20 +51,14 @@ const ApiBalanceSection = ({ summary }: { summary: ReturnType<typeof useApiUsage
     const [settingsModalProps, setSettingsModalOpen, renderSettingsModal] = useModalState();
 
     if (isMemberLoading) {
-        return (
-            <SettingsSectionWide>
-                <p className="m-0 color-weak">{c('Info').t`Loading balance…`}</p>
-            </SettingsSectionWide>
-        );
+        return <p className="m-0 color-weak">{c('Info').t`Loading balance…`}</p>;
     }
 
     if (!isPayer) {
         return (
-            <SettingsSectionWide>
-                <p className="m-0 color-weak">
-                    {c('Info').t`Only the person who pays for the subscription can see the API balance.`}
-                </p>
-            </SettingsSectionWide>
+            <p className="m-0 color-weak">
+                {c('Info').t`Only the person who pays for the subscription can see the API balance.`}
+            </p>
         );
     }
 
@@ -86,7 +79,7 @@ const ApiBalanceSection = ({ summary }: { summary: ReturnType<typeof useApiUsage
     const autoTopUpReasonMessage = getAutoTopUpReasonMessage(autoTopUpReason);
 
     return (
-        <SettingsSectionWide>
+        <>
             <div className="flex flex-wrap items-start justify-space-between gap-4 mb-4">
                 <div className="flex flex-column gap-1">
                     <span className="text-sm color-weak">{c('collider_2025: Label').t`Remaining balance`}</span>
@@ -178,7 +171,7 @@ const ApiBalanceSection = ({ summary }: { summary: ReturnType<typeof useApiUsage
                     {...creditsModalProps}
                 />
             )}
-        </SettingsSectionWide>
+        </>
     );
 };
 

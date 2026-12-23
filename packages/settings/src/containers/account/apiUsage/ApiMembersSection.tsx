@@ -8,6 +8,8 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Input } from '@proton/atoms/Input/Input';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
@@ -15,8 +17,6 @@ import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
-import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { getUsersPageAvailability } from '@proton/console/organization/getUsersPageAvailability';
 import useLoading from '@proton/hooks/useLoading';
 import {
@@ -159,42 +159,54 @@ const ApiMembersSection = ({ app, summary }: { app: ApiUsageApp; summary: Return
     };
 
     return (
-        <SettingsSectionWide>
-            <SettingsParagraph>
-                {showsCharacters
-                    ? c('Info')
-                          .t`Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.`
-                    : c('Info').t`Tokens and credits used by each member in the last 30 days, and who can use the API.`}
-            </SettingsParagraph>
-            <div className="flex flex-wrap items-center gap-4 mb-4">
-                <label className="flex flex-nowrap items-center gap-2" htmlFor="api-access-everyone" title={accessHint}>
-                    <AccessToggle
-                        id="api-access-everyone"
-                        checked={isOnForEveryone}
-                        disabled={accessHint !== undefined || Object.keys(enabledByMemberId).length === 0}
-                        hint={accessHint}
-                        label={c('collider_2025: Action').t`Toggle API access for everyone`}
-                        onChange={memberAccess.setApiAccessForEveryone}
-                    />
-                    <span>{c('collider_2025: Label').t`API access for everyone`}</span>
-                </label>
-                <Input
-                    type="search"
-                    value={search}
-                    onValue={setSearch}
-                    placeholder={c('collider_2025: Placeholder').t`Search members`}
-                    aria-label={c('collider_2025: Label').t`Search members`}
-                    className="flex-1 max-w-custom"
-                    style={{ '--max-w-custom': '20em' }}
-                />
-                {canOpenUsersPage && (
-                    <ButtonLike as={SettingsLink} path="/users-addresses" shape="outline">
-                        {c('collider_2025: Action').t`Add user`}
-                    </ButtonLike>
-                )}
-            </div>
-            {getList()}
-        </SettingsSectionWide>
+        <>
+            <DashboardGridSectionHeader
+                title={c('Title').t`Members`}
+                subtitle={
+                    showsCharacters
+                        ? c('Info')
+                              .t`Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.`
+                        : c('Info')
+                              .t`Tokens and credits used by each member in the last 30 days, and who can use the API.`
+                }
+            />
+            <DashboardCard>
+                <DashboardCardContent>
+                    <div className="flex flex-wrap items-center gap-4 mb-4">
+                        <label
+                            className="flex flex-nowrap items-center gap-2"
+                            htmlFor="api-access-everyone"
+                            title={accessHint}
+                        >
+                            <AccessToggle
+                                id="api-access-everyone"
+                                checked={isOnForEveryone}
+                                disabled={accessHint !== undefined || Object.keys(enabledByMemberId).length === 0}
+                                hint={accessHint}
+                                label={c('collider_2025: Action').t`Toggle API access for everyone`}
+                                onChange={memberAccess.setApiAccessForEveryone}
+                            />
+                            <span>{c('collider_2025: Label').t`API access for everyone`}</span>
+                        </label>
+                        <Input
+                            type="search"
+                            value={search}
+                            onValue={setSearch}
+                            placeholder={c('collider_2025: Placeholder').t`Search members`}
+                            aria-label={c('collider_2025: Label').t`Search members`}
+                            className="flex-1 max-w-custom"
+                            style={{ '--max-w-custom': '20em' }}
+                        />
+                        {canOpenUsersPage && (
+                            <ButtonLike as={SettingsLink} path="/users-addresses" shape="outline">
+                                {c('collider_2025: Action').t`Add user`}
+                            </ButtonLike>
+                        )}
+                    </div>
+                    {getList()}
+                </DashboardCardContent>
+            </DashboardCard>
+        </>
     );
 };
 

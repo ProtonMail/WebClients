@@ -3,8 +3,6 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { ApiTokenUsageChart } from '@proton/lumo-usage/ApiTokenUsageChart';
 import {
     type UsagePeriod,
@@ -48,7 +46,8 @@ const Metric = ({ label, value }: { label: string; value: string }) => (
     </div>
 );
 
-const getIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
+/** The page's description: whose calls to which API the page shows */
+export const getApiUsageIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
     if (app === APPS.PROTONTRANSLATE) {
         return isOrganizationAdmin
             ? c('Info')
@@ -63,17 +62,9 @@ const getIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
 
 /**
  * Usage of one product's API: Lumo's or Translate's, which are recorded and billed together and picked apart here.
- * An organization's admins see the whole organization's usage, everyone else their own.
+ * An organization's admins see the whole organization's usage, everyone else their own: the page's description says which.
  */
-const ApiUsageSection = ({
-    app,
-    summary,
-    isOrganizationAdmin,
-}: {
-    app: ApiUsageApp;
-    summary: ReturnType<typeof useApiUsageSummary>;
-    isOrganizationAdmin: boolean;
-}) => {
+const ApiUsageSection = ({ app, summary }: { app: ApiUsageApp; summary: ReturnType<typeof useApiUsageSummary> }) => {
     const { dates, rows, isLoading, error } = summary;
     const showsCharacters = getShowsCharacters(app);
     const [period, setPeriod] = useState<UsagePeriod>('last-30-days');
@@ -142,8 +133,7 @@ const ApiUsageSection = ({
     };
 
     return (
-        <SettingsSectionWide>
-            <SettingsParagraph>{getIntro(app, isOrganizationAdmin)}</SettingsParagraph>
+        <>
             {app === APPS.PROTONTRANSLATE && <TranslatePricingCard />}
             <fieldset className="m-0 p-0 border-none flex flex-wrap gap-2 mb-6">
                 <legend className="sr-only">{c('Label').t`Period`}</legend>
@@ -161,7 +151,7 @@ const ApiUsageSection = ({
                 ))}
             </fieldset>
             {getContent()}
-        </SettingsSectionWide>
+        </>
     );
 };
 
