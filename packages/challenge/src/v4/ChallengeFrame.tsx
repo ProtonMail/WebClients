@@ -4,7 +4,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import clsx from '@proton/utils/clsx';
 
 import { createChallengeLogger } from '../shared/createChallengeLogger';
-import { getStyleSrcUrls, getStyleSrcsData, handleEvent } from './challengeHelper';
+import { getColorSchemeStyle, getStyleSrcUrls, getStyleSrcsData, handleEvent } from './challengeHelper';
 import type { ChallengeLog, ChallengeRef, ChallengeResult } from './interface';
 
 const ERROR_TIMEOUT_MS = 15000;
@@ -209,6 +209,7 @@ const ChallengeFrame = ({
                         }, errorTimeout);
 
                         const themeNodeData = empty ? '' : getThemeData?.();
+                        const colorSchemeStyle = empty ? '' : getColorSchemeStyle();
 
                         setStage('load');
 
@@ -218,7 +219,7 @@ const ChallengeFrame = ({
                                 payload: {
                                     // Icons render inline in the forwarded html, but the frame still reads this field.
                                     iconsRoot: '',
-                                    stylesRoot: `${styles}\n${themeNodeData || ''}`,
+                                    stylesRoot: `${styles}\n${themeNodeData || ''}\n${colorSchemeStyle}`,
                                     hasSizeObserver,
                                     bodyClassName,
                                 },
