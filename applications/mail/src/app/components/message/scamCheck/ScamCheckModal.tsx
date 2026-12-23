@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
@@ -31,7 +30,6 @@ interface Props extends ModalProps {
 
 const ScamCheckModal = ({ message, onReportPhishing, onClose, ...rest }: Props) => {
     const api = useApi();
-    const [contactEmails = [], contactsLoading] = useContactEmails();
     const [screen, setScreen] = useState(ScamCheckScreen.INTRO);
     const [result, setResult] = useState<ScamCheckResult>();
     const [failure, setFailure] = useState(ScamCheckFailure.GENERAL);
@@ -55,7 +53,7 @@ const ScamCheckModal = ({ message, onReportPhishing, onClose, ...rest }: Props) 
         setScreen(ScamCheckScreen.CHECKING);
 
         try {
-            const input = buildScamCheckInput(message, contactEmails, readVisibleText(message));
+            const input = buildScamCheckInput(message, readVisibleText(message));
             setResult(await runScamCheck(api, input, controller.signal));
             setScreen(ScamCheckScreen.RESULTS);
         } catch (error) {
@@ -117,12 +115,7 @@ const ScamCheckModal = ({ message, onReportPhishing, onClose, ...rest }: Props) 
                     footer={
                         <>
                             {closeButton}
-                            <Button
-                                color="norm"
-                                disabled={contactsLoading}
-                                onClick={handleCheck}
-                                data-testid="scam-check:retry"
-                            >
+                            <Button color="norm" onClick={handleCheck} data-testid="scam-check:retry">
                                 {c('Action').t`Try again`}
                             </Button>
                         </>
@@ -139,12 +132,7 @@ const ScamCheckModal = ({ message, onReportPhishing, onClose, ...rest }: Props) 
                 footer={
                     <>
                         {closeButton}
-                        <Button
-                            color="norm"
-                            disabled={contactsLoading}
-                            onClick={handleCheck}
-                            data-testid="scam-check:start"
-                        >
+                        <Button color="norm" onClick={handleCheck} data-testid="scam-check:start">
                             {c('Action').t`Check email`}
                         </Button>
                     </>

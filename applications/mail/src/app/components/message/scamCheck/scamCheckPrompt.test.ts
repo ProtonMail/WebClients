@@ -18,12 +18,9 @@ const INPUT: ScamCheckInput = {
     dmarcFailed: true,
     autoFlaggedPhishing: false,
     suspicious: false,
-    senderInContacts: false,
-    senderNameMatchesOtherContact: true,
     links: [{ text: 'LINK TEXT', href: 'https://link-href.example/' }],
     attachments: [{ name: 'ATTACHMENT NAME.html', mimeType: 'text/html' }],
     body: 'BODY TEXT',
-    concealedTextRemoved: false,
 };
 
 const EMAIL_TEXT = [
@@ -37,7 +34,7 @@ const EMAIL_TEXT = [
     INPUT.body,
 ];
 
-const NO_PROTON_SIGNS: ScamCheckInput = { ...INPUT, dmarcFailed: false, senderNameMatchesOtherContact: false };
+const NO_PROTON_SIGNS: ScamCheckInput = { ...INPUT, dmarcFailed: false };
 
 const protonChecks = (input: ScamCheckInput): string => {
     const [, user] = buildScamCheckTurns(input);
@@ -129,11 +126,8 @@ describe('buildScamCheckTurns', () => {
 
     it.each([
         ['dmarcFailed', 'DMARC'],
-        ['senderNameMatchesOtherContact', 'matches a contact at another address'],
         ['autoFlaggedPhishing', 'flagged it as phishing'],
         ['suspicious', 'suspicious'],
-        ['senderInContacts', "user's contacts"],
-        ['concealedTextRemoved', 'Hidden text'],
     ])('reports %s as yes on its own Proton check only', (field, label) => {
         const checks = protonChecks({ ...NO_PROTON_SIGNS, [field]: true });
 

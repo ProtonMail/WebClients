@@ -1,6 +1,6 @@
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
-import { canonicalizeEmail } from '@proton/shared/lib/helpers/email';
-import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
+import { canonicalizeEmail, getEmailParts } from '@proton/shared/lib/helpers/email';
+import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import {
     getAttachments,
     isAutoFlaggedPhishing,
@@ -17,58 +17,51 @@ export const MAX_SCAM_CHECK_LINKS = 30;
 export const MAX_SCAM_CHECK_LINK_TEXT_CHARS = 200;
 export const MAX_SCAM_CHECK_LINK_HREF_CHARS = 300;
 
-const normalizeName = (name: string): string => {
-    return name.trim().toLowerCase();
+const SIMPLELOGIN_REVERSE_ALIAS_DOMAIN = 'simplelogin.co';
+const SIMPLELOGIN_DISPLAY_NAME_ADDRESS = / - (\S+) at (\S+)$/;
+const SIMPLELOGIN_RANDOM_SUFFIX = /^[a-z0-9]+$/;
+
+/** SimpleLogin writes `a.b@c.d` as the local part `a_b_at_c_d_<random suffix>` of its reverse alias. */
+const reverseAliasEncodes = (aliasLocalPart: string, address: string): boolean => {
+    const prefix = `${address.toLowerCase().replace('@', '_at_').replaceAll('.', '_')}_`;
+    return aliasLocalPart.startsWith(prefix) && SIMPLELOGIN_RANDOM_SUFFIX.test(aliasLocalPart.slice(prefix.length));
 };
 
-const senderNameMatchesOtherContact = (
-    senderName: string,
-    senderContactIDs: Set<string>,
-    contactEmails: ContactEmail[]
-): boolean => {
-    const name = normalizeName(senderName);
-    if (!name) {
-        return false;
+/**
+ * A reverse alias is decoded only when the alias itself encodes the address, so a forged display name cannot hide
+ * where replies go.
+ */
+const getDifferingReplyTo = (replyTo: Recipient, senderAddress: string): string | undefined => {
+    const [localPart, domain] = getEmailParts(replyTo.Address);
+    if (domain.toLowerCase() !== SIMPLELOGIN_REVERSE_ALIAS_DOMAIN) {
+        return canonicalizeEmail(replyTo.Address) === canonicalizeEmail(senderAddress) ? undefined : replyTo.Address;
     }
-    return contactEmails.some((contactEmail) => {
-        return normalizeName(contactEmail.Name) === name && !senderContactIDs.has(contactEmail.ContactID);
-    });
+
+    const aliasLocalPart = localPart.toLowerCase();
+    if (reverseAliasEncodes(aliasLocalPart, senderAddress)) {
+        return undefined;
+    }
+
+    const match = SIMPLELOGIN_DISPLAY_NAME_ADDRESS.exec(replyTo.Name ?? '');
+    const displayedAddress = match ? `${match[1]}@${match[2]}` : '';
+    return displayedAddress && reverseAliasEncodes(aliasLocalPart, displayedAddress)
+        ? displayedAddress
+        : replyTo.Address;
 };
 
-export const buildScamCheckInput = (
-    message: MessageState,
-    contactEmails: ContactEmail[],
-    visible: VisibleText
-): ScamCheckInput => {
+export const buildScamCheckInput = (message: MessageState, visible: VisibleText): ScamCheckInput => {
     const senderAddress = message.data?.Sender?.Address ?? '';
-    const senderName = message.data?.Sender?.Name ?? '';
-    const canonicalSender = canonicalizeEmail(senderAddress);
-    const senderContactIDs = new Set(
-        contactEmails
-            .filter(({ Email }) => {
-                return canonicalizeEmail(Email) === canonicalSender;
-            })
-            .map(({ ContactID }) => {
-                return ContactID;
-            })
-    );
 
     return {
         senderAddress,
-        senderName,
+        senderName: message.data?.Sender?.Name ?? '',
         subject: message.data?.Subject ?? '',
-        differingReplyTos: (message.data?.ReplyTos ?? [])
-            .map(({ Address }) => {
-                return Address;
-            })
-            .filter((address) => {
-                return canonicalizeEmail(address) !== canonicalSender;
-            }),
+        differingReplyTos: (message.data?.ReplyTos ?? []).flatMap((replyTo) => {
+            return getDifferingReplyTo(replyTo, senderAddress) ?? [];
+        }),
         dmarcFailed: isDMARCValidationFailure(message.data),
         autoFlaggedPhishing: isAutoFlaggedPhishing(message.data),
         suspicious: isSuspicious(message.data),
-        senderInContacts: senderContactIDs.size > 0,
-        senderNameMatchesOtherContact: senderNameMatchesOtherContact(senderName, senderContactIDs, contactEmails),
         links: uniqueBy(visible.links, ({ text, href }) => {
             return `${text}\n${href}`;
         })
@@ -83,6 +76,5 @@ export const buildScamCheckInput = (
             return { name: Name ?? '', mimeType: MIMEType ?? '' };
         }),
         body: truncateBody(visible.text),
-        concealedTextRemoved: visible.concealedTextRemoved,
     };
 };
