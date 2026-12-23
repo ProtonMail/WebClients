@@ -8,7 +8,7 @@ import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import Info from '@proton/components/components/link/Info';
 import PermissionBanner from '@proton/components/components/orgPermissions/PermissionBanner';
 import '@proton/shared/lib/api/passwordPolicies';

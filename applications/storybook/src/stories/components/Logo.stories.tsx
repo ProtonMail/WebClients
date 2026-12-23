@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import CalendarLogo from '@proton/components/components/logo/CalendarLogo';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import type { LogoProps } from '@proton/components/components/logo/Logo';

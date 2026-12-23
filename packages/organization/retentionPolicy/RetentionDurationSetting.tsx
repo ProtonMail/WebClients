@@ -3,7 +3,7 @@ import type { SetStateAction } from 'react';
 import type { FormikErrors } from 'formik';
 import { c, msgid } from 'ttag';
 
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { RetentionRuleAction, RetentionRuleProduct } from '@proton/shared/lib/interfaces/RetentionRule';
 

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { useLocalStateSync } from '@proton/components/hooks/useLocalStateSync';
 import { useFlag } from '@proton/unleash/useFlag';
 

@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Input } from '@proton/atoms/Input/Input';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import clsx from '@proton/utils/clsx';
 
 import type { OnboardingSurveyAnswers } from '../../../api/onboardingSurvey';

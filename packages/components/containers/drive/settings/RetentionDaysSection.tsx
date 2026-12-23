@@ -6,9 +6,9 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 
-import Radio from '../../../components/input/Radio';
 import { useRevisionRetentionDays } from '../../../hooks/drive/useRevisionRetentionDays';
 import { useDeleteVersionHistoryPrompt } from './DeleteVersionHistoryPrompt';
 import { BusinessUpgradeBanner } from './banner/BusinessUpgradeBanner';

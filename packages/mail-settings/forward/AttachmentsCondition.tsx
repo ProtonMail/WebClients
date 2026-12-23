@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { ConditionComparator } from '@proton/sieve/filterModel';
 
 import type { Condition } from '../filters/interfaces';

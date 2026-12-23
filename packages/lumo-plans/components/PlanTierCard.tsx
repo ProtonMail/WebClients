@@ -7,7 +7,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { CYCLE } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 

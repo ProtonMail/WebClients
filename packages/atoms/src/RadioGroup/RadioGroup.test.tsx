@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 
 import noop from '@proton/utils/noop';
 
-import RadioGroup from './RadioGroup';
+import { RadioGroup } from './RadioGroup';
 
 describe('<RadioGroup />', () => {
     it('should be able to render multiple radio groups', () => {

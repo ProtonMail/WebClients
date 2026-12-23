@@ -1,6 +1,6 @@
 import React from 'react';
 
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 

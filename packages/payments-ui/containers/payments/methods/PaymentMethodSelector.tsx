@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { Radio } from '@proton/atoms/Radio/Radio';
 import type { DropdownSize } from '@proton/components/components/dropdown/utils';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import Radio from '@proton/components/components/input/Radio';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { IconComponent } from '@proton/icons/component';

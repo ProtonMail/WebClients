@@ -10,7 +10,7 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { IcUser } from '@proton/icons/icons/IcUser';
