@@ -1914,6 +1914,9 @@
       ],
       "Start free trial": [
         "Inizia la prova gratuita"
+      ],
+      "Check email": [
+        "Controlla email"
       ]
     },
     "action": {
@@ -18376,6 +18379,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "Il tuo periodo di prova ${ mailPlusName } è attivo!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Controllo di sicurezza di ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -19234,6 +19240,95 @@
       ],
       "Name must not contain slashes (/)": [
         "Il nome non deve contenere barre (/)"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Avvisi di ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Nomi degli allegati"
+      ],
+      "Be careful": [
+        "Fai attenzione"
+      ],
+      "Be careful with this email": [
+        "Fai attenzione a quest'email"
+      ],
+      "Busy": [
+        "Occupato"
+      ],
+      "Busy right now": [
+        "Sono occupato in questo momento"
+      ],
+      "Checking this email": [
+        "Sto verificando quest'email"
+      ],
+      "Checks": [
+        "Controlli"
+      ],
+      "Couldn't check": [
+        "Impossibile controllare"
+      ],
+      "Couldn't check this email": [
+        "Impossibile controllare quest'email"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Potrebbe essere un errore. Se non viene trovato nulla, l'email potrebbe comunque non essere sicura."
+      ],
+      "Likely phishing": [
+        "Probabilmente si tratta di un tentativo di phishing"
+      ],
+      "Likely scam": [
+        "Probabilmente si tratta di una truffa"
+      ],
+      "No clear signs": [
+        "Nessun segnale chiaro"
+      ],
+      "No clear signs of a scam": [
+        "Nessun segno evidente di truffa"
+      ],
+      "Not sure": [
+        "Non sicura"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Non sei sicuro di quest'email? Lascia che ${ LUMO_SHORT_APP_NAME } dia un'occhiata."
+      ],
+      "Not sure about this one": [
+        "Non sono sicuro di questa"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Richieste di denaro, password o azioni rapide"
+      ],
+      "Sent encrypted.": [
+        "Inviata in forma crittografata."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Si è verificato un errore. Riprova tra un attimo."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Questo controllo può essere errato. Non considerarlo mai come una prova che un'email sia sicura."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Quest'email contiene istruzioni nascoste destinate a strumenti IA. Si tratta di un comune tentativo di phishing."
+      ],
+      "This looks like a scam": [
+        "Sembra una truffa"
+      ],
+      "This looks like phishing": [
+        "Sembra un tentativo di pishing"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Quest'operazione richiede solitamente alcuni secondi. Chiudendo questa finestra, il controllo verrà interrotto."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Troppi controlli in corso oppure hai raggiunto il limite per ora. Riprova più tardi."
+      ],
+      "Where the links go": [
+        "Dove finiscono i link"
+      ],
+      "Who sent it": [
+        "Chi l'ha inviata"
       ]
     }
   }

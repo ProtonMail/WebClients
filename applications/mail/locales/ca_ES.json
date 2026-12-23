@@ -1914,6 +1914,12 @@
       ],
       "Start free trial": [
         "Inicia el període de prova gratuït"
+      ],
+      "Check email": [
+        "Comprova el correu electrònic"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Desa-ho tot a ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -2913,6 +2919,9 @@
       ],
       "Zero-access encryption": [
         "Xifratge d'accés zero"
+      ],
+      "More daily chats": [
+        "Més xats diaris"
       ]
     },
     "collider_2025: Info": {
@@ -2930,6 +2939,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ]
     },
     "color": {
@@ -4583,7 +4595,7 @@
         "Torneu al pla gratuït, tret que milloreu el pla"
       ],
       "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
-        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuït.",
         "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
       ],
       "Full ${ mailPlusName } access": [
@@ -5937,6 +5949,12 @@
       ],
       "We couldn't verify your card. Check the details or try another card.": [
         "No hem pogut verificar la vostra targeta. Reviseu les dades o proveu amb una altra targeta."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquests adjunts. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquests adjunts. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per a obtenir més emmagatzematge."
       ]
     },
     "error": {
@@ -10452,6 +10470,15 @@
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
         "La vostra bústia de Gmail: ${ mailboxSize }"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Voleu desar aquests fitxers adjunts igualment?"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
       ]
     },
     "info": {
@@ -11890,6 +11917,12 @@
       ],
       "Unlocks free trial": [
         "Desbloqueja la prova gratuïta"
+      ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12538,6 +12571,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ]
     },
     "Message": {
@@ -16962,6 +16998,10 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "S'ha desat «${ shownFileName }» de manera segura a ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "S'ha desat ${ savedFileCount } fitxer de manera segura a ${ DRIVE_APP_NAME }",
+        "S'han desat ${ savedFileCount } fitxers de manera segura a ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18376,6 +18416,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "La prova de ${ mailPlusName } és activa!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Comprovació de seguretat de ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -18872,6 +18915,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "La verificació de les signatures d'aquests fitxers adjunts ha fallat. Encara els podeu desar a ${ DRIVE_APP_NAME }, però potser s'han manipulat."
       ]
     },
     "WeekDay": {
@@ -19234,6 +19280,100 @@
       ],
       "Name must not contain slashes (/)": [
         "El nom no pot contenir barres (/)"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "Obre ${ DRIVE_SHORT_APP_NAME }"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Advertències de ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Noms dels adjunts"
+      ],
+      "Be careful": [
+        "Aneu amb compte"
+      ],
+      "Be careful with this email": [
+        "Aneu amb compte amb aquest correu electrònic"
+      ],
+      "Busy": [
+        "Ocupat"
+      ],
+      "Busy right now": [
+        "Ocupat ara mateix"
+      ],
+      "Checking this email": [
+        "S'està comprovant aquest correu electrònic"
+      ],
+      "Checks": [
+        "Comprovacions"
+      ],
+      "Couldn't check": [
+        "No s'ha pogut comprovar"
+      ],
+      "Couldn't check this email": [
+        "No s'ha pogut comprovar aquest correu electrònic"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Pot fallar. Si no es troba res, el correu electrònic pot continuar sent insegur."
+      ],
+      "Likely phishing": [
+        "Probable pesca"
+      ],
+      "Likely scam": [
+        "Probable estafa"
+      ],
+      "No clear signs": [
+        "No s'hi veuen senyals clars"
+      ],
+      "No clear signs of a scam": [
+        "No s'hi veuen senyals clars d'estafa"
+      ],
+      "Not sure": [
+        "No n'estic segur"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "No n'esteu segur? Deixeu que ${ LUMO_SHORT_APP_NAME } hi doni una ullada."
+      ],
+      "Not sure about this one": [
+        "No n'esteu segur d'aquest"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Sol·licituds de diners, contrasenyes o accions ràpides"
+      ],
+      "Sent encrypted.": [
+        "Enviat xifrat."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "S'ha produït un error. Torneu-ho a provar d'aquí a un moment."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Aquesta comprovació pot fallar. No la prengueu mai com a prova que un correu electrònic és segur."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Aquest correu electrònic conté instruccions ocultes adreçades a eines d'IA. És un truc de pesca habitual."
+      ],
+      "This looks like a scam": [
+        "Sembla una estafa"
+      ],
+      "This looks like phishing": [
+        "Sembla pesca"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Això sol trigar uns segons. Si tanqueu aquesta finestra, s'aturarà la comprovació."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Hi ha massa comprovacions en aquest moment o heu assolit el límit per ara. Torneu-ho a provar més tard."
+      ],
+      "Where the links go": [
+        "On porten els enllaços"
+      ],
+      "Who sent it": [
+        "Qui l'ha enviat"
       ]
     }
   }

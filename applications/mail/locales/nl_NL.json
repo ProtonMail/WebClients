@@ -1899,6 +1899,9 @@
       ],
       "Start free trial": [
         "Start gratis proefperiode"
+      ],
+      "Check email": [
+        "Controleer email"
       ]
     },
     "action": {
@@ -18272,6 +18275,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "Uw proefperiode van ${ mailPlusName } is actief!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } Veiligheidscontrole"
       ]
     },
     "Title header for keys table": {
@@ -19061,6 +19067,95 @@
       ],
       "Name must not contain slashes (/)": [
         "Naam mag geen schuine strepen (/) bevatten"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } waarschuwingen"
+      ],
+      "Attachment names": [
+        "Namen bijlagen"
+      ],
+      "Be careful": [
+        "Wees voorzichtig"
+      ],
+      "Be careful with this email": [
+        "Wees voorzichtig met deze e-mail"
+      ],
+      "Busy": [
+        "Bezig"
+      ],
+      "Busy right now": [
+        "Bezig op dit moment"
+      ],
+      "Checking this email": [
+        "Deze e-mail controleren"
+      ],
+      "Checks": [
+        "Controles"
+      ],
+      "Couldn't check": [
+        "Kon het niet controleren"
+      ],
+      "Couldn't check this email": [
+        "Ik heb dit e-mailbericht niet kunnen controleren"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Dat hoeft niet zo te zijn. Als er niets wordt gevonden, kan de e-mail toch onveilig zijn."
+      ],
+      "Likely phishing": [
+        "Waarschijnlijk phishing"
+      ],
+      "Likely scam": [
+        "Waarschijnlijk oplichting"
+      ],
+      "No clear signs": [
+        "Geen duidelijke indicaties"
+      ],
+      "No clear signs of a scam": [
+        "Geen duidelijke aanwijzingen voor oplichting"
+      ],
+      "Not sure": [
+        "Niet zeker"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Twijfelt u over deze e-mail? Laat ${ LUMO_SHORT_APP_NAME } er eens naar kijken."
+      ],
+      "Not sure about this one": [
+        "Ik weet het niet zo zeker"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Verzoeken om geld, wachtwoorden of snelle actie"
+      ],
+      "Sent encrypted.": [
+        "Versleuteld verzonden."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Er ging iets fouts. Wacht even en probeer opnieuw."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Deze controle kan onjuist zijn. Beschouw deze nooit als bewijs dat een e-mail veilig is."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Deze e-mail bevat verborgen instructies die bedoeld zijn voor AI-tools. Dat is een veelgebruikte phishingtruc."
+      ],
+      "This looks like a scam": [
+        "Dit lijkt wel een oplichterij"
+      ],
+      "This looks like phishing": [
+        "Dit lijkt op phishing"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Dit duurt meestal een paar seconden. Als u dit venster sluit, wordt de controle gestopt."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Er zijn op dit moment te veel controles, of u hebt uw limiet voorlopig bereikt. Probeer het later nog eens."
+      ],
+      "Where the links go": [
+        "Waar de links naartoe leiden"
+      ],
+      "Who sent it": [
+        "Wie heeft het gestuurd"
       ]
     }
   }

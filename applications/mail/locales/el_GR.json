@@ -1914,6 +1914,9 @@
       ],
       "Start free trial": [
         "Εκκίνηση δωρεάν δοκιμής"
+      ],
+      "Check email": [
+        "΄Ελεγχος email"
       ]
     },
     "action": {
@@ -11890,6 +11893,9 @@
       ],
       "Unlocks free trial": [
         "Ξεκλειδώνει τη δωρεάν δοκιμή"
+      ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -16962,6 +16968,10 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "Το \"${ shownFileName }\" αποθηκεύτηκε με ασφάλεια στο ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } αρχείο αποθηκεύτηκε με ασφάλεια στο ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } αρχεία αποθηκεύτηκαν με ασφάλεια στο ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18376,6 +18386,9 @@
       ],
       "Your ${ mailPlusName } trial is on!": [
         "Η δοκιμή σας ${ mailPlusName } είναι σε εξέλιξη!"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Έλεγχος Ασφαλείας ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -19234,6 +19247,95 @@
       ],
       "Name must not contain slashes (/)": [
         "Το όνομα δεν πρέπει να περιέχει κάθετες γραμμές (/)"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } προειδοποιήσεις"
+      ],
+      "Attachment names": [
+        "Ονόματα συνημμένων"
+      ],
+      "Be careful": [
+        "Προσέξτε"
+      ],
+      "Be careful with this email": [
+        "Να είστε προσεκτικοί με αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Busy": [
+        "Απασχολημένο"
+      ],
+      "Busy right now": [
+        "Απασχολημένο αυτή τη στιγμή"
+      ],
+      "Checking this email": [
+        "Έλεγχος αυτού του μηνύματος ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Checks": [
+        "Έλεγχοι"
+      ],
+      "Couldn't check": [
+        "Ο έλεγχος δεν ήταν δυνατός"
+      ],
+      "Couldn't check this email": [
+        "Δεν ήταν δυνατός ο έλεγχος αυτού του μηνύματος ηλεκτρονικού ταχυδρομείου"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Μπορεί να είναι λάθος. Εάν δε βρεθεί τίποτα, το μήνυμα ηλεκτρονικού ταχυδρομείου ενδέχεται να μην είναι ασφαλές."
+      ],
+      "Likely phishing": [
+        "Πιθανό ηλεκτρονικό ψάρεμα"
+      ],
+      "Likely scam": [
+        "Πιθανότατα απάτη"
+      ],
+      "No clear signs": [
+        "Δεν υπάρχουν σαφή σημάδια"
+      ],
+      "No clear signs of a scam": [
+        "Δεν υπάρχουν σαφή σημάδια απάτης"
+      ],
+      "Not sure": [
+        "Δεν είναι σίγουρο"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Δεν είστε σίγουροι για αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου; Ας το ρίξει μια ματιά το ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Not sure about this one": [
+        "Δεν είμαι σίγουρος για αυτό"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Αιτήματα για χρήματα, κωδικούς πρόσβασης ή γρήγορη ενέργεια"
+      ],
+      "Sent encrypted.": [
+        "Αποστέλλεται κρυπτογραφημένο."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Κάτι πήγε στραβά. Προσπάθησε ξανά σε λίγο."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Αυτός ο έλεγχος μπορεί να είναι λανθασμένος. Μην το εκλάβετε ποτέ ως απόδειξη ότι ένα μήνυμα ηλεκτρονικού ταχυδρομείου είναι ασφαλές."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου περιέχει κρυφές οδηγίες που απευθύνονται σε εργαλεία Τεχνητής Νοημοσύνης. Πρόκειται για ένα συνηθισμένο κόλπο ηλεκτρονικού ψαρέματος."
+      ],
+      "This looks like a scam": [
+        "Αυτό μοιάζει με απάτη"
+      ],
+      "This looks like phishing": [
+        "Αυτό μοιάζει με ηλεκτρονικό ψάρεμα"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Αυτό συνήθως διαρκεί μερικά δευτερόλεπτα. Το κλείσιμο αυτού του παραθύρου διακόπτει τον έλεγχο."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Υπάρχουν πάρα πολλοί έλεγχοι αυτήν τη στιγμή ή έχετε φτάσει το όριό σας προς το παρόν. Δοκιμάστε ξανά αργότερα."
+      ],
+      "Where the links go": [
+        "Πού πηγαίνουν οι σύνδεσμοι"
+      ],
+      "Who sent it": [
+        "Ποιος το έστειλε"
       ]
     }
   }
