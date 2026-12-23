@@ -1,9 +1,10 @@
-import { describe, expect } from 'vitest';
+import { beforeAll, describe, expect } from 'vitest';
 
 import type { FakeSharedWithMeItem } from '@proton/drive/modules/testing';
 import { ContextMenuButtons, Section, ToolbarButtons } from '@proton/drive/modules/testing/pageObjects';
 
 import { driveTest as test } from '../../utils/tests/driveTest';
+import { useSharedWithMeStore } from './useSharedWithMe.store';
 
 // Same data as tests/drive/features/share/direct/leave-share.test.ts and report-abuse.test.ts: another user shares
 // this file with the test user, who can edit it.
@@ -90,5 +91,26 @@ describe('Shared with me', () => {
             await fileBrowser.verifyItemsNotExist(readOnlyFileTxt.name);
             expect(await Array.fromAsync(drive.iterateInvitations())).toEqual([]);
         });
+    });
+});
+
+describe('Large listing', () => {
+    const items = Object.fromEntries(
+        Array.from({ length: 100 }, (_, index) => ['file' + index, { ...shared, name: 'file' + index + '.txt' }])
+    );
+    test.scoped({ url: '/shared-with-me', sharedWithMe: items });
+
+    let writes = 0;
+    beforeAll(() =>
+        useSharedWithMeStore.subscribe((state, previous) => {
+            if (state.sharedWithMeItems.size > previous.sharedWithMeItems.size) {
+                writes++;
+            }
+        })
+    );
+
+    test('loads every file in a large listing', async () => {
+        await expect.poll(() => useSharedWithMeStore.getState().sharedWithMeItems.size).toBe(100);
+        expect(writes).toBeLessThan(100);
     });
 });

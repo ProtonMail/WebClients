@@ -56,6 +56,7 @@ interface PublicFolderStore {
     setLayout: (layout: LayoutSetting) => void;
 
     setItem: (item: PublicFolderItem) => void;
+    setItems: (items: PublicFolderItem[]) => void;
     updateItem: (uid: string, updates: Partial<PublicFolderItem>) => void;
     removeItem: (uid: string) => void;
     clearAll: () => void;
@@ -96,10 +97,14 @@ export const usePublicFolderStore = create<PublicFolderStore>()((set, get) => ({
         set({ sortField, direction, sortConfig, itemUids: new Set(sortedUids) });
     },
 
-    setItem: (item: PublicFolderItem) => {
+    setItem: (item) => get().setItems([item]),
+
+    setItems: (items) => {
         set((state) => {
             const newFolderItems = new Map(state.folderItems);
-            newFolderItems.set(item.uid, item);
+            for (const item of items) {
+                newFolderItems.set(item.uid, item);
+            }
 
             if (state.sortConfig) {
                 const allItems = Array.from(newFolderItems.values());
@@ -131,7 +136,9 @@ export const usePublicFolderStore = create<PublicFolderStore>()((set, get) => ({
             }
 
             const newItemUids = new Set(state.itemUids);
-            newItemUids.add(item.uid);
+            for (const item of items) {
+                newItemUids.add(item.uid);
+            }
             return {
                 folderItems: newFolderItems,
                 itemUids: newItemUids,

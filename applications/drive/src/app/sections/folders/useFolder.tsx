@@ -121,7 +121,7 @@ export function useFolder() {
                         setItems(items);
                         onItemsLoadedToState(items.length);
                     }
-                }, 30);
+                });
 
                 try {
                     const childUidsIterator = drive.iterateFolderChildrenNodeUids(folderNodeUid, undefined, ac.signal);

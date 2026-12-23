@@ -1,9 +1,10 @@
-import { describe, expect } from 'vitest';
+import { beforeAll, describe, expect } from 'vitest';
 
 import type { FakeVolumeItem } from '@proton/drive/modules/testing';
 import { ContextMenuButtons, NotificationsText, ToolbarButtons } from '@proton/drive/modules/testing/pageObjects';
 
 import { driveTest as test } from '../../utils/tests/driveTest';
+import { useSharedByMeStore } from './useSharedByMe.store';
 
 // Same data as tests/drive/features/share/url/shared-links-stop-sharing.test.ts.
 const stopSharedHtml = {
@@ -75,5 +76,29 @@ describe('Shared links page', () => {
                 expect((await drive.getSharingInfo('volume~itemToShareJpg'))?.urlAccess).toBeDefined();
             });
         });
+    });
+});
+
+describe('Large listing', () => {
+    const items = Object.fromEntries(
+        Array.from({ length: 100 }, (_, index) => [
+            'file' + index,
+            { ...stopSharedHtml, name: 'file' + index + '.txt' },
+        ])
+    );
+    test.scoped({ url: '/shared-urls', volumeConfig: items });
+
+    let writes = 0;
+    beforeAll(() =>
+        useSharedByMeStore.subscribe((state, previous) => {
+            if (state.sharedByMeItems.size > previous.sharedByMeItems.size) {
+                writes++;
+            }
+        })
+    );
+
+    test('loads every file in a large listing', async () => {
+        await expect.poll(() => useSharedByMeStore.getState().sharedByMeItems.size).toBe(100);
+        expect(writes).toBeLessThan(100);
     });
 });

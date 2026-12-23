@@ -3,23 +3,25 @@ import { c } from 'ttag';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getDrive } from '@proton/drive/sdk';
 
+import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
 import { getBookmark } from '../../../utils/sdk/getBookmark';
-import { ItemType, useSharedWithMeStore } from '../useSharedWithMe.store';
+import { ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
 
 export const loadBookmarks = async (abortSignal: AbortSignal) => {
-    const { isLoadingBookmarks, setLoadingBookmarks, setSharedWithMeItem, cleanupStaleItems } =
+    const { isLoadingBookmarks, setLoadingBookmarks, setSharedWithMeItems, cleanupStaleItems } =
         useSharedWithMeStore.getState();
     if (isLoadingBookmarks) {
         return;
     }
     setLoadingBookmarks(true);
+    const batch = createIntervalBuffer<SharedWithMeItem>(setSharedWithMeItems, abortSignal);
     try {
         const loadedUids = new Set<string>();
 
         for await (const maybeBookmark of getDrive().iterateBookmarks(abortSignal)) {
             const { bookmark } = getBookmark(maybeBookmark);
             loadedUids.add(bookmark.uid);
-            setSharedWithMeItem({
+            batch.push({
                 name: bookmark.node.name,
                 type: bookmark.node.type,
                 mediaType: bookmark.node.mediaType,
@@ -34,12 +36,17 @@ export const loadBookmarks = async (abortSignal: AbortSignal) => {
             });
         }
 
+        if (abortSignal.aborted) {
+            return;
+        }
+        batch.drain();
         cleanupStaleItems(ItemType.BOOKMARK, loadedUids);
     } catch (e) {
         handleSdkError(e, {
             fallbackMessage: c('Error').t`We were not able to load some of your saved shared links`,
         });
     } finally {
+        batch.drain();
         setLoadingBookmarks(false);
     }
 };

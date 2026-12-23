@@ -1,9 +1,10 @@
-import { describe } from 'vitest';
+import { beforeAll, describe, expect } from 'vitest';
 
 import type { FakeVolumeConfig } from '@proton/drive/modules/testing';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { publicTest as test } from '../../utils/tests/publicTest';
+import { usePublicFolderStore } from './usePublicFolder.store';
 
 // Same data as tests/drive/features/share/url/urlPage/folder-navigation.test.ts.
 const deepFolders = {
@@ -186,5 +187,32 @@ describe('Public folder', () => {
             await sharedUrlLinkPage.previewPage.close();
             await sharedUrlLinkPage.previewPage.verifyClosed();
         });
+    });
+});
+
+describe('Large listing', () => {
+    const items = Object.fromEntries(
+        Array.from({ length: 100 }, (_, index) => [
+            'file' + index,
+            { ...{ mime: 'text/plain' }, name: 'file' + index + '.txt' },
+        ])
+    );
+    test.scoped({ volumeConfig: { batch: { name: 'batch', children: items } } });
+
+    let writes = 0;
+    beforeAll(() =>
+        usePublicFolderStore.subscribe((state, previous) => {
+            if (state.folderItems.size > previous.folderItems.size) {
+                writes++;
+            }
+        })
+    );
+
+    test('loads every file in a large listing', async ({ myFilesPage, sharedUrlLinkPage }) => {
+        await myFilesPage.open();
+        const share = await myFilesPage.getPublicLink('batch');
+        await sharedUrlLinkPage.open(share.link);
+        await expect.poll(() => usePublicFolderStore.getState().folderItems.size).toBe(100);
+        expect(writes).toBeLessThan(100);
     });
 });

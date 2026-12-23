@@ -58,6 +58,24 @@ describe('useSharedWithMeStore', () => {
         });
     });
 
+    it('keeps new invitations first and never replaces an accepted share with a late invitation in a batch', () => {
+        const accepted = makeDirectShare('a', 'Alpha', new Date(1));
+        useSharedWithMeStore
+            .getState()
+            .setSharedWithMeItems([
+                makeDirectShare('c', 'Charlie', new Date(2)),
+                makeInvitation('a', 'Alpha'),
+                makeInvitation('b', 'Bravo'),
+                accepted,
+                makeInvitation('a', 'Alpha'),
+                makeDirectShare('d', 'Delta', new Date(3)),
+            ]);
+
+        const { sortedItemUids, sharedWithMeItems } = useSharedWithMeStore.getState();
+        expect(sortedItemUids).toEqual(['b', 'a', 'd', 'c']);
+        expect(sharedWithMeItems.get('a')).toEqual(accepted);
+    });
+
     it('keeps all items present after adding direct shares and an invitation', () => {
         const store = useSharedWithMeStore.getState();
         store.setSharedWithMeItem(makeDirectShare('a', 'Alpha', new Date('2024-01-01')));

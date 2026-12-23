@@ -76,7 +76,7 @@ beforeEach(() => {
 
 describe('loadSharedWithMeNodes', () => {
     it('loads the shared with me nodes of Drive and Photos into the store', async () => {
-        const setSharedWithMeItem = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItem');
+        const setSharedWithMeItems = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItems');
         const cleanupStaleItems = vi.spyOn(useSharedWithMeStore.getState(), 'cleanupStaleItems');
         const drive = fakeDrive([fakeSharedNode('drive-1')]);
         getDrive.mockReturnValue(drive);
@@ -87,39 +87,39 @@ describe('loadSharedWithMeNodes', () => {
 
         expect(drive.iterateSharedWithMeNodeUids).toHaveBeenCalledWith(abortSignal);
         expect(drive.iterateNodes).toHaveBeenCalledWith(['drive-1'], abortSignal);
-        expect(setSharedWithMeItem).toHaveBeenCalledTimes(2);
-        expect(setSharedWithMeItem).toHaveBeenCalledWith(
+        expect(setSharedWithMeItems).toHaveBeenCalledTimes(1);
+        expect(setSharedWithMeItems).toHaveBeenCalledWith([
             expect.objectContaining({
                 nodeUid: 'drive-1',
                 itemType: ItemType.DIRECT_SHARE,
                 shareId: 'share-drive-1',
                 directShare: { sharedOn: new Date(0), sharedBy: 'owner@example.com' },
-            })
-        );
-        expect(setSharedWithMeItem).toHaveBeenCalledWith(expect.objectContaining({ nodeUid: 'photo-1' }));
+            }),
+            expect.objectContaining({ nodeUid: 'photo-1' }),
+        ]);
         expect(cleanupStaleItems).toHaveBeenCalledWith(ItemType.DIRECT_SHARE, new Set(['drive-1', 'photo-1']));
         expect(mockCreateNotification).not.toHaveBeenCalled();
     });
 
     it('skips nodes deleted between the listing and the loading without an error', async () => {
-        const setSharedWithMeItem = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItem');
+        const setSharedWithMeItems = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItems');
         getDrive.mockReturnValue(fakeDrive([fakeSharedNode('drive-1')], ['deleted-node']));
 
         await loadSharedWithMeNodes(new AbortController().signal);
 
-        expect(setSharedWithMeItem).toHaveBeenCalledTimes(1);
-        expect(setSharedWithMeItem).toHaveBeenCalledWith(expect.objectContaining({ nodeUid: 'drive-1' }));
+        expect(setSharedWithMeItems).toHaveBeenCalledTimes(1);
+        expect(setSharedWithMeItems).toHaveBeenCalledWith([expect.objectContaining({ nodeUid: 'drive-1' })]);
         expect(handleSdkError).not.toHaveBeenCalled();
         expect(mockCreateNotification).not.toHaveBeenCalled();
     });
 
     it('skips nodes without a direct membership', async () => {
-        const setSharedWithMeItem = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItem');
+        const setSharedWithMeItems = vi.spyOn(useSharedWithMeStore.getState(), 'setSharedWithMeItems');
         getDrive.mockReturnValue(fakeDrive([fakeSharedNode('drive-1', { membership: undefined })]));
 
         await loadSharedWithMeNodes(new AbortController().signal);
 
-        expect(setSharedWithMeItem).not.toHaveBeenCalled();
+        expect(setSharedWithMeItems).not.toHaveBeenCalled();
     });
 
     it('shows one error notification when the listing fails', async () => {

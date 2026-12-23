@@ -39,6 +39,7 @@ type SharedWithMeStore = {
     refreshCallbacks: Map<string, () => Promise<void>>;
 
     setSharedWithMeItem: (item: SharedWithMeItem) => void;
+    setSharedWithMeItems: (items: SharedWithMeItem[]) => void;
     setInvitationAccepting: (uid: string, isBeingAccepted: boolean) => void;
     removeSharedWithMeItem: (uid: string) => void;
     clearAll: () => void;
@@ -121,76 +122,64 @@ export const useSharedWithMeStore = create<SharedWithMeStore>()((set, get) => ({
     activeContexts: new Set<string>(),
     refreshCallbacks: new Map<string, () => Promise<void>>(),
 
-    setSharedWithMeItem: (item: SharedWithMeItem) => {
+    setSharedWithMeItem: (item) => get().setSharedWithMeItems([item]),
+
+    setSharedWithMeItems: (items) => {
         set((state) => {
-            const keyUid = getKeyUid(item);
-            const isExistingItem = state.sharedWithMeItems.has(keyUid);
-            const wasInInvitationPosition = state.itemsWithInvitationPosition.has(keyUid);
-            const newItemUids = new Set(state.itemUids);
-            const newItemsWithInvitationPosition = new Set(state.itemsWithInvitationPosition);
-            newItemUids.add(keyUid);
-
-            if (isExistingItem) {
-                const existingItem = state.sharedWithMeItems.get(keyUid);
-                const wasOriginallyInvitation = existingItem?.itemType === ItemType.INVITATION;
-
-                // In case we accept the item while loading the section,
-                // we should prevent future updates otherwise the item will disappear and appear again
-                if (existingItem?.itemType === ItemType.DIRECT_SHARE && item.itemType === ItemType.INVITATION) {
-                    return state;
+            const sharedWithMeItems = new Map(state.sharedWithMeItems);
+            const itemUids = new Set(state.itemUids);
+            const itemsWithInvitationPosition = new Set(state.itemsWithInvitationPosition);
+            const newInvitations: [string, InvitationItem][] = [];
+            let needsSort = false;
+            let changed = false;
+            for (const item of items) {
+                const uid = getKeyUid(item);
+                const existing = sharedWithMeItems.get(uid);
+                // A late invitation must not replace an accepted share.
+                if (existing?.itemType === ItemType.DIRECT_SHARE && item.itemType === ItemType.INVITATION) {
+                    continue;
                 }
-
-                const newSharedWithMeItems = new Map(state.sharedWithMeItems);
-                newSharedWithMeItems.set(keyUid, item);
-
-                if (wasInInvitationPosition || wasOriginallyInvitation) {
-                    newItemsWithInvitationPosition.add(keyUid);
+                changed = true;
+                if (!existing) {
+                    if (item.itemType === ItemType.INVITATION) {
+                        newInvitations.push([uid, item]);
+                        itemsWithInvitationPosition.add(uid);
+                    } else {
+                        needsSort = true;
+                    }
+                } else if (existing.itemType === ItemType.INVITATION) {
+                    itemsWithInvitationPosition.add(uid);
                 }
-
-                const nextState = {
-                    sharedWithMeItems: newSharedWithMeItems,
-                    itemUids: newItemUids,
-                    itemsWithInvitationPosition: newItemsWithInvitationPosition,
-                };
-                return { ...nextState, sortedItemUids: computeSortedItemUids({ ...state, ...nextState }) };
+                itemUids.add(uid);
+                sharedWithMeItems.set(uid, item);
             }
-
-            if (item.itemType === ItemType.INVITATION) {
-                const newSharedWithMeItems = new Map();
-                newSharedWithMeItems.set(keyUid, item);
-                for (const [uid, existingItem] of state.sharedWithMeItems) {
-                    newSharedWithMeItems.set(uid, existingItem);
-                }
-                newItemsWithInvitationPosition.add(keyUid);
-
-                const nextState = {
-                    sharedWithMeItems: newSharedWithMeItems,
-                    itemUids: newItemUids,
-                    itemsWithInvitationPosition: newItemsWithInvitationPosition,
-                };
-                return { ...nextState, sortedItemUids: computeSortedItemUids({ ...state, ...nextState }) };
+            if (!changed) {
+                return state;
             }
-
-            const newSharedWithMeItems = new Map(state.sharedWithMeItems);
-            newSharedWithMeItems.set(keyUid, item);
-            const regularItems = Array.from(newSharedWithMeItems.values()).filter((i) => {
-                const uid = getKeyUid(i);
-                return i.itemType !== ItemType.INVITATION && !state.itemsWithInvitationPosition.has(uid);
-            });
-            const newSortedRegularItemUids = sortItems(
-                regularItems,
-                state.sortConfig,
-                state.direction,
-                getSharedWithMeSortValue,
-                getKeyUid
-            );
+            // New invitations are prepended, newest first. Acceptance keeps their position.
+            const orderedItems = newInvitations.length
+                ? new Map([...newInvitations.reverse(), ...sharedWithMeItems])
+                : sharedWithMeItems;
+            let sortedRegularItemUids = state.sortedRegularItemUids;
+            if (needsSort) {
+                const regularItems = Array.from(orderedItems.values()).filter(
+                    (item) => item.itemType !== ItemType.INVITATION && !itemsWithInvitationPosition.has(getKeyUid(item))
+                );
+                sortedRegularItemUids = sortItems(
+                    regularItems,
+                    state.sortConfig,
+                    state.direction,
+                    getSharedWithMeSortValue,
+                    getKeyUid
+                );
+            }
             const nextState = {
-                sharedWithMeItems: newSharedWithMeItems,
-                itemUids: newItemUids,
-                itemsWithInvitationPosition: newItemsWithInvitationPosition,
-                sortedRegularItemUids: newSortedRegularItemUids,
+                sharedWithMeItems: orderedItems,
+                itemUids,
+                itemsWithInvitationPosition,
+                sortedRegularItemUids,
             };
-            return { ...nextState, sortedItemUids: computeSortedItemUids({ ...state, ...nextState }) };
+            return { ...nextState, sortedItemUids: computeSortedItemUids(nextState) };
         });
     },
 
