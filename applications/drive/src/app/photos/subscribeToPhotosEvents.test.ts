@@ -419,6 +419,45 @@ describe('subscribeToPhotosEvents', () => {
         });
     });
 
+    it.each([
+        BusDriverEventName.DELETED_NODES,
+        BusDriverEventName.TRASHED_NODES,
+        BusDriverEventName.UPDATED_NODES,
+    ] as const)('%s updates each affected store once and ignores replayed removals', async (type) => {
+        await emit({
+            type: BusDriverEventName.CREATED_NODES,
+            items: [ALBUM_UID, SHARED_ALBUM_UID].map((uid) => ({ uid, parentUid: PHOTOS_ROOT_UID })),
+        });
+        const uids = Array.from({ length: 200 }, (_, i) => 'photo-' + i);
+        usePhotosStore.getState().setPhotoItems(uids.map((uid) => makePhotoItem(uid)));
+        useAlbumsStore.getState().addPhotoNodeUids(ALBUM_UID, [...uids, 'kept']);
+        const photosChanged = vi.fn();
+        const albumsChanged = vi.fn();
+        const stopPhotos = usePhotosStore.subscribe(photosChanged);
+        const stopAlbums = useAlbumsStore.subscribe(albumsChanged);
+        try {
+            const removedUids = [...uids, SHARED_ALBUM_UID, 'missing'];
+            const event: BusDriverEvent =
+                type === BusDriverEventName.UPDATED_NODES
+                    ? {
+                          type,
+                          items: removedUids.map((uid) => ({ uid, parentUid: PHOTOS_ROOT_UID, isTrashed: true })),
+                      }
+                    : { type, uids: removedUids };
+            await emit(event);
+            await emit(event);
+            expect(usePhotosStore.getState().photoTimelineUids.size).toBe(0);
+            expect(usePhotosStore.getState().photoItems.size).toBe(0);
+            expect(useAlbumsStore.getState().albumsUids).toEqual([ALBUM_UID]);
+            expect(useAlbumsStore.getState().albums.get(ALBUM_UID)?.photoNodeUids).toEqual(new Set(['kept']));
+            expect(photosChanged).toHaveBeenCalledTimes(1);
+            expect(albumsChanged).toHaveBeenCalledTimes(1);
+        } finally {
+            stopPhotos();
+            stopAlbums();
+        }
+    });
+
     describe('DELETED_NODES', () => {
         it('photo deleted → removed from timeline and photoItems', async () => {
             await emit({

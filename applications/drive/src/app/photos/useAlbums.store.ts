@@ -37,7 +37,7 @@ interface AlbumsStore {
     setAlbums: (albums: AlbumItem[]) => void;
     upsertAlbums: (albums: AlbumItem[]) => void;
     upsertAlbum: (album: AlbumItem) => void;
-    removeAlbum: (nodeUid: string) => void;
+    removeNodes: (uids: readonly string[]) => void;
     cleanupStaleAlbums: (fetchedUids: Set<string>, isOwner?: boolean) => void;
     setLoadingList: (loading: boolean) => void;
 
@@ -110,11 +110,36 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
         get().upsertAlbums([album]);
     },
 
-    removeAlbum: (nodeUid) => {
+    removeNodes: (uids) => {
         set((state) => {
-            const albums = new Map(state.albums);
-            albums.delete(nodeUid);
-            return { albums, albumsUids: state.albumsUids.filter((uid) => uid !== nodeUid) };
+            // One commit for the whole event: each one re-renders the album list.
+            const removed = new Set(uids);
+            let albums: Map<string, AlbumItem> | undefined;
+            for (const [albumUid, album] of state.albums) {
+                if (removed.has(albumUid)) {
+                    albums ??= new Map(state.albums);
+                    albums.delete(albumUid);
+                    continue;
+                }
+                const photos = album.photoNodeUids;
+                if (!photos || !uids.some((uid) => photos.has(uid))) {
+                    continue;
+                }
+                const photoNodeUids = new Set(photos);
+                for (const uid of removed) {
+                    photoNodeUids.delete(uid);
+                }
+                albums ??= new Map(state.albums);
+                albums.set(albumUid, { ...album, photoNodeUids });
+            }
+            if (!albums) {
+                return state;
+            }
+            const albumsUids =
+                albums.size === state.albums.size
+                    ? state.albumsUids
+                    : state.albumsUids.filter((uid) => !removed.has(uid));
+            return { albums, albumsUids };
         });
     },
 
