@@ -99,6 +99,9 @@ export class ScopeEvents {
     // or poll if it failed.
     private setup: Promise<{ scheduler: Scheduler; ownTreeEventScopeId: string }> | undefined;
 
+    // Known once the setup succeeded.
+    private ownTreeEventScopeId: string | undefined;
+
     // Scopes added to the scheduler, which polls them.
     private polled = new Set<string>();
 
@@ -177,6 +180,13 @@ export class ScopeEvents {
     }
 
     /**
+     * Whether the scope is the client's own scope. False until it is known.
+     */
+    isOwnScope(treeEventScopeId: string): boolean {
+        return this.ownTreeEventScopeId !== undefined && this.ownTreeEventScopeId === treeEventScopeId;
+    }
+
+    /**
      * Stops polling for good and aborts the polls in progress. Used when the
      * session ends: a new instance is created for the next session.
      */
@@ -192,7 +202,10 @@ export class ScopeEvents {
             const setup = Promise.all([
                 this.client.getEventScheduler((treeEventScopeId) => this.onScheduled(treeEventScopeId)),
                 this.getOwnTreeEventScopeIdFromClient(),
-            ]).then(([scheduler, ownTreeEventScopeId]) => ({ scheduler, ownTreeEventScopeId }));
+            ]).then(([scheduler, ownTreeEventScopeId]) => {
+                this.ownTreeEventScopeId = ownTreeEventScopeId;
+                return { scheduler, ownTreeEventScopeId };
+            });
             setup.catch(() => {
                 if (this.setup === setup) {
                     this.setup = undefined;

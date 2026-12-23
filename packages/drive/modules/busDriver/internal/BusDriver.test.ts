@@ -649,6 +649,39 @@ describe('BusDriver', () => {
             await (eventBus as any).handleSdkEvent(mockDriveEvent, mockDriveClient);
         });
     });
+
+    describe('own scopes', () => {
+        beforeEach(() => {
+            eventBus.resetEvents();
+            vi.clearAllMocks();
+        });
+
+        it('asks the service of each client whether a scope is its own scope', async () => {
+            const service = (ownScope: string) =>
+                ({
+                    subscribe: vi.fn(),
+                    stop: vi.fn(),
+                    isOwnScope: (id: string) => id === ownScope,
+                }) as unknown as ScopeEvents;
+            vi.mocked(ScopeEvents)
+                .mockImplementationOnce(function () {
+                    return service('own-scope');
+                })
+                .mockImplementationOnce(function () {
+                    return service('own-photos-scope');
+                });
+
+            expect(eventBus.isMyFilesScope('own-scope')).toBe(false);
+
+            await eventBus.subscribeSdkEventsMyUpdates('context');
+            await eventBus.subscribePhotosEventsMyUpdates('context');
+
+            expect(eventBus.isMyFilesScope('own-scope')).toBe(true);
+            expect(eventBus.isMyPhotosScope('own-photos-scope')).toBe(true);
+            expect(eventBus.isMyFilesScope('own-photos-scope')).toBe(false);
+            expect(eventBus.isMyPhotosScope('own-scope')).toBe(false);
+        });
+    });
 });
 
 describe('resetBusDriverForTest', () => {

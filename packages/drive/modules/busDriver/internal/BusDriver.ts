@@ -306,6 +306,20 @@ class BusDriver {
     }
 
     /**
+     * Whether the scope is My files.
+     */
+    isMyFilesScope(treeEventScopeId: string): boolean {
+        return this.myFilesEvents?.isOwnScope(treeEventScopeId) ?? false;
+    }
+
+    /**
+     * Whether the scope is the user's photos.
+     */
+    isMyPhotosScope(treeEventScopeId: string): boolean {
+        return this.myPhotosEvents?.isOwnScope(treeEventScopeId) ?? false;
+    }
+
+    /**
      * Stops polling events and forgets the cursors.
      * Must be called when the session ends.
      */

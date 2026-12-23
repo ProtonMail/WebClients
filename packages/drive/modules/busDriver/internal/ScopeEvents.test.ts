@@ -173,6 +173,17 @@ describe('ScopeEvents', () => {
             expect(scheduler.removeScope).not.toHaveBeenCalled();
         });
 
+        it('tells its own scope once known', async () => {
+            const { events } = setup();
+            expect(events.isOwnScope(OWN)).toBe(false);
+
+            events.subscribe('folders');
+            await flush();
+
+            expect(events.isOwnScope(OWN)).toBe(true);
+            expect(events.isOwnScope(SHARED)).toBe(false);
+        });
+
         it('retries starting with the next context after a failure', async () => {
             const { events, scheduler, getOwnTreeEventScopeId } = setup();
             getOwnTreeEventScopeId.mockRejectedValueOnce(new Error('Offline'));
