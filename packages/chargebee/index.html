@@ -35,5 +35,39 @@
     </head>
     <body>
         <div id="chargebee-form-wrapper"></div>
+        <template id="card-template">
+            <form id="payment">
+                <div class="card-input">
+                    <div id="card-number" class="cb-input-element" data-testid="ccnumber-container"></div>
+                    <div id="card-expiry" class="cb-input-element"></div>
+                    <div id="card-cvc" class="cb-input-element"></div>
+                </div>
+                <div class="errors-container">
+                    <div id="card-number-error" class="cb-assist flex"></div>
+                    <div id="card-expiry-error" class="cb-assist flex"></div>
+                    <div id="card-cvc-error" class="cb-assist flex"></div>
+                </div>
+            </form>
+        </template>
+        <template id="paypal-template">
+            <div id="paypal-button"></div>
+        </template>
+        <template id="ideal-template">
+            <button id="ideal-button" type="button" class="ideal-button" aria-label="Pay with iDEAL" disabled></button>
+        </template>
+        <template id="apple-pay-template">
+            <div id="apple-pay-button"></div>
+        </template>
+        <template id="google-pay-template">
+            <div id="google-pay-button"></div>
+        </template>
+        <template id="warning-icon-template">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" role="img" class="icon-16p mr-1">
+                <path
+                    fill-rule="evenodd"
+                    d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14ZM8 4a.941.941 0 0 1 .934 1.058l-.438 3.504a.5.5 0 0 1-.992 0l-.438-3.504A.941.941 0 0 1 8 4Zm0 7.4A.7.7 0 1 0 8 10a.7.7 0 0 0 0 1.4Z"
+                />
+            </svg>
+        </template>
     </body>
 </html>

@@ -3,6 +3,7 @@ import { vi } from 'vitest';
 
 import { setLocation } from '@proton/vitest-config/setLocation';
 
+import indexHtml from '../index.html?raw';
 import { loadApplePaySdk } from '../lib/loadApplePaySdk';
 import type { AuthorizedPaymentIntent, BinData, DirectDebitCustomer, PaymentIntent } from '../lib/types';
 import { resetChargebee } from './chargebee';
@@ -98,12 +99,13 @@ beforeEach(() => {
     window.__chargebeeScriptFailed = false;
 });
 
+function parseIndexHtmlBody(): Node[] {
+    const bodyMarkup = indexHtml.slice(indexHtml.indexOf('<body>') + '<body>'.length, indexHtml.indexOf('</body>'));
+    return [...new DOMParser().parseFromString(bodyMarkup, 'text/html').body.childNodes];
+}
+
 beforeEach(() => {
-    window.document.body.innerHTML = `
-    <body>
-        <div id="chargebee-form-wrapper"></div>
-    </body>
-    `;
+    window.document.body.replaceChildren(...parseIndexHtmlBody());
 });
 
 afterEach(() => {
@@ -538,11 +540,65 @@ function extractAuthorizeWith3dsCallbacks() {
     };
 }
 
+describe('Payment method templates', () => {
+    it.each([
+        { paymentMethodType: 'paypal', containerId: 'paypal-button' },
+        { paymentMethodType: 'apple-pay', containerId: 'apple-pay-button' },
+        { paymentMethodType: 'google-pay', containerId: 'google-pay-button' },
+        { paymentMethodType: 'ideal', containerId: 'ideal-button' },
+    ] as const)(
+        'should render the $paymentMethodType container into the form wrapper',
+        async ({ paymentMethodType, containerId }) => {
+            await initChargebee({ ...defaultSetConfigurationEvent, paymentMethodType });
+
+            const wrapper = document.getElementById('chargebee-form-wrapper')!;
+            expect([...wrapper.children].map(({ id }) => id)).toEqual([containerId]);
+        }
+    );
+});
+
 describe('Credit card', () => {
-    it('should render the template', async () => {
+    it('should render the card template into the form wrapper', async () => {
         await initChargebee();
-        expect(document.getElementById('chargebee-form-wrapper')).toBeDefined();
-        expect(document.querySelector('.card-input')).toBeDefined();
+
+        const wrapper = document.getElementById('chargebee-form-wrapper')!;
+        expect(wrapper.children).toHaveLength(1);
+        expect(wrapper.firstElementChild!.id).toEqual('payment');
+        expect([...wrapper.querySelectorAll('.card-input > div')].map(({ id }) => id)).toEqual([
+            'card-number',
+            'card-expiry',
+            'card-cvc',
+        ]);
+        expect(wrapper.querySelector('[data-testid="ccnumber-container"]')!.id).toEqual('card-number');
+    });
+
+    it('should render the first validation error with the warning icon, and clear it once the field is valid', async () => {
+        const numberField = { status: { isValid: false } };
+        createFieldMock.mockReturnValueOnce({ at: vi.fn().mockReturnValue(numberField) });
+
+        await initChargebee({ ...defaultSetConfigurationEvent, renderMode: 'two-line' });
+
+        sendEventToChargebee({
+            type: 'chargebee-submit',
+            correlationId: 'id-invalid',
+            paymentIntent: { data: '123', object_type: 'payment_intent', email: 'test@example.com' },
+            countryCode: 'CH',
+        });
+
+        const numberError = document.getElementById('card-number-error')!;
+        expect([...numberError.children].map(({ tagName }) => tagName.toLowerCase())).toEqual(['svg', 'span']);
+        expect(numberError.querySelector('svg')!.getAttribute('viewBox')).toEqual('0 0 16 16');
+        expect(numberError.querySelector('span')!.textContent).toEqual('Invalid card number');
+        expect(document.querySelectorAll('#card-number > .icon-error > svg')).toHaveLength(1);
+        expect(document.getElementById('card-expiry-error')!.childNodes).toHaveLength(0);
+        expect(authorizeWith3dsMock).not.toHaveBeenCalled();
+
+        numberField.status.isValid = true;
+        const changeCallback = onMock.mock.calls.find(([event]) => event === 'change')![1];
+        changeCallback();
+
+        expect(numberError.childNodes).toHaveLength(0);
+        expect(document.querySelectorAll('.icon-error')).toHaveLength(0);
     });
 
     describe('expanded render mode', () => {
