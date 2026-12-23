@@ -1,11 +1,15 @@
+import { useContext } from 'react';
+
 import { c } from 'ttag';
 
 import type { SiblingInfo } from '../types';
 import LumoButton from './Buttons/LumoButton';
+import { QueuedSendScopeContext } from './Composer/hooks/useQueuedComposerSend';
 
 type SiblingSelectorProps = { siblingInfo: SiblingInfo };
 
 const SiblingSelector = ({ siblingInfo }: SiblingSelectorProps) => {
+    const queued = useContext(QueuedSendScopeContext)?.[0] !== undefined;
     const { count, idx, onNext, onPrev } = siblingInfo;
     return (
         <>
@@ -19,7 +23,7 @@ const SiblingSelector = ({ siblingInfo }: SiblingSelectorProps) => {
                         iconName="ChevronLeft"
                         title={c('collider_2025:Action').t`Previous message`}
                         tooltipPlacement="top"
-                        disabled={idx <= 0}
+                        disabled={queued || idx <= 0}
                         shape="ghost"
                     />
                     <div className="flex flex-row flex-nowrap items-center mx-1">
@@ -31,7 +35,7 @@ const SiblingSelector = ({ siblingInfo }: SiblingSelectorProps) => {
                         iconName="ChevronRight"
                         title={c('collider_2025:Action').t`Next message`}
                         tooltipPlacement="top"
-                        disabled={idx >= count - 1}
+                        disabled={queued || idx >= count - 1}
                         shape="ghost"
                     />
                 </div>

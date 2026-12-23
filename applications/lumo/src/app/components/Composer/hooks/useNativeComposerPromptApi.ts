@@ -5,6 +5,7 @@ import {
     clearNativeEditMode,
     onNativeAbortPrompt,
     onNativeSendPrompt,
+    setNativeEditMode,
 } from '../../../remote/nativeComposerBridgeHelpers';
 import { completePendingNativeEdit, getPendingNativeEdit } from '../../../remote/nativeEditStore';
 
@@ -25,14 +26,16 @@ export const useNativeComposerPromptApi = (handleSendMessage: HandleSendMessage,
 
             const pending = getPendingNativeEdit();
             if (pending) {
-                try {
-                    if (text?.trim()) {
-                        await pending.handleEditMessage(pending.message, text, webSearchEnabled);
-                    }
-                } finally {
+                const finish = () => {
                     completePendingNativeEdit();
                     clearNativeEditMode();
+                };
+                if (!text?.trim()) {
+                    finish();
+                    return;
                 }
+                await pending.handleEditMessage(pending.message, text, webSearchEnabled, finish);
+                if (getPendingNativeEdit() === pending) setNativeEditMode(text);
             } else if (text?.trim()) {
                 await handleSendMessageRef.current?.(text, webSearchEnabled);
             }

@@ -35,12 +35,21 @@ export function useLazyAttachment(attachmentId: AttachmentId | undefined): {
             !attachment.data &&
             !attachmentDataCache.getData(attachmentId) &&
             attachment.spaceId &&
+            !loadingState?.deleted &&
             !loadingState?.loading &&
             !loadingState?.error
         ) {
             dispatch(pullAttachmentRequest({ id: attachmentId, spaceId: attachment.spaceId }));
         }
-    }, [attachmentId, attachment, attachment?.data, loadingState?.loading, loadingState?.error, dispatch]);
+    }, [
+        attachmentId,
+        attachment,
+        attachment?.data,
+        loadingState?.deleted,
+        loadingState?.loading,
+        loadingState?.error,
+        dispatch,
+    ]);
 
     return {
         data: attachment,

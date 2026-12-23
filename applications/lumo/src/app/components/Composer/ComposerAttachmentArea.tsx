@@ -3,6 +3,7 @@ import { ContextProgressIndicator, ContextSizeWarning } from '../Context';
 import { AttachmentFileCard } from '../Files/Common/AttachmentFileCard';
 
 export interface ComposerAttachmentAreaProps {
+    removalDisabled?: boolean;
     provisionalAttachments: Attachment[];
     allRelevantAttachments: Attachment[];
     messageChain: Message[];
@@ -13,6 +14,7 @@ export interface ComposerAttachmentAreaProps {
 }
 
 export const ComposerAttachmentArea = ({
+    removalDisabled,
     provisionalAttachments,
     allRelevantAttachments,
     messageChain,
@@ -39,6 +41,7 @@ export const ComposerAttachmentArea = ({
                     <AttachmentFileCard
                         key={attachment.id}
                         attachment={attachment}
+                        removalDisabled={removalDisabled}
                         onRemove={() => onDeleteAttachment(attachment.id)}
                         onView={onViewFile}
                         className="shrink-0"

@@ -33,7 +33,12 @@ import {
     getSpaceDek,
 } from '../../types';
 import { selectAttachmentById, selectRemoteIdFromLocal, selectSpaceById } from '../selectors';
-import { clearAttachmentLoading, setAttachmentError, setAttachmentLoading } from '../slices/attachmentLoadingState';
+import {
+    clearAttachmentLoading,
+    setAttachmentDeleted,
+    setAttachmentError,
+    setAttachmentLoading,
+} from '../slices/attachmentLoadingState';
 import {
     type IndexAttachmentRequest,
     type PullAttachmentRequest,
@@ -46,7 +51,6 @@ import {
     deleteAttachment,
     indexAttachmentRequest,
     locallyDeleteAttachmentFromRemoteRequest,
-    locallyRefreshFilledAttachmentFromRemoteRequest,
     pullAttachmentFailure,
     pullAttachmentRequest,
     pullAttachmentSuccess,
@@ -176,6 +180,15 @@ function* serializeAttachmentSaga(
     return serializedAttachment;
 }
 
+function cacheAttachmentData(attachment: Attachment) {
+    if (attachment.data) {
+        attachmentDataCache.setData(attachment.id, attachment.data);
+    }
+    if (attachment.imagePreview) {
+        attachmentDataCache.setImagePreview(attachment.id, attachment.imagePreview);
+    }
+}
+
 export function* deserializeAttachmentSaga(
     serializedAttachment: SerializedAttachment,
     spaceDek?: AesGcmCryptoKey
@@ -213,15 +226,7 @@ export function* deserializeAttachmentSaga(
         throw new Error(`deserializeAttachmentSaga ${localId}: cannot deserialize attachment ${localId} from remote`);
     }
 
-    // Store binary data in cache before cleaning
-    // This ensures the cache is populated when loading from IndexedDB
-    if (deserializedRemoteAttachment.data) {
-        attachmentDataCache.setData(localId, deserializedRemoteAttachment.data);
-    }
-    if (deserializedRemoteAttachment.imagePreview) {
-        attachmentDataCache.setImagePreview(localId, deserializedRemoteAttachment.imagePreview);
-    }
-
+    cacheAttachmentData(deserializedRemoteAttachment);
     return cleanAttachment(deserializedRemoteAttachment);
 }
 
@@ -230,6 +235,7 @@ export function* softDeleteAttachmentFromRemote({ payload: localId }: { payload:
     const dbApi: DbApi = yield getContext('dbApi');
     // IDB first, then Redux: prevents Redux/IDB divergence if the IDB write fails.
     yield call([dbApi, dbApi.softDeleteAttachment], localId, { dirty: false }); // IDB
+    yield put(setAttachmentDeleted(localId));
     yield put(deleteAttachment(localId)); // Redux
     yield put(unindexAttachmentRequest({ id: localId })); // Index
 }
@@ -239,6 +245,7 @@ export function* softDeleteAttachmentFromLocal({ payload: localId }: { payload: 
     const dbApi: DbApi = yield getContext('dbApi');
     // IDB first, then Redux — see softDeleteAttachmentFromRemote for rationale.
     yield call([dbApi, dbApi.softDeleteAttachment], localId, { dirty: true }); // IDB
+    yield put(setAttachmentDeleted(localId));
     yield put(deleteAttachment(localId)); // Redux
     yield put(unindexAttachmentRequest({ id: localId })); // Index
 
@@ -610,6 +617,7 @@ export function* refreshShallowAttachmentFromRemote({
     const dbApi: DbApi = yield getContext('dbApi');
     const idbAttachment: SerializedAttachment | undefined = yield call([dbApi, dbApi.getAttachmentById], localId);
     if (idbAttachment?.deleted) {
+        yield put(setAttachmentDeleted(localId));
         console.log(
             `refreshShallowAttachmentFromRemote: attachment ${localId} is locally soft-deleted, skipping rehydration`
         );
@@ -711,7 +719,7 @@ export function* refreshFilledAttachmentFromRemote({
     // a reload, which makes subsequent remote fetches fail with "Remote ID not found".
     yield put(addIdMapEntry({ type, localId, remoteId, saveToIdb: true }));
 
-    if (localAttachment) {
+    if (localAttachment && !deserializedRemoteAttachment.data && !deserializedRemoteAttachment.imagePreview) {
         const cleanLocal = cleanAttachment(localAttachment);
         if (isEqual(cleanRemote, cleanLocal)) {
             console.log('refreshAttachmentFromRemote: received attachment is the same as the one in Redux, noop');
@@ -722,6 +730,10 @@ export function* refreshFilledAttachmentFromRemote({
     // Compare with object in IDB
     const idbAttachment: SerializedAttachment | undefined = yield call([dbApi, dbApi.getAttachmentById], localId);
     if (idbAttachment) {
+        if (idbAttachment.deleted) {
+            yield put(setAttachmentDeleted(localId));
+            return;
+        }
         if (idbAttachment.dirty) {
             console.log(
                 `Received a remote refresh for attachment ${localId}, but it is marked dirty locally, not updating`
@@ -731,12 +743,14 @@ export function* refreshFilledAttachmentFromRemote({
         const cleanSerializedRemote = cleanAttachmentSerialized(remoteAttachment);
         const cleanSerializedLocal = cleanAttachmentSerialized(idbAttachment);
         if (isEqual(cleanSerializedRemote, cleanSerializedLocal)) {
-            console.log('refreshAttachmentFromRemote: received attachment is the same as the one in IDB, noop');
+            cacheAttachmentData(deserializedRemoteAttachment);
+            yield put(addAttachment(cleanRemote));
             return;
         }
     }
 
     // Update locally
+    cacheAttachmentData(deserializedRemoteAttachment);
     yield put(addAttachment(cleanRemote)); // Redux
     yield call([dbApi, dbApi.updateAttachment], remoteAttachment, { dirty: false }); // IDB
     yield put(indexAttachmentRequest(cleanRemote)); // Index
@@ -758,7 +772,11 @@ export function* pullAttachment({ payload }: { payload: PullAttachmentRequest })
         // from a previous session. Loading from IDB avoids an unnecessary network round-trip
         // and fixes images that stay in a loading state after navigating to the gallery.
         const idbAttachment: SerializedAttachment | undefined = yield call([dbApi, dbApi.getAttachmentById], localId);
-        if (idbAttachment && idbAttachment.encrypted && !idbAttachment.deleted) {
+        if (idbAttachment?.deleted) {
+            yield put(setAttachmentDeleted(localId));
+            return;
+        }
+        if (idbAttachment?.encrypted) {
             console.log(`pullAttachment: loading attachment ${localId} from IDB cache`);
             // deserializeAttachmentSaga looks up the space DEK internally and populates attachmentDataCache
             const attachment: Attachment = yield call(deserializeAttachmentSaga, idbAttachment);
@@ -785,28 +803,19 @@ export function* pullAttachment({ payload }: { payload: PullAttachmentRequest })
             yield put(setAttachmentError({ id: localId, error: 'Failed to download attachment' }));
             return;
         }
+        if (result.deleted) {
+            yield put(setAttachmentDeleted(localId));
+            yield put(locallyDeleteAttachmentFromRemoteRequest(result.id));
+        } else {
+            yield call(refreshFilledAttachmentFromRemote, { payload: result });
+        }
         yield put(pullAttachmentSuccess(result));
+        yield put(clearAttachmentLoading(localId));
     } catch (e) {
         console.error(`pullAttachment: Error pulling attachment ${localId}:`, e);
         yield put(pullAttachmentFailure(localId));
         yield put(setAttachmentError({ id: localId, error: 'Failed to download attachment' }));
     }
-}
-
-export function* processPullAttachmentResult({
-    payload,
-}: {
-    payload: RemoteFilledAttachment | RemoteDeletedAttachment;
-}): SagaIterator<any> {
-    console.log('Saga triggered: processPullAttachmentResult', payload);
-    console.log('get attachment success' /* , payload */);
-    const { deleted, id } = payload;
-    if (deleted) {
-        yield put(locallyDeleteAttachmentFromRemoteRequest(id));
-    } else {
-        yield put(locallyRefreshFilledAttachmentFromRemoteRequest(payload));
-    }
-    yield put(clearAttachmentLoading(id));
 }
 
 export function* considerRequestingFullAttachment({
@@ -826,6 +835,7 @@ export function* considerRequestingFullAttachment({
     // every new chat for the space. If the deletion is still dirty, kick off a push
     // so the server picks up the deletion.
     if (idbAttachment?.deleted) {
+        yield put(setAttachmentDeleted(localId));
         console.log(`considerRequestingFullAttachment: attachment ${localId} is locally soft-deleted, not requesting`);
         if (idbAttachment.dirty) {
             yield put(pushAttachmentRequest({ id: localId, priority: 'urgent' }));

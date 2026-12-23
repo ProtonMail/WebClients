@@ -1,6 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+
+import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { useNotifications } from '@proton/app-context/useNotifications';
+import { useHandler } from '@proton/hooks/useHandler';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import { GenerationInterruptedError, ToolRetryConfirmationRequiredError } from '@proton/lumo-api-client/core/recovery';
 import type { User } from '@proton/shared/lib/interfaces/User';
@@ -80,6 +84,7 @@ import { useLumoFlags } from './useLumoFlags';
 import { usePersonalization } from './usePersonalization';
 import usePreferredSiblings from './usePreferredSiblings';
 import { useMessagesLimitStatus } from './useResourceLimitStatus';
+import { useRestoreConversationAttachments } from './useRestoreConversationAttachments';
 
 // Constants
 const OPERATION_MESSAGES = {
@@ -124,7 +129,8 @@ export type HandleRegenerateMessage = (
 export type HandleEditMessage = (
     originalMessage: Message,
     newContent: string,
-    isWebSearchButtonToggled: boolean
+    isWebSearchButtonToggled: boolean,
+    onAccepted?: () => void
 ) => Promise<void>;
 export type HandleSaveManualArtifactEdit = (params: {
     artifactId: string;
@@ -143,6 +149,7 @@ export const useLumoActions = ({
 }: Props) => {
     const dispatch = useLumoDispatch();
     const api = useApi();
+    const { createNotification } = useNotifications();
     const messageChainRef = useRef<HTMLDivElement | null>(null);
     const { preferredSiblings, preferSibling, getSiblingInfo } = usePreferredSiblings(messageMap);
     const { hasConversationErrors, clearErrors } = useConversationErrors(conversationId);
@@ -190,6 +197,14 @@ export const useLumoActions = ({
     const messageChain = buildLinearChain(messageMap, null, preferredSiblings);
 
     const spaceId = space?.id;
+    const attachmentRestore = useRestoreConversationAttachments(messageChain, spaceId, contextFilters, messageMap);
+    const sendScope = JSON.stringify([
+        conversationId,
+        spaceId,
+        messageChain.at(-1)?.id,
+        provisionalAttachments.map(({ id }) => id),
+    ]);
+    const deferredSend = useRef<{ scope: string; params: ActionParams } | undefined>(undefined);
 
     /**
      * Fill shallow provisional attachments from the search index at send time.
@@ -229,7 +244,9 @@ export const useLumoActions = ({
                     message.attachments
                 );
                 // Filter out already-seen attachments to avoid redundant loading
-                const unseenAttachments = message.attachments.filter((a) => !seenIds.has(a.id));
+                const unseenAttachments = message.attachments.filter(
+                    (a) => !seenIds.has(a.id) && !attachmentRestore.shouldOmit(a.id)
+                );
 
                 if (unseenAttachments.length > 0) {
                     const filled = await fillAttachmentData(
@@ -503,7 +520,10 @@ export const useLumoActions = ({
             spaceDek,
             space?.id
         );
-        const allAttachments = [...historyAttachments, ...editedMessageAttachments];
+        const allAttachments = [
+            ...historyAttachments,
+            ...editedMessageAttachments.filter((attachment) => !attachmentRestore.shouldOmit(attachment.id)),
+        ];
         await ensureRecentPdfPageImages(editedMessageAttachments, { maxWaitMs: SEND_PAGE_IMAGES_MAX_WAIT_MS });
 
         await dispatch(
@@ -664,7 +684,17 @@ export const useLumoActions = ({
         );
     };
 
-    const handleMessageAction = async (actionParams: ActionParams) => {
+    const blockedForHistory = (lastMessageId: string | undefined) => {
+        const history = buildLinearChain(messageMap, lastMessageId, preferredSiblings);
+        if (attachmentRestore.checkHistory(history)) return false;
+        createNotification({
+            type: 'warning',
+            text: c('collider_2025:Info').t`An attachment for this message is not ready. Try again once it has loaded.`,
+        });
+        return true;
+    };
+
+    const handleMessageAction = async (actionParams: ActionParams, onAccepted?: () => void) => {
         const { actionType, originalMessage, retryStrategy = 'simple', customRetryInstructions } = actionParams;
         const isWebSearchButtonToggled = actionParams.isWebSearchButtonToggled;
 
@@ -674,12 +704,19 @@ export const useLumoActions = ({
             return;
         }
 
-        if (isMessageLimitReached) {
-            return;
-        }
+        if (isMessageLimitReached) return;
+        if (actionType === 'edit' && blockedForHistory(originalMessage?.id)) return;
+        if (actionType === 'regenerate' && blockedForHistory(originalMessage?.parentId)) return;
 
         if (isChatLimitBlocked) {
             ensureTierError();
+            return;
+        }
+
+        if (actionType === 'send' && attachmentRestore.blocked) {
+            if (deferredSend.current?.scope !== sendScope) {
+                deferredSend.current = { scope: sendScope, params: actionParams };
+            }
             return;
         }
 
@@ -692,6 +729,7 @@ export const useLumoActions = ({
             return;
         }
 
+        onAccepted?.();
         const { conversationId: finalConversationId, spaceId: finalSpaceId } = ensuredConversation;
 
         // Register the generation in the app-level registry, keyed by the final conversation id.
@@ -779,6 +817,18 @@ export const useLumoActions = ({
         }
     };
 
+    const resumeSend = useHandler(handleMessageAction);
+    useEffect(() => {
+        const queued = deferredSend.current;
+        if (!queued) return;
+        if (queued.scope !== sendScope) {
+            deferredSend.current = undefined;
+        } else if (!attachmentRestore.blocked) {
+            deferredSend.current = undefined;
+            void resumeSend(queued.params);
+        }
+    }, [attachmentRestore.blocked, resumeSend, sendScope]);
+
     const handleSendMessage: HandleSendMessage = async (
         messageContent: string,
         isWebSearchButtonToggled: boolean,
@@ -865,17 +915,21 @@ export const useLumoActions = ({
     const handleEditMessage: HandleEditMessage = async (
         originalMessage: Message,
         newContent: string,
-        isWebSearchButtonToggled: boolean
+        isWebSearchButtonToggled: boolean,
+        onAccepted
     ) => {
         if (!newContent || isOperationInProgress()) {
             return;
         }
-        return handleMessageAction({
-            actionType: 'edit',
-            newMessageContent: newContent,
-            originalMessage,
-            isWebSearchButtonToggled,
-        });
+        return handleMessageAction(
+            {
+                actionType: 'edit',
+                newMessageContent: newContent,
+                originalMessage,
+                isWebSearchButtonToggled,
+            },
+            onAccepted
+        );
     };
 
     // Saves a direct, manual edit of an artifact's content as a new version, without involving
@@ -930,6 +984,7 @@ export const useLumoActions = ({
     };
 
     const handleAbort = () => {
+        deferredSend.current = undefined;
         if (!conversationId) {
             return;
         }
@@ -948,9 +1003,13 @@ export const useLumoActions = ({
 
     // For retry actions initiated in ErrorCard component due to generation errors
     const handleRetryGeneration = async (error: ConversationError) => {
-        if (!error.actionParams || isOperationInProgress() || isMessageLimitReached) return;
+        if (!error.actionParams || isOperationInProgress() || isMessageLimitReached) {
+            return;
+        }
 
         if (error.actionParams.actionType === 'send') {
+            const lastUser = messageChain.findLast((message) => message.role === Role.User);
+            if (lastUser && blockedForHistory(lastUser.id)) return;
             // Reuse the existing retry action logic
             try {
                 const spaceDek = space && (await getSpaceDek(space));
@@ -1022,17 +1081,18 @@ export const useLumoActions = ({
     };
 
     return {
+        attachmentRestore,
         messageChain,
         preferredSiblings,
         preferSibling,
         getSiblingInfo,
-        handleRegenerateMessage,
+        handleRegenerateMessage: useHandler(handleRegenerateMessage),
         handleSendMessage,
         handleSendArtifactAction,
         handleSendAskUserQuestionsToolResponse,
         handleSendCreateScheduleToolResponse,
         handleSaveManualArtifactEdit,
-        handleEditMessage,
+        handleEditMessage: useHandler(handleEditMessage),
         handleAbort,
         messageChainRef,
         handleRetryGeneration,

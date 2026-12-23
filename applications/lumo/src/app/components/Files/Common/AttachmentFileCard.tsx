@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ProgressRing } from '@proton/charts/ProgressRing';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
@@ -24,10 +25,12 @@ const PREVIEW_CHARACTERS = 150;
 
 interface AttachmentFileCardProps {
     attachment: Attachment;
+    removalDisabled?: boolean;
     onRemove?: () => void;
     onView?: (attachment: Attachment) => void;
     className?: string;
     readonly?: boolean;
+    restoring?: boolean;
 }
 
 const createPreviewUrl = (imagePreview: Uint8Array<ArrayBuffer> | undefined): string | null => {
@@ -86,11 +89,12 @@ const FilePreview = ({ processing, previewUrl, previewText, filename, mimeTypeIc
 };
 
 interface RemoveButtonProps {
+    disabled?: boolean;
     processing?: boolean;
     onRemove: () => void;
 }
 
-const RemoveButton = ({ processing, onRemove }: RemoveButtonProps) => {
+const RemoveButton = ({ processing, onRemove, disabled }: RemoveButtonProps) => {
     const handleClick = (e: React.MouseEvent) => {
         e.stopPropagation();
         onRemove();
@@ -113,6 +117,7 @@ const RemoveButton = ({ processing, onRemove }: RemoveButtonProps) => {
                 onClick={handleClick}
                 size="small"
                 className="file-card-dismiss-button text-center"
+                disabled={disabled}
                 data-testid="remove-button"
             >
                 <LumoIcon name="X" size={16} />
@@ -171,7 +176,9 @@ export const AttachmentFileCard = ({
     onRemove,
     onView,
     className,
+    removalDisabled,
     readonly = false,
+    restoring = false,
 }: AttachmentFileCardProps) => {
     const { error, processing, filename, errorMessage } = attachment;
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -192,10 +199,10 @@ export const AttachmentFileCard = ({
             }
             setPreviewUrl(null);
         };
-    }, [attachment.id, processing]);
+    }, [attachment.id, processing, restoring]);
 
     // Allow clicking for preview even if content isn't processed yet, as long as we have an onView handler
-    const canClick = onView && !processing;
+    const canClick = onView && !processing && !restoring;
 
     const handleCardClick = () => {
         if (canClick && onView) {
@@ -216,20 +223,30 @@ export const AttachmentFileCard = ({
             className={clsx(
                 'file-card group relative flex flex-column w-custom h-custom border radius-12 lumo-color-glyph-mid lumo-bg-panel transition-all lumo-easing-standard',
                 canClick && 'cursor-pointer hover:border-norm hover:bg-weak',
+                restoring && 'cursor-default',
                 className
             )}
             style={{ '--w-custom': CARD_WIDTH, '--h-custom': CARD_HEIGHT }}
-            onClick={handleCardClick}
+            onClick={canClick ? handleCardClick : undefined}
+            aria-busy={restoring || undefined}
         >
-            {!readonly && onRemove && <RemoveButton processing={processing} onRemove={onRemove} />}
+            {!readonly && onRemove && (
+                <RemoveButton disabled={removalDisabled} processing={processing} onRemove={onRemove} />
+            )}
 
-            <FilePreview
-                processing={processing}
-                previewUrl={previewUrl}
-                previewText={previewText}
-                filename={filename}
-                mimeTypeIcon={mimeTypeIcon}
-            />
+            {restoring ? (
+                <div className="file-card-preview flex-1 min-h-0">
+                    <SkeletonLoader className="block w-full h-full rounded-none" />
+                </div>
+            ) : (
+                <FilePreview
+                    processing={processing}
+                    previewUrl={previewUrl}
+                    previewText={previewText}
+                    filename={filename}
+                    mimeTypeIcon={mimeTypeIcon}
+                />
+            )}
 
             {isPasted ? (
                 <span className="file-card-pasted-badge absolute inline-block px-2 py-1 border radius-4 lumo-label-small lumo-color-glyph lumo-bg-panel">

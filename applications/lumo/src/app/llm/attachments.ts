@@ -17,7 +17,7 @@ import {
     type ShallowAttachment,
     isShallowAttachment,
 } from '../types';
-import { refreshAttachmentFromSearchIndex } from '../util/resolveProjectFiles';
+import { isIndexBackedAttachment, refreshAttachmentFromSearchIndex } from '../util/resolveProjectFiles';
 import { collapseCompactedChain } from './compaction/collapse';
 
 // Maximum number of images sent to the backend per request. When a conversation
@@ -332,7 +332,7 @@ function refreshIndexedAttachmentFromIndex(
     user: User | undefined,
     spaceId?: string
 ): Attachment {
-    if (!user?.ID || isImageAttachment(attachment)) {
+    if (!user?.ID || isImageAttachment(attachment) || !isIndexBackedAttachment(attachment)) {
         return attachment;
     }
     return refreshAttachmentFromSearchIndex(attachment, SearchService.get(user.ID), spaceId);

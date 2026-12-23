@@ -86,7 +86,6 @@ const AgentPageInner = () => {
     const conversation = useLumoSelector(selectConversationById(curConversationId));
     const space = useLumoSelector(selectSpaceByConversationId(curConversationId));
 
-    const isProcessingAttachment = provisionalAttachments.some((a) => a.processing);
     const isGenerating = conversation?.status === ConversationStatus.GENERATING;
 
     const navigateCallback = useCallback((conversationId: ConversationId) => {
@@ -95,6 +94,7 @@ const AgentPageInner = () => {
 
     const {
         messageChain,
+        attachmentRestore,
         handleSendMessage,
         handleSendArtifactAction,
         handleSendAskUserQuestionsToolResponse,
@@ -114,6 +114,7 @@ const AgentPageInner = () => {
         provisionalAttachments,
         navigateCallback,
     });
+    const isProcessingAttachment = attachmentRestore.blocked || provisionalAttachments.some((a) => a.processing);
 
     useDocumentTitle(activeAgent?.name || LUMO_FULL_APP_TITLE);
 

@@ -14,7 +14,6 @@ import { start } from './listeners';
 import { rootReducer } from './rootReducer';
 import {
     addAttachment,
-    locallyRefreshFilledAttachmentFromRemoteRequest,
     pullAttachmentSuccess,
     pushAttachmentSuccess,
     upsertAttachment,
@@ -27,7 +26,6 @@ const ATTACHMENT_ACTIONS_WITH_DATA = [
     addAttachment.type,
     upsertAttachment.type,
     pushAttachmentSuccess.type,
-    locallyRefreshFilledAttachmentFromRemoteRequest.type,
     pullAttachmentSuccess.type,
 ];
 

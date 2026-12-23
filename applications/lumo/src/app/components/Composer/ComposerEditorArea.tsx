@@ -29,7 +29,7 @@ export interface ComposerEditorAreaProps {
     sendIsDisabled: boolean;
     isDictating?: boolean;
     isGenerating: boolean;
-    isProcessingAttachment: boolean;
+    isWaitingToSend: boolean;
     onAbort?: () => void;
     onSubmit: () => void;
     spaceId?: SpaceId;
@@ -48,7 +48,7 @@ export const ComposerEditorArea = ({
     sendIsDisabled,
     isDictating = false,
     isGenerating,
-    isProcessingAttachment,
+    isWaitingToSend,
     onAbort,
     onSubmit,
     spaceId,
@@ -208,6 +208,13 @@ export const ComposerEditorArea = ({
 
     useMobilePromptHandler(setValue, textareaRef);
 
+    const showSpinner = isWaitingToSend && !isGenerating;
+    const sendTitle = isGenerating
+        ? c('collider_2025: Action').t`Stop generating`
+        : showSpinner
+          ? c('collider_2025: Info').t`Please wait for files to finish processing`
+          : c('collider_2025: Action').t`Send message`;
+
     return (
         <div className="lumo-input relative z-30 flex flex-row flex-nowrap flex-grow items-end gap-3 w-full my-auto p-2 pl-3 border-none lumo-bg-panel-elevated">
             <div className={clsx('composer-text-wrapper', skillTokens.isActive && 'has-skill-tokens')}>
@@ -232,6 +239,7 @@ export const ComposerEditorArea = ({
                     autoCapitalize="sentences"
                     spellCheck
                     readOnly={isDictating}
+                    disabled={isWaitingToSend}
                 />
             </div>
 
@@ -252,34 +260,28 @@ export const ComposerEditorArea = ({
 
             {canShowSendButton && (
                 <div className="composer-submit-button flex flex-row shrink-0 items-end self-end gap-1 h-full">
-                    <Tooltip
-                        title={
-                            isProcessingAttachment
-                                ? c('collider_2025: Info').t`Please wait for files to finish processing`
-                                : isGenerating
-                                  ? c('collider_2025: Action').t`Stop generating`
-                                  : c('collider_2025: Action').t`Send message`
-                        }
-                    >
-                        <Button
-                            icon
-                            pill
-                            className="composer-submit-button__action p-0 border-0"
-                            disabled={sendIsDisabled || (isGenerating && !onAbort)}
-                            onClick={isGenerating ? onAbort : onSubmit}
-                            color="norm"
-                        >
-                            <img
-                                src={isGenerating ? lumoStop : lumoStart}
-                                className="w-full h-full"
-                                draggable={false}
-                                alt={
-                                    isGenerating
-                                        ? c('collider_2025: Action').t`Stop generating`
-                                        : c('collider_2025: Action').t`Start generating`
-                                }
-                            />
-                        </Button>
+                    <Tooltip title={sendTitle}>
+                        <span className="flex shrink-0">
+                            <Button
+                                icon
+                                pill
+                                className="composer-submit-button__action p-0 border-0"
+                                disabled={sendIsDisabled || (isGenerating && !onAbort)}
+                                onClick={isGenerating ? onAbort : onSubmit}
+                                loading={showSpinner}
+                                aria-label={showSpinner ? sendTitle : undefined}
+                                color="norm"
+                            >
+                                {!showSpinner && (
+                                    <img
+                                        src={isGenerating ? lumoStop : lumoStart}
+                                        className="w-full h-full"
+                                        draggable={false}
+                                        alt={isGenerating ? sendTitle : c('collider_2025: Action').t`Start generating`}
+                                    />
+                                )}
+                            </Button>
+                        </span>
                     </Tooltip>
                 </div>
             )}

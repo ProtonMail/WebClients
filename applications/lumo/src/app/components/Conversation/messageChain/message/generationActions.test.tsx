@@ -23,10 +23,13 @@ vi.mock('../../../../providers/IsGuestProvider', () => ({ useIsGuest: () => true
 vi.mock('../../../../providers/WebSearchProvider', () => ({
     useWebSearch: () => ({ isWebSearchButtonToggled: false }),
 }));
-vi.mock('../../../../redux/hooks', () => ({ useLumoSelector: () => ({}), useLumoDispatch: () => vi.fn() }));
+vi.mock('../../../../redux/hooks', () => ({
+    useLumoSelector: (select: (state: typeof reduxState) => unknown) => select(reduxState),
+    useLumoDispatch: () => vi.fn(),
+}));
 vi.mock('../../../../util/telemetry', () => ({ sendMessageEditEvent: vi.fn() }));
 vi.mock('../../../Files', () => ({ ReferenceFilesButton: () => null }));
-vi.mock('../../../Files/Common', () => ({ AttachmentFileCard: () => null }));
+vi.mock('../../../Files/Common', () => import('../../../Files/Common/AttachmentFileCard'));
 vi.mock('../../../LumoAvatar/LumoAvatar/LumoAvatar', () => ({ default: () => null }));
 vi.mock('../../../LumoIcon/LumoIcon', () => ({
     LumoIcon: (props: { 'aria-label'?: string }) => <span>{props['aria-label']}</span>,
@@ -53,7 +56,9 @@ vi.mock('./useCollapsibleMessageContent', () => ({
     }),
 }));
 
+let reduxState: Record<string, unknown> = { attachments: {}, attachmentLoadingState: {} };
 afterEach(() => {
+    reduxState = { attachments: {}, attachmentLoadingState: {} };
     act(() => generationRegistry.abortAll());
 });
 
@@ -121,5 +126,50 @@ it('keeps Edit and Regenerate disabled until Stop cleanup releases the conversat
     fireEvent.click(editButton);
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Edited after Stop' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    expect(edit).toHaveBeenCalledWith(userMessage, 'Edited after Stop', false);
+    expect(edit).toHaveBeenCalledWith(userMessage, 'Edited after Stop', false, expect.any(Function));
+    expect(screen.getByRole('textbox')).toHaveValue('Edited after Stop');
+    act(() => edit.mock.calls[0][3]());
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+});
+
+it('replaces the loading card with the restored upload and opens its preview', () => {
+    const file = { id: 'file', filename: 'sample.txt', mimeType: 'text/plain', uploadedAt: '2026-01-01T00:00:00Z' };
+    const message: Message = {
+        id: 'question',
+        conversationId: 'chat',
+        role: Role.User,
+        createdAt: file.uploadedAt,
+        attachments: [file],
+    };
+    const open = vi.fn();
+    const card = () => (
+        <UserMessage
+            message={message}
+            messageContent=""
+            siblingInfo={{ idx: 0, count: 1, onPrev: vi.fn(), onNext: vi.fn() }}
+            handleEditMessage={vi.fn()}
+            isGenerating={false}
+            onOpenFilePreview={open}
+        />
+    );
+    const restored = { ...file, markdown: 'Restored text' };
+    reduxState = { attachments: {}, attachmentLoadingState: { file: { loading: true } } };
+    const { rerender, container } = render(card());
+    const skeleton = screen.getByTestId('skeleton-loader');
+    const dimensions = (element: Element) =>
+        ['--w-custom', '--h-custom'].map((prop) => getComputedStyle(element).getPropertyValue(prop));
+    const fileCard = skeleton.closest('.file-card')!;
+    expect(screen.getByText(file.filename)).toBeInTheDocument();
+    expect(screen.getByText('Text File')).toBeInTheDocument();
+    expect(fileCard.querySelector('.file-card-footer')).toHaveClass('border-top');
+    fireEvent.click(screen.getByText(file.filename));
+    expect(open).not.toHaveBeenCalled();
+    const size = dimensions(fileCard);
+    expect(size).toEqual(['9rem', '6.5rem']);
+    reduxState = { attachments: { file: restored }, attachmentLoadingState: {} };
+    rerender(card());
+    expect(screen.queryByTestId('skeleton-loader')).toBeNull();
+    expect(dimensions(container.querySelector('.file-card')!)).toEqual(size);
+    fireEvent.click(screen.getByText(file.filename));
+    expect(open).toHaveBeenCalledWith(restored);
 });

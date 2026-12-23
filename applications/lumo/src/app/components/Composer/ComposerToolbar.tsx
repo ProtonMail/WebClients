@@ -22,6 +22,7 @@ import type { FileUploadMode } from './hooks/useFileHandling';
 import './ComposerToolbar.scss';
 
 interface UploadMenuSectionProps {
+    uploadsDisabled?: boolean;
     onFilesSelected: (files: File[]) => void;
     onBrowseDrive: () => void;
     onDrawSketch: () => void;
@@ -31,6 +32,7 @@ interface UploadMenuSectionProps {
 }
 
 const UploadMenuSection = ({
+    uploadsDisabled,
     onFilesSelected,
     onBrowseDrive,
     onDrawSketch,
@@ -63,6 +65,7 @@ const UploadMenuSection = ({
     return (
         <>
             <input
+                disabled={uploadsDisabled}
                 type="file"
                 ref={fileInputRef}
                 id="emptyFileCardInput"
@@ -72,6 +75,7 @@ const UploadMenuSection = ({
                 onChange={handleFileInputChange}
             />
             <Button
+                disabled={uploadsDisabled}
                 ref={uploadButtonRef}
                 icon
                 className={clsx(
@@ -85,7 +89,7 @@ const UploadMenuSection = ({
                 {buttonIcon}
             </Button>
             <UploadMenuDropdown
-                isOpen={showUploadMenu}
+                isOpen={showUploadMenu && !uploadsDisabled}
                 anchorRef={uploadButtonRef}
                 onClose={() => setShowUploadMenu(false)}
                 onUploadFromComputer={handleOpenFileDialog}
@@ -100,6 +104,7 @@ const UploadMenuSection = ({
 
 export interface ComposerToolbarProps {
     composerMode: ComposerMode;
+    uploadsDisabled?: boolean;
     onFilesSelected: (files: File[]) => void;
     onBrowseDrive: () => void;
     onDrawSketch: () => void;
@@ -121,6 +126,7 @@ export interface ComposerToolbarProps {
 
 export const ComposerToolbar = ({
     composerMode,
+    uploadsDisabled,
     onFilesSelected,
     onBrowseDrive,
     onDrawSketch,
@@ -168,7 +174,14 @@ export const ComposerToolbar = ({
         onAcceptDictation();
     }, [onAcceptDictation]);
 
-    const uploadSectionProps = { onFilesSelected, onBrowseDrive, onDrawSketch, fileUploadMode, isAgent };
+    const uploadSectionProps = {
+        uploadsDisabled,
+        onFilesSelected,
+        onBrowseDrive,
+        onDrawSketch,
+        fileUploadMode,
+        isAgent,
+    };
 
     if (composerMode === ComposerMode.GALLERY) {
         return (

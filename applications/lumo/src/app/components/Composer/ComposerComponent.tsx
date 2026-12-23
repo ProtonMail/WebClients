@@ -66,6 +66,7 @@ import { useNativeComposerFileApi } from './hooks/useNativeComposerFileApi';
 import { useNativeComposerLumoStateApi } from './hooks/useNativeComposerLumoStateApi';
 import { useNativeComposerSkillsApi } from './hooks/useNativeComposerSkillsApi';
 import { useNativeComposerHostVisibilityApi } from './hooks/useNativeComposerVisibilityApi';
+import { getSendScope, useQueuedComposerSend } from './hooks/useQueuedComposerSend';
 import { shouldShowLegalDisclaimer } from './legalDisclaimer';
 
 import './ComposerComponent.scss';
@@ -221,10 +222,6 @@ const ComposerComponentInner = ({
         onSelectExcelSheets: handleSelectExcelSheets,
     });
 
-    useEffect(() => {
-        return registerFileDropHandler(handleFileProcessing);
-    }, [registerFileDropHandler, handleFileProcessing]);
-
     const handleDrawSketch = useCallback(() => {
         setShowDrawingModal(true);
     }, []);
@@ -288,52 +285,64 @@ const ComposerComponentInner = ({
         [dispatch, createNotification]
     );
 
-    const sendGenerateMessage = useCallback(
-        async (value: string) => {
-            if (isGenerating || (conversationId !== undefined && generationRegistry.isInProgress(conversationId))) {
-                return;
-            }
-            if (isProcessingAttachment) {
-                console.log('Submission blocked: files are still being processed');
-                return;
-            }
-            if (!value.trim() && !hasAttachments) {
-                return;
-            }
-            if (isConversationClosed) {
-                return;
+    const canSendMessage = useCallback(
+        (value: string) => {
+            if (
+                isGenerating ||
+                (conversationId !== undefined && generationRegistry.isInProgress(conversationId)) ||
+                (!value.trim() && !hasAttachments) ||
+                isConversationClosed ||
+                isFileAnalysisBlocked
+            ) {
+                return false;
             }
             if (isChatLimitBlocked) {
                 ensureTierError();
-                return;
+                return false;
             }
-            if (isFileAnalysisBlocked) {
-                return;
-            }
-            composerInput.clear();
-            await handleSendMessage(value, isWebSearchButtonToggled, buildImageOptions());
+            return true;
         },
-        // composerInput.clear is intentionally omitted from deps — it's stable but the object is created below
         [
-            handleSendMessage,
-            isGenerating,
             conversationId,
-            isWebSearchButtonToggled,
-            isProcessingAttachment,
-            buildImageOptions,
-            isChatLimitBlocked,
-            isFileAnalysisBlocked,
-            isConversationClosed,
             ensureTierError,
             hasAttachments,
+            isChatLimitBlocked,
+            isConversationClosed,
+            isFileAnalysisBlocked,
+            isGenerating,
         ]
+    );
+
+    const sendComposerMessage = useCallback<HandleSendMessage>(
+        async (value, webSearchEnabled, imageOptions) => {
+            if (composerInput.textareaRef.current?.value === value) composerInput.clear();
+            await handleSendMessage(value, webSearchEnabled, imageOptions);
+        },
+        [handleSendMessage]
+    );
+
+    const { submit, isWaitingToSend } = useQueuedComposerSend(
+        getSendScope(conversationId, webDraftKey, showWebComposer, messageChain.at(-1)?.id, provisionalAttachments),
+        isProcessingAttachment,
+        canSendMessage,
+        sendComposerMessage
+    );
+
+    useEffect(() => {
+        if (!isWaitingToSend) return registerFileDropHandler(handleFileProcessing);
+    }, [registerFileDropHandler, handleFileProcessing, isWaitingToSend]);
+
+    const sendGenerateMessage = useCallback(
+        (value: string) => {
+            submit(value, isWebSearchButtonToggled, buildImageOptions());
+        },
+        [buildImageOptions, isWebSearchButtonToggled, submit]
     );
 
     const composerInput = useComposerInput({
         onSubmitCallback: sendGenerateMessage,
         draftKey: webDraftKey,
         isGenerating,
-        isProcessingAttachment,
         isAutocompleteActiveRef,
         onFocus: handleFocus,
         onBlur: handleBlur,
@@ -435,8 +444,8 @@ const ComposerComponentInner = ({
     const canSubmit = !isEmpty || hasAttachments;
     const sendIsDisabled =
         !(isGenerating ?? false) &&
-        (!canSubmit || isProcessingAttachment || isChatLimitBlocked || isFileAnalysisBlocked || isDictating);
-    const canShowSendButton = (isGenerating ?? false) || canSubmit;
+        (!canSubmit || isWaitingToSend || isChatLimitBlocked || isFileAnalysisBlocked || isDictating);
+    const canShowSendButton = (isGenerating ?? false) || canSubmit || isWaitingToSend;
 
     // Update parent component when empty state changes
     useEffect(() => {
@@ -461,6 +470,7 @@ const ComposerComponentInner = ({
 
     // Handle paste events to attach images from clipboard
     useEffect(() => {
+        if (isWaitingToSend) return;
         const handlePaste = async (e: ClipboardEvent) => {
             if (!e.clipboardData?.items) return;
             const imageItems = Array.from(e.clipboardData.items).filter((item) => item.type.startsWith('image/'));
@@ -477,7 +487,7 @@ const ComposerComponentInner = ({
             container.addEventListener('paste', handlePaste);
             return () => container.removeEventListener('paste', handlePaste);
         }
-    }, [handleFileProcessing]);
+    }, [handleFileProcessing, isWaitingToSend]);
 
     // Auto-submit after sketch export: set description as textarea content and send
     useEffect(() => {
@@ -610,6 +620,7 @@ const ComposerComponentInner = ({
                                     )}
                                     {hasAttachments && (
                                         <ComposerAttachmentArea
+                                            removalDisabled={isWaitingToSend}
                                             spaceId={spaceId}
                                             provisionalAttachments={provisionalAttachments}
                                             allRelevantAttachments={allRelevantAttachments}
@@ -625,7 +636,7 @@ const ComposerComponentInner = ({
                                         sendIsDisabled={sendIsDisabled}
                                         isDictating={isDictating}
                                         isGenerating={isGenerating ?? false}
-                                        isProcessingAttachment={isProcessingAttachment}
+                                        isWaitingToSend={isWaitingToSend}
                                         onAbort={onAbort}
                                         onSubmit={handleSubmit}
                                         spaceId={spaceId}
@@ -637,6 +648,7 @@ const ComposerComponentInner = ({
                                         placeholder={placeholder}
                                     />
                                     <ComposerToolbar
+                                        uploadsDisabled={isWaitingToSend}
                                         composerMode={composerMode}
                                         onFilesSelected={handleFilesSelected}
                                         onBrowseDrive={handleBrowseDrive}

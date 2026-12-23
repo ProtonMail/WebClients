@@ -7,6 +7,10 @@ import { getMimeTypeFromName } from './filetypes';
 
 type IndexDocument = NonNullable<ReturnType<SearchService['retrieveDocumentForMention']>>;
 
+export function isIndexBackedAttachment(attachment: Attachment): boolean {
+    return Boolean(attachment.driveNodeId || attachment.autoRetrieved || attachment.conversationContext);
+}
+
 /** Stable key for deduplicating the same document across auto-retrieved and @mentioned attachments. */
 export function getAttachmentDocumentKey(att: Pick<Attachment, 'filename' | 'driveNodeId'>): string {
     return (att.driveNodeId || att.filename).toLowerCase();
@@ -117,11 +121,7 @@ export function refreshAttachmentFromSearchIndex(
     spaceId?: SpaceId,
     query?: string
 ): Attachment {
-    const isIndexBacked =
-        attachment.conversationContext ||
-        attachment.driveNodeId ||
-        attachment.autoRetrieved ||
-        (!attachment.markdown && !attachment.data);
+    const isIndexBacked = isIndexBackedAttachment(attachment) || (!attachment.markdown && !attachment.data);
 
     if (!isIndexBacked) {
         return attachment;

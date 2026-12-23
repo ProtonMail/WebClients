@@ -65,9 +65,6 @@ export const locallyDeleteAttachmentFromLocalRequest = createAction<AttachmentId
 export const locallyDeleteAttachmentFromRemoteRequest = createAction<AttachmentId>(
     'lumo/attachment/locallyDeleteFromRemoteRequest'
 );
-export const locallyRefreshFilledAttachmentFromRemoteRequest = createAction<RemoteFilledAttachment>(
-    'lumo/attachment/refreshFilledFromRemoteRequest'
-);
 export const locallyRefreshShallowAttachmentFromRemoteRequest = createAction(
     'lumo/attachment/refreshShallowFromRemoteRequest',
     prepareAutoBatched<RemoteShallowAttachmentRequest>()
@@ -164,10 +161,6 @@ const attachmentsReducer = createReducer<AttachmentMap>(EMPTY_ATTACHMENT_MAP, (b
         })
         .addCase(locallyDeleteAttachmentFromRemoteRequest, (state, action) => {
             console.log('Action triggered: locallyDeleteAttachmentFromRemoteRequest', action.payload);
-            return state;
-        })
-        .addCase(locallyRefreshFilledAttachmentFromRemoteRequest, (state, action) => {
-            console.log('Action triggered: locallyRefreshAttachmentFromRemoteRequest', action.payload);
             return state;
         })
         .addCase(pullAttachmentRequest, (state, action) => {
