@@ -1079,6 +1079,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Feu servir un subdomini de ${ BRAND_NAME }"
+      ],
+      "Log in now": [
+        "Inicia la sessió ara"
+      ],
+      "Switch accounts": [
+        "Canvia de compte"
       ]
     },
     "action": {
@@ -1892,6 +1898,9 @@
       ],
       "Zero-access encryption": [
         "Xifratge d'accés zero"
+      ],
+      "More daily chats": [
+        "Més xats diaris"
       ]
     },
     "collider_2025: Info": {
@@ -1909,6 +1918,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per les converses importants."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ]
     },
     "colon": {
@@ -4601,6 +4613,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmeu la reserva"
+      ],
+      "Log in to confirm": [
+        "Inicieu la sessió per confirmar"
       ]
     },
     "Google Meet": {
@@ -6644,6 +6659,22 @@
       ],
       "Your team's email addresses will end in:": [
         "Les adreces de correu electrònic del vostre equip acabaran en:"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Us estem redirigint a l'inici de sessió d'aquí a ${ remaining } segon",
+        "Us estem redirigint a l'inici de sessió d'aquí a ${ remaining } segons"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Aquest correu electrònic no pertany al compte amb què heu iniciat la sessió. ${ switchAccountButton } per utilitzar-lo."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Per assegurar-nos que ningú no reservi en nom d'una altra persona, inicieu la sessió amb el compte propietari d'aquesta adreça."
       ]
     },
     "info": {
@@ -7420,6 +7451,9 @@
       ],
       "Subdomain name": [
         "Nom del subdomini"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
       ]
     },
     "label": {
@@ -7871,6 +7905,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ]
     },
     "Message": {

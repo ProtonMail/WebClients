@@ -1079,6 +1079,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
+      ],
+      "Log in now": [
+        "Συνδεθείτε τώρα"
+      ],
+      "Switch accounts": [
+        "Αλλαγή λογαριασμού"
       ]
     },
     "action": {
@@ -4601,6 +4607,9 @@
     "Form": {
       "Confirm your booking": [
         "Επιβεβαιώστε την κράτησή σας"
+      ],
+      "Log in to confirm": [
+        "Συνδεθείτε για επιβεβαίωση"
       ]
     },
     "Google Meet": {
@@ -6644,6 +6653,16 @@
       ],
       "Your team's email addresses will end in:": [
         "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Μεταφορά στη σελίδα σύνδεσης σε ${ remaining } δευτερόλεπτο",
+        "Μεταφορά στη σελίδα σύνδεσης σε ${ remaining } δευτερόλεπτα"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Αυτή η διεύθυνση ηλεκτρονικού ταχυδρομείου δεν ανήκει στον λογαριασμό στον οποίο έχετε συνδεθεί. ${ switchAccountButton } για να το χρησιμοποιήσετε."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Για να διασφαλίσετε ότι κανείς δεν πραγματοποιεί κράτηση στο όνομα κάποιου άλλου, συνδεθείτε με τον λογαριασμό στον οποίο αντιστοιχεί αυτή η διεύθυνση."
       ]
     },
     "info": {

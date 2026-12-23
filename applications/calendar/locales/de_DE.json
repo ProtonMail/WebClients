@@ -1076,6 +1076,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Verwende eine ${ BRAND_NAME }-Subdomain"
+      ],
+      "Log in now": [
+        "Jetzt anmelden"
+      ],
+      "Switch accounts": [
+        "Konto wechseln"
       ]
     },
     "action": {
@@ -1889,6 +1895,9 @@
       ],
       "Zero-access encryption": [
         "Zero-Access Verschlüsselung"
+      ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
       ]
     },
     "collider_2025: Info": {
@@ -1906,6 +1915,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
+      ],
+      "Privacy-first AI assistant": [
+        "Datenschutzorientierter KI-Assistent"
       ]
     },
     "colon": {
@@ -4589,6 +4601,9 @@
     "Form": {
       "Confirm your booking": [
         "Deine Buchung bestätigen"
+      ],
+      "Log in to confirm": [
+        "Melde dich an, um zu bestätigen"
       ]
     },
     "Google Meet": {
@@ -6629,6 +6644,22 @@
       ],
       "Your team's email addresses will end in:": [
         "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email Aliasen und Dark-Web-Warnungen, falls deine Daten je nach außen gelangen."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-Aliasse und Dark-Web-Warnungen"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Du wirst in ${ remaining } Sekunde zur Anmeldung weitergeleitet",
+        "Du wirst in ${ remaining } Sekunden zur Anmeldung weitergeleitet"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Diese E-Mail-Adresse gehört nicht zu dem Konto, bei dem du angemeldet bist. ${ switchAccountButton }, um sie zu verwenden."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Damit niemand im Namen einer anderen Person Termine buchen kann, melde dich mit dem Konto an, zu dem diese E-Mail-Adresse gehört."
       ]
     },
     "info": {
@@ -7405,6 +7436,9 @@
       ],
       "Subdomain name": [
         "Name der Subdomain"
+      ],
+      "Optional add-ons": [
+        "Optionale Add-ons"
       ]
     },
     "label": {
@@ -7856,6 +7890,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Du kannst während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-Lizenzen haben."
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-zu-Ende-verschlüsselte Video-Anrufe"
       ]
     },
     "Message": {
