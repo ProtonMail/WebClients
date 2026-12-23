@@ -6,9 +6,14 @@ export const maxPollingSteps = 5;
 export const interval = 5000;
 
 /**
+ * Calls `cb` up to `counter` times, `interval` apart, until it returns true. Use `usePollCondition` in components.
  * @returns a promise that resolves to true if the data has changed, or false if it hasn't.
  */
-const helper = async (counter: number, cb: () => Promise<boolean>, signal?: AbortSignal) => {
+export const pollCondition = async (
+    counter: number,
+    cb: () => Promise<boolean>,
+    signal?: AbortSignal
+): Promise<boolean> => {
     if (signal?.aborted) {
         return false;
     }
@@ -23,7 +28,7 @@ const helper = async (counter: number, cb: () => Promise<boolean>, signal?: Abor
         return false;
     }
     await wait(interval);
-    return helper(counter - 1, cb, signal);
+    return pollCondition(counter - 1, cb, signal);
 };
 
 /**
@@ -41,6 +46,6 @@ export const usePollCondition = () => {
     return useCallback((cb: () => Promise<boolean>) => {
         abortController.current?.abort();
         abortController.current = new AbortController();
-        return helper(maxPollingSteps, cb, abortController.current.signal);
+        return pollCondition(maxPollingSteps, cb, abortController.current.signal);
     }, []);
 };

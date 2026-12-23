@@ -11,6 +11,7 @@ import { BYOE_QUOTA_THRESHOLD_RATIO } from '@proton/activation/src/constants';
 import { EASY_SWITCH_SOURCES, OAUTH_PROVIDER } from '@proton/activation/src/interface';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { disableStorageSelection } from '@proton/organization/members/helper';
+import { pollCondition } from '@proton/payments-hooks/ui/hooks/usePollCondition';
 import { createPaymentSubscription } from '@proton/payments/core/api/createPaymentSubscription';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { getAppliedOffer, getCodes } from '@proton/payments/core/subscription/helpers';
@@ -211,9 +212,24 @@ const setPassB2BAdminSeatStorage = async (api: Api, selfMember: Member) => {
     await api(updateQuota(selfMember.ID, storage));
 };
 
+/**
+ * The subscription is applied from Chargebee events after the payment, so the user can stay free for some seconds, and
+ * the API refuses to set up the organization until then. Polls like the upgrade flows do, for up to 30 s (CI saw the
+ * user still free 20 s after paying), then lets the API return its error.
+ */
+const waitForPaidUser = async (api: Api, user: User) => {
+    if (!isPaid(user)) {
+        await pollCondition(7, async () => {
+            user = await getUser(api).catch(() => user);
+            return isPaid(user);
+        });
+    }
+    return user;
+};
+
 export const handleSetupOrg = async ({
     api,
-    user,
+    user: initialUser,
     password,
     keyPassword,
     orgName,
@@ -226,6 +242,7 @@ export const handleSetupOrg = async ({
     orgName: string;
     isPassB2B?: boolean;
 }) => {
+    const user = await waitForPaidUser(api, initialUser);
     const members = await getAllMembers(api);
     const selfMember = members.find(({ Self }) => !!Self);
     const [userKey] = await getDecryptedUserKeysHelper(user, keyPassword);
