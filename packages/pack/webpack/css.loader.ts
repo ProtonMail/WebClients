@@ -45,7 +45,6 @@ export default ({ browserslist, noLogicalScss }: Pick<WebpackOptions, 'browsersl
             options: {
                 implementation: require('sass'),
                 sassOptions: {
-                    outputStyle: 'compressed',
                     /** Dart Sass prepends a UTF-8 BOM to any compressed module whose output
                      * contains non-ASCII (sass-loader forces `style: 'compressed'` in
                      * production, so this only bites prod builds). postcss >=8.5.20 preserves
