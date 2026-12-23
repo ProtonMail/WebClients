@@ -53,7 +53,7 @@ const config: Configuration = {
         },
     },
     module: {
-        strictExportPresence: true,
+        parser: { javascript: { exportsPresence: 'error' } },
         rules: [
             ...getJsLoaders({ ...webpackOptions, browserslist: browserslistQuery, hasReactRefresh: false }),
             ...getCssLoaders({ browserslist: undefined, noLogicalScss: true }),

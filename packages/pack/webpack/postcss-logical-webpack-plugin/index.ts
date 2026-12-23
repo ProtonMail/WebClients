@@ -59,7 +59,7 @@ export default class PostCssLogicalWebpackPlugin {
                                     from: undefined,
                                     to: undefined,
                                 });
-                                const filename = `${path.replace(/\.css/, '.ltr.css')}`;
+                                const filename = path.replace(/\.css$/, '.ltr.css');
                                 const source = new sources.RawSource(result.css);
                                 if (compilation.getAsset(filename)) {
                                     compilation.updateAsset(filename, source);

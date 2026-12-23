@@ -2,10 +2,8 @@ import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
 import browserslist from 'browserslist';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
-import * as path from 'path';
 import { type Configuration, DefinePlugin } from 'webpack';
 import 'webpack-dev-server';
-import { parseResource } from 'webpack/lib/util/identifier';
 
 import getAssetsLoaders from '@proton/pack/webpack/assets.loader';
 import getCssLoaders from '@proton/pack/webpack/css.loader';
@@ -40,7 +38,7 @@ const config: Configuration = {
         aggregateTimeout: 600,
     },
     module: {
-        strictExportPresence: true, // Make missing exports an error instead of warning
+        parser: { javascript: { exportsPresence: 'error' } }, // Make missing exports an error instead of warning
         rules: [...getJsLoaders(loaderOptions), ...getCssLoaders(loaderOptions), ...getAssetsLoaders()],
     },
     resolve: {
@@ -73,17 +71,7 @@ const config: Configuration = {
 
             return result;
         },
-        assetModuleFilename: (data) => {
-            const { path: file } = parseResource(data?.filename || '');
-            const ext = path.extname(file);
-            const base = path.basename(file);
-            const name = base.slice(0, base.length - ext.length);
-            if (name.includes('.var')) {
-                const replacedNamed = name.replace('.var', '-var');
-                return `${assetsFolder}/${replacedNamed}.[hash][ext]`;
-            }
-            return `${assetsFolder}/[name].[hash][ext]`;
-        },
+        assetModuleFilename: `${assetsFolder}/[name].[hash][ext]`,
     },
     plugins: [
         new HtmlWebpackPlugin({

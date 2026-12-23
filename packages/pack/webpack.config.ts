@@ -1,10 +1,7 @@
 import browserslist from 'browserslist';
 import type { IncomingMessage } from 'http';
-import path from 'path';
 import type { Configuration } from 'webpack';
 import 'webpack-dev-server';
-// @ts-ignore
-import { parseResource } from 'webpack/lib/util/identifier';
 
 import type { WebpackOptions } from './lib/interface';
 import getAssetsLoaders from './webpack/assets.loader';
@@ -102,28 +99,17 @@ export const getConfig = (webpackOptions: WebpackOptions): Configuration => {
                 ...getCssLoaders(loaderOptions),
                 ...getAssetsLoaders(),
             ],
-            strictExportPresence: true, // Make missing exports an error instead of warning
+            parser: { javascript: { exportsPresence: 'error' } }, // Make missing exports an error instead of warning
         },
         optimization: getOptimizations(webpackOptions),
         output: {
-            assetModuleFilename: (data) => {
-                const { path: file } = parseResource(data?.filename || '');
-                const ext = path.extname(file);
-                const base = path.basename(file);
-                const name = base.slice(0, base.length - ext.length);
-                if (name.includes('.var')) {
-                    const replacedNamed = name.replace('.var', '-var');
-                    return `${assetsFolder}/${replacedNamed}.[hash][ext]`;
-                }
-                return `${assetsFolder}/[name].[hash][ext]`;
-            },
+            assetModuleFilename: `${assetsFolder}/[name].[hash][ext]`,
             chunkFilename: (pathData) => {
                 const result = webpackOptions.isProduction
                     ? `${assetsFolder}/[name].[contenthash:8].chunk.js`
                     : `${assetsFolder}/[name].chunk.js`;
                 const chunkName = pathData?.chunk?.name;
                 if (chunkName && (chunkName.startsWith('date-fns/') || chunkName.startsWith('locales/'))) {
-                    // @ts-ignore
                     const strippedChunkName = chunkName.replaceAll(/-index-js|-json/g, '');
                     return result.replace('[name]', strippedChunkName);
                 }
