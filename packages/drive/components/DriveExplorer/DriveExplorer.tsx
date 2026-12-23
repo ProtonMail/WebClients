@@ -193,7 +193,8 @@ interface DriveExplorerProps {
 
     /**
      * Disable multi-selection (Ctrl/Shift+click).
-     * When true, only single selection is allowed.
+     * When true, only single selection is allowed: Ctrl/Shift+click select only the clicked item,
+     * and Space selects only the focused item, or clears the selection if it is already selected.
      */
     isMultiSelectionDisabled?: boolean;
 

@@ -1,5 +1,8 @@
+import { SortField } from '@proton/drive/modules/sorting';
 import type { Device } from '@proton/drive/sdk';
+import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
+import { DEVICES_SORT_CONFIG } from './devices.sorting';
 import { useDevicesStore } from './useDevices.store';
 
 vi.mock('@proton/drive/modules/nodes', () => ({
@@ -11,7 +14,15 @@ const makeDevice = (uid: string, name: string): Device =>
 
 describe('useDevicesStore', () => {
     beforeEach(() => {
-        useDevicesStore.setState({ items: new Map(), sortedItemUids: [], isLoading: false, hasEverLoaded: false });
+        useDevicesStore.setState({
+            items: new Map(),
+            sortedItemUids: [],
+            sortField: SortField.name,
+            direction: SORT_DIRECTION.ASC,
+            sortConfig: DEVICES_SORT_CONFIG,
+            isLoading: false,
+            hasEverLoaded: false,
+        });
     });
 
     it('adds a device and sorts by name', () => {
@@ -21,6 +32,21 @@ describe('useDevicesStore', () => {
 
         // Alpha < Mango < Zeta
         expect(useDevicesStore.getState().sortedItemUids).toEqual(['1', '3', '2']);
+    });
+
+    it('sorts by name descending and keeps that order for new devices', () => {
+        useDevicesStore.getState().setItem(makeDevice('1', 'Alpha'));
+        useDevicesStore.getState().setItem(makeDevice('2', 'Zeta'));
+
+        useDevicesStore.getState().setSorting({
+            sortField: SortField.name,
+            direction: SORT_DIRECTION.DESC,
+            sortConfig: DEVICES_SORT_CONFIG,
+        });
+        expect(useDevicesStore.getState().sortedItemUids).toEqual(['2', '1']);
+
+        useDevicesStore.getState().setItem(makeDevice('3', 'Mango'));
+        expect(useDevicesStore.getState().sortedItemUids).toEqual(['2', '3', '1']);
     });
 
     it('re-sorts after rename', () => {

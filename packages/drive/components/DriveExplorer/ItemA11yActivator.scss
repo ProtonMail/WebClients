@@ -1,3 +1,6 @@
+@use 'sass:map';
+@use '~@proton/styles/scss/lib/config' as *;
+
 .item-a11y-activator {
 	// Opt out of the browser's double-tap-to-zoom gesture (panning and pinch-zoom stay
 	// allowed). Double tap opens the item, handled in useItemInteraction; without this
@@ -7,8 +10,9 @@
 	// browsers keep on zoomable pages, so the first tap selects without waiting.
 	touch-action: manipulation;
 
-	// Suppress the button's native outline — the row tr draws it instead via
-	// :focus-within below, so it is never clipped by overflow:hidden containers.
+	// Suppress the button's native outline — the row/card container draws
+	// a border layer instead (see :has(.item-a11y-activator:focus-visible) below), so it is
+	// never clipped by overflow:hidden containers.
 	&:focus-visible {
 		outline: none;
 	}
@@ -16,9 +20,19 @@
 
 // Draw the focus ring on the row/card container so it spans the full element
 // and is not clipped by the virtual-list container's overflow:hidden.
+// The container must be positioned (both the row and the grid card are `relative`).
 .item-a11y-container:has(.item-a11y-activator:focus-visible) {
-	outline: 2px solid var(--focus-outline);
-	outline-offset: -2px;
+	// Drawn on a layer above the cells: an outline on the container itself is painted
+	// below positioned cells (checkbox, context menu), whose bottom border then cuts it.
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: map.get($z-indexes, 'up') + 1; // above the cells, which use the 'up' z-index
+		border: 2px solid var(--focus-outline);
+		border-radius: inherit;
+		pointer-events: none;
+	}
 }
 
 td.item-a11y-activator-cell {

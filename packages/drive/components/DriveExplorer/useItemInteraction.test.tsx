@@ -25,10 +25,14 @@ const Activator = ({
     events,
     conditions,
     selection,
+    isSelected = false,
+    isMultiSelectionDisabled,
 }: {
     events: DriveExplorerEvents;
     conditions: DriveExplorerConditions;
     selection: DriveExplorerSelection;
+    isSelected?: boolean;
+    isMultiSelectionDisabled?: boolean;
 }) => {
     const {
         handleMouseDown,
@@ -38,12 +42,14 @@ const Activator = ({
         handleTouchMove,
         handleTouchCancel,
         handleTouchEnd,
+        handleKeyDown,
     } = useItemInteraction({
         itemId: ITEM_ID,
-        isSelected: false,
+        isSelected,
         selection,
         events,
         conditions,
+        isMultiSelectionDisabled,
     });
 
     return (
@@ -58,6 +64,7 @@ const Activator = ({
             onTouchMove={handleTouchMove}
             onTouchCancel={handleTouchCancel}
             onTouchEnd={handleTouchEnd}
+            onKeyDown={handleKeyDown}
         />
     );
 };
@@ -68,12 +75,13 @@ const renderActivator = (
         isDoubleClickable: () => true,
         isSelectable: () => true,
         hasContextMenu: () => true,
-    }
+    },
+    options: { isSelected?: boolean; isMultiSelectionDisabled?: boolean } = {}
 ) => {
     const onItemDoubleClick = vi.fn();
     const selection = buildSelection();
     const { unmount } = render(
-        <Activator events={{ onItemDoubleClick }} conditions={conditions} selection={selection} />
+        <Activator events={{ onItemDoubleClick }} conditions={conditions} selection={selection} {...options} />
     );
     return { onItemDoubleClick, selection, unmount, activator: screen.getByTestId('activator') };
 };
@@ -317,5 +325,43 @@ describe('useItemInteraction mouse selection', () => {
 
         expect(selection.selectionMethods.toggleRange).toHaveBeenCalled();
         expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
+    });
+
+    describe('with multi-selection disabled', () => {
+        it.each([
+            ['Ctrl', { ctrlKey: true }],
+            ['Meta', { metaKey: true }],
+            ['Shift', { shiftKey: true }],
+        ])('selects only the clicked item on a %s + click', (_, modifiers) => {
+            const { activator, selection } = renderActivator(undefined, { isMultiSelectionDisabled: true });
+
+            mouseClick(activator, modifiers);
+
+            expect(selection.selectionMethods.selectItem).toHaveBeenCalledWith(ITEM_ID);
+            expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
+            expect(selection.selectionMethods.toggleRange).not.toHaveBeenCalled();
+        });
+
+        it('selects only the focused item on Space', () => {
+            const { activator, selection } = renderActivator(undefined, { isMultiSelectionDisabled: true });
+
+            fireEvent.keyDown(activator, { key: ' ' });
+
+            expect(selection.selectionMethods.selectItem).toHaveBeenCalledWith(ITEM_ID);
+            expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
+        });
+
+        it('clears the selection on Space when the item is already selected', () => {
+            const { activator, selection } = renderActivator(undefined, {
+                isMultiSelectionDisabled: true,
+                isSelected: true,
+            });
+
+            fireEvent.keyDown(activator, { key: ' ' });
+
+            expect(selection.selectionMethods.clearSelections).toHaveBeenCalledTimes(1);
+            expect(selection.selectionMethods.selectItem).not.toHaveBeenCalled();
+            expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
+        });
     });
 });

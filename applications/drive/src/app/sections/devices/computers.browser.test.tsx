@@ -1,7 +1,9 @@
 import { describe, expect } from 'vitest';
+import { userEvent } from 'vitest/browser';
 
 import type { FakeVolumeConfig } from '@proton/drive/modules/testing';
 import { NotificationsText } from '@proton/drive/modules/testing/pageObjects';
+import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { driveTest as test } from '../../utils/tests/driveTest';
 
@@ -65,6 +67,11 @@ const deleteConfig = {
 // The default name of a device, as quark gives it.
 const deleteDeviceName = 'RootFolder';
 
+const listConfig = {
+    alpha: { type: 'mac', name: 'Alpha', folders: {} },
+    zeta: { type: 'windows', name: 'Zeta', folders: {} },
+} satisfies FakeVolumeConfig;
+
 describe('Computers', () => {
     describe('sidebar', () => {
         test.scoped({ url: '/devices', volumeConfig: sidebarConfig });
@@ -93,6 +100,33 @@ describe('Computers', () => {
             await fileBrowser.verifyItemsExist('folder4');
             await fileBrowser.clickBreadcrumb('folder2');
             await fileBrowser.verifyItemsExist('folder3');
+        });
+    });
+
+    describe('list', () => {
+        test.scoped({ url: '/devices', volumeConfig: listConfig });
+
+        test('sorts by name while a device is selected', async ({ fileBrowser }) => {
+            await fileBrowser.verifySorted(['Alpha', 'Zeta']);
+            await fileBrowser.selectDevice('Alpha');
+            await fileBrowser.verifyOnlyItemSelected('Alpha');
+
+            await fileBrowser.sortBy('Name', SORT_DIRECTION.DESC);
+
+            await fileBrowser.verifySorted(['Zeta', 'Alpha']);
+            await fileBrowser.verifyOnlyItemSelected('Alpha');
+        });
+
+        test('selects one device at a time', async ({ fileBrowser }) => {
+            await fileBrowser.selectDevice('Alpha');
+
+            await userEvent.keyboard('{Shift>}');
+            await fileBrowser.selectDevice('Zeta');
+            await userEvent.keyboard('{/Shift}');
+            await fileBrowser.verifyOnlyItemSelected('Zeta');
+
+            await userEvent.keyboard(' ');
+            await fileBrowser.verifyNoItemSelected();
         });
     });
 

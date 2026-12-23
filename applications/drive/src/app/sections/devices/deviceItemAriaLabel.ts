@@ -7,9 +7,10 @@ interface GetDeviceItemAriaLabelParams {
     index: number;
 }
 
-// Aria-label for the device row activator. Devices can't be selected, so the
-// selection state is ignored. Output is "Device: <name>", or "Device #<n>" as
-// a positional fallback when the device data is not yet available.
+// Aria-label for the device row activator. The selection state is not part of
+// the label: the activator already exposes it through aria-pressed. Output is
+// "Device: <name>", or "Device #<n>" as a positional fallback when the device
+// data is not yet available.
 export const getDeviceItemAriaLabel = ({ device, index }: GetDeviceItemAriaLabelParams): string => {
     if (!device?.name) {
         const position = index + 1;
