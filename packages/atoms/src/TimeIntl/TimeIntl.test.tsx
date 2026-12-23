@@ -4,7 +4,7 @@ import { fromUnixTime, getUnixTime } from 'date-fns';
 import { readableTimeIntl } from '@proton/shared/lib/helpers/time';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
-import TimeIntl from './TimeIntl';
+import { TimeIntl } from './TimeIntl';
 
 vi.mock('@proton/shared/lib/i18n', () => ({
     dateLocale: {

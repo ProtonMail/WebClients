@@ -1,7 +1,8 @@
 import { c } from 'ttag';
 
+import { Time, getReadableTime } from '@proton/atoms/Time/Time';
+
 import Info from '../../components/link/Info';
-import Time, { getReadableTime } from '../../components/time/Time';
 
 interface Props {
     nextSubscriptionStart: number;

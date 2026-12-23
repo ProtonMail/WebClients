@@ -5,6 +5,7 @@ import type { Mock } from 'vitest';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { getModelState } from '@proton/account/testing/getModelState';
+import { getReadableTime } from '@proton/atoms/Time/Time';
 import { PLANS } from '@proton/payments/core/constants';
 import type { SavedPaymentMethod } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -13,7 +14,6 @@ import { getSubscriptionState } from '@proton/payments/testing/redux-state';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
-import { getReadableTime } from '../../components/time/Time';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import { useCancelSubscriptionFlow } from '../payments/subscription/cancelSubscription/useCancelSubscriptionFlow';
 import LearnMoreModal from './LearnMoreModal';

@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { getUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
+import { Time } from '@proton/atoms/Time/Time';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
 import { getFlagSvg } from '@proton/components/components/country/flag';
 import { SortingTableHeader } from '@proton/components/components/table/SortingTableHeader';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableRow from '@proton/components/components/table/TableRow';
-import Time from '@proton/components/components/time/Time';
 import { type CountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { parseISOSafely } from '@proton/shared/lib/helpers/time';

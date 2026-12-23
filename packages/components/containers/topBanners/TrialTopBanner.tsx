@@ -12,6 +12,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Time } from '@proton/atoms/Time/Time';
 import useDateCountdown from '@proton/hooks/useDateCountdown';
 import { getSoonestEndingSubscription, isTrial } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -23,7 +24,6 @@ import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
 import SettingsLink from '../../components/link/SettingsLink';
 import useModalState from '../../components/modalTwo/useModalState';
-import Time from '../../components/time/Time';
 import TimeRemaining from '../../components/timeRemaining/TimeRemaining';
 import PassTrialTopBanner from '../pass/dashboard/PassTrialTopBanner';
 import { isAutoAssignedPassProfessionalTrial } from '../pass/dashboard/helpers';

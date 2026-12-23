@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 
 import { readableTime } from '@proton/shared/lib/helpers/time';
 
-import Time from './Time';
+import { Time } from './Time';
 
 describe('Time component', () => {
     const unixDate = 1552897937;

@@ -4,8 +4,8 @@ import { addDays, getUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import { Time } from '@proton/atoms/Time/Time';
 import Price from '@proton/components/components/price/Price';
-import Time from '@proton/components/components/time/Time';
 import { getTotalBillingText } from '@proton/components/containers/payments/subscription/helpers/getTotalBillingText';
 import type { PaymentsContextOptimisticType } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { createCheckoutView } from '@proton/payments-ui/ui/headless-checkout/checkout-view';

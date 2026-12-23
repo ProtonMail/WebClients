@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
-import { getReadableTime } from '../../components/time/Time';
+import { getReadableTime } from '@proton/atoms/Time/Time';
+
 import StartDateCheckoutRow from './StartDateCheckoutRow';
 
 describe('StartDateCheckoutRow', () => {

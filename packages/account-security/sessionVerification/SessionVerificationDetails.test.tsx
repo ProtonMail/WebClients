@@ -2,9 +2,8 @@ import { render, screen } from '@testing-library/react';
 
 import SessionVerificationDetails from './SessionVerificationDetails';
 
-vi.mock('@proton/components/components/time/Time', () => ({
-    __esModule: true,
-    default: () => <span>time</span>,
+vi.mock('@proton/atoms/Time/Time', () => ({
+    Time: () => <span>time</span>,
 }));
 
 const NO_DETAILS_NOTE = /No device or location details are available for this sign-in/;

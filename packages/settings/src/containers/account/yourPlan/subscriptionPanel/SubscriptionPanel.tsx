@@ -7,10 +7,10 @@ import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Meter } from '@proton/atoms/Meter/Meter';
+import { Time } from '@proton/atoms/Time/Time';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { StripedList } from '@proton/components/components/stripedList/StripedList';
-import Time from '@proton/components/components/time/Time';
 import PassSwitchToBasicPrompt from '@proton/components/containers/pass/dashboard/PassSwitchToBasicPrompt';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import {

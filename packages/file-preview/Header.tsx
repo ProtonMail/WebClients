@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { TimeIntl } from '@proton/atoms/TimeIntl/TimeIntl';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
-import TimeIntl from '@proton/components/components/time/TimeIntl';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import { MimeProtonDoc } from '@proton/file-icons/icons/MimeProtonDoc';

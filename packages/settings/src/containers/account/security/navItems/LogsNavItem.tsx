@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { selectEffectiveLogAuth } from '@proton/account/securitySettings/selectors';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import Time from '@proton/components/components/time/Time';
+import { Time } from '@proton/atoms/Time/Time';
 import SettingsNavItem from '@proton/components/containers/layout/SettingsNavItem';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { IcMonitor } from '@proton/icons/icons/IcMonitor';

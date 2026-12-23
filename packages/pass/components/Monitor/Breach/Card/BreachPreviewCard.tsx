@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Time from '@proton/components/components/time/Time';
+import { Time } from '@proton/atoms/Time/Time';
 import { getBreachIcon } from '@proton/components/containers/credentialLeak/helpers';
 import clsx from '@proton/utils/clsx';
 

@@ -3,12 +3,12 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { Time } from '@proton/atoms/Time/Time';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
-import Time from '@proton/components/components/time/Time';
 import InvoiceStateBadge from '@proton/components/containers/invoices/InvoiceStateBadge';
 import InvoiceTypeTitle from '@proton/components/containers/invoices/InvoiceTypeTitle';
 import { getInvoicePaymentsVersion } from '@proton/payments-hooks/invoices/helpers';

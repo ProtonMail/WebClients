@@ -4,7 +4,7 @@ import { addDays, addMonths, getUnixTime } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
-import Time, { getReadableTime } from '@proton/components/components/time/Time';
+import { Time, getReadableTime } from '@proton/atoms/Time/Time';
 import { type PaymentsCheckoutUI, getCheckoutUi } from '@proton/payments/core/checkout';
 import { type CheckoutModifiers, getCheckoutModifiers } from '@proton/payments/core/checkout-modifiers';
 import { CYCLE, PLANS, PLAN_NAMES, TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';

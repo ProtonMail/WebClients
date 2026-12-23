@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import type { ButtonLikeShape } from '@proton/atoms/Button/ButtonLike';
+import { Time } from '@proton/atoms/Time/Time';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import { hasBundle } from '@proton/payments/core/subscription/helpers';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
-import Time from '../../../../components/time/Time';
 import type { Upsell } from '../helpers/dashboard-upsells';
 import UpsellPanel from './UpsellPanel';
 import UpsellPriceV1 from './components/UpsellPriceV1';

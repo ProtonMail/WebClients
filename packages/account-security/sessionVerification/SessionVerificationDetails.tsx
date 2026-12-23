@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Time from '@proton/components/components/time/Time';
+import { Time } from '@proton/atoms/Time/Time';
 import type { IconComponent } from '@proton/icons/component';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcDesktop } from '@proton/icons/icons/IcDesktop';
