@@ -603,6 +603,24 @@
       ],
       "Word count": [
         "Število besed"
+      ],
+      "Add": [
+        "Dodaj"
+      ],
+      "Clear": [
+        "Počisti"
+      ],
+      "More options": [
+        "Več možnosti"
+      ],
+      "Next page": [
+        "Naslednja stran"
+      ],
+      "Previous page": [
+        "Prejšnja stran"
+      ],
+      "Upload": [
+        "Naloži"
       ]
     },
     "Addon": {
@@ -2441,6 +2459,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Ime, ki ga ni mogoče dešifrirati"
+      ],
+      "No file to upload": [
+        "Ni datoteke za nalaganje"
+      ],
+      "Something went wrong, please try again later": [
+        "Nekaj ​​je šlo narobe. Poskusite kasneje."
+      ],
+      "Upload failed": [
+        "Nalaganje ni uspelo"
+      ],
+      "We were not able to load some items": [
+        "Nekatere predmete ni bilo mogoče naložiti"
       ]
     },
     "Error message": {
@@ -3448,6 +3478,24 @@
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Prav tako boste izgubite dostop do funkcij ${ boldPlanTitle }:"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } izbrano",
+        "${ selectedCount } izbrani",
+        "${ selectedCount } izbrane",
+        "${ selectedCount } izbranih"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Število prenosov vključuje tako dejanske prenose kot tudi primere predogleda datotek."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrirani podatki so nekoliko večji zaradi šifriranja in podpisov, ki zagotavljajo varnost vaših podatkov."
+      ],
+      "This folder is empty": [
+        "Ta mapa je prazna"
+      ],
+      "Uploaded": [
+        "Naloženo"
       ]
     },
     "Label": {
@@ -3699,6 +3747,15 @@
       ],
       "Your password (admin)": [
         "Vaše geslo (admin)"
+      ],
+      "Modified": [
+        "Spremenjeno"
+      ],
+      "Name": [
+        "Ime"
+      ],
+      "Size": [
+        "Velikost"
       ]
     },
     "Link": {
@@ -5620,6 +5677,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Vrednosti, ločene s tabulatorji (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Odpri v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Odpri v ${ appName } (beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -6495,6 +6558,9 @@
       ],
       "Your exposed information": [
         "Vaša razkrita informacija"
+      ],
+      "Sort files/folders": [
+        "Razporedi datoteke/mape"
       ]
     },
     "Today icon tooltip in mini calendar": {

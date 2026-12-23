@@ -685,6 +685,55 @@
       ],
       "Yes, it was me": [
         "Evet, bendim"
+      ],
+      "Add": [
+        "Ekle"
+      ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
+      ],
+      "Clear": [
+        "Temizle"
+      ],
+      "Clear all": [
+        "Tümünü temizle"
+      ],
+      "Forward": [
+        "İlet"
+      ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
+      ],
+      "More options": [
+        "Diğer seçenekler"
+      ],
+      "Move here": [
+        "Buraya taşı"
+      ],
+      "Next page": [
+        "Sonraki sayfa"
+      ],
+      "Previous page": [
+        "Önceki sayfa"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
+      ],
+      "Save here": [
+        "Buraya kaydet"
+      ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
+      ],
+      "Upload": [
+        "Yükle"
       ]
     },
     "Addon": {
@@ -1100,6 +1149,9 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
       ]
     },
     "collider_2025: Info": {
@@ -2827,6 +2879,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
+      ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Bu dosya aygıtınızdan okunamadı. Dosya taşınmış veya silinmiş olabilir ya da tarayıcı dosyanın erişimini kaybetmiş olabilir. Dosyayı tekrar sürükleyip bırakın ya da Yükle düğmesini kullanarak yükleyin."
+      ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
+      ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
+      ],
+      "No file to upload": [
+        "Yüklenecek bir dosya yok"
+      ],
+      "Something went wrong, please try again later": [
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Çakışma yöntemi bilinmiyor: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Yüklenemedi"
+      ],
+      "We were not able to load some items": [
+        "Bazı ögeler yüklenemedi"
       ]
     },
     "Error message": {
@@ -4128,6 +4222,72 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Kendi hesap bilgilerinizi görmeyi sürdürebileceksiniz. Ancak kuruluşunuzun tüm kullanıcı hesapları silinecek."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
+      ],
+      "Can't move to another location": [
+        "Başka bir konuma taşınamıyor"
+      ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
+      ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
+      ],
+      "Not supported": [
+        "Desteklenmiyor"
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
+      ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
+      ],
+      "This folder is empty": [
+        "Bu klasör boş"
+      ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
+      ],
+      "Uploaded": [
+        "Yüklendi"
+      ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
+      ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
       ]
     },
     "Label": {
@@ -4442,6 +4602,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
+      "Item #${ position }": [
+        "Öge no ${ position }"
+      ],
+      "Modified": [
+        "Değiştirilme"
+      ],
+      "Name": [
+        "Ad"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
+      "Size": [
+        "Boyut"
       ]
     },
     "Link": {
@@ -6178,6 +6359,9 @@
       ],
       "yourdomain.com": [
         "etkialaniniz.com"
+      ],
+      "New folder": [
+        "Yeni klasör"
       ]
     },
     "Plan description": {
@@ -6580,6 +6764,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Sekme ile ayrılmış değerler (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "${ appName } ile aç"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (Beta) ile aç"
       ]
     },
     "sheets_2025:Info": {
@@ -7540,6 +7730,28 @@
       ],
       "Your subdomain is ready": [
         "Alt etki alanınız hazır"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
+      "Move ${ count } item": [
+        "${ count } öğeyi taşı",
+        "${ count } öğeyi taşı"
+      ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
+      "Sort files/folders": [
+        "Dosyaları/klasörleri sırala"
+      ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7814,6 +8026,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
       ]
     }
   }

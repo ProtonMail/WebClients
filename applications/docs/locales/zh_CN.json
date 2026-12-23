@@ -663,6 +663,30 @@
       ],
       "Yes, it was me": [
         "是我本人"
+      ],
+      "Add": [
+        "添加"
+      ],
+      "Clear": [
+        "清除"
+      ],
+      "More options": [
+        "更多选项"
+      ],
+      "Next page": [
+        "下一页"
+      ],
+      "Previous page": [
+        "上一页"
+      ],
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
+      ],
+      "Save here": [
+        "保存到此处"
+      ],
+      "Upload": [
+        "已上传"
       ]
     },
     "Addon": {
@@ -1063,6 +1087,9 @@
       ],
       "Zero-access encryption": [
         "零访问加密"
+      ],
+      "More daily chats": [
+        "每日更多聊天次数"
       ]
     },
     "collider_2025: Info": {
@@ -2420,7 +2447,7 @@
         "无效优惠券"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Invalid verification code": [
         "验证码无效"
@@ -2697,6 +2724,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 无法解密的名称"
+      ],
+      "Failed to open folder": [
+        "无法打开文件夹"
+      ],
+      "No file to upload": [
+        "没有要上传的文件"
+      ],
+      "Something went wrong, please try again later": [
+        "发生错误，请稍后重试"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "未知冲突策略：${ strategy }"
+      ],
+      "Upload failed": [
+        "上传失败"
+      ],
+      "We were not able to load some items": [
+        "我们无法加载部分项目"
       ]
     },
     "Error message": {
@@ -3842,6 +3887,36 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "您仍然可以查看您自己的账户数据，但所有用户账户将从您的组织中移除。"
+      ],
+      "${ selectedCount } selected": [
+        "已选择 ${ selectedCount }"
+      ],
+      "Could not check folder permissions": [
+        "无法检查文件夹权限"
+      ],
+      "No folders here": [
+        "此处没有文件夹"
+      ],
+      "No other folders here": [
+        "此处没有其他文件夹"
+      ],
+      "Open a folder first": [
+        "请先打开文件夹"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下载次数是在线预览和实际下载的总次数。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
+      ],
+      "This folder is empty": [
+        "此文件夹为空"
+      ],
+      "This folder is view only": [
+        "此文件夹仅可查看"
+      ],
+      "Uploaded": [
+        "已上传"
       ]
     },
     "Label": {
@@ -4129,6 +4204,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 无法解密的名称"
+      ],
+      "Item #${ position }": [
+        "项目 #${ position }"
+      ],
+      "Modified": [
+        "修改时间"
+      ],
+      "Name": [
+        "名称"
+      ],
+      "Open ${ row.name }": [
+        "打开 ${ row.name }"
+      ],
+      "Scrollable content": [
+        "可滚动内容"
+      ],
+      "Size": [
+        "大小"
       ]
     },
     "Link": {
@@ -5799,6 +5892,9 @@
       ],
       "yourdomain.com": [
         "你的域名.com"
+      ],
+      "New folder": [
+        "新建文件夹"
       ]
     },
     "Plan description": {
@@ -6187,6 +6283,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "制表符分隔值 (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "在 ${ appName } 中打开"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "在 ${ appName } (Beta) 中打开"
       ]
     },
     "sheets_2025:Info": {
@@ -7107,6 +7209,12 @@
       ],
       "Your subdomain is ready": [
         "您的子域名已准备就绪"
+      ],
+      "Save to folder": [
+        "保存到文件夹"
+      ],
+      "Sort files/folders": [
+        "文件/文件夹排序"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7361,6 +7469,14 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的试用将于 ${ textDate } 结束。若在 ${ textDate } 前取消，则不会向您收费。${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 个文件夹"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 个项目"
       ]
     }
   }

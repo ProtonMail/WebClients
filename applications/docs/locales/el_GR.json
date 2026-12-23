@@ -685,6 +685,55 @@
       ],
       "Yes, it was me": [
         "Ναι, ήμουν εγώ"
+      ],
+      "Add": [
+        "Προσθήκη"
+      ],
+      "Add ${ count } file": [
+        "Προσθήκη ${ count } αρχείου",
+        "Προσθήκη ${ count } αρχείων"
+      ],
+      "Clear": [
+        "Καθαρισμός"
+      ],
+      "Clear all": [
+        "Εκκαθάριση όλων"
+      ],
+      "Forward": [
+        "Προώθηση"
+      ],
+      "Hide selected files": [
+        "Απόκρυψη επιλεγμένων αρχείων"
+      ],
+      "Keep uploading": [
+        "Συνέχιση μεταφόρτωσης"
+      ],
+      "More options": [
+        "Περισσότερες επιλογές"
+      ],
+      "Move here": [
+        "Μετακίνηση εδώ"
+      ],
+      "Next page": [
+        "Επόμενη σελίδα"
+      ],
+      "Previous page": [
+        "Προηγούμενη σελίδα"
+      ],
+      "Remove ${ file.name }": [
+        "Αφαίρεση ${ file.name }"
+      ],
+      "Save here": [
+        "Αποθήκευση εδώ"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ταξινόμηση κατά ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Διακοπή μεταφόρτωσης"
+      ],
+      "Upload": [
+        "Ανέβασμα"
       ]
     },
     "Addon": {
@@ -2827,6 +2876,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Το ${ name } ανέβηκε, αλλά δεν ήταν δυνατό να προστεθεί στη λίστα"
+      ],
+      "Couldn't load this folder.": [
+        "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου από τη συσκευή σας. Μπορεί να έχει μετακινηθεί, διαγραφεί ή το πρόγραμμα περιήγησης να έχασε πρόσβαση σε αυτό. Μεταφέρετε το ξανά ή ανεβάστε το με το κουμπί «Μεταφόρτωση»."
+      ],
+      "Failed to add the files. Try again.": [
+        "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
+      ],
+      "Failed to load files": [
+        "Αποτυχία φόρτωσης αρχείων"
+      ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
+      ],
+      "Failed to upload ${ name }": [
+        "Αποτυχία μεταφόρτωσης του ${ name }"
+      ],
+      "Failed to upload files": [
+        "Αποτυχία μεταφόρτωσης αρχείων"
+      ],
+      "No file to upload": [
+        "Δεν υπάρχει αρχείο για μεταφόρτωση"
+      ],
+      "Something went wrong, please try again later": [
+        "Κάτι πήγε στραβά, παρακαλούμε δοκιμάστε ξανά αργότερα"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Άγνωστη στρατηγική διένεξης: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Αποτυχία μεταφόρτωσης"
+      ],
+      "We were not able to load some items": [
+        "Δεν μπορέσαμε να φορτώσουμε ορισμένα στοιχεία"
       ]
     },
     "Error message": {
@@ -4128,6 +4219,69 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Θα εξακολουθείτε να μπορείτε να βλέπετε τα δικά σας δεδομένα λογαριασμού, αλλά όλοι οι λογαριασμοί χρηστών θα καταργηθούν από τον οργανισμό σας."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } επιλεγμένο",
+        "${ selectedCount } επιλεγμένα"
+      ],
+      "Checking if you can upload into this folder": [
+        "Έλεγχος αν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Τα αρχεία που εξακολουθούν να μεταφορτώνονται θα ακυρωθούν."
+      ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
+      ],
+      "Not supported": [
+        "Δεν υποστηρίζεται"
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ανοίξτε έναν φάκελο αυτής της συσκευής για να ανεβάσετε αρχεία σε αυτόν"
+      ],
+      "Open a folder to upload into it": [
+        "Ανοίξτε έναν φάκελο για μεταφόρτωση σε αυτόν"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Επιλέξτε έως ${ maxItems } αρχείο",
+        "Επιλέξτε έως ${ maxItems } αρχεία"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Ο αριθμός λήψεων περιλαμβάνει τόσο τις πραγματικές λήψεις όσο και τις εμφανίσεις κατά την προεπισκόπηση αρχείων."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Τα κρυπτογραφημένα δεδομένα είναι ελαφρώς μεγαλύτερα σε μέγεθος λόγω της επιβάρυνσης της κρυπτογράφησης και των υπογραφών, που διασφαλίζουν την προστασία των δεδομένων σας."
+      ],
+      "This folder is empty": [
+        "Αυτός ο φάκελος είναι κενός"
+      ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
+      ],
+      "Up to ${ maxItems }": [
+        "Έως και ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Έως ${ maxItems } αρχείο",
+        "Έως ${ maxItems } αρχεία"
+      ],
+      "Uploaded": [
+        "Ανέβηκε"
+      ],
+      "Uploading ${ progress }%": [
+        "Μεταφόρτωση ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ]
     },
     "Label": {
@@ -4442,6 +4596,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "Breadcrumb": [
+        "Ίχνος πλοήγησης"
+      ],
+      "Folder ${ row.name }": [
+        "Φάκελος ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Στοιχείο #${ position }"
+      ],
+      "Modified": [
+        "Τροποποιήθηκε"
+      ],
+      "Name": [
+        "Όνομα"
+      ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
+      ],
+      "Size": [
+        "Μέγεθος"
       ]
     },
     "Link": {
@@ -6178,6 +6353,9 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "New folder": [
+        "Νέος φάκελος"
       ]
     },
     "Plan description": {
@@ -6580,6 +6758,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tab Separated Values (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Άνοιγμα σε ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Άνοιγμα σε ${ appName }) (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7540,6 +7724,24 @@
       ],
       "Your subdomain is ready": [
         "Ο υποτομέας σας είναι έτοιμος"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Προσθήκη αρχείων από ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
+      "Sort files/folders": [
+        "Ταξινόμηση αρχείων/φάκελων"
+      ],
+      "Stop uploading?": [
+        "Διακοπή μεταφόρτωσης;"
+      ],
+      "This file has a missing or invalid signature": [
+        "Αυτός το αρχείο έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7814,6 +8016,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
       ]
     }
   }

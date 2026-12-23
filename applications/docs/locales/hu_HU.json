@@ -574,6 +574,27 @@
       ],
       "Yes, it was me": [
         "Igen, én voltam"
+      ],
+      "Add": [
+        "Hozzáadás"
+      ],
+      "Clear": [
+        "Törlés"
+      ],
+      "More options": [
+        "További lehetőségek"
+      ],
+      "Next page": [
+        "Következő oldal"
+      ],
+      "Previous page": [
+        "Előző oldal"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
+      ],
+      "Upload": [
+        "Feltöltés"
       ]
     },
     "Addon": {
@@ -707,7 +728,7 @@
         "Probléma az alkalmazással"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -3137,6 +3158,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Továbbra is megtekintheti saját fiókadatait, de az összes felhasználói fiók eltávolításra kerül a szervezetéből."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } kijelölve",
+        "${ selectedCount } kijelölve"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A letöltések száma tartalmazza a tényleges letöltéseket és az előnézet megtekintéseit is."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "A titkosított adatok egy kicsit több helyet foglalnak a titkosítás és az aláírások miatt, amelyek az adatai biztonságát szolgálják."
+      ],
+      "This folder is empty": [
+        "Ez a mappa üres"
+      ],
+      "Uploaded": [
+        "Feltöltve"
       ]
     },
     "Label": {
@@ -3337,6 +3374,15 @@
       ],
       "Your password (admin)": [
         "Jelszó (adminisztrátor)"
+      ],
+      "Modified": [
+        "Módosítva"
+      ],
+      "Name": [
+        "Név"
+      ],
+      "Size": [
+        "Méret"
       ]
     },
     "Link": {
@@ -5068,6 +5114,9 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tabulátorral elválasztott értékek (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Megnyitás ebben: ${ appName }"
       ]
     },
     "sheets_2025:Info": {
@@ -5904,6 +5953,9 @@
       ],
       "Your exposed information": [
         "Az ön kiszivárgott információi"
+      ],
+      "Sort files/folders": [
+        "Fájlok és mappák rendezése"
       ]
     },
     "Today icon tooltip in mini calendar": {

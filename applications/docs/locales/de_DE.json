@@ -682,6 +682,33 @@
       ],
       "Yes, it was me": [
         "Ja, das war ich"
+      ],
+      "Add": [
+        "Hinzufügen"
+      ],
+      "Clear": [
+        "Löschen"
+      ],
+      "More options": [
+        "Weitere Optionen"
+      ],
+      "Move here": [
+        "Hierhin verschieben"
+      ],
+      "Next page": [
+        "Nächste Seite"
+      ],
+      "Previous page": [
+        "Vorherige Seite"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
+      ],
+      "Save here": [
+        "Hier speichern"
+      ],
+      "Upload": [
+        "Hochladen"
       ]
     },
     "Addon": {
@@ -1097,6 +1124,9 @@
       ],
       "Zero-access encryption": [
         "Zero-Access Verschlüsselung"
+      ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
       ]
     },
     "collider_2025: Info": {
@@ -2761,6 +2791,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
+      ],
+      "No file to upload": [
+        "Keine Datei zum Hochladen"
+      ],
+      "Something went wrong, please try again later": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Unbekannte Konfliktstrategie: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Hochladen fehlgeschlagen"
+      ],
+      "We were not able to load some items": [
+        "Wir konnten einige Einträge nicht laden."
       ]
     },
     "Error message": {
@@ -3984,6 +4035,40 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kannst weiterhin deine eigenen Kontodaten ansehen, aber alle Benutzerkonten werden aus deiner Organisation entfernt."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } ausgewählt",
+        "${ selectedCount } ausgewählt"
+      ],
+      "Can't move to another location": [
+        "Kann nicht an einen anderen Ort verschoben werden"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
+      ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Die Anzahl der Downloads umfasst sowohl die tatsächlichen Downloads als auch die Fälle, in denen Dateien in der Vorschau angezeigt werden."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Die verschlüsselten Daten sind aufgrund des Overheads der Verschlüsselung und der Signaturen, die die Sicherheit deiner Daten gewährleisten, etwas größer."
+      ],
+      "This folder is empty": [
+        "Dieser Ordner ist leer."
+      ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
+      "Uploaded": [
+        "Hochgeladen"
       ]
     },
     "Label": {
@@ -4295,6 +4380,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "Item #${ position }": [
+        "Eintragsnummer ${ position }"
+      ],
+      "Modified": [
+        "Geändert"
+      ],
+      "Name": [
+        "Name"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } öffnen"
+      ],
+      "Size": [
+        "Größe"
       ]
     },
     "Link": {
@@ -6028,6 +6128,9 @@
       ],
       "yourdomain.com": [
         "ihredomain.com"
+      ],
+      "New folder": [
+        "Neuer Ordner"
       ]
     },
     "Plan description": {
@@ -6430,6 +6533,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tab-getrennte Werte (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "In ${ appName } öffnen"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "In ${ appName } (Beta) öffnen"
       ]
     },
     "sheets_2025:Info": {
@@ -7378,6 +7487,16 @@
       ],
       "Your subdomain is ready": [
         "Deine Subdomain ist eingerichtet"
+      ],
+      "Move ${ count } item": [
+        "${ count } Eintrag verschieben",
+        "${ count } Einträge verschieben"
+      ],
+      "Save to folder": [
+        "In Ordner speichern"
+      ],
+      "Sort files/folders": [
+        "Dateien/Ordner sortieren"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7652,6 +7771,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deine Testversion endet am ${ textDate }. Dir werden keine Kosten berechnet, wenn du vor dem ${ textDate } kündigst. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
       ]
     }
   }

@@ -624,6 +624,24 @@
       ],
       "Word count": [
         "Jumlah kata"
+      ],
+      "Add": [
+        "Tambah"
+      ],
+      "Clear": [
+        "Bersihkan"
+      ],
+      "More options": [
+        "Opsi lainnya"
+      ],
+      "Next page": [
+        "Halaman selanjutnya"
+      ],
+      "Previous page": [
+        "Halaman sebelumnya"
+      ],
+      "Upload": [
+        "Unggah"
       ]
     },
     "Addon": {
@@ -2361,6 +2379,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nama tidak dapat didekripsi"
+      ],
+      "No file to upload": [
+        "Tidak ada file untuk diunggah"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Strategi konflik tidak dikenal: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Unggahan gagal"
+      ],
+      "We were not able to load some items": [
+        "Kami tidak dapat memuat sebagian item"
       ]
     },
     "Error message": {
@@ -3356,6 +3386,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Anda akan tetap dapat melihat data milik akun Anda, namun seluruh akun pengguna akan dihapus dari organisasi Anda."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } dipilih"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Jumlah unduhan mencakup unduhan sebenarnya serta saat file dipratinjau."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Data yang terenkripsi akan berukuran sedikit lebih besar berkat sisipan overhead enkripsi dan tanda tangan digital yang memastikan keamanan data Anda."
+      ],
+      "This folder is empty": [
+        "Folder ini kosong"
+      ],
+      "Uploaded": [
+        "Diunggah"
       ]
     },
     "Label": {
@@ -3613,6 +3658,18 @@
       ],
       "Your password (trusted contact)": [
         "Kata sandi Anda (kontak tepercaya)"
+      ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
+      "Modified": [
+        "Dimodifikasi"
+      ],
+      "Name": [
+        "Nama"
+      ],
+      "Size": [
+        "Ukuran"
       ]
     },
     "Link": {
@@ -5460,6 +5517,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Nilai Dipisahkan Tab (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Buka di ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Buka di ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -6332,6 +6395,9 @@
       ],
       "Your exposed information": [
         "Informasi Anda yang terpapar"
+      ],
+      "Sort files/folders": [
+        "Urutkan file/folder"
       ]
     },
     "Today icon tooltip in mini calendar": {

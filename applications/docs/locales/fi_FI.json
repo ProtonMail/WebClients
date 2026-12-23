@@ -634,6 +634,24 @@
       ],
       "Word count": [
         "Sanamäärä"
+      ],
+      "Add": [
+        "Lisää"
+      ],
+      "Clear": [
+        "Tyhjennä"
+      ],
+      "More options": [
+        "Lisää asetuksia"
+      ],
+      "Next page": [
+        "Seuraava sivu"
+      ],
+      "Previous page": [
+        "Edellinen sivu"
+      ],
+      "Upload": [
+        "Lähetä"
       ]
     },
     "Addon": {
@@ -2416,6 +2434,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nimen salausta ei pysty purkamaan"
+      ],
+      "No file to upload": [
+        "Ei lähetettävää tiedostoa"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Tuntematon konfliktistrategia: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Lähetys epäonnistui"
+      ],
+      "We were not able to load some items": [
+        "Emme voineet ladata joitakin kohteita"
       ]
     },
     "Error message": {
@@ -3479,6 +3509,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Voit silti tarkastella omia tilitietojasi, mutta kaikki käyttäjätilit poistetaan organisaatiostasi."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valittu",
+        "${ selectedCount } valittu"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Latausmäärään sisältyy varsinaisten latausten lisäksi myös tiedostojen esikatselukerrat."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Salatut tiedot varaavat tietojasi suojaavan salauksen ja allekirjoitusten vuoksi hieman enemmän tallennustilaa."
+      ],
+      "This folder is empty": [
+        "Kansio on tyhjä"
+      ],
+      "Uploaded": [
+        "Tallennettu"
       ]
     },
     "Label": {
@@ -3769,6 +3815,18 @@
       ],
       "Your password (trusted contact)": [
         "Salasananne (luotettu yhteystieto)"
+      ],
+      "Item #${ position }": [
+        "Kohde #${ position }"
+      ],
+      "Modified": [
+        "Muokattu"
+      ],
+      "Name": [
+        "Nimi"
+      ],
+      "Size": [
+        "Koko"
       ]
     },
     "Link": {
@@ -5690,6 +5748,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Sarkaimilla erotetut arvot (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Avaa ${ appName } -sovelluksessa"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Avaa ${ appName } sovelluksessa (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -6608,6 +6672,9 @@
       ],
       "Your exposed information": [
         "Paljastuneet tietosi"
+      ],
+      "Sort files/folders": [
+        "Järjestä tiedostot/kansiot"
       ]
     },
     "Today icon tooltip in mini calendar": {

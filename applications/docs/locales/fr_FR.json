@@ -688,6 +688,55 @@
       ],
       "Yes, it was me": [
         "Oui, c'était moi."
+      ],
+      "Add": [
+        "Ajouter"
+      ],
+      "Add ${ count } file": [
+        "Ajouter ${ count } fichier",
+        "Ajouter ${ count } fichiers"
+      ],
+      "Clear": [
+        "Effacer"
+      ],
+      "Clear all": [
+        "Tout effacer"
+      ],
+      "Forward": [
+        "Transférer"
+      ],
+      "Hide selected files": [
+        "Masquer les fichiers sélectionnés"
+      ],
+      "Keep uploading": [
+        "Poursuivre l'importation"
+      ],
+      "More options": [
+        "Plus d'options"
+      ],
+      "Move here": [
+        "Déplacer ici"
+      ],
+      "Next page": [
+        "Page suivante"
+      ],
+      "Previous page": [
+        "Page précédente"
+      ],
+      "Remove ${ file.name }": [
+        "Retirer ${ file.name }"
+      ],
+      "Save here": [
+        "Enregistrer ici"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Trier par ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Arrêter l'importation"
+      ],
+      "Upload": [
+        "Importer"
       ]
     },
     "Addon": {
@@ -1103,6 +1152,9 @@
       ],
       "Zero-access encryption": [
         "Chiffrement zéro accès"
+      ],
+      "More daily chats": [
+        "Plus de discussions quotidiennes"
       ]
     },
     "collider_2025: Info": {
@@ -2830,6 +2882,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Le fichier ${ name } est vide et n'a pas été importé."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Le fichier ${ name } a été importé, mais n'a pas pu être ajouté à la liste."
+      ],
+      "Couldn't load this folder.": [
+        "Ce dossier n'a pas pu être chargé."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Ce fichier n'a pas pu être lu sur votre appareil. Il a peut-être été déplacé ou supprimé, ou le navigateur n'y a plus accès. Déposez-le à nouveau ou importez-le à l'aide du bouton Importer."
+      ],
+      "Failed to add the files. Try again.": [
+        "Les fichiers n'ont pas pu être ajoutés. Veuillez réessayer."
+      ],
+      "Failed to load files": [
+        "Les fichiers n'ont pas pu être chargés."
+      ],
+      "Failed to open folder": [
+        "L'ouverture du dossier n'a pas abouti"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } n'a pas pu être importé."
+      ],
+      "Failed to upload files": [
+        "Les fichiers n'ont pas pu être importés."
+      ],
+      "No file to upload": [
+        "Aucun fichier à importer."
+      ],
+      "Something went wrong, please try again later": [
+        "Un problème est survenu, veuillez réessayer plus tard"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Conflit de stratégie inconnu : ${ strategy }"
+      ],
+      "Upload failed": [
+        "L'importation n'a pas abouti."
+      ],
+      "We were not able to load some items": [
+        "Nous n'avons pas pu charger certains éléments"
       ]
     },
     "Error message": {
@@ -4131,6 +4225,72 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Vous pourrez toujours consulter les données de votre propre compte, mais tous les comptes utilisateur seront retirés de votre organisation."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } sélectionné",
+        "${ selectedCount } sélectionnés"
+      ],
+      "Can't move to another location": [
+        "Le déplacement vers un autre emplacement n'est pas possible."
+      ],
+      "Checking if you can upload into this folder": [
+        "Vérification de l'autorisation d'importer dans ce dossier en cours"
+      ],
+      "Could not check folder permissions": [
+        "Impossible de vérifier les autorisations du dossier"
+      ],
+      "Files still uploading will be cancelled.": [
+        "L'importation des fichiers en cours sera annulée."
+      ],
+      "No folders here": [
+        "Aucun dossier ici"
+      ],
+      "No other folders here": [
+        "Aucun autre dossier ici"
+      ],
+      "Not supported": [
+        "Non pris en charge"
+      ],
+      "Open a folder first": [
+        "Ouvrez d’abord un dossier"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ouvrez un dossier de cet appareil pour y importer des fichiers."
+      ],
+      "Open a folder to upload into it": [
+        "Ouvrez un dossier pour y importer des fichiers"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Sélectionnez jusqu'à ${ maxItems } fichier",
+        "Sélectionnez jusqu'à ${ maxItems } fichiers"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Le nombre de téléchargements comprend les téléchargements et les prévisualisations de fichiers."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les données chiffrées sont légèrement plus volumineuses en raison du chiffrement et des signatures, qui garantissent la sécurité de vos données."
+      ],
+      "This folder is empty": [
+        "Ce dossier est vide."
+      ],
+      "This folder is view only": [
+        "Ce dossier est en lecture seule"
+      ],
+      "Up to ${ maxItems }": [
+        "Jusqu'à ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Jusqu'à ${ maxItems } fichier",
+        "Jusqu'à ${ maxItems } fichiers"
+      ],
+      "Uploaded": [
+        "Importé"
+      ],
+      "Uploading ${ progress }%": [
+        "Importation ${ progress } %"
+      ],
+      "You can't upload into this folder": [
+        "Vous ne pouvez pas importer dans ce dossier"
       ]
     },
     "Label": {
@@ -4445,6 +4605,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Breadcrumb": [
+        "Fil d'Ariane"
+      ],
+      "Folder ${ row.name }": [
+        "Dossier ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Élément #${ position }"
+      ],
+      "Modified": [
+        "Modifié"
+      ],
+      "Name": [
+        "Nom"
+      ],
+      "Open ${ row.name }": [
+        "Ouvrir ${ row.name }"
+      ],
+      "Size": [
+        "Taille"
       ]
     },
     "Link": {
@@ -6181,6 +6362,9 @@
       ],
       "yourdomain.com": [
         "votredomaine.fr"
+      ],
+      "New folder": [
+        "Nouveau dossier"
       ]
     },
     "Plan description": {
@@ -6583,6 +6767,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Valeurs séparées par des onglets (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Ouvrir dans ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Ouvrir dans ${ appName } (Bêta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7543,6 +7733,28 @@
       ],
       "Your subdomain is ready": [
         "Votre sous-domaine est prêt"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Ajouter des fichiers depuis ${ DRIVE_APP_NAME }"
+      ],
+      "Move ${ count } item": [
+        "Déplacer ${ count } élément",
+        "Déplacer ${ count } éléments"
+      ],
+      "Save to folder": [
+        "Enregistrer dans le dossier"
+      ],
+      "Sort files/folders": [
+        "Trier les fichiers/dossiers"
+      ],
+      "Stop uploading?": [
+        "Arrêter l'importation ?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Il manque une signature pour ce fichier, ou bien elle n'est pas valide."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Il manque une signature pour ce dossier, ou bien elle n'est pas valide."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7817,6 +8029,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } dossier",
+        "${ count } dossiers"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } élément",
+        "${ itemCount } éléments"
       ]
     }
   }

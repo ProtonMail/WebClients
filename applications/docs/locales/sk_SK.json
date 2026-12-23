@@ -687,6 +687,51 @@
       ],
       "Yes, it was me": [
         "Áno, som to ja"
+      ],
+      "Add": [
+        "Pridať"
+      ],
+      "Add ${ count } file": [
+        "Pridať ${ count } súbor",
+        "Pridať ${ count } súbory",
+        "Pridať ${ count } súborov",
+        "Pridať ${ count } súborov"
+      ],
+      "Clear": [
+        "Vyčistiť"
+      ],
+      "Clear all": [
+        "Vyčistiť všetko"
+      ],
+      "Forward": [
+        "Dopredu"
+      ],
+      "Hide selected files": [
+        "Skryť vybrané súbory"
+      ],
+      "Keep uploading": [
+        "Pokračovať v nahrávaní"
+      ],
+      "More options": [
+        "Ďalšie možnosti"
+      ],
+      "Next page": [
+        "Ďalšia strana"
+      ],
+      "Previous page": [
+        "Predchádzajúca strana"
+      ],
+      "Remove ${ file.name }": [
+        "Odstrániť ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Zoradiť podľa: ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Zastaviť nahrávanie"
+      ],
+      "Upload": [
+        "Nahrať"
       ]
     },
     "Addon": {
@@ -2865,6 +2910,45 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Súbor ${ name } je prázdny, preto sa nenahral"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Súbor ${ name } sa nahral, ale nepodarilo sa ho pridať do zoznamu"
+      ],
+      "Couldn't load this folder.": [
+        "Tento priečinok sa nepodarilo načítať."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
+      ],
+      "Failed to add the files. Try again.": [
+        "Súbory sa nepodarilo pridať. Skúste to znova."
+      ],
+      "Failed to load files": [
+        "Súbory sa nepodarilo načítať"
+      ],
+      "Failed to upload ${ name }": [
+        "Nepodarilo sa nahrať súbor ${ name }"
+      ],
+      "Failed to upload files": [
+        "Súbory sa nepodarilo nahrať"
+      ],
+      "No file to upload": [
+        "Žiaden súbor na nahranie"
+      ],
+      "Something went wrong, please try again later": [
+        "Niečo sa pokazilo, skúste to znova neskôr, prosím"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznáma stratégia riešenia konfliktu: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Nahrávanie zlyhalo"
+      ],
+      "We were not able to load some items": [
+        "Niektoré položky sa nám nepodarilo načítať."
       ]
     },
     "Error message": {
@@ -4202,6 +4286,60 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Stále si budete môcť prezerať svoje vlastné údaje, ale všetky používateľské účty budú z vašej organizácie odstránené."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybraný",
+        "${ selectedCount } vybrané",
+        "${ selectedCount } vybraných",
+        "${ selectedCount } vybraných"
+      ],
+      "Checking if you can upload into this folder": [
+        "Overuje sa, či môžete nahrávať do tohto priečinka"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Nahrávanie nedokončených súborov sa zruší."
+      ],
+      "Not supported": [
+        "Nepodporované"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Otvorte priečinok tohto zariadenia, ak doň chcete nahrávať"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorte priečinok, ak doň chcete nahrávať"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Vyberte najviac ${ maxItems } súbor",
+        "Vyberte najviac ${ maxItems } súbory",
+        "Vyberte najviac ${ maxItems } súborov",
+        "Vyberte najviac ${ maxItems } súborov"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stiahnutí zahŕňa skutočné stiahnutia aj prípady, keď sú súbory zobrazené v náhľade."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
+      ],
+      "This folder is empty": [
+        "Tento priečinok je prázdny"
+      ],
+      "Up to ${ maxItems }": [
+        "Najviac ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviac ${ maxItems } súbor",
+        "Najviac ${ maxItems } súbory",
+        "Najviac ${ maxItems } súborov",
+        "Najviac ${ maxItems } súborov"
+      ],
+      "Uploaded": [
+        "Nahrané"
+      ],
+      "Uploading ${ progress }%": [
+        "Nahrávanie: ${ progress } %"
+      ],
+      "You can't upload into this folder": [
+        "Do tohto priečinka nemôžete nahrávať"
       ]
     },
     "Label": {
@@ -4516,6 +4654,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "Breadcrumb": [
+        "Navigačná cesta"
+      ],
+      "Folder ${ row.name }": [
+        "Priečinok ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Položka #${ position }"
+      ],
+      "Modified": [
+        "Upravené"
+      ],
+      "Name": [
+        "Meno"
+      ],
+      "Size": [
+        "Veľkosť"
       ]
     },
     "Link": {
@@ -6790,6 +6946,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddelené tabulátorom (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Otvoriť v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otvoriť v ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7784,6 +7946,21 @@
       ],
       "Your subdomain is ready": [
         "Vaša subdoména je pripravená"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Pridať súbory z ${ DRIVE_APP_NAME }"
+      ],
+      "Sort files/folders": [
+        "Zoradiť súbory/priečinky"
+      ],
+      "Stop uploading?": [
+        "Zastaviť nahrávanie?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Tento súbor nemá podpis alebo má neplatný podpis"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Tento priečinok nemá podpis alebo má neplatný podpis"
       ]
     },
     "Today icon tooltip in mini calendar": {

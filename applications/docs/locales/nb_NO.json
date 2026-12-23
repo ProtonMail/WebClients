@@ -682,6 +682,27 @@
       ],
       "Yes, it was me": [
         "Ja, det var meg"
+      ],
+      "Add": [
+        "Legg til"
+      ],
+      "Clear": [
+        "Tøm"
+      ],
+      "More options": [
+        "Flere valg"
+      ],
+      "Next page": [
+        "Neste side"
+      ],
+      "Previous page": [
+        "Forrige side"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Upload": [
+        "Last opp"
       ]
     },
     "Addon": {
@@ -2815,6 +2836,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
+      "No file to upload": [
+        "Ingen fil å laste opp"
+      ],
+      "Something went wrong, please try again later": [
+        "Noe gikk galt. Prøv igjen senere"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukjent konfliktstrategi: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Opplasting mislyktes"
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke laste inn enkelte elementer"
       ]
     },
     "Error message": {
@@ -4095,6 +4134,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil fortsatt kunne se dine egne kontodata, men alle brukerkontoer vil bli fjernet fra organisasjonen din."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgt"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Nedlastingsantallet inkluderer både faktiske nedlastinger og forekomster der filer forhåndsvises."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De krypterte dataene er litt større på grunn av overbelastingen av kryptering og signaturer, som sikrer sikkerheten til dataene dine."
+      ],
+      "This folder is empty": [
+        "Denne mappen er tom"
+      ],
+      "Uploaded": [
+        "Lastet opp"
       ]
     },
     "Label": {
@@ -4406,6 +4461,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Endret"
+      ],
+      "Name": [
+        "Navn"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Link": {
@@ -6541,6 +6608,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tabulatorseparerte verdier (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Åpne i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Åpne i ${ appName } (beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7489,6 +7562,9 @@
       ],
       "Your exposed information": [
         "Din eksponerte informasjon"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Today icon tooltip in mini calendar": {

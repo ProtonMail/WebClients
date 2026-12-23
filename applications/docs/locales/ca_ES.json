@@ -688,6 +688,55 @@
       ],
       "Yes, it was me": [
         "Sí, he estat jo"
+      ],
+      "Add": [
+        "Afegeix"
+      ],
+      "Add ${ count } file": [
+        "Afegeix ${ count } fitxer",
+        "Afegeix ${ count } fitxers"
+      ],
+      "Clear": [
+        "Neteja"
+      ],
+      "Clear all": [
+        "Neteja-ho tot"
+      ],
+      "Forward": [
+        "Reenvia"
+      ],
+      "Hide selected files": [
+        "Amaga els fitxers seleccionats"
+      ],
+      "Keep uploading": [
+        "Continua carregant"
+      ],
+      "More options": [
+        "Més opcions"
+      ],
+      "Move here": [
+        "Mou aquí"
+      ],
+      "Next page": [
+        "Pàgina següent"
+      ],
+      "Previous page": [
+        "Pàgina anterior"
+      ],
+      "Remove ${ file.name }": [
+        "Esborra ${ file.name }"
+      ],
+      "Save here": [
+        "Desar-ho aquí"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordena per ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Atura la càrrega"
+      ],
+      "Upload": [
+        "Carrega"
       ]
     },
     "Addon": {
@@ -1103,6 +1152,9 @@
       ],
       "Zero-access encryption": [
         "Xifratge d'accés zero"
+      ],
+      "More daily chats": [
+        "Més xats diaris"
       ]
     },
     "collider_2025: Info": {
@@ -2830,6 +2882,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } és buit i no s'ha carregat"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "S'ha carregat ${ name }, però no s'ha pogut afegir a la llista"
+      ],
+      "Couldn't load this folder.": [
+        "No s'ha pogut carregar aquesta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
+      ],
+      "Failed to add the files. Try again.": [
+        "No s'han pogut afegir els fitxers. Torneu-ho a provar."
+      ],
+      "Failed to load files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "Failed to open folder": [
+        "No s'ha pogut obrir la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "No s'ha pogut carregar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "No file to upload": [
+        "No hi ha cap fitxer per carregar"
+      ],
+      "Something went wrong, please try again later": [
+        "Alguna cosa ha anat malament. Torneu-ho a provar més tard"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "L'estratègia de conflicte és desconeguda: ${ strategy }"
+      ],
+      "Upload failed": [
+        "No s'ha pogut carregar"
+      ],
+      "We were not able to load some items": [
+        "No s'han pogut carregar alguns elements"
       ]
     },
     "Error message": {
@@ -4131,6 +4225,72 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Encara podreu veure les dades del vostre compte, però tots els comptes d'usuari s'eliminaran de la vostra organització."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionat",
+        "${ selectedCount } seleccionats"
+      ],
+      "Can't move to another location": [
+        "No es pot moure a una altra ubicació"
+      ],
+      "Checking if you can upload into this folder": [
+        "S'està comprovant si podeu carregar fitxers en aquesta carpeta"
+      ],
+      "Could not check folder permissions": [
+        "No s'han pogut comprovar els permisos de la carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Els fitxers que encara s'estan carregant es cancel·laran."
+      ],
+      "No folders here": [
+        "Aquí no hi ha cap carpeta"
+      ],
+      "No other folders here": [
+        "Aquí no hi ha cap altra carpeta"
+      ],
+      "Not supported": [
+        "No compatible"
+      ],
+      "Open a folder first": [
+        "Obriu primer una carpeta"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Obriu una carpeta d'aquest dispositiu per a carregar-hi fitxers"
+      ],
+      "Open a folder to upload into it": [
+        "Obre una carpeta per carregar-hi fitxers"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona fins a ${ maxItems } fitxer",
+        "Selecciona fins a ${ maxItems } fitxers"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recompte de descàrregues inclou tant les descàrregues reals com les instàncies en què els fitxers es previsualitzen."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les dades xifrades són lleugerament més grans a causa de la sobrecàrrega del xifratge i les signatures, els quals garanteixen la seguretat de les vostres dades."
+      ],
+      "This folder is empty": [
+        "Aquesta carpeta és buida."
+      ],
+      "This folder is view only": [
+        "Aquesta carpeta és només de lectura"
+      ],
+      "Up to ${ maxItems }": [
+        "Fins a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fins a ${ maxItems } fitxer",
+        "Fins a ${ maxItems } fitxers"
+      ],
+      "Uploaded": [
+        "Carregat"
+      ],
+      "Uploading ${ progress }%": [
+        "S'està carregant ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "No podeu carregar fitxers en aquesta carpeta"
       ]
     },
     "Label": {
@@ -4445,6 +4605,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegació"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Element núm. ${ position }"
+      ],
+      "Modified": [
+        "Modificació"
+      ],
+      "Name": [
+        "Nom"
+      ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
+      "Size": [
+        "Mida"
       ]
     },
     "Link": {
@@ -6181,6 +6362,9 @@
       ],
       "yourdomain.com": [
         "elteudomini.com"
+      ],
+      "New folder": [
+        "Nova carpeta"
       ]
     },
     "Plan description": {
@@ -6583,6 +6767,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Valors separats per tabulador (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Obre a ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Obre-ho a ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7543,6 +7733,28 @@
       ],
       "Your subdomain is ready": [
         "El subdomini ja està llest"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Afegeix fitxers des de ${ DRIVE_APP_NAME }"
+      ],
+      "Move ${ count } item": [
+        "Mou ${ count } element",
+        "Mou ${ count } elements"
+      ],
+      "Save to folder": [
+        "Desa a la carpeta"
+      ],
+      "Sort files/folders": [
+        "Ordenar fitxers/carpetes"
+      ],
+      "Stop uploading?": [
+        "Voleu aturar la càrrega?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Aquest fitxer no té signatura o la signatura no és vàlida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Aquesta carpeta no té signatura o la signatura no és vàlida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7817,6 +8029,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetes"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
       ]
     }
   }

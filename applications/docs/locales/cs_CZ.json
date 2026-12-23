@@ -627,6 +627,24 @@
       ],
       "Word count": [
         "Počet slov"
+      ],
+      "Add": [
+        "Přidat"
+      ],
+      "Clear": [
+        "Smazat"
+      ],
+      "More options": [
+        "Více možností"
+      ],
+      "Next page": [
+        "Další stránka"
+      ],
+      "Previous page": [
+        "Předchozí stránka"
+      ],
+      "Upload": [
+        "Nahrát"
       ]
     },
     "Addon": {
@@ -2417,6 +2435,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovatelný název"
+      ],
+      "No file to upload": [
+        "Žádný soubor k nahrání"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznámá strategie řešení konfliktů: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Nahrávání selhalo"
+      ],
+      "We were not able to load some items": [
+        "Některé položky se nám nepodařilo načíst"
       ]
     },
     "Error message": {
@@ -3478,6 +3508,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Stále budete moci prohlížet data vlastního účtu, ale všechny uživatelské účty budou z vaší organizace odebrány."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybrány",
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybráno"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stahování zahrnuje jak skutečná stažení, tak případy, kdy jsou soubory zobrazeny v náhledu."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrovaná data jsou o něco větší kvůli režii šifrování a podpisů, které zajišťují bezpečnost vašich dat."
+      ],
+      "This folder is empty": [
+        "Tato složka je prázdná"
+      ],
+      "Uploaded": [
+        "Nahrané"
       ]
     },
     "Label": {
@@ -3732,6 +3780,18 @@
       ],
       "Your password (trusted contact)": [
         "Vaše heslo (důvěryhodný kontakt)"
+      ],
+      "Item #${ position }": [
+        "Položka č. ${ position }"
+      ],
+      "Modified": [
+        "Upraveno"
+      ],
+      "Name": [
+        "Jméno"
+      ],
+      "Size": [
+        "Velikost"
       ]
     },
     "Link": {
@@ -5755,6 +5815,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddělené tabulátorem (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Otevřít v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otevřít v ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -6681,6 +6747,9 @@
       ],
       "Your exposed information": [
         "Vaše uniklé informace"
+      ],
+      "Sort files/folders": [
+        "Seřadit soubory/složky"
       ]
     },
     "Today icon tooltip in mini calendar": {

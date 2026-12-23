@@ -690,6 +690,54 @@
       ],
       "Yes, it was me": [
         "Так, гэта быў я."
+      ],
+      "Add": [
+        "Дадаць"
+      ],
+      "Add ${ count } file": [
+        "Дадаць ${ count } файл",
+        "Дадаць ${ count } файлы",
+        "Дадаць ${ count } файлаў",
+        "Дадаць ${ count } файлаў"
+      ],
+      "Clear": [
+        "Ачысціць"
+      ],
+      "Clear all": [
+        "Ачысціць усе"
+      ],
+      "Forward": [
+        "Наперад"
+      ],
+      "Hide selected files": [
+        "Схаваць выбраныя файлы"
+      ],
+      "Keep uploading": [
+        "Пакінуць запампоўванне"
+      ],
+      "More options": [
+        "Дадатковыя параметры"
+      ],
+      "Next page": [
+        "Наступная старонка"
+      ],
+      "Previous page": [
+        "Папярэдняя старонка"
+      ],
+      "Remove ${ file.name }": [
+        "Выдаліць ${ file.name }"
+      ],
+      "Save here": [
+        "Захаваць тут"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Сартаваць па ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Спыніць запампоўванне"
+      ],
+      "Upload": [
+        "Запампаваць"
       ]
     },
     "Addon": {
@@ -2818,6 +2866,39 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Файл ${ name } нічога не змяшчае і ён не быў запампаваны"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Файл з назвай ${ name } быў загружаны, але яго немагчыма дадаць у спіс"
+      ],
+      "Couldn't load this folder.": [
+        "Немагчыма загрузіць гэту папку."
+      ],
+      "Failed to load files": [
+        "Не ўдалося загрузіць файлы"
+      ],
+      "Failed to upload ${ name }": [
+        "Не ўдалося запампаваць ${ name }"
+      ],
+      "Failed to upload files": [
+        "Не ўдалося запампаваць файлы"
+      ],
+      "No file to upload": [
+        "Няма файла для запампоўкі"
+      ],
+      "Something went wrong, please try again later": [
+        "Нешта пайшло не так. Паўтарыце спробу"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невядомая стратэгія канфлікту: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Збой запампоўвання"
+      ],
+      "We were not able to load some items": [
+        "Не ўдалося загрузіць некаторыя элементы"
       ]
     },
     "Error message": {
@@ -4068,6 +4149,60 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы ўсё яшчэ зможаце праглядаць даныя свайго ўласнага ўліковага запісу, але ўсе ўліковыя запісы карыстальнікаў будуць выдалены з вашай арганізацыі."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны"
+      ],
+      "Could not check folder permissions": [
+        "Немагчыма праверыць правы доступу да папкі"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Запампоўванне файлаў, якое ўсё яшчэ працягваецца, будзе скасавана."
+      ],
+      "No folders here": [
+        "Тут няма папак"
+      ],
+      "Not supported": [
+        "Не падтрымліваецца"
+      ],
+      "Open a folder to upload into it": [
+        "Адкрыць папку, каб запампаваць у яе"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Выберыце да ${ maxItems } файла",
+        "Выберыце да ${ maxItems } файлаў",
+        "Выберыце да ${ maxItems } файлаў",
+        "Выберыце да ${ maxItems } файлаў"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Колькасць спампоўванняў уключае як фактычныя спампоўванні, так і папярэдні прагляд файлаў."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Зашыфраваныя даныя крыху большыя з прычыны службовых даных шыфравання і подпісаў, якія забяспечваюць бяспеку вашых даных."
+      ],
+      "This folder is empty": [
+        "Гэта папка пустая"
+      ],
+      "Up to ${ maxItems }": [
+        "Да ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Да ${ maxItems } файла",
+        "Да ${ maxItems } файлаў",
+        "Да ${ maxItems } файлаў",
+        "Да ${ maxItems } файлаў"
+      ],
+      "Uploaded": [
+        "Запампавана"
+      ],
+      "Uploading ${ progress }%": [
+        "Запампоўванне ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Вы не можаце запампоўваць у гэту папку"
       ]
     },
     "Label": {
@@ -4382,6 +4517,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Breadcrumb": [
+        "Навігацыйны ланцуг"
+      ],
+      "Folder ${ row.name }": [
+        "Папка ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Элемент #${ position }"
+      ],
+      "Modified": [
+        "Зменена"
+      ],
+      "Name": [
+        "Назва"
+      ],
+      "Size": [
+        "Памер"
       ]
     },
     "Link": {
@@ -6211,6 +6364,9 @@
       ],
       "yourdomain.com": [
         "vashdamen.eu"
+      ],
+      "New folder": [
+        "Новая папка"
       ]
     },
     "Plan description": {
@@ -6641,6 +6797,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Значэнні, раздзеленыя табуляцыяй (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Адкрыць у ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Адкрыць у ${ appName } (бэта-версія)"
       ]
     },
     "sheets_2025:Info": {
@@ -7623,6 +7785,18 @@
       ],
       "Your subdomain is ready": [
         "Ваш паддамен гатовы да выкарыстання"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Дадаць файлы з ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Захаваць у папку"
+      ],
+      "Sort files/folders": [
+        "Сартаванне файлаў/папак"
+      ],
+      "Stop uploading?": [
+        "Спыніць запампоўванне?"
       ]
     },
     "Today icon tooltip in mini calendar": {

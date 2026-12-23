@@ -688,6 +688,55 @@
       ],
       "Yes, it was me": [
         "Sim, era eu"
+      ],
+      "Add": [
+        "Adicionar"
+      ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } arquivo",
+        "Adicionar ${ count } arquivos"
+      ],
+      "Clear": [
+        "Limpar"
+      ],
+      "Clear all": [
+        "Limpar tudo"
+      ],
+      "Forward": [
+        "Encaminhar"
+      ],
+      "Hide selected files": [
+        "Ocultar os arquivos selecionados"
+      ],
+      "Keep uploading": [
+        "Continuar enviando"
+      ],
+      "More options": [
+        "Mais opções"
+      ],
+      "Move here": [
+        "Mover aqui"
+      ],
+      "Next page": [
+        "Próxima página"
+      ],
+      "Previous page": [
+        "Página anterior"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
+      ],
+      "Save here": [
+        "Salvar aqui"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Parar de enviar"
+      ],
+      "Upload": [
+        "Enviar"
       ]
     },
     "Addon": {
@@ -1103,6 +1152,9 @@
       ],
       "Zero-access encryption": [
         "Criptografia de acesso zero"
+      ],
+      "More daily chats": [
+        "Mais bate-papos diários"
       ]
     },
     "collider_2025: Info": {
@@ -2824,6 +2876,45 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
+      ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este arquivo do seu dispositivo. Ele pode ter sido movido ou excluído, ou o navegador perdeu o acesso a ele. Solte-o novamente ou faça o envio usando o botão Enviar."
+      ],
+      "Failed to add the files. Try again.": [
+        "Erro ao adicionar o arquivo. Tente novamente."
+      ],
+      "Failed to load files": [
+        "Falha ao enviar os arquivos"
+      ],
+      "Failed to open folder": [
+        "Falha ao abrir pasta"
+      ],
+      "Failed to upload ${ name }": [
+        "Falha ao enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Falha ao enviar arquivos"
+      ],
+      "No file to upload": [
+        "Sem arquivos para enviar"
+      ],
+      "Something went wrong, please try again later": [
+        "Ocorreu um erro, tente novamente mais tarde"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estratégia de conflito desconhecida: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Falha no envio"
+      ],
+      "We were not able to load some items": [
+        "Não foi possível carregar alguns itens"
       ]
     },
     "Error message": {
@@ -4110,6 +4201,54 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Você ainda poderá visualizar os dados da sua própria conta, mas todas as contas de usuário serão removidas da sua organização."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selecionados",
+        "${ selectedCount } selecionados"
+      ],
+      "Checking if you can upload into this folder": [
+        "Verificando se você pode enviar para esta pasta"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
+      ],
+      "No folders here": [
+        "Nenhuma pasta aqui"
+      ],
+      "Not supported": [
+        "Não suportado"
+      ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } arquivos",
+        "Selecione até ${ maxItems } arquivos"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A contagem de downloads inclui downloads reais e instâncias em que os arquivos são visualizados."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Os dados criptografados são levemente maiores devido à sobrecarga da criptografia e assinaturas, que garantem a segurança dos seus dados."
+      ],
+      "This folder is empty": [
+        "Esta pasta está vazia"
+      ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } arquivo",
+        "Até ${ maxItems } arquivos"
+      ],
+      "Uploaded": [
+        "Enviado"
+      ],
+      "Uploading ${ progress }%": [
+        "Enviando ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Você não pode enviar para esta pasta"
       ]
     },
     "Label": {
@@ -4424,6 +4563,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "Breadcrumb": [
+        "Trilha de navegação"
+      ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "Name": [
+        "Nome"
+      ],
+      "Size": [
+        "Tamanho"
       ]
     },
     "Link": {
@@ -6160,6 +6317,9 @@
       ],
       "yourdomain.com": [
         "seudominio.com"
+      ],
+      "New folder": [
+        "Nova pasta"
       ]
     },
     "Plan description": {
@@ -6562,6 +6722,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Valores separados por tabulação (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Abrir no ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir no ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7522,6 +7688,21 @@
       ],
       "Your subdomain is ready": [
         "Seu subdomínio está pronto"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicionar arquivos do ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Salvar na pasta"
+      ],
+      "Sort files/folders": [
+        "Ordenar arquivos/pastas"
+      ],
+      "Stop uploading?": [
+        "Parar de enviar?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este arquivo tem uma assinatura faltando ou inválida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7796,6 +7977,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Seu período de teste terminará em ${ textDate }. Você não será cobrado se cancelar antes de ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
       ]
     }
   }

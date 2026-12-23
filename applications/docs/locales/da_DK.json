@@ -673,6 +673,27 @@
       ],
       "Yes, it was me": [
         "Ja, det var mig"
+      ],
+      "Add": [
+        "Tilføj"
+      ],
+      "Clear": [
+        "Ryd"
+      ],
+      "More options": [
+        "Flere muligheder"
+      ],
+      "Next page": [
+        "Næste side"
+      ],
+      "Previous page": [
+        "Forrige side"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Upload": [
+        "Upload"
       ]
     },
     "Addon": {
@@ -2789,6 +2810,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn, der ikke kan dekrypteres"
+      ],
+      "No file to upload": [
+        "Ingen fil at uploade"
+      ],
+      "Something went wrong, please try again later": [
+        "Noget gik galt, prøv igen senere"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukendt konfliktstrategi: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Upload mislykkedes"
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke indlæse nogle elementer"
       ]
     },
     "Error message": {
@@ -3996,6 +4032,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil stadig kunne se dine egne kontodata, men alle brugerkonti vil blive fjernet fra din organisation."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgte"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Antallet af downloads omfatter både faktiske downloads og tilfælde, hvor filer forhåndsvises."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De krypterede data er en smule større på grund af overheadomkostningerne ved krypteringen og signaturerne, som garanterer sikkerheden for dine data."
+      ],
+      "This folder is empty": [
+        "Denne mappe er tom"
+      ],
+      "Uploaded": [
+        "Uploadet"
       ]
     },
     "Label": {
@@ -4304,6 +4356,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn, der ikke kan dekrypteres"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Ændret"
+      ],
+      "Name": [
+        "Navn"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Link": {
@@ -6431,6 +6495,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tabseparerede værdier (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Åbn i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Åbn i ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7344,6 +7414,9 @@
       ],
       "Your exposed information": [
         "Dine blotlagte oplysninger"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Today icon tooltip in mini calendar": {

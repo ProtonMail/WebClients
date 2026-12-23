@@ -685,6 +685,52 @@
       ],
       "Yes, it was me": [
         "Ja, ik was het"
+      ],
+      "Add": [
+        "Voeg toe"
+      ],
+      "Add ${ count } file": [
+        "${ count } bestand toevoegen",
+        "${ count } bestanden toevoegen"
+      ],
+      "Clear": [
+        "Wissen"
+      ],
+      "Clear all": [
+        "Alles wissen"
+      ],
+      "Forward": [
+        "Doorsturen"
+      ],
+      "Hide selected files": [
+        "Geselecteerde bestanden verbergen"
+      ],
+      "Keep uploading": [
+        "Doorgaan met uploaden"
+      ],
+      "More options": [
+        "Meer opties"
+      ],
+      "Next page": [
+        "Volgende pagina"
+      ],
+      "Previous page": [
+        "Vorige pagina"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } verwijderen"
+      ],
+      "Save here": [
+        "Hier opslaan"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sorteren op ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Uploaden stoppen"
+      ],
+      "Upload": [
+        "Uploaden"
       ]
     },
     "Addon": {
@@ -2827,6 +2873,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Onversleutelbare naam"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } is leeg en is niet geüpload"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } is geüpload, maar kon niet aan de lijst worden toegevoegd"
+      ],
+      "Couldn't load this folder.": [
+        "Deze map kan niet worden geladen."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kan dit bestand niet lezen vanaf uw apparaat. Het is mogelijk verplaatst of verwijderd, of de browser heeft de toegang verloren. Sleep het opnieuw naar hier of upload het met de knop Uploaden."
+      ],
+      "Failed to add the files. Try again.": [
+        "Bestanden toevoegen is mislukt. Probeer het opnieuw."
+      ],
+      "Failed to load files": [
+        "Bestanden laden is mislukt"
+      ],
+      "Failed to open folder": [
+        "De map kon niet worden geopend"
+      ],
+      "Failed to upload ${ name }": [
+        "Uploaden van ${ name } is mislukt"
+      ],
+      "Failed to upload files": [
+        "Bestanden uploaden is mislukt"
+      ],
+      "No file to upload": [
+        "Geen bestand om te op te laden"
+      ],
+      "Something went wrong, please try again later": [
+        "Er ging iets mis, probeer het later nog eens"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Onbekende conflictstrategie: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Opladen mislukt"
+      ],
+      "We were not able to load some items": [
+        "Enkele items konden niet geladen worden."
       ]
     },
     "Error message": {
@@ -4128,6 +4216,69 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "U kunt nog steeds uw eigen accountgegevens bekijken, maar alle gebruikersaccounts worden verwijderd uit uw organisatie."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } geselecteerd",
+        "${ selectedCount } geselecteerd"
+      ],
+      "Checking if you can upload into this folder": [
+        "Controleren of u in deze map kunt uploaden"
+      ],
+      "Could not check folder permissions": [
+        "De machtigingen voor de map konden niet worden gecontroleerd"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Bestanden die nog worden geüpload, worden geannuleerd."
+      ],
+      "No folders here": [
+        "Hier zijn geen mappen"
+      ],
+      "No other folders here": [
+        "Hier zijn geen andere mappen"
+      ],
+      "Not supported": [
+        "Niet ondersteund"
+      ],
+      "Open a folder first": [
+        "Open eerst een map"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Open een map op dit apparaat om erin te uploaden"
+      ],
+      "Open a folder to upload into it": [
+        "Open een map om erin te uploaden"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecteer maximaal ${ maxItems } bestand",
+        "Selecteer maximaal ${ maxItems } bestanden"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Het aantal downloads omvat zowel daadwerkelijke downloads als exemplaren waarin bestanden worden bekeken."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekening, die de beveiliging van uw gegevens garanderen."
+      ],
+      "This folder is empty": [
+        "Deze map is leeg"
+      ],
+      "This folder is view only": [
+        "Deze map is alleen-lezen"
+      ],
+      "Up to ${ maxItems }": [
+        "Maximaal ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maximaal ${ maxItems } bestand",
+        "Maximaal ${ maxItems } bestanden"
+      ],
+      "Uploaded": [
+        "Geüpload"
+      ],
+      "Uploading ${ progress }%": [
+        "Uploaden ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "U kunt niet uploaden naar deze map"
       ]
     },
     "Label": {
@@ -4442,6 +4593,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Onversleutelbare naam"
+      ],
+      "Breadcrumb": [
+        "Kruimelpad"
+      ],
+      "Folder ${ row.name }": [
+        "Map ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Apparaat #${ position }"
+      ],
+      "Modified": [
+        "Gewijzigd"
+      ],
+      "Name": [
+        "Naam"
+      ],
+      "Size": [
+        "Grootte"
       ]
     },
     "Link": {
@@ -6178,6 +6347,9 @@
       ],
       "yourdomain.com": [
         "uwdomein.com"
+      ],
+      "New folder": [
+        "Nieuwe map"
       ]
     },
     "Plan description": {
@@ -6580,6 +6752,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tab Separated Values (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Openen in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Openen in ${ appName } (Bèta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7540,6 +7718,24 @@
       ],
       "Your subdomain is ready": [
         "Uw subdomein is klaar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Bestanden toevoegen uit ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Opslaan in map"
+      ],
+      "Sort files/folders": [
+        "Sorteer bestanden/mappen"
+      ],
+      "Stop uploading?": [
+        "Uploaden stoppen?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Dit bestand heeft een ontbrekende of ongeldige handtekening"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Deze map heeft een ontbrekende of ongeldige handtekening"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7814,6 +8010,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Uw proefversie eindigt op ${ textDate }. U wordt niet in rekening gebracht als u annuleert vóór ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } map",
+        "${ count } mappen"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
       ]
     }
   }

@@ -630,6 +630,24 @@
       ],
       "Yes, it was me": [
         "Да, это я"
+      ],
+      "Add": [
+        "Добавить"
+      ],
+      "Clear": [
+        "Очистить"
+      ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
+      "Next page": [
+        "Следующая страница"
+      ],
+      "Previous page": [
+        "Предыдущая страница"
+      ],
+      "Upload": [
+        "Загрузить"
       ]
     },
     "Addon": {
@@ -2414,6 +2432,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Нерасшифруемое имя"
+      ],
+      "No file to upload": [
+        "Нет файлов для загрузки"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Неизвестная стратегия разрешения конфликтов: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Не удалось загрузить"
+      ],
+      "We were not able to load some items": [
+        "Нам не удалось загрузить некоторые элементы"
       ]
     },
     "Error message": {
@@ -3463,6 +3493,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы по-прежнему сможете просматривать данные своего аккаунта, но все аккаунты пользователей будут удалены из вашей организации."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+      ],
+      "This folder is empty": [
+        "Эта папка пуста"
+      ],
+      "Uploaded": [
+        "Загружено"
       ]
     },
     "Label": {
@@ -3717,6 +3765,18 @@
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (доверенный контакт)"
+      ],
+      "Item #${ position }": [
+        "Элемент №${ position }"
+      ],
+      "Modified": [
+        "Изменено"
+      ],
+      "Name": [
+        "Имя"
+      ],
+      "Size": [
+        "Размер"
       ]
     },
     "Link": {
@@ -5726,6 +5786,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Значения, разделённые табуляцией (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Открыть в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Открыть в ${ appName } (бета)"
       ]
     },
     "sheets_2025:Info": {
@@ -6652,6 +6718,9 @@
       ],
       "Your exposed information": [
         "Ваша раскрытая информация"
+      ],
+      "Sort files/folders": [
+        "Сортировка файлов/папок"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -660,6 +660,27 @@
       ],
       "Yes, it was me": [
         "네, 저였어요."
+      ],
+      "Add": [
+        "추가"
+      ],
+      "Clear": [
+        "비우기"
+      ],
+      "More options": [
+        "더 많은 옵션"
+      ],
+      "Next page": [
+        "다음 페이지"
+      ],
+      "Previous page": [
+        "이전 페이지"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } 삭제"
+      ],
+      "Upload": [
+        "업로드"
       ]
     },
     "Addon": {
@@ -2671,6 +2692,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 복호화할 수 없는 이름"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
+      "No file to upload": [
+        "업로드할 파일 없음"
+      ],
+      "Something went wrong, please try again later": [
+        "오류가 발생했습니다. 다시 시도하십시오"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "알 수 없는 충돌 전략: ${ strategy }"
+      ],
+      "Upload failed": [
+        "업로드 실패"
+      ],
+      "We were not able to load some items": [
+        "일부 항목을 불러올 수 없습니다"
       ]
     },
     "Error message": {
@@ -3551,7 +3590,7 @@
         "이 메시지가 나중에 다시 표시됩니다."
       ],
       "This name can't be changed later.": [
-        "이 이름은 나중에 변경할 수 있습니다."
+        "이 이름은 나중에 변경할 수 없습니다."
       ],
       "This sign-in request is no longer pending": [
         "로그인 요청이 더 이상 대기 중이지 않습니다."
@@ -3810,6 +3849,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "자신의 계정 데이터는 여전히 볼 수 있지만 모든 사용자 계정이 조직에서 제거됩니다."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }개 선택됨"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "다운로드 횟수에는 실제 다운로드와 파일을 미리보는 경우도 포함됩니다."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "암호화된 데이터가 데이터의 보안을 보장하는 암호화 및 서명의 오버헤드로 인해 약간 더 큽니다."
+      ],
+      "This folder is empty": [
+        "이 폴더는 비어 있어요"
+      ],
+      "This folder is view only": [
+        "이 폴더는 보기 전용입니다"
+      ],
+      "Uploaded": [
+        "업로드 완료"
       ]
     },
     "Label": {
@@ -4097,6 +4154,18 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 복호화할 수 없는 이름"
+      ],
+      "Item #${ position }": [
+        "항목 #${ position }"
+      ],
+      "Modified": [
+        "수정됨"
+      ],
+      "Name": [
+        "이름"
+      ],
+      "Size": [
+        "크기"
       ]
     },
     "Link": {
@@ -6027,6 +6096,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Tab Separated Values (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "${ appName }에서 열기"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (베타)(에)서 열기"
       ]
     },
     "sheets_2025:Info": {
@@ -6929,6 +7004,12 @@
       ],
       "Your subdomain is ready": [
         "서브도메인이 준비되었습니다"
+      ],
+      "Save to folder": [
+        "폴더에 저장"
+      ],
+      "Sort files/folders": [
+        "파일/폴더 분류"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7180,6 +7261,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "무료 체험이 ${ textDate }에 종료됩니다. ${ textDate } 이전에 취소시 요금이 청구되지 않습니다. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count }개 폴더"
       ]
     }
   }

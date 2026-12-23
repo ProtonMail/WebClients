@@ -688,6 +688,55 @@
       ],
       "Yes, it was me": [
         "Sí, fui yo."
+      ],
+      "Add": [
+        "Agregar"
+      ],
+      "Add ${ count } file": [
+        "Añadir ${ count } archivo",
+        "Añadir ${ count } archivos"
+      ],
+      "Clear": [
+        "Borrar"
+      ],
+      "Clear all": [
+        "Borrar todo"
+      ],
+      "Forward": [
+        "Reenviar"
+      ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
+      ],
+      "More options": [
+        "Más opciones"
+      ],
+      "Move here": [
+        "Mover aquí"
+      ],
+      "Next page": [
+        "Página siguiente"
+      ],
+      "Previous page": [
+        "Página anterior"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
+      "Save here": [
+        "Guardar aquí"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Detener la carga"
+      ],
+      "Upload": [
+        "Cargar"
       ]
     },
     "Addon": {
@@ -1103,6 +1152,9 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ],
+      "More daily chats": [
+        "Más chats diarios"
       ]
     },
     "collider_2025: Info": {
@@ -2830,6 +2882,48 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no fue cargado"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Se cargó ${ name } pero no se pudo añadir a la lista"
+      ],
+      "Couldn't load this folder.": [
+        "No se pudo cargar esta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No se pudo leer este archivo desde su dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Vuelva a arrastrarlo o cárguelo con el botón «Cargar»."
+      ],
+      "Failed to add the files. Try again.": [
+        "Error al añadir archivos. Intente de nuevo."
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
+      "Failed to open folder": [
+        "Error al abrir la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Error al cargar los archivos"
+      ],
+      "No file to upload": [
+        "Ningún archivo para cargar"
+      ],
+      "Something went wrong, please try again later": [
+        "Algo salió mal, intente de nuevo más tarde"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estrategia de conflicto desconocida: ${ strategy }"
+      ],
+      "Upload failed": [
+        "Error de carga"
+      ],
+      "We were not able to load some items": [
+        "No pudimos cargar algunos elementos"
       ]
     },
     "Error message": {
@@ -4131,6 +4225,72 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Podrá seguir viendo los datos de su propia cuenta, pero todas las cuentas de usuario serán eliminadas de su organización."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionado",
+        "${ selectedCount } seleccionados"
+      ],
+      "Can't move to another location": [
+        "No se puede mover a otra ubicación"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puede cargar en esta carpeta"
+      ],
+      "Could not check folder permissions": [
+        "Error al comprobar los permisos de la carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que aún se cargan se cancelarán."
+      ],
+      "No folders here": [
+        "No hay carpetas aquí"
+      ],
+      "No other folders here": [
+        "No hay otras carpetas aquí"
+      ],
+      "Not supported": [
+        "No soportado"
+      ],
+      "Open a folder first": [
+        "Abra una carpeta primero"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abra una carpeta de este dispositivo para cargar en ella"
+      ],
+      "Open a folder to upload into it": [
+        "Abra una carpeta para cargarlo en ella"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleccione hasta ${ maxItems } archivo",
+        "Seleccione hasta ${ maxItems } archivos"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recuento de descargas incluye las descargas reales y las instancias en las que se obtiene una vista previa de los archivos."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas que garantizan la seguridad de los datos."
+      ],
+      "This folder is empty": [
+        "Esta carpeta está vacía."
+      ],
+      "This folder is view only": [
+        "Esta carpeta es de solo lectura"
+      ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
+      "Uploaded": [
+        "Cargado"
+      ],
+      "Uploading ${ progress }%": [
+        "Cargando ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "No puede cargar en esta carpeta"
       ]
     },
     "Label": {
@@ -4445,6 +4605,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Item #${ position }": [
+        "Elemento #${ position }"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "Name": [
+        "Nombre"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Size": [
+        "Tamaño"
       ]
     },
     "Link": {
@@ -6181,6 +6362,9 @@
       ],
       "yourdomain.com": [
         "sudominio.com"
+      ],
+      "New folder": [
+        "Carpeta nueva"
       ]
     },
     "Plan description": {
@@ -6583,6 +6767,12 @@
       ],
       "Tab Separated Values (.tsv)": [
         "Valores separados por tabulaciones (.tsv)"
+      ],
+      "Open in ${ appName }": [
+        "Abrir en ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir en ${ appName } (Beta)"
       ]
     },
     "sheets_2025:Info": {
@@ -7543,6 +7733,28 @@
       ],
       "Your subdomain is ready": [
         "Su subdominio está listo"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } elemento",
+        "Mover ${ count } elementos"
+      ],
+      "Save to folder": [
+        "Guardar en la carpeta"
+      ],
+      "Sort files/folders": [
+        "Ordenar archivos/carpetas"
+      ],
+      "Stop uploading?": [
+        "¿Detener la carga?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este archivo tiene una firma faltante o inválida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o inválida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7817,6 +8029,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Su prueba finalizará el ${ textDate }. No se le cobrará si cancela antes del ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
       ]
     }
   }
