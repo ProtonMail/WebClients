@@ -6,7 +6,7 @@ interface DirectoryTreeState {
     items: Map<string, TreeStoreItem>;
     expandedTreeIds: Map<string, boolean>;
     addItem: (newItem: TreeStoreItem) => void;
-    removeItem: (nodeUid: string) => void;
+    removeItems: (nodeUids: readonly string[]) => void;
     updateItem: (
         nodeUid: string,
         partial: Partial<Pick<TreeStoreItem, 'name' | 'parentUid' | 'treeItemId' | 'hasLoadedChildren' | 'hasChildren'>>
@@ -26,10 +26,16 @@ export const directoryTreeStoreFactory = () => {
                 items: new Map(state.items).set(newItem.nodeUid, newItem),
             })),
 
-        removeItem: (nodeUid) =>
+        removeItems: (nodeUids) =>
             set((state) => {
+                // The bus also reports files and folders outside the loaded tree.
+                if (!nodeUids.some((uid) => state.items.has(uid))) {
+                    return state;
+                }
                 const items = new Map(state.items);
-                items.delete(nodeUid);
+                for (const uid of nodeUids) {
+                    items.delete(uid);
+                }
                 return { items };
             }),
 

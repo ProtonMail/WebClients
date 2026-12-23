@@ -82,7 +82,7 @@ type FolderActions = {
     setRole: (role: MemberRole) => void;
     setItems: (items: FolderViewItem[]) => void;
     updateItem: (uid: string, item: Partial<FolderViewItem>) => void;
-    removeItem: (uid: string) => void;
+    removeItems: (uids: readonly string[]) => void;
     setSorting: (params: { sortField: SortField; direction: SORT_DIRECTION; sortConfig: SortConfig }) => void;
     setImportingFolders: (importingFolders: ImportingFolder[]) => void;
     reset: () => void;
@@ -156,17 +156,16 @@ export const useFolderStore = create<FolderStore>()((set, get) => ({
                 sortedItemUids: resort(newState),
             };
         }),
-    removeItem: (uid: string) =>
+    removeItems: (uids: readonly string[]) =>
         set((state) => {
-            if (!state.items.has(uid)) {
-                return {};
+            if (!uids.some((uid) => state.items.has(uid))) {
+                return state;
             }
-            const updatedItems = new Map(state.items);
-            updatedItems.delete(uid);
-            return {
-                items: updatedItems,
-                sortedItemUids: state.sortedItemUids.filter((id) => id !== uid),
-            };
+            const items = new Map(state.items);
+            for (const uid of uids) {
+                items.delete(uid);
+            }
+            return { items, sortedItemUids: state.sortedItemUids.filter((id) => items.has(id)) };
         }),
     setSorting: ({ sortField, direction }) => {
         const state = get();

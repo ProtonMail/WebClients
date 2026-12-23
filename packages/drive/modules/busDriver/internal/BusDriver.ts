@@ -1,4 +1,4 @@
-import type { CoreApiEvent, DriveEvent } from '@protontech/drive-sdk';
+import type { CoreApiEvent } from '@protontech/drive-sdk';
 
 import type { EventManager } from '@proton/shared/lib/eventManager/eventManager';
 import { wait } from '@proton/shared/lib/helpers/promise';
@@ -15,7 +15,7 @@ import {
     SdkClient,
     type SdkClientName,
 } from './BusDriverTypes';
-import { ScopeEvents } from './ScopeEvents';
+import { type ScopeEvent, ScopeEvents } from './ScopeEvents';
 import { sendErrorReport } from './errorHandling';
 
 const logger = logging.getLogger('bus-driver');
@@ -434,7 +434,7 @@ class BusDriver {
     /**
      * Handle incoming SDK events and emit corresponding BusDriverEvents
      */
-    private async handleSdkEvent(event: DriveEvent, driveClient: BusDriverClient): Promise<void> {
+    private async handleSdkEvent(event: ScopeEvent, driveClient: BusDriverClient): Promise<void> {
         if (this.debugMode) {
             logDebug('[BusDriver] Handling SDK event', {
                 eventType: event.type,
@@ -478,7 +478,10 @@ class BusDriver {
                     break;
                 case DriveEventType.NodeDeleted:
                     await this.emitInternal(
-                        { type: BusDriverEventName.DELETED_NODES, uids: [event.nodeUid] },
+                        {
+                            type: BusDriverEventName.DELETED_NODES,
+                            uids: 'nodeUids' in event ? event.nodeUids : [event.nodeUid],
+                        },
                         driveClient
                     );
                     break;

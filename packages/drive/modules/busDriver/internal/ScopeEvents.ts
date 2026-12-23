@@ -25,10 +25,41 @@ type Scheduler = Pick<EventScheduler, 'addScope' | 'removeScope' | 'setForegroun
 
 export type SyncErrorShareType = 'main' | 'photo';
 
+type DeletedNodes = { type: DriveEventType.NodeDeleted; nodeUids: string[]; eventId: string };
+export type ScopeEvent = DriveEvent | DeletedNodes;
+
+// Bound memory and deliver progress even while the SDK keeps fetching more pages.
+const MAX_DELETIONS_PER_BATCH = 500;
+
+// The cursor advances only after delivery, so an interrupted poll retries pending deletions.
+async function* batchDeletions(events: AsyncIterable<DriveEvent>): AsyncGenerator<ScopeEvent> {
+    let pending: DeletedNodes | undefined;
+    for await (const event of events) {
+        if (event.type === DriveEventType.NodeDeleted) {
+            pending ??= { type: event.type, nodeUids: [], eventId: event.eventId };
+            pending.nodeUids.push(event.nodeUid);
+            pending.eventId = event.eventId;
+            if (pending.nodeUids.length === MAX_DELETIONS_PER_BATCH) {
+                yield pending;
+                pending = undefined;
+            }
+            continue;
+        }
+        if (pending) {
+            yield pending;
+            pending = undefined;
+        }
+        yield event;
+    }
+    if (pending) {
+        yield pending;
+    }
+}
+
 type Options = {
     client: ScopeEventsClient;
     getOwnTreeEventScopeId: () => Promise<string>;
-    onEvent: (event: DriveEvent) => Promise<void>;
+    onEvent: (event: ScopeEvent) => Promise<void>;
     syncErrorShareType: SyncErrorShareType;
 };
 
@@ -58,7 +89,7 @@ export class ScopeEvents {
 
     private readonly getOwnTreeEventScopeIdFromClient: () => Promise<string>;
 
-    private readonly onEvent: (event: DriveEvent) => Promise<void>;
+    private readonly onEvent: (event: ScopeEvent) => Promise<void>;
 
     private readonly syncErrorShareType: SyncErrorShareType;
 
@@ -275,7 +306,8 @@ export class ScopeEvents {
             const { ownTreeEventScopeId } = await this.getSetup();
             const isOwnScope = treeEventScopeId === ownTreeEventScopeId;
             const cursor = this.cursors.get(treeEventScopeId);
-            for await (const event of this.client.iterateEvents(treeEventScopeId, cursor, signal)) {
+            const events = this.client.iterateEvents(treeEventScopeId, cursor, signal);
+            for await (const event of batchDeletions(events)) {
                 if (signal.aborted) {
                     return;
                 }

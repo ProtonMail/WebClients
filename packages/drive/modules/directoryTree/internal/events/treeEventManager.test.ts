@@ -247,6 +247,28 @@ describe('TreeEventManager', () => {
             expect(store.getState().items.get('new-folder')).toBeDefined();
         });
 
+        it.each([BusDriverEventName.DELETED_NODES, BusDriverEventName.TRASHED_NODES])(
+            '%s notifies once for a batch of folders and ignores missing nodes',
+            async (type) => {
+                const { store, manager } = createManager();
+                expandSection(store, manager, 'myFiles');
+                store.getState().addItem(makeItem({ nodeUid: 'folder-1' }));
+                store.getState().addItem(makeItem({ nodeUid: 'folder-2' }));
+                const listener = vi.fn();
+                const unsubscribe = store.subscribe(listener);
+
+                const uids = ['file', 'folder-1', 'folder-2'];
+                await fireEvent({ type, uids });
+                expect(store.getState().items.has('folder-1')).toBe(false);
+                expect(store.getState().items.has('folder-2')).toBe(false);
+                expect(listener).toHaveBeenCalledTimes(1);
+
+                await fireEvent({ type, uids });
+                expect(listener).toHaveBeenCalledTimes(1);
+                unsubscribe();
+            }
+        );
+
         it('DELETED_NODES – node in expanded folder → remove from state', async () => {
             const { store, manager } = createManager();
             store.getState().addItem(makeItem({ nodeUid: 'folder-1' }));

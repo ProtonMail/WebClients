@@ -48,13 +48,13 @@ const isInOwnScope = async (treeEventScopeId: string) => {
 
 export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
-    // Events come one node at a time: writing each node on its own makes React
-    // throw "Maximum update depth exceeded" when many arrive together.
+    // One event can carry many nodes, and cached ones may load without a new task
+    // in between: writing each on its own chains renders.
     const addedItems = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items), 30);
-    const removeItem = (uid: string) => {
+    const removeItems = (uids: string[]) => {
         // A waiting item must not come back after its removal.
         addedItems.drain();
-        useTrashStore.getState().removeItem(uid);
+        useTrashStore.getState().removeItems(uids);
     };
     void eventManager.subscribePhotosEventsMyUpdates('trashPhotos');
     const unsubscribeFromEvents = eventManager.subscribe(BusDriverEventName.ALL, async (event, client) => {
@@ -62,9 +62,7 @@ export const subscribeToTrashEvents = () => {
         trashLogDebug('trash event', { type: event.type });
         switch (event.type) {
             case BusDriverEventName.RESTORED_NODES:
-                for (const item of event.items) {
-                    removeItem(item.uid);
-                }
+                removeItems(event.items.map(({ uid }) => uid));
                 break;
             case BusDriverEventName.TRASHED_NODES:
                 for (const uid of event.uids) {
@@ -79,7 +77,7 @@ export const subscribeToTrashEvents = () => {
             case BusDriverEventName.UPDATED_NODES:
                 for (const item of event.items) {
                     if (item.isTrashed === false) {
-                        removeItem(item.uid);
+                        removeItems([item.uid]);
                     } else if (item.isTrashed === true && !store.getItem(item.uid)) {
                         const { rawNode, node, location, rootNode, haveSignatureIssues } = await getNode(
                             item.uid,
@@ -93,9 +91,7 @@ export const subscribeToTrashEvents = () => {
                 }
                 break;
             case BusDriverEventName.DELETED_NODES:
-                for (const uid of event.uids) {
-                    removeItem(uid);
-                }
+                removeItems(event.uids);
                 break;
         }
     });

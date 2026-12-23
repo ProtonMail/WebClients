@@ -127,7 +127,7 @@ export class TreeEventManager {
     private startListener() {
         // The error is caught at the emit level of BusDriver, that's why we don't have it here for the moment
         this.unsubBusDriver = getBusDriver().subscribe(BusDriverEventName.ALL, async (event) => {
-            const { addItem, removeItem, updateItem, items } = this.store.getState();
+            const { addItem, removeItems, updateItem, items } = this.store.getState();
             switch (event.type) {
                 case BusDriverEventName.RENAMED_NODES:
                     for (const { uid, newName } of event.items) {
@@ -137,15 +137,13 @@ export class TreeEventManager {
 
                 case BusDriverEventName.TRASHED_NODES:
                 case BusDriverEventName.DELETED_NODES:
-                    for (const uid of event.uids) {
-                        removeItem(uid);
-                    }
+                    removeItems(event.uids);
                     break;
 
                 case BusDriverEventName.UPDATED_NODES:
                     for (const item of event.items) {
                         if (item.isTrashed) {
-                            removeItem(item.uid);
+                            removeItems([item.uid]);
                         } else {
                             const node = await this.getUpdatableNode(item);
                             if (node) {
@@ -237,9 +235,7 @@ export class TreeEventManager {
 
                 case BusDriverEventName.REMOVED_DEVICES:
                     if (this.expandedSections.has('devices')) {
-                        for (const deviceUid of event.deviceUids) {
-                            removeItem(deviceUid);
-                        }
+                        removeItems(event.deviceUids);
                     }
                     break;
 
@@ -264,16 +260,12 @@ export class TreeEventManager {
         currentShared: TreeStoreItem[],
         newShared: Pick<TreeStoreItem, 'nodeUid' | 'name' | 'type'>[]
     ) {
-        const { addItem, removeItem, updateItem } = this.store.getState();
+        const { addItem, removeItems, updateItem } = this.store.getState();
 
         const newByUid = new Map(newShared.map((item) => [item.nodeUid, item]));
         const currentByUid = new Map(currentShared.map((item) => [item.nodeUid, item]));
 
-        for (const uid of currentByUid.keys()) {
-            if (!newByUid.has(uid)) {
-                removeItem(uid);
-            }
-        }
+        removeItems(Array.from(currentByUid.keys()).filter((uid) => !newByUid.has(uid)));
 
         for (const [uid, newItem] of newByUid) {
             const existing = currentByUid.get(uid);

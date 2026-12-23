@@ -69,6 +69,23 @@ describe('subscribeToFolderEvents', () => {
         expect(itemUids()).toHaveLength(60);
     });
 
+    it('removes a batch once and skips deletions outside this folder', async () => {
+        await emitCreated('volume~a');
+        await emitCreated('volume~b');
+        await emitCreated('volume~c');
+        vi.runAllTimers();
+        const onChange = vi.fn();
+        const stopListening = useFolderStore.subscribe(onChange);
+        const uids = ['volume~a', 'volume~b', 'volume~missing'];
+        await getBusDriver().emit({ type: BusDriverEventName.DELETED_NODES, uids }, client);
+        await getBusDriver().emit({ type: BusDriverEventName.DELETED_NODES, uids }, client);
+        stopListening();
+
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(itemUids()).toEqual(['volume~c']);
+        expect(useFolderStore.getState().sortedItemUids).toEqual(['volume~c']);
+    });
+
     it('does not bring back a node deleted before its batch was written', async () => {
         await emitCreated('volume~node');
         await getBusDriver().emit({ type: BusDriverEventName.DELETED_NODES, uids: ['volume~node'] }, client);
