@@ -55,7 +55,7 @@ const getSurroundingText = (text: string, offset: number) => {
 
 const FIELDS = `{
   "lemma": dictionary form if different from the selection, else omit,
-  "pronunciation": IPA between slashes,
+  "pronunciation": IPA between slashes; for Chinese, Hanyu Pinyin with tone marks instead,
   "partOfSpeech": for example "noun" or "verb",
   "grammar": array of short properties such as gender, number, tense, mood, person, case, formality,
   "meaning": what it means in this sentence, one short sentence,

@@ -15,6 +15,7 @@ import { useCare } from '../hooks/useCare';
 import type { MicrophoneProblem } from '../hooks/useDictation';
 import { useDictation } from '../hooks/useDictation';
 import type { LanguageSelection } from '../hooks/useLanguageSelection';
+import { usePinyin } from '../hooks/usePinyin';
 import { useTranslation } from '../hooks/useTranslation';
 import { useVariations } from '../hooks/useVariations';
 import { getDictationLanguage } from '../lib/dictationLanguage';
@@ -180,6 +181,7 @@ export const TextTranslator = ({
         onLimit: () => onUpsell('limit'),
     });
     const shownTranslation = variations.displayedText;
+    const pinyin = usePinyin(shownTranslation, target);
 
     // The texts a rewrite replaced, oldest first, to go back to. They belong to the translation in `text`:
     // a new translation leaves them behind.
@@ -475,6 +477,16 @@ export const TextTranslator = ({
                             )}
                         </p>
                     </SelectionActions>
+                    {pinyin && (
+                        // Latin letters, so it reads left to right whatever the interface's direction.
+                        <p
+                            dir="ltr"
+                            lang="zh-Latn-pinyin"
+                            className="translate-text__pinyin m-0 mt-2 lumo-body-medium lumo-color-glyph-mid"
+                        >
+                            {pinyin}
+                        </p>
+                    )}
                     {renderActions()}
                     {variations.isVisible && (
                         <VariationsStatus
