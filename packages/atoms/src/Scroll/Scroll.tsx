@@ -51,10 +51,6 @@ export const Scroll = ({
     const childRefs = useCombinedRefs(...childsRefs);
 
     const setShadows = (container: HTMLDivElement, child: HTMLDivElement) => {
-        if (!container || !child) {
-            return;
-        }
-
         const containerRect = container.getBoundingClientRect();
 
         const childRect = child.getBoundingClientRect();
@@ -98,10 +94,6 @@ export const Scroll = ({
     // Keyboard users scroll an overflowing area with its own tab stop, unless its content already has one: that would
     // be an extra stop. Overflow and content don't change when scrolling, so this only runs when the sizes change.
     const setTabStop = (container: HTMLDivElement) => {
-        if (!container) {
-            return;
-        }
-
         const overflows = horizontal
             ? container.scrollWidth > container.clientWidth
             : container.scrollHeight > container.clientHeight;
@@ -109,14 +101,19 @@ export const Scroll = ({
     };
 
     useEffect(() => {
+        const container = scrollContainerRef.current;
+        const child = scrollChildRef.current;
+        if (!container || !child) {
+            return;
+        }
+
         const resizeObserver = new ResizeObserver(() => {
-            setShadows(scrollContainerRef.current!, scrollChildRef.current!);
-            setTabStop(scrollContainerRef.current!);
+            setShadows(container, child);
+            setTabStop(container);
         });
 
-        resizeObserver.observe(scrollChildRef.current!);
-
-        resizeObserver.observe(scrollContainerRef.current!);
+        resizeObserver.observe(child);
+        resizeObserver.observe(container);
 
         return () => {
             resizeObserver.disconnect();
