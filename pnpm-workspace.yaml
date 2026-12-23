@@ -517,6 +517,8 @@ overrides:
     'picomatch@^2.2.1': '2.3.2'
     'picomatch@^2.2.2': '2.3.2'
     'picomatch@^2.3.1': '2.3.2'
+    # favicons-webpack-plugin@6 (latest) still pins ^7; it only calls parse/serialize, unchanged in 8.
+    'parse5@7.3.0': '8.1.1'
     'plist@3.1.0': '3.1.1'
     'plist@^3.0.0': '3.1.1'
     'plist@^3.0.5': '3.1.1'
