@@ -4,10 +4,10 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Field } from '@proton/atoms/Field/Field';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
 import { Row } from '@proton/atoms/Row/Row';
-import Field from '@proton/components/components/container/Field';
 import Form from '@proton/components/components/form/Form';
 import Label from '@proton/components/components/label/Label';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
