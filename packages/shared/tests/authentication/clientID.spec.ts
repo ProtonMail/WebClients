@@ -33,6 +33,118 @@ describe('getValidatedClientID', () => {
         });
     });
 
+    describe('a section of the product', () => {
+        it.each<[APP_NAMES, string]>([
+            [APPS.PROTONDRIVE, 'external-drive-rclone'],
+            [APPS.PROTONDRIVE, 'external-drive-3rdparty'],
+            [APPS.PROTONDRIVE, 'ios-drive-fileprovider'],
+            [APPS.PROTONPASS, 'external-pass-my_app'],
+            [APPS.PROTONMAIL, 'macos-mail-desktop'],
+        ])('accepts %s with %s', (app, clientID) => {
+            expect(getValidatedClientID(clientID, app)).toBe(clientID);
+        });
+
+        it.each<[APP_NAMES, string]>([
+            [APPS.PROTONLUMO, 'browser-lumo-cli'],
+            [APPS.PROTONLUMO, 'macos-lumo-'],
+            [APPS.PROTONLUMO, 'macos-lumo-cli-beta'],
+            [APPS.PROTONLUMO, 'macos-lumo-CLI'],
+            [APPS.PROTONBRIDGE, 'cli-bridge-beta'],
+        ])('rejects %s with %s', (app, clientID) => {
+            expect(getValidatedClientID(clientID, app)).toBeUndefined();
+        });
+    });
+
+    // Every client in Slim-API's `legacy-config/client/*.php` of an app that can get a fork
+    describe('the clients of the API', () => {
+        const apiClients: [APP_NAMES, string[]][] = [
+            [APPS.PROTONMAIL, ['web-mail', 'ios-mail', 'android-mail', 'windows-mail', 'macos-mail', 'linux-mail']],
+            [APPS.PROTONCONTACTS, ['web-contacts', 'ios-contacts', 'android-contacts']],
+            [APPS.PROTONCALENDAR, ['web-calendar', 'ios-calendar', 'android-calendar']],
+            [
+                APPS.PROTONDRIVE,
+                [
+                    'web-drive',
+                    'windows-drive',
+                    'linux-drive',
+                    'macos-drive',
+                    'ios-drive',
+                    'android-drive',
+                    'cli-drive',
+                    'external-drive',
+                ],
+            ],
+            [APPS.PROTONDOCS, ['web-docs']],
+            [
+                APPS.PROTONPASS,
+                [
+                    'web-pass',
+                    'linux-pass',
+                    'android-pass',
+                    'ios-pass',
+                    'ios-pass-autofill',
+                    'ios-pass-autofillextension',
+                    'ios-pass-action',
+                    'ios-pass-share',
+                    'macos-pass',
+                    'macos-pass-catalyst',
+                    'windows-pass',
+                    'cli-pass',
+                    'external-pass',
+                ],
+            ],
+            [APPS.PROTONPASSBROWSEREXTENSION, ['browser-pass']],
+            [APPS.PROTONVPNBROWSEREXTENSION, ['browser-vpn']],
+            [
+                APPS.PROTONWALLET,
+                ['web-wallet', 'ios-wallet', 'android-wallet', 'windows-wallet', 'macos-wallet', 'linux-wallet'],
+            ],
+            [
+                APPS.PROTONLUMO,
+                [
+                    'web-lumo',
+                    'ios-lumo',
+                    'android-lumo',
+                    'macos-lumo',
+                    'windows-lumo',
+                    'linux-lumo',
+                    'macos-lumo-cli',
+                    'windows-lumo-cli',
+                    'linux-lumo-cli',
+                ],
+            ],
+            [
+                APPS.PROTONAUTHENTICATOR,
+                [
+                    'web-authenticator',
+                    'ios-authenticator',
+                    'android-authenticator',
+                    'macos-authenticator',
+                    'windows-authenticator',
+                    'linux-authenticator',
+                ],
+            ],
+            [APPS.PROTONMEET, ['web-meet', 'ios-meet', 'android-meet', 'windows-meet', 'macos-meet', 'linux-meet']],
+            [
+                APPS.PROTONSPACES,
+                ['web-spaces', 'ios-spaces', 'android-spaces', 'macos-spaces', 'windows-spaces', 'linux-spaces'],
+            ],
+            [APPS.PROTONCONSOLE, ['web-console']],
+            [APPS.PROTONTRANSLATE, ['web-translate']],
+            [APPS.PROTONBRIDGE, ['windows-bridge', 'macos-bridge', 'linux-bridge']],
+        ];
+
+        it.each(apiClients)('accepts the ones of %s, and only for it', (app, clientIDs) => {
+            for (const clientID of clientIDs) {
+                const accepted = apiClients.filter(([other]) => getValidatedClientID(clientID, other));
+                expect(
+                    accepted.map(([other]) => other),
+                    clientID
+                ).toEqual([app]);
+            }
+        });
+    });
+
     describe('another product', () => {
         it.each<[APP_NAMES, string]>([
             [APPS.PROTONMAIL, 'web-calendar'],
@@ -58,11 +170,9 @@ describe('getValidatedClientID', () => {
             [APPS.PROTONACCOUNTLITE, 'web-account'],
             [APPS.PROTONVPN_SETTINGS, 'web-vpn'],
             [APPS.PROTONVPNBROWSEREXTENSION, 'browser-vpn-settings'],
-            [APPS.PROTONMAIL, 'web-mail-evil'],
             [APPS.PROTONMAIL, 'web-evil-mail'],
             [APPS.PROTONMAIL, 'web-mails'],
             [APPS.PROTONPASS, 'ios-passport'],
-            [APPS.PROTONPASS, 'web-pass-windows'],
         ])('rejects %s with %s', (app, clientID) => {
             expect(getValidatedClientID(clientID, app)).toBeUndefined();
         });

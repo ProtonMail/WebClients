@@ -17,7 +17,8 @@ const CLIENT_ID_PLATFORMS = [
     // A client built by someone else on a Proton SDK, e.g. `external-drive`
     'external',
 ];
-const CLIENT_ID_REGEX = new RegExp(`^(${CLIENT_ID_PLATFORMS.join('|')})-[a-z]+(-[a-z]+)*$`);
+/** The API's `platform-product(-section)` app name, see its app version `Parser` */
+const CLIENT_ID_REGEX = new RegExp(`^(${CLIENT_ID_PLATFORMS.join('|')})-[a-z]+(-[a-z0-9_]{1,100})?$`);
 /** The only platforms of an app without a web app, see `DesktopOnlyForkableApps` */
 const DESKTOP_CLIENT_ID_PLATFORMS = ['linux', 'windows', 'macos'];
 
@@ -33,11 +34,18 @@ const splitClientID = (clientID: string) => {
     return { platform: clientID.slice(0, index), product: clientID.slice(index + 1) };
 };
 
+/** Whether it's the app's product, or a section of it such as `lumo-cli` for `lumo`, that isn't another app's own */
+const isProductOfApp = (product: string, appProduct: string) =>
+    product === appProduct ||
+    (product.startsWith(`${appProduct}-`) &&
+        !Object.values(APPS_CONFIGURATION).some(({ clientID }) => splitClientID(clientID).product === product));
+
 /**
- * Validates a client ID that a fork for `app` may be pushed to, from the fork url or a QR code: the app's product on any
- * platform, such as the app's native shell. A browser extension's client ID only for the extension, which gets the fork
- * by message rather than on a page. A desktop-only app's client ID only on a desktop platform. The client IDs themselves
- * are not all known to the web clients, the API rejects the ones that don't exist.
+ * Validates a client ID that a fork for `app` may be pushed to, from the fork url or a QR code: the app's product, or a
+ * section of it, on any platform, such as the app's native shell, `macos-lumo-cli` or `external-drive-rclone`. A browser
+ * extension's client ID only for the extension, which gets the fork by message rather than on a page. A desktop-only
+ * app's client ID only on a desktop platform. The client IDs themselves are not all known to the web clients, the API
+ * rejects the ones that don't exist.
  */
 export const getValidatedClientID = (clientID: string, app: APP_NAMES): APP_CLIENT_IDS | undefined => {
     if (!CLIENT_ID_REGEX.test(clientID)) {
@@ -48,7 +56,10 @@ export const getValidatedClientID = (clientID: string, app: APP_NAMES): APP_CLIE
     if (DesktopOnlyForkableApps.has(app) && !DESKTOP_CLIENT_ID_PLATFORMS.includes(requested.platform)) {
         return;
     }
-    if (requested.product === own.product && (requested.platform === 'browser') === (own.platform === 'browser')) {
+    if (
+        isProductOfApp(requested.product, own.product) &&
+        (requested.platform === 'browser') === (own.platform === 'browser')
+    ) {
         return clientID as APP_CLIENT_IDS;
     }
 };
