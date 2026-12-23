@@ -458,6 +458,29 @@ export const ImageTranslator = ({
                 className="translate-image__pane flex-1 flex flex-column flex-nowrap min-h-0"
                 aria-label={c('Label').t`Source image`}
             >
+                {/* Above the image: close buttons are usually at the top end */}
+                <div className="translate-image__tools flex flex-nowrap items-center justify-end gap-2 px-4 md:px-6 py-3">
+                    {error ? (
+                        <p className="m-0 mr-auto lumo-body-small lumo-color-signal-danger" role="alert">
+                            {error}
+                        </p>
+                    ) : (
+                        <FileName name={image.file.name} className="mr-auto lumo-body-small lumo-color-glyph-mid" />
+                    )}
+                    {image && (
+                        <Button
+                            shape="ghost"
+                            size="small"
+                            className="translate-quiet translate-flush-end inline-flex flex-nowrap items-center gap-2 shrink-0"
+                            onClick={() => setImage(null)}
+                            // The text is hidden where there is no room for it: the label says it.
+                            aria-label={c('Action').t`Remove image`}
+                        >
+                            <IconX />
+                            <span className="translate-image__remove-label">{c('Action').t`Remove image`}</span>
+                        </Button>
+                    )}
+                </div>
                 <div
                     className={clsx(
                         'translate-image__card translate-image__source flex-1 flex flex-column flex-nowrap items-center justify-center min-h-0 overflow-hidden',
@@ -482,29 +505,8 @@ export const ImageTranslator = ({
                         />
                     )}
                 </div>
-                <div className="translate-image__tools flex flex-nowrap items-center justify-end gap-2 px-4 md:px-6 py-3">
-                    {error ? (
-                        <p className="m-0 mr-auto lumo-body-small lumo-color-signal-danger" role="alert">
-                            {error}
-                        </p>
-                    ) : (
-                        <FileName name={image.file.name} className="mr-auto lumo-body-small lumo-color-glyph-mid" />
-                    )}
-                    {image && (
-                        <Tooltip originalPlacement="bottom" title={c('Action').t`Remove image`}>
-                            <Button
-                                icon
-                                shape="ghost"
-                                size="small"
-                                className="translate-quiet translate-flush-end shrink-0"
-                                onClick={() => setImage(null)}
-                                aria-label={c('Action').t`Remove image`}
-                            >
-                                <IconX />
-                            </Button>
-                        </Tooltip>
-                    )}
-                </div>
+                {/* As high as the other pane's row, so that both images are at the same place and size */}
+                <div className="translate-image__tools translate-image__spacer py-3" aria-hidden="true" />
             </section>
 
             <section
@@ -512,6 +514,8 @@ export const ImageTranslator = ({
                 aria-label={c('Label').t`Translation`}
                 aria-busy={status === 'translating'}
             >
+                {/* As high as the other pane's row, so that both images are at the same place and size */}
+                <div className="translate-image__tools translate-image__spacer py-3" aria-hidden="true" />
                 <div
                     className={clsx(
                         'translate-image__output flex-1 min-h-0 lumo-body-large',

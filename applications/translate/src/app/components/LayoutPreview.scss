@@ -21,6 +21,14 @@
 		min-block-size: 36px;
 	}
 
+	// One pane above the other: the icon alone leaves the room to the file's name, and nothing beside needs lining up.
+	&__remove-label,
+	&__spacer {
+		@media (width <= 680px) {
+			display: none;
+		}
+	}
+
 	@media (width <= 680px) {
 		.translate-image__pane {
 			flex: none;
