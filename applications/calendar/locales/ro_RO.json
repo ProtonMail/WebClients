@@ -1086,6 +1086,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Folosire un subdomeniu ${ BRAND_NAME }"
+      ],
+      "Log in now": [
+        "Autentificare acum"
+      ],
+      "Switch accounts": [
+        "Schimbare cont"
       ]
     },
     "action": {
@@ -4757,6 +4763,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmare rezervare"
+      ],
+      "Log in to confirm": [
+        "Conectați-vă pentru a confirma"
       ]
     },
     "Google Meet": {
@@ -6842,6 +6851,17 @@
       ],
       "Your team's email addresses will end in:": [
         "Adresele de e-mail ale echipei se vor termina cu:"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Se va redirecționa la autentificare peste ${ remaining } secundă",
+        "Se va redirecționa la autentificare peste ${ remaining } secunde",
+        "Se va redirecționa la autentificare peste ${ remaining } de secunde"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Această adresă de e-mail nu aparține contului în care v-ați conectat. ${ switchAccountButton } pentru a o utiliza."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Pentru a vă asigura că nimeni nu efectuează o rezervare în numele altei persoane, autentificați-vă folosind contul căruia îi aparține această adresă."
       ]
     },
     "info": {

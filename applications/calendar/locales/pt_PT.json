@@ -1073,6 +1073,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Utilize um subdomínio do ${ BRAND_NAME }"
+      ],
+      "Log in now": [
+        "Inicie a sessão agora"
+      ],
+      "Switch accounts": [
+        "Mudar de conta"
       ]
     },
     "action": {
@@ -4683,6 +4689,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirme o seu agendamento"
+      ],
+      "Log in to confirm": [
+        "Inicie a sessão para confirmar"
       ]
     },
     "Google Meet": {
@@ -6708,6 +6717,16 @@
       ],
       "Your team's email addresses will end in:": [
         "Os endereços de correio eletrónico da equipa irão terminar em:"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundo",
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundos"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este ''e-mail'' não pertence à conta em que se autenticou. ${ switchAccountButton } para o utilizar."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para garantir que ninguém faz uma reserva em nome de outra pessoa, inicie a sessão com a conta que é titular deste endereço."
       ]
     },
     "info": {

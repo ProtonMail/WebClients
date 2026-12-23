@@ -1082,6 +1082,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Använd en underdomän för ${ BRAND_NAME }"
+      ],
+      "Log in now": [
+        "Logga in nu"
+      ],
+      "Switch accounts": [
+        "Byt konto"
       ]
     },
     "action": {
@@ -4704,6 +4710,9 @@
     "Form": {
       "Confirm your booking": [
         "Bekräfta din bokning"
+      ],
+      "Log in to confirm": [
+        "Logga in för att bekräfta"
       ]
     },
     "Google Meet": {
@@ -6616,7 +6625,7 @@
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
@@ -6747,6 +6756,16 @@
       ],
       "Your team's email addresses will end in:": [
         "Ditt teams e-postadresser kommer att sluta på:"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Omdirigerar dig till inloggningen om ${ remaining } sekund",
+        "Omdirigerar dig till inloggningen om ${ remaining } sekunder"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Denna e-postadress tillhör inte kontot du är inloggad på. ${ switchAccountButton } för att använda den."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "För att säkerställa att ingen bokar i någon annans namn, logga in med kontot som äger denna adress."
       ]
     },
     "info": {

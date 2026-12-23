@@ -1073,6 +1073,21 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Tu prueba gratuita de la aplicación de escritorio finaliza en ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Conecta tu dominio"
+      ],
+      "Create subdomain": [
+        "Crear un subdominio"
+      ],
+      "Log in now": [
+        "Iniciar sesión ahora"
+      ],
+      "Switch accounts": [
+        "Cambiar de cuenta"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un subdominio de ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -1205,6 +1220,10 @@
       ],
       "Writing assistant seats": [
         "Licencias del asistente de escritura"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licencia del asistente de escritura ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licencias del asistente de escritura ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alarm notification": {
@@ -3301,6 +3320,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Recibirás un correo electrónico seguro con los detalles en breve."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecta un dominio de tu propiedad o reclama un subdominio de ${ BRAND_NAME } para activar tu organización de inmediato."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo electrónico de tu equipo lo usarán, como tu@tudominio.com."
       ]
     },
     "description": {
@@ -4160,6 +4185,15 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Necesita una dirección ${ BRAND_NAME } para importar su correo, calendarios y contactos."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles en este momento. Inténtalo de nuevo más tarde o conecta un dominio de tu propiedad."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elige otro distinto."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa letras minúsculas, números y guiones."
       ]
     },
     "error": {
@@ -4676,6 +4710,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirma tu reserva"
+      ],
+      "Log in to confirm": [
+        "Inicia sesión para confirmar"
       ]
     },
     "Google Meet": {
@@ -6695,6 +6732,40 @@
       ],
       "Importing your data from ${ fromEmail }.": [
         "Importando tus datos desde ${ fromEmail }."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es tuyo. Úsalo para crear direcciones de equipo. Puedes conectar tu propio dominio más adelante, cuando estés listo."
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Te redirigiremos al inicio de sesión en ${ remaining } segundo",
+        "Te redirigiremos al inicio de sesión en ${ remaining } segundos"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de crearlos."
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este correo electrónico no pertenece a la cuenta en la que has iniciado sesión. ${ switchAccountButton } para usarlo."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar más adelante."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para asegurarte de que nadie reserve a nombre de otra persona, inicia sesión con la cuenta que es titular de esta dirección."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo letras, números y guiones."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puedes añadir un dominio o subdominio más tarde en Ajustes."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debes controlar la configuración DNS de este dominio para verificar la propiedad."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Tus direcciones de correo electrónico terminarán en @tusubdominio.${ apex }. Introduce a continuación un nombre único para tu organización."
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo electrónico de tu equipo terminarán en:"
       ]
     },
     "info": {
@@ -7464,10 +7535,13 @@
         "Reunión de Zoom"
       ],
       "Scrollable content": [
-        "Contenido desplegable"
+        "Contenido desplazable"
       ],
       "Domain name": [
         "Nombre del dominio"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ]
     },
     "label": {
@@ -10204,6 +10278,9 @@
       ],
       "yourdomain.com": [
         "tudominio.com"
+      ],
+      "your-organization": [
+        "tu-organización"
       ]
     },
     "Placeholder for contact group name": {
@@ -12574,6 +12651,21 @@
       ],
       "Your shorter address is now ready": [
         "Tu dirección en formato más corto ya está lista."
+      ],
+      "Confirm your subdomain": [
+        "Confirma tu subdominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea tu subdominio de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tienes un dominio?"
+      ],
+      "Set up your email domain": [
+        "Configura tu dominio de correo electrónico"
+      ],
+      "Your subdomain is ready": [
+        "Tu subdominio está listo"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13334,6 +13426,11 @@
       ],
       "Passcode:": [
         "Código de acceso:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     }
   }
