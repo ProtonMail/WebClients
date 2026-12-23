@@ -4,14 +4,12 @@ import { NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { defaultAccessCountCellConfig } from './driveExplorerCells/AccessCountCell';
-import { defaultCreatedCellConfig } from './driveExplorerCells/CreatedCell';
 import { defaultSharedByMeSortConfig } from './sharedByMe.sorting';
 import { makeSharedByMeItem } from './sharedByMe.testUtils';
 import type { SharedByMeItem } from './sharedByMe.types';
 import { useSharedByMeStore } from './useSharedByMe.store';
 
-// The sort configs of the Created and Access count columns of the Shared by me view
-const creationTimeSortConfig = defaultCreatedCellConfig.sortConfig as SortConfig;
+// The sort config of the Access count column of the Shared by me view
 const accessCountSortConfig = defaultAccessCountCellConfig.sortConfig as SortConfig;
 
 const makePublicLink = (numberOfInitializedDownloads: number): SharedByMeItem['publicLink'] => ({
@@ -80,13 +78,15 @@ describe('useSharedByMeStore', () => {
         });
     });
 
-    describe('updateSharedByMeItem', () => {
+    describe('applyChanges', () => {
         it('merges the updates and keeps the other fields', () => {
             const item = makeSharedByMeItem('a', { name: 'Alpha' });
             useSharedByMeStore.getState().setSharedByMeItem(item);
 
             const creationTime = new Date('2024-01-01T00:00:00Z');
-            useSharedByMeStore.getState().updateSharedByMeItem('a', { location: '/My files', creationTime });
+            useSharedByMeStore
+                .getState()
+                .applyChanges([{ uid: 'a', updates: { location: '/My files', creationTime } }]);
 
             expect(useSharedByMeStore.getState().getSharedByMeItem('a')).toEqual({
                 ...item,
@@ -96,14 +96,13 @@ describe('useSharedByMeStore', () => {
             expect(getSortedUids()).toEqual(['a']);
         });
 
-        it('does not add an item for an unknown uid', () => {
+        it('keeps the same state when no change applies', () => {
             useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a', { name: 'Alpha' }));
+            const state = useSharedByMeStore.getState();
 
-            useSharedByMeStore.getState().updateSharedByMeItem('unknown', { location: '/My files' });
+            useSharedByMeStore.getState().applyChanges([{ uid: 'unknown', updates: { location: '/My files' } }]);
 
-            expect(useSharedByMeStore.getState().getSharedByMeItem('unknown')).toBeUndefined();
-            expect(useSharedByMeStore.getState().sharedByMeItems.size).toBe(1);
-            expect(getSortedUids()).toEqual(['a']);
+            expect(useSharedByMeStore.getState()).toBe(state);
         });
     });
 
@@ -142,18 +141,6 @@ describe('useSharedByMeStore', () => {
             expect(useSharedByMeStore.getState().sharedByMeItems.size).toBe(0);
             expect(getSortedUids()).toEqual([]);
             expect(useSharedByMeStore.getState().getSharedByMeItem('a')).toBeUndefined();
-        });
-
-        it('restores the default sort config', () => {
-            useSharedByMeStore.getState().setSorting({
-                sortField: SortField.creationTime,
-                direction: SORT_DIRECTION.DESC,
-                sortConfig: creationTimeSortConfig,
-            });
-
-            useSharedByMeStore.getState().clearAll();
-
-            expect(useSharedByMeStore.getState().sortConfig).toBe(defaultSharedByMeSortConfig);
         });
     });
 

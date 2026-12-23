@@ -210,11 +210,11 @@ describe('usePhotosStore', () => {
         });
     });
 
-    describe('removePhotoItem', () => {
+    describe('removePhotoItems', () => {
         it('removes only the targeted photo', () => {
             usePhotosStore.getState().setPhotoItems([makePhotoItem('a'), makePhotoItem('b')]);
 
-            usePhotosStore.getState().removePhotoItem('a');
+            usePhotosStore.getState().removePhotoItems(['a']);
 
             expect(usePhotosStore.getState().getPhotoItem('a')).toBeUndefined();
             expect(getPhotoItems().get('b')).toEqual(makePhotoItem('b'));
@@ -224,7 +224,7 @@ describe('usePhotosStore', () => {
         it('removes only the targeted photo from the timeline', () => {
             usePhotosStore.getState().setPhotoItems([makePhotoItem('a'), makePhotoItem('b')]);
 
-            usePhotosStore.getState().removePhotoItem('a');
+            usePhotosStore.getState().removePhotoItems(['a']);
 
             expect(getTimelineUids()).toEqual(['b']);
         });
@@ -233,19 +233,34 @@ describe('usePhotosStore', () => {
             usePhotosStore.getState().setPhotoItem(makePhotoItem('timeline'));
             usePhotosStore.getState().setPhotoItemsWithoutTimeline([makePhotoItem('a')]);
 
-            usePhotosStore.getState().removePhotoItem('a');
+            usePhotosStore.getState().removePhotoItems(['a']);
 
             expect(usePhotosStore.getState().getPhotoItem('a')).toBeUndefined();
             expect(getTimelineUids()).toEqual(['timeline']);
         });
 
+        it('removes every targeted photo and keeps the others', () => {
+            usePhotosStore.getState().setPhotoItems([makePhotoItem('a'), makePhotoItem('b'), makePhotoItem('c')]);
+
+            usePhotosStore.getState().removePhotoItems(['a', 'b']);
+
+            expect(usePhotosStore.getState().getPhotoItem('a')).toBeUndefined();
+            expect(usePhotosStore.getState().getPhotoItem('b')).toBeUndefined();
+            expect(getPhotoItems().get('c')).toEqual(makePhotoItem('c'));
+            expect(getPhotoItems().size).toBe(1);
+            expect(getTimelineUids()).toEqual(['c']);
+        });
+
         it('does nothing for an unknown uid', () => {
             usePhotosStore.getState().setPhotoItem(makePhotoItem('a'));
+            const { photoItems, photoTimelineUids } = usePhotosStore.getState();
 
-            usePhotosStore.getState().removePhotoItem('unknown');
+            usePhotosStore.getState().removePhotoItems(['unknown']);
 
             expect(getPhotoItems().size).toBe(1);
             expect(getPhotoItems().get('a')).toEqual(makePhotoItem('a'));
+            expect(usePhotosStore.getState().photoItems).toBe(photoItems);
+            expect(usePhotosStore.getState().photoTimelineUids).toBe(photoTimelineUids);
         });
     });
 
