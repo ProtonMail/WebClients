@@ -37,7 +37,7 @@ export const parseEventNotifierMessage = (name: string, data: unknown): EventNot
             return type
                 ? {
                       event: EventNotifierEventName.Ping,
-                      data: { type, identifier },
+                      data: { type, identifier, ...(payload?.connect === true ? { connect: true } : {}) },
                   }
                 : undefined;
         }

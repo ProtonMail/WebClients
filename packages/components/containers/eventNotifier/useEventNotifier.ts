@@ -69,11 +69,11 @@ export const useEventNotifier = ({
             }),
             transport,
             loops: types.map((Type) => ({ Type, Identifier: user.ID })),
-            onPing: ({ type }) => {
+            onPing: ({ type, connect }) => {
                 debug(`Event notifier: ping received over ${transport} for the ${type} event loop`);
                 // Pings received while a call is in flight, or waiting for pending actions, are coalesced by
                 // the event manager.
-                void call('Ping').catch(noop);
+                void call(connect ? 'Connect' : 'Ping').catch(noop);
             },
             onPingChannelChange: (active) => {
                 debug(`Event notifier: ping channel ${active ? 'active' : 'inactive'} over ${transport}`);
@@ -109,4 +109,10 @@ export const useEventNotifier = ({
             eventManager.setIntervalsOverride?.(undefined);
         };
     }, [isPingChannelActive, extendedForeground, extendedBackground, eventManager]);
+
+    return {
+        isPingOMaticEnabled,
+        /** Transport of the connection while pings can be received, undefined otherwise */
+        activeTransport: isPingOMaticEnabled && isPingChannelActive ? transport : undefined,
+    };
 };

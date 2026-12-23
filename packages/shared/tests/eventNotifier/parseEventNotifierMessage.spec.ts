@@ -15,6 +15,14 @@ describe('parseEventNotifierMessage', () => {
         });
     });
 
+    it('recognizes only an explicit subscription confirmation', () => {
+        const parse = (connect: unknown) =>
+            parseEventNotifierMessage('Ping', JSON.stringify({ type: 'mail', connect }));
+        expect(parse(true)).toMatchObject({ data: { connect: true } });
+        expect(parse('true')).toEqual(parse(undefined));
+        expect(parse(false)).toEqual(parse(undefined));
+    });
+
     it('should parse a ping frame without an identifier', () => {
         expect(parseEventNotifierMessage('Ping', JSON.stringify({ type: 'legacy' }))).toEqual({
             event: 'Ping',

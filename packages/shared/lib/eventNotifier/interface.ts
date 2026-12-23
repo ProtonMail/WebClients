@@ -41,6 +41,8 @@ export interface EventNotifierLoop {
 export interface EventNotifierPing {
     type: EventNotifierLoopType;
     identifier?: string;
+    /** Present and true on subscription confirmations, absent on regular pings. */
+    connect?: boolean;
 }
 
 export type EventNotifierMessage =

@@ -53,4 +53,13 @@ describe('useEventNotifier', () => {
         expect(mockCall).toHaveBeenCalledTimes(1);
         expect(mockCall).toHaveBeenCalledWith('Ping');
     });
+
+    it('uses the marker independently on each subscription and regular ping', () => {
+        renderHook(() => useEventNotifier({ types: TYPES, debug: noop }));
+        const { onPing } = vi.mocked(EventNotifier).mock.calls[0][0];
+        for (const connect of [true, false, true]) {
+            onPing({ type: EventNotifierLoopType.Mail, connect });
+        }
+        expect(mockCall.mock.calls).toEqual([['Connect'], ['Ping'], ['Connect']]);
+    });
 });

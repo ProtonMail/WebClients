@@ -218,6 +218,7 @@ import type { HttpsProtonMeWebDriveSearchQueryTotalV1SchemaJson } from './types/
 import type { HttpsProtonMeWebDriveSearchTransientErrorsTotalV2SchemaJson } from './types/web_drive_search_transient_errors_total_v2.schema';
 import type { HttpsProtonMeWebDriveSearchWorkerHealthTotalV1SchemaJson } from './types/web_drive_search_worker_health_total_v1.schema';
 import type { HttpsProtonMeWebDriveWarningsTotalV1SchemaJson } from './types/web_drive_warnings_total_v1.schema';
+import type { MailMessageDeliveryDelay } from './types/web_mail_message_delivery_delay_histogram_v1.schema';
 import type { EmailContentRenderTime } from './types/web_mail_performance_email_content_render_time_histogram_v1.schema';
 import type { EmailContentRenderTimeSeconds } from './types/web_mail_performance_email_content_render_time_second_histogram_v1.schema';
 import type { EmailListDisplayTime } from './types/web_mail_performance_email_list_display_time_histogram_v1.schema';
@@ -639,6 +640,8 @@ class Metrics extends MetricsBase {
     public drive_search_worker_health_total: Counter<HttpsProtonMeWebDriveSearchWorkerHealthTotalV1SchemaJson>;
 
     public drive_warnings_total: Counter<HttpsProtonMeWebDriveWarningsTotalV1SchemaJson>;
+
+    public mail_message_delivery_delay_histogram: Histogram<MailMessageDeliveryDelay>;
 
     public mail_performance_email_content_render_time_histogram: Histogram<EmailContentRenderTime>;
 
@@ -1774,6 +1777,11 @@ class Metrics extends MetricsBase {
 
         this.drive_warnings_total = new Counter<HttpsProtonMeWebDriveWarningsTotalV1SchemaJson>(
             { name: 'web_drive_warnings_total', version: 1 },
+            this.requestService
+        );
+
+        this.mail_message_delivery_delay_histogram = new Histogram<MailMessageDeliveryDelay>(
+            { name: 'web_mail_message_delivery_delay_histogram', version: 1 },
             this.requestService
         );
 
