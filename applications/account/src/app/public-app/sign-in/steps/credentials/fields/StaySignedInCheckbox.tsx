@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
-import Label from '@proton/components/components/label/Label';
+import { Label } from '@proton/atoms/Label/Label';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 

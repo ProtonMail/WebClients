@@ -1,7 +1,7 @@
 import { Button } from '@proton/atoms/Button/Button';
+import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Label from '@proton/components/components/label/Label';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { IcChevronUpFilled } from '@proton/icons/icons/IcChevronUpFilled';
 import { IcFolders } from '@proton/icons/icons/IcFolders';

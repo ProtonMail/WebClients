@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Field } from '@proton/atoms/Field/Field';
+import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
-import Label from '@proton/components/components/label/Label';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { Address } from '@proton/shared/lib/interfaces/Address';

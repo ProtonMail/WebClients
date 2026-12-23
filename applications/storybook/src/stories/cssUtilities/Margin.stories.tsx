@@ -4,8 +4,8 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Label } from '@proton/atoms/Label/Label';
 import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
-import Label from '@proton/components/components/label/Label';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import Table from '@proton/components/components/table/Table';

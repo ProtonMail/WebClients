@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
+import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Label from '@proton/components/components/label/Label';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';

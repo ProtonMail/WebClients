@@ -1,15 +1,2 @@
-import type { LabelHTMLAttributes } from 'react';
-
-import clsx from '@proton/utils/clsx';
-
-type Props = LabelHTMLAttributes<HTMLLabelElement>;
-
-const Label = ({ htmlFor, className, children, ...rest }: Props) => {
-    return (
-        <label htmlFor={htmlFor} className={clsx(['label', className])} {...rest}>
-            {children}
-        </label>
-    );
-};
-
-export default Label;
+// TODO(INWEB-1843): remove once every consumer imports @proton/atoms/Label/Label
+export { Label as default } from '@proton/atoms/Label/Label';
