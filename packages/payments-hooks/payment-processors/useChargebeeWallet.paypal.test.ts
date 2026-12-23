@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
-import type { AmountAndCurrency } from '@proton/payments/core/interface';
+import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
 
@@ -11,15 +11,14 @@ import {
     getMockedWalletHandles,
     getRequestedTokenAmounts,
     mockPaymentIntent,
-    type MockedWalletHandles,
 } from './__mocks__/wallet-test-helpers';
-import { type ChargebeePaypalModalHandles, useChargebeePaypal } from './useChargebeePaypal';
+import { type WalletModalHandles, useChargebeeWallet } from './useChargebeeWallet';
 
 vi.mock('@proton/payments/sentry/capture', () => ({ tracePaymentError: vi.fn() }));
 
 const amountAndCurrency: AmountAndCurrency = { Amount: 1000, Currency: 'USD' };
 
-const getModalHandles = (): ChargebeePaypalModalHandles => ({
+const getModalHandles = (): WalletModalHandles => ({
     onAuthorize: vi.fn(),
     onClick: vi.fn(),
     onFailure: vi.fn(),
@@ -29,15 +28,16 @@ const getModalHandles = (): ChargebeePaypalModalHandles => ({
 const renderPaypal = ({
     handles = getMockedWalletHandles(),
     iframeLoaded = true,
-}: { handles?: MockedWalletHandles; iframeLoaded?: boolean } = {}) => {
+}: { handles?: ChargebeeIframeHandles; iframeLoaded?: boolean } = {}) => {
     const { events, fire, isSubscribed, removed } = getMockedEvents();
     const chargebeePaypalModalHandles = getModalHandles();
     const onChargeable = vi.fn().mockResolvedValue(undefined);
 
     const { result } = renderHook(() =>
-        useChargebeePaypal(
+        useChargebeeWallet(
+            PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
             { amountAndCurrency, onChargeable },
-            { api: apiMock, handles, events, chargebeePaypalModalHandles }
+            { api: apiMock, handles, events, modalHandles: chargebeePaypalModalHandles, verifyPayment: vi.fn() }
         )
     );
 
@@ -58,7 +58,7 @@ const initialized = async (rendered: ReturnType<typeof renderPaypal>) => {
     return rendered;
 };
 
-describe('useChargebeePaypal', () => {
+describe('useChargebeeWallet with PayPal', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockPaymentIntent();
@@ -75,31 +75,32 @@ describe('useChargebeePaypal', () => {
 
         await initialize(result.current.initialize);
 
-        expect(handles.initializePaypal).not.toHaveBeenCalled();
+        expect(handles.initialize).not.toHaveBeenCalled();
         expect(apiMock).not.toHaveBeenCalled();
     });
 
     it('initializes the iframe, fetches a token and arms the payment intent', async () => {
         const rendered = await initialized(renderPaypal());
 
-        expect(rendered.handles.initializePaypal).toHaveBeenCalled();
-        expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalled();
+        expect(rendered.handles.initialize).toHaveBeenCalledWith('paypal');
+        expect(rendered.handles.setPaymentIntent).toHaveBeenCalledWith('paypal', expect.anything(), expect.anything());
     });
 
-    it('subscribes to all four paypal events', async () => {
+    it('subscribes to all four paypal events and not to the 3DS challenge', async () => {
         const rendered = await initialized(renderPaypal());
 
-        expect(rendered.isSubscribed('onPaypalAuthorized')).toBe(true);
-        expect(rendered.isSubscribed('onPaypalClicked')).toBe(true);
-        expect(rendered.isSubscribed('onPaypalFailure')).toBe(true);
-        expect(rendered.isSubscribed('onPaypalCancelled')).toBe(true);
+        expect(rendered.isSubscribed('paypal-authorized')).toBe(true);
+        expect(rendered.isSubscribed('paypal-clicked')).toBe(true);
+        expect(rendered.isSubscribed('paypal-failed')).toBe(true);
+        expect(rendered.isSubscribed('paypal-cancelled')).toBe(true);
+        expect(rendered.isSubscribed('onThreeDsChallenge')).toBe(false);
     });
 
     it('charges the token once authorized and the status is chargeable', async () => {
         const rendered = await initialized(renderPaypal());
 
         await act(async () => {
-            await rendered.fire('onPaypalAuthorized');
+            await rendered.fire('paypal-authorized');
         });
 
         expect(rendered.chargebeePaypalModalHandles.onAuthorize).toHaveBeenCalled();
@@ -112,15 +113,16 @@ describe('useChargebeePaypal', () => {
         );
     });
 
-    it('does not charge when the token status is not chargeable', async () => {
+    it('neither charges nor reports a failure when the token status is not chargeable', async () => {
         addApiMock('payments/v5/tokens/token', () => ({ Status: PAYMENT_TOKEN_STATUS.PENDING }));
         const rendered = await initialized(renderPaypal());
 
         await act(async () => {
-            await rendered.fire('onPaypalAuthorized');
+            await rendered.fire('paypal-authorized');
         });
 
         expect(rendered.onChargeable).not.toHaveBeenCalled();
+        expect(rendered.chargebeePaypalModalHandles.onFailure).not.toHaveBeenCalled();
     });
 
     it('reports a token status failure to Sentry without rethrowing it', async () => {
@@ -131,7 +133,7 @@ describe('useChargebeePaypal', () => {
         const rendered = await initialized(renderPaypal());
 
         await act(async () => {
-            await rendered.fire('onPaypalAuthorized');
+            await rendered.fire('paypal-authorized');
         });
 
         expect(rendered.chargebeePaypalModalHandles.onFailure).not.toHaveBeenCalled();
@@ -148,15 +150,15 @@ describe('useChargebeePaypal', () => {
         const rendered = await initialized(renderPaypal());
 
         await act(async () => {
-            await rendered.fire('onPaypalAuthorized');
+            await rendered.fire('paypal-authorized');
         });
 
         expect(rendered.chargebeePaypalModalHandles.onAuthorize).toHaveBeenCalled();
     });
 
     it.each([
-        ['onPaypalClicked', 'onClick'],
-        ['onPaypalCancelled', 'onCancel'],
+        ['paypal-clicked', 'onClick'],
+        ['paypal-cancelled', 'onCancel'],
     ] as const)('forwards %s to the modal', async (event, handle) => {
         const rendered = await initialized(renderPaypal());
 
@@ -167,15 +169,17 @@ describe('useChargebeePaypal', () => {
         expect(rendered.chargebeePaypalModalHandles[handle]).toHaveBeenCalled();
     });
 
-    it('forwards the failure error to the modal', async () => {
+    it('forwards the failure error to the modal without re-initializing', async () => {
         const rendered = await initialized(renderPaypal());
 
         const error = new Error('declined');
         await act(async () => {
-            await rendered.fire('onPaypalFailure', error);
+            await rendered.fire('paypal-failed', error);
         });
 
         expect(rendered.chargebeePaypalModalHandles.onFailure).toHaveBeenCalledWith(error);
+        expect(rendered.handles.initialize).toHaveBeenCalledExactlyOnceWith('paypal');
+        expect(getRequestedTokenAmounts()).toEqual([amountAndCurrency.Amount]);
     });
 
     it('removes its listeners on reset', async () => {
@@ -184,7 +188,7 @@ describe('useChargebeePaypal', () => {
         act(() => rendered.result.current.reset());
 
         expect(rendered.removed).toEqual(
-            expect.arrayContaining(['onPaypalAuthorized', 'onPaypalClicked', 'onPaypalFailure', 'onPaypalCancelled'])
+            expect.arrayContaining(['paypal-authorized', 'paypal-clicked', 'paypal-failed', 'paypal-cancelled'])
         );
     });
 
@@ -192,8 +196,8 @@ describe('useChargebeePaypal', () => {
         const rendered = await initialized(renderPaypal());
 
         await act(async () => {
-            await rendered.fire('onPaypalAuthorized');
-            await rendered.fire('onPaypalAuthorized');
+            await rendered.fire('paypal-authorized');
+            await rendered.fire('paypal-authorized');
         });
 
         expect(rendered.onChargeable).toHaveBeenCalledTimes(1);
@@ -204,7 +208,7 @@ describe('useChargebeePaypal', () => {
 
         act(() => rendered.result.current.reset());
 
-        expect(rendered.isSubscribed('onPaypalAuthorized')).toBe(false);
+        expect(rendered.isSubscribed('paypal-authorized')).toBe(false);
     });
 
     describe('when the amount changes while paypal is being set up', () => {
@@ -219,9 +223,10 @@ describe('useChargebeePaypal', () => {
 
             const { result, rerender } = renderHook(
                 ({ amount }: { amount: AmountAndCurrency }) =>
-                    useChargebeePaypal(
+                    useChargebeeWallet(
+                        PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
                         { amountAndCurrency: amount, onChargeable },
-                        { api: apiMock, handles, events, chargebeePaypalModalHandles: getModalHandles() }
+                        { api: apiMock, handles, events, modalHandles: getModalHandles(), verifyPayment: vi.fn() }
                     ),
                 { initialProps: { amount: oldAmount } }
             );
@@ -266,8 +271,9 @@ describe('useChargebeePaypal', () => {
 
             await tokens.resolve(newAmount, 'new-token');
 
-            await waitFor(() => expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledTimes(1));
-            expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledWith(
+            await waitFor(() => expect(rendered.handles.setPaymentIntent).toHaveBeenCalledTimes(1));
+            expect(rendered.handles.setPaymentIntent).toHaveBeenCalledWith(
+                'paypal',
                 { paymentIntent: expect.objectContaining({ id: 'new-token' }) },
                 expect.anything()
             );
@@ -282,8 +288,8 @@ describe('useChargebeePaypal', () => {
             await tokens.resolve(oldAmount, 'old-token');
             await tokens.reject(newAmount);
 
-            expect(rendered.handles.setPaypalPaymentIntent).not.toHaveBeenCalled();
-            expect(rendered.isSubscribed('onPaypalAuthorized')).toBe(false);
+            expect(rendered.handles.setPaymentIntent).not.toHaveBeenCalled();
+            expect(rendered.isSubscribed('paypal-authorized')).toBe(false);
         });
 
         it('does not arm paypal when the caller aborts the setup', async () => {
@@ -295,8 +301,8 @@ describe('useChargebeePaypal', () => {
             abortController.abort();
             await tokens.resolve(oldAmount, 'old-token');
 
-            expect(rendered.handles.setPaypalPaymentIntent).not.toHaveBeenCalled();
-            expect(rendered.isSubscribed('onPaypalAuthorized')).toBe(false);
+            expect(rendered.handles.setPaymentIntent).not.toHaveBeenCalled();
+            expect(rendered.isSubscribed('paypal-authorized')).toBe(false);
         });
 
         it('does not request the token for an amount that changed again while its request was queued', async () => {
@@ -311,8 +317,9 @@ describe('useChargebeePaypal', () => {
 
             await tokens.resolve(newAmount, 'new-token');
 
-            await waitFor(() => expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledTimes(1));
-            expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledWith(
+            await waitFor(() => expect(rendered.handles.setPaymentIntent).toHaveBeenCalledTimes(1));
+            expect(rendered.handles.setPaymentIntent).toHaveBeenCalledWith(
+                'paypal',
                 { paymentIntent: expect.objectContaining({ id: 'new-token' }) },
                 expect.anything()
             );
@@ -329,14 +336,15 @@ describe('useChargebeePaypal', () => {
             await tokens.resolve(oldAmount, 'old-token');
             await tokens.resolve(newAmount, 'new-token');
 
-            await waitFor(() => expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledTimes(1));
-            expect(rendered.handles.setPaypalPaymentIntent).toHaveBeenCalledWith(
+            await waitFor(() => expect(rendered.handles.setPaymentIntent).toHaveBeenCalledTimes(1));
+            expect(rendered.handles.setPaymentIntent).toHaveBeenCalledWith(
+                'paypal',
                 { paymentIntent: expect.objectContaining({ id: 'new-token' }) },
                 expect.anything()
             );
 
             await act(async () => {
-                await rendered.fire('onPaypalAuthorized');
+                await rendered.fire('paypal-authorized');
             });
             expect(rendered.onChargeable).toHaveBeenCalledTimes(1);
             expect(rendered.onChargeable).toHaveBeenCalledWith(

@@ -1,8 +1,10 @@
+import type { IntentPaymentType } from '../api/api';
 import { PAYMENT_METHOD_TYPES } from '../constants';
 import { savedMethodRequires3DS } from '../createPaymentToken';
 import type { SavedMethodType } from '../interface';
+import type { PaymentProcessorType } from '../payment-processors/interface';
 import { isDirectDebitPaymentMethod, isSavablePaymentMethod } from './helpers';
-import { paymentMethodRegistry } from './registry';
+import { type ButtonMethodType, type WalletMethodType, paymentMethodRegistry } from './registry';
 import type { PaymentMethodConfig } from './types';
 
 const rows = Object.entries(paymentMethodRegistry) as [PAYMENT_METHOD_TYPES, PaymentMethodConfig][];
@@ -33,42 +35,140 @@ describe('payment method registry', () => {
 it.each([
     [
         PAYMENT_METHOD_TYPES.CHARGEBEE_CARD,
-        { savable: true, directDebit: false, telemetryName: 'card', vendorStateKey: 'Card', currencies: null },
+        {
+            kind: 'card',
+            savable: true,
+            directDebit: false,
+            telemetryName: 'card',
+            vendorStateKey: 'Card',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
-        { savable: true, directDebit: false, telemetryName: 'paypal', vendorStateKey: 'Paypal', currencies: null },
+        {
+            kind: 'paypal',
+            savable: true,
+            directDebit: false,
+            telemetryName: 'paypal',
+            vendorStateKey: 'Paypal',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT,
-        { savable: true, directDebit: true, telemetryName: 'sepa', vendorStateKey: 'Card', currencies: ['EUR'] },
+        {
+            kind: 'sepa',
+            savable: true,
+            directDebit: true,
+            telemetryName: 'sepa',
+            vendorStateKey: 'Card',
+            currencies: ['EUR'],
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL,
-        { savable: true, directDebit: true, telemetryName: 'ideal', vendorStateKey: 'Ideal', currencies: ['EUR'] },
+        {
+            kind: 'ideal',
+            savable: true,
+            directDebit: true,
+            telemetryName: 'ideal',
+            vendorStateKey: 'Ideal',
+            currencies: ['EUR'],
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.APPLE_PAY,
-        { savable: true, directDebit: false, telemetryName: 'apple_pay', vendorStateKey: 'Apple', currencies: null },
+        {
+            kind: 'wallet',
+            savable: true,
+            directDebit: false,
+            telemetryName: 'apple_pay',
+            vendorStateKey: 'Apple',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.GOOGLE_PAY,
-        { savable: true, directDebit: false, telemetryName: 'google_pay', vendorStateKey: 'Google', currencies: null },
+        {
+            kind: 'wallet',
+            savable: true,
+            directDebit: false,
+            telemetryName: 'google_pay',
+            vendorStateKey: 'Google',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN,
-        { savable: false, directDebit: false, telemetryName: 'bitcoin', vendorStateKey: 'Bitcoin', currencies: null },
+        {
+            kind: 'bitcoin',
+            savable: false,
+            directDebit: false,
+            telemetryName: 'bitcoin',
+            vendorStateKey: 'Bitcoin',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.CASH,
-        { savable: false, directDebit: false, telemetryName: 'cash', vendorStateKey: 'Cash', currencies: null },
+        {
+            kind: 'cash',
+            savable: false,
+            directDebit: false,
+            telemetryName: 'cash',
+            vendorStateKey: 'Cash',
+            currencies: null,
+        },
     ],
     [
         PAYMENT_METHOD_TYPES.TOKEN,
-        { savable: false, directDebit: false, telemetryName: 'token', vendorStateKey: null, currencies: null },
+        {
+            kind: 'token',
+            savable: false,
+            directDebit: false,
+            telemetryName: 'token',
+            vendorStateKey: null,
+            currencies: null,
+        },
     ],
 ])('registry row of %s', (type, fields) => {
     expect(paymentMethodRegistry[type]).toMatchObject(fields);
+});
+
+it.each([
+    [
+        PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
+        {
+            iframeType: 'paypal',
+            bePaymentType: 'paypal',
+            threeDs: false,
+            reinitOnFailure: false,
+            getNotChargeableMessage: null,
+        },
+    ],
+    [
+        PAYMENT_METHOD_TYPES.APPLE_PAY,
+        {
+            iframeType: 'apple-pay',
+            bePaymentType: PAYMENT_METHOD_TYPES.APPLE_PAY,
+            threeDs: false,
+            reinitOnFailure: false,
+            getNotChargeableMessage: null,
+        },
+    ],
+    [
+        PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+        {
+            iframeType: 'google-pay',
+            bePaymentType: PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+            threeDs: true,
+            reinitOnFailure: true,
+            getNotChargeableMessage: expect.any(Function),
+        },
+    ],
+] as const)('button of %s', (type, button) => {
+    expect(paymentMethodRegistry[type].button).toStrictEqual(button);
 });
 
 it.each([
@@ -88,4 +188,34 @@ it.each([
 it('has a saved payment method type for every savable method', () => {
     type SavableMethodType = Extract<(typeof paymentMethodRegistry)[PAYMENT_METHOD_TYPES], { savable: true }>['type'];
     expectTypeOf<SavableMethodType>().toEqualTypeOf<SavedMethodType>();
+});
+
+it('has a payment processor for every method but cash and token', () => {
+    expectTypeOf<PaymentProcessorType>().toEqualTypeOf<
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_CARD
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT
+        | PAYMENT_METHOD_TYPES.APPLE_PAY
+        | PAYMENT_METHOD_TYPES.GOOGLE_PAY
+        | 'saved-chargebee'
+    >();
+});
+
+it('requests a payment intent for paypal, iDEAL, the wallets and SEPA', () => {
+    expectTypeOf<IntentPaymentType>().toEqualTypeOf<
+        | 'paypal'
+        | 'ideal'
+        | PAYMENT_METHOD_TYPES.APPLE_PAY
+        | PAYMENT_METHOD_TYPES.GOOGLE_PAY
+        | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT
+    >();
+});
+
+it('derives the wallet and button types from the rows', () => {
+    expectTypeOf<WalletMethodType>().toEqualTypeOf<PAYMENT_METHOD_TYPES.APPLE_PAY | PAYMENT_METHOD_TYPES.GOOGLE_PAY>();
+    expectTypeOf<ButtonMethodType>().toEqualTypeOf<
+        PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL | PAYMENT_METHOD_TYPES.APPLE_PAY | PAYMENT_METHOD_TYPES.GOOGLE_PAY
+    >();
 });

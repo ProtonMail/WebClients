@@ -34,6 +34,7 @@ import type {
     V5PaymentToken,
     WrappedCryptoPayment,
 } from '../interface';
+import type { ButtonPaymentType } from '../payment-methods/registry';
 import { normalizePaymentMethodStatus } from '../payment-status';
 import { FREE_PLAN } from '../subscription/freePlans';
 import type { Subscription } from '../subscription/interface';
@@ -377,12 +378,7 @@ export type SubscribeV5Data = {
     Codes?: string[];
 };
 
-export type IntentPaymentType =
-    | 'paypal'
-    | 'ideal'
-    | PAYMENT_METHOD_TYPES.APPLE_PAY
-    | PAYMENT_METHOD_TYPES.GOOGLE_PAY
-    | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT;
+export type IntentPaymentType = ButtonPaymentType | 'ideal' | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT;
 
 export type CreatePaymentIntentMethodData<T extends IntentPaymentType> = AmountAndCurrency & {
     Payment: {

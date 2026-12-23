@@ -1,19 +1,10 @@
 import { useRef } from 'react';
 
-import type {
-    ChargebeeButtonEvent,
-    ChargebeeButtonEventPayloads,
-    ChargebeeButtonType,
-    PaymentIntent,
-} from '@proton/chargebee/lib/types';
+import type { ChargebeeButtonEvent, ChargebeeButtonEventPayloads, PaymentIntent } from '@proton/chargebee/lib/types';
 import useLoading from '@proton/hooks/useLoading';
-import {
-    type CreatePaymentIntentMethodData,
-    fetchPaymentIntentV5,
-    getTokenStatusV5,
-} from '@proton/payments/core/api/api';
+import { fetchPaymentIntentV5, getTokenStatusV5 } from '@proton/payments/core/api/api';
 import { isApplePayUnsupportedError } from '@proton/payments/core/chargebee-errors';
-import { type PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
+import { PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
 import { type PaymentVerificatorV5, convertPaymentIntentData } from '@proton/payments/core/createPaymentToken';
 import type {
     AmountAndCurrency,
@@ -23,6 +14,7 @@ import type {
     ChargebeeIframeHandles,
     RemoveEventListener,
 } from '@proton/payments/core/interface';
+import { type ButtonMethodType, paymentMethodRegistry } from '@proton/payments/core/payment-methods/registry';
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
 import { type PaymentsCaptureOptions, tracePaymentError } from '@proton/payments/sentry/capture';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -30,38 +22,13 @@ import noop from '@proton/utils/noop';
 
 import { abortSignalAny } from '../client-extensions/validators/AbortSignalAny';
 
-type WalletModalHandles = {
+export type WalletModalHandles = {
     onAuthorize: () => void;
     onClick: () => void;
     onFailure: (error: any) => void;
     onCancel: () => void;
     on3DSChallenge?: () => void;
-    onInitialize?: () => void;
     onMountFailure?: () => void;
-};
-
-type WalletPaymentIntentData = CreatePaymentIntentMethodData<
-    'paypal' | PAYMENT_METHOD_TYPES.APPLE_PAY | PAYMENT_METHOD_TYPES.GOOGLE_PAY
->;
-
-type WalletMethodType =
-    | PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL
-    | PAYMENT_METHOD_TYPES.APPLE_PAY
-    | PAYMENT_METHOD_TYPES.GOOGLE_PAY;
-
-export type WalletConfig = {
-    type: WalletMethodType;
-    /** `Payment.Type` the backend expects, which is not always the PAYMENT_METHOD_TYPES value. */
-    bePaymentType: WalletPaymentIntentData['Payment']['Type'];
-    iframeType: Exclude<ChargebeeButtonType, 'ideal'>;
-    /** Start over after a failure rather than leaving the button dead. */
-    reinitOnFailure?: boolean;
-    /**
-     * Message for when the user authorized but the token never became chargeable. Only wallets
-     * that supply one route authorized-path failures to `onFailure`. A thunk so ttag resolves it in
-     * the active locale rather than at module load.
-     */
-    getNotChargeableMessage?: () => string;
 };
 
 export interface Props {
@@ -74,34 +41,34 @@ export interface Dependencies {
     events: ChargebeeIframeEvents;
     handles: ChargebeeIframeHandles;
     modalHandles: WalletModalHandles | undefined;
-    /**
-     * Supplying one opts the wallet into the 3DS challenge flow, and defers reporting authorization
-     * until the token is known to be chargeable.
-     */
-    verifyPayment?: PaymentVerificatorV5;
+    /** Runs the 3DS challenge of buttons whose registry row has `threeDs`. */
+    verifyPayment: PaymentVerificatorV5;
 }
 
 type Overrides = { verifyPaymentToken: () => Promise<unknown> };
 
-export type WalletProcessorHook = Omit<PaymentProcessorHook, keyof Overrides> & {
+export type WalletProcessorHook<T extends ButtonMethodType> = Omit<PaymentProcessorHook, keyof Overrides | 'meta'> & {
     reset: () => void;
     initializing: boolean;
     initialize: (abortSignal?: AbortSignal) => Promise<void>;
     iframeLoadedRef: React.MutableRefObject<boolean>;
+    meta: { type: T };
 } & Overrides;
 
 /**
- * One hook for every Chargebee wallet button (PayPal, Apple Pay, Google Pay).
+ * One hook for every Chargebee wallet button.
  *
  * They all share the same shape: load the plugin and fetch a payment token in parallel, arm the
  * payment intent, then wait for the iframe to report that the user authorized. What differs is
- * expressed in {@link WalletConfig}.
+ * the `button` block of the method's registry row.
  */
-export const useChargebeeWallet = (
-    cfg: WalletConfig,
+export const useChargebeeWallet = <T extends ButtonMethodType>(
+    type: T,
     { amountAndCurrency, onChargeable }: Props,
     { api, handles, events, modalHandles, verifyPayment }: Dependencies
-): WalletProcessorHook => {
+): WalletProcessorHook<T> => {
+    const { button } = paymentMethodRegistry[type];
+
     const fetchedPaymentTokenRef = useRef<ChargebeeFetchedPaymentToken | null>(null);
     const paymentIntentRef = useRef<PaymentIntent | null>(null);
     const eventListenersRef = useRef<RemoveEventListener[]>([]);
@@ -117,10 +84,10 @@ export const useChargebeeWallet = (
     // "provider unavailable" error), so they go one at a time
     const pendingTokenRequestRef = useRef<Promise<unknown>>(Promise.resolve());
 
-    // `onAuthorize` is what dismisses the pending-verification modal, so wallets that cannot verify
-    // must fire it on the iframe event — even when the token turns out not to be chargeable. A
-    // verificator can still reject after the user authorized, so those wallets wait instead.
-    const reportsAuthorizedOnEvent = !verifyPayment;
+    // `onAuthorize` is what dismisses the pending-verification modal, so buttons without 3DS must fire
+    // it on the iframe event — even when the token turns out not to be chargeable. A 3DS verification
+    // can still reject after the user authorized, so those buttons wait instead.
+    const reportsAuthorizedOnEvent = !button.threeDs;
 
     const onChargeableRef = useRef(onChargeable);
     onChargeableRef.current = onChargeable;
@@ -131,7 +98,7 @@ export const useChargebeeWallet = (
 
     const captureOptions: PaymentsCaptureOptions = {
         component: 'use-chargebee-wallet',
-        tags: { paymentMethod: cfg.type },
+        tags: { paymentMethod: type },
     };
 
     const [fetchingToken, withFetchingToken] = useLoading();
@@ -140,11 +107,11 @@ export const useChargebeeWallet = (
     const requestPaymentToken = async (setupSignal?: AbortSignal) => {
         const request = pendingTokenRequestRef.current.catch(noop).then(() => {
             if (setupSignal?.aborted) {
-                throw new DOMException(`Outdated ${cfg.bePaymentType} setup`, 'AbortError');
+                throw new DOMException(`Outdated ${button.bePaymentType} setup`, 'AbortError');
             }
             return fetchPaymentIntentV5(api, {
                 ...amountAndCurrency,
-                Payment: { Type: cfg.bePaymentType },
+                Payment: { Type: button.bePaymentType },
             });
         });
         pendingTokenRequestRef.current = request;
@@ -157,7 +124,7 @@ export const useChargebeeWallet = (
             v: 5,
             chargeable: Status === PAYMENT_TOKEN_STATUS.CHARGEABLE,
             authorized: true,
-            type: cfg.type,
+            type,
         };
 
         return { token, paymentIntent: convertPaymentIntentData(bePaymentIntentData) };
@@ -218,7 +185,7 @@ export const useChargebeeWallet = (
         event: E,
         callback: (payload: ChargebeeButtonEventPayloads[E]) => any
     ) => {
-        eventListenersRef.current.push(events.onMethodEvent(cfg.iframeType, event, callback));
+        eventListenersRef.current.push(events.onMethodEvent(button.iframeType, event, callback));
     };
 
     const addListeners = (abortSignal?: AbortSignal) => {
@@ -246,13 +213,13 @@ export const useChargebeeWallet = (
 
                 if (Status === PAYMENT_TOKEN_STATUS.CHARGEABLE) {
                     void reportChargeable(token);
-                } else if (cfg.getNotChargeableMessage) {
+                } else if (button.getNotChargeableMessage) {
                     tracePaymentError(new Error('Payment token not chargeable'), captureOptions);
-                    modalHandlesRef.current?.onFailure(new Error(cfg.getNotChargeableMessage()));
+                    modalHandlesRef.current?.onFailure(new Error(button.getNotChargeableMessage()));
                 }
             } catch (error) {
                 tracePaymentError(error, captureOptions);
-                if (cfg.getNotChargeableMessage) {
+                if (button.getNotChargeableMessage) {
                     modalHandlesRef.current?.onFailure(error);
                 }
             }
@@ -260,7 +227,7 @@ export const useChargebeeWallet = (
 
         // On a 3DS challenge: hand over to the verificator, which opens the approval tab and resolves
         // only once it has seen the token turn chargeable.
-        if (verifyPayment) {
+        if (button.threeDs) {
             const onThreeDsChallenge = async ({ url }: { url: string }) => {
                 const token = fetchedPaymentTokenRef.current;
                 // a challenge arriving after the payment is already reported would open a stray tab
@@ -279,8 +246,8 @@ export const useChargebeeWallet = (
                         events,
                         onCancelled: () => modalHandlesRef.current?.onCancel(),
                         onError: (error) => modalHandlesRef.current?.onFailure(error),
-                        paymentMethodType: cfg.type,
-                        paymentMethodValue: cfg.type,
+                        paymentMethodType: type,
+                        paymentMethodValue: type,
                     });
 
                     if (attempt !== attemptRef.current) {
@@ -297,7 +264,7 @@ export const useChargebeeWallet = (
         subscribe('failed', (error: any) => {
             modalHandlesRef.current?.onFailure(error);
 
-            if (cfg.reinitOnFailure) {
+            if (button.reinitOnFailure) {
                 reset();
                 // eslint-disable-next-line @typescript-eslint/no-use-before-define
                 void initialize();
@@ -309,16 +276,16 @@ export const useChargebeeWallet = (
 
     const setPaymentIntent = async (abortSignal?: AbortSignal) => {
         if (!fetchedPaymentTokenRef.current) {
-            throw new Error(`CB ${cfg.bePaymentType}: No payment token fetched`);
+            throw new Error(`CB ${button.bePaymentType}: No payment token fetched`);
         }
 
         if (!paymentIntentRef.current) {
-            throw new Error(`CB ${cfg.bePaymentType}: No payment intent fetched`);
+            throw new Error(`CB ${button.bePaymentType}: No payment intent fetched`);
         }
 
         addListeners(abortSignal);
 
-        await handles.setPaymentIntent(cfg.iframeType, { paymentIntent: paymentIntentRef.current }, abortSignal);
+        await handles.setPaymentIntent(button.iframeType, { paymentIntent: paymentIntentRef.current }, abortSignal);
     };
 
     const initialize = async (abortSignal?: AbortSignal) => {
@@ -328,7 +295,7 @@ export const useChargebeeWallet = (
 
         const setupSignal = startSetup(abortSignal);
 
-        const initIframePromise = handles.initialize(cfg.iframeType);
+        const initIframePromise = handles.initialize(button.iframeType);
         const tokenPromise = requestPaymentToken(setupSignal);
         withFetchingToken(tokenPromise).catch(noop);
 
@@ -340,8 +307,6 @@ export const useChargebeeWallet = (
 
             storePaymentToken(fetched);
             await setPaymentIntent(abortSignal);
-
-            modalHandlesRef.current?.onInitialize?.();
         }).catch((error) => {
             if (isApplePayUnsupportedError(error)) {
                 modalHandlesRef.current?.onMountFailure?.();
@@ -367,7 +332,7 @@ export const useChargebeeWallet = (
         // wrapper.
         userInitiatedProcessing: false,
         meta: {
-            type: cfg.type,
+            type,
         },
     };
 };

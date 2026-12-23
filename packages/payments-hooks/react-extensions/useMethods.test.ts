@@ -468,31 +468,6 @@ describe('selection', () => {
             expect(onMethodChanged).not.toHaveBeenCalled();
         });
     });
-
-    it.each([PAYMENT_METHOD_TYPES.APPLE_PAY, PAYMENT_METHOD_TYPES.GOOGLE_PAY])(
-        'should flag a new %s but not a saved one',
-        async (type) => {
-            paymentMethods = [{ ...savedCard, ID: 'saved-wallet', Type: type } as SavedPaymentMethod];
-
-            const { result } = await renderLoadedMethods({
-                paymentStatus,
-                flow: 'subscription',
-                canUseApplePay: true,
-            });
-
-            act(() => {
-                result.current.selectMethod(type);
-            });
-            expect(result.current.isNewApplePay).toBe(type === PAYMENT_METHOD_TYPES.APPLE_PAY);
-            expect(result.current.isNewGooglePay).toBe(type === PAYMENT_METHOD_TYPES.GOOGLE_PAY);
-
-            act(() => {
-                result.current.selectMethod('saved-wallet');
-            });
-            expect(result.current.isNewApplePay).toBe(false);
-            expect(result.current.isNewGooglePay).toBe(false);
-        }
-    );
 });
 
 describe('lookups', () => {

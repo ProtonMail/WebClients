@@ -13,7 +13,7 @@ import { NoPaymentRequiredNote } from '@proton/components/containers/payments/su
 import useStableLoading from '@proton/hooks/useStableLoading';
 import { BilledUserInlineMessage } from '@proton/payments-hooks/client-extensions/billed-user/BilledUserInlineMessage';
 import type { ThemeCode } from '@proton/payments-hooks/client-extensions/helpers';
-import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
 import type { BitcoinHook } from '@proton/payments-hooks/react-extensions/useBitcoin';
 import type { ChargebeeCardProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeCard';
 import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
@@ -67,7 +67,7 @@ export interface Props {
     defaultMethod?: PlainPaymentMethodType;
     iframeHandles: CbIframeHandles;
     chargebeeCard: ChargebeeCardProcessorHook;
-    chargebeePaypal: ChargebeePaypalProcessorHook;
+    chargebeePaypal: WalletProcessorHook<PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL>;
     chargebeeIdeal: ChargebeeIdealProcessorHook;
     user: User | undefined;
     startTrial?: boolean;

@@ -6,6 +6,7 @@ import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useLoading from '@proton/hooks/useLoading';
 import type { ThemeCode, ThemeLike } from '@proton/payments-hooks/client-extensions/helpers';
 import { getThemeCode } from '@proton/payments-hooks/client-extensions/helpers';
+import type { WalletModalHandles } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
 import type { OnMethodChangedHandler } from '@proton/payments-hooks/react-extensions/useMethods';
 import type { OnChargeable } from '@proton/payments-hooks/react-extensions/usePaymentFacade';
 import { usePaymentFacade as useInnerPaymentFacade } from '@proton/payments-hooks/react-extensions/usePaymentFacade';
@@ -24,7 +25,9 @@ import type {
     PlanIDs,
     SavedPaymentMethod,
 } from '@proton/payments/core/interface';
+import { type WalletMethodType, paymentMethodRegistry } from '@proton/payments/core/payment-methods/registry';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import { methodMatches } from '@proton/payments/core/type-guards';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import type { PaymentStage } from '@proton/payments/telemetry/shared-checkout-telemetry';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
@@ -83,6 +86,28 @@ type PaymentFacadeProps = {
     product: ProductParam;
     telemetryContext: PaymentTelemetryContext;
     sortNewMethods?: (methods: AvailablePaymentMethod[]) => AvailablePaymentMethod[];
+};
+
+const getMethodTypeToInitialize = (value: PaymentMethodType | undefined) => {
+    if (!methodMatches(value, Object.values(PAYMENT_METHOD_TYPES))) {
+        return;
+    }
+
+    const row = paymentMethodRegistry[value];
+    switch (row.kind) {
+        case 'paypal':
+        case 'ideal':
+        case 'wallet':
+            return row.type;
+        case 'card':
+        case 'sepa':
+        case 'bitcoin':
+        case 'cash':
+        case 'token':
+            return;
+        default:
+            return row satisfies never;
+    }
 };
 
 /**
@@ -196,11 +221,14 @@ export const usePaymentFacade = ({
         onPendingModalClosed: () => setApplePayAttempt((attempt) => attempt + 1),
     });
 
-    const googlePayModalHandles = usePendingModalHandles(
-        PAYMENT_METHOD_TYPES.GOOGLE_PAY,
-        paymentEventReportersFor(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
-        { showErrorBeforeClick: true }
-    );
+    const walletModalHandles = {
+        [PAYMENT_METHOD_TYPES.APPLE_PAY]: applePayModalHandles,
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: usePendingModalHandles(
+            PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+            paymentEventReportersFor(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
+            { showErrorBeforeClick: true }
+        ),
+    } satisfies Record<WalletMethodType, WalletModalHandles>;
 
     const [processingPayment, withProcessingPayment] = useLoading();
     const hook = useInnerPaymentFacade(
@@ -250,30 +278,13 @@ export const usePaymentFacade = ({
             chargebeeEvents,
             chargebeePaypalModalHandles,
             chargebeeIdealModalHandles,
-            applePayModalHandles,
-            googlePayModalHandles,
+            walletModalHandles,
         }
     );
 
     const methods = wrapMethods(hook.methods, flow);
 
-    const getMethodTypeToInitialize = () => {
-        const { selectedMethod, isNewApplePay, isNewGooglePay } = hook.methods;
-        if (
-            selectedMethod?.type === PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL ||
-            selectedMethod?.type === PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL
-        ) {
-            return selectedMethod.type;
-        }
-        if (isNewApplePay) {
-            return PAYMENT_METHOD_TYPES.APPLE_PAY;
-        }
-        if (isNewGooglePay) {
-            return PAYMENT_METHOD_TYPES.GOOGLE_PAY;
-        }
-    };
-
-    const methodTypeToInitialize = getMethodTypeToInitialize();
+    const methodTypeToInitialize = getMethodTypeToInitialize(hook.methods.selectedMethod?.value);
     const applePayAttemptWhileSelected =
         methodTypeToInitialize === PAYMENT_METHOD_TYPES.APPLE_PAY ? applePayAttempt : 0;
     useEffect(() => {
@@ -284,8 +295,7 @@ export const usePaymentFacade = ({
         const processorByMethodType = {
             [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL]: hook.chargebeePaypal,
             [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL]: hook.chargebeeIdeal,
-            [PAYMENT_METHOD_TYPES.APPLE_PAY]: hook.applePay,
-            [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: hook.googlePay,
+            ...hook.wallets,
         };
         const processor = processorByMethodType[methodTypeToInitialize];
         const controller = new AbortController();

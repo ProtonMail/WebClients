@@ -1,8 +1,9 @@
 import { render } from '@testing-library/react';
 
-import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
 import type { ChargebeeCardProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeCard';
 import type { ChargebeeDirectDebitProcessorHook } from '@proton/payments-hooks/react-extensions/useSepaDirectDebit';
+import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 
 import type * as ChargebeeIframeModule from './ChargebeeIframe';
 import { type CbIframeHandles, ChargebeeIframe } from './ChargebeeIframe';
@@ -22,7 +23,7 @@ const chargebeeCard = {
     setCountryCode: vi.fn(),
     setPostalCode: vi.fn(),
 } as unknown as ChargebeeCardProcessorHook;
-const chargebeePaypal = { reset: vi.fn() } as unknown as ChargebeePaypalProcessorHook;
+const chargebeePaypal = { reset: vi.fn() } as unknown as WalletProcessorHook<PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL>;
 const directDebit = { reset: vi.fn() } as unknown as ChargebeeDirectDebitProcessorHook;
 const sharedCbProps = { iframeHandles, chargebeeCard, chargebeePaypal, directDebit, onInitialized: vi.fn() };
 

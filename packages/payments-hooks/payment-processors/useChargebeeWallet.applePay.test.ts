@@ -1,24 +1,24 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
-import type { AmountAndCurrency } from '@proton/payments/core/interface';
+import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import { apiMock } from '@proton/test-api/vitest/api';
 
 import {
     getMockedEvents,
     getMockedWalletHandles,
+    getRequestedTokenAmounts,
     mockPaymentIntent,
     mockTokenStatus,
-    type MockedWalletHandles,
 } from './__mocks__/wallet-test-helpers';
-import { type ApplePayModalHandles, useApplePay } from './useApplePay';
+import { type WalletModalHandles, useChargebeeWallet } from './useChargebeeWallet';
 
 vi.mock('@proton/payments/sentry/capture', () => ({ tracePaymentError: vi.fn() }));
 
 const amountAndCurrency: AmountAndCurrency = { Amount: 1000, Currency: 'USD' };
 
-const getModalHandles = (): ApplePayModalHandles => ({
+const getModalHandles = (): WalletModalHandles => ({
     onAuthorize: vi.fn(),
     onClick: vi.fn(),
     onFailure: vi.fn(),
@@ -29,13 +29,17 @@ const getModalHandles = (): ApplePayModalHandles => ({
 const renderApplePay = ({
     handles = getMockedWalletHandles(),
     iframeLoaded = true,
-}: { handles?: MockedWalletHandles; iframeLoaded?: boolean } = {}) => {
+}: { handles?: ChargebeeIframeHandles; iframeLoaded?: boolean } = {}) => {
     const { events, fire, isSubscribed, removed } = getMockedEvents();
     const applePayModalHandles = getModalHandles();
     const onChargeable = vi.fn().mockResolvedValue(undefined);
 
     const { result } = renderHook(() =>
-        useApplePay({ amountAndCurrency, onChargeable }, { api: apiMock, handles, events, applePayModalHandles })
+        useChargebeeWallet(
+            PAYMENT_METHOD_TYPES.APPLE_PAY,
+            { amountAndCurrency, onChargeable },
+            { api: apiMock, handles, events, modalHandles: applePayModalHandles, verifyPayment: vi.fn() }
+        )
     );
 
     result.current.iframeLoadedRef.current = iframeLoaded;
@@ -49,7 +53,7 @@ const initialize = async (run: (signal: AbortSignal) => Promise<void>) => {
     });
 };
 
-describe('useApplePay', () => {
+describe('useChargebeeWallet with Apple Pay', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockPaymentIntent();
@@ -66,7 +70,7 @@ describe('useApplePay', () => {
 
         await initialize(result.current.initialize);
 
-        expect(handles.initializeApplePay).not.toHaveBeenCalled();
+        expect(handles.initialize).not.toHaveBeenCalled();
         expect(apiMock).not.toHaveBeenCalled();
     });
 
@@ -75,19 +79,22 @@ describe('useApplePay', () => {
 
         await initialize(result.current.initialize);
 
-        expect(handles.initializeApplePay).toHaveBeenCalled();
-        await waitFor(() => expect(handles.setApplePayPaymentIntent).toHaveBeenCalled());
+        expect(handles.initialize).toHaveBeenCalledWith('apple-pay');
+        await waitFor(() =>
+            expect(handles.setPaymentIntent).toHaveBeenCalledWith('apple-pay', expect.anything(), expect.anything())
+        );
     });
 
-    it('subscribes to all four apple pay events', async () => {
+    it('subscribes to all four apple pay events and not to the 3DS challenge', async () => {
         const { result, isSubscribed } = renderApplePay();
 
         await initialize(result.current.initialize);
 
-        await waitFor(() => expect(isSubscribed('onApplePayAuthorized')).toBe(true));
-        expect(isSubscribed('onApplePayClicked')).toBe(true);
-        expect(isSubscribed('onApplePayFailure')).toBe(true);
-        expect(isSubscribed('onApplePayCancelled')).toBe(true);
+        await waitFor(() => expect(isSubscribed('apple-pay-authorized')).toBe(true));
+        expect(isSubscribed('apple-pay-clicked')).toBe(true);
+        expect(isSubscribed('apple-pay-failed')).toBe(true);
+        expect(isSubscribed('apple-pay-cancelled')).toBe(true);
+        expect(isSubscribed('onThreeDsChallenge')).toBe(false);
     });
 
     it('charges the token once authorized and the status is chargeable', async () => {
@@ -97,7 +104,7 @@ describe('useApplePay', () => {
         await waitFor(() => expect(result.current.initializing).toBe(false));
 
         await act(async () => {
-            await fire('onApplePayAuthorized');
+            await fire('apple-pay-authorized');
         });
 
         expect(applePayModalHandles.onAuthorize).toHaveBeenCalled();
@@ -106,18 +113,19 @@ describe('useApplePay', () => {
         );
     });
 
-    it('does not charge when the token status is not chargeable', async () => {
+    it('neither charges nor reports a failure when the token status is not chargeable', async () => {
         mockTokenStatus(PAYMENT_TOKEN_STATUS.PENDING);
-        const { result, fire, onChargeable } = renderApplePay();
+        const { result, fire, onChargeable, applePayModalHandles } = renderApplePay();
 
         await initialize(result.current.initialize);
         await waitFor(() => expect(result.current.initializing).toBe(false));
 
         await act(async () => {
-            await fire('onApplePayAuthorized');
+            await fire('apple-pay-authorized');
         });
 
         expect(onChargeable).not.toHaveBeenCalled();
+        expect(applePayModalHandles.onFailure).not.toHaveBeenCalled();
     });
 
     // onAuthorize is what dismisses the pending-verification modal, so it must fire even when the
@@ -130,15 +138,15 @@ describe('useApplePay', () => {
         await waitFor(() => expect(result.current.initializing).toBe(false));
 
         await act(async () => {
-            await fire('onApplePayAuthorized');
+            await fire('apple-pay-authorized');
         });
 
         expect(applePayModalHandles.onAuthorize).toHaveBeenCalled();
     });
 
     it.each([
-        ['onApplePayClicked', 'onClick'],
-        ['onApplePayCancelled', 'onCancel'],
+        ['apple-pay-clicked', 'onClick'],
+        ['apple-pay-cancelled', 'onCancel'],
     ] as const)('forwards %s to the modal', async (event, handle) => {
         const { result, fire, applePayModalHandles } = renderApplePay();
 
@@ -152,25 +160,27 @@ describe('useApplePay', () => {
         expect(applePayModalHandles[handle]).toHaveBeenCalled();
     });
 
-    it('forwards the failure error to the modal', async () => {
-        const { result, fire, applePayModalHandles } = renderApplePay();
+    it('forwards the failure error to the modal without re-initializing', async () => {
+        const { result, handles, fire, applePayModalHandles } = renderApplePay();
 
         await initialize(result.current.initialize);
         await waitFor(() => expect(result.current.initializing).toBe(false));
 
         const error = new Error('declined');
         await act(async () => {
-            await fire('onApplePayFailure', error);
+            await fire('apple-pay-failed', error);
         });
 
         expect(applePayModalHandles.onFailure).toHaveBeenCalledWith(error);
+        expect(handles.initialize).toHaveBeenCalledExactlyOnceWith('apple-pay');
+        expect(getRequestedTokenAmounts()).toEqual([amountAndCurrency.Amount]);
     });
 
     it.each(['applePayNotSupported', 'applePayPaymentsNotAvailable'])(
         'tells the modal the device cannot run apple pay on %s',
         async (code) => {
             const handles = getMockedWalletHandles();
-            handles.initializeApplePay = vi.fn().mockRejectedValue({ error: { code } });
+            handles.initialize = vi.fn().mockRejectedValue({ error: { code } });
 
             const { result, applePayModalHandles } = renderApplePay({ handles });
 
@@ -183,7 +193,7 @@ describe('useApplePay', () => {
 
     it('swallows any other initialization error without reporting a mount failure', async () => {
         const handles = getMockedWalletHandles();
-        handles.initializeApplePay = vi.fn().mockRejectedValue({ error: { code: 'card_declined' } });
+        handles.initialize = vi.fn().mockRejectedValue({ error: { code: 'card_declined' } });
 
         const { result, applePayModalHandles } = renderApplePay({ handles });
 
@@ -204,10 +214,10 @@ describe('useApplePay', () => {
 
         expect(removed).toEqual(
             expect.arrayContaining([
-                'onApplePayAuthorized',
-                'onApplePayClicked',
-                'onApplePayFailure',
-                'onApplePayCancelled',
+                'apple-pay-authorized',
+                'apple-pay-clicked',
+                'apple-pay-failed',
+                'apple-pay-cancelled',
             ])
         );
     });
@@ -219,8 +229,8 @@ describe('useApplePay', () => {
         await waitFor(() => expect(result.current.initializing).toBe(false));
 
         await act(async () => {
-            await fire('onApplePayAuthorized');
-            await fire('onApplePayAuthorized');
+            await fire('apple-pay-authorized');
+            await fire('apple-pay-authorized');
         });
 
         expect(onChargeable).toHaveBeenCalledTimes(1);
@@ -234,6 +244,6 @@ describe('useApplePay', () => {
 
         act(() => result.current.reset());
 
-        expect(isSubscribed('onApplePayAuthorized')).toBe(false);
+        expect(isSubscribed('apple-pay-authorized')).toBe(false);
     });
 });

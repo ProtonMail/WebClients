@@ -23,6 +23,7 @@ import type {
     SavedPaymentMethod,
 } from '@proton/payments/core/interface';
 import type { PaymentMethodFlags } from '@proton/payments/core/payment-methods/context';
+import type { WalletMethodType } from '@proton/payments/core/payment-methods/registry';
 import type { PaymentProcessorHook, PaymentProcessorType } from '@proton/payments/core/payment-processors/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
@@ -31,9 +32,11 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { User } from '@proton/shared/lib/interfaces/User';
 
-import { type ApplePayModalHandles, useApplePay } from '../payment-processors/useApplePay';
-import { type ChargebeePaypalModalHandles, useChargebeePaypal } from '../payment-processors/useChargebeePaypal';
-import { type GooglePayModalHandles, useGooglePay } from '../payment-processors/useGooglePay';
+import {
+    type WalletModalHandles,
+    type WalletProcessorHook,
+    useChargebeeWallet,
+} from '../payment-processors/useChargebeeWallet';
 import { selectPaymentProcessor } from './paymentProcessorSelection';
 import useBitcoin from './useBitcoin';
 import { useChargebeeCard } from './useChargebeeCard';
@@ -270,18 +273,16 @@ export const usePaymentFacade = (
         chargebeeEvents,
         chargebeePaypalModalHandles,
         chargebeeIdealModalHandles,
-        applePayModalHandles,
-        googlePayModalHandles,
+        walletModalHandles,
     }: {
         api: Api;
         isAuthenticated: boolean;
         verifyPaymentChargebeeCard: PaymentVerificatorV5;
         chargebeeHandles: ChargebeeIframeHandles;
         chargebeeEvents: ChargebeeIframeEvents;
-        chargebeePaypalModalHandles?: ChargebeePaypalModalHandles;
+        chargebeePaypalModalHandles?: WalletModalHandles;
         chargebeeIdealModalHandles?: ChargebeeIdealModalHandles;
-        applePayModalHandles?: ApplePayModalHandles;
-        googlePayModalHandles?: GooglePayModalHandles;
+        walletModalHandles?: Record<WalletMethodType, WalletModalHandles>;
     }
 ) => {
     const { APP_NAME } = useConfig();
@@ -381,7 +382,8 @@ export const usePaymentFacade = (
         }
     );
 
-    const chargebeePaypal = useChargebeePaypal(
+    const chargebeePaypal = useChargebeeWallet(
+        PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
         {
             amountAndCurrency,
             onChargeable: bindChargeable(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
@@ -390,7 +392,8 @@ export const usePaymentFacade = (
             api,
             handles: chargebeeHandles,
             events: chargebeeEvents,
-            chargebeePaypalModalHandles,
+            modalHandles: chargebeePaypalModalHandles,
+            verifyPayment: verifyPaymentChargebeeCard,
         }
     );
 
@@ -433,32 +436,36 @@ export const usePaymentFacade = (
         }
     );
 
-    const applePay = useApplePay(
-        {
-            amountAndCurrency,
-            onChargeable: bindChargeable(PAYMENT_METHOD_TYPES.APPLE_PAY),
-        },
-        {
-            api,
-            handles: chargebeeHandles,
-            events: chargebeeEvents,
-            applePayModalHandles,
-        }
-    );
-
-    const googlePay = useGooglePay(
-        {
-            amountAndCurrency,
-            onChargeable: bindChargeable(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
-        },
-        {
-            api,
-            handles: chargebeeHandles,
-            events: chargebeeEvents,
-            googlePayModalHandles,
-            verifyPayment: verifyPaymentChargebeeCard,
-        }
-    );
+    const wallets = {
+        [PAYMENT_METHOD_TYPES.APPLE_PAY]: useChargebeeWallet(
+            PAYMENT_METHOD_TYPES.APPLE_PAY,
+            {
+                amountAndCurrency,
+                onChargeable: bindChargeable(PAYMENT_METHOD_TYPES.APPLE_PAY),
+            },
+            {
+                api,
+                handles: chargebeeHandles,
+                events: chargebeeEvents,
+                modalHandles: walletModalHandles?.[PAYMENT_METHOD_TYPES.APPLE_PAY],
+                verifyPayment: verifyPaymentChargebeeCard,
+            }
+        ),
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: useChargebeeWallet(
+            PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+            {
+                amountAndCurrency,
+                onChargeable: bindChargeable(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
+            },
+            {
+                api,
+                handles: chargebeeHandles,
+                events: chargebeeEvents,
+                modalHandles: walletModalHandles?.[PAYMENT_METHOD_TYPES.GOOGLE_PAY],
+                verifyPayment: verifyPaymentChargebeeCard,
+            }
+        ),
+    } satisfies { [T in WalletMethodType]: WalletProcessorHook<T> };
 
     const newMethodProcessors = {
         [PAYMENT_METHOD_TYPES.CHARGEBEE_CARD]: chargebeeCard,
@@ -466,8 +473,7 @@ export const usePaymentFacade = (
         [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL]: chargebeeIdeal,
         [PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN]: bitcoinChargebee,
         [PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT]: directDebit,
-        [PAYMENT_METHOD_TYPES.APPLE_PAY]: applePay,
-        [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: googlePay,
+        ...wallets,
         [PAYMENT_METHOD_TYPES.CASH]: undefined,
         [PAYMENT_METHOD_TYPES.TOKEN]: undefined,
     } satisfies Record<PlainPaymentMethodType, PaymentProcessorHook | undefined>;
@@ -484,8 +490,9 @@ export const usePaymentFacade = (
         chargebeeCard,
         chargebeePaypal,
         chargebeeIdeal,
-        applePay,
-        googlePay,
+        wallets,
+        applePay: wallets[PAYMENT_METHOD_TYPES.APPLE_PAY],
+        googlePay: wallets[PAYMENT_METHOD_TYPES.GOOGLE_PAY],
         bitcoinChargebee,
         selectedProcessor,
         flow,

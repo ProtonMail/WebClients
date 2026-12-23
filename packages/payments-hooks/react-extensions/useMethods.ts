@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useGetPaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { getPaymentMethods } from '@proton/payments/core/api/api';
 import type { BillingAddress } from '@proton/payments/core/billing-address/billing-address';
-import { type ADDON_NAMES, PAYMENT_METHOD_TYPES, type PLANS } from '@proton/payments/core/constants';
+import type { ADDON_NAMES, PLANS } from '@proton/payments/core/constants';
 import type {
     AvailablePaymentMethod,
     Currency,
@@ -22,7 +22,6 @@ import {
     isMethodTypeEnabled,
 } from '@proton/payments/core/payment-methods/paymentMethodAvailability';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { isExistingPaymentMethod } from '@proton/payments/core/type-guards';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { User } from '@proton/shared/lib/interfaces/User';
@@ -65,8 +64,6 @@ export type MethodsHook = {
     getSavedMethodByID: (id: string | undefined) => SavedPaymentMethod | undefined;
     status: PaymentStatus | undefined;
     savedMethods: SavedPaymentMethod[] | undefined;
-    isNewApplePay: boolean;
-    isNewGooglePay: boolean;
     isMethodTypeEnabled: (methodType: PlainPaymentMethodType) => boolean;
 };
 
@@ -179,12 +176,6 @@ export const useMethods = (
         }
     }, [selectedMethod?.value]);
 
-    const isNewApplePay =
-        selectedMethod?.type === PAYMENT_METHOD_TYPES.APPLE_PAY && !isExistingPaymentMethod(selectedMethod.value);
-
-    const isNewGooglePay =
-        selectedMethod?.type === PAYMENT_METHOD_TYPES.GOOGLE_PAY && !isExistingPaymentMethod(selectedMethod.value);
-
     return {
         selectedMethod,
         savedSelectedMethod: getSavedMethodByID(selectedMethod?.value),
@@ -197,8 +188,6 @@ export const useMethods = (
         getSavedMethodByID,
         status,
         savedMethods,
-        isNewApplePay,
-        isNewGooglePay,
         isMethodTypeEnabled: (methodType) => (context ? isMethodTypeEnabled(context, methodType) : false),
     };
 };

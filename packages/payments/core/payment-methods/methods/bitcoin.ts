@@ -45,6 +45,7 @@ const isBitcoinAvailable = (context: PaymentMethodsContext) => {
 /** In-house QR code and polling: it never goes through the Chargebee iframe. */
 export const bitcoin = {
     type: PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN,
+    kind: 'bitcoin',
     savable: false,
     directDebit: false,
     telemetryName: 'bitcoin',

@@ -11,6 +11,7 @@ const isCashAvailable = (context: PaymentMethodsContext) => {
 
 export const cash = {
     type: PAYMENT_METHOD_TYPES.CASH,
+    kind: 'cash',
     savable: false,
     directDebit: false,
     telemetryName: 'cash',

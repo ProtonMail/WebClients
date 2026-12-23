@@ -2,7 +2,8 @@ import type { ComponentProps } from 'react';
 
 import { render } from '@testing-library/react';
 
-import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
+import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 
 import type { PaymentFacade } from '../../client-extensions/usePaymentFacade';
 import type * as ChargebeeIframeModule from './ChargebeeIframe';
@@ -18,7 +19,7 @@ function renderPaypalButton({
     initializing,
     ...props
 }: { initializing: boolean } & Partial<ComponentProps<typeof ChargebeePaypalButton>>) {
-    const chargebeePaypal = { initializing } as ChargebeePaypalProcessorHook;
+    const chargebeePaypal = { initializing } as WalletProcessorHook<PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL>;
     const iframeHandles = {} as CbIframeHandles;
     const paymentFacade = { chargebeePaypal, iframeHandles } as PaymentFacade;
     render(<ChargebeePaypalButton paymentFacade={paymentFacade} {...props} />);

@@ -10,6 +10,8 @@ import type {
     PaymentTokenResult,
     RemoveEventListener,
 } from './interface';
+import { paymentMethodRegistry } from './payment-methods/registry';
+import type { PaymentMethodConfig } from './payment-methods/types';
 
 const DELAY_PULLING = 5000;
 const DELAY_LISTENING = 1000;
@@ -182,22 +184,19 @@ function waitFor3ds(events: ChargebeeIframeEvents, tab: Window | null) {
             })
         );
 
-        const listenerGooglePaySuccess = events.onMethodEvent('google-pay', 'authorized', (data) => {
-            resolve(data.paymentIntent);
-        });
-
-        const listenerGooglePayError = events.onMethodEvent('google-pay', 'failed', () =>
-            reject({
-                threeDsFailure: true,
-            })
-        );
-
         removeEventListeners.push(listenerSuccess);
         removeEventListeners.push(listenerError);
         removeEventListeners.push(listenerSavedSuccess);
         removeEventListeners.push(listenerSavedError);
-        removeEventListeners.push(listenerGooglePaySuccess);
-        removeEventListeners.push(listenerGooglePayError);
+        for (const { button } of Object.values<PaymentMethodConfig>(paymentMethodRegistry)) {
+            if (!button?.threeDs) {
+                continue;
+            }
+            removeEventListeners.push(
+                events.onMethodEvent(button.iframeType, 'authorized', (data) => resolve(data.paymentIntent)),
+                events.onMethodEvent(button.iframeType, 'failed', () => reject({ threeDsFailure: true }))
+            );
+        }
 
         const interval = setInterval(() => {
             if (tab?.closed) {

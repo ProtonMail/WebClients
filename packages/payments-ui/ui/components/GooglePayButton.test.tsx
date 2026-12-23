@@ -2,7 +2,8 @@ import type { ComponentProps } from 'react';
 
 import { render } from '@testing-library/react';
 
-import type { GooglePayProcessorHook } from '@proton/payments-hooks/payment-processors/useGooglePay';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
+import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 
 import type { PaymentFacade } from '../../client-extensions/usePaymentFacade';
 import { type CbIframeHandles, ChargebeeIframe } from './ChargebeeIframe';
@@ -18,7 +19,7 @@ function renderGooglePayButton({
     initializing,
     ...props
 }: { initializing: boolean } & Partial<ComponentProps<typeof GooglePayButton>>) {
-    const googlePay = { initializing } as GooglePayProcessorHook;
+    const googlePay = { initializing } as WalletProcessorHook<PAYMENT_METHOD_TYPES.GOOGLE_PAY>;
     const iframeHandles = {} as CbIframeHandles;
     const paymentFacade = { googlePay, iframeHandles } as PaymentFacade;
     const { container } = render(<GooglePayButton paymentFacade={paymentFacade} {...props} />);
