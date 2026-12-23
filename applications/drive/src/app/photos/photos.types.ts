@@ -31,7 +31,7 @@ export interface PhotoItem {
 type PhotosStoreState = {
     setPhotoItem: (photo: PhotoItem) => void;
     getPhotoItem: (uid: string) => PhotoItem | undefined;
-    removePhotoItem: (uid: string) => void;
+    removePhotoItems: (uids: readonly string[]) => void;
     addRelatedPhotoNodeUid: (mainPhotoNodeUid: string, relatedPhotoNodeUid: string) => void;
     setPhotoItemsWithoutTimeline: (photos: PhotoItem[]) => void;
 };

@@ -103,7 +103,23 @@ const onUpdatedNodes =
         event: { items: { uid: string; parentUid?: string; isTrashed?: boolean; isShared?: boolean }[] },
         driveClient: BusDriverClient
     ) => {
+        const { currentAlbumNodeUid } = useAlbumsStore.getState();
+        // Skip events not related to my photos or with a known non-photos parent
+        const trashedItems = event.items.filter(
+            ({ uid, parentUid, isTrashed }) =>
+                isTrashed && (parentUid === photosRootNodeUid || parentUid === undefined || uid === currentAlbumNodeUid)
+        );
+        // Before the loop: it awaits, and a photo restored meanwhile must not be removed again.
+        getPhotosStoreState().removePhotoItems(
+            trashedItems.filter(({ parentUid }) => parentUid === photosRootNodeUid).map(({ uid }) => uid)
+        );
+        // A trashed album leaves the list too, as with TRASHED_NODES.
+        useAlbumsStore.getState().removeNodes(trashedItems.map(({ uid }) => uid));
+
         for (const item of event.items) {
+            if (item.isTrashed) {
+                continue;
+            }
             const isMyPhotos = item.parentUid === photosRootNodeUid;
             const isCurrentAlbum = useAlbumsStore.getState().currentAlbumNodeUid === item.uid;
             // Skip events not related to my photos or with a known non-photos parent
@@ -112,18 +128,6 @@ const onUpdatedNodes =
             }
 
             try {
-                if (item.isTrashed) {
-                    if (isMyPhotos) {
-                        getPhotosStoreState().removePhotoItem(item.uid);
-                    }
-                    // Remove from all albums that contain this photo
-                    for (const [albumUid, album] of useAlbumsStore.getState().albums) {
-                        if (album.photoNodeUids?.has(item.uid)) {
-                            useAlbumsStore.getState().removePhotoNodeUids(albumUid, [item.uid]);
-                        }
-                    }
-                    continue;
-                }
                 const node = await driveClient.getNode(item.uid);
                 const { photoAttributes, albumAttributes } = getNodeEntity(node);
                 if (isPhotoNode(node) && !photoAttributes && !albumAttributes) {
@@ -170,17 +174,8 @@ const onUpdatedNodes =
     };
 
 const onDeletedOrTrashedNodes = (getPhotosStoreState: GetPhotosStoreState) => async (event: { uids: string[] }) => {
-    const photosStore = getPhotosStoreState();
-    const albumStore = useAlbumsStore.getState();
-    for (const uid of event.uids) {
-        photosStore.removePhotoItem(uid);
-        albumStore.removeAlbum(uid);
-        for (const [albumUid, album] of albumStore.albums) {
-            if (album.photoNodeUids?.has(uid)) {
-                albumStore.removePhotoNodeUids(albumUid, [uid]);
-            }
-        }
-    }
+    getPhotosStoreState().removePhotoItems(event.uids);
+    useAlbumsStore.getState().removeNodes(event.uids);
 };
 
 const onInvitationAccepted = async (event: { uids: string[] }, driveClient: BusDriverClient) => {

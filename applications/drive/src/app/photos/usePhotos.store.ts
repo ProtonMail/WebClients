@@ -23,7 +23,7 @@ interface PhotosStore {
     getPhotoItem: (uid: string) => PhotoItem | undefined;
     upsertPhotoAdditionalInfo: (photo: PhotoItem) => void;
     upsertPhotoAdditionalInfoBulk: (photos: PhotoItem[]) => void;
-    removePhotoItem: (uid: string) => void;
+    removePhotoItems: (uids: readonly string[]) => void;
 
     setPhotoItemsWithoutTimeline: (photos: PhotoItem[]) => void;
     addRelatedPhotoNodeUid: (mainPhotoNodeUid: string, relatedPhotoNodeUid: string) => void;
@@ -109,19 +109,18 @@ export const usePhotosStore = create<PhotosStore>()((set, get) => {
             });
         },
 
-        removePhotoItem: (uid: string) => {
+        removePhotoItems: (uids) => {
             set((state) => {
-                const newPhotoItems = new Map(state.photoItems);
-                newPhotoItems.delete(uid);
-
-                const newPhotoTimelineUids = new Set(state.photoTimelineUids);
-                newPhotoTimelineUids.delete(uid);
-
-                return {
-                    ...state,
-                    photoItems: newPhotoItems,
-                    photoTimelineUids: newPhotoTimelineUids,
-                };
+                if (!uids.some((uid) => state.photoItems.has(uid) || state.photoTimelineUids.has(uid))) {
+                    return state;
+                }
+                const photoItems = new Map(state.photoItems);
+                const photoTimelineUids = new Set(state.photoTimelineUids);
+                for (const uid of uids) {
+                    photoItems.delete(uid);
+                    photoTimelineUids.delete(uid);
+                }
+                return { photoItems, photoTimelineUids };
             });
         },
 
