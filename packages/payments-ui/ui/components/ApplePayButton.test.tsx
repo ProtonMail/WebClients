@@ -2,7 +2,8 @@ import type { ComponentProps } from 'react';
 
 import { render } from '@testing-library/react';
 
-import type { ApplePayProcessorHook } from '@proton/payments-hooks/payment-processors/useApplePay';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
+import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 
 import type { PaymentFacade } from '../../client-extensions/usePaymentFacade';
 import { ApplePayButton } from './ApplePayButton';
@@ -18,7 +19,7 @@ function renderApplePayButton({
     initializing,
     ...props
 }: { initializing: boolean } & Partial<ComponentProps<typeof ApplePayButton>>) {
-    const applePay = { initializing } as ApplePayProcessorHook;
+    const applePay = { initializing } as WalletProcessorHook<PAYMENT_METHOD_TYPES.APPLE_PAY>;
     const iframeHandles = {} as CbIframeHandles;
     const paymentFacade = { applePay, iframeHandles } as PaymentFacade;
     const { container } = render(<ApplePayButton paymentFacade={paymentFacade} {...props} />);

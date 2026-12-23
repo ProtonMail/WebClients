@@ -20,6 +20,7 @@ const isIdealAvailable = (context: PaymentMethodsContext) => {
 
 export const ideal = {
     type: PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL,
+    kind: 'ideal',
     savable: true,
     directDebit: true,
     telemetryName: 'ideal',

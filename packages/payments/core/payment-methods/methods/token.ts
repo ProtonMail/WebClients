@@ -3,6 +3,7 @@ import type { PaymentMethodConfig } from '../types';
 
 export const token = {
     type: PAYMENT_METHOD_TYPES.TOKEN,
+    kind: 'token',
     savable: false,
     directDebit: false,
     telemetryName: 'token',

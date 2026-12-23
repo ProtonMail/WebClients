@@ -1,8 +1,9 @@
 import type { PAYMENT_METHOD_TYPES } from '../constants';
+import type { PaymentMethodRow } from '../payment-methods/registry';
 import type { PaymentProcessor } from './paymentProcessor';
 
 export type PaymentProcessorType =
-    | Exclude<PAYMENT_METHOD_TYPES, PAYMENT_METHOD_TYPES.CASH | PAYMENT_METHOD_TYPES.TOKEN>
+    | Exclude<PAYMENT_METHOD_TYPES, Extract<PaymentMethodRow, { kind: 'cash' | 'token' }>['type']>
     | 'saved-chargebee';
 
 export interface PaymentProcessorHook {

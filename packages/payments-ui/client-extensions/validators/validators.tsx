@@ -14,7 +14,7 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useModals from '@proton/components/hooks/useModals';
 import { abortSignalAny } from '@proton/payments-hooks/client-extensions/validators/AbortSignalAny';
-import type { ApplePayModalHandles } from '@proton/payments-hooks/payment-processors/useApplePay';
+import type { WalletModalHandles } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
 import {
     type ApplePayFlow,
     getOfferedApplePayFlow,
@@ -376,14 +376,14 @@ export const useApplePayDependencies = (
         return () => flagChanged.abort();
     }, [applePayCapabilitiesEnabled]);
 
-    const applePayModalHandles: ApplePayModalHandles = {
+    const applePayModalHandles = {
         ...pendingModalHandles,
         onMountFailure: () => {
             hideModal();
             setOfferedApplePayFlow(null);
             setHasApplePayFailedToMount(true);
         },
-    };
+    } satisfies WalletModalHandles;
 
     return { canUseApplePay: isApplePayAvailable && !hasApplePayFailedToMount, applePayModalHandles };
 };

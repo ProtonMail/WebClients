@@ -25,6 +25,7 @@ const isPaypalAvailable = (context: PaymentMethodsContext) => {
 
 export const paypal = {
     type: PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
+    kind: 'paypal',
     savable: true,
     directDebit: false,
     telemetryName: 'paypal',
@@ -32,4 +33,11 @@ export const paypal = {
     savedRequires3ds: false,
     currencies: null,
     isAvailable: isPaypalAvailable,
+    button: {
+        iframeType: 'paypal',
+        bePaymentType: 'paypal',
+        threeDs: false,
+        reinitOnFailure: false,
+        getNotChargeableMessage: null,
+    },
 } as const satisfies PaymentMethodConfig<PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL>;

@@ -1,9 +1,8 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import type { Mock } from 'vitest';
 
 import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
 import type { PaymentVerificatorV5 } from '@proton/payments/core/createPaymentToken';
-import type { AmountAndCurrency } from '@proton/payments/core/interface';
+import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import { apiMock } from '@proton/test-api/vitest/api';
 
@@ -12,21 +11,19 @@ import {
     getMockedWalletHandles,
     mockPaymentIntent,
     mockTokenStatus,
-    type MockedWalletHandles,
 } from './__mocks__/wallet-test-helpers';
-import { type GooglePayModalHandles, useGooglePay } from './useGooglePay';
+import { type WalletModalHandles, useChargebeeWallet } from './useChargebeeWallet';
 
 vi.mock('@proton/payments/sentry/capture', () => ({ tracePaymentError: vi.fn() }));
 
 const amountAndCurrency: AmountAndCurrency = { Amount: 1000, Currency: 'USD' };
 
-const getModalHandles = (): GooglePayModalHandles => ({
+const getModalHandles = (): WalletModalHandles => ({
     onAuthorize: vi.fn(),
     onClick: vi.fn(),
     onFailure: vi.fn(),
     onCancel: vi.fn(),
     on3DSChallenge: vi.fn(),
-    onInitialize: vi.fn(),
 });
 
 const renderGooglePay = ({
@@ -34,7 +31,7 @@ const renderGooglePay = ({
     iframeLoaded = true,
     verifyPayment = vi.fn().mockResolvedValue({ PaymentToken: 'token', v: 5 }) as unknown as PaymentVerificatorV5,
 }: {
-    handles?: MockedWalletHandles;
+    handles?: ChargebeeIframeHandles;
     iframeLoaded?: boolean;
     verifyPayment?: PaymentVerificatorV5;
 } = {}) => {
@@ -43,9 +40,10 @@ const renderGooglePay = ({
     const onChargeable = vi.fn().mockResolvedValue(undefined);
 
     const { result } = renderHook(() =>
-        useGooglePay(
+        useChargebeeWallet(
+            PAYMENT_METHOD_TYPES.GOOGLE_PAY,
             { amountAndCurrency, onChargeable },
-            { api: apiMock, handles, events, googlePayModalHandles, verifyPayment }
+            { api: apiMock, handles, events, modalHandles: googlePayModalHandles, verifyPayment }
         )
     );
 
@@ -66,7 +64,7 @@ const initialized = async (rendered: ReturnType<typeof renderGooglePay>) => {
     return rendered;
 };
 
-describe('useGooglePay', () => {
+describe('useChargebeeWallet with Google Pay', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockPaymentIntent();
@@ -83,27 +81,30 @@ describe('useGooglePay', () => {
 
         await initialize(result.current.initialize);
 
-        expect(handles.initializeGooglePay).not.toHaveBeenCalled();
+        expect(handles.initialize).not.toHaveBeenCalled();
         expect(apiMock).not.toHaveBeenCalled();
     });
 
-    it('initializes, arms the payment intent and tells the modal', async () => {
+    it('initializes and arms the payment intent', async () => {
         const rendered = renderGooglePay();
         await initialized(rendered);
 
-        expect(rendered.handles.initializeGooglePay).toHaveBeenCalled();
-        expect(rendered.handles.setGooglePayPaymentIntent).toHaveBeenCalled();
-        expect(rendered.googlePayModalHandles.onInitialize).toHaveBeenCalled();
+        expect(rendered.handles.initialize).toHaveBeenCalledWith('google-pay');
+        expect(rendered.handles.setPaymentIntent).toHaveBeenCalledWith(
+            'google-pay',
+            expect.anything(),
+            expect.anything()
+        );
     });
 
     it('subscribes to the google pay events and the 3DS challenge', async () => {
         const rendered = renderGooglePay();
         await initialized(rendered);
 
-        expect(rendered.isSubscribed('onGooglePayAuthorized')).toBe(true);
-        expect(rendered.isSubscribed('onGooglePayClicked')).toBe(true);
-        expect(rendered.isSubscribed('onGooglePayFailure')).toBe(true);
-        expect(rendered.isSubscribed('onGooglePayCancelled')).toBe(true);
+        expect(rendered.isSubscribed('google-pay-authorized')).toBe(true);
+        expect(rendered.isSubscribed('google-pay-clicked')).toBe(true);
+        expect(rendered.isSubscribed('google-pay-failed')).toBe(true);
+        expect(rendered.isSubscribed('google-pay-cancelled')).toBe(true);
         expect(rendered.isSubscribed('onThreeDsChallenge')).toBe(true);
     });
 
@@ -111,7 +112,7 @@ describe('useGooglePay', () => {
         const rendered = await initialized(renderGooglePay());
 
         await act(async () => {
-            await rendered.fire('onGooglePayAuthorized');
+            await rendered.fire('google-pay-authorized');
         });
 
         expect(rendered.googlePayModalHandles.onAuthorize).toHaveBeenCalled();
@@ -120,15 +121,16 @@ describe('useGooglePay', () => {
         );
     });
 
-    it('reports a failure when the token is not chargeable after authorization', async () => {
+    it('reports a failure, not an authorization, when the token is not chargeable after authorization', async () => {
         mockTokenStatus(PAYMENT_TOKEN_STATUS.PENDING);
         const rendered = await initialized(renderGooglePay());
 
         await act(async () => {
-            await rendered.fire('onGooglePayAuthorized');
+            await rendered.fire('google-pay-authorized');
         });
 
         expect(rendered.onChargeable).not.toHaveBeenCalled();
+        expect(rendered.googlePayModalHandles.onAuthorize).not.toHaveBeenCalled();
         expect(rendered.googlePayModalHandles.onFailure).toHaveBeenCalledWith(
             expect.objectContaining({ message: 'Something went wrong. Google Pay verification failed.' })
         );
@@ -142,8 +144,8 @@ describe('useGooglePay', () => {
         const rendered = await initialized(renderGooglePay());
 
         await act(async () => {
-            await rendered.fire('onGooglePayAuthorized');
-            await rendered.fire('onGooglePayAuthorized');
+            await rendered.fire('google-pay-authorized');
+            await rendered.fire('google-pay-authorized');
         });
 
         expect(rendered.onChargeable).toHaveBeenCalledTimes(1);
@@ -183,7 +185,7 @@ describe('useGooglePay', () => {
 
             await act(async () => {
                 await rendered.fire('onThreeDsChallenge', { url: 'https://3ds.example' });
-                await rendered.fire('onGooglePayAuthorized');
+                await rendered.fire('google-pay-authorized');
             });
 
             expect(rendered.onChargeable).toHaveBeenCalledTimes(1);
@@ -203,7 +205,7 @@ describe('useGooglePay', () => {
             });
 
             await act(async () => {
-                await rendered.fire('onGooglePayAuthorized');
+                await rendered.fire('google-pay-authorized');
             });
 
             // verification owns the outcome, so nothing may be reported until it resolves
@@ -234,24 +236,22 @@ describe('useGooglePay', () => {
 
     it('re-initializes after a failure', async () => {
         const rendered = await initialized(renderGooglePay());
-        const initializeCallsBefore = (rendered.handles.initializeGooglePay as Mock).mock.calls.length;
+        const initializeCallsBefore = vi.mocked(rendered.handles.initialize).mock.calls.length;
 
         const error = new Error('declined');
         await act(async () => {
-            await rendered.fire('onGooglePayFailure', error);
+            await rendered.fire('google-pay-failed', error);
         });
 
         expect(rendered.googlePayModalHandles.onFailure).toHaveBeenCalledWith(error);
         await waitFor(() =>
-            expect((rendered.handles.initializeGooglePay as Mock).mock.calls.length).toBeGreaterThan(
-                initializeCallsBefore
-            )
+            expect(vi.mocked(rendered.handles.initialize).mock.calls.length).toBeGreaterThan(initializeCallsBefore)
         );
     });
 
     it.each([
-        ['onGooglePayClicked', 'onClick'],
-        ['onGooglePayCancelled', 'onCancel'],
+        ['google-pay-clicked', 'onClick'],
+        ['google-pay-cancelled', 'onCancel'],
     ] as const)('forwards %s to the modal', async (event, handle) => {
         const rendered = await initialized(renderGooglePay());
 
@@ -269,11 +269,11 @@ describe('useGooglePay', () => {
 
         expect(rendered.removed).toEqual(
             expect.arrayContaining([
-                'onGooglePayAuthorized',
+                'google-pay-authorized',
                 'onThreeDsChallenge',
-                'onGooglePayClicked',
-                'onGooglePayFailure',
-                'onGooglePayCancelled',
+                'google-pay-clicked',
+                'google-pay-failed',
+                'google-pay-cancelled',
             ])
         );
     });
@@ -283,7 +283,7 @@ describe('useGooglePay', () => {
 
         act(() => rendered.result.current.reset());
 
-        expect(rendered.isSubscribed('onGooglePayAuthorized')).toBe(false);
+        expect(rendered.isSubscribed('google-pay-authorized')).toBe(false);
     });
 
     // the facade resets the hook when the downstream action fails, so a reset has to re-arm the
@@ -292,14 +292,14 @@ describe('useGooglePay', () => {
         const rendered = await initialized(renderGooglePay());
 
         await act(async () => {
-            await rendered.fire('onGooglePayAuthorized');
+            await rendered.fire('google-pay-authorized');
         });
 
         act(() => rendered.result.current.reset());
         await initialized(rendered);
 
         await act(async () => {
-            await rendered.fire('onGooglePayAuthorized');
+            await rendered.fire('google-pay-authorized');
         });
 
         expect(rendered.onChargeable).toHaveBeenCalledTimes(2);

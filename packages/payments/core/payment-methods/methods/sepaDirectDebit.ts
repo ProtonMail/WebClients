@@ -79,6 +79,7 @@ const isSepaDirectDebitAvailable = (context: PaymentMethodsContext) => {
 
 export const sepaDirectDebit = {
     type: PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT,
+    kind: 'sepa',
     savable: true,
     directDebit: true,
     telemetryName: 'sepa',

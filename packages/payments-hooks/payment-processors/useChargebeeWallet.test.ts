@@ -1,11 +1,12 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { AmountAndCurrency } from '@proton/payments/core/interface';
+import type { ButtonMethodType } from '@proton/payments/core/payment-methods/registry';
 import { apiMock } from '@proton/test-api/vitest/api';
 
 import { getMockedEvents, getMockedWalletHandles, mockPaymentIntent } from './__mocks__/wallet-test-helpers';
-import { type WalletConfig, useChargebeeWallet } from './useChargebeeWallet';
-import { applePayWalletConfig, googlePayWalletConfig, paypalWalletConfig } from './walletConfigs';
+import { useChargebeeWallet } from './useChargebeeWallet';
 
 const amountAndCurrency: AmountAndCurrency = { Amount: 1000, Currency: 'USD' };
 
@@ -15,19 +16,25 @@ describe('useChargebeeWallet', () => {
         mockPaymentIntent();
     });
 
-    it.each<{ cfg: WalletConfig; iframeType: WalletConfig['iframeType']; paymentType: string }>([
-        { cfg: paypalWalletConfig, iframeType: 'paypal', paymentType: 'paypal' },
-        { cfg: applePayWalletConfig, iframeType: 'apple-pay', paymentType: 'apple-pay' },
-        { cfg: googlePayWalletConfig, iframeType: 'google-pay', paymentType: 'google-pay' },
+    it.each<{ type: ButtonMethodType; iframeType: string; paymentType: string }>([
+        { type: PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, iframeType: 'paypal', paymentType: 'paypal' },
+        { type: PAYMENT_METHOD_TYPES.APPLE_PAY, iframeType: 'apple-pay', paymentType: 'apple-pay' },
+        { type: PAYMENT_METHOD_TYPES.GOOGLE_PAY, iframeType: 'google-pay', paymentType: 'google-pay' },
     ])(
         '$iframeType requests a $paymentType token and arms the iframe once',
-        async ({ cfg, iframeType, paymentType }) => {
+        async ({ type, iframeType, paymentType }) => {
             const handles = getMockedWalletHandles();
             const { result } = renderHook(() =>
                 useChargebeeWallet(
-                    cfg,
+                    type,
                     { amountAndCurrency },
-                    { api: apiMock, handles, events: getMockedEvents().events, modalHandles: undefined }
+                    {
+                        api: apiMock,
+                        handles,
+                        events: getMockedEvents().events,
+                        modalHandles: undefined,
+                        verifyPayment: vi.fn(),
+                    }
                 )
             );
             result.current.iframeLoadedRef.current = true;

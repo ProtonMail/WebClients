@@ -1,3 +1,5 @@
+import { c } from 'ttag';
+
 import { PAYMENT_METHOD_TYPES } from '../../constants';
 import { getNaiveCurrencyRate } from '../../currencies';
 import type { Currency } from '../../interface';
@@ -18,6 +20,7 @@ const isGooglePayAvailable = ({ paymentStatus, amount, currency, flow, isTrial }
 
 export const googlePay = {
     type: PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+    kind: 'wallet',
     savable: true,
     directDebit: false,
     telemetryName: 'google_pay',
@@ -26,4 +29,11 @@ export const googlePay = {
     savedRequires3ds: true,
     currencies: null,
     isAvailable: isGooglePayAvailable,
+    button: {
+        iframeType: 'google-pay',
+        bePaymentType: PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+        threeDs: true,
+        reinitOnFailure: true,
+        getNotChargeableMessage: () => c('Payments.error').t`Something went wrong. Google Pay verification failed.`,
+    },
 } as const satisfies PaymentMethodConfig<PAYMENT_METHOD_TYPES.GOOGLE_PAY>;

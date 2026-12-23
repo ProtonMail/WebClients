@@ -1,5 +1,4 @@
 import { act } from '@testing-library/react';
-import type { Mock } from 'vitest';
 
 import type { ChargebeeButtonEvent, ChargebeeButtonType } from '@proton/chargebee/lib/types';
 import type { BackendPaymentIntent } from '@proton/payments/core/api/api';
@@ -68,37 +67,8 @@ export function mockTokenStatus(status: PAYMENT_TOKEN_STATUS, token = 'token') {
     addApiMock(`payments/v5/tokens/${token}`, () => ({ Status: status }));
 }
 
-const legacyHandleNames = {
-    paypal: { initialize: 'initializePaypal', setPaymentIntent: 'setPaypalPaymentIntent' },
-    'apple-pay': { initialize: 'initializeApplePay', setPaymentIntent: 'setApplePayPaymentIntent' },
-    'google-pay': { initialize: 'initializeGooglePay', setPaymentIntent: 'setGooglePayPaymentIntent' },
-    ideal: { initialize: 'initializeIdeal', setPaymentIntent: 'setIdealPaymentIntent' },
-} as const satisfies Record<ChargebeeButtonType, { initialize: string; setPaymentIntent: string }>;
-
-type LegacyHandleName = {
-    [T in ChargebeeButtonType]: (typeof legacyHandleNames)[T]['initialize' | 'setPaymentIntent'];
-}[ChargebeeButtonType];
-
-export type MockedWalletHandles = ChargebeeIframeHandles & Record<LegacyHandleName, Mock>;
-
-/** Temporary: generic handles forward to per-name mocks so existing tests keep asserting on legacy names. */
-export function withLegacyHandleNames(
-    handles: Omit<ChargebeeIframeHandles, 'initialize' | 'setPaymentIntent'>
-): MockedWalletHandles {
-    const mocked = { ...handles } as MockedWalletHandles;
-    for (const names of Object.values(legacyHandleNames)) {
-        mocked[names.initialize] = vi.fn();
-        mocked[names.setPaymentIntent] = vi.fn();
-    }
-    mocked.initialize = vi.fn((iframeType: ChargebeeButtonType) => mocked[legacyHandleNames[iframeType].initialize]());
-    mocked.setPaymentIntent = vi.fn((iframeType: ChargebeeButtonType, payload: unknown, abortSignal?: AbortSignal) =>
-        mocked[legacyHandleNames[iframeType].setPaymentIntent](payload, abortSignal)
-    );
-    return mocked;
-}
-
-export function getMockedWalletHandles(): MockedWalletHandles {
-    return withLegacyHandleNames({
+export function getMockedWalletHandles(): ChargebeeIframeHandles {
+    return {
         submitCreditCard: vi.fn(),
         initializeCreditCard: vi.fn(),
         initializeSavedCreditCard: vi.fn(),
@@ -111,90 +81,37 @@ export function getMockedWalletHandles(): MockedWalletHandles {
         initializeDirectDebit: vi.fn(),
         submitDirectDebit: vi.fn(),
         getApplePayCapabilities: vi.fn(),
-    });
+        initialize: vi.fn(),
+        setPaymentIntent: vi.fn(),
+    };
 }
 
-const legacyEventNames = {
-    paypal: {
-        authorized: 'onPaypalAuthorized',
-        failed: 'onPaypalFailure',
-        clicked: 'onPaypalClicked',
-        cancelled: 'onPaypalCancelled',
-    },
-    'apple-pay': {
-        authorized: 'onApplePayAuthorized',
-        failed: 'onApplePayFailure',
-        clicked: 'onApplePayClicked',
-        cancelled: 'onApplePayCancelled',
-    },
-    'google-pay': {
-        authorized: 'onGooglePayAuthorized',
-        failed: 'onGooglePayFailure',
-        clicked: 'onGooglePayClicked',
-        cancelled: 'onGooglePayCancelled',
-    },
-    ideal: {
-        authorized: 'onIdealAuthorized',
-        failed: 'onIdealFailure',
-        clicked: 'onIdealClicked',
-        cancelled: 'onIdealCancelled',
-    },
-} as const satisfies Record<ChargebeeButtonType, Record<ChargebeeButtonEvent, string>>;
-
-type LegacyEventName = {
-    [T in ChargebeeButtonType]: (typeof legacyEventNames)[T][ChargebeeButtonEvent];
-}[ChargebeeButtonType];
-
-export type MockedEvents = ChargebeeIframeEvents & Record<LegacyEventName, Mock>;
-
-/** Temporary: generic events forward to per-name mocks so existing tests keep asserting on legacy names. */
-export function withLegacyEventNames(
-    events: Partial<Record<LegacyEventName | keyof ChargebeeIframeEvents, unknown>>
-): MockedEvents {
-    const mocked = { ...events } as MockedEvents;
-    mocked.onMethodEvent = (iframeType, event, callback) => mocked[legacyEventNames[iframeType][event]](callback);
-    return mocked;
-}
-
-type EventName = Exclude<keyof ChargebeeIframeEvents, 'onMethodEvent'> | LegacyEventName;
+type EventName = `${ChargebeeButtonType}-${ChargebeeButtonEvent}` | 'onThreeDsChallenge';
 
 /**
- * Records the callbacks the hook subscribes with so a test can fire them, and tracks whether each
- * listener was removed. The real events come from the Chargebee iframe over postMessage.
+ * Records the callbacks the hook subscribes with, keyed by the iframe message name, so a test can
+ * fire them, and tracks whether each listener was removed. The real events come from the Chargebee
+ * iframe over postMessage.
  */
 export function getMockedEvents() {
     const listeners = new Map<EventName, ((payload?: any) => any)[]>();
     const removed: EventName[] = [];
 
-    const subscribe = (name: EventName) =>
-        vi.fn((callback: (payload?: any) => any) => {
-            listeners.set(name, [...(listeners.get(name) ?? []), callback]);
-            return () => {
-                removed.push(name);
-                listeners.set(
-                    name,
-                    (listeners.get(name) ?? []).filter((entry) => entry !== callback)
-                );
-            };
-        });
+    const subscribe = (name: EventName, callback: (payload?: any) => any) => {
+        listeners.set(name, [...(listeners.get(name) ?? []), callback]);
+        return () => {
+            removed.push(name);
+            listeners.set(
+                name,
+                (listeners.get(name) ?? []).filter((entry) => entry !== callback)
+            );
+        };
+    };
 
-    const names: EventName[] = [
-        'onPaypalAuthorized',
-        'onPaypalFailure',
-        'onPaypalClicked',
-        'onPaypalCancelled',
-        'onApplePayAuthorized',
-        'onApplePayFailure',
-        'onApplePayClicked',
-        'onApplePayCancelled',
-        'onGooglePayAuthorized',
-        'onGooglePayFailure',
-        'onGooglePayClicked',
-        'onGooglePayCancelled',
-        'onThreeDsChallenge',
-    ];
-
-    const events = withLegacyEventNames(Object.fromEntries(names.map((name) => [name, subscribe(name)])));
+    const events = {
+        onMethodEvent: (iframeType, event, callback) => subscribe(`${iframeType}-${event}`, callback),
+        onThreeDsChallenge: (callback) => subscribe('onThreeDsChallenge', callback),
+    } satisfies Pick<ChargebeeIframeEvents, 'onMethodEvent' | 'onThreeDsChallenge'> as ChargebeeIframeEvents;
 
     return {
         events,

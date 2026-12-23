@@ -34,7 +34,7 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { ThemeCode } from '@proton/payments-hooks/client-extensions/helpers';
-import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
+import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
 import type { ChargebeeCardProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeCard';
 import type { ChargebeeDirectDebitProcessorHook } from '@proton/payments-hooks/react-extensions/useSepaDirectDebit';
 import { type GetChargebeeConfigurationResponse, getChargebeeConfiguration } from '@proton/payments/core/api/api';
@@ -44,6 +44,7 @@ import {
     getChargebeeTechnicalError,
     isApplePayUnsupportedError,
 } from '@proton/payments/core/chargebee-errors';
+import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type {
     ChargebeeIframeEvents,
     ChargebeeIframeHandles,
@@ -238,7 +239,7 @@ type SharedIframeProps = React.IframeHTMLAttributes<HTMLIFrameElement> & {
 type FormIframeProps = SharedIframeProps & {
     type: 'card' | 'saved-card' | 'direct-debit';
     chargebeeCard?: ChargebeeCardProcessorHook;
-    chargebeePaypal?: ChargebeePaypalProcessorHook;
+    chargebeePaypal?: WalletProcessorHook<PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL>;
     directDebit?: ChargebeeDirectDebitProcessorHook;
     processor?: never;
 };

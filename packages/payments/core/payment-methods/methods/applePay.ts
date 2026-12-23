@@ -26,6 +26,7 @@ const isApplePayAvailable = ({
 
 export const applePay = {
     type: PAYMENT_METHOD_TYPES.APPLE_PAY,
+    kind: 'wallet',
     savable: true,
     directDebit: false,
     telemetryName: 'apple_pay',
@@ -33,4 +34,11 @@ export const applePay = {
     savedRequires3ds: false,
     currencies: null,
     isAvailable: isApplePayAvailable,
+    button: {
+        iframeType: 'apple-pay',
+        bePaymentType: PAYMENT_METHOD_TYPES.APPLE_PAY,
+        threeDs: false,
+        reinitOnFailure: false,
+        getNotChargeableMessage: null,
+    },
 } as const satisfies PaymentMethodConfig<PAYMENT_METHOD_TYPES.APPLE_PAY>;
