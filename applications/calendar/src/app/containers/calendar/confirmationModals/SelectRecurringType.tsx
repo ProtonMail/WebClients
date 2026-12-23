@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import { c } from 'ttag';
 
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
-import Radio from '@proton/components/components/input/Radio';
 import { RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
 import isTruthy from '@proton/utils/isTruthy';
 

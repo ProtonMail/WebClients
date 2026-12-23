@@ -4,7 +4,7 @@ import { useContext, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { ModalContext } from '@proton/components/components/modalTwo/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';

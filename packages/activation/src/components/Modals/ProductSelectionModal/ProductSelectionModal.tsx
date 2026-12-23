@@ -6,6 +6,7 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircledNumber } from '@proton/atoms/CircledNumber/CircledNumber';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import BYOEClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProtonAddressModal';
 import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
 import useGetOrCreateCalendarAndSettings from '@proton/calendar-settings/hooks/useGetOrCreateCalendarAndSettings';
@@ -14,7 +15,6 @@ import {
     BorderedContainer,
     BorderedContainerItem,
 } from '@proton/components/components/BorderedStackedGroup/BorderedContainer';
-import Radio from '@proton/components/components/input/Radio';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';

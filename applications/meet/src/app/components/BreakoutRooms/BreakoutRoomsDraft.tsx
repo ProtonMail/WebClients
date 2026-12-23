@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { BreakoutDraft } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { MAX_BREAKOUT_ROOMS } from '@proton/meet/utils/breakoutRooms';

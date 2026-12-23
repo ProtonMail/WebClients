@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import { c } from 'ttag';
 
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
-import Radio from '@proton/components/components/input/Radio';
 import { KEYGEN_TYPES } from '@proton/shared/lib/constants';
 
 const { PQC, CURVE25519 } = KEYGEN_TYPES;

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { FilterStatement } from '@proton/sieve/filterModel';
 import clsx from '@proton/utils/clsx';
 

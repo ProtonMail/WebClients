@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Input from '@proton/components/components/input/Input';
-import Radio from '@proton/components/components/input/Radio';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';

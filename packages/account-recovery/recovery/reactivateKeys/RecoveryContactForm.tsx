@@ -15,7 +15,7 @@ import {
 } from '@proton/account/delegatedAccess/shared/outgoing/helper';
 import type { EnrichedOutgoingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/interface';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';

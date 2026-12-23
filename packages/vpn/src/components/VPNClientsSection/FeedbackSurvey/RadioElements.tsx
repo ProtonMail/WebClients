@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 
 import { c } from 'ttag';
 
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import Option, { type OptionProps } from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import { defaultFilterFunction } from '@proton/components/components/selectTwo/helpers';

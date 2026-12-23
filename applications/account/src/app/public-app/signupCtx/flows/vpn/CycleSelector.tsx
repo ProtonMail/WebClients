@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import Radio from '@proton/components/components/input/Radio';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import { getShortBillingText } from '@proton/components/containers/payments/subscription/helpers/getTotalBillingText';
 import type { PaymentsCheckoutUI } from '@proton/payments/core/checkout';

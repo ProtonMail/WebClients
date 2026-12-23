@@ -3,7 +3,7 @@ import { type FC, useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import type { IconComponent } from '@proton/icons/component';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcFingerprint } from '@proton/icons/icons/IcFingerprint';

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { allPopperPlacements } from '@proton/atoms/Popper/utils';
-import RadioGroup from '@proton/components/components/input/RadioGroup';
+import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 
 type BorderRadius = 'xl' | 'lg' | 'md' | 'sm';

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import { InputField } from '@proton/components/components/v2/field/InputField';
 
 import type { QuestionCardChoiceDraft, QuestionCardChoiceQuestion } from './adapters/choiceQuestionAdapter';
