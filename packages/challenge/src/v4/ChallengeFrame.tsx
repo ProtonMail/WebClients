@@ -352,6 +352,8 @@ const ChallengeFrame = ({
                 ref={iframeRef}
                 title={title}
                 sandbox="allow-scripts allow-same-origin allow-popups"
+                // Chromium blocks focus() in this cross-origin frame without user activation, which breaks focus('#username')
+                allow="focus-without-user-activation"
                 {...iframeProps}
             />
         </>
