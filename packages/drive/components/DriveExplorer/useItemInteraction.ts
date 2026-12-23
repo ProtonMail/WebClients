@@ -248,12 +248,19 @@ export const useItemInteraction = ({
                 events?.onItemDoubleClick?.(itemId, event);
             } else if (event.key === ' ') {
                 event.preventDefault();
-                if (isSelectable) {
+                if (!isSelectable) {
+                    return;
+                }
+                if (!isMultiSelectionDisabled) {
                     selection?.selectionMethods.toggleSelectItem(itemId);
+                } else if (isSelected) {
+                    selection?.selectionMethods.clearSelections();
+                } else {
+                    selection?.selectionMethods.selectItem(itemId);
                 }
             }
         },
-        [itemId, isSelectable, events, selection?.selectionMethods]
+        [itemId, isSelectable, isSelected, isMultiSelectionDisabled, events, selection?.selectionMethods]
     );
 
     const handleDragStart = useCallback(

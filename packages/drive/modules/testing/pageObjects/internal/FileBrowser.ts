@@ -335,13 +335,23 @@ export class FileBrowser {
         await this.driver.actions.doubleClick(this.getSameNameItemRowLocator(deviceName, nth));
     }
 
-    async verifyOneDeviceSelected(deviceName: string, nth: number) {
-        await this.driver.expect.attribute(this.getSameNameItemRowLocator(deviceName, nth), 'class', /bg-strong/, {
-            message: 'Should show one selected device in the dom structure',
-        });
+    /** From the pressed state of the rows, for lists without checkboxes or highlight (Computers). */
+    async verifyOnlyItemSelected(itemName: string) {
+        const pressed = this.scrollContainer.getByRole('button', { pressed: true });
+        await this.driver.expect.count(pressed, 1, { message: 'Should have one item selected' });
+        await this.driver.expect.visible(
+            this.driver.actions.has(
+                this.getItemRowLocator(itemName),
+                this.driver.root.getByRole('button', { pressed: true })
+            ),
+            { message: `Item ${itemName} should be selected` }
+        );
+    }
 
-        const selectedDevices = this.driver.actions.css(this.driver.root, '.bg-strong');
-        await this.driver.expect.count(selectedDevices, 1, { message: 'Should have one device selected' });
+    async verifyNoItemSelected() {
+        await this.driver.expect.count(this.scrollContainer.getByRole('button', { pressed: true }), 0, {
+            message: 'Should have no item selected',
+        });
     }
 
     async openMoreButton(itemName: string) {
@@ -538,10 +548,9 @@ export class FileBrowser {
                 break;
         }
 
-        const count = await this.driver.actions.count(itemNames);
-        if (count !== sortedItems.length) {
-            throw new Error(`Should have ${sortedItems.length} items, got ${count}`);
-        }
+        await this.driver.expect.count(itemNames, sortedItems.length, {
+            message: `Should have ${sortedItems.length} items`,
+        });
 
         for (const [index, sortedItem] of sortedItems.entries()) {
             await this.driver.expect.text(itemNames.nth(index), sortedItem, {

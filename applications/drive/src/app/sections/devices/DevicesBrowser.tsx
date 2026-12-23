@@ -8,8 +8,8 @@ import type {
     DriveExplorerA11y,
     DriveExplorerEvents,
     DriveExplorerSelection,
+    DriveExplorerSort,
 } from '@proton/drive/components/DriveExplorer/types';
-import { SortField } from '@proton/drive/modules/sorting';
 import { splitNodeUid } from '@proton/drive/sdk';
 
 import EmptyDevices from '../../legacy/components/sections/Devices/EmptyDevices';
@@ -31,11 +31,13 @@ export function DevicesBrowser({ onRename, onRemove }: Props) {
     const contextMenuAnchorRef = useRef<HTMLDivElement>(null);
     const contextMenu = useContextMenuStore();
 
-    const { hasEverLoaded, isLoading, sortedItemUids } = useDevicesStore(
+    const { hasEverLoaded, isLoading, sortedItemUids, sortField, direction } = useDevicesStore(
         useShallow((state) => ({
             hasEverLoaded: state.hasEverLoaded,
             isLoading: state.isLoading,
             sortedItemUids: state.sortedItemUids,
+            sortField: state.sortField,
+            direction: state.direction,
         }))
     );
     const { layout } = useUserSettings();
@@ -68,7 +70,11 @@ export function DevicesBrowser({ onRename, onRemove }: Props) {
 
     const cells = getDevicesCells();
     const grid = getDevicesGrid();
-    const sort = { sortBy: SortField.name };
+    const sort: DriveExplorerSort = {
+        sortBy: sortField,
+        sortDirection: direction,
+        onSort: useDevicesStore.getState().setSorting,
+    };
 
     const selectionStore = useSelectionStore.getState();
     const selection: DriveExplorerSelection = {
@@ -128,6 +134,8 @@ export function DevicesBrowser({ onRename, onRemove }: Props) {
                 loading={isLoading}
                 caption={c('Title').t`Devices`}
                 showCheckboxColumn={false}
+                isMultiSelectionDisabled
+                showSelectedCountInHeader={false}
                 contextMenuControls={{
                     isOpen: contextMenu.isOpen,
                     showContextMenu: contextMenu.handleContextMenu,

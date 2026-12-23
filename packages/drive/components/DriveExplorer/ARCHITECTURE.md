@@ -151,7 +151,7 @@ Cell definitions follow a pattern where configuration is separated from render f
         - Click selection (single/Ctrl/Shift)
         - Double-click to open
         - Context menu (right-click)
-        - Keyboard navigation (Space/Enter)
+        - Keyboard navigation (Space/Enter); with `isMultiSelectionDisabled`, Space selects only the focused item or clears the selection if it is already selected
         - Drag start
     - Prevents interaction on buttons/inputs
     - Integrates with selection methods
