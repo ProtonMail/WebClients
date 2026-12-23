@@ -5,8 +5,15 @@
 @use '~@proton/styles/scss/specifics/placeholder-loading' as *;
 @use '~@proton/styles/scss/specifics/settings' as *;
 
-// The private app's loader shows its back button skeleton only on the settings of an app whose sidebar has one, which
-// privateBoot.ts marks on <html>
-html:not([data-boot-back-button]) .private-loader-back-button {
+// The private app's loader shows its back button skeleton, and the skeleton of the app's section of links, only on the
+// settings of an app whose sidebar has a back button, which privateBoot.ts marks on <html>
+html:not([data-boot-back-button]) .private-loader-back-button,
+html:not([data-boot-back-button]) .private-loader-app-section {
 	display: none;
+}
+
+// The static loader draws the NGC uplift's layout (privateAppBootScreen.test.tsx), whose card pages leave out the
+// lowered background that the classic layout's card pages have (SETTINGS_CARD_MAIN_AREA_CLASS)
+html:not([data-ngc]) .app-root-loader .settings-cards {
+	background-color: var(--background-lowered);
 }

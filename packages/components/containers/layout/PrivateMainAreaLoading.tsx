@@ -1,3 +1,6 @@
+import { Fragment } from 'react';
+
+import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
@@ -30,12 +33,41 @@ const PrivateMainAreaLoading = ({ variant = SettingsLayoutVariant.Default }: Pro
                     style={{ '--max-w-custom': SettingsCardMaxWidth.Narrow }}
                 >
                     <SettingsPageTitle className="text-5xl mb-5">
-                        <SkeletonLoader width="30%" />
+                        <SkeletonLoader width="20rem" className="max-w-full" />
                     </SettingsPageTitle>
-                    <DashboardGrid as="div">
-                        <DashboardGridSectionHeader title={<SkeletonLoader width="10rem" index={1} />} />
-                        <SkeletonLoader className="block" width="100%" height="5rem" index={2} rounded="xl" />
-                    </DashboardGrid>
+                    {/* Sections as SubSettingsSection draws them: a header, then a card of setting rows (2, then 3) */}
+                    {[2, 3].map((rows, section) => (
+                        <DashboardGrid as="div" key={rows} className="container-section-sticky-section">
+                            <DashboardGridSectionHeader
+                                title={<SkeletonLoader width="8rem" index={section * 4 + 1} />}
+                            />
+                            <DashboardCard>
+                                <DashboardCardContent>
+                                    {Array.from({ length: rows }, (_, row) => {
+                                        const index = section * 4 + row + 2;
+                                        return (
+                                            <Fragment key={row}>
+                                                {row > 0 && <DashboardCardDivider />}
+                                                <div className="flex flex-nowrap items-center gap-4">
+                                                    <div className="flex-1 flex flex-column gap-2">
+                                                        <SkeletonLoader width="30%" height="1rem" index={index} />
+                                                        <SkeletonLoader width="70%" height="0.875rem" index={index} />
+                                                    </div>
+                                                    <SkeletonLoader
+                                                        width="2.5rem"
+                                                        height="1.5rem"
+                                                        index={index}
+                                                        rounded="xl"
+                                                        className="shrink-0"
+                                                    />
+                                                </div>
+                                            </Fragment>
+                                        );
+                                    })}
+                                </DashboardCardContent>
+                            </DashboardCard>
+                        </DashboardGrid>
+                    ))}
                 </div>
             </PrivateMainArea>
         );

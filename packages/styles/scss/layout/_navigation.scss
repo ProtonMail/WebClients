@@ -49,6 +49,15 @@ $padding-inline-end-link: var(--space-2) !default;
 	}
 }
 
+// SidebarNavSkeleton's rows, as tall as the links they stand for
+.navigation-skeleton-row {
+	block-size: rem(36);
+
+	:where(:root[data-ngc]) & {
+		block-size: rem(40);
+	}
+}
+
 // specificity...
 .navigation-link-header-group {
 	&#{&}:not(#{&}--expandable) {
