@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useAppLink from '@proton/components/components/link/useAppLink';
+import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import { APPS, DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -12,7 +13,7 @@ import { getShownFileName } from '../../components/notifications/saveToDriveFile
 
 export interface SavedDriveFile {
     name: string;
-    drivePath: string;
+    nodeUid: string;
 }
 
 /** The messages a save to Drive ends with. */
@@ -21,13 +22,13 @@ export const useSaveToDriveNotifications = () => {
     // Here rather than in the message: notifications render outside Mail's router, which useAppLink needs
     const appLink = useAppLink();
 
-    const showSaved = ({ name, drivePath }: SavedDriveFile) => {
+    const showSaved = ({ name, nodeUid }: SavedDriveFile) => {
         createNotification({
             type: 'success',
             text: (
                 <SavedToDriveNotification
                     fileName={name}
-                    onOpenInDrive={() => appLink(drivePath, APPS.PROTONDRIVE, true)}
+                    onOpenInDrive={() => appLink(getDriveNodePath(nodeUid), APPS.PROTONDRIVE, true)}
                 />
             ),
             icon: IcLockCheckFilled,

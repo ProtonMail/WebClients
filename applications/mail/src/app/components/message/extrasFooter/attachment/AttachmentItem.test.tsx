@@ -310,7 +310,7 @@ describe('AttachmentItem', () => {
             expect(driveButton).toBeEnabled();
         });
 
-        const savedArchive = { ID1: { status: 'saved' as const, drivePath: '/volume/file' } };
+        const savedArchive = { ID1: { status: 'saved' as const, nodeUid: 'volume~file' } };
 
         it('shows the open icon with its tooltip once saved', async () => {
             const { driveButton, getByRole, findByText } = await renderWithSave({ saves: savedArchive });
@@ -331,7 +331,7 @@ describe('AttachmentItem', () => {
 
             fireEvent.click(driveButton);
 
-            expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
+            expect(appLink).toHaveBeenCalledWith('/n/volume~file', APPS.PROTONDRIVE, true);
             expect(onSaveToDrive).not.toHaveBeenCalled();
         });
 
@@ -443,7 +443,7 @@ describe('AttachmentItem', () => {
                     onSecondary={noop}
                     onSaveToDrive={() => Promise.resolve()}
                 />,
-                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', drivePath: '/volume/file' } } } }
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', nodeUid: 'volume~file' } } } }
             );
 
             expect(queryByTestId('attachment-drive-save-row')).toBe(null);

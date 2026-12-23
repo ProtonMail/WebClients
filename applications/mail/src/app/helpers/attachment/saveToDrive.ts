@@ -1,4 +1,3 @@
-import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
 import type { AdditionalMetadata, NodeEntity, ProtonDriveClient, Thumbnail } from '@proton/drive/sdk';
 import {
@@ -141,14 +140,14 @@ const uploadUnderFreeName = async (
  * Uploads a file to the root of My files, with the thumbnail, type and media details Drive's own upload would save,
  * setting up Drive first for someone who has never used it. If the name is taken, it's saved once more under the
  * free name Drive suggests. Failures are thrown as a SaveToDriveError: `driveFull` when Drive is out of space,
- * otherwise `driveFailed` with Drive's own message to show. Resolves with the saved name and the file's path in Drive.
+ * otherwise `driveFailed` with Drive's own message to show. Resolves with the saved name and the file's ID in Drive.
  */
 export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile, onProgress?: SaveToDriveProgress) => {
     try {
         const root = await drive.getMyFilesRootFolder();
         const prepared = await prepareUpload(file);
         const saved = await uploadUnderFreeName(drive, root, file, prepared, onProgress);
-        return { name: saved.name, drivePath: getDriveNodePath(saved.nodeUid) };
+        return { name: saved.name, nodeUid: saved.nodeUid };
     } catch (error) {
         throw new SaveToDriveError(getDriveFailure(error), error);
     }

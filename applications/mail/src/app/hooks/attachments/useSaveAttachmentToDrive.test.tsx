@@ -184,7 +184,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('saves a ready attachment with the client and prepared file, and shows a success message with the padlock icon that closes itself', async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice (1).pdf' });
+        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice (1).pdf' });
         await setup();
 
         await onSaveToDrive!(attachment);
@@ -201,7 +201,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('the saved message names the file as it was saved in Drive', async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice (1).pdf' });
+        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice (1).pdf' });
         await setup();
 
         await onSaveToDrive!(attachment);
@@ -211,14 +211,14 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it("the saved message's Open in Drive opens the saved file in Drive in a new tab", async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
         await setup();
 
         await onSaveToDrive!(attachment);
         renderLastMessage();
         fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
 
-        expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
+        expect(appLink).toHaveBeenCalledWith('/n/volume~file', APPS.PROTONDRIVE, true);
     });
 
     it("doesn't prepare or upload when the attachment doesn't fit, shows the storage error (not the generic one) and reports nothing", async () => {
@@ -319,7 +319,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('saves an attachment with an invalid signature only after Save', async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
         await setup({ prepared: { status: 'signatureInvalid', file } });
 
         const saving = onSaveToDrive!(attachment);
@@ -439,7 +439,7 @@ describe('useSaveAttachmentToDrive', () => {
             failUpload();
             await setup();
             await onSaveToDrive!(attachment);
-            const upload = createDeferred<{ drivePath: string; name: string }>();
+            const upload = createDeferred<{ nodeUid: string; name: string }>();
             vi.mocked(saveToDrive).mockReturnValue(upload.promise);
 
             const { onClose } = renderFailedNotification();
@@ -451,7 +451,7 @@ describe('useSaveAttachmentToDrive', () => {
             expect(saveToDrive).toHaveBeenLastCalledWith(drive, file, expect.any(Function));
             expect(createNotification).toHaveBeenCalledTimes(1);
 
-            upload.resolve({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            upload.resolve({ nodeUid: 'volume~file', name: 'invoice.pdf' });
             await vi.waitFor(() =>
                 expect(createNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success' }))
             );
@@ -461,7 +461,7 @@ describe('useSaveAttachmentToDrive', () => {
             failUpload();
             const { unmount } = await setup();
             await onSaveToDrive!(attachment);
-            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
             unmount();
 
             renderFailedNotification();
@@ -478,7 +478,7 @@ describe('useSaveAttachmentToDrive', () => {
             const { store } = await setup();
             await onSaveToDrive!(attachment);
             await onSaveToDrive!(otherAttachment);
-            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'budget.xlsx' });
+            vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'budget.xlsx' });
 
             expect(failedNotifications()).toHaveLength(2);
             renderFailedNotification(1);
@@ -515,7 +515,7 @@ describe('useSaveAttachmentToDrive', () => {
             failUpload();
             await setup();
             await onSaveToDrive!(attachment);
-            vi.mocked(saveToDrive).mockReturnValue(createDeferred<{ drivePath: string; name: string }>().promise);
+            vi.mocked(saveToDrive).mockReturnValue(createDeferred<{ nodeUid: string; name: string }>().promise);
 
             renderFailedNotification();
             const tryAgain = screen.getByRole('button', { name: 'Try again' });
@@ -569,7 +569,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         it('already accepted is saved again from the error message once the email has closed, with no question', async () => {
             const { unmount } = await acceptAndFail();
-            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
             unmount();
 
             renderFailedNotification();
@@ -621,16 +621,16 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     describe('Save all', () => {
-        type SavedFile = { drivePath: string; name: string };
+        type SavedFile = { nodeUid: string; name: string };
         const thirdAttachment: Attachment = {
             ID: 'third',
             Name: 'contract.docx',
             MIMEType: 'application/msword',
             Size: 3,
         };
-        const savedInvoice = { drivePath: '/volume/invoice', name: 'invoice.pdf' };
-        const savedBudget = { drivePath: '/volume/budget', name: 'budget.xlsx' };
-        const savedContract = { drivePath: '/volume/contract', name: 'contract.docx' };
+        const savedInvoice = { nodeUid: 'volume~invoice', name: 'invoice.pdf' };
+        const savedBudget = { nodeUid: 'volume~budget', name: 'budget.xlsx' };
+        const savedContract = { nodeUid: 'volume~contract', name: 'contract.docx' };
         const uploadFailure = () => driveFailed(new TypeError('Failed to fetch'));
         const badlySigned = (name: string): PreparedDriveFile => ({
             status: 'signatureInvalid',
@@ -666,7 +666,7 @@ describe('useSaveAttachmentToDrive', () => {
             const failedAttachment: Attachment = { ...otherAttachment, Size: 5 };
             await setup({
                 saves: {
-                    saved: { status: 'saved', drivePath: '/volume/saved' },
+                    saved: { status: 'saved', nodeUid: 'volume~saved' },
                     saving: { status: 'saving' },
                     [failedAttachment.ID!]: { status: 'failed' },
                 },
@@ -704,7 +704,7 @@ describe('useSaveAttachmentToDrive', () => {
         });
 
         it("shows Drive full for one attachment when only one is left to start and it doesn't fit", async () => {
-            await setup({ fits: false, saves: { other: { status: 'saved', drivePath: '/volume/budget' } } });
+            await setup({ fits: false, saves: { other: { status: 'saved', nodeUid: 'volume~budget' } } });
 
             await onSaveAllToDrive!([attachment, otherAttachment]);
 
@@ -741,7 +741,7 @@ describe('useSaveAttachmentToDrive', () => {
 
             expect(saveToDrive).toHaveBeenCalledWith(drive, { ...file, name: 'budget.xlsx' }, expect.any(Function));
             expect(store.getState().attachmentDriveSaves).toEqual({
-                other: { status: 'saved', drivePath: '/volume/budget' },
+                other: { status: 'saved', nodeUid: 'volume~budget' },
             });
         });
 
@@ -788,6 +788,10 @@ describe('useSaveAttachmentToDrive', () => {
             upload(attachment).resolve(savedInvoice);
             await saving;
 
+            expect(store.getState().attachmentDriveSaves).toEqual({
+                [attachment.ID!]: { status: 'saved', nodeUid: 'volume~invoice' },
+                [otherAttachment.ID!]: { status: 'saved', nodeUid: 'volume~budget' },
+            });
             expect(createNotification).toHaveBeenCalledTimes(1);
             expect(createNotification).toHaveBeenCalledWith({
                 type: 'success',
@@ -814,7 +818,7 @@ describe('useSaveAttachmentToDrive', () => {
             renderLastMessage();
             expect(screen.getByText('“budget.xlsx” saved securely to Proton Drive')).toBeInTheDocument();
             fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
-            expect(appLink).toHaveBeenCalledWith('/volume/budget', APPS.PROTONDRIVE, true);
+            expect(appLink).toHaveBeenCalledWith('/n/volume~budget', APPS.PROTONDRIVE, true);
         });
 
         it('ends with no saved message when none of them saved', async () => {
@@ -926,14 +930,14 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('still shows the saved message, naming the file, when the email is left mid-save', async () => {
-        const save = createDeferred<{ drivePath: string; name: string }>();
+        const save = createDeferred<{ nodeUid: string; name: string }>();
         vi.mocked(saveToDrive).mockReturnValue(save.promise);
         const { unmount } = await setup();
 
         const saving = onSaveToDrive!(attachment);
         await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
         unmount();
-        save.resolve({ drivePath: '/volume/file', name: 'invoice.pdf' });
+        save.resolve({ nodeUid: 'volume~file', name: 'invoice.pdf' });
         await saving;
 
         expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
@@ -943,7 +947,7 @@ describe('useSaveAttachmentToDrive', () => {
 
     describe('save state', () => {
         const largeFile: DriveFile = { ...file, size: 1000 };
-        const savedFile = { drivePath: '/volume/file', name: 'invoice.pdf' };
+        const savedFile = { nodeUid: 'volume~file', name: 'invoice.pdf' };
 
         const saveState = (store: MailStore) => {
             return store.getState().attachmentDriveSaves[attachment.ID!];
@@ -951,7 +955,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         // The upload waits until resolved; `report` hands Drive's bytes sent to the save's progress callback
         const mockUpload = () => {
-            const upload = createDeferred<{ drivePath: string; name: string }>();
+            const upload = createDeferred<{ nodeUid: string; name: string }>();
             let onProgress: ((uploadedBytes: number) => void) | undefined;
             vi.mocked(saveToDrive).mockImplementation((_client, _file, progress) => {
                 onProgress = progress;
@@ -1035,7 +1039,18 @@ describe('useSaveAttachmentToDrive', () => {
             upload.resolve(savedFile);
             await saving;
 
-            expect(saveState(store)).toEqual({ status: 'saved', drivePath: '/volume/file' });
+            expect(saveState(store)).toEqual({ status: 'saved', nodeUid: 'volume~file' });
+        });
+
+        it("keeps the new copy's file ID when a saved attachment is saved again", async () => {
+            const { store, upload, saving } = await startUpload({
+                attachment: { status: 'saved', nodeUid: 'volume~first-copy' },
+            });
+
+            upload.resolve({ nodeUid: 'volume~second-copy', name: 'invoice (1).pdf' });
+            await saving;
+
+            expect(saveState(store)).toEqual({ status: 'saved', nodeUid: 'volume~second-copy' });
         });
 
         it('a second click while saving starts nothing and leaves the running save as it is, also from the email opened again', async () => {
@@ -1066,7 +1081,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         it.each<[string, AttachmentDriveSavesState]>([
             ['failed', { attachment: { status: 'failed' } }],
-            ['saved', { attachment: { status: 'saved', drivePath: '/volume/file' } }],
+            ['saved', { attachment: { status: 'saved', nodeUid: 'volume~file' } }],
         ])("leaves no save state when the attachment doesn't fit, also after an earlier %s save", async (_, saves) => {
             const { store } = await setup({ fits: false, saves });
 
@@ -1171,7 +1186,7 @@ describe('useSaveAttachmentToDrive', () => {
 
             upload.resolve(savedFile);
             await saving;
-            expect(saveState(store)).toEqual({ status: 'saved', drivePath: '/volume/file' });
+            expect(saveState(store)).toEqual({ status: 'saved', nodeUid: 'volume~file' });
         });
     });
 });
