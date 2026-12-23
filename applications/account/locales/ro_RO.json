@@ -2611,6 +2611,24 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Apply code": [
+        "Aplicare cod"
+      ],
+      "Change billing address": [
+        "Modificare adresă de facturare"
+      ],
+      "Change billing period": [
+        "Modificare perioadă de facturare"
+      ],
+      "Change currency": [
+        "Modificare monedă"
+      ],
+      "Change payment method": [
+        "Modificare metodă de plată"
+      ],
+      "Remove code": [
+        "Eliminare cod"
       ]
     },
     "action": {
@@ -16032,6 +16050,21 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicație terță)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Dacă ați efectuat deja o plată, anulați-o și așteptați aici până când aceasta este confirmată."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Aceasta generează o nouă adresă Bitcoin și o nouă sumă. Trimiteți Bitcoin doar către adresa nouă."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verificăm dacă ați efectuat plata în Bitcoin doar atunci când Bitcoin este selectat. Dacă reveniți ulterior la Bitcoin, adresa rămâne aceeași."
       ]
     },
     "info": {
@@ -30804,6 +30837,27 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Apply code?": [
+        "Aplicați codul?"
+      ],
+      "Change billing address?": [
+        "Modificați adresa de facturare?"
+      ],
+      "Change billing period?": [
+        "Modificați perioada de facturare?"
+      ],
+      "Change currency?": [
+        "Modificare monedă"
+      ],
+      "Change payment method?": [
+        "Modificați metoda de plată?"
+      ],
+      "Change plan?": [
+        "Modificați planul?"
+      ],
+      "Remove code?": [
+        "Eliminați codul?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

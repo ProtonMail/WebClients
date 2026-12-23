@@ -285,6 +285,27 @@
       ],
       "Writing assistant": [
         "Assistente de escrita"
+      ],
+      "Compare plans": [
+        "Comparar planos"
+      ],
+      "Custom domain": [
+        "Domínio personalizado"
+      ],
+      "Inbox tabs": [
+        "Separadores de caixa de entrada"
+      ],
+      "Outlook, Apple Mail, and Thunderbird": [
+        "Outlook, Apple Mail, e Thunderbird"
+      ],
+      "Referral rewards": [
+        "Recompensas por recomendação"
+      ],
+      "Sign-in history": [
+        "Histórico de autenticação"
+      ],
+      "Upgrade plan": [
+        "Atualizar plano"
       ]
     },
     "Accounts": {
@@ -2410,6 +2431,27 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "Add service account": [
+        "Adicionar conta de serviço"
+      ],
+      "Change billing period": [
+        "Alterar período de faturação"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
+      ],
+      "Migrate": [
+        "Migrar"
+      ],
+      "Open ${ company.name } manually": [
+        "Abrir manualmente ${ company.name }"
+      ],
+      "See where you’re signed in": [
+        "Veja onde tem a sessão iniciada"
+      ],
+      "Toggle calendar list": [
+        "Alternar lista de calendário"
       ]
     },
     "action": {
@@ -2798,6 +2840,9 @@
       ],
       "Secure online sheets": [
         "Folhas de cálculo ''on-line''seguras"
+      ],
+      "Private translation": [
+        "Tradução privada"
       ]
     },
     "Apps dropdown": {
@@ -8339,6 +8384,24 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "Changes could not be saved. Please try again.": [
+        "Não foi possível guardar as alterações. Por favor, tente novamente."
+      ],
+      "Failed to decrypt revision metadata": [
+        "Não foi possível desencriptar os metadados da revisão"
+      ],
+      "Request aborted": [
+        "Pedido abortado"
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Não foi possível desencriptar algumas chaves da conta de serviço "
+      ],
+      "You do not have permission to delete service accounts.": [
+        "Não tem permissão para eliminar as contas de serviço."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Não tem permissão para atualizar as contas de serviço."
       ]
     },
     "error": {
@@ -8531,6 +8594,9 @@
       ],
       "We couldn't load your invitation": [
         "Nós não conseguimos carregar o seu convite"
+      ],
+      "Check your internet connection and try again.": [
+        "Verifique a sua ligação à Internet e tente novamente."
       ]
     },
     "Error message, Disable account": {
@@ -9760,6 +9826,12 @@
       ],
       "Username": [
         "Nome de utilizador"
+      ],
+      "Assigned to": [
+        "Atribuído a"
+      ],
+      "Role": [
+        "Função"
       ]
     },
     "Header for addresses table": {
@@ -14429,6 +14501,48 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicação de terceiros)"
+      ],
+      "Allow your organization to use the ${ LUMO_APP_NAME } API": [
+        "Permita que a sua organização utilize a API do ${ LUMO_APP_NAME }"
+      ],
+      "Already approved this sign-in?": [
+        "Já aprovou esta autenticação?"
+      ],
+      "Configure Always-on VPN": [
+        "Configurar Sempre com VPN"
+      ],
+      "Fast and focused. Email and calendar, right on your desktop.": [
+        "Rápido e focado. E-mail e calendário, diretamente no seu ambiente de trabalho."
+      ],
+      "Find your files": [
+        "Encontrar os seus ficheiros"
+      ],
+      "Folders are where your messages are stored. A message can only be in one folder.": [
+        "As pastas estão onde sao guardadas as suas mensagens. Uma mensagem só pode estar numa pasta."
+      ],
+      "Signup link no longer valid": [
+        "A hiperligação de autenticação já não é válida"
+      ],
+      "Smart Routing": [
+        "Smart Routing"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Eles irão estar numa nova pasta em 'Meus Ficheiros'."
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Esta autenticação não foi aprovada. Esta foi negada por outra sessão ou o pedido expirou."
+      ],
+      "Your browser blocked the new tab.": [
+        "O seu navegador bloqueou o novo separador."
+      ],
+      "Your default language and time for ${ BRAND_NAME } services.": [
+        "O seu idioma predefinido e a hora para os serviços do ${ BRAND_NAME }."
+      ],
+      "Your files have been successfully imported and encrypted from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Os seus ficheiros foram importados com sucesso e encriptados do Google Drive para ${ DRIVE_APP_NAME }."
       ]
     },
     "info": {
@@ -16903,6 +17017,24 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Auto-delete trash and spam": [
+        "eliminar automaticamente o lixo e lixo eletrónico"
+      ],
+      "Send invoices by email": [
+        "Enviar faturas por correio eletrónico"
+      ],
+      "Share your invite link": [
+        "Partilhe a sua hiperligação de convite"
+      ],
+      "Start with your most recent": [
+        "Começar com a mais recente"
+      ],
+      "Upgrade": [
+        "Atualizar"
+      ],
+      "Vault": [
+        "Cofre"
       ]
     },
     "label": {
@@ -17942,6 +18074,12 @@
       ],
       "Yesterday": [
         "Ontem"
+      ],
+      "Today, ${ time }": [
+        "Hoje, ${ time }"
+      ],
+      "Yesterday, ${ time }": [
+        "Ontem, ${ time }"
       ]
     },
     "Message": {
@@ -19454,6 +19592,9 @@
       ],
       "Recovery checklist": [
         "Lista de verificação de recuperação"
+      ],
+      "Email subscriptions": [
+        "Subscrições de E-mail"
       ]
     },
     "ngc_access_banner: action": {
@@ -20291,6 +20432,9 @@
       "User (${ n })": [
         "Utilizador (${ n })",
         "Utilizadores (${ n })"
+      ],
+      "Can you reach out to other administrators?": [
+        "Pode contactar outros administradores?"
       ]
     },
     "Organization logo upload": {
@@ -21313,6 +21457,42 @@
       ],
       "Setup incomplete": [
         "A configuração está incompleta."
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Permissões das políticas do ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
+      "Password generation rule": [
+        "Regra da geração de palavra-passe"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "Vault ownership": [
+        "Dono do cofre"
       ]
     },
     "Personal calendar section description": {
@@ -21598,6 +21778,9 @@
       ],
       "The ideal plan for privacy-conscious power users.": [
         "O plano ideal para utilizadores avançados preocupados com a privacidade."
+      ],
+      "Confidential video conferencing for your business.": [
+        "Conferência de vídeo confidencial para o seu negócio."
       ]
     },
     "Plans": {
@@ -22838,6 +23021,9 @@
       ],
       "What to expect now that group sync is enabled": [
         "O que esperar agora que a sincronização de grupos está ativada"
+      ],
+      "Final approval needed to remove organization key access.": [
+        "Aprovação final necessária para remover o acesso da chave da organização."
       ]
     },
     "scim: Action": {
@@ -28256,6 +28442,48 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "Add ${ PASS_APP_NAME } to your browser": [
+        "Adicionar o ${ PASS_APP_NAME } ao seu navegador."
+      ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
+      "Allow access to connect your Gmail": [
+        "Permitir acesso para conetar o seu Gmail"
+      ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
+      "Change payment method?": [
+        "Alterar o método de pagamento?"
+      ],
+      "Change plan?": [
+        "Alterar plano|"
+      ],
+      "Configure Always-on VPN device profile": [
+        "Configurar o perfil de dispositivo ’Sempre com VPN’"
+      ],
+      "Connect your ${ ACCOUNT_APP_NAME }": [
+        "Ligue a sua ${ ACCOUNT_APP_NAME }"
+      ],
+      "Creating accounts": [
+        "Criação de contas"
+      ],
+      "Delete version history?": [
+        "Eliminar o histórico da versão?"
+      ],
+      "Enable service account?": [
+        "Ativar a conta de serviço?"
+      ],
+      "Final step": [
+        "Passo final"
+      ],
+      "Refer businesses": [
+        "Recomendar empresas"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28721,6 +28949,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "A sua frase de recuperação está desatualizada. Obtenha uma nova para poder continuar a recuperar os seus dados."
+      ],
+      "Grant access to your ${ providerName } account to start a migration": [
+        "Conceda acesso à sua conta ${ providerName } para iniciar uma migração"
       ]
     },
     "tooltip": {
@@ -29349,6 +29580,9 @@
       ],
       "VPN devices at once": [
         "Dispositivos VPN em simultâneo"
+      ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } de armazenamento"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -29492,6 +29726,9 @@
       "for ${ cycle } month": [
         "para ${ cycle } mês",
         "para ${ cycle } meses"
+      ],
+      "Premium calendar features": [
+        "Funcionalidades Premium do calendário"
       ]
     },
     "VPNClient": {
@@ -29708,6 +29945,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "O seu período experimental termina em ${ textDate }. Não lhe será cobrado qualquer valor se cancelar antes de ${ textDate }. ${ action }"
+      ],
+      "Please don’t close or refresh this window.": [
+        "Por favor, não feche ou atualize esta janela."
       ]
     },
     "Warning for domain modal": {
@@ -29963,6 +30203,24 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Business signup action": {
+      "Start using ${ planTitle } now": [
+        "Começar a utilizar agora o ${ planTitle }"
+      ]
+    },
+    "Permission action": {
+      "enable or disable accounts": [
+        "ativar ou desativar as contas"
+      ],
+      "export": [
+        "exportar"
+      ]
+    },
+    "Permission section": {
+      "Organization settings": [
+        "Definições da organização"
       ]
     }
   }

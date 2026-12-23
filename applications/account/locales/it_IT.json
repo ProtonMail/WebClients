@@ -3035,6 +3035,9 @@
       ],
       "Secure online sheets": [
         "Fogli online sicuri"
+      ],
+      "Private translation": [
+        "Traduzione privata"
       ]
     },
     "Apps dropdown": {
@@ -4281,6 +4284,9 @@
       ],
       "Zero-access encryption": [
         "Crittografia ad accesso zero"
+      ],
+      "More daily chats": [
+        "Più chat quotidiane"
       ]
     },
     "collider_2025: Feature": {
@@ -4407,6 +4413,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "La tua organizzazione ha disattivato la creazione di chiavi API. Contatta il tuo amministratore."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistente IA che mette la privacy al primo posto"
       ]
     },
     "collider_2025: Label": {
@@ -15909,6 +15918,24 @@
       ],
       "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
         "Verrà verificato il pagamento in Bitcoin solo quando è selezionata l'opzione Bitcoin. Se in seguito torni a utilizzare Bitcoin, l'indirizzo rimarrà invariato."
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (app di terze parti)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità, con alias hide-my-email illimitati e avvisi sul dark web nel caso in cui i tuoi dati vengano divulgati."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias Hide-my-email e avvisi sul dark web"
+      ],
+      "This Gmail is a Google Workspace account. You can only connect a personal Gmail address at the moment.": [
+        "Quest'account Gmail non è un account Google Workspace. Al momento puoi connettere solo un indirizzo Gmail personale."
+      ],
+      "This Gmail is on your ${ BRAND_NAME } account but isn't connected anymore. Reconnect it to keep getting your Gmail emails in ${ BRAND_NAME } Mail.": [
+        "Quest'account Gmail è associato al tuo account ${ BRAND_NAME } ma non è più connesso. Riconnettilo per continuare a ricevere le tue email di Gmail in ${ BRAND_NAME } Mail."
       ]
     },
     "info": {
@@ -18454,6 +18481,9 @@
       ],
       "Role name": [
         "Nome del ruolo"
+      ],
+      "Optional add-ons": [
+        "Componenti aggiuntivi opzionali"
       ]
     },
     "label": {
@@ -19395,6 +19425,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puoi avere fino a ${ TRIAL_MAX_MEET_SEATS } licenze ${ MEET_SHORT_APP_NAME } durante il periodo di prova."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videochiamate crittografate end-to-end"
       ]
     },
     "Meet_launch": {
@@ -30522,6 +30555,12 @@
       ],
       "Role details": [
         "Dettagli del ruolo"
+      ],
+      "Google Workspace isn't supported": [
+        "Google Workspace non è supportato"
+      ],
+      "Reconnect this Gmail?": [
+        "Riconnettere quest'email?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
