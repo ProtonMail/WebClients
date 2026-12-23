@@ -13,6 +13,7 @@ import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
+import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { useLumoPlanState } from '@proton/lumo-plans/useLumoPlanState';
 import {
@@ -73,13 +74,22 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
 
     const getList = () => {
         if (isLoading) {
-            return <p className="m-0 color-weak">{c('Info').t`Loading API keys…`}</p>;
+            return (
+                <DashboardCardContent>
+                    <p className="m-0 color-weak">{c('Info').t`Loading API keys…`}</p>
+                </DashboardCardContent>
+            );
         }
         if (tokens.length === 0) {
-            return <p className="m-0 color-weak">{c('collider_2025: Title').t`No API keys yet`}</p>;
+            return (
+                <DashboardCardContent>
+                    <p className="m-0 color-weak">{c('collider_2025: Title').t`No API keys yet`}</p>
+                </DashboardCardContent>
+            );
         }
         return (
-            <Table responsive="cards" hasActions>
+            // The card has no padding of its own: the cells carry it, also once rows stack
+            <Table {...getSettingsCardTableProps()} hasActions>
                 <TableHeader
                     cells={[c('Label').t`Name`, c('Label').t`Status`, c('Label').t`Created`, c('Label').t`Expires`, '']}
                 />
@@ -125,17 +135,24 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
 
     return (
         <>
-            <DashboardGridSectionHeader title={c('Title').t`API keys`} subtitle={getIntro(app)} />
-            <DashboardCard>
-                <DashboardCardContent>
-                    {notice && <p className="mt-0 mb-4 color-weak">{notice}</p>}
-                    {canCreate && (
-                        <Button color="norm" className="mb-4" onClick={() => setCreateModalOpen(true)}>
+            <DashboardGridSectionHeader
+                title={c('Title').t`API keys`}
+                subtitle={getIntro(app)}
+                cta={
+                    canCreate && (
+                        <Button color="norm" className="shrink-0" onClick={() => setCreateModalOpen(true)}>
                             {c('Action').t`Create API key`}
                         </Button>
-                    )}
-                    {getList()}
-                </DashboardCardContent>
+                    )
+                }
+            />
+            <DashboardCard>
+                {notice && (
+                    <DashboardCardContent className="border-bottom border-weak">
+                        <p className="m-0 color-weak">{notice}</p>
+                    </DashboardCardContent>
+                )}
+                {getList()}
             </DashboardCard>
 
             {renderCreateModal && <CreateApiKeyModal {...createModalProps} onCreated={reload} />}

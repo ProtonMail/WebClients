@@ -18,7 +18,7 @@ import {
     isTranslateUsage,
     toEstimatedCharacterDay,
 } from '@proton/lumo-usage/productUsage';
-import { USAGE_TOKEN_SERIES } from '@proton/lumo-usage/tokenSeries';
+import { type TokenSeries, USAGE_TOKEN_SERIES, getSwatchStyle } from '@proton/lumo-usage/tokenSeries';
 import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
 import type { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
 import { APPS, LUMO_APP_NAME, LUMO_SHORT_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
@@ -44,6 +44,34 @@ const Metric = ({ label, value }: { label: string; value: string }) => (
         <span className="text-sm color-weak">{label}</span>
         <span className="text-2xl text-semibold">{value}</span>
     </div>
+);
+
+/**
+ * Names the chart's shades. Each swatch has its name beside it, and cached input is striped as in the chart, so
+ * nothing is told apart by colour alone.
+ */
+const UsageLegend = ({ series }: { series: TokenSeries[] }) => (
+    <ul className="unstyled m-0 mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm color-weak">
+        {series.map(({ key, fill, light, hatched, getLabel }) => (
+            <li key={key} className="flex flex-nowrap items-center gap-2">
+                <span
+                    aria-hidden="true"
+                    className="shrink-0 w-custom h-custom"
+                    style={{
+                        ...getSwatchStyle(fill, light),
+                        '--w-custom': '0.625rem',
+                        '--h-custom': '0.625rem',
+                        // The columns' corner radius, so a swatch looks like a piece of a column
+                        borderRadius: '0.125rem',
+                        background: hatched
+                            ? 'repeating-linear-gradient(-45deg, var(--swatch) 0 4.1px, color-mix(in srgb, var(--swatch) 45%, transparent) 4.1px 5.7px)'
+                            : 'var(--swatch)',
+                    }}
+                />
+                {getLabel()}
+            </li>
+        ))}
+    </ul>
 );
 
 /** The page's description: whose calls to which API the page shows */
@@ -123,6 +151,7 @@ const ApiUsageSection = ({ app, summary }: { app: ApiUsageApp; summary: ReturnTy
                         }
                     </p>
                 )}
+                <UsageLegend series={USAGE_TOKEN_SERIES.api} />
                 <ApiTokenUsageChart
                     days={showsCharacters ? days.map(toEstimatedCharacterDay) : days}
                     series={USAGE_TOKEN_SERIES.api}
