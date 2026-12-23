@@ -1479,6 +1479,34 @@
       ],
       "Unmute": [
         "Riattiva l'audio"
+      ],
+      "Add ${ count } file": [
+        "Aggiungi ${ count } file",
+        "Aggiungi ${ count } file"
+      ],
+      "Clear all": [
+        "Cancella tutto"
+      ],
+      "Forward": [
+        "Inoltra"
+      ],
+      "Hide selected files": [
+        "Nascondi i file selezionati."
+      ],
+      "Keep uploading": [
+        "Continua a caricare"
+      ],
+      "Remove ${ file.name }": [
+        "Rimuovi ${ file.name }"
+      ],
+      "Save here": [
+        "Salva qui"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordina per ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Interrompi il caricamento."
       ]
     },
     "Action: Docs": {
@@ -4692,6 +4720,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Usa lettere minuscole, numeri e trattini."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } è vuoto e non è stato caricato."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } è stato caricato, ma non è stato possibile aggiungerlo all'elenco."
+      ],
+      "Couldn't load this folder.": [
+        "Impossibile caricare questa cartella."
+      ],
+      "Failed to add the files. Try again.": [
+        "Impossibile aggiungere i file. Riprova."
+      ],
+      "Failed to load files": [
+        "Caricamento dei file non riuscito"
+      ],
+      "Failed to open folder": [
+        "Impossibile aprire la cartella"
+      ],
+      "Failed to upload ${ name }": [
+        "Impossibile caricare ${ name }"
+      ],
+      "Failed to upload files": [
+        "Caricamento dei file non riuscito"
       ]
     },
     "error": {
@@ -8352,6 +8404,56 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Questa anteprima non è in grado di riprodurre l'audio DTS. Scarica il video per guardarlo con l'audio utilizzando un lettore compatibile."
+      ],
+      "Checking if you can upload into this folder": [
+        "Verifica se puoi caricare file in questa cartella."
+      ],
+      "Could not check folder permissions": [
+        "Impossibile verificare le autorizzazioni della cartella"
+      ],
+      "Files still uploading will be cancelled.": [
+        "I file ancora in fase di caricamento verranno annullati."
+      ],
+      "No folders here": [
+        "Qui non ci sono cartelle"
+      ],
+      "No other folders here": [
+        "Non ci sono altre cartelle qui"
+      ],
+      "Not supported": [
+        "Non supportato"
+      ],
+      "Open a folder first": [
+        "Apri prima una cartella"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Apri una cartella di questo dispositivo per caricarvi i file."
+      ],
+      "Open a folder to upload into it": [
+        "Apri una cartella per caricarvi i file."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleziona fino a ${ maxItems } file",
+        "Seleziona fino a ${ maxItems } file"
+      ],
+      "This folder is view only": [
+        "Questa cartella è di sola lettura"
+      ],
+      "Up to ${ maxItems }": [
+        "Fino a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fino a ${ maxItems } file",
+        "Fino a ${ maxItems } file"
+      ],
+      "Uploading ${ progress }%": [
+        "Caricamento in corso:${ progress }%"
+      ],
+      "View only": [
+        "Solo visualizzazione"
+      ],
+      "You can't upload into this folder": [
+        "Non puoi caricare file in questa cartella."
       ]
     },
     "info": {
@@ -9316,6 +9418,15 @@
       ],
       "Volume": [
         "Volume"
+      ],
+      "Breadcrumb": [
+        "Nome del prodotto"
+      ],
+      "Folder ${ row.name }": [
+        "Cartella ${ row.name }"
+      ],
+      "My files": [
+        "I miei file"
       ]
     },
     "Label for contact group color": {
@@ -12507,6 +12618,9 @@
       ],
       "your-organization": [
         "la-tua-organizzazione"
+      ],
+      "New folder": [
+        "Nuova cartella"
       ]
     },
     "Placeholder for contact group name": {
@@ -15435,6 +15549,21 @@
       ],
       "Your subdomain is ready": [
         "Il tuo sottodominio è pronto"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Aggiungi file da ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Salva nella cartella"
+      ],
+      "Stop uploading?": [
+        "Interrompere il caricamento?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Questo file ha una firma mancante o non valida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Questa cartella ha una firma mancante o non valida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16603,6 +16732,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Disattiva"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } cartella",
+        "${ count } cartelle"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementi"
       ]
     }
   }

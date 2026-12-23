@@ -1491,6 +1491,40 @@
       ],
       "Unmute": [
         "Sesi aç"
+      ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
+      ],
+      "Clear all": [
+        "Tümünü temizle"
+      ],
+      "Copy here": [
+        "Buraya kopyala"
+      ],
+      "Forward": [
+        "İlet"
+      ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
+      ],
+      "Move here": [
+        "Buraya taşı"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
+      ],
+      "Save here": [
+        "Buraya kaydet"
+      ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
       ]
     },
     "Action: Docs": {
@@ -2197,6 +2231,9 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
       ]
     },
     "collider_2025: Info": {
@@ -2214,6 +2251,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ]
     },
     "color": {
@@ -4721,6 +4761,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Küçük harf, rakam ve tire kullanın."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
+      ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
+      ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
       ]
     },
     "error": {
@@ -8477,6 +8541,65 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Bu önizleme DTS ses formatını oynatamıyor. Videoyu indirerek uyumlu bir oynatıcıda sesli olarak izleyebilirsiniz."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
+      "Can't move to another location": [
+        "Başka bir konuma taşınamıyor"
+      ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
+      ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
+      ],
+      "Not supported": [
+        "Desteklenmiyor"
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
+      ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
+      ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
+      ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
+      ],
+      "View only": [
+        "Yalnızca görüntüleme"
+      ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
       ]
     },
     "info": {
@@ -9441,6 +9564,21 @@
       ],
       "Volume": [
         "Ses seviyesi"
+      ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
+      "My files": [
+        "Dosyalarım"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ]
     },
     "Label for contact group color": {
@@ -12593,6 +12731,9 @@
       ],
       "yourdomain.com": [
         "etkialaniniz.com"
+      ],
+      "New folder": [
+        "Yeni klasör"
       ]
     },
     "Placeholder for contact group name": {
@@ -15551,6 +15692,29 @@
       ],
       "Your subdomain is ready": [
         "Alt etki alanınız hazır"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
+      "Copy ${ count } item": [
+        "${ count } öğeyi kopyala",
+        "${ count } öğeyi kopyala"
+      ],
+      "Move ${ count } item": [
+        "${ count } öğeyi taşı",
+        "${ count } öğeyi taşı"
+      ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15966,6 +16130,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ]
     },
     "Notitication": {
@@ -16726,6 +16893,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Kapat"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
       ]
     }
   }

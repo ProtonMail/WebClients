@@ -1488,6 +1488,34 @@
       ],
       "Unmute": [
         "Slå på ljud"
+      ],
+      "Add ${ count } file": [
+        "Lägg till ${ count } fil",
+        "Lägg till ${ count } filer"
+      ],
+      "Clear all": [
+        "Rensa alla"
+      ],
+      "Forward": [
+        "Vidarebefordra"
+      ],
+      "Hide selected files": [
+        "Dölj valda filer"
+      ],
+      "Keep uploading": [
+        "Fortsätt ladda upp"
+      ],
+      "Remove ${ file.name }": [
+        "Ta bort ${ file.name }"
+      ],
+      "Save here": [
+        "Spara här"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sortera efter ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Sluta ladda upp"
       ]
     },
     "Action: Docs": {
@@ -4708,6 +4736,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Använd gemener, siffror och bindestreck."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } är tomt och laddades inte upp"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } laddades upp, men kunde inte läggas till listan"
+      ],
+      "Couldn't load this folder.": [
+        "Kunde inte läsa in den här mappen."
+      ],
+      "Failed to add the files. Try again.": [
+        "Misslyckades med att lägga till filerna. Försök igen."
+      ],
+      "Failed to load files": [
+        "Misslyckades med att ladda filer"
+      ],
+      "Failed to open folder": [
+        "Misslyckades med att öppna mapp"
+      ],
+      "Failed to upload ${ name }": [
+        "Misslyckades med att ladda upp ${ name }"
+      ],
+      "Failed to upload files": [
+        "Misslyckades med att ladda upp filer"
       ]
     },
     "error": {
@@ -8374,6 +8426,56 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Denna förhandsgranskning kan inte spela upp DTS-ljud. Ladda ner videon för att titta på den med ljud i en kompatibel spelare."
+      ],
+      "Checking if you can upload into this folder": [
+        "Kontrollera om du kan ladda upp till den här mappen"
+      ],
+      "Could not check folder permissions": [
+        "Kunde inte kontrollera mappbehörigheter"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Filer som fortfarande laddas upp kommer att avbrytas."
+      ],
+      "No folders here": [
+        "Inga mappar här"
+      ],
+      "No other folders here": [
+        "Inga andra mappar här"
+      ],
+      "Not supported": [
+        "Stöds inte"
+      ],
+      "Open a folder first": [
+        "Öppna en mapp först"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Öppna en mapp på den här enheten för att uppladda till den"
+      ],
+      "Open a folder to upload into it": [
+        "Öppna en mapp för att ladda upp i den."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Välj upp till ${ maxItems } fil",
+        "Välj upp till ${ maxItems } filer"
+      ],
+      "This folder is view only": [
+        "Denna mapp är skrivskyddad"
+      ],
+      "Up to ${ maxItems }": [
+        "Upp till ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Upp till ${ maxItems } fil",
+        "Upp till ${ maxItems } filer"
+      ],
+      "Uploading ${ progress }%": [
+        "Uppladdar ${ progress }%"
+      ],
+      "View only": [
+        "Endast visa"
+      ],
+      "You can't upload into this folder": [
+        "Du kan inte ladda upp till den här mappen"
       ]
     },
     "info": {
@@ -9338,6 +9440,15 @@
       ],
       "Volume": [
         "Volym"
+      ],
+      "Breadcrumb": [
+        "Synlig sökväg"
+      ],
+      "Folder ${ row.name }": [
+        "Mapp ${ row.name }"
+      ],
+      "My files": [
+        "Mina filer"
       ]
     },
     "Label for contact group color": {
@@ -12487,6 +12598,9 @@
       ],
       "yourdomain.com": [
         "dindomän.com"
+      ],
+      "New folder": [
+        "Ny mapp"
       ]
     },
     "Placeholder for contact group name": {
@@ -15436,6 +15550,21 @@
       ],
       "Your subdomain is ready": [
         "Din underdomän är klar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Lägg till filer från ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Spara till mapp"
+      ],
+      "Stop uploading?": [
+        "Sluta ladda upp?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Denna fil har en saknad eller ogiltig signatur."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Denna mapp har en saknad eller ogiltig signatur."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16582,6 +16711,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Av"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } mapp",
+        "${ count } mappar"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } objekt",
+        "${ itemCount } objekt"
       ]
     }
   }

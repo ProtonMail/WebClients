@@ -1491,6 +1491,40 @@
       ],
       "Unmute": [
         "Activa el so"
+      ],
+      "Add ${ count } file": [
+        "Afegeix ${ count } fitxer",
+        "Afegeix ${ count } fitxers"
+      ],
+      "Clear all": [
+        "Neteja-ho tot"
+      ],
+      "Copy here": [
+        "Copia aquí"
+      ],
+      "Forward": [
+        "Reenvia"
+      ],
+      "Hide selected files": [
+        "Amaga els fitxers seleccionats"
+      ],
+      "Keep uploading": [
+        "Continua carregant"
+      ],
+      "Move here": [
+        "Mou aquí"
+      ],
+      "Remove ${ file.name }": [
+        "Esborra ${ file.name }"
+      ],
+      "Save here": [
+        "Desar-ho aquí"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordena per ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Atura la càrrega"
       ]
     },
     "Action: Docs": {
@@ -2197,6 +2231,9 @@
       ],
       "Zero-access encryption": [
         "Xifratge d'accés zero"
+      ],
+      "More daily chats": [
+        "Més xats diaris"
       ]
     },
     "collider_2025: Info": {
@@ -2214,6 +2251,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ]
     },
     "color": {
@@ -4721,6 +4761,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Feu servir lletres minúscules, números i guions."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } és buit i no s'ha carregat"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "S'ha carregat ${ name }, però no s'ha pogut afegir a la llista"
+      ],
+      "Couldn't load this folder.": [
+        "No s'ha pogut carregar aquesta carpeta."
+      ],
+      "Failed to add the files. Try again.": [
+        "No s'han pogut afegir els fitxers. Torneu-ho a provar."
+      ],
+      "Failed to load files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "Failed to open folder": [
+        "No s'ha pogut obrir la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "No s'ha pogut carregar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No s'han pogut carregar els fitxers"
       ]
     },
     "error": {
@@ -8477,6 +8541,65 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Aquesta previsualització no pot reproduir l'àudio DTS. Descarregueu el vídeo per veure'l amb so en un reproductor compatible."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
+      "Can't move to another location": [
+        "No es pot moure a una altra ubicació"
+      ],
+      "Checking if you can upload into this folder": [
+        "S'està comprovant si podeu carregar fitxers en aquesta carpeta"
+      ],
+      "Could not check folder permissions": [
+        "No s'han pogut comprovar els permisos de la carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Els fitxers que encara s'estan carregant es cancel·laran."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
+      ],
+      "No folders here": [
+        "Aquí no hi ha cap carpeta"
+      ],
+      "No other folders here": [
+        "Aquí no hi ha cap altra carpeta"
+      ],
+      "Not supported": [
+        "No compatible"
+      ],
+      "Open a folder first": [
+        "Obriu primer una carpeta"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Obriu una carpeta d'aquest dispositiu per a carregar-hi fitxers"
+      ],
+      "Open a folder to upload into it": [
+        "Obre una carpeta per carregar-hi fitxers"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona fins a ${ maxItems } fitxer",
+        "Selecciona fins a ${ maxItems } fitxers"
+      ],
+      "This folder is view only": [
+        "Aquesta carpeta és només de lectura"
+      ],
+      "Up to ${ maxItems }": [
+        "Fins a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fins a ${ maxItems } fitxer",
+        "Fins a ${ maxItems } fitxers"
+      ],
+      "Uploading ${ progress }%": [
+        "S'està carregant ${ progress }%"
+      ],
+      "View only": [
+        "Només lectura"
+      ],
+      "You can't upload into this folder": [
+        "No podeu carregar fitxers en aquesta carpeta"
       ]
     },
     "info": {
@@ -9444,6 +9567,21 @@
       ],
       "Volume": [
         "Volum"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegació"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "My files": [
+        "Els meus fitxers"
+      ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
       ]
     },
     "Label for contact group color": {
@@ -12653,6 +12791,9 @@
       ],
       "yourdomain.com": [
         "elteudomini.com"
+      ],
+      "New folder": [
+        "Nova carpeta"
       ]
     },
     "Placeholder for contact group name": {
@@ -15515,6 +15656,29 @@
       ],
       "Your subdomain is ready": [
         "El subdomini ja està llest"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Afegeix fitxers des de ${ DRIVE_APP_NAME }"
+      ],
+      "Copy ${ count } item": [
+        "Copia ${ count } element",
+        "Copia ${ count } elements"
+      ],
+      "Move ${ count } item": [
+        "Mou ${ count } element",
+        "Mou ${ count } elements"
+      ],
+      "Save to folder": [
+        "Desa a la carpeta"
+      ],
+      "Stop uploading?": [
+        "Voleu aturar la càrrega?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Aquest fitxer no té signatura o la signatura no és vàlida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Aquesta carpeta no té signatura o la signatura no és vàlida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15930,6 +16094,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ]
     },
     "Notitication": {
@@ -16690,6 +16857,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Desactivat"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetes"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
       ]
     }
   }

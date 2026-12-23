@@ -1473,6 +1473,34 @@
       ],
       "Pause": [
         "Onderbreken"
+      ],
+      "Add ${ count } file": [
+        "${ count } bestand toevoegen",
+        "${ count } bestanden toevoegen"
+      ],
+      "Clear all": [
+        "Alles wissen"
+      ],
+      "Forward": [
+        "Doorsturen"
+      ],
+      "Hide selected files": [
+        "Geselecteerde bestanden verbergen"
+      ],
+      "Keep uploading": [
+        "Doorgaan met uploaden"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } verwijderen"
+      ],
+      "Save here": [
+        "Hier opslaan"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sorteren op ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Uploaden stoppen"
       ]
     },
     "Action: Docs": {
@@ -4700,6 +4728,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Gebruik kleine letters, cijfers en koppeltekens."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } is leeg en is niet geüpload"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } is geüpload, maar kon niet aan de lijst worden toegevoegd"
+      ],
+      "Couldn't load this folder.": [
+        "Deze map kan niet worden geladen."
+      ],
+      "Failed to add the files. Try again.": [
+        "Bestanden toevoegen is mislukt. Probeer het opnieuw."
+      ],
+      "Failed to load files": [
+        "Bestanden laden is mislukt"
+      ],
+      "Failed to open folder": [
+        "De map kon niet worden geopend"
+      ],
+      "Failed to upload ${ name }": [
+        "Uploaden van ${ name } is mislukt"
+      ],
+      "Failed to upload files": [
+        "Bestanden uploaden is mislukt"
       ]
     },
     "error": {
@@ -8364,6 +8416,56 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Deze preview kan geen DTS-geluid afspelen. Download de video om deze met geluid te bekijken in een compatibele speler."
+      ],
+      "Checking if you can upload into this folder": [
+        "Controleren of u in deze map kunt uploaden"
+      ],
+      "Could not check folder permissions": [
+        "De machtigingen voor de map konden niet worden gecontroleerd"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Bestanden die nog worden geüpload, worden geannuleerd."
+      ],
+      "No folders here": [
+        "Hier zijn geen mappen"
+      ],
+      "No other folders here": [
+        "Hier zijn geen andere mappen"
+      ],
+      "Not supported": [
+        "Niet ondersteund"
+      ],
+      "Open a folder first": [
+        "Open eerst een map"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Open een map op dit apparaat om erin te uploaden"
+      ],
+      "Open a folder to upload into it": [
+        "Open een map om erin te uploaden"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecteer maximaal ${ maxItems } bestand",
+        "Selecteer maximaal ${ maxItems } bestanden"
+      ],
+      "This folder is view only": [
+        "Deze map is alleen-lezen"
+      ],
+      "Up to ${ maxItems }": [
+        "Maximaal ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maximaal ${ maxItems } bestand",
+        "Maximaal ${ maxItems } bestanden"
+      ],
+      "Uploading ${ progress }%": [
+        "Uploaden ${ progress }%"
+      ],
+      "View only": [
+        "Alleen weergeven"
+      ],
+      "You can't upload into this folder": [
+        "U kunt niet uploaden naar deze map"
       ]
     },
     "info": {
@@ -9310,6 +9412,15 @@
       ],
       "Scrollable content": [
         "Scrolbare inhoud"
+      ],
+      "Breadcrumb": [
+        "Kruimelpad"
+      ],
+      "Folder ${ row.name }": [
+        "Map ${ row.name }"
+      ],
+      "My files": [
+        "Mijn bestanden"
       ]
     },
     "Label for contact group color": {
@@ -12375,6 +12486,9 @@
       ],
       "yourdomain.com": [
         "uwdomein.com"
+      ],
+      "New folder": [
+        "Nieuwe map"
       ]
     },
     "Placeholder for contact group name": {
@@ -15303,6 +15417,21 @@
       ],
       "Your subdomain is ready": [
         "Uw subdomein is klaar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Bestanden toevoegen uit ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Opslaan in map"
+      ],
+      "Stop uploading?": [
+        "Uploaden stoppen?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Dit bestand heeft een ontbrekende of ongeldige handtekening"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Deze map heeft een ontbrekende of ongeldige handtekening"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16464,6 +16593,16 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Kopie van ${ translatedName }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } map",
+        "${ count } mappen"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
       ]
     }
   }

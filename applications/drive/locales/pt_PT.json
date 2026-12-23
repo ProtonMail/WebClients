@@ -1446,6 +1446,34 @@
       ],
       "Unmute": [
         "Reativar som"
+      ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } ficheiro",
+        "Adicionar ${ count } ficheiros"
+      ],
+      "Clear all": [
+        "Limpar tudo"
+      ],
+      "Forward": [
+        "Avançar"
+      ],
+      "Hide selected files": [
+        "Ocultar os ficheiros selecionados"
+      ],
+      "Keep uploading": [
+        "Continuar a enviar"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
+      ],
+      "Save here": [
+        "Guardar aqui"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Parar envio"
       ]
     },
     "Actions": {
@@ -4346,6 +4374,30 @@
       ],
       "Something went wrong, please try again later": [
         "Ocorreu algo de errado, por favor, tente novamente mais tarde"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "For enviado ${ name }, mas não foi possível adicionar à lista"
+      ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Failed to add the files. Try again.": [
+        "Não foi possível enviar os ficheiros. Tente novamente."
+      ],
+      "Failed to load files": [
+        "Não foi possível carregar os ficheiros"
+      ],
+      "Failed to open folder": [
+        "Não foi possível abrir a pasta"
+      ],
+      "Failed to upload ${ name }": [
+        "Não foi possível enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Não foi possível enviar os ficheiros"
       ]
     },
     "Error importing calendar": {
@@ -7768,6 +7820,56 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Esta pré-visualização não pode reproduzir áudio DTS. Transfira o vídeo para o ver com som num reprodutor compatível."
+      ],
+      "Checking if you can upload into this folder": [
+        "A verificar se pode enviar para esta pasta"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Os ficheiros que ainda estão a ser enviados serão cancelados."
+      ],
+      "No folders here": [
+        "Sem pastas aqui"
+      ],
+      "No other folders here": [
+        "Sem outras pastas aqui"
+      ],
+      "Not supported": [
+        "Não suportado"
+      ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abra uma pasta deste dispositivo para enviar para a mesma"
+      ],
+      "Open a folder to upload into it": [
+        "Abra uma pasta para enviar para a mesma"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } ficheiro",
+        "Selecione até ${ maxItems } ficheiros"
+      ],
+      "This folder is view only": [
+        "Esta pasta é só de visualização"
+      ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } ficheiro",
+        "Até ${ maxItems } ficheiros"
+      ],
+      "Uploading ${ progress }%": [
+        "A enviar ${ progress }%"
+      ],
+      "View only": [
+        "Ver apenas"
+      ],
+      "You can't upload into this folder": [
+        "Não pode enviar para esta pasta"
       ]
     },
     "info": {
@@ -8717,6 +8819,15 @@
       ],
       "Volume": [
         "Volume"
+      ],
+      "Breadcrumb": [
+        "Breadcrumb"
+      ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
+      "My files": [
+        "Os meus ficheiros"
       ]
     },
     "Label for contact group color": {
@@ -11642,6 +11753,9 @@
       ],
       "your-organization": [
         "a-sua-organização"
+      ],
+      "New folder": [
+        "Nova pasta"
       ]
     },
     "Placeholder for contact group name": {
@@ -14462,6 +14576,21 @@
       ],
       "Your import is paused to save space": [
         "A sua importação está pausada para poupar espaço"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicione ficheiros de ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Guardar na pasta"
+      ],
+      "Stop uploading?": [
+        "Parar envio?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este ficheiro tem uma assinatura em falta ou inválida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta pasta tem uma assinatura em falta ou inválida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15837,6 +15966,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Desl."
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
       ]
     }
   }

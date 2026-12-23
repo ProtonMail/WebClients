@@ -1488,6 +1488,40 @@
       ],
       "Unmute": [
         "Ativar som"
+      ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } arquivo",
+        "Adicionar ${ count } arquivos"
+      ],
+      "Clear all": [
+        "Limpar tudo"
+      ],
+      "Copy here": [
+        "Copiar aqui"
+      ],
+      "Forward": [
+        "Encaminhar"
+      ],
+      "Hide selected files": [
+        "Ocultar os arquivos selecionados"
+      ],
+      "Keep uploading": [
+        "Continuar enviando"
+      ],
+      "Move here": [
+        "Mover aqui"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
+      ],
+      "Save here": [
+        "Salvar aqui"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Parar de enviar"
       ]
     },
     "Action: Docs": {
@@ -2194,6 +2228,9 @@
       ],
       "Zero-access encryption": [
         "Criptografia de acesso zero"
+      ],
+      "More daily chats": [
+        "Mais bate-papos diários"
       ]
     },
     "collider_2025: Info": {
@@ -4703,6 +4740,27 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Use letras minúsculas, números e hifens."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
+      ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Failed to add the files. Try again.": [
+        "Erro ao adicionar o arquivo. Tente novamente."
+      ],
+      "Failed to load files": [
+        "Falha ao enviar os arquivos"
+      ],
+      "Failed to open folder": [
+        "Falha ao abrir pasta"
+      ],
+      "Failed to upload ${ name }": [
+        "Falha ao enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Falha ao enviar arquivos"
       ]
     },
     "error": {
@@ -8381,6 +8439,41 @@
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Você pode adicionar um domínio ou subdomínio mais tarde nas configurações."
+      ],
+      "Checking if you can upload into this folder": [
+        "Verificando se você pode enviar para esta pasta"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
+      ],
+      "No folders here": [
+        "Nenhuma pasta aqui"
+      ],
+      "Not supported": [
+        "Não suportado"
+      ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } arquivos",
+        "Selecione até ${ maxItems } arquivos"
+      ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } arquivo",
+        "Até ${ maxItems } arquivos"
+      ],
+      "Uploading ${ progress }%": [
+        "Enviando ${ progress }%"
+      ],
+      "View only": [
+        "Somente visualização"
+      ],
+      "You can't upload into this folder": [
+        "Você não pode enviar para esta pasta"
       ]
     },
     "info": {
@@ -9348,6 +9441,18 @@
       ],
       "Subtitles": [
         "Legendas"
+      ],
+      "Breadcrumb": [
+        "Trilha de navegação"
+      ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
+      "My files": [
+        "Meus arquivos"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionais"
       ]
     },
     "Label for contact group color": {
@@ -12551,6 +12656,9 @@
       ],
       "your-organization": [
         "sua-organização"
+      ],
+      "New folder": [
+        "Nova pasta"
       ]
     },
     "Placeholder for contact group name": {
@@ -15500,6 +15608,18 @@
       ],
       "Create your ${ BRAND_NAME } subdomain": [
         "Crie seu subdomínio da ${ BRAND_NAME }"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicionar arquivos do ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Salvar na pasta"
+      ],
+      "Stop uploading?": [
+        "Parar de enviar?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este arquivo tem uma assinatura faltando ou inválida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16655,6 +16775,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Desativar"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
       ]
     }
   }

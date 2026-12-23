@@ -1498,6 +1498,35 @@
       ],
       "Unmute": [
         "Cu sunet"
+      ],
+      "Add ${ count } file": [
+        "Adăugare ${ count } fișier",
+        "Adăugare ${ count } fișiere",
+        "Adăugare ${ count } de fișiere"
+      ],
+      "Clear all": [
+        "Golire toate"
+      ],
+      "Forward": [
+        "Transferare"
+      ],
+      "Hide selected files": [
+        "Ascundere fișiere selectate"
+      ],
+      "Keep uploading": [
+        "Continuare încărcare"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminare ${ file.name }"
+      ],
+      "Save here": [
+        "Salvare aici"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sortare după ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Oprire încărcare"
       ]
     },
     "Action: Docs": {
@@ -4761,6 +4790,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Folosiți litere mici, cifre și cratime."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } este gol și nu a fost încărcat."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } a fost încărcat, dar nu a putut fi adăugat în listă."
+      ],
+      "Couldn't load this folder.": [
+        "Acest folder nu s-a putut încărca."
+      ],
+      "Failed to add the files. Try again.": [
+        "Adăugarea fișierelor a eșuat. Reîncercați."
+      ],
+      "Failed to load files": [
+        "Încărcarea fișierelor a eșuat"
+      ],
+      "Failed to open folder": [
+        "Deschiderea folderului a eșuat."
+      ],
+      "Failed to upload ${ name }": [
+        "Încărcarea lui ${ name } a eșuat."
+      ],
+      "Failed to upload files": [
+        "Nu s-a reușit încărcarea fișierelor."
       ]
     },
     "error": {
@@ -8604,6 +8657,58 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Această vizualizare nu poate reda audio în format DTS. Descarcați videoclipul pentru a-l viziona cu sunet într-un program de redare compatibil."
+      ],
+      "Checking if you can upload into this folder": [
+        "Se verifică dacă puteți încărca în acest folder."
+      ],
+      "Could not check folder permissions": [
+        "Nu s-au putut verifica permisiunile folderului"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Fișierele care sunt încă în curs de încărcare vor fi anulate."
+      ],
+      "No folders here": [
+        "Aici nu există foldere."
+      ],
+      "No other folders here": [
+        "Aici nu există alte foldere."
+      ],
+      "Not supported": [
+        "Nu este suportat"
+      ],
+      "Open a folder first": [
+        "Deschideți mai întâi un folder"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Deschide un folder din acest dispozitiv pentru a încărca în el."
+      ],
+      "Open a folder to upload into it": [
+        "Deschideți un folder pentru a încărca în el."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selectare maxim ${ maxItems } fișier",
+        "Selectare maxim ${ maxItems } fișiere",
+        "Selectare maxim ${ maxItems } de fișiere"
+      ],
+      "This folder is view only": [
+        "Acest folder poate doar fi vizualizat"
+      ],
+      "Up to ${ maxItems }": [
+        "Până la ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maxim ${ maxItems } fișier",
+        "Maxim ${ maxItems } fișiere",
+        "Maxim ${ maxItems } de fișiere"
+      ],
+      "Uploading ${ progress }%": [
+        "Se încarcă ${ progress } %"
+      ],
+      "View only": [
+        "Doar vizualizare"
+      ],
+      "You can't upload into this folder": [
+        "Nu puteți încărca în acest folder."
       ]
     },
     "info": {
@@ -9574,6 +9679,18 @@
       ],
       "Volume": [
         "Volum"
+      ],
+      "Breadcrumb": [
+        "Navigare ierarhică"
+      ],
+      "Folder ${ row.name }": [
+        "Folder ${ row.name }"
+      ],
+      "My files": [
+        "Fișierele mele"
+      ],
+      "Open ${ row.name }": [
+        "Deschidere ${ row.name }"
       ]
     },
     "Label for contact group color": {
@@ -12810,6 +12927,9 @@
       ],
       "yourdomain.com": [
         "domeniuldvs.com"
+      ],
+      "New folder": [
+        "Folder nou"
       ]
     },
     "Placeholder for contact group name": {
@@ -15825,6 +15945,21 @@
       ],
       "Your subdomain is ready": [
         "Subdomeniul este pregătit"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adăugare fișiere din ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Salvare în folder"
+      ],
+      "Stop uploading?": [
+        "Opriți încărcarea?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Acest fișier are o semnătură lipsă sau nevalidă."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Acest folder are o semnătură lipsă sau nevalidă."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -17020,6 +17155,18 @@
     "Action to disable subtitles": {
       "Off": [
         "Dezactivare"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } folder",
+        "${ count } foldere",
+        "${ count } de foldere"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } articol",
+        "${ itemCount } articole",
+        "${ itemCount } de articole"
       ]
     }
   }

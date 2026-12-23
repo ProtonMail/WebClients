@@ -1452,6 +1452,9 @@
       ],
       "Pause": [
         "Pause"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
       ]
     },
     "Action: Docs": {
@@ -8311,6 +8314,9 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "View only": [
+        "Kun visning"
       ]
     },
     "info": {
@@ -9254,6 +9260,9 @@
       ],
       "Domain name": [
         "Domænenavn"
+      ],
+      "My files": [
+        "Mine filer"
       ]
     },
     "Label for contact group color": {

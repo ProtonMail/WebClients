@@ -1491,6 +1491,40 @@
       ],
       "Unmute": [
         "No silenciar"
+      ],
+      "Add ${ count } file": [
+        "Añadir ${ count } archivo",
+        "Añadir ${ count } archivos"
+      ],
+      "Clear all": [
+        "Borrar todo"
+      ],
+      "Copy here": [
+        "Copiar aquí"
+      ],
+      "Forward": [
+        "Reenviar"
+      ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
+      ],
+      "Move here": [
+        "Mover aquí"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
+      "Save here": [
+        "Guardar aquí"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Detener la carga"
       ]
     },
     "Action: Docs": {
@@ -2197,6 +2231,9 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ],
+      "More daily chats": [
+        "Más chats diarios"
       ]
     },
     "collider_2025: Info": {
@@ -2214,6 +2251,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA que prioriza la privacidad"
       ]
     },
     "color": {
@@ -4721,6 +4761,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Use letras minúsculas, números y guiones."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no fue cargado"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Se cargó ${ name } pero no se pudo añadir a la lista"
+      ],
+      "Couldn't load this folder.": [
+        "No se pudo cargar esta carpeta."
+      ],
+      "Failed to add the files. Try again.": [
+        "Error al añadir archivos. Intente de nuevo."
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
+      "Failed to open folder": [
+        "Error al abrir la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Error al cargar los archivos"
       ]
     },
     "error": {
@@ -8465,6 +8529,65 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Esta vista previa no puede reproducir audio DTS. Descargue el video para mirarlo con sonido en un reproductor compatible."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, con alias hide-my-email ilimitados y alertas de la dark web si sus datos han sido vulnerados."
+      ],
+      "Can't move to another location": [
+        "No se puede mover a otra ubicación"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puede cargar en esta carpeta"
+      ],
+      "Could not check folder permissions": [
+        "Error al comprobar los permisos de la carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que aún se cargan se cancelarán."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias de hide-my-email y alertas de la dark web"
+      ],
+      "No folders here": [
+        "No hay carpetas aquí"
+      ],
+      "No other folders here": [
+        "No hay otras carpetas aquí"
+      ],
+      "Not supported": [
+        "No soportado"
+      ],
+      "Open a folder first": [
+        "Abra una carpeta primero"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abra una carpeta de este dispositivo para cargar en ella"
+      ],
+      "Open a folder to upload into it": [
+        "Abra una carpeta para cargarlo en ella"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleccione hasta ${ maxItems } archivo",
+        "Seleccione hasta ${ maxItems } archivos"
+      ],
+      "This folder is view only": [
+        "Esta carpeta es de solo lectura"
+      ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
+      "Uploading ${ progress }%": [
+        "Cargando ${ progress }%"
+      ],
+      "View only": [
+        "Solo lectura"
+      ],
+      "You can't upload into this folder": [
+        "No puede cargar en esta carpeta"
       ]
     },
     "info": {
@@ -9432,6 +9555,21 @@
       ],
       "Volume": [
         "Volumen"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
       ]
     },
     "Label for contact group color": {
@@ -12641,6 +12779,9 @@
       ],
       "yourdomain.com": [
         "sudominio.com"
+      ],
+      "New folder": [
+        "Carpeta nueva"
       ]
     },
     "Placeholder for contact group name": {
@@ -15599,6 +15740,29 @@
       ],
       "Your subdomain is ready": [
         "Su subdominio está listo"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
+      "Copy ${ count } item": [
+        "Copiar ${ count } elemento",
+        "Copiar ${ count } elementos"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } elemento",
+        "Mover ${ count } elementos"
+      ],
+      "Save to folder": [
+        "Guardar en la carpeta"
+      ],
+      "Stop uploading?": [
+        "¿Detener la carga?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este archivo tiene una firma faltante o inválida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o inválida"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16008,6 +16172,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puede tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ]
     },
     "Notitication": {
@@ -16751,6 +16918,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Desactivado"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
       ]
     }
   }

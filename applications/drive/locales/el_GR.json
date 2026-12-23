@@ -1491,6 +1491,37 @@
       ],
       "Unmute": [
         "Κατάργηση σίγασης"
+      ],
+      "Add ${ count } file": [
+        "Προσθήκη ${ count } αρχείου",
+        "Προσθήκη ${ count } αρχείων"
+      ],
+      "Clear all": [
+        "Εκκαθάριση όλων"
+      ],
+      "Forward": [
+        "Προώθηση"
+      ],
+      "Hide selected files": [
+        "Απόκρυψη επιλεγμένων αρχείων"
+      ],
+      "Keep uploading": [
+        "Συνέχιση μεταφόρτωσης"
+      ],
+      "Move here": [
+        "Μετακίνηση εδώ"
+      ],
+      "Remove ${ file.name }": [
+        "Αφαίρεση ${ file.name }"
+      ],
+      "Save here": [
+        "Αποθήκευση εδώ"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ταξινόμηση κατά ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Διακοπή μεταφόρτωσης"
       ]
     },
     "Action: Docs": {
@@ -4721,6 +4752,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Το ${ name } ανέβηκε, αλλά δεν ήταν δυνατό να προστεθεί στη λίστα"
+      ],
+      "Couldn't load this folder.": [
+        "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+      ],
+      "Failed to add the files. Try again.": [
+        "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
+      ],
+      "Failed to load files": [
+        "Αποτυχία φόρτωσης αρχείων"
+      ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
+      ],
+      "Failed to upload ${ name }": [
+        "Αποτυχία μεταφόρτωσης του ${ name }"
+      ],
+      "Failed to upload files": [
+        "Αποτυχία μεταφόρτωσης αρχείων"
       ]
     },
     "error": {
@@ -8477,6 +8532,56 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Αυτή η προεπισκόπηση δεν μπορεί να αναπαράγει ήχο DTS. Κατεβάστε το βίντεο για να το παρακολουθήσετε με ήχο σε ένα συμβατό πρόγραμμα αναπαραγωγής."
+      ],
+      "Checking if you can upload into this folder": [
+        "Έλεγχος αν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Τα αρχεία που εξακολουθούν να μεταφορτώνονται θα ακυρωθούν."
+      ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
+      ],
+      "Not supported": [
+        "Δεν υποστηρίζεται"
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ανοίξτε έναν φάκελο αυτής της συσκευής για να ανεβάσετε αρχεία σε αυτόν"
+      ],
+      "Open a folder to upload into it": [
+        "Ανοίξτε έναν φάκελο για μεταφόρτωση σε αυτόν"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Επιλέξτε έως ${ maxItems } αρχείο",
+        "Επιλέξτε έως ${ maxItems } αρχεία"
+      ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
+      ],
+      "Up to ${ maxItems }": [
+        "Έως και ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Έως ${ maxItems } αρχείο",
+        "Έως ${ maxItems } αρχεία"
+      ],
+      "Uploading ${ progress }%": [
+        "Μεταφόρτωση ${ progress }%"
+      ],
+      "View only": [
+        "Ανάγνωση μόνο"
+      ],
+      "You can't upload into this folder": [
+        "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ]
     },
     "info": {
@@ -9441,6 +9546,18 @@
       ],
       "Volume": [
         "Ένταση ήχου"
+      ],
+      "Breadcrumb": [
+        "Ίχνος πλοήγησης"
+      ],
+      "Folder ${ row.name }": [
+        "Φάκελος ${ row.name }"
+      ],
+      "My files": [
+        "Τα Αρχεία μου"
+      ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
       ]
     },
     "Label for contact group color": {
@@ -12593,6 +12710,9 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "New folder": [
+        "Νέος φάκελος"
       ]
     },
     "Placeholder for contact group name": {
@@ -15455,6 +15575,21 @@
       ],
       "Your subdomain is ready": [
         "Ο υποτομέας σας είναι έτοιμος"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Προσθήκη αρχείων από ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
+      "Stop uploading?": [
+        "Διακοπή μεταφόρτωσης;"
+      ],
+      "This file has a missing or invalid signature": [
+        "Αυτός το αρχείο έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16616,6 +16751,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Απενεργοποιημένο"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
       ]
     }
   }

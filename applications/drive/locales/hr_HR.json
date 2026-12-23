@@ -1414,6 +1414,41 @@
       ],
       "Unmute": [
         "Uključi zvuk"
+      ],
+      "Add ${ count } file": [
+        "Dodaj ${ count } datoteku",
+        "Dodaj ${ count } datoteke",
+        "Dodaj ${ count } datoteka"
+      ],
+      "Clear all": [
+        "Očisti sve"
+      ],
+      "Copy here": [
+        "Kopiraj ovdje"
+      ],
+      "Forward": [
+        "Naprijed"
+      ],
+      "Hide selected files": [
+        "Sakrij odabrane datoteke"
+      ],
+      "Keep uploading": [
+        "Nastavi učitavanje"
+      ],
+      "Move here": [
+        "Premjesti ovdje"
+      ],
+      "Remove ${ file.name }": [
+        "Ukloni ${ file.name }"
+      ],
+      "Save here": [
+        "Spremi ovdje"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Razvrstaj prema: ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Zaustavi učitavanje"
       ]
     },
     "Actions": {
@@ -1962,6 +1997,9 @@
       ],
       "Zero-access encryption": [
         "Šifriranje nultog pristupa"
+      ],
+      "More daily chats": [
+        "Više razgovora dnevno"
       ]
     },
     "color": {
@@ -4340,6 +4378,30 @@
       ],
       "You reached the maximum number of connected addresses": [
         "Dosegnuli ste najveći broj povezanih adresa"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Datoteka ${ name } prazna je pa nije učitana"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Datoteka ${ name } učitana je, ali je nije bilo moguće dodati na popis"
+      ],
+      "Couldn't load this folder.": [
+        "Ovu mapu nije moguće učitati."
+      ],
+      "Failed to add the files. Try again.": [
+        "Dodavanje datoteka nije uspjelo. Pokušajte ponovno."
+      ],
+      "Failed to load files": [
+        "Učitavanje datoteka nije uspjelo"
+      ],
+      "Failed to open folder": [
+        "Otvaranje mape nije uspjelo"
+      ],
+      "Failed to upload ${ name }": [
+        "Učitavanje datoteke ${ name } nije uspjelo"
+      ],
+      "Failed to upload files": [
+        "Učitavanje datoteka nije uspjelo"
       ]
     },
     "Error importing calendar": {
@@ -7775,6 +7837,67 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "U ovom pregledu nije moguće reproducirati zvuk u formatu DTS. Preuzmite videozapis da biste ga gledali sa zvukom u programu koji podržava taj format."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
+      "Can't move to another location": [
+        "Premještanje na drugu lokaciju nije moguće"
+      ],
+      "Checking if you can upload into this folder": [
+        "Provjerava se možete li učitavati datoteke u ovu mapu"
+      ],
+      "Could not check folder permissions": [
+        "Nije moguće provjeriti dozvole za mapu"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Prekinut će se sva učitavanja datoteka koja su još u tijeku."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
+      ],
+      "No folders here": [
+        "Ovdje nema mapa"
+      ],
+      "No other folders here": [
+        "Ovdje nema drugih mapa"
+      ],
+      "Not supported": [
+        "Nije podržano"
+      ],
+      "Open a folder first": [
+        "Najprije otvorite mapu"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Za učitavanje otvorite mapu na ovom uređaju"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorite mapu u koju želite učitati datoteke"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Odaberite najviše ${ maxItems } datoteku",
+        "Odaberite najviše ${ maxItems } datoteke",
+        "Odaberite najviše ${ maxItems } datoteka"
+      ],
+      "This folder is view only": [
+        "Ovu mapu možete samo pregledavati"
+      ],
+      "Up to ${ maxItems }": [
+        "Do ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviše ${ maxItems } datoteka",
+        "Najviše ${ maxItems } datoteke",
+        "Najviše ${ maxItems } datoteka"
+      ],
+      "Uploading ${ progress }%": [
+        "Učitavanje ${ progress } %"
+      ],
+      "View only": [
+        "Samo pregledavanje"
+      ],
+      "You can't upload into this folder": [
+        "U ovu mapu ne možete učitavati datoteke"
       ]
     },
     "info": {
@@ -8704,6 +8827,21 @@
       ],
       "Volume": [
         "Glasnoća"
+      ],
+      "Breadcrumb": [
+        "Navigacijski put"
+      ],
+      "Folder ${ row.name }": [
+        "Mapa ${ row.name }"
+      ],
+      "My files": [
+        "Moje datoteke"
+      ],
+      "Open ${ row.name }": [
+        "Otvori „${ row.name }”"
+      ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
       ]
     },
     "Label for contact group color": {
@@ -11402,6 +11540,9 @@
       ],
       "your-organization": [
         "vasa-organizacija"
+      ],
+      "New folder": [
+        "Nova mapa"
       ]
     },
     "Placeholder for contact group name": {
@@ -14009,6 +14150,31 @@
       ],
       "Your subdomain is ready": [
         "Vaša je poddomena spremna"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Dodajte datoteke iz aplikacije ${ DRIVE_APP_NAME }"
+      ],
+      "Copy ${ count } item": [
+        "Kopiraj ${ count } stavku",
+        "Kopiraj ${ count } stavke",
+        "Kopiraj ${ count } stavki"
+      ],
+      "Move ${ count } item": [
+        "Premjesti ${ count } stavku",
+        "Premjesti ${ count } stavke",
+        "Premjesti ${ count } stavki"
+      ],
+      "Save to folder": [
+        "Spremi u mapu"
+      ],
+      "Stop uploading?": [
+        "Zaustaviti učitavanje?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Potpis ove datoteke nedostaje ili nije valjan"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Potpis ove mape nedostaje ili nije valjan"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15004,6 +15170,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ]
     },
     "customer_support.feature.meet": {
@@ -15234,6 +15403,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ]
     },
     "Message": {
@@ -15916,6 +16088,18 @@
     "Action to disable subtitles": {
       "Off": [
         "Isključi"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } mapa",
+        "${ count } mape",
+        "${ count } mapa"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } stavka",
+        "${ itemCount } stavke",
+        "${ itemCount } stavki"
       ]
     }
   }

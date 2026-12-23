@@ -1436,6 +1436,9 @@
       ],
       "Connect your domain": [
         "나의 도메인 연결"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } 삭제"
       ]
     },
     "Action: Docs": {
@@ -8182,6 +8185,12 @@
       ],
       "Your team's email addresses will end in:": [
         "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
+      ],
+      "This folder is view only": [
+        "이 폴더는 보기 전용입니다"
+      ],
+      "View only": [
+        "보기 전용"
       ]
     },
     "info": {
@@ -9119,6 +9128,9 @@
       ],
       "Subdomain name": [
         "서브도메인 이름"
+      ],
+      "My files": [
+        "내 파일"
       ]
     },
     "Label for contact group color": {
@@ -14971,6 +14983,9 @@
       ],
       "Your subdomain is ready": [
         "서브도메인이 준비되었습니다"
+      ],
+      "Save to folder": [
+        "폴더에 저장"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15955,6 +15970,11 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "${ translatedName }의 복사본"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count }개 폴더"
       ]
     }
   }

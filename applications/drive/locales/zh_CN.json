@@ -1451,6 +1451,12 @@
       ],
       "Pause": [
         "暂停"
+      ],
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
+      ],
+      "Save here": [
+        "保存到此处"
       ]
     },
     "Action: Docs": {
@@ -2134,6 +2140,9 @@
       ],
       "Zero-access encryption": [
         "零访问加密"
+      ],
+      "More daily chats": [
+        "每日更多聊天次数"
       ]
     },
     "collider_2025: Info": {
@@ -2151,6 +2160,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要会话。"
+      ],
+      "Privacy-first AI assistant": [
+        "以隐私为先的 AI 助手"
       ]
     },
     "color": {
@@ -4338,7 +4350,7 @@
         "我们无法通过此类方式发送验证码。"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Something went wrong": [
         "出了些问题"
@@ -4624,6 +4636,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "请使用小写字母、数字和连字符。"
+      ],
+      "Failed to open folder": [
+        "无法打开文件夹"
       ]
     },
     "error": {
@@ -8188,6 +8203,30 @@
       ],
       "Your team's email addresses will end in:": [
         "您团队的邮箱地址将以以下内容结尾："
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
+      ],
+      "Could not check folder permissions": [
+        "无法检查文件夹权限"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 别名和暗网警报"
+      ],
+      "No folders here": [
+        "此处没有文件夹"
+      ],
+      "No other folders here": [
+        "此处没有其他文件夹"
+      ],
+      "Open a folder first": [
+        "请先打开文件夹"
+      ],
+      "This folder is view only": [
+        "此文件夹仅可查看"
+      ],
+      "View only": [
+        "仅查看"
       ]
     },
     "info": {
@@ -9125,6 +9164,18 @@
       ],
       "Subdomain name": [
         "子域名名称"
+      ],
+      "My files": [
+        "我的文件"
+      ],
+      "Open ${ row.name }": [
+        "打开 ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "可选附加组件"
+      ],
+      "Scrollable content": [
+        "可滚动内容"
       ]
     },
     "Label for contact group color": {
@@ -12190,6 +12241,9 @@
       ],
       "yourdomain.com": [
         "你的域名.com"
+      ],
+      "New folder": [
+        "新建文件夹"
       ]
     },
     "Placeholder for contact group name": {
@@ -14980,6 +15034,9 @@
       ],
       "Your subdomain is ready": [
         "您的子域名已准备就绪"
+      ],
+      "Save to folder": [
+        "保存到文件夹"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15374,6 +15431,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "试用期间，最多可拥有 ${ TRIAL_MAX_MEET_SEATS } 个 ${ MEET_SHORT_APP_NAME } 席位"
+      ],
+      "End-to-end encrypted video calls": [
+        "端到端加密的视频通话"
       ]
     },
     "Notitication": {
@@ -16110,6 +16170,14 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "${ translatedName } 的副本"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 个文件夹"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 个项目"
       ]
     }
   }

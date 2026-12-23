@@ -903,7 +903,7 @@
         "अभी अपग्रेड करें"
       ],
       "Upload": [
-        "अपलोड"
+        "अपलोड करें"
       ],
       "Upload anyway": [
         "फिर भी अपलोड करें"
@@ -1394,6 +1394,9 @@
       ],
       "Pause": [
         "पॉज़ करें"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } को हटाएं"
       ]
     },
     "Actions": {
@@ -7657,6 +7660,9 @@
       "${ daysRemaining } day": [
         "${ daysRemaining } दिन",
         "${ daysRemaining } दिन"
+      ],
+      "View only": [
+        "सिर्फ देखे"
       ]
     },
     "info": {
@@ -8577,6 +8583,9 @@
       ],
       "Domain name": [
         "डोमेन नाम"
+      ],
+      "My files": [
+        "मेरी फाइलें"
       ]
     },
     "Label for contact group color": {

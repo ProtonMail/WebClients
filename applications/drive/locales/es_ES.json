@@ -1473,6 +1473,31 @@
       ],
       "Connect your domain": [
         "Conecta tu dominio"
+      ],
+      "Add ${ count } file": [
+        "Agregar ${ count } archivo",
+        "Agregar ${ count } archivos"
+      ],
+      "Clear all": [
+        "Borrar todo"
+      ],
+      "Forward": [
+        "Reenviar"
+      ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Parar la subida"
       ]
     },
     "Action: Docs": {
@@ -4672,6 +4697,27 @@
       ],
       "That subdomain is taken. Choose a different one.": [
         "Ese subdominio ya está en uso. Elige otro distinto."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no se cargó"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } se cargó, pero no se pudo añadir a la lista"
+      ],
+      "Couldn't load this folder.": [
+        "No se ha podido cargar esta carpeta."
+      ],
+      "Failed to add the files. Try again.": [
+        "No se pudieron agregar los archivos. Inténtalo de nuevo."
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No se pudieron cargar los archivos"
       ]
     },
     "error": {
@@ -8290,6 +8336,41 @@
       ],
       "Your team's email addresses will end in:": [
         "Las direcciones de correo electrónico de tu equipo terminarán en:"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puedes subir archivos a esta carpeta."
+      ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que todavía se estén cargando se cancelarán."
+      ],
+      "Not supported": [
+        "No soportado"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abre una carpeta de este dispositivo para cargarla"
+      ],
+      "Open a folder to upload into it": [
+        "Abre una carpeta para cargar archivos en ella"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona hasta ${ maxItems } archivo",
+        "Selecciona hasta ${ maxItems } archivos"
+      ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
+      "Uploading ${ progress }%": [
+        "Subiendo ${ progress }%"
+      ],
+      "View only": [
+        "Solo lectura"
+      ],
+      "You can't upload into this folder": [
+        "No puedes subir archivos a esta carpeta."
       ]
     },
     "info": {
@@ -9257,6 +9338,15 @@
       ],
       "Subdomain name": [
         "Nombre del subdominio"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "My files": [
+        "Mis archivos"
       ]
     },
     "Label for contact group color": {
@@ -15355,6 +15445,18 @@
       ],
       "Your subdomain is ready": [
         "Tu subdominio está listo"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
+      "Stop uploading?": [
+        "¿Dejar de subir archivos?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
       ]
     },
     "Today icon tooltip in mini calendar": {

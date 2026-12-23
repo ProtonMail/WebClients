@@ -1488,6 +1488,18 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Verwende eine ${ BRAND_NAME }-Subdomain"
+      ],
+      "Copy here": [
+        "Hierhin kopieren"
+      ],
+      "Move here": [
+        "Hierhin verschieben"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
+      ],
+      "Save here": [
+        "Hier speichern"
       ]
     },
     "Action: Docs": {
@@ -2194,6 +2206,9 @@
       ],
       "Zero-access encryption": [
         "Zero-Access Verschlüsselung"
+      ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
       ]
     },
     "collider_2025: Info": {
@@ -2211,6 +2226,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
+      ],
+      "Privacy-first AI assistant": [
+        "Datenschutzorientierter KI-Assistent"
       ]
     },
     "color": {
@@ -4709,6 +4727,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
       ]
     },
     "error": {
@@ -8444,6 +8465,33 @@
       ],
       "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
         "Diese Vorschau kann die DTS-Audiospur nicht wiedergeben. Lade das Video herunter, um es in einem kompatiblen Player mit Ton abzuspielen."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email Aliasen und Dark-Web-Warnungen, falls deine Daten je nach außen gelangen."
+      ],
+      "Can't move to another location": [
+        "Kann nicht an einen anderen Ort verschoben werden"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-Aliasse und Dark-Web-Warnungen"
+      ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
+      ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
+      "View only": [
+        "Nur anzeigen"
       ]
     },
     "info": {
@@ -9408,6 +9456,15 @@
       ],
       "Subdomain name": [
         "Name der Subdomain"
+      ],
+      "My files": [
+        "Meine Dateien"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } öffnen"
+      ],
+      "Optional add-ons": [
+        "Optionale Add-ons"
       ]
     },
     "Label for contact group color": {
@@ -12611,6 +12668,9 @@
       ],
       "yourdomain.com": [
         "ihredomain.com"
+      ],
+      "New folder": [
+        "Neuer Ordner"
       ]
     },
     "Placeholder for contact group name": {
@@ -15560,6 +15620,17 @@
       ],
       "Your subdomain is ready": [
         "Deine Subdomain ist eingerichtet"
+      ],
+      "Copy ${ count } item": [
+        "${ count } Eintrag kopieren",
+        "${ count } Einträge kopieren"
+      ],
+      "Move ${ count } item": [
+        "${ count } Eintrag verschieben",
+        "${ count } Einträge verschieben"
+      ],
+      "Save to folder": [
+        "In Ordner speichern"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15969,6 +16040,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-zu-Ende-verschlüsselte Video-Anrufe"
       ]
     },
     "Notitication": {
@@ -16729,6 +16803,16 @@
     "Action to disable subtitles": {
       "Off": [
         "Aus"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
       ]
     }
   }
