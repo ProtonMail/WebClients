@@ -7,6 +7,8 @@ import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import generateUID from '@proton/utils/generateUID';
 
+import './CondensedAddonRow.scss';
+
 interface CondensedAddonRowProps {
     icon: ReactElement;
     name: string;
@@ -42,7 +44,10 @@ export const CondensedAddonRow = ({
                     <strong className="block">{name}</strong>
                     <span className="text-sm color-weak">{subtitle}</span>
                 </span>
-                <span className="shrink-0 text-right w-custom" style={{ '--w-custom': '6em' }}>
+                <span
+                    className="condensed-addon-row-price shrink-0 text-right w-custom"
+                    style={{ '--w-custom': '6em' }}
+                >
                     {price}
                 </span>
                 <Button

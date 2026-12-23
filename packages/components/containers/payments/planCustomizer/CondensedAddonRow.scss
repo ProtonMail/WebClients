@@ -1,0 +1,15 @@
+@use '~@proton/styles/scss/lib/em' as *;
+
+.condensed-addon-row-price .price {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	font-weight: var(--font-weight-bold);
+}
+
+.condensed-addon-row-price .suffix {
+	flex-basis: 100%;
+	margin-inline-start: 0;
+	font-weight: var(--font-weight-normal);
+	color: var(--text-weak);
+	font-size: em(12);
+}
