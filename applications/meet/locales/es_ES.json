@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Vista de usted mismo. Utilice las teclas de flechas o presiónela para moverla a otra esquina."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participante más",
+        "${ hiddenCount } participantes más"
+      ],
+      "hand raised": [
+        "mano levantada"
       ]
     },
     "Accessibility announcement": {
@@ -1037,6 +1044,12 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Hide preview": [
+        "Ocultar vista previa"
+      ],
+      "Open picture-in-picture": [
+        "Abrir en modo imagen en imagen"
       ]
     },
     "Action for camera": {
@@ -4261,6 +4274,9 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Eres el último que tiene abierta la pizarra. Al salir, se eliminará."
+      ],
+      "You’re sharing your screen": [
+        "Estás compartiendo tu pantalla"
       ]
     },
     "Keyboard key": {
@@ -4661,7 +4677,7 @@
         "Compartir pantalla"
       ],
       "Scrollable content": [
-        "Contenido desplegable"
+        "Contenido desplazable"
       ],
       "Selected Camera": [
         "Cámara seleccionada"
@@ -5737,6 +5753,11 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Desafortunadamente, no estamos conectados en este momento. Completa el siguiente formulario para describir tu problema, y lo analizaremos y nos pondremos en contacto cuando volvamos a estar online."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     }
   }

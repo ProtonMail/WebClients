@@ -968,6 +968,9 @@
       ],
       "Open picture-in-picture": [
         "Bild-in-Bild öffnen"
+      ],
+      "Hide preview": [
+        "Vorschau ausblenden"
       ]
     },
     "Action: Sheets": {
@@ -2679,6 +2682,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Dein Mikrofon ist gerade belegt. Schließe andere Apps oder Tabs, die das Mikrofon nutzen, und versuche es dann erneut."
+      ],
+      "Couldn’t upload the file.": [
+        "Datei konnte nicht hochgeladen werden."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Nicht genügend Speicher in deinem ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Diese Datei ist zu groß. Dateien können bis zu ${ maxSize } groß sein."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Du sendest Dateien zu schnell. Warte einen Moment und versuche es dann noch einmal."
       ]
     },
     "Error message": {
@@ -3911,6 +3926,15 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Deine Telefonnummer wird nur für diese einmalige Überprüfung verwendet."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Anmelden und dem Anruf wieder beitreten um Dateien zu teilen."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Diese Datei ist über ${ limit } groß und kann im Anruf nicht heruntergeladen werden."
+      ],
+      "You’re sharing your screen": [
+        "Du teilst deinen Bildschirm"
       ]
     },
     "Label": {
@@ -4253,6 +4277,9 @@
       ],
       "Your password (trusted contact)": [
         "Dein Passwort (vertrauenswürdiger Kontakt)"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatisches Bild-in-Bild"
       ]
     },
     "Link": {
@@ -4530,6 +4557,18 @@
       ],
       "Video quality was poor": [
         "Die Videoqualität war schlecht"
+      ],
+      "Always": [
+        "Immer"
+      ],
+      "Never": [
+        "Nie"
+      ],
+      "When I share my screen": [
+        "Wenn ich meinen Bildschirm teile"
+      ],
+      "When I switch tabs": [
+        "Wenn ich Tabs wechsle"
       ]
     },
     "passwordless": {
@@ -4609,6 +4648,9 @@
       ],
       "Type an encrypted message...": [
         "Eine verschlüsselte Nachricht eingeben ..."
+      ],
+      "Add a caption...": [
+        "Beschriftung hinzufügen..."
       ]
     },
     "Property": {
