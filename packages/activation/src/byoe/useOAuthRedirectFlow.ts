@@ -18,7 +18,7 @@ const readCallbackFromUrl = (): OAuthCallbackResult => {
     const url = new URL(window.location.href);
     const result = readOAuthCallback(url.searchParams);
 
-    if (result.type !== 'none') {
+    if (result.type !== 'none' || url.searchParams.has('code') || url.searchParams.has('error')) {
         window.history.replaceState(null, '', removeOAuthCallbackParams(url).toString());
     }
 

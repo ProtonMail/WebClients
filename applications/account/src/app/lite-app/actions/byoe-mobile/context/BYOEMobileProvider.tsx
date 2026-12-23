@@ -80,10 +80,13 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
         redirectPath: REDIRECT_PATH,
     });
 
+    const callbackState = callback.type === 'none' ? undefined : callback.state;
     // The URL only has the redirect on the first load, so it is recovered from the OAuth state or the tab storage
-    const [redirect] = useState(() =>
-        resolveNativeRedirect(redirectFromUrl, callback.type === 'none' ? undefined : callback.state?.redirect)
-    );
+    const [redirect] = useState(() => resolveNativeRedirect(redirectFromUrl, callbackState?.redirect));
+    const nativeFlowState =
+        callbackState?.sessionUID && callbackState.sessionUID === UID && callbackState.autoConnect
+            ? callbackState
+            : undefined;
 
     const telemetry = useBYOEMobileTelemetry();
 
@@ -93,8 +96,9 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
 
     // Read once: `initialSearchParams` is a snapshot of the first load and never changes
     const [autoParams] = useState(() => getAutoConnectParams(initialSearchParams));
+    const defaultImportEmails = nativeFlowState?.importEmails ?? autoParams.importEmails;
     const [status, setStatus] = useState<BYOEMobileStatus>(() => {
-        if (callback.type === 'code') {
+        if (callback.type === 'code' || callback.type === 'resumed') {
             return 'connecting';
         }
         return autoParams.autoConnect && callback.type === 'none' ? 'auto-starting' : 'idle';
@@ -110,7 +114,7 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
         reconnectAddress: reconnectWithExistingPermission,
     } = useBYOEMobileConnection({
         redirectUri,
-        defaultImportEmails: autoParams.importEmails,
+        defaultImportEmails,
         setStatus,
     });
 
@@ -140,10 +144,11 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
         startOAuthFlow({
             importEmails,
             redirect,
-            autoConnect: status === 'auto-starting',
+            autoConnect: status === 'auto-starting' || !!nativeFlowState,
             sessionUID: UID,
             sessionLocalID: localID,
             creationStartedAt: getAccountImportBYOEStartedAt(),
+            knownAddressIDs: addresses.map(({ ID }) => ID),
         });
     };
 
@@ -189,7 +194,7 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
         } else {
             // Coming back from Google is the same creation, which started before the redirect: restore its timer
             resumeAccountImportBYOE(
-                callback.type === 'code' ? callback.state.creationStartedAt : callback.state?.creationStartedAt
+                callback.type === 'error' ? callback.state?.creationStartedAt : callback.state.creationStartedAt
             );
         }
     }, []);
@@ -219,7 +224,12 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
     // Not run on mount, because creating the address needs the user's addresses and feature status, so it waits
     // for the gating data to load.
     useEffect(() => {
-        if (callback.type === 'none' || isLoadingGating || hasHandledCallbackRef.current) {
+        if (
+            callback.type === 'none' ||
+            callback.type === 'replayed' ||
+            isLoadingGating ||
+            hasHandledCallbackRef.current
+        ) {
             return;
         }
 
@@ -287,7 +297,7 @@ export const BYOEMobileProvider = ({ redirect: redirectFromUrl, initialSearchPar
                 startOAuthFlowIfAllowed,
                 isLoading,
                 limitReached,
-                defaultImportEmails: autoParams.importEmails,
+                defaultImportEmails,
             }}
         >
             {children}

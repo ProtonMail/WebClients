@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Switch, useLocation } from 'react-router-dom';
 import * as bootstrap from '@proton/account/bootstrap';
 import { delegatedAccessActions } from '@proton/account/delegatedAccess';
 import { getIsOutgoingDelegatedAccessSupportedInApp } from '@proton/account/delegatedAccess/available';
+import { clearOAuthSession } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import StandardErrorPage from '@proton/components/containers/app/StandardErrorPage';
 import AuthenticationProvider from '@proton/components/containers/authentication/Provider';
@@ -151,6 +152,7 @@ const App = () => {
     const handleLogout = () => {
         // If logout happens, we explicitly set a state to stop the process. There's nothing that can recover it.
         setLogout(true);
+        clearOAuthSession();
         broadcast({ type: MessageType.CLOSE });
         authentication.setUID(undefined);
         setUID(undefined);

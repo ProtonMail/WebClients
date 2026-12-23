@@ -7,7 +7,7 @@ import { serverEvent } from '@proton/account/eventLoop';
 import { userThunk } from '@proton/account/user';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import type { OAuthSession } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
-import { readOAuthSession } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
+import { clearOAuthSession, readOAuthSession } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import { useConfig } from '@proton/app-context/useConfig';
 import CalendarModelEventManagerProvider from '@proton/calendar-settings/eventManager/CalendarModelEventManagerProvider';
 import { createCalendarModelEventManager } from '@proton/calendar/calendarModelEventManager';
@@ -23,7 +23,8 @@ import type { EventLoop } from '@proton/redux-shared-store-types/eventLoop';
 import { authJwt, pullForkSession, setCookies, setRefreshCookies } from '@proton/shared/lib/api/auth';
 import type { ApiWithListener } from '@proton/shared/lib/api/createApi';
 import { getEvents, getLatestID } from '@proton/shared/lib/api/events';
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { getApiError, getIs401Error } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
 import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
 import { consumeFork } from '@proton/shared/lib/authentication/fork/consume';
 import { getConsumeForkParameters } from '@proton/shared/lib/authentication/fork/getConsumeForkParameters';
@@ -244,6 +245,7 @@ const Setup = ({ api, onLogin, UID, children, loader, action, language }: Props)
                 options: { user: false },
             });
             if (session.UID !== UID) {
+                clearOAuthSession();
                 throw new Error('Session mismatch after the OAuth redirect');
             }
 
@@ -275,6 +277,11 @@ const Setup = ({ api, onLogin, UID, children, loader, action, language }: Props)
         const sessionForkParametersWithPayload = getConsumeForkParameters(hashParams);
 
         window.location.hash = '';
+
+        // A new login replaces the session kept for a reload, which may belong to another account
+        if (sessionForkParametersWithPayload || selector || jwtToken) {
+            clearOAuthSession();
+        }
 
         if (sessionForkParametersWithPayload) {
             consumeFork({
@@ -323,12 +330,18 @@ const Setup = ({ api, onLogin, UID, children, loader, action, language }: Props)
         }
 
         // Coming back from the OAuth provider: the hash and the in-memory session are gone.
-        // Resume the session saved with the OAuth state.
+        // Resume the session saved with the OAuth state. It is kept once the callback is read, for a reload of the page.
         const oauthSession = action === SupportedActions.BYOEMobile ? readOAuthSession(searchParams) : undefined;
         if (oauthSession) {
             resumeOAuthSession(oauthSession)
                 .then((UID) => setupApp(UID))
-                .catch(handleSetupError);
+                .catch((error) => {
+                    // Other errors, such as being offline, can work on the next reload
+                    if (error instanceof InvalidPersistentSessionError || getIs401Error(error)) {
+                        clearOAuthSession();
+                    }
+                    handleSetupError(error);
+                });
             return;
         }
 

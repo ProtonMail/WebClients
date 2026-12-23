@@ -9,6 +9,7 @@ import type {
 import type { ReconnectBYOEAddressResult } from '@proton/activation/src/byoe/reconnectBYOEAddress.interface';
 import { useConnectBYOEAddress } from '@proton/activation/src/byoe/useConnectBYOEAddress';
 import type { OAuthCallbackResult, OAuthRedirectState } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
+import { settleOAuthCallback } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import { useReconnectBYOEAddress } from '@proton/activation/src/byoe/useReconnectBYOEAddress';
 import { getBYOEDisabledNotification } from '@proton/activation/src/constants';
 import { getIsActiveBYOEAddress } from '@proton/activation/src/helpers/byoeAddresses';
@@ -22,6 +23,8 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { getNativeSuccessUrl } from '../redirectToNative';
 import { useBYOEMobileTelemetry } from '../telemetry/useBYOEMobileTelemetry';
 import type { BYOEMobileConnectionError, BYOEMobileStatus } from './interface';
+
+type ActionableOAuthCallback = Exclude<OAuthCallbackResult, { type: 'none' | 'replayed' }>;
 
 export type ClaimableFailure = Extract<ConnectBYOEAddressFailure, { type: 'claimable-address' }>;
 
@@ -167,9 +170,39 @@ export const useBYOEMobileConnection = ({ redirectUri, defaultImportEmails, setS
         return 'reconnected';
     };
 
+    /**
+     * Finishes a connection whose page was loaded again after Google's code was read. The code is single use, so the
+     * connection cannot run again: the address the user did not have before leaving tells whether it went through.
+     * Otherwise the user can try again from this screen, without going back to the app.
+     */
+    const resumeConnection = async (state: OAuthRedirectState) => {
+        // A reconnection keeps the user on the page, where the address shows whether it is connected
+        if (state.reconnectAddressID) {
+            setStatus('idle');
+            return;
+        }
+
+        const { knownAddressIDs } = state;
+        const connectedAddress = knownAddressIDs
+            ? addresses.find((address) => !knownAddressIDs.includes(address.ID))
+            : undefined;
+
+        await runConnection(async (): Promise<ConnectBYOEAddressResult> => {
+            if (connectedAddress) {
+                return { status: 'success', address: connectedAddress, importEmails: state.importEmails };
+            }
+            return { status: 'failure', reason: { type: 'unknown' } };
+        }, connectedAddress?.Email);
+    };
+
     /** Finishes the OAuth round trip: Google redirected back with either a code or an error. */
-    const handleOAuthCallback = async (callback: Exclude<OAuthCallbackResult, { type: 'none' }>) => {
+    const finishOAuthCallback = async (callback: ActionableOAuthCallback) => {
         oauthStateRef.current = callback.state;
+
+        if (callback.type === 'resumed') {
+            await resumeConnection(callback.state);
+            return;
+        }
 
         // Google was asked to reconnect a known address: the flow is not a new connection
         const reconnectAddressID = callback.state?.reconnectAddressID;
@@ -205,6 +238,15 @@ export const useBYOEMobileConnection = ({ redirectUri, defaultImportEmails, setS
                 onAccountResolved: setConnectingEmail,
             })
         );
+    };
+
+    const handleOAuthCallback = async (callback: ActionableOAuthCallback) => {
+        try {
+            await finishOAuthCallback(callback);
+        } finally {
+            // Whatever way the attempt ended, a later reload keeps the session but must not resume it
+            settleOAuthCallback();
+        }
     };
 
     /** Connects an address used on another account, once the user confirmed it. */
