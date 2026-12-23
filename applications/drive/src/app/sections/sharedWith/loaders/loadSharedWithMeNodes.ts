@@ -7,16 +7,22 @@ import { iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { getNotificationsManager } from '@proton/drive/modules/notifications';
 import { getDrive, getDriveForPhotos, splitNodeUid } from '@proton/drive/sdk';
 
+import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
 import { getSignatureIssues } from '../../../utils/sdk/getSignatureIssues';
-import { ItemType, useSharedWithMeStore } from '../useSharedWithMe.store';
+import { ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
 
 export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
-    const { isLoadingNodes, setLoadingNodes, setSharedWithMeItem, cleanupStaleItems } = useSharedWithMeStore.getState();
+    const { isLoadingNodes, setLoadingNodes, setSharedWithMeItems, cleanupStaleItems } =
+        useSharedWithMeStore.getState();
     if (isLoadingNodes) {
         return;
     }
     setLoadingNodes(true);
     const { onItemsLoadedToState, onFinished } = driveMetrics.drivePerformance.startDataLoad('sharedWithMe');
+    const batch = createIntervalBuffer<SharedWithMeItem>((items) => {
+        setSharedWithMeItems(items);
+        onItemsLoadedToState(items.length);
+    }, abortSignal);
     try {
         let showErrorNotification = false;
         const loadedUids = new Set<string>();
@@ -46,7 +52,7 @@ export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
                 }
 
                 loadedUids.add(node.uid);
-                setSharedWithMeItem({
+                batch.push({
                     nodeUid: node.uid,
                     name: node.name,
                     type: node.type,
@@ -66,7 +72,6 @@ export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
                     haveSignatureIssues: !signatureResult.ok,
                     shareId: node.deprecatedShareId,
                 });
-                onItemsLoadedToState(1);
             }
         } catch (e) {
             if (abortSignal.aborted) {
@@ -115,7 +120,7 @@ export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
                 );
 
                 loadedUids.add(node.uid);
-                setSharedWithMeItem({
+                batch.push({
                     nodeUid: node.uid,
                     name: node.name,
                     type: node.type,
@@ -135,7 +140,6 @@ export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
                     haveSignatureIssues: !signatureResult.ok,
                     shareId: node.deprecatedShareId,
                 });
-                onItemsLoadedToState(1);
             }
         } catch (e) {
             if (abortSignal.aborted) {
@@ -158,12 +162,14 @@ export const loadSharedWithMeNodes = async (abortSignal: AbortSignal) => {
             });
         }
 
+        batch.drain();
         cleanupStaleItems(ItemType.DIRECT_SHARE, loadedUids);
     } catch (e) {
         handleSdkError(e, {
             fallbackMessage: c('Error').t`We were not able to load some items shared with you`,
         });
     } finally {
+        batch.drain();
         setLoadingNodes(false);
         onFinished();
     }

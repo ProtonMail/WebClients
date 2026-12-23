@@ -30,7 +30,7 @@ export const useTrashNodes = () => {
             const batch = createIntervalBuffer<TrashItem>((items) => {
                 useTrashStore.getState().setItems(items);
                 onItemsLoadedToState(items.length);
-            }, 30);
+            });
             try {
                 for await (const trashNode of iterateNodesFromUidsGenerator(trashedUidsIterator, drive, {
                     signal: abortSignal,
@@ -64,7 +64,7 @@ export const useTrashNodes = () => {
             setLoading('photos', true);
             let shownErrorNotification = false;
             const trashedUidsIterator = drive.iterateTrashedNodeUids(abortSignal);
-            const batch = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items), 30);
+            const batch = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items));
             try {
                 for await (const trashNode of iterateNodesFromUidsGenerator(trashedUidsIterator, drive, {
                     signal: abortSignal,

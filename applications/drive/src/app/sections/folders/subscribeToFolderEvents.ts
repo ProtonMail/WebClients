@@ -30,7 +30,7 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
         if (items.length > 0) {
             setItems(items);
         }
-    }, 30);
+    });
     const addItem = async (uid: string, folder: FolderViewData) => {
         const item = await getFolderViewItemFromUid(uid, folder);
         if (item) {

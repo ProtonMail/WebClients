@@ -11,7 +11,7 @@ describe('createIntervalBuffer', () => {
 
     it('flushes while items keep arriving', () => {
         const flush = vi.fn();
-        const { push } = createIntervalBuffer<number>(flush, 30);
+        const { push } = createIntervalBuffer<number>(flush);
 
         push(1);
         vi.advanceTimersByTime(20);
@@ -25,7 +25,7 @@ describe('createIntervalBuffer', () => {
 
     it('flushes waiting items once when drained', () => {
         const flush = vi.fn();
-        const { push, drain } = createIntervalBuffer<number>(flush, 30);
+        const { push, drain } = createIntervalBuffer<number>(flush);
 
         push(1);
         drain();
@@ -33,5 +33,19 @@ describe('createIntervalBuffer', () => {
         vi.advanceTimersByTime(30);
 
         expect(flush.mock.calls).toEqual([[[1]]]);
+    });
+
+    it('drops waiting and new items once the signal is aborted', () => {
+        const flush = vi.fn();
+        const controller = new AbortController();
+        const { push, drain } = createIntervalBuffer<number>(flush, controller.signal);
+
+        push(1);
+        controller.abort();
+        vi.advanceTimersByTime(30);
+        push(2);
+        drain();
+
+        expect(flush).not.toHaveBeenCalled();
     });
 });

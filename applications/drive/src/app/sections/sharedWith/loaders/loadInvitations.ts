@@ -2,90 +2,53 @@ import { c } from 'ttag';
 
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNotificationsManager } from '@proton/drive/modules/notifications';
-import { getDrive, getDriveForPhotos, splitInvitationUid } from '@proton/drive/sdk';
+import { type ProtonInvitationWithNode, getDrive, getDriveForPhotos, splitInvitationUid } from '@proton/drive/sdk';
 
-import { ItemType, useSharedWithMeStore } from '../useSharedWithMe.store';
+import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
+import { type InvitationItem, ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
+
+const toInvitationItem = ({ uid, node, addedByEmail }: ProtonInvitationWithNode): InvitationItem => ({
+    nodeUid: node.uid,
+    name: node.name.ok ? node.name.value : node.name.error.name,
+    type: node.type,
+    mediaType: node.mediaType,
+    itemType: ItemType.INVITATION,
+    activeRevisionUid: undefined,
+    size: undefined,
+    invitation: {
+        uid,
+        sharedBy: addedByEmail.ok ? addedByEmail.value : addedByEmail.error.claimedAuthor || '',
+    },
+    shareId: splitInvitationUid(uid).shareId,
+});
 
 export const loadInvitations = async (abortSignal: AbortSignal) => {
-    const { isLoadingInvitations, setLoadingInvitations, setSharedWithMeItem, cleanupStaleItems } =
+    const { isLoadingInvitations, setLoadingInvitations, setSharedWithMeItems, cleanupStaleItems } =
         useSharedWithMeStore.getState();
     if (isLoadingInvitations) {
         return;
     }
     setLoadingInvitations(true);
+    const batch = createIntervalBuffer<SharedWithMeItem>(setSharedWithMeItems, abortSignal);
     try {
         let showErrorNotification = false;
         const loadedUids = new Set<string>();
 
-        try {
-            for await (const invitation of getDrive().iterateInvitations(abortSignal)) {
-                const name = invitation.node.name.ok ? invitation.node.name.value : invitation.node.name.error.name;
-                const sharedBy = invitation.addedByEmail.ok
-                    ? invitation.addedByEmail.value
-                    : invitation.addedByEmail.error.claimedAuthor || '';
-
-                const { shareId } = splitInvitationUid(invitation.uid);
-
-                loadedUids.add(invitation.node.uid);
-                setSharedWithMeItem({
-                    nodeUid: invitation.node.uid,
-                    name,
-                    type: invitation.node.type,
-                    mediaType: invitation.node.mediaType,
-                    itemType: ItemType.INVITATION,
-                    activeRevisionUid: undefined,
-                    size: undefined,
-                    invitation: {
-                        uid: invitation.uid,
-                        sharedBy,
-                    },
-                    shareId,
+        for (const getClient of [getDrive, getDriveForPhotos]) {
+            try {
+                for await (const invitation of getClient().iterateInvitations(abortSignal)) {
+                    loadedUids.add(invitation.node.uid);
+                    batch.push(toInvitationItem(invitation));
+                }
+            } catch (e) {
+                if (abortSignal.aborted) {
+                    return;
+                }
+                handleSdkError(e, {
+                    showNotification: false,
                 });
+                showErrorNotification = true;
             }
-        } catch (e) {
-            if (abortSignal.aborted) {
-                return;
-            }
-            handleSdkError(e, {
-                showNotification: false,
-            });
-            showErrorNotification = true;
-        }
-
-        // TODO: Quick fix, we should combine with logic above
-        try {
-            for await (const invitation of getDriveForPhotos().iterateInvitations(abortSignal)) {
-                const name = invitation.node.name.ok ? invitation.node.name.value : invitation.node.name.error.name;
-                const sharedBy = invitation.addedByEmail.ok
-                    ? invitation.addedByEmail.value
-                    : invitation.addedByEmail.error.claimedAuthor || '';
-
-                const { shareId } = splitInvitationUid(invitation.uid);
-
-                loadedUids.add(invitation.node.uid);
-                setSharedWithMeItem({
-                    nodeUid: invitation.node.uid,
-                    name,
-                    type: invitation.node.type,
-                    mediaType: invitation.node.mediaType,
-                    itemType: ItemType.INVITATION,
-                    activeRevisionUid: undefined,
-                    size: undefined,
-                    invitation: {
-                        uid: invitation.uid,
-                        sharedBy,
-                    },
-                    shareId,
-                });
-            }
-        } catch (e) {
-            if (abortSignal.aborted) {
-                return;
-            }
-            handleSdkError(e, {
-                showNotification: false,
-            });
-            showErrorNotification = true;
         }
 
         if (abortSignal.aborted) {
@@ -99,6 +62,7 @@ export const loadInvitations = async (abortSignal: AbortSignal) => {
             });
         }
 
+        batch.drain();
         cleanupStaleItems(ItemType.INVITATION, loadedUids);
     } catch (e) {
         handleSdkError(e, {
@@ -106,6 +70,7 @@ export const loadInvitations = async (abortSignal: AbortSignal) => {
             showNotification: false,
         });
     } finally {
+        batch.drain();
         setLoadingInvitations(false);
     }
 };

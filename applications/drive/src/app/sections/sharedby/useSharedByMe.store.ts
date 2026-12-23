@@ -12,6 +12,8 @@ import { subscribeToSharedByMeEvents } from './subscribeToSharedByMeEvents';
 
 export type { SharedByMeItem } from './sharedByMe.types';
 
+export type SharedByMeChange = { item: SharedByMeItem } | { uid: string; updates: Partial<SharedByMeItem> };
+
 interface SharedByMeStore {
     sharedByMeItems: Map<string, SharedByMeItem>;
     sortedItemUids: Set<string>;
@@ -31,7 +33,7 @@ interface SharedByMeStore {
     checkAndSetHasEverLoaded: () => void;
 
     setSharedByMeItem: (item: SharedByMeItem) => void;
-    updateSharedByMeItem: (uid: string, updates: Partial<SharedByMeItem>) => void;
+    applyChanges: (changes: SharedByMeChange[]) => void;
     removeSharedByMeItem: (uid: string) => void;
     clearAll: () => void;
     cleanupStaleItems: (loadedUids: Set<string>) => void;
@@ -81,33 +83,26 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
         eventPhotosSubscription: null,
         activeContexts: new Set<string>(),
 
-        setSharedByMeItem: (item: SharedByMeItem) => {
-            set((state) => {
-                const newSharedByMeItems = new Map(state.sharedByMeItems);
-                newSharedByMeItems.set(item.nodeUid, item);
-                return {
-                    sharedByMeItems: newSharedByMeItems,
-                    sortedItemUids: resort(newSharedByMeItems, state),
-                };
-            });
-        },
+        setSharedByMeItem: (item) => get().applyChanges([{ item }]),
 
-        updateSharedByMeItem: (uid: string, updates: Partial<SharedByMeItem>) => {
+        applyChanges: (changes) => {
             set((state) => {
-                const existingItem = state.sharedByMeItems.get(uid);
-                if (!existingItem) {
+                if (!changes.some((change) => 'item' in change || state.sharedByMeItems.has(change.uid))) {
                     return state;
                 }
-
-                const updatedItem = { ...existingItem, ...updates };
-                const newSharedByMeItems = new Map(state.sharedByMeItems);
-                newSharedByMeItems.set(uid, updatedItem);
-
-                // Creation time and public link values arrive only through updates.
-                return {
-                    sharedByMeItems: newSharedByMeItems,
-                    sortedItemUids: resort(newSharedByMeItems, state),
-                };
+                const sharedByMeItems = new Map(state.sharedByMeItems);
+                for (const change of changes) {
+                    if ('item' in change) {
+                        sharedByMeItems.set(change.item.nodeUid, change.item);
+                    } else {
+                        // A location or sharing lookup can finish after the item was removed.
+                        const existing = sharedByMeItems.get(change.uid);
+                        if (existing) {
+                            sharedByMeItems.set(change.uid, { ...existing, ...change.updates });
+                        }
+                    }
+                }
+                return { sharedByMeItems, sortedItemUids: resort(sharedByMeItems, state) };
             });
         },
 

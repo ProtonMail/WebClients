@@ -50,7 +50,7 @@ export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
     // One event can carry many nodes, and cached ones may load without a new task
     // in between: writing each on its own chains renders.
-    const addedItems = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items), 30);
+    const addedItems = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items));
     const removeItems = (uids: string[]) => {
         // A waiting item must not come back after its removal.
         addedItems.drain();

@@ -34,14 +34,26 @@ describe('useSharedByMeStore sorting', () => {
         });
     });
 
-    describe('updateSharedByMeItem', () => {
+    it('merges metadata in order without recreating missing items', () => {
+        useSharedByMeStore
+            .getState()
+            .applyChanges([
+                { item: makeItem('a') },
+                { uid: 'a', updates: { location: 'Folder' } },
+                { uid: 'removed', updates: { location: 'Folder' } },
+            ]);
+        expect(getOrder()).toEqual(['a']);
+        expect(useSharedByMeStore.getState().getSharedByMeItem('a')?.location).toBe('Folder');
+    });
+
+    describe('applyChanges', () => {
         it('orders the items by creation time once their sharing info arrives', () => {
             sortBy(SortField.creationTime, [{ field: SortField.creationTime, comparator: dateComparator }]);
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
 
-            useSharedByMeStore.getState().updateSharedByMeItem('b', { creationTime: new Date(1000) });
-            useSharedByMeStore.getState().updateSharedByMeItem('a', { creationTime: new Date(2000) });
+            useSharedByMeStore.getState().applyChanges([{ uid: 'b', updates: { creationTime: new Date(1000) } }]);
+            useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { creationTime: new Date(2000) } }]);
 
             expect(getOrder()).toEqual(['b', 'a']);
         });
@@ -55,12 +67,22 @@ describe('useSharedByMeStore sorting', () => {
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
 
-            useSharedByMeStore.getState().updateSharedByMeItem('b', {
-                publicLink: { expirationTime: undefined, numberOfInitializedDownloads: 5, url: 'https://b' },
-            });
-            useSharedByMeStore.getState().updateSharedByMeItem('a', {
-                publicLink: { expirationTime: undefined, numberOfInitializedDownloads: 1, url: 'https://a' },
-            });
+            useSharedByMeStore.getState().applyChanges([
+                {
+                    uid: 'b',
+                    updates: {
+                        publicLink: { expirationTime: undefined, numberOfInitializedDownloads: 5, url: 'https://b' },
+                    },
+                },
+            ]);
+            useSharedByMeStore.getState().applyChanges([
+                {
+                    uid: 'a',
+                    updates: {
+                        publicLink: { expirationTime: undefined, numberOfInitializedDownloads: 1, url: 'https://a' },
+                    },
+                },
+            ]);
 
             expect(getOrder()).toEqual(['b', 'a']);
         });
@@ -69,7 +91,7 @@ describe('useSharedByMeStore sorting', () => {
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('a', { name: 'alpha' }));
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('b', { name: 'beta' }));
 
-            useSharedByMeStore.getState().updateSharedByMeItem('a', { name: 'zeta' });
+            useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { name: 'zeta' } }]);
 
             expect(getOrder()).toEqual(['b', 'a']);
         });
@@ -79,7 +101,7 @@ describe('useSharedByMeStore sorting', () => {
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
             const sortedItemUids = useSharedByMeStore.getState().sortedItemUids;
 
-            useSharedByMeStore.getState().updateSharedByMeItem('a', { location: '/My files' });
+            useSharedByMeStore.getState().applyChanges([{ uid: 'a', updates: { location: '/My files' } }]);
 
             expect(useSharedByMeStore.getState().sortedItemUids).toBe(sortedItemUids);
         });
@@ -92,7 +114,7 @@ describe('useSharedByMeStore sorting', () => {
             useSharedByMeStore.getState().setSharedByMeItem(makeItem('a', { creationTime }));
             expect(getOrder()).toEqual(['b', 'a']);
 
-            useSharedByMeStore.getState().updateSharedByMeItem('b', { location: '/My files' });
+            useSharedByMeStore.getState().applyChanges([{ uid: 'b', updates: { location: '/My files' } }]);
 
             expect(getOrder()).toEqual(['b', 'a']);
             expect(useSharedByMeStore.getState().getSharedByMeItem('b')?.location).toBe('/My files');

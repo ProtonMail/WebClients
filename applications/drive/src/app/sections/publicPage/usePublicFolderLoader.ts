@@ -8,24 +8,26 @@ import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import { iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { MemberRole } from '@proton/drive/sdk';
 
+import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { getNodeDisplaySize } from '../../utils/sdk/getNodeDisplaySize';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getPublicLinkClient } from './publicLinkClient';
 import { usePublicAuthStore } from './usePublicAuth.store';
-import { usePublicFolderStore } from './usePublicFolder.store';
+import { type PublicFolderItem, usePublicFolderStore } from './usePublicFolder.store';
 
 export const usePublicFolderLoader = () => {
     const { createNotification } = useNotifications();
 
     const loadPublicFolderChildren = useCallback(
         async (nodeUid: string, abortSignal: AbortSignal) => {
-            const { isLoading, setLoading, setItem, clearAll } = usePublicFolderStore.getState();
+            const { isLoading, setLoading, setItems, clearAll } = usePublicFolderStore.getState();
             if (isLoading) {
                 return;
             }
 
             clearAll();
             setLoading(true);
+            const batch = createIntervalBuffer<PublicFolderItem>(setItems, abortSignal);
 
             try {
                 const driveClient = getPublicLinkClient();
@@ -52,7 +54,7 @@ export const usePublicFolderLoader = () => {
                             ? node.activeRevision.claimedModificationTime
                             : node.creationTime;
                         const size = getNodeDisplaySize(maybeNode);
-                        setItem({
+                        batch.push({
                             uid: node.uid,
                             name: node.name,
                             type: node.type,
@@ -84,6 +86,7 @@ export const usePublicFolderLoader = () => {
             } catch (e) {
                 handleSdkError(e, { fallbackMessage: c('Error').t`We were not able to load the folder contents` });
             } finally {
+                batch.drain();
                 setLoading(false);
             }
         },

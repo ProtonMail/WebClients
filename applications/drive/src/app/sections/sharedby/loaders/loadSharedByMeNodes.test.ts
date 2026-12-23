@@ -35,8 +35,7 @@ const mockDrive = {
 };
 
 const mockSetLoading = vi.fn();
-const mockSetSharedByMeItem = vi.fn();
-const mockUpdateSharedByMeItem = vi.fn();
+const mockApplyChanges = vi.fn();
 
 const createMockNode = (overrides = {}) =>
     ({
@@ -87,8 +86,7 @@ describe('useSharedByMeNodesLoader', () => {
         mockUseSharedByMeStore.getState = vi.fn().mockReturnValue({
             isLoading: false,
             setLoading: mockSetLoading,
-            setSharedByMeItem: mockSetSharedByMeItem,
-            updateSharedByMeItem: mockUpdateSharedByMeItem,
+            applyChanges: mockApplyChanges,
             cleanupStaleItems: vi.fn(),
             sortConfig: undefined,
             sortField: 'name',
@@ -106,8 +104,7 @@ describe('useSharedByMeNodesLoader', () => {
             mockUseSharedByMeStore.getState = vi.fn().mockReturnValue({
                 isLoading: true,
                 setLoading: mockSetLoading,
-                setSharedByMeItem: mockSetSharedByMeItem,
-                updateSharedByMeItem: mockUpdateSharedByMeItem,
+                applyChanges: mockApplyChanges,
                 cleanupStaleItems: vi.fn(),
                 sortConfig: undefined,
                 sortField: 'name',
@@ -176,8 +173,10 @@ describe('useSharedByMeNodesLoader', () => {
 
             await loadSharedByMeNodes(new AbortController().signal);
 
-            expect(mockSetSharedByMeItem).toHaveBeenCalledTimes(1);
-            expect(mockSetSharedByMeItem).toHaveBeenCalledWith(expect.objectContaining({ nodeUid: node.uid }));
+            expect(mockApplyChanges).toHaveBeenCalledTimes(1);
+            expect(mockApplyChanges).toHaveBeenCalledWith(
+                expect.arrayContaining([{ item: expect.objectContaining({ nodeUid: node.uid }) }])
+            );
             expect(mockHandleSdkErrorHandler).not.toHaveBeenCalled();
         });
     });
