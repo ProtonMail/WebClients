@@ -256,22 +256,23 @@ export const createTokenItem = createAsyncThunk<
     any,
     CreateTokenProps,
     EasySwitchThunkExtra & {
-        rejectValue: SubmitError;
+        rejectValue: (SubmitError & { httpStatus?: number }) | undefined;
         fulfillValue: ImportToken;
     }
 >('token/create', async (props, thunkApi) => {
     const { Source, errorNotification, Code, Provider, RedirectUri, Features, expectedEmailAddress, silent } = props;
 
     try {
-        const { Token }: { Token: ImportToken; DisplayName: string } = await thunkApi.extra.api(
-            createToken({
+        const { Token }: { Token: ImportToken; DisplayName: string } = await thunkApi.extra.api({
+            ...createToken({
                 Provider,
                 Code,
                 RedirectUri,
                 Source,
                 Features: Features ?? getEasySwitchFeaturesFromProducts([ImportType.MAIL]),
-            })
-        );
+            }),
+            silence: silent,
+        });
 
         const { Account } = Token;
 
@@ -292,6 +293,7 @@ export const createTokenItem = createAsyncThunk<
         if (errorNotification && !silent) {
             thunkApi.extra.notificationManager.createNotification(errorNotification);
         }
-        return thunkApi.rejectWithValue(error.data as SubmitError);
+        const data = error.data as SubmitError | undefined;
+        return thunkApi.rejectWithValue(data ? { ...data, httpStatus: error.status } : undefined);
     }
 });

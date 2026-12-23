@@ -2,6 +2,7 @@ import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-li
 import { type MockedFunction, vi } from 'vitest';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
+import { buildAddress } from '@proton/account/testing/buildAddress';
 import { useUser } from '@proton/account/user/hooks';
 import { MAX_SYNC_FREE_USER, MAX_SYNC_PAID_USER } from '@proton/byoe/src/constants';
 import ModalsProvider from '@proton/components/containers/modals/Provider';
@@ -43,7 +44,7 @@ vi.mock('../../telemetry/accountImportFlow', async (importOriginal) => ({
 vi.mock('../../hooks/useMarkBYOEInboxCleanupDue');
 const mockUseMarkBYOEInboxCleanupDue = useMarkBYOEInboxCleanupDue as MockedFunction<any>;
 
-const mockConnectBYOEAddress = vi.fn();
+const mockConnectBYOEAddress = vi.fn<ReturnType<typeof useConnectBYOEAddress>['connectBYOEAddress']>();
 const mockClaimBYOEAddress = vi.fn();
 const mockMarkInboxCleanupDue = vi.fn();
 const mockCreateNotification = vi.fn();
@@ -391,7 +392,10 @@ describe('ConnectGmailButton', () => {
         ['google', OAUTH_PROVIDER.GOOGLE],
         ['outlook', OAUTH_PROVIDER.OUTLOOK],
     ])('should report %s in the authentication telemetry', async (telemetryProvider, provider) => {
-        mockConnectBYOEAddress.mockResolvedValue({ status: 'failure', reason: { type: 'already-added' } });
+        mockConnectBYOEAddress.mockResolvedValue({
+            status: 'failure',
+            reason: { type: 'already-added', addressID: 'existing-address' },
+        });
         // Each new request object opens a modal: it has to be the same one on every render
         const request = { type: 'connect' } as const;
         const { result } = renderHook(() =>
@@ -444,7 +448,7 @@ describe('ConnectGmailButton', () => {
         it('should mark the cleanup and store the flow result on success', async () => {
             mockConnectBYOEAddress.mockResolvedValue({
                 status: 'success',
-                address: { Email: 'me@gmail.com' },
+                address: buildAddress({ Email: 'me@gmail.com' }),
                 importEmails: true,
             });
             await openSyncModal();
@@ -465,7 +469,7 @@ describe('ConnectGmailButton', () => {
         it('should not wait for the cleanup to be marked before showing the success modal', async () => {
             mockConnectBYOEAddress.mockResolvedValue({
                 status: 'success',
-                address: { Email: 'me@gmail.com' },
+                address: buildAddress({ Email: 'me@gmail.com' }),
                 importEmails: true,
             });
             mockMarkInboxCleanupDue.mockReturnValue(new Promise(() => {}));
@@ -487,7 +491,10 @@ describe('ConnectGmailButton', () => {
         });
 
         it('should notify when the address is already added', async () => {
-            mockConnectBYOEAddress.mockResolvedValue({ status: 'failure', reason: { type: 'already-added' } });
+            mockConnectBYOEAddress.mockResolvedValue({
+                status: 'failure',
+                reason: { type: 'already-added', addressID: 'existing-address' },
+            });
             await openSyncModal();
 
             await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));

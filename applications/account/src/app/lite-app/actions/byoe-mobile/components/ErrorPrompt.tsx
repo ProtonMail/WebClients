@@ -32,7 +32,7 @@ const getButton = (
 };
 
 export const ErrorPrompt = () => {
-    const { error, connectingEmail, dismissError, retry, claimAddress } = useBYOEMobile();
+    const { error, connectingEmail, dismissError, retry, claimAddress, confirmReconnect } = useBYOEMobile();
 
     // The email is only known once the code was exchanged. For a wrong account it would be the account that was
     // connected by mistake, not the one the user must pick, so the generic copy is used.
@@ -52,6 +52,11 @@ export const ErrorPrompt = () => {
                 dismissError();
                 if (error.type === 'claimable-address') {
                     void claimAddress(error);
+                }
+                break;
+            case 'reconnect':
+                if (error.type === 'previously-connected') {
+                    void confirmReconnect(error.addressID);
                 }
                 break;
             case 'close':

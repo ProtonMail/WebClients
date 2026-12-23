@@ -3,6 +3,7 @@ import { useApi } from '@proton/app-context/useApi';
 import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 import { findUserAddress, getIsBYOEAddress } from '@proton/shared/lib/helpers/address';
 import { getEmailParts } from '@proton/shared/lib/helpers/email';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
@@ -231,7 +232,7 @@ export const useConnectBYOEAddress = ({
         const existingAddress = findUserAddress(token.Account, addresses);
         if (existingAddress && getIsBYOEAddress(existingAddress)) {
             trackAccountImportBYOEError({ errorStep: 'address_already_connected', provider: telemetryProvider });
-            return fail({ type: 'already-added' });
+            return fail({ type: 'already-added', addressID: existingAddress.ID });
         }
 
         // The backend also tells us here if the address belongs to another account
@@ -333,6 +334,15 @@ export const useConnectBYOEAddress = ({
                 errorStep: isWrongAccount ? 'wrong_account' : 'authentication',
                 provider: telemetryProvider,
             });
+            // In Slim-API, only ValidationFeatureService's domain check returns 422/NOT_ALLOWED for Google BYOE
+            // token creation. Other providers use that pair for different checks, and the message is localized.
+            if (
+                provider === OAUTH_PROVIDER.GOOGLE &&
+                response.payload?.httpStatus === HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY &&
+                response.payload.Code === API_CUSTOM_ERROR_CODES.NOT_ALLOWED
+            ) {
+                return fail({ type: 'unsupported-account' });
+            }
             return fail({ type: isWrongAccount ? 'wrong-account' : 'token-failed' });
         }
 

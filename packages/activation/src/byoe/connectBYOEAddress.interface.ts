@@ -4,12 +4,14 @@ import type { TIME_PERIOD } from '../interface';
 
 export type ConnectBYOEAddressFailure =
     | { type: 'no-access' }
-    | { type: 'already-added' }
+    | { type: 'already-added'; addressID: string }
     | { type: 'create-failed'; message?: string }
     | { type: 'convert-failed'; message?: string }
     | { type: 'linked-to-another-account' }
     | { type: 'wrong-account' }
     | { type: 'token-failed' }
+    /** The Google account is not a gmail.com address, e.g. a Google Workspace account: only gmail.com accounts can be connected. */
+    | { type: 'unsupported-account' }
     | { type: 'claimable-address'; email: string; importEmails: boolean; importPeriod?: TIME_PERIOD }
     | { type: 'unknown'; message?: string };
 

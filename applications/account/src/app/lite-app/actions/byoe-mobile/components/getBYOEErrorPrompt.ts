@@ -1,7 +1,8 @@
 import { c } from 'ttag';
 
-import type { ConnectBYOEAddressFailure } from '@proton/activation/src/byoe/connectBYOEAddress.interface';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
+
+import type { BYOEMobileConnectionError } from '../context/interface';
 
 /** Opens a knowledge base article. Only the path is stored, the URL is resolved when the link is opened. */
 interface KBLink {
@@ -10,7 +11,7 @@ interface KBLink {
 }
 
 /** Actions handled by the screen. */
-export type ErrorPromptAction = { type: 'retry' } | { type: 'close' } | { type: 'claim' };
+export type ErrorPromptAction = { type: 'retry' } | { type: 'close' } | { type: 'claim' } | { type: 'reconnect' };
 
 /** What a button does: either an action handled by the screen, or a link rendered by the prompt itself. */
 export type ErrorPromptButtonAction = ErrorPromptAction | KBLink;
@@ -24,7 +25,7 @@ export interface ErrorPromptConfig {
     kbLink?: { label: string; path: string };
 }
 
-const GENERIC_FAILURES = new Set<ConnectBYOEAddressFailure['type']>([
+const GENERIC_FAILURES = new Set<BYOEMobileConnectionError['type']>([
     'no-access',
     'create-failed',
     'convert-failed',
@@ -38,7 +39,7 @@ const GMAIL_CONNECTION_GUIDE: KBLink = {
 
 /** Returns the content of the prompt to show for a failure, or null when nothing should be shown. */
 export const getBYOEErrorPrompt = (
-    reason: ConnectBYOEAddressFailure,
+    reason: BYOEMobileConnectionError,
     emailAddress?: string
 ): ErrorPromptConfig | null => {
     if (GENERIC_FAILURES.has(reason.type)) {
@@ -98,6 +99,25 @@ export const getBYOEErrorPrompt = (
             title: c('Title').t`Allow access to connect your Gmail`,
             body,
             primary: { label: c('Action').t`Try again`, action: { type: 'retry' } },
+            secondary: { label: c('Action').t`Cancel`, action: { type: 'close' } },
+        };
+    }
+
+    if (reason.type === 'unsupported-account') {
+        return {
+            title: c('Title').t`Google Workspace isn't supported`,
+            body: c('Info')
+                .t`This Gmail is a Google Workspace account. You can only connect a personal Gmail address at the moment.`,
+            primary: { label: c('Action').t`Done`, action: { type: 'close' } },
+        };
+    }
+
+    if (reason.type === 'previously-connected') {
+        return {
+            title: c('Title').t`Reconnect this Gmail?`,
+            body: c('Info')
+                .t`This Gmail is on your ${BRAND_NAME} account but isn't connected anymore. Reconnect it to keep getting your Gmail emails in ${BRAND_NAME} Mail.`,
+            primary: { label: c('Action').t`Reconnect`, action: { type: 'reconnect' } },
             secondary: { label: c('Action').t`Cancel`, action: { type: 'close' } },
         };
     }
