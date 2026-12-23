@@ -5,7 +5,7 @@ import { renderHook } from '@testing-library/react';
 import { createMemoryHistory } from 'history';
 import type { Mock } from 'vitest';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import ConfigProvider from '@proton/components/containers/config/Provider';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
@@ -23,12 +23,10 @@ import { useTryDuo2026Discount } from './useTryDuo2026Discount';
 vi.mock('@proton/account/user/hooks');
 const mockUseUser = useUser as Mock;
 
-vi.mock('@proton/account/subscription/hooks');
-vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: () => [[], false] }));
+vi.mock('@proton/account/allSubscriptions/hooks');
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
     useEntitlementCatalogWhen: () => ({ entitlementCatalog: undefined, isLoading: false }),
 }));
-const mockUseSubscription = useSubscription as Mock;
 
 vi.mock('@proton/payments-hooks/client-extensions/useAutomaticCurrency', () => ({
     __esModule: true,
@@ -102,7 +100,7 @@ describe('unlimitedToDuoDiscounted useOffer', () => {
             { canPay: true, isDelinquent: false, isPaid: true, isFree: false } as UserModel,
             false,
         ]);
-        mockUseSubscription.mockReturnValue([eligibleSubscription, false]);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[eligibleSubscription], false]);
         mockUseAutomaticCurrency.mockReturnValue(['EUR', false]);
         mockUseFlag.mockReturnValue(true);
         mockUseOfferFlags.mockReturnValue({ isHidden: false, loading: false });

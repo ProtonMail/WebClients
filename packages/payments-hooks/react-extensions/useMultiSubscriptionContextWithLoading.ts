@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { isEntitlementCatalogNeededFor } from '@proton/account/entitlementCatalog/helpers';
 import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/interface';
 import {
@@ -17,23 +17,26 @@ export const useMultiSubscriptionContextWithLoading = (
     entitlementCatalog?: EntitlementCatalog
 ): [MultiSubscriptionContext, boolean] => {
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
-    const [storeSubscription, loadingSubscription] = useSubscription();
-    const accountSubscription = subscription ?? storeSubscription;
+    const [storeSubscriptions, loadingSubscriptions] = useAllSubscriptions();
+    const subscriptions = useMemo(
+        () => (subscription === undefined ? storeSubscriptions : toSubscriptionList(subscription)),
+        [subscription, storeSubscriptions]
+    );
     const { entitlementCatalog: storeEntitlementCatalog, isLoading: loadingCatalog } = useEntitlementCatalogWhen(
-        entitlementCatalog === undefined && isEntitlementCatalogNeededFor(toSubscriptionList(accountSubscription))
+        entitlementCatalog === undefined && isEntitlementCatalogNeededFor(subscriptions)
     );
     const accountEntitlementCatalog =
-        accountSubscription === undefined ? undefined : (entitlementCatalog ?? storeEntitlementCatalog);
+        subscriptions === undefined ? undefined : (entitlementCatalog ?? storeEntitlementCatalog);
 
     const context = useMemo(
         () =>
             createMultiSubscriptionContext({
                 lumoMultiSubscriptions,
-                subscription: accountSubscription,
+                subscriptions: subscriptions ?? [],
                 entitlementCatalog: accountEntitlementCatalog,
             }),
-        [lumoMultiSubscriptions, accountSubscription, accountEntitlementCatalog]
+        [lumoMultiSubscriptions, subscriptions, accountEntitlementCatalog]
     );
 
-    return [context, (subscription === undefined && loadingSubscription) || loadingCatalog];
+    return [context, (subscription === undefined && loadingSubscriptions) || loadingCatalog];
 };
