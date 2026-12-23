@@ -1,7 +1,10 @@
 import { fireEvent, screen } from '@testing-library/react';
 
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
+import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
+import type { PendingUpload } from '../../../../attachments/uploadTypes';
 import { composerTestMessageHost } from '../../../../test-helpers/messageHost';
 import { composerTestRender } from '../../../../test-helpers/render';
 import ComposerActions from './ComposerActions';
@@ -39,8 +42,22 @@ const offerDrivePicker = () => {
     vi.spyOn(composerTestMessageHost, 'useDriveFilePicker').mockReturnValue({ openDriveFilePicker });
 };
 
-const setup = async ({ opening = false, isPlainText = false }: { opening?: boolean; isPlainText?: boolean } = {}) => {
-    await composerTestRender(
+interface SetupOptions {
+    opening?: boolean;
+    isPlainText?: boolean;
+    message?: MessageState;
+    pendingUploads?: PendingUpload[];
+    onAddAttachments?: (files: File[]) => void;
+}
+
+const renderActions = ({
+    opening = false,
+    isPlainText = false,
+    message = { localID: 'local-id', data: {} } as MessageState,
+    pendingUploads = [],
+    onAddAttachments = vi.fn(),
+}: SetupOptions = {}) => {
+    return (
         <ComposerActions
             composerID="composer-id"
             addressesBlurRef={{ current: vi.fn() }}
@@ -49,8 +66,9 @@ const setup = async ({ opening = false, isPlainText = false }: { opening?: boole
             editorActionsRef={{ current: undefined }}
             editorMetadata={{ isPlainText } as any}
             loadingScheduleCount={false}
-            message={{ localID: 'local-id', data: {} } as any}
-            onAddAttachments={vi.fn()}
+            message={message}
+            pendingUploads={pendingUploads}
+            onAddAttachments={onAddAttachments}
             onChange={vi.fn()}
             onSwitchToPlainText={vi.fn()}
             onChangeFlag={vi.fn()}
@@ -71,6 +89,10 @@ const setup = async ({ opening = false, isPlainText = false }: { opening?: boole
             displayToolbar={false}
         />
     );
+};
+
+const setup = async (options: SetupOptions = {}) => {
+    return composerTestRender(renderActions(options));
 };
 
 const getDriveButton = () => screen.getByRole('button', { name: 'Attach from Proton Drive' });
@@ -136,5 +158,50 @@ describe('ComposerActions Drive button', () => {
         fireEvent.click(getDriveButton());
 
         expect(openDriveFilePicker).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('ComposerActions Drive picker hook', () => {
+    const messageWithAttachments = (sizes: number[]) => {
+        const Attachments = sizes.map((Size) => ({ Size }) as Attachment);
+        return { localID: 'local-id', data: { Attachments } } as MessageState;
+    };
+
+    const pendingUploadOfBytes = (bytes: number) => {
+        return { file: new File(['x'.repeat(bytes)], 'uploading.txt') } as PendingUpload;
+    };
+
+    const lastComposerPassedToHook = () => {
+        return vi.mocked(composerTestMessageHost.useDriveFilePicker).mock.lastCall![0];
+    };
+
+    beforeEach(() => {
+        mockViewport(false);
+        offerDrivePicker();
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.clearAllMocks();
+    });
+
+    it("gets the usage of the attachments plus pending uploads, read when it's called", async () => {
+        const message = messageWithAttachments([10, 20]);
+        const { rerender } = await setup({ message });
+        const { getAttachmentsUsage } = lastComposerPassedToHook();
+
+        await rerender(renderActions({ message, pendingUploads: [pendingUploadOfBytes(5)] }));
+
+        expect(getAttachmentsUsage()).toEqual({ count: 3, bytes: 35 });
+    });
+
+    it('adds files through onAddAttachments', async () => {
+        const onAddAttachments = vi.fn();
+        await setup({ onAddAttachments });
+        const files = [new File(['a'], 'a.txt')];
+
+        lastComposerPassedToHook().addAttachments(files);
+
+        expect(onAddAttachments).toHaveBeenCalledWith(files);
     });
 });
