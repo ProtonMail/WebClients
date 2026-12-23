@@ -94,10 +94,10 @@ const isExpandedPopup = async (): Promise<boolean> => {
 export const createPopupController = (): PopupController => {
     const state = { expanded: false };
 
-    const expand = (subpath?: string) => {
+    const expand = (pathname?: string) => {
         browser.tabs
             .create({
-                url: browser.runtime.getURL(`popup.html#${subpath ?? ''}`),
+                url: browser.runtime.getURL(`popup.html#${pathname ?? ''}`),
             })
             .catch(noop);
     };

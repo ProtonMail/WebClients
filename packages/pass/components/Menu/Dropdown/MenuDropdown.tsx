@@ -95,7 +95,7 @@ export const MenuDropdown: FC<Props> = ({ onLock, onLogout, interactive }) => {
     const handleLock = useUserInitiatedLock(onLock);
 
     const handleMonitor = async () => {
-        if (EXTENSION_BUILD && popup?.expanded !== true) return popup?.expand?.('monitor');
+        if (EXTENSION_BUILD && popup?.expanded !== true) return popup?.expand?.(getLocalPath('monitor'));
         return navigate(getLocalPath('monitor'));
     };
 
