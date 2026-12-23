@@ -110,6 +110,32 @@ ruleTester.run('restricted-imports: case sensitive patterns', rule, {
     ],
 });
 
+const legacyAlertImport = `import Alert from '@proton/components/components/alert/Alert';`;
+const alertRollout = [{ rollout: ['deprecated-alert'] }];
+
+ruleTester.run('restricted-imports: deprecated Alert rollout', rule, {
+    valid: [
+        { code: legacyAlertImport, filename: appFile },
+        { code: `import { Banner } from '@proton/atoms/Banner/Banner';`, filename: appFile, options: alertRollout },
+    ],
+    invalid: [
+        {
+            code: legacyAlertImport,
+            filename: appFile,
+            options: alertRollout,
+            errors: [
+                {
+                    messageId: 'path',
+                    data: {
+                        importSource: '@proton/components/components/alert/Alert',
+                        customMessage: ' Use Banner from @proton/atoms/Banner/Banner instead.',
+                    },
+                },
+            ],
+        },
+    ],
+});
+
 ruleTester.run('restricted-imports: base restrictions', rule, {
     valid: [
         { code: `import { Button } from '@proton/atoms/Button/Button';`, filename: appFile },
