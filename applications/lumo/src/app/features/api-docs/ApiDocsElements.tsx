@@ -93,7 +93,9 @@ export const ApiDocsParamTable = ({ title, rows }: { title: string; rows: ApiDoc
                         </span>
                     )}
                 </div>
-                <p className="flex-1 m-0 min-w-0 lumo-body-small lumo-color-glyph">{row.description}</p>
+                <p className="api-docs-param__description m-0 min-w-0 lumo-body-small lumo-color-glyph">
+                    {row.description}
+                </p>
             </div>
         ))}
     </div>
