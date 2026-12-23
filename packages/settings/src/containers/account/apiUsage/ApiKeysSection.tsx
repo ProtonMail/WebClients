@@ -6,6 +6,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import Table from '@proton/components/components/table/Table';
@@ -97,9 +98,9 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
                                     '',
                                 ]}
                                 cells={[
-                                    <span className="text-semibold text-ellipsis" title={token.Name}>
-                                        {token.Name}
-                                    </span>,
+                                    <Tooltip title={token.Name}>
+                                        <span className="block text-semibold text-ellipsis">{token.Name}</span>
+                                    </Tooltip>,
                                     <StatusBadge status={badge.status} text={badge.getText()} />,
                                     formatDate(token.CreateTime),
                                     getExpiryLabel(token.ExpireTime),
