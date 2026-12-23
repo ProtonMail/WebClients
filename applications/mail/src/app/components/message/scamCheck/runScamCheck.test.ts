@@ -49,12 +49,9 @@ const INPUT: ScamCheckInput = {
     dmarcFailed: false,
     autoFlaggedPhishing: false,
     suspicious: false,
-    senderInContacts: false,
-    senderNameMatchesOtherContact: false,
     links: [],
     attachments: [],
     body: 'Your invoice is attached.',
-    concealedTextRemoved: false,
 };
 
 const REPLY = JSON.stringify({

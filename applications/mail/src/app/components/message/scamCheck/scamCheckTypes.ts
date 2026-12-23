@@ -37,12 +37,9 @@ export interface ScamCheckInput {
     dmarcFailed: boolean;
     autoFlaggedPhishing: boolean;
     suspicious: boolean;
-    senderInContacts: boolean;
-    senderNameMatchesOtherContact: boolean;
     links: VisibleLink[];
     attachments: ScamCheckAttachment[];
     body: string;
-    concealedTextRemoved: boolean;
 }
 
 export interface ScamCheckReason {

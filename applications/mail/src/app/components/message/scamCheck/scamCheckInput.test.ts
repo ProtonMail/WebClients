@@ -1,7 +1,6 @@
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { MIME_TYPES } from '@proton/shared/lib/constants';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
-import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MESSAGE_FLAGS } from '@proton/shared/lib/mail/constants';
 
@@ -44,24 +43,10 @@ const buildMessage = ({
     };
 };
 
-const contact = (Name: string, Email: string, ContactID = `card-${Email}`): ContactEmail => {
-    return {
-        ID: `contact-${Email}`,
-        Email,
-        Name,
-        Type: [],
-        Defaults: 0,
-        Order: 0,
-        ContactID,
-        LabelIDs: [],
-        LastUsedTime: 0,
-    };
-};
-
 const VISIBLE: VisibleText = { text: 'Your invoice is attached.', concealedTextRemoved: false, links: [] };
 
-const build = (message: MessageState, contacts: ContactEmail[] = [], visible: VisibleText = VISIBLE) => {
-    return buildScamCheckInput(message, contacts, visible);
+const build = (message: MessageState, visible: VisibleText = VISIBLE) => {
+    return buildScamCheckInput(message, visible);
 };
 
 describe('buildScamCheckInput', () => {
@@ -92,6 +77,56 @@ describe('buildScamCheckInput', () => {
 
             expect(build(buildMessage({ replyTos })).differingReplyTos).toEqual(['payments@acme-billing.example']);
         });
+
+        describe('SimpleLogin reverse alias', () => {
+            const NETFLIX = { Name: 'Netflix', Address: 'info@members.netflix.com' };
+            const LOOKALIKE_ALIAS = 'billing_at_netflix-help_example_qmrtzvbk@simplelogin.co';
+
+            it.each([
+                [
+                    { Name: 'Smart Pension', Address: 'no-reply@smartpension.co.uk' },
+                    {
+                        Name: 'Smart Pension - no-reply at smartpension.co.uk',
+                        Address: 'no-reply_at_smartpension_co_uk_obzjxwfpn@simplelogin.co',
+                    },
+                ],
+                [NETFLIX, { Name: '', Address: 'info_at_members_netflix_com_kabyxcxr@simplelogin.co' }],
+            ])('lists none when the alias encodes the sender %o', (sender, replyTo) => {
+                expect(build(buildMessage({ sender, replyTos: [replyTo] })).differingReplyTos).toEqual([]);
+            });
+
+            it('lists the address another alias encodes, read from its display name', () => {
+                const replyTos = [
+                    { Name: 'Netflix Billing - billing at netflix-help.example', Address: LOOKALIKE_ALIAS },
+                ];
+
+                expect(build(buildMessage({ sender: NETFLIX, replyTos })).differingReplyTos).toEqual([
+                    'billing@netflix-help.example',
+                ]);
+            });
+
+            it('lists the raw alias when its display name names an address the alias does not encode', () => {
+                const replyTos = [{ Name: 'Netflix - info at members.netflix.com', Address: LOOKALIKE_ALIAS }];
+
+                expect(build(buildMessage({ sender: NETFLIX, replyTos })).differingReplyTos).toEqual([LOOKALIKE_ALIAS]);
+            });
+
+            it('lists the raw alias when nothing decodes it', () => {
+                const replyTos = [{ Name: 'Support', Address: 'xkqpzvbw@simplelogin.co' }];
+
+                expect(build(buildMessage({ sender: NETFLIX, replyTos })).differingReplyTos).toEqual([
+                    'xkqpzvbw@simplelogin.co',
+                ]);
+            });
+
+            it("lists an alias that only starts with the sender's encoding", () => {
+                const alias = 'info_at_members_netflix_com_evil_example_kabyxcxr@simplelogin.co';
+
+                expect(
+                    build(buildMessage({ sender: NETFLIX, replyTos: [{ Name: '', Address: alias }] })).differingReplyTos
+                ).toEqual([alias]);
+            });
+        });
     });
 
     describe("Proton's flags", () => {
@@ -119,52 +154,6 @@ describe('buildScamCheckInput', () => {
         });
     });
 
-    describe('contacts', () => {
-        it('reports an unknown sender with no name clash', () => {
-            const input = build(buildMessage(), [contact('Sam Lee', 'sam@friends.example')]);
-
-            expect(input.senderInContacts).toBe(false);
-            expect(input.senderNameMatchesOtherContact).toBe(false);
-        });
-
-        it('reports a sender found in the contacts, compared without case', () => {
-            const input = build(buildMessage(), [contact('Acme Billing', 'BILLING@acme.example')]);
-
-            expect(input.senderInContacts).toBe(true);
-            expect(input.senderNameMatchesOtherContact).toBe(false);
-        });
-
-        it('reports a contact who has the display name at another address', () => {
-            const sender = { Name: '  sam LEE ', Address: 'sam.lee@freemail.example' };
-
-            const input = build(buildMessage({ sender, replyTos: [] }), [contact('Sam Lee', 'sam@friends.example')]);
-
-            expect(input.senderInContacts).toBe(false);
-            expect(input.senderNameMatchesOtherContact).toBe(true);
-        });
-
-        it("reports no clash when the sender is another of the same contact's addresses", () => {
-            const sender = { Name: 'Alice Martin', Address: 'alice@home.example' };
-            const contacts = [
-                contact('Alice Martin', 'alice@work.example', 'card-alice'),
-                contact('Alice Martin', 'alice@home.example', 'card-alice'),
-            ];
-
-            const input = build(buildMessage({ sender, replyTos: [] }), contacts);
-
-            expect(input.senderInContacts).toBe(true);
-            expect(input.senderNameMatchesOtherContact).toBe(false);
-        });
-
-        it('reports no clash for a sender with no display name', () => {
-            const sender = { Name: '', Address: 'noreply@acme.example' };
-
-            const input = build(buildMessage({ sender, replyTos: [] }), [contact('', 'other@acme.example')]);
-
-            expect(input.senderNameMatchesOtherContact).toBe(false);
-        });
-    });
-
     describe('links', () => {
         it('lists each visible link once', () => {
             const links = [
@@ -173,7 +162,7 @@ describe('buildScamCheckInput', () => {
                 { text: 'Sign in to Acme', href: 'https://acme.example/help' },
             ];
 
-            expect(build(buildMessage(), [], { ...VISIBLE, links }).links).toEqual([
+            expect(build(buildMessage(), { ...VISIBLE, links }).links).toEqual([
                 { text: 'Sign in to Acme', href: 'https://acme-login.example/verify' },
                 { text: 'Sign in to Acme', href: 'https://acme.example/help' },
             ]);
@@ -184,7 +173,7 @@ describe('buildScamCheckInput', () => {
                 return { text: `link ${index}`, href: `https://acme.example/${index}` };
             });
 
-            const { links } = build(buildMessage(), [], { ...VISIBLE, links: visibleLinks });
+            const { links } = build(buildMessage(), { ...VISIBLE, links: visibleLinks });
 
             expect(links).toHaveLength(MAX_SCAM_CHECK_LINKS);
             expect(links.at(-1)).toEqual({
@@ -197,7 +186,7 @@ describe('buildScamCheckInput', () => {
             const text = 'a'.repeat(MAX_SCAM_CHECK_LINK_TEXT_CHARS + 10);
             const href = `https://acme-login.example/${'b'.repeat(MAX_SCAM_CHECK_LINK_HREF_CHARS)}`;
 
-            const { links } = build(buildMessage(), [], { ...VISIBLE, links: [{ text, href }] });
+            const { links } = build(buildMessage(), { ...VISIBLE, links: [{ text, href }] });
 
             expect(links).toEqual([
                 {
@@ -220,16 +209,10 @@ describe('buildScamCheckInput', () => {
         ]);
     });
 
-    it('passes on whether concealed text was removed', () => {
-        const input = build(buildMessage(), [], { ...VISIBLE, concealedTextRemoved: true });
-
-        expect(input.concealedTextRemoved).toBe(true);
-    });
-
     it(`truncates a body longer than ${MAX_BODY_CHARS} characters`, () => {
         const text = 'a'.repeat(MAX_BODY_CHARS + 10);
 
-        const { body } = build(buildMessage(), [], { ...VISIBLE, text });
+        const { body } = build(buildMessage(), { ...VISIBLE, text });
 
         expect(body).toBe(truncateBody(text));
     });
