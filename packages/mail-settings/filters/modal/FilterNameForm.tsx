@@ -3,8 +3,8 @@ import type { KeyboardEvent } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Field } from '@proton/atoms/Field/Field';
 import { Input } from '@proton/atoms/Input/Input';
-import Field from '@proton/components/components/container/Field';
 import clsx from '@proton/utils/clsx';
 
 import type { AdvancedSimpleFilterModalModel, SimpleFilterModalModel } from '../interfaces';

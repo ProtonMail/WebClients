@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { Field } from '@proton/atoms/Field/Field';
 import { Row } from '@proton/atoms/Row/Row';
-import Field from '@proton/components/components/container/Field';
 import Label from '@proton/components/components/label/Label';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';

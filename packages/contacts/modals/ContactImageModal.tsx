@@ -6,9 +6,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Field } from '@proton/atoms/Field/Field';
 import { Input } from '@proton/atoms/Input/Input';
 import { Row } from '@proton/atoms/Row/Row';
-import Field from '@proton/components/components/container/Field';
 import Form from '@proton/components/components/form/Form';
 import FileInput from '@proton/components/components/input/FileInput';
 import Label from '@proton/components/components/label/Label';

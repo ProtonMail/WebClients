@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Field } from '@proton/atoms/Field/Field';
 import { Row } from '@proton/atoms/Row/Row';
-import Field from '@proton/components/components/container/Field';
 import Label from '@proton/components/components/label/Label';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';

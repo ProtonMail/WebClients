@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Field } from '@proton/atoms/Field/Field';
 import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { Currency, PaymentStatus, PlainPaymentMethodType } from '@proton/payments/core/interface';
 
-import Field from '../../components/container/Field';
 import Label from '../../components/label/Label';
 import PaymentSelector from './PaymentSelector';
 
