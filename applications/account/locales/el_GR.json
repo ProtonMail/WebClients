@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Add admin role": [
+        "Προσθήκη ρόλου διαχειριστή"
+      ],
+      "Apply code": [
+        "Εφαρμογή κωδικού"
+      ],
+      "Change billing address": [
+        "Αλλαγή διεύθυνσης χρέωσης"
+      ],
+      "Change billing period": [
+        "Αλλαγή περιόδου χρέωσης"
+      ],
+      "Change currency": [
+        "Αλλαγή νομίσματος"
+      ],
+      "Change payment method": [
+        "Αλλαγή τρόπου πληρωμής"
+      ],
+      "Remove code": [
+        "Κατάργηση κωδικού"
       ]
     },
     "action": {
@@ -9084,6 +9105,15 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "Role name already taken": [
+        "Το όνομα ρόλου χρησιμοποιείται ήδη"
+      ],
+      "This role no longer exists": [
+        "Ο ρόλος αυτός δεν υπάρχει πια"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Χρησιμοποιήστε μόνο γράμματα, ψηφία και μεμονωμένα κενά μεταξύ των λέξεων"
       ]
     },
     "error": {
@@ -10401,6 +10431,9 @@
       ],
       "Roles and permissions": [
         "Ρόλοι και δικαιώματα"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Οι υπάρχοντες ρόλοι ομάδας παραμένουν ενεργοί μέχρι να καταργηθούν. Αναβαθμίστε το σχέδιό σας για να αντιστοιχίσετε νέους ρόλους σε ομάδες."
       ]
     },
     "Header": {
@@ -15864,6 +15897,18 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "Enter the role name and description.": [
+        "Εισάγετε το όνομα και την περιγραφή του ρόλου."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Εάν έχετε ήδη στείλει μία πληρωμή, ακυρώστε και περιμένετε εδώ μέχρι να επιβεβαιωθεί."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Αυτό δημιουργεί μία νέα διεύθυνση και ποσό Bitcoin. Στείλτε Bitcoin μόνο στη νέα διεύθυνση."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Ελέγχουμε μόνο την πληρωμή σας με Bitcoin ενώ έχετε επιλεγμένο το Bitcoin. Αν επιστρέψετε στο Bitcoin αργότερα, η διεύθυνση παραμένει ίδια."
       ]
     },
     "info": {
@@ -18403,6 +18448,12 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Role description": [
+        "Περιγραφή ρόλου"
+      ],
+      "Role name": [
+        "Όνομα ρόλου"
       ]
     },
     "label": {
@@ -23029,6 +23080,9 @@
       ],
       "Vault ownership": [
         "Ιδιοκτησία κρύπτης"
+      ],
+      "Organization filters": [
+        "Φίλτρα οργανισμού"
       ]
     },
     "Permission action": {
@@ -23072,6 +23126,69 @@
       ],
       "Sync users from your identity provider automatically": [
         "Συγχρονίστε αυτόματα τους χρήστες από τον πάροχο ταυτότητάς σας"
+      ],
+      "Add and verify domains, set a catch-all address": [
+        "Προσθέστε και επαληθεύστε τομείς, ορίστε μια διεύθυνση catch-all"
+      ],
+      "Choose which apps and features can be used": [
+        "Επιλέξτε ποιες εφαρμογές και δυνατότητες μπορούν να χρησιμοποιηθούν"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Ελέγξτε για πόσο χρονικό διάστημα διατηρούνται τα μηνύματα ηλεκτρονικού ταχυδρομείου του οργανισμού σας"
+      ],
+      "Create, edit and assign admin roles": [
+        "Δημιουργήστε, επεξεργαστείτε και αναθέστε ρόλους διαχειριστή"
+      ],
+      "Manage groups of your organization": [
+        "Διαχειριστείτε ομάδες του οργανισμού σας"
+      ],
+      "Manage service accounts and their access": [
+        "Διαχειριστείτε τους λογαριασμούς υπηρεσίας και την πρόσβασή τους"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Διαχείριση τοποθεσιών όπου η αυτόματη συμπλήρωση του ${ PASS_SHORT_APP_NAME } είναι σε παύση"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Διαχείριση ανεπιθύμητων μηνυμάτων, λιστών αποκλεισμού και αποδοχής για όλα τα μέλη"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Διαχειριστείτε το κλειδί που προστατεύει τα δεδομένα του οργανισμού σας"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Διαχειριστείτε το ποιος κατέχει τις κρύπτες του οργανισμού σας"
+      ],
+      "See and remove the devices users sign in with": [
+        "Δείτε και καταργήστε τις συσκευές με τις οποίες συνδέονται οι χρήστες"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Δείτε τις συνδέσεις και τις αλλαγές στις πύλες ${ VPN_SHORT_APP_NAME } σας"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Δείτε πώς η ομάδα σας χρησιμοποιεί το ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Δείτε ποιος συνδέθηκε στους λογαριασμούς σας και πότε"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Ορίστε κανόνες κωδικών πρόσβασης και απαιτήσεις ταυτοποίησης δύο παραγόντων"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Ορίστε κανόνες για τη δημιουργία, το κλείδωμα και την κοινή χρήση κρυπτών"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Ορίστε τους κανόνες για τους κωδικούς πρόσβασης που δημιουργούν τα μέλη"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Ρυθμίστε πύλες ${ VPN_SHORT_APP_NAME }, προσθέστε διακομιστές και αντιστοιχίστε χρήστες"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Ρυθμίστε την ενιαία σύνδεση με τον πάροχο ταυτότητάς σας"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Ορίστε το όνομα, το λογότυπο και την επωνυμία του οργανισμού σας"
+      ],
+      "Update the encryption keys of users": [
+        "Ενημερώστε τα κλειδιά κρυπτογράφησης των χρηστών"
       ]
     },
     "Permission section": {
@@ -27666,6 +27783,9 @@
       ],
       "Your address has been activated": [
         "Η διεύθυνσή σας έχει ενεργοποιηθεί"
+      ],
+      "Role updated": [
+        "Ο ρόλος ενημερώθηκε"
       ]
     },
     "Success message": {
@@ -30372,6 +30492,36 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Apply code?": [
+        "Εφαρμογή κωδικού;"
+      ],
+      "Change billing address?": [
+        "Αλλαγή διεύθυνσης χρέωσης;"
+      ],
+      "Change billing period?": [
+        "Αλλαγή περιόδου χρέωσης;"
+      ],
+      "Change currency?": [
+        "Αλλαγή νομίσματος;"
+      ],
+      "Change payment method?": [
+        "Αλλαγή τρόπου πληρωμής;"
+      ],
+      "Change plan?": [
+        "Αλλαγή προγράμματος;"
+      ],
+      "Create admin role": [
+        "Δημιουργία ρόλου διαχειριστή"
+      ],
+      "Edit admin role": [
+        "Επεξεργασία ρόλου διαχειριστή"
+      ],
+      "Remove code?": [
+        "Κατάργηση κωδικού;"
+      ],
+      "Role details": [
+        "Λεπτομέρειες ρόλου"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31398,6 +31548,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Θα μπορείτε να αναθέσετε ρόλους μόλις ο χρήστης αποδεχτεί την πρόσκληση."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Οι υπάρχοντες ρόλοι παραμένουν ενεργοί μέχρι να αφαιρεθούν. Το πρόγραμμά σας, σας επιτρέπει να εκχωρήσετε μόνο τον ρόλο του Διαχειριστή Οργανισμού."
       ]
     },
     "Users table: badge": {

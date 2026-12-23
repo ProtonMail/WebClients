@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Add admin role": [
+        "Yönetici rolü ekle"
+      ],
+      "Apply code": [
+        "Kodu uygula"
+      ],
+      "Change billing address": [
+        "Fatura adresini değiştir"
+      ],
+      "Change billing period": [
+        "Fatura dönemini değiştir"
+      ],
+      "Change currency": [
+        "Para birimini değiştir"
+      ],
+      "Change payment method": [
+        "Ödeme yöntemini değiştir"
+      ],
+      "Remove code": [
+        "Kodu kaldır"
       ]
     },
     "action": {
@@ -4260,6 +4281,9 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
       ]
     },
     "collider_2025: Feature": {
@@ -4386,6 +4410,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "Kuruluşunuz API anahtarı oluşturmayı kapattı. Yöneticinizle iletişime geçin."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ]
     },
     "collider_2025: Label": {
@@ -9084,6 +9111,15 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "Role name already taken": [
+        "Bu rol adı zaten alınmış"
+      ],
+      "This role no longer exists": [
+        "Bu rol artık mevcut değil"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Kelimeler arasında yalnızca harfleri, rakamları ve tek boşlukları kullanın"
       ]
     },
     "error": {
@@ -10401,6 +10437,9 @@
       ],
       "Roles and permissions": [
         "Roller ve izinler"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Mevcut grup rolleri kaldırılana kadar aktif kalır. Gruplara yeni roller atamak için tarifenizi yükseltin."
       ]
     },
     "Header": {
@@ -15864,6 +15903,30 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (üçüncü taraf uygulama)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
+      "Enter the role name and description.": [
+        "Rol adını ve açıklamasını yazın."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Ödemeyi zaten yaptıysanız işlemi iptal edin ve onaylanana kadar burada bekleyin."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Bu işlem yeni bir Bitcoin adresi ve tutarı oluşturur. Bitcoin’i yalnızca bu yeni adrese gönderin."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Bitcoin seçili olduğu sürece yalnızca Bitcoin ödemenizi kontrol ediyoruz. Daha sonra tekrar Bitcoin’e dönerseniz adres aynı kalır."
       ]
     },
     "info": {
@@ -18403,6 +18466,15 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
+      ],
+      "Role description": [
+        "Rol açıklaması"
+      ],
+      "Role name": [
+        "Rol adı"
       ]
     },
     "label": {
@@ -19344,6 +19416,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ]
     },
     "Meet_launch": {
@@ -27732,6 +27807,9 @@
       ],
       "Your address has been activated": [
         "Adresiniz kullanıma alındı"
+      ],
+      "Role updated": [
+        "Rol güncellendi"
       ]
     },
     "Success message": {
@@ -30438,6 +30516,36 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Apply code?": [
+        "Kod uygulansın mı?"
+      ],
+      "Change billing address?": [
+        "Fatura adresi değiştirilsin mi?"
+      ],
+      "Change billing period?": [
+        "Fatura dönemi değiştirilsin mi?"
+      ],
+      "Change currency?": [
+        "Para birimi değiştirilsin mi?"
+      ],
+      "Change payment method?": [
+        "Ödeme yöntemi değiştirilsin mi?"
+      ],
+      "Change plan?": [
+        "Tarife değiştirilsin mi?"
+      ],
+      "Create admin role": [
+        "Yönetici rolü oluştur"
+      ],
+      "Edit admin role": [
+        "Yönetici rolünü düzenle"
+      ],
+      "Remove code?": [
+        "Kod kaldırılsın mı?"
+      ],
+      "Role details": [
+        "Rol ayrıntıları"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31464,6 +31572,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Kullanıcı daveti kabul ettikten sonra rol atayabileceksiniz."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Mevcut roller kaldırılana kadar etkin kalır. Tarifeniz yalnızca Kuruluş Yöneticisi rolünü atamanıza izin veriyor."
       ]
     },
     "Users table: badge": {

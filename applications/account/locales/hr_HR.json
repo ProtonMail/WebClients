@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Smanji"
+      ],
+      "Add admin role": [
+        "Dodaj administratorsku ulogu"
+      ],
+      "Apply code": [
+        "Primijeni kôd"
+      ],
+      "Change billing address": [
+        "Promijeni adresu za naplatu"
+      ],
+      "Change billing period": [
+        "Promijeni razdoblje naplate"
+      ],
+      "Change currency": [
+        "Promijeni valutu"
+      ],
+      "Change payment method": [
+        "Promijeni način plaćanja"
+      ],
+      "Remove code": [
+        "Ukloni kôd"
       ]
     },
     "action": {
@@ -4288,6 +4309,9 @@
       ],
       "Zero-access encryption": [
         "Šifriranje nultog pristupa"
+      ],
+      "More daily chats": [
+        "Više razgovora dnevno"
       ]
     },
     "collider_2025: Feature": {
@@ -4416,6 +4440,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "Vaša je organizacija isključila stvaranje ključeva API-ja. Obratite se administratoru."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ]
     },
     "collider_2025: Label": {
@@ -9144,6 +9171,15 @@
       ],
       "Zero keys reactivated": [
         "Nijedan ključ nije ponovno aktiviran"
+      ],
+      "Role name already taken": [
+        "Naziv uloge već je zauzet"
+      ],
+      "This role no longer exists": [
+        "Ova uloga više ne postoji"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Upotrebljavajte samo slova i znamenke, a riječi odvojite jednim razmakom."
       ]
     },
     "error": {
@@ -10480,6 +10516,9 @@
       ],
       "Roles and permissions": [
         "Uloge i dozvole"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Postojeće uloge grupa ostaju aktivne dok ih ne uklonite. Nadogradite plan da biste grupama mogli dodijeliti nove uloge."
       ]
     },
     "Header": {
@@ -16037,6 +16076,30 @@
       ],
       "Zoom meeting": [
         "Sastanak na Zoomu"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplikacija treće strane)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
+      "Enter the role name and description.": [
+        "Unesite naziv i opis uloge."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Ako ste već poslali uplatu, poništite promjenu i ovdje pričekajte potvrdu uplate."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Ovom se promjenom generiraju nova adresa za Bitcoin i novi iznos. Bitcoin šaljite samo na novu adresu."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Primitak uplate provjeravamo samo dok je kao način plaćanja odabran Bitcoin. Ako poslije ponovno odaberete Bitcoin, adresa ostaje ista."
       ]
     },
     "info": {
@@ -18586,6 +18649,15 @@
       ],
       "ZIP code": [
         "Poštanski broj"
+      ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
+      ],
+      "Role description": [
+        "Opis uloge"
+      ],
+      "Role name": [
+        "Naziv uloge"
       ]
     },
     "label": {
@@ -19545,6 +19617,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ]
     },
     "Meet_launch": {
@@ -28083,6 +28158,9 @@
       ],
       "Your address has been activated": [
         "Vaša adresa je aktivirana"
+      ],
+      "Role updated": [
+        "Uloga je ažurirana"
       ]
     },
     "Success message": {
@@ -30809,6 +30887,36 @@
       ],
       "Your subscriptions": [
         "Vaše pretplate"
+      ],
+      "Apply code?": [
+        "Primijeniti kôd?"
+      ],
+      "Change billing address?": [
+        "Promijeniti adresu za naplatu?"
+      ],
+      "Change billing period?": [
+        "Promijeniti razdoblje naplate?"
+      ],
+      "Change currency?": [
+        "Promijeniti valutu?"
+      ],
+      "Change payment method?": [
+        "Promijeniti način plaćanja?"
+      ],
+      "Change plan?": [
+        "Promijeniti plan?"
+      ],
+      "Create admin role": [
+        "Stvori administratorsku ulogu"
+      ],
+      "Edit admin role": [
+        "Uredi administratorsku ulogu"
+      ],
+      "Remove code?": [
+        "Ukloniti kôd?"
+      ],
+      "Role details": [
+        "Pojedinosti o ulozi"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31840,6 +31948,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Moći ćete dodijeliti uloge nakon što korisnik prihvati pozivnicu."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Postojeće uloge ostaju aktivne dok ih ne uklonite. Vaš plan dopušta dodjelu samo uloge administratora organizacije."
       ]
     },
     "Users table: badge": {

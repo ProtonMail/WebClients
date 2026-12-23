@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Add admin role": [
+        "Añadir rol de administrador"
+      ],
+      "Apply code": [
+        "Aplicar código"
+      ],
+      "Change billing address": [
+        "Cambiar la dirección de facturación"
+      ],
+      "Change billing period": [
+        "Cambiar el periodo de facturación"
+      ],
+      "Change currency": [
+        "Cambiar la moneda"
+      ],
+      "Change payment method": [
+        "Cambiar el método de pago"
+      ],
+      "Remove code": [
+        "Eliminar código"
       ]
     },
     "action": {
@@ -4260,6 +4281,9 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ],
+      "More daily chats": [
+        "Más chats diarios"
       ]
     },
     "collider_2025: Feature": {
@@ -4386,6 +4410,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "Su organización ha desactivado la creación de claves de la API. Contacte con el administrador."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA que prioriza la privacidad"
       ]
     },
     "collider_2025: Label": {
@@ -9084,6 +9111,15 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "Role name already taken": [
+        "Nombre del rol ya usado"
+      ],
+      "This role no longer exists": [
+        "Este rol ya no existe"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Use solo letras, dígitos y espacios sencillos entre palabras"
       ]
     },
     "error": {
@@ -10404,6 +10440,9 @@
       ],
       "Roles and permissions": [
         "Roles y permisos"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Los roles del grupo existentes permanecen activos hasta que los elimine. Actualice el plan para asignar roles nuevos a grupos."
       ]
     },
     "Header": {
@@ -15867,6 +15906,30 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicación de terceros)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, con alias hide-my-email ilimitados y alertas de la dark web si sus datos han sido vulnerados."
+      ],
+      "Enter the role name and description.": [
+        "Ingrese el nombre del rol y la descripción."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias de hide-my-email y alertas de la dark web"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Si ya ha enviado un pago, cancele y espere hasta que se confirme."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Esto crea una dirección y cantidad de Bitcoin. Solo envíe Bitcoin a la dirección nueva."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Solo comprobamos su pago con Bitcoin mientras esta opción esté seleccionada. Si posteriormente vuelve a usar Bitcoin, la dirección seguirá siendo la misma."
       ]
     },
     "info": {
@@ -18406,6 +18469,15 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
+      ],
+      "Role description": [
+        "Descripción del rol"
+      ],
+      "Role name": [
+        "Nombre del rol"
       ]
     },
     "label": {
@@ -19347,6 +19419,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puede tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ]
     },
     "Meet_launch": {
@@ -27735,6 +27810,9 @@
       ],
       "Your address has been activated": [
         "Su dirección se ha activado"
+      ],
+      "Role updated": [
+        "Rol actualizado"
       ]
     },
     "Success message": {
@@ -30441,6 +30519,36 @@
       ],
       "Your subscriptions": [
         "Sus suscripciones"
+      ],
+      "Apply code?": [
+        "¿Aplicar código?"
+      ],
+      "Change billing address?": [
+        "¿Cambiar la dirección de facturación?"
+      ],
+      "Change billing period?": [
+        "¿Cambiar el periodo de facturación?"
+      ],
+      "Change currency?": [
+        "¿Cambiar la moneda?"
+      ],
+      "Change payment method?": [
+        "¿Cambiar el método de pago?"
+      ],
+      "Change plan?": [
+        "¿Cambiar el plan?"
+      ],
+      "Create admin role": [
+        "Crear rol de administrador"
+      ],
+      "Edit admin role": [
+        "Editar rol de administrador"
+      ],
+      "Remove code?": [
+        "¿Eliminar código?"
+      ],
+      "Role details": [
+        "Detalles del rol"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31467,6 +31575,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Podrá asignar roles una vez que el usuario haya aceptado la invitación."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Los roles existentes permanecen activos hasta que los elimine. Su plan le permite asignar solo el rol de administrador de la organización."
       ]
     },
     "Users table: badge": {

@@ -408,6 +408,9 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
       ]
     },
     "Accounts": {
@@ -2605,6 +2608,24 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Add admin role": [
+        "Adicionar função de administrador"
+      ],
+      "Apply code": [
+        "Aplicar código"
+      ],
+      "Change billing address": [
+        "Alterar endereço de faturamento"
+      ],
+      "Change billing period": [
+        "Alterar período de faturamento"
+      ],
+      "Change currency": [
+        "Alterar moeda"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
       ]
     },
     "action": {
@@ -4251,6 +4272,9 @@
       ],
       "Zero-access encryption": [
         "Criptografia de acesso zero"
+      ],
+      "More daily chats": [
+        "Mais bate-papos diários"
       ]
     },
     "collider_2025: Feature": {
@@ -6390,6 +6414,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Back to Free, unless you upgrade": [
+        "Voltar para Free, a não ser que faça upgrade"
       ]
     },
     "description": {
@@ -15757,6 +15784,18 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicativo de terceiros)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Chamadas para a API do ${ LUMO_APP_NAME } da sua organização."
+      ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokens e créditos utilizados por cada membro nos últimos 30 dias e quem pode usar a API."
       ]
     },
     "info": {
@@ -18293,6 +18332,12 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionais"
+      ],
+      "Role name": [
+        "Nome da função"
       ]
     },
     "label": {
@@ -27546,6 +27591,9 @@
       ],
       "Your address has been activated": [
         "Seu endereço foi ativado"
+      ],
+      "Role updated": [
+        "Função atualizada"
       ]
     },
     "Success message": {
@@ -30261,6 +30309,21 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Change billing period?": [
+        "Alterar período de faturamento?"
+      ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
+      "Change plan?": [
+        "Alterar plano?"
+      ],
+      "Create admin role": [
+        "Criar função de administrador"
+      ],
+      "Edit admin role": [
+        "Edição função de administrador"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -32091,6 +32154,14 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Permission description": {
+      "Manage groups of your organization": [
+        "Gerencie grupos da sua organização"
+      ],
+      "Manage users of your organization": [
+        "Gerencie usuários da sua organização"
       ]
     }
   }

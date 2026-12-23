@@ -2545,6 +2545,27 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "Add admin role": [
+        "Administratorrolle hinzufügen"
+      ],
+      "Apply code": [
+        "Code anwenden"
+      ],
+      "Change billing address": [
+        "Rechnungsadresse ändern"
+      ],
+      "Change billing period": [
+        "Abrechnungszeitraum ändern"
+      ],
+      "Change currency": [
+        "Währung ändern"
+      ],
+      "Change payment method": [
+        "Zahlungsmethode ändern"
+      ],
+      "Remove code": [
+        "Code entfernen"
       ]
     },
     "action": {
@@ -4182,6 +4203,9 @@
       ],
       "Zero-access encryption": [
         "Zero-Access Verschlüsselung"
+      ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
       ]
     },
     "collider_2025: Feature": {
@@ -4299,6 +4323,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "Das Erstellen von API-Schlüsseln wurde von deiner Organisation deaktiviert. Wende dich bitte an deinen Administrator."
+      ],
+      "Privacy-first AI assistant": [
+        "Datenschutzorientierter KI-Assistent"
       ]
     },
     "collider_2025: Label": {
@@ -8868,6 +8895,15 @@
       ],
       "Zero keys reactivated": [
         "Kein Schüssel wiederhergestellt"
+      ],
+      "Role name already taken": [
+        "Dieser Rollenname ist bereits vergeben."
+      ],
+      "This role no longer exists": [
+        "Diese Rolle ist nicht mehr vorhanden"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Verwende ausschließlich Buchstaben, Ziffern und einzelne Leerzeichen zwischen den Wörtern."
       ]
     },
     "error": {
@@ -10182,6 +10218,9 @@
       ],
       "Roles and permissions": [
         "Rollen und Rechte"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Bestehende Gruppenrollen bleiben aktiv, bis sie entfernt werden. Erweitere dein Abonnement, um Gruppen neue Rollen zuweisen zu können."
       ]
     },
     "Header": {
@@ -15392,6 +15431,30 @@
       ],
       "Zoom meeting": [
         "Zoom-Meeting"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (Drittanbieter-App)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email Aliasen und Dark-Web-Warnungen, falls deine Daten je nach außen gelangen."
+      ],
+      "Enter the role name and description.": [
+        "Bitte einen Namen für die Rolle und eine Beschreibung eingeben"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-Aliasse und Dark-Web-Warnungen"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Falls du die Zahlung bereits gesendet hast, brich den Vorgang ab und warte hier, bis sie bestätigt wurde."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Dadurch werden eine neue Bitcoin-Adresse und ein neuer Betrag erstellt. Sende Bitcoin ausschließlich an die neue Adresse."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Deine Bitcoin-Zahlung wird nur geprüft, solange „Bitcoin“ ausgewählt ist. Wenn du später wieder zu Bitcoin wechselst, bleibt die Adresse unverändert."
       ]
     },
     "info": {
@@ -17913,6 +17976,15 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "Optional add-ons": [
+        "Optionale Add-ons"
+      ],
+      "Role description": [
+        "Beschreibung der Rolle"
+      ],
+      "Role name": [
+        "Rollenname"
       ]
     },
     "label": {
@@ -18834,6 +18906,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-zu-Ende-verschlüsselte Video-Anrufe"
       ]
     },
     "Meet_launch": {
@@ -26944,6 +27019,9 @@
       ],
       "Your address has been activated": [
         "Deine E-Mail-Adresse wurde aktiviert"
+      ],
+      "Role updated": [
+        "Rolle aktualisiert"
       ]
     },
     "Success message": {
@@ -29566,6 +29644,36 @@
       ],
       "Your subscriptions": [
         "Deine Abonnements"
+      ],
+      "Apply code?": [
+        "Code anwenden?"
+      ],
+      "Change billing address?": [
+        "Rechnungsadresse ändern?"
+      ],
+      "Change billing period?": [
+        "Abrechnungszeitraum ändern?"
+      ],
+      "Change currency?": [
+        "Währung ändern?"
+      ],
+      "Change payment method?": [
+        "Zahlungsmethode ändern?"
+      ],
+      "Change plan?": [
+        "Abonnement ändern"
+      ],
+      "Create admin role": [
+        "Administratorrolle erstellen"
+      ],
+      "Edit admin role": [
+        "Administratorrolle bearbeiten"
+      ],
+      "Remove code?": [
+        "Code entfernen?"
+      ],
+      "Role details": [
+        "Rollendetails"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30574,6 +30682,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Sobald der Benutzer die Einladung angenommen hat, kannst du ihm Rollen zuweisen."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Bestehende Rollen bleiben aktiv, bis sie entfernt werden. Mit deinem Abonnement kannst du ausschließlich die Rolle „Organisationsadministrator“ zuweisen."
       ]
     },
     "Users table: badge": {

@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Add admin role": [
+        "Afegeix un rol d'administrador"
+      ],
+      "Apply code": [
+        "Aplica el codi"
+      ],
+      "Change billing address": [
+        "Canvia l'adreça de facturació"
+      ],
+      "Change billing period": [
+        "Canvia el període de facturació"
+      ],
+      "Change currency": [
+        "Canvia la moneda"
+      ],
+      "Change payment method": [
+        "Canvia el mètode de pagament"
+      ],
+      "Remove code": [
+        "Esborra el codi"
       ]
     },
     "action": {
@@ -4260,6 +4281,9 @@
       ],
       "Zero-access encryption": [
         "Xifratge d'accés zero"
+      ],
+      "More daily chats": [
+        "Més xats diaris"
       ]
     },
     "collider_2025: Feature": {
@@ -4386,6 +4410,9 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "La vostra organització ha desactivat la creació de claus de l'API. Poseu-vos en contacte amb l'administrador."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ]
     },
     "collider_2025: Label": {
@@ -6078,7 +6105,7 @@
         "Porteu els vostres fitxers i carpetes des d'un altre proveïdor."
       ],
       "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
-        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuït.",
         "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
@@ -9084,6 +9111,15 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "Role name already taken": [
+        "El nom del rol ja està en ús"
+      ],
+      "This role no longer exists": [
+        "Aquest rol ja no existeix"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilitzeu només lletres, dígits i un únic espai entre paraules"
       ]
     },
     "error": {
@@ -10401,6 +10437,9 @@
       ],
       "Roles and permissions": [
         "Rols i permisos"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Els rols de grup existents es mantenen actius fins que s'eliminen. Milloreu el pla per assignar rols nous als grups."
       ]
     },
     "Header": {
@@ -15864,6 +15903,30 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicació de tercers)"
+      ],
+      "${ name } CLI": [
+        "CLI de ${ name }"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
+      "Enter the role name and description.": [
+        "Introdueix el nom i la descripció del rol."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Si ja heu enviat un pagament, cancel·leu i espereu aquí fins que es confirmi."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Es crea una adreça i un import de Bitcoin nous. Envieu Bitcoin només a l'adreça nova."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Només comprovem el pagament en Bitcoin mentre Bitcoin estigui seleccionat. Si hi torneu més endavant, l'adreça continuarà sent la mateixa."
       ]
     },
     "info": {
@@ -18403,6 +18466,15 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
+      ],
+      "Role description": [
+        "Descripció del rol"
+      ],
+      "Role name": [
+        "Nom del rol"
       ]
     },
     "label": {
@@ -19344,6 +19416,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ]
     },
     "Meet_launch": {
@@ -21657,7 +21732,7 @@
         "Text sense format"
       ],
       "Previous 30 days": [
-        "Els darrers 30 dies"
+        "Els 30 dies anteriors"
       ],
       "Push notifications": [
         "Notificacions automàtiques"
@@ -27735,6 +27810,9 @@
       ],
       "Your address has been activated": [
         "S'ha activat la vostra adreça"
+      ],
+      "Role updated": [
+        "S'ha actualitzat el rol"
       ]
     },
     "Success message": {
@@ -30441,6 +30519,36 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Apply code?": [
+        "Voleu aplicar el codi?"
+      ],
+      "Change billing address?": [
+        "Voleu canviar l'adreça de facturació?"
+      ],
+      "Change billing period?": [
+        "Voleu canviar el període de facturació?"
+      ],
+      "Change currency?": [
+        "Voleu canviar la moneda?"
+      ],
+      "Change payment method?": [
+        "Voleu canviar el mètode de pagament?"
+      ],
+      "Change plan?": [
+        "Voleu canviar de pla?"
+      ],
+      "Create admin role": [
+        "Crea un rol d'administrador"
+      ],
+      "Edit admin role": [
+        "Edita el rol d'administrador"
+      ],
+      "Remove code?": [
+        "Voleu esborrar el codi?"
+      ],
+      "Role details": [
+        "Detalls del rol"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31467,6 +31575,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Els rols existents es mantenen actius fins que s'eliminen. El vostre pla només us permet assignar el rol d'administrador de l'organització."
       ]
     },
     "Users table: badge": {

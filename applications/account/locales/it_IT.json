@@ -2611,6 +2611,27 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Add admin role": [
+        "Aggiungi ruolo di amministratore"
+      ],
+      "Apply code": [
+        "Applica il codice"
+      ],
+      "Change billing address": [
+        "Cambia indirizzo di fatturazione"
+      ],
+      "Change billing period": [
+        "Cambia il periodo di fatturazione"
+      ],
+      "Change currency": [
+        "Cambia valuta"
+      ],
+      "Change payment method": [
+        "Cambiare metodo di pagamento?"
+      ],
+      "Remove code": [
+        "Rimuovi codice"
       ]
     },
     "action": {
@@ -4337,7 +4358,7 @@
         "Con il consumo attuale, manca meno di un giorno"
       ],
       "Loading balance…": [
-        "Caricamento della bilancia…"
+        "Caricamento del saldo…"
       ],
       "Loading usage…": [
         "Caricamento dell'utilizzo in corso…"
@@ -4493,7 +4514,7 @@
         "I pagamenti automatici sono disattivati per il tuo metodo di pagamento."
       ],
       "Automatic top-up failed.": [
-        "Verifica automatica non riuscita."
+        "Ricarica automatica non riuscita."
       ],
       "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
         "La ricarica automatica non è andata a buon fine. Aggiorna il tuo metodo di pagamento per riprendere le ricariche automatiche."
@@ -4534,7 +4555,7 @@
         "Ricarica automatica sospesa"
       ],
       "Balance settings": [
-        "Impostazioni bilanciate"
+        "Impostazioni del saldo"
       ],
       "Create new API key": [
         "Crea nuova chiave API"
@@ -9084,6 +9105,15 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "Role name already taken": [
+        "Nome del ruolo già in uso"
+      ],
+      "This role no longer exists": [
+        "Questo ruolo non esiste più"
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilizzare solo lettere, cifre e singoli spazi tra le parole"
       ]
     },
     "error": {
@@ -10401,6 +10431,9 @@
       ],
       "Roles and permissions": [
         "Ruoli e autorizzazioni"
+      ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "I ruoli di gruppo esistenti rimangono attivi finché non vengono rimossi. Effettua l'upgrade a un piano superiore per assegnare nuovi ruoli ai gruppi."
       ]
     },
     "Header": {
@@ -15864,6 +15897,18 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "Enter the role name and description.": [
+        "Inserisci il nome e la descrizione del ruolo."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Se hai già effettuato un pagamento, annulla e attendi qui la conferma."
+      ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Quest'operazione creerà un nuovo indirizzo Bitcoin e un nuovo importo. Invia Bitcoin solo al nuovo indirizzo."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verrà verificato il pagamento in Bitcoin solo quando è selezionata l'opzione Bitcoin. Se in seguito torni a utilizzare Bitcoin, l'indirizzo rimarrà invariato."
       ]
     },
     "info": {
@@ -16915,7 +16960,7 @@
         "Caratteri in"
       ],
       "Characters out": [
-        "Fuori caratteri"
+        "Caratteri in uscita"
       ],
       "Choose a name for the generated certificate file": [
         "Scegli un nome per il file"
@@ -18403,6 +18448,12 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Role description": [
+        "Descrizione del ruolo"
+      ],
+      "Role name": [
+        "Nome del ruolo"
       ]
     },
     "label": {
@@ -21657,7 +21708,7 @@
         "Testo semplice"
       ],
       "Previous 30 days": [
-        "Ultimi 30 giorni"
+        "30 giorni precedenti"
       ],
       "Push notifications": [
         "Notifiche push"
@@ -27732,6 +27783,9 @@
       ],
       "Your address has been activated": [
         "Il tuo indirizzo è stato attivato"
+      ],
+      "Role updated": [
+        "Ruolo aggiornato"
       ]
     },
     "Success message": {
@@ -30438,6 +30492,36 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Apply code?": [
+        "Applicare il codice?"
+      ],
+      "Change billing address?": [
+        "Cambiare l'indirizzo di fatturazione?"
+      ],
+      "Change billing period?": [
+        "Cambiare il periodo di fatturazione?"
+      ],
+      "Change currency?": [
+        "Cambiare valuta?"
+      ],
+      "Change payment method?": [
+        "Cambiare il metodo di pagamento?"
+      ],
+      "Change plan?": [
+        "Cambiare piano?"
+      ],
+      "Create admin role": [
+        "Crea ruolo di amministratore"
+      ],
+      "Edit admin role": [
+        "Modifica ruolo di amministratore"
+      ],
+      "Remove code?": [
+        "Rimuovere il codice?"
+      ],
+      "Role details": [
+        "Dettagli del ruolo"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31464,6 +31548,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Potrai assegnare i ruoli non appena l'utente avrà accettato l'invito."
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "I ruoli esistenti rimangono attivi finché non vengono rimossi. Il tuo piano ti consente di assegnare solo il ruolo di Amministratore dell'organizzazione."
       ]
     },
     "Users table: badge": {
