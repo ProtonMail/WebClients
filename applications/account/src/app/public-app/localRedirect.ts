@@ -88,7 +88,7 @@ export const getLocalRedirect = (location: H.Location, productParams: ProductPar
     let toApp = getAppFromPathname(cleanUrl.pathname);
     // Special case to not add the app slug and skip the app switcher for these routes
     const routesWithoutSlug = Object.values(getRoutesWithoutSlug());
-    if (routesWithoutSlug.some((p) => cleanUrl.pathname.includes(p))) {
+    if (routesWithoutSlug.some((p) => cleanUrl.pathname === p || cleanUrl.pathname.startsWith(`${p}/`))) {
         toApp = DEFAULT_APP;
     }
     return {

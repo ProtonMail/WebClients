@@ -30,6 +30,19 @@ describe('getLocalRedirect', () => {
         expect(getRedirectPathname(pathname)).toBe(redirect);
     });
 
+    it.each([
+        ['/u/0/safety-review/source/email-danger', APPS.PROTONMAIL],
+        ['/setup-address', APPS.PROTONMAIL],
+        ['/u/0/vpn/safety-review', APPS.PROTONVPN_SETTINGS],
+        ['/setup-address-other', undefined],
+    ])('skips the app slug only for pages at the root: %s', (pathname, toApp) => {
+        const redirect = getLocalRedirect(
+            { pathname, search: '', hash: '', state: undefined },
+            getProductParams(pathname, new URLSearchParams())
+        );
+        expect(redirect?.toApp).toBe(toApp);
+    });
+
     /** The account SSO page VPN sends its SSO user to, from the VPN page they opened. */
     const getAccountSSOUrl = (externalRedirect: string) => {
         const assign = vi.fn();
