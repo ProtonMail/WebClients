@@ -18,6 +18,7 @@ import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
 import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
 import { getApplicationNameWithPlatform } from '@proton/shared/lib/apps/getApplicationNameWithPlatform';
 import { DESKTOP_PLATFORMS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
+import { isFedoraOrRedHatBased } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
@@ -40,7 +41,7 @@ const DownloadDropdown = ({ app, disabled }: { app: DesktopVersion; disabled?: b
     const rpmUrl = app.File.find((file) => file.Url.endsWith('.rpm'))!.Url;
     const rpmText = c('Download link').t`.rpm for Fedora / Red Hat`;
 
-    const [value, setValue] = useState(debUrl);
+    const [value, setValue] = useState<string>(() => (isFedoraOrRedHatBased() ? rpmUrl : debUrl));
 
     const handleClick = () => {
         if (isElectronMail) {
