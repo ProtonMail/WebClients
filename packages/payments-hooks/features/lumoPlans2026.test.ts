@@ -101,14 +101,14 @@ describe('Lumo 2026 plan cards', () => {
 
         it('puts API access first on Visionary in the Lumo app', () => {
             expect(getCard(PLANS.VISIONARY, { prioritizeLumoFeatures: true }).texts).toEqual([
-                'API access, with 5 credits a month',
+                'API access, with 15 credits a month',
                 ...getCard(PLANS.VISIONARY).texts,
             ]);
         });
 
         it('keeps Workspace Premium and Visionary without Lumo lines outside the Lumo app', () => {
             expect(getCard(PLANS.BUNDLE_BIZ_2025).texts).not.toContain('API access, with 15 credits a month per user');
-            expect(getCard(PLANS.VISIONARY).texts).not.toContain('API access, with 5 credits a month');
+            expect(getCard(PLANS.VISIONARY).texts).not.toContain('API access, with 15 credits a month');
         });
 
         it('lists what the free plan has', () => {

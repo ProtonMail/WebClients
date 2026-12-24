@@ -11,5 +11,5 @@ export const LUMO_MONTHLY_API_CREDIT: Record<LumoApiPlan, LumoMonthlyApiCredit> 
     [PLANS.LUMO_ULTRA]: { credits: 50, perUser: false },
     [PLANS.LUMO_BUSINESS]: { credits: 15, perUser: true },
     [PLANS.BUNDLE_BIZ_2025]: { credits: 15, perUser: true },
-    [PLANS.VISIONARY]: { credits: 5, perUser: false },
+    [PLANS.VISIONARY]: { credits: 15, perUser: false },
 };
