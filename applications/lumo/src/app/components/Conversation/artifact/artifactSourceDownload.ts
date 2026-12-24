@@ -1,6 +1,5 @@
 import { isDeckArtifact } from '../../../util/slides/deckContent';
-import { buildArtifactFileName } from './artifactHtmlDocument';
-import { buildStandalonePresentationHtml } from './artifactPresentationStandalone';
+import { buildArtifactFileName } from './artifactExportText';
 import { getArtifactSourceDownloadExtension } from './artifactSourceDownloadExtension';
 import type { ParsedArtifact } from './parseArtifacts';
 
@@ -34,10 +33,11 @@ export async function buildArtifactSourceDownloadFile(artifact: ParsedArtifact):
     const fileName = buildArtifactFileName(artifact, extension);
     const mimeType = getArtifactSourceDownloadMimeType(extension);
 
-    const data =
-        artifact.type === 'presentation' && !isDeckArtifact(artifact)
-            ? await buildStandalonePresentationHtml(artifact)
-            : artifact.content;
+    let data = artifact.content;
+    if (artifact.type === 'presentation' && !isDeckArtifact(artifact)) {
+        const { buildStandalonePresentationHtml } = await import('./artifactPresentationStandalone');
+        data = await buildStandalonePresentationHtml(artifact);
+    }
 
     return {
         data,

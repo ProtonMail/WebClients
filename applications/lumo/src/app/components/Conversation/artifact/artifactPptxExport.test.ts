@@ -9,14 +9,19 @@ vi.mock('../../../util/pptx/downloadHtmlAsPptx', () => {
     };
 });
 
+vi.mock('./artifactExportText', () => {
+    return {
+        buildArtifactFileName: (artifact: ParsedArtifact, extension: string) => {
+            return `${artifact.title.toLowerCase().replace(/\s+/g, '-')}.${extension}`;
+        },
+    };
+});
+
 vi.mock('./artifactHtmlDocument', () => {
     return {
         PRESENTATION_PPTX_EXPORT_OPTIONS: { viewportWidth: 960 },
         artifactSupportsPptxExport: (type: string) => {
             return type === 'presentation';
-        },
-        buildArtifactFileName: (artifact: ParsedArtifact, extension: string) => {
-            return `${artifact.title.toLowerCase().replace(/\s+/g, '-')}.${extension}`;
         },
         buildPresentationSlideExportDocuments: vi.fn(async (artifact: ParsedArtifact) => {
             if (!artifact.content.trim()) {

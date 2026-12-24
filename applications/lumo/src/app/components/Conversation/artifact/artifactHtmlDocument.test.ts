@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // DOMPurify drops block elements such as <h1> when it runs on happy-dom.
+import { buildArtifactFileName } from './artifactExportText';
 import {
     DOCUMENT_PDF_EXPORT_OPTIONS,
     PRESENTATION_PDF_EXPORT_OPTIONS,
     PRESENTATION_PPTX_EXPORT_OPTIONS,
     artifactSupportsPdfExport,
     artifactSupportsPptxExport,
-    buildArtifactFileName,
     buildArtifactHtmlDocument,
     buildPresentationSlideExportDocuments,
     getArtifactPdfExportOptions,

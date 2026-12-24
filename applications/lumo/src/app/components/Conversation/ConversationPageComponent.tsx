@@ -1,17 +1,17 @@
 import { Suspense, lazy, useCallback, useEffect, useRef } from 'react';
-import { useParams, useRouteMatch } from 'react-router-dom';
+import { useHistory, useLocation, useParams, useRouteMatch } from 'react-router-dom';
 
 import useDocumentTitle from '@proton/components/hooks/useDocumentTitle';
 
 import { LUMO_FULL_APP_TITLE } from '../../constants';
 import { useSafeUser } from '../../contexts/SafeUserContext';
 import type { RouteParams } from '../../entrypoint/auth/RouterContainer';
+import type { LumoLocationState } from '../../entrypoint/lumoRoutes';
 import { useDesktopQuickAsk, useQueryParam, useSkillParam } from '../../hooks';
 import { useGenerationInProgress } from '../../hooks/useGenerationInProgress';
 import { useGenerationRecovery } from '../../hooks/useGenerationRecovery';
 import { useLumoActions } from '../../hooks/useLumoActions';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
-import { useLumoNavigate as useNavigate } from '../../hooks/useLumoNavigate';
 import { ArtifactCreationProvider } from '../../providers/ArtifactCreationProvider';
 import { ConversationActionsProvider } from '../../providers/ConversationActionsProvider';
 import { useConversation } from '../../providers/ConversationProvider';
@@ -31,11 +31,13 @@ import { clearPendingPrefill } from '../../redux/slices/composerActions';
 import { resetAllContextFilters } from '../../redux/slices/contextFilters';
 import { clearProvisionalAttachments } from '../../redux/slices/core/attachments';
 import { EMPTY_CONVERSATION_MAP, pullConversationRequest } from '../../redux/slices/core/conversations';
-import { type ConversationId, ConversationStatus } from '../../types';
+import type { ConversationId } from '../../types';
+import { ConversationStatus, Role } from '../../types';
 import ConversationSkeleton from '../ConversationSkeleton';
-import ConversationComponent from './ConversationComponent';
 import { ConversationDecrypting } from './ConversationDecrypting';
+import { ConversationRenderer } from './ConversationRenderer';
 import MainContainer from './MainContainer';
+import { preloadConversationComponent } from './loadConversationComponent';
 import { useConversationDecryptionGate } from './useConversationDecryptionGate';
 
 import './Conversation.scss';
@@ -55,7 +57,8 @@ const GalleryView = lazy(() => {
 const ConversationPageComponentInner = () => {
     // ** Hooks **
     const user = useSafeUser(); // Get user from context (undefined for guests)
-    const navigate = useNavigate();
+    const history = useHistory<LumoLocationState>();
+    const { state: locationState } = useLocation<LumoLocationState>();
     const dispatch = useLumoDispatch();
     const { artifactsView, imageTools } = useLumoFlags();
     const isLibraryRoute = !!useRouteMatch({ path: '/library', exact: true }) && artifactsView;
@@ -111,9 +114,12 @@ const ConversationPageComponentInner = () => {
     );
     const messageLoadFailures = useLumoSelector((state) => state.messageLoadFailures);
 
-    const navigateCallback = useCallback((conversationId: ConversationId) => {
-        navigate(`/c/${conversationId}`);
-    }, []);
+    const navigateCallback = useCallback(
+        (conversationId: ConversationId) => {
+            history.push(`/c/${conversationId}`, curConversationId ? undefined : { showSubmittedPrompt: true });
+        },
+        [curConversationId, history]
+    );
 
     const {
         messageChain,
@@ -139,6 +145,11 @@ const ConversationPageComponentInner = () => {
     });
     const isProcessingAttachment = attachmentRestore.blocked || provisionalAttachments.some((a) => a.processing);
 
+    const submittedText =
+        curConversationId && history.action === 'PUSH' && locationState?.showSubmittedPrompt
+            ? messageChain.find((message) => message.role === Role.User)?.content
+            : undefined;
+
     const isDecrypting = useConversationDecryptionGate({
         conversationId: curConversationId,
         messageChain,
@@ -153,6 +164,10 @@ const ConversationPageComponentInner = () => {
 
     // Set document title - never expose the conversation title in the tab for privacy
     useDocumentTitle(LUMO_FULL_APP_TITLE);
+
+    useEffect(() => {
+        if (curConversationId) preloadConversationComponent();
+    }, [curConversationId]);
 
     // Synchronize the /c/:conversationId parameter with ConversationProvider.
     useEffect(() => {
@@ -191,7 +206,7 @@ const ConversationPageComponentInner = () => {
                 const conversationExistsLocally = conversation !== undefined;
                 if (!conversationExistsLocally) {
                     console.log('conversation does not exist locally, going home');
-                    navigate(`/`);
+                    history.push('/');
                 }
             } /* !isGuest */ else {
                 console.log('new conversation effect: persistence.ready check');
@@ -205,7 +220,7 @@ const ConversationPageComponentInner = () => {
                 const conversationDoesNotExistLocally = conversation === undefined;
                 if (conversationDoesNotExistLocally) {
                     console.log('conversation does not exist locally, going home');
-                    navigate(`/`);
+                    history.push('/');
                     return;
                 }
 
@@ -244,7 +259,7 @@ const ConversationPageComponentInner = () => {
         // (remoteWasSynced will transition from false to true).
         // It is deliberately not re-ran when the conversation object changes (e.g. new title) or
         // when the messageMap changes (e.g. new message posted).
-        [dispatch, curConversationId, remoteWasSynced, conversation, isGenerating, navigate, isGuest, recoveryHydrated]
+        [dispatch, curConversationId, remoteWasSynced, conversation, isGenerating, history, isGuest, recoveryHydrated]
     );
 
     // ** Main layout **
@@ -292,7 +307,7 @@ const ConversationPageComponentInner = () => {
                     )}
                     {curConversationId && isDecrypting && <ConversationDecrypting />}
                     {curConversationId && !isDecrypting && (
-                        <ConversationComponent
+                        <ConversationRenderer
                             key={curConversationId}
                             draftKey={conversation?.ghost ? undefined : `conversation:${curConversationId}`}
                             conversation={conversation}
@@ -301,6 +316,8 @@ const ConversationPageComponentInner = () => {
                             isProcessingAttachment={isProcessingAttachment}
                             initialQuery={initialQuery || undefined}
                             prefillQuery={pendingPrefill || undefined}
+                            submittedText={submittedText}
+                            onAbort={handleAbort}
                         />
                     )}
                 </div>

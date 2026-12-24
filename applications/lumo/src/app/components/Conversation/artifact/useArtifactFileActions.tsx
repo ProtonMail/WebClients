@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 
 import { useIsGuest } from '../../../providers/IsGuestProvider';
 import { createThrottledProgressCallback, yieldToMainThreadPaint } from '../../../util/export/exportUiHelpers';
@@ -14,11 +14,8 @@ import { triggerFileDownload } from '../../../util/triggerFileDownload';
 import type { IconName } from '../../LumoIcon/LumoIcon';
 import type { ArtifactMenuFormatOption } from './ArtifactActionsDropdown';
 import type { ArtifactExportOverlayHandle } from './ArtifactExportOverlay';
-import SaveArtifactToDriveModal from './SaveArtifactToDriveModal';
-import { buildArtifactFileForSave } from './artifactFileBytes';
-import { artifactSupportsPdfExport, exportArtifactPdf } from './artifactPdfExport';
+import type SaveArtifactToDriveModal from './SaveArtifactToDriveModal';
 import type { ArtifactPdfExportResult } from './artifactPdfExport';
-import { artifactSupportsPptxExport, downloadArtifactPptx } from './artifactPptxExport';
 import type { ArtifactSaveFormat } from './artifactSaveFormats';
 import {
     artifactSupportsSaveToDrive,
@@ -96,8 +93,21 @@ export function useArtifactFileActions({
             exportOverlayRef.current?.updateProgress(current, total);
         });
     }, []);
-    const [saveToDriveModalProps, setSaveToDriveModalOpen, renderSaveToDriveModal] = useModalState();
-    const [saveToDriveFormat, setSaveToDriveFormat] = useState<ArtifactSaveFormat>('md');
+    const [{ data: saveToDriveSelection, ...saveToDriveModalProps }, openSaveToDriveModal, renderSaveToDriveModal] =
+        useModalStateWithData<{
+            Modal: typeof SaveArtifactToDriveModal;
+            artifact: ParsedArtifact;
+            format: ArtifactSaveFormat;
+        }>();
+
+    const saveToDriveModal =
+        !isGuest && renderSaveToDriveModal && saveToDriveSelection ? (
+            <saveToDriveSelection.Modal
+                {...saveToDriveModalProps}
+                artifact={saveToDriveSelection.artifact}
+                format={saveToDriveSelection.format}
+            />
+        ) : null;
 
     const exportFormatLabel =
         exportingKind === 'pptx' ? c('collider_2025: Info').t`PPTX` : c('collider_2025: Info').t`PDF`;
@@ -109,7 +119,7 @@ export function useArtifactFileActions({
             exportingKind,
             exportFormatLabel,
             exportOverlayRef,
-            saveToDriveModal: null,
+            saveToDriveModal,
         };
     }
 
@@ -142,6 +152,7 @@ export function useArtifactFileActions({
     // overlay would only flash. The error toast covers the chunk failing to load.
     const handleDownloadDocx = async () => {
         try {
+            const { buildArtifactFileForSave } = await import('./artifactFileBytes');
             const file = await buildArtifactFileForSave(artifact, 'docx');
             await triggerFileDownload(new Blob([file.data], { type: file.mimeType }), file.fileName);
             reportDownload('docx', 'success');
@@ -156,10 +167,13 @@ export function useArtifactFileActions({
 
     const handleDownloadPdf = async () => {
         setExportingKind('pdf');
-        await yieldToMainThreadPaint();
 
         let result: ArtifactPdfExportResult = 'failed';
         try {
+            const [{ exportArtifactPdf }] = await Promise.all([
+                import('./artifactPdfExport'),
+                yieldToMainThreadPaint(),
+            ]);
             result = await exportArtifactPdf(artifact, {
                 onProgress: throttledExportProgress,
             });
@@ -206,8 +220,11 @@ export function useArtifactFileActions({
 
     const handleDownloadPptx = async () => {
         setExportingKind('pptx');
-        await yieldToMainThreadPaint();
         try {
+            const [{ downloadArtifactPptx }] = await Promise.all([
+                import('./artifactPptxExport'),
+                yieldToMainThreadPaint(),
+            ]);
             const result = await downloadArtifactPptx(artifact, {
                 onProgress: throttledExportProgress,
             });
@@ -252,7 +269,7 @@ export function useArtifactFileActions({
             },
         },
     ];
-    if (canExport && artifactSupportsPdfExport(artifact.type)) {
+    if (canExport && isArtifactSaveFormatSupported(artifact.type, 'pdf')) {
         downloadOptions.push({
             key: 'pdf',
             label: getArtifactFormatMenuLabel('pdf'),
@@ -274,7 +291,7 @@ export function useArtifactFileActions({
             },
         });
     }
-    if (canExport && artifactSupportsPptxExport(artifact.type)) {
+    if (canExport && isArtifactSaveFormatSupported(artifact.type, 'pptx')) {
         downloadOptions.push({
             key: 'pptx',
             label: getArtifactFormatMenuLabel('pptx'),
@@ -285,6 +302,18 @@ export function useArtifactFileActions({
             },
         });
     }
+
+    const handleSaveToDrive = async (format: ArtifactSaveFormat) => {
+        try {
+            const { default: Modal } = await import('./SaveArtifactToDriveModal');
+            openSaveToDriveModal({ Modal, artifact, format });
+        } catch {
+            createNotification({
+                type: 'error',
+                text: c('collider_2025:Error').t`Failed to save file`,
+            });
+        }
+    };
 
     const saveFormats =
         !sourceOnly && !isGuest && artifactSupportsSaveToDrive(artifact.type)
@@ -297,16 +326,10 @@ export function useArtifactFileActions({
             extension: `.${format}`,
             icon: SAVE_FORMAT_ICONS[format],
             onSelect: () => {
-                setSaveToDriveFormat(format);
-                setSaveToDriveModalOpen(true);
+                void handleSaveToDrive(format);
             },
         };
     });
-
-    const saveToDriveModal =
-        saveFormats.length > 0 && renderSaveToDriveModal ? (
-            <SaveArtifactToDriveModal {...saveToDriveModalProps} artifact={artifact} format={saveToDriveFormat} />
-        ) : null;
 
     return {
         downloadOptions,

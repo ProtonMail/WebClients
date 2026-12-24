@@ -485,22 +485,23 @@ const ArtifactPanel = ({ isGenerating = false, layout = 'docked', onBackToFiles 
         };
     }, [manualEditActive, selectedContent]);
 
-    if (!selectedArtifact && !isLoadingPanelOpen) {
-        return null;
-    }
-
     const panelBackAction = isMobileView ? closePanel : onBackToFiles;
 
-    if (!selectedArtifact && isLoadingPanelOpen) {
+    if (!selectedArtifact) {
         return (
-            <div className="flex flex-column w-full min-w-0 h-full min-h-0 overflow-hidden lumo-bg-panel">
-                <PanelHeader isStreaming onClose={closePanel} layout={layout} onBack={panelBackAction} />
-                <ArtifactPanelLoading />
-            </div>
+            <>
+                {saveToDriveModal}
+                {isLoadingPanelOpen && (
+                    <div className="flex flex-column w-full min-w-0 h-full min-h-0 overflow-hidden lumo-bg-panel">
+                        <PanelHeader isStreaming onClose={closePanel} layout={layout} onBack={panelBackAction} />
+                        <ArtifactPanelLoading />
+                    </div>
+                )}
+            </>
         );
     }
 
-    const artifact = selectedArtifact!;
+    const artifact = selectedArtifact;
     const isDeck = isDeckArtifact(artifact);
     // Only latest-version document/deck artifacts can be manually edited — editing an older version
     // would raise branch-fork semantics (overwrite vs. fork the conversation) that aren't solved yet.
@@ -623,7 +624,7 @@ const ArtifactPanel = ({ isGenerating = false, layout = 'docked', onBackToFiles 
         }
     };
 
-    return (
+    const panel = (
         // Focusable so ⌘C/Ctrl+C reaches the panel after clicking its content.
         <div
             className="outline-none flex flex-column w-full min-w-0 h-full min-h-0 overflow-hidden lumo-bg-panel"
@@ -752,8 +753,14 @@ const ArtifactPanel = ({ isGenerating = false, layout = 'docked', onBackToFiles 
                     </div>
                 )}
             </div>
-            {saveToDriveModal}
         </div>
+    );
+
+    return (
+        <>
+            {saveToDriveModal}
+            {panel}
+        </>
     );
 };
 

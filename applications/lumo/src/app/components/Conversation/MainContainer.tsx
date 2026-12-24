@@ -27,6 +27,7 @@ import LumoCatAnimation from './MainContainer/LumoCatAnimation';
 import LumoMainText from './MainContainer/LumoMainText';
 import MainContainerFooter from './MainContainer/MainContainerFooter';
 import ProtectedByProton from './MainContainer/ProtectedByProton';
+import { preloadConversationComponent } from './loadConversationComponent';
 import { useImageLimitInfo } from './useImageLimitInfo';
 
 import './MainContainer.scss';
@@ -69,6 +70,14 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
             filePreviewModal.openModal(true);
         },
         [filePreviewModal]
+    );
+
+    const sendMessage = useCallback<typeof handleSendMessage>(
+        (...args) => {
+            preloadConversationComponent();
+            return handleSendMessage(...args);
+        },
+        [handleSendMessage]
     );
 
     // Files panel handlers
@@ -134,7 +143,8 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
                             <ComposerComponent
                                 composerMode={ComposerMode.NEW_CONVERSATION}
                                 draftKey={isGhostChatMode ? undefined : 'new-chat'}
-                                handleSendMessage={handleSendMessage}
+                                handleSendMessage={sendMessage}
+                                onUserEdit={preloadConversationComponent}
                                 isProcessingAttachment={isProcessingAttachment}
                                 fixedOnSmallScreen
                                 setIsEditorFocused={setIsEditorFocused}

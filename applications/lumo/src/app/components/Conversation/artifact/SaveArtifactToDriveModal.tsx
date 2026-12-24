@@ -20,7 +20,6 @@ import { sendArtifactSaveToDriveCompletedEvent } from '../../../util/telemetry';
 import { DriveBrowser } from '../../Files';
 import type { BreadcrumbItem } from '../../Files/DriveBrowser/DriveBreadcrumbs';
 import { LumoIcon } from '../../LumoIcon/LumoIcon';
-import { buildArtifactFileForSave } from './artifactFileBytes';
 import type { ArtifactSaveFormat } from './artifactSaveFormats';
 import { getArtifactSaveFormatLabel } from './artifactSaveFormats';
 import type { ParsedArtifact } from './parseArtifacts';
@@ -77,6 +76,7 @@ const SaveArtifactToDriveModal = ({ artifact, format, ...modalProps }: SaveArtif
             setSavePhase('preparing');
             updateSaveStatusLabel(c('collider_2025: Info').t`Preparing ${formatLabel}…`);
 
+            const { buildArtifactFileForSave } = await import('./artifactFileBytes');
             const preparedFile = await buildArtifactFileForSave(artifact, format, {
                 onProgress: throttledPrepareProgress,
             });

@@ -7,11 +7,11 @@ import { printHtmlDocument } from '../../../util/pdf/printHtmlDocument';
 import { isDeckArtifact } from '../../../util/slides/deckContent';
 import { triggerFileDownload } from '../../../util/triggerFileDownload';
 import { buildDeckPdfBytes } from './artifactDeckPdf';
+import { buildArtifactFileName } from './artifactExportText';
 import {
     DOCUMENT_PDF_EXPORT_OPTIONS,
     PRESENTATION_PDF_EXPORT_OPTIONS,
     artifactSupportsPdfExport,
-    buildArtifactFileName,
     buildArtifactHtmlDocument,
     buildPresentationSlideExportDocuments,
 } from './artifactHtmlDocument';
@@ -48,8 +48,6 @@ export type ArtifactPdfExportMode = 'print' | 'download';
 export interface ExportArtifactPdfOptions {
     onProgress?: PdfExportProgressCallback;
 }
-
-export { artifactSupportsPdfExport } from './artifactHtmlDocument';
 
 export function getArtifactPdfExportMode(type: ArtifactType): ArtifactPdfExportMode | undefined {
     if (type === 'document') {

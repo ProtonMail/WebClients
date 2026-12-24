@@ -43,11 +43,16 @@ vi.mock('./artifactMarkdownPlainText', () => {
     };
 });
 
-vi.mock('./artifactHtmlDocument', () => {
+vi.mock('./artifactExportText', () => {
     return {
         buildArtifactFileName: vi.fn((artifact: { title: string }, extension: string) => {
             return `${artifact.title.toLowerCase().replace(/\s+/g, '-')}.${extension}`;
         }),
+    };
+});
+
+vi.mock('./artifactHtmlDocument', () => {
+    return {
         buildArtifactHtmlDocument: vi.fn(async () => {
             return '<html><body>doc</body></html>';
         }),
