@@ -5,11 +5,16 @@ import type { ClientId, UserId } from '../shared/types';
 
 const HEARTBEAT_TIMEOUT = 300_000; // 5 minutes — generous to survive browser throttling of background tabs.
 const CLEANUP_PERIOD_MS = 3000;
+// Consecutive hidden heartbeats of the active client before a visible client
+// takes over, so that a quick tab switch does not restart the indexer.
+const HIDDEN_HEARTBEATS_BEFORE_HANDOVER = 2;
 
 export type ClientContext = {
     userId: UserId;
     clientId: ClientId;
     lastHeartbeatAt: number;
+    // Heartbeats in a row with the tab hidden, 0 since the last visible one.
+    hiddenHeartbeats: number;
     bridge: MainThreadBridge;
 };
 
@@ -48,6 +53,7 @@ export class ClientCoordinator {
             userId,
             clientId,
             lastHeartbeatAt: Date.now(),
+            hiddenHeartbeats: 0,
             bridge,
         };
         this.clients.set(clientId, clientContext);
@@ -75,11 +81,24 @@ export class ClientCoordinator {
             return { isClientRegistered: false };
         }
         client.lastHeartbeatAt = Date.now();
+        client.hiddenHeartbeats = isForeground ? 0 : client.hiddenHeartbeats + 1;
         if (isForeground) {
             // Last write wins: whichever tab most recently claimed foreground owns the slot.
             // Sticky: a heartbeat with isForeground=false does NOT clear the slot, so the
             // most recently focused tab remains our best guess if no other tab takes over.
             this.lastForegroundClientId = clientId;
+
+            // The active tab provides the Drive events, which are not polled while it's
+            // hidden: a visible tab takes over so that the index keeps getting them,
+            // once the active tab stayed hidden for a while.
+            const activeClient = this.activeClientId ? this.clients.get(this.activeClientId) : undefined;
+            if (
+                activeClient &&
+                activeClient !== client &&
+                activeClient.hiddenHeartbeats >= HIDDEN_HEARTBEATS_BEFORE_HANDOVER
+            ) {
+                this.setActiveClient(client);
+            }
         }
         return { isClientRegistered: true };
     }

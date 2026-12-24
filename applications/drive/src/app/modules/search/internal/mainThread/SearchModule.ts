@@ -1,4 +1,4 @@
-import type { LatestEventIdProvider, ProtonDriveClient } from '@protontech/drive-sdk';
+import type { ProtonDriveClient } from '@protontech/drive-sdk';
 import { v4 as uuidv4 } from 'uuid';
 
 import { getBrowser, isChrome, isMobile, isSafari } from '@proton/shared/lib/helpers/browser';
@@ -6,7 +6,6 @@ import { Version } from '@proton/shared/lib/helpers/version';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 
 import { Logger } from '../shared/Logger';
-import { PersistentLatestEventIdProvider } from '../shared/PersistentLatestEventIdProvider';
 import { SearchDB } from '../shared/SearchDB';
 import { InvalidSearchModuleState, listenForWorkerErrors } from '../shared/errors';
 import type { SearchEnvironmentIncompatibilityReason } from '../shared/searchMetrics';
@@ -24,7 +23,7 @@ import type {
     UserId,
 } from '../shared/types';
 import { ClientAppVersionGuard } from './ClientAppVersionGuard';
-import type { FetchLastEventIdForTreeScopeId } from './MainThreadBridge';
+import type { SearchEventsSource } from './MainThreadBridge';
 import { MainThreadBridge } from './MainThreadBridge';
 import { SearchOptInManager } from './SearchOptInManager';
 import type { ThrottledSearchSdkDriveClient } from './ThrottledSearchSdkDriveClient';
@@ -74,8 +73,7 @@ export type SearchModuleContext = {
     appVersion: string;
     userId: UserId;
     driveClient: ProtonDriveClient;
-    createSearchDriveInstance: (params: { latestEventIdProvider: LatestEventIdProvider }) => ProtonDriveClient;
-    fetchLastEventIdForTreeScopeId: FetchLastEventIdForTreeScopeId;
+    eventsSource: SearchEventsSource;
     getUserKeys: () => Promise<DecryptedKey[]>;
 };
 
@@ -118,16 +116,11 @@ export class SearchModule {
 
         this.searchDbPromise = SearchDB.open(context.userId);
 
-        const latestEventIdProvider = new PersistentLatestEventIdProvider(this.searchDbPromise);
-        const driveClientForSearchEvents = context.createSearchDriveInstance({ latestEventIdProvider });
-
         this.throttledSdkDriveClient = createThrottledSearchSdkDriveClient(context.driveClient);
 
         const bridge = new MainThreadBridge(
             this.throttledSdkDriveClient.client,
-            driveClientForSearchEvents,
-            latestEventIdProvider,
-            context.fetchLastEventIdForTreeScopeId,
+            context.eventsSource,
             context.getUserKeys
         );
         this.workerClient = new WorkerClient(context.userId, context.appVersion, clientId, bridge);

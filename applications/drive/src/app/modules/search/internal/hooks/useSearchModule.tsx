@@ -4,11 +4,10 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useGetUserKeys } from '@proton/account/userKeys/hooks';
-import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
+import { getBusDriver } from '@proton/drive/modules/busDriver';
 import { getNotificationsManager } from '@proton/drive/modules/notifications';
 import { useDrive } from '@proton/drive/sdk';
-import { queryLatestVolumeEvent } from '@proton/shared/lib/api/drive/volume';
 
 import { SearchModule } from '../mainThread/SearchModule';
 import type { PermanentErrorKind } from '../shared/errors';
@@ -83,13 +82,9 @@ export type UseSearchModuleReturn =
 
 export const useSearchModule = (): UseSearchModuleReturn => {
     const { APP_VERSION } = useConfig();
-    const {
-        drive,
-        internal: { createSearchDriveInstance },
-    } = useDrive();
+    const { drive } = useDrive();
 
     const [user] = useUser();
-    const api = useApi();
     const getUserKeys = useGetUserKeys();
 
     const [searchModule, setSearchModule] = useState<SearchModule | null>(null);
@@ -112,12 +107,7 @@ export const useSearchModule = (): UseSearchModuleReturn => {
                     appVersion: APP_VERSION,
                     userId,
                     driveClient: drive,
-                    createSearchDriveInstance,
-                    fetchLastEventIdForTreeScopeId: (treeEventScopeId, abortSignal) =>
-                        api<{ EventID: string; Code: number }>({
-                            ...queryLatestVolumeEvent(treeEventScopeId),
-                            signal: abortSignal.signal,
-                        }),
+                    eventsSource: getBusDriver(),
                     getUserKeys,
                 });
 
@@ -135,6 +125,7 @@ export const useSearchModule = (): UseSearchModuleReturn => {
         return () => {
             cancelled = true;
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const isIndexing = searchModuleState?.isIndexing ?? false;

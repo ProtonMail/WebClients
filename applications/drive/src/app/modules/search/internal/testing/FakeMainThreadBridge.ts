@@ -1,10 +1,10 @@
 import type { DriveEvent, NodeEntity } from '@protontech/drive-sdk';
 
-import { type EventIdStorage, MainThreadBridge } from '../mainThread/MainThreadBridge';
+import { MainThreadBridge } from '../mainThread/MainThreadBridge';
 import type { SearchMetrics } from '../shared/searchMetrics';
 import type { TreeEventScopeId } from '../shared/types';
 import { FakeSdkDriveClient } from './FakeSdkDriveClient';
-import { FakeSearchDriveClient } from './FakeSearchDriveClient';
+import { FakeSearchEventsSource } from './FakeSearchEventsSource';
 
 /**
  * In-memory fake of MainThreadBridge for testing.
@@ -13,36 +13,23 @@ import { FakeSearchDriveClient } from './FakeSearchDriveClient';
  */
 export class FakeMainThreadBridge {
     private readonly fakeDriveClient: FakeSdkDriveClient;
-    private readonly fakeSearchClient: FakeSearchDriveClient;
+    private readonly fakeEventsSource: FakeSearchEventsSource;
     private readonly bridge: MainThreadBridge;
 
-    /** Scope IDs for which fetchLastEventIdForTreeScopeId was called. */
-    public readonly fetchedEventIdScopes: string[] = [];
-    /** The value returned by fetchLastEventIdForTreeScopeId. Override to change behavior. */
-    public fetchLastEventIdResult = { EventID: 'evt-1', Code: 1000 };
-    /** Calls to saveLatestEventId as [scopeId, eventId] pairs. */
+    /** Calls to updateLatestEventId as [scopeId, eventId] pairs. */
     public readonly saveLatestEventIdCalls: [string, string][] = [];
 
     constructor() {
         this.fakeDriveClient = new FakeSdkDriveClient();
-        this.fakeSearchClient = new FakeSearchDriveClient();
+        this.fakeEventsSource = new FakeSearchEventsSource();
 
-        const fakeEventIdStorage: EventIdStorage = {
-            saveLatestEventId: (scope: string, id: string) => {
-                this.saveLatestEventIdCalls.push([scope, id]);
-            },
+        this.bridge = new MainThreadBridge(this.fakeDriveClient, this.fakeEventsSource, async () => []);
+
+        const updateLatestEventId = this.bridge.updateLatestEventId;
+        this.bridge.updateLatestEventId = (scope: string, id: string) => {
+            this.saveLatestEventIdCalls.push([scope, id]);
+            updateLatestEventId(scope, id);
         };
-
-        this.bridge = new MainThreadBridge(
-            this.fakeDriveClient,
-            this.fakeSearchClient,
-            fakeEventIdStorage,
-            async (treeEventScopeId: string) => {
-                this.fetchedEventIdScopes.push(treeEventScopeId);
-                return this.fetchLastEventIdResult;
-            },
-            async () => []
-        );
 
         // Stub OpenPGP methods with a passthrough (no real CryptoProxy in tests).
         this.bridge.cryptoProxyBridge.openpgpEncryptIndexKey = async (plaintext: string) => `fake-openpgp:${plaintext}`;
@@ -61,6 +48,16 @@ export class FakeMainThreadBridge {
             method: K,
             args: Parameters<SearchMetrics[K]>[0]
         ) => dispatchSearchMetric(method, structuredClone(args));
+    }
+
+    /** Scope IDs for which fetchLastEventIdForTreeScopeId was called. */
+    get fetchedEventIdScopes(): string[] {
+        return this.fakeEventsSource.latestEventIdScopes;
+    }
+
+    /** Cursor the scope subscription resumed from. */
+    getSubscribedCursor(scopeId: TreeEventScopeId): string | undefined {
+        return this.fakeEventsSource.subscribedCursors.get(scopeId);
     }
 
     /** Set the root node returned by getMyFilesRootFolder. */
@@ -110,12 +107,12 @@ export class FakeMainThreadBridge {
 
     /** Push a tree event to a subscribed scope. */
     emitEvent(scopeId: TreeEventScopeId, event: DriveEvent): void {
-        this.fakeSearchClient.emitEvent(scopeId, event);
+        this.fakeEventsSource.emitEvent(scopeId, event);
     }
 
     /** Check if a scope subscription was disposed. */
     wasDisposed(scopeId: TreeEventScopeId): boolean {
-        return this.fakeSearchClient.wasDisposed(scopeId);
+        return this.fakeEventsSource.wasDisposed(scopeId);
     }
 
     /** Returns the real MainThreadBridge instance. */

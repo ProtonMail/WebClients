@@ -27,6 +27,7 @@ import { SharedWorkerAPI } from './SharedWorkerAPI';
 import { IndexReader } from './index/IndexReader';
 import { IndexRegistry } from './index/IndexRegistry';
 import { IndexerTaskQueue } from './indexer/IndexerTaskQueue';
+import { TreeSubscriptionRegistry } from './indexer/TreeSubscriptionRegistry';
 
 setupRealSearchLibraryWasm();
 
@@ -1117,6 +1118,85 @@ describe('SharedWorkerAPI integration', () => {
             await state.waitForSearchable();
             await verifyThatUserCanSearchIndexProperly(api);
             state.expectNeverInitialIndexingSinceCheckpoint();
+        }, 10_000);
+
+        it('a visible client B takes over the events when the active client A is hidden', async () => {
+            const bridgeB = createBridge();
+            await api.registerClient(USER_ID, CLIENT_A, bridge.asBridge());
+            await state.waitForSearchable();
+            await api.registerClient(USER_ID, CLIENT_B, bridgeB.asBridge());
+            await state.expectNext({ isSearchable: true });
+
+            state.checkpoint();
+            // A stays hidden for 2 heartbeats.
+            api.heartbeatClient(CLIENT_A, false);
+            api.heartbeatClient(CLIENT_A, false);
+            api.heartbeatClient(CLIENT_B, true);
+
+            await state.waitForSearchable();
+            // A's subscription is dropped, and B's tab now provides the events.
+            expect(bridge.wasDisposed(SCOPE_ID)).toBe(true);
+            await vi.waitFor(() =>
+                expect(() =>
+                    bridgeB.emitEvent(SCOPE_ID, { type: 'fast_forward', eventId: 'evt-b' } as DriveEvent)
+                ).not.toThrow()
+            );
+            await verifyThatUserCanSearchIndexProperly(api);
+            state.expectNeverInitialIndexingSinceCheckpoint();
+        }, 10_000);
+    });
+
+    describe('Scenario: back-to-back tab handovers', () => {
+        it('ends with one running indexer, bound to the last active tab', async () => {
+            const bridgeB = createBridge();
+            await api.registerClient(USER_ID, CLIENT_A, bridge.asBridge());
+            await state.waitForSearchable();
+            await api.registerClient(USER_ID, CLIENT_B, bridgeB.asBridge());
+            await state.expectNext({ isSearchable: true });
+
+            const running = new Set<IndexerTaskQueue>();
+            const start = IndexerTaskQueue.prototype.start;
+            const stop = IndexerTaskQueue.prototype.stop;
+            vi.spyOn(IndexerTaskQueue.prototype, 'start').mockImplementation(async function (this: IndexerTaskQueue) {
+                running.add(this);
+                return start.call(this);
+            });
+            vi.spyOn(IndexerTaskQueue.prototype, 'stop').mockImplementation(async function (this: IndexerTaskQueue) {
+                running.delete(this);
+                return stop.call(this);
+            });
+            // B's startup is slow.
+            let releaseB = () => {};
+            const createRegistry = TreeSubscriptionRegistry.create.bind(TreeSubscriptionRegistry);
+            vi.spyOn(TreeSubscriptionRegistry, 'create').mockImplementationOnce(async (...args) => {
+                await new Promise<void>((resolve) => {
+                    releaseB = resolve;
+                });
+                return createRegistry(...args);
+            });
+
+            // A → B, then back to A while B is still starting. Each tab stays
+            // hidden for 2 heartbeats, so that the other one takes over.
+            api.heartbeatClient(CLIENT_A, false);
+            api.heartbeatClient(CLIENT_A, false);
+            api.heartbeatClient(CLIENT_B, true);
+            await advanceTime(200);
+            api.heartbeatClient(CLIENT_B, false);
+            api.heartbeatClient(CLIENT_B, false);
+            api.heartbeatClient(CLIENT_A, true);
+            await advanceTime(200);
+            releaseB();
+            await advanceTime(1_000);
+
+            await vi.waitFor(() => expect(running.size).toBe(1));
+            await advanceTime(1_000);
+            expect(running.size).toBe(1);
+            expect(() =>
+                bridge.emitEvent(SCOPE_ID, { type: 'fast_forward', eventId: 'evt-a' } as DriveEvent)
+            ).not.toThrow();
+            expect(() =>
+                bridgeB.emitEvent(SCOPE_ID, { type: 'fast_forward', eventId: 'evt-b' } as DriveEvent)
+            ).toThrow();
         }, 10_000);
     });
 

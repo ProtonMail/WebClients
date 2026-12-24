@@ -61,20 +61,11 @@ vi.mock('@proton/app-context/useConfig', () => ({
     useConfig: () => ({ APP_VERSION: '1.0.0' }),
 }));
 
-vi.mock('@proton/app-context/useApi', () => ({
-    useApi: () => vi.fn(),
-}));
-
 vi.mock('@proton/drive/sdk', async () => ({
     ...(await vi.importActual('@proton/drive/sdk')),
     useDrive: () => ({
         drive: { onMessage: vi.fn().mockReturnValue(vi.fn()) },
-        internal: { createSearchDriveInstance: vi.fn().mockReturnValue({}) },
     }),
-}));
-
-vi.mock('@proton/shared/lib/api/drive/volume', () => ({
-    queryLatestVolumeEvent: vi.fn(),
 }));
 
 function resetSingleton() {

@@ -23,10 +23,10 @@ export class IndexPopulatorTask extends BaseTask {
     async execute(ctx: TaskContext): Promise<void> {
         const { populator } = this;
 
-        // Resolve lastEventId: from DB (previous session) or from API (first time).
+        // Resolve lastEventId: from DB (previous session) or from the SDK (first time).
         const sub = await ctx.db.getSubscription(populator.treeEventScopeId);
         const lastEventId =
-            sub?.lastEventId ?? (await ctx.bridge.fetchLastEventIdForTreeScopeId(populator.treeEventScopeId)).EventID;
+            sub?.lastEventId ?? (await ctx.bridge.fetchLastEventIdForTreeScopeId(populator.treeEventScopeId));
 
         // Always register tree subscription (needed for live events even if scan is done).
         await ctx.treeSubscriptionRegistry.register(populator.treeEventScopeId, populator, lastEventId, Date.now());

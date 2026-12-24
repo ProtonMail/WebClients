@@ -28,15 +28,10 @@ describe('setDriveClientsForTest', () => {
         expect(getDrivePerNodeType(NodeType.Photo)).toBe(photos);
     });
 
-    it('serves the clients to useDrive, search included', () => {
+    it('serves the clients to useDrive', () => {
         const { result } = renderHook(() => useDrive(), { wrapper: getStoreWrapper().Wrapper });
 
         expect(result.current.drive).toBe(drive);
         expect(result.current.internal.photos).toBe(photos);
-        expect(
-            result.current.internal.createSearchDriveInstance({
-                latestEventIdProvider: { getLatestEventId: async () => null } as never,
-            })
-        ).toBe(drive);
     });
 });

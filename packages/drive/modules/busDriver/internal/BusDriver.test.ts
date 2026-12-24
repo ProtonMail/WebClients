@@ -38,7 +38,15 @@ vi.mock('./errorHandling', async () => {
 // A new mock per service, so that the drive and photos ones can be told apart.
 vi.mock('./ScopeEvents', () => ({
     ScopeEvents: vi.fn(function () {
-        return { subscribe: vi.fn(), unsubscribe: vi.fn(), pollNow: vi.fn(), stop: vi.fn() };
+        return {
+            subscribe: vi.fn(),
+            unsubscribe: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            getLatestEventId: vi.fn(async () => 'e-latest'),
+            pollNow: vi.fn(),
+            stop: vi.fn(),
+        };
     }),
 }));
 
@@ -459,6 +467,21 @@ describe('BusDriver', () => {
                 { type: BusDriverEventName.DELETED_NODES, uids: ['uid'] },
                 mockPhotosClient
             );
+        });
+
+        it('should add search as a listener of My files', async () => {
+            const consumer = { id: 'search', cursor: 'e-1', onEvent: vi.fn() };
+
+            eventBus.subscribeEventsConsumer('own-scope', consumer);
+            eventBus.unsubscribeEventsConsumer('own-scope', 'search');
+
+            const [drive] = scopeEventsServices();
+            expect(drive.addListener).toHaveBeenCalledWith({
+                ...consumer,
+                treeEventScopeId: 'own-scope',
+            });
+            expect(drive.removeListener).toHaveBeenCalledWith('search');
+            await expect(eventBus.getLatestEventId('own-scope')).resolves.toBe('e-latest');
         });
 
         it('should stop both services on reset and create new ones afterwards', async () => {

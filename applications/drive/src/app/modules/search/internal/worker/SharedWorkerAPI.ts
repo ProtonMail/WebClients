@@ -55,6 +55,10 @@ export class SharedWorkerAPI {
     private searchMetrics: SearchMetrics | null = null;
     private appVersionChannel: SearchAppVersionChannel;
     private releaseEngineLock: (() => void) | null = null;
+    // Active client changes run one at a time, in order: two overlapping
+    // startups would leave two indexers running.
+    private clientChange: Promise<void> = Promise.resolve();
+    private pendingClientChanges = 0;
 
     constructor(
         private appVersion: string,
@@ -79,7 +83,7 @@ export class SharedWorkerAPI {
                 Logger.info(
                     `SharedWorkerAPI: search version mismatch (ours: ${this.appVersion}, theirs: ${theirVersion}), shutting down`
                 );
-                this.disposeInternals()
+                this.queueClientChange(() => this.disposeInternals())
                     .catch((error: unknown) =>
                         searchMetrics.markSearchOtherError({
                             error,
@@ -123,7 +127,13 @@ export class SharedWorkerAPI {
         // active clears the copy in onClientAvailable, so it is never replayed; the check keeps
         // that true if the order changes.
         const isActiveClient = this.clientsCoordinator.getActiveClientId() === clientId;
-        if (isNewClient && !isActiveClient && Object.keys(this.broadcastedState).length > 0) {
+        // During a handover, the copy belongs to the indexer being replaced.
+        if (
+            isNewClient &&
+            !isActiveClient &&
+            this.pendingClientChanges === 0 &&
+            Object.keys(this.broadcastedState).length > 0
+        ) {
             this.stateChannel?.postMessage(this.broadcastedState);
         }
     }
@@ -298,17 +308,34 @@ export class SharedWorkerAPI {
             // onClientAvailable already reports classified errors to stateChannel/Sentry
             // internally before re-throwing; this catch only stops that re-throw from
             // becoming an unhandled rejection.
-            this.onClientAvailable(newClientContext).catch((error: unknown) =>
-                Logger.error('SharedWorkerAPI: onClientAvailable failed', error)
-            );
+            const logFailure = (error: unknown) => Logger.error('SharedWorkerAPI: onClientAvailable failed', error);
+            this.queueClientChange(async () => {
+                // Another tab became active meanwhile: its own change follows.
+                if (this.clientsCoordinator.getActiveClientId() !== newClientContext.clientId) {
+                    return;
+                }
+                const { running } = await this.onClientAvailable(newClientContext);
+                // The indexer runs until it's stopped, outside the change.
+                running.catch(logFailure);
+            }).catch(logFailure);
         } else {
-            this.disposeInternals().catch((error: unknown) =>
+            this.queueClientChange(() => this.disposeInternals()).catch((error: unknown) =>
                 searchMetrics.markSearchOtherError({
                     error,
                     message: 'SharedWorkerAPI: disposeInternals failed after last client disconnected',
                 })
             );
         }
+    }
+
+    // Runs the change after the previous ones, even if they failed.
+    private queueClientChange(change: () => Promise<void>): Promise<void> {
+        this.pendingClientChanges++;
+        const run = this.clientChange.then(change).finally(() => {
+            this.pendingClientChanges--;
+        });
+        this.clientChange = run.catch(() => {});
+        return run;
     }
 
     private async disposeInternals(): Promise<void> {
@@ -390,7 +417,11 @@ export class SharedWorkerAPI {
         });
     }
 
-    private async onClientAvailable(clientContext: ClientContext): Promise<void> {
+    /**
+     * Starts the indexer for the client. Resolves once it's created, with its
+     * run, which ends when it's stopped.
+     */
+    private async onClientAvailable(clientContext: ClientContext): Promise<{ running: Promise<void> }> {
         await this.disposeInternals();
 
         // Opened before any of the work below so a startup failure still has a channel to report
@@ -426,17 +457,28 @@ export class SharedWorkerAPI {
                 }
             });
 
-            await indexer.start();
+            const running = indexer.start().catch((error: unknown) => {
+                // Ignore a stopping indexer, it no longer speaks for the worker.
+                if (this.indexer === indexer) {
+                    this.reportStartupFailure(error);
+                }
+                throw error;
+            });
+            return { running };
         } catch (error) {
-            Logger.error('SharedWorkerAPI: failed to start indexer', error);
-            // Startup runs outside the task queue, so nothing else would ever set permanentError:
-            // without this the indexer just silently never starts and the user gets no explanation
-            // and no recovery action.
-            const permanentError = classifyPermanentError(error);
-            if (permanentError) {
-                this.broadcastState({ isIndexing: false, isSearchable: false, permanentError });
-            }
+            this.reportStartupFailure(error);
             throw error;
+        }
+    }
+
+    private reportStartupFailure(error: unknown) {
+        Logger.error('SharedWorkerAPI: failed to start indexer', error);
+        // Startup runs outside the task queue, so nothing else would ever set permanentError:
+        // without this the indexer just silently never starts and the user gets no explanation
+        // and no recovery action.
+        const permanentError = classifyPermanentError(error);
+        if (permanentError) {
+            this.broadcastState({ isIndexing: false, isSearchable: false, permanentError });
         }
     }
 }

@@ -9,7 +9,7 @@ How Drive Web learns about changes made elsewhere (other tabs, devices, people),
     - **Photos:** only in the Photos section, Trash and Shared by me, which list photos too.
     - **An open shared folder or album:** only while it's open.
     - **Never** the items listed in Shared with me, nor shared folders expanded in a folder tree: that would be one scope per sharer, every 30s.
-2. **Nothing is polled once the page has stayed hidden for 30 s** (`PAUSE_WHEN_HIDDEN_AFTER_MS`). Every scope is then removed from the scheduler, and added back when the page is visible again. Adding a scope polls it right away, from its cursor. Quick tab switches change nothing, and a page opened hidden is paused right away. The search module still polls on its own while hidden, until it moves to the shared polling (rule 7).
+2. **Nothing is polled once the page has stayed hidden for 30 s** (`PAUSE_WHEN_HIDDEN_AFTER_MS`). Every scope is then removed from the scheduler, and added back when the page is visible again. Adding a scope polls it right away, from its cursor. Quick tab switches change nothing, and a page opened hidden is paused right away.
 3. **Shared content relies on core events.** New shares, invitations, lost access and shared-with-me changes arrive as `SharedWithMeUpdated` → `REFRESH_SHARED_WITH_ME`. Shared folders reload when expanded in a tree.
 4. **The SDK owns timing and retries.**
     - The scheduler polls every scope in the foreground, every 30s: the client's own scope always is, another scope is put there when added. It plans the next poll once the current one has ended.
@@ -25,10 +25,10 @@ How Drive Web learns about changes made elsewhere (other tabs, devices, people),
 
     Inside Drive, views rely on `mainContainer` for My files and don't subscribe to it themselves: BusDriver listeners get every event, whatever context made it polled. Consumers in `packages/drive` that can run without the Drive main container, like the folder tree, subscribe themselves.
 
-    Nothing in Drive calls `iterateEvents`, `getEventScheduler` or the deprecated `subscribeToTreeEvents` outside BusDriver, except the search module's own subscription, until search moves to the shared polling. Outside Drive, Lumo still uses the deprecated subscriptions until it moves to `iterateEvents` (!33173), and Docs polls its open document itself (see "Other apps").
+    Nothing in Drive calls `iterateEvents`, `getEventScheduler` or the deprecated `subscribeToTreeEvents` outside BusDriver. Outside Drive, Lumo still uses the deprecated subscriptions until it moves to `iterateEvents` (!33173), and Docs polls its open document itself (see "Other apps").
 
 8. **Every SDK event type is handled.** The `switch` in `BusDriver.handleSdkEvent` lists each `DriveEventType` and ends with a `never` check, so a new type fails to compile instead of being ignored.
-9. **Consecutive deletions in one poll share a DELETED_NODES event.** A batch ends at 500 nodes, before any other event, or at the end of the poll. Its cursor is the last deletion delivered.
+9. **Consecutive deletions in one poll share a DELETED_NODES event.** A batch ends at 500 nodes, before any other event, or at the end of the poll. Its cursor is the last deletion delivered. Listeners with their own cursor (search) get each deletion on its own, with its event ID.
 
 ## Model
 
@@ -65,7 +65,7 @@ BusDriver
 | `SharedWithMeUpdated` (core events) | `REFRESH_SHARED_WITH_ME` |
 | `TreeRefresh` | `REFRESH_TREE`: events were missed, views of the scope reload |
 | `FastForward` | None, cursor only |
-| `TreeRemove` | None: the scope isn't accessible anymore. It's not polled until its contexts leave and come back. Reported for the own scope only. A scope polled without a cursor throws `UnsubscribeFromEventsSourceError` instead, handled the same. A shared scope polled from a cursor whose access was removed is refused with `NOT_ALLOWED` (2011, no membership anymore), handled the same too |
+| `TreeRemove` | None: the scope isn't accessible anymore. It's not polled until its contexts leave and come back. A scope polled without a cursor throws `UnsubscribeFromEventsSourceError` instead, handled the same. A shared scope polled from a cursor whose access was removed is refused with `NOT_ALLOWED` (2011, no membership anymore), handled the same too. The own scope polled from a cursor stays the user's: it continues from its latest event ID, and views and listeners get a `TreeRefresh` (`REFRESH_TREE`) instead, so My files never stops being polled for the session. It's lost, and reported, only if not accessible from its latest event either |
 
 A view that handles `REFRESH_TREE` reloads only for the scopes it shows, aborts its reload still running, and keeps what it shows while reloading. Once the listing succeeds, it drops what was shown before and is no longer listed; a failed reload keeps everything.
 
@@ -75,6 +75,18 @@ A view that handles `REFRESH_TREE` reloads only for the scopes it shows, aborts 
 
 - `reloadOnMissedEvents` does the subscription, the scope filter and the aborts, and reports a failed reload without a notification. A reload aborts the previous one of the same scope; a view that lists several scopes in one reload (Trash, Shared by me, Photos) aborts the previous one of any scope (`abortPrevious: 'anyScope'`), so two full reloads never run at once.
 - `removeNotListed` drops what was shown before and is no longer listed, once a listing has succeeded.
+
+### Search
+
+- Search indexes only My files, and saves the event ID of what it indexed with its index.
+- It's a listener of My files in the drive client's `ScopeEvents`, with that saved cursor (`subscribeEventsConsumer`). It keeps My files polled like a context, and is paused with it. In the next poll, it catches up alone from its cursor, so it never runs alongside another poll. It then gets events together with `BusDriver`, without extra requests.
+- Events between the shared cursor and the end of the catch-up reach it twice. Search is idempotent.
+- If the shared poll has no cursor yet, it continues from where the catch-up ended, so search never skips events.
+- A failed catch-up is reported and retried at the next poll. The other events of the poll still reach `BusDriver`.
+- A saved cursor that is invalid (`ValidationError`) or not accessible (`TreeRemove` during the catch-up) is reported once. Search alone gets a `TreeRefresh` at the shared cursor (or the latest event ID), reindexes, then gets the next events with `BusDriver`. My files stays polled.
+- The search worker runs in the visible tab: when the tab providing its events stays hidden for 2 heartbeats in a row (5 to 10 s) and another one is visible, the visible one takes over. A quick tab switch keeps the indexer where it is.
+- Without a saved cursor, search starts from the latest event ID (`getLatestEventId`).
+- `TreeRefresh` makes it index My files again. `TreeRemove` reaches it whatever its cursor, when My files isn't accessible anymore, and it drops its index of My files.
 
 ### Failures
 

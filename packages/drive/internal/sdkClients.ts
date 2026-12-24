@@ -5,5 +5,4 @@ import type { ProtonDrivePhotosClient } from '@protontech/drive-sdk/dist/protonD
 export const sdkClients = {} as {
     drive: ProtonDriveClient;
     photos: ProtonDrivePhotosClient;
-    searchForTest?: ProtonDriveClient;
 };

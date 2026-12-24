@@ -15,7 +15,7 @@ import {
     SdkClient,
     type SdkClientName,
 } from './BusDriverTypes';
-import { type ScopeEvent, ScopeEvents } from './ScopeEvents';
+import { type ScopeEvent, ScopeEvents, type ScopeEventsListener } from './ScopeEvents';
 import { sendErrorReport } from './errorHandling';
 
 const logger = logging.getLogger('bus-driver');
@@ -295,6 +295,29 @@ class BusDriver {
         if (this.debugMode) {
             logDebug('[BusDriver] Unsubscribed from scope events', { context, client });
         }
+    }
+
+    /**
+     * Adds a listener of My files with its own cursor. Used by the search
+     * indexer, which resumes from its persisted cursor: it catches up alone,
+     * then shares the polling of My files.
+     */
+    subscribeEventsConsumer(
+        treeEventScopeId: string,
+        consumer: Pick<ScopeEventsListener, 'id' | 'cursor' | 'onEvent'>
+    ): void {
+        this.getMyFilesEvents().addListener({ ...consumer, treeEventScopeId });
+    }
+
+    unsubscribeEventsConsumer(_treeEventScopeId: string, consumerId: string): void {
+        this.myFilesEvents?.removeListener(consumerId);
+    }
+
+    /**
+     * Returns the latest event ID of a drive scope without processing events.
+     */
+    async getLatestEventId(treeEventScopeId: string): Promise<string> {
+        return this.getMyFilesEvents().getLatestEventId(treeEventScopeId);
     }
 
     /**
