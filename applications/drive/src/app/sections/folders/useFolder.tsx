@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { EnrichedError, handleSdkError } from '@proton/drive/legacy/errorHandling';
+import { removeNotListed } from '@proton/drive/modules/busDriver';
 import { useFlagsDriveSheet } from '@proton/drive/modules/flags';
 import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { driveMetrics } from '@proton/drive/modules/metrics';
@@ -12,6 +13,7 @@ import { MemberRole, useDrive } from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { noDataLoadMetric } from '../../utils/noDataLoadMetric';
 import { useDevicesStore } from '../devices/useDevices.store';
 import { mapNodeToFolderViewItem } from './mapNodeToFolderViewItem';
 import { type FolderViewItem, useFolderStore } from './useFolder.store';
@@ -53,15 +55,29 @@ export function useFolder() {
     const load = useCallback(
         // TODO: after FileBrowser migration, this params can be passed in the hook main function
         // and immediately added to the store in order to listen for events right away
-        async (folderNodeUid: string, folderShareId: string, ac: AbortController) => {
-            const { onItemsLoadedToState, onFinished } = driveMetrics.drivePerformance.startDataLoad('folder');
+        /**
+         * With `reconcile` (a reload in the background after missed events),
+         * what is shown stays while listing, without loading state, metric or
+         * notification. Once the listing succeeds, the items shown before and
+         * not listed anymore are removed; items added meanwhile by events are
+         * kept. A failed reload keeps everything and throws, for the caller to
+         * report.
+         */
+        async (folderNodeUid: string, folderShareId: string, abortSignal: AbortSignal, { reconcile = false } = {}) => {
+            const { onItemsLoadedToState, onFinished } = reconcile
+                ? noDataLoadMetric
+                : driveMetrics.drivePerformance.startDataLoad('folder');
 
             const { setIsLoading, reset, setItems, setFolder, setRole, setPermissions } = useFolderStore.getState();
             const { getByRootFolderUid } = useDevicesStore.getState();
-            reset();
-            setIsLoading(true);
+            const uidsBefore = reconcile ? useFolderStore.getState().items.keys() : [];
+            const listedUids = new Set<string>();
+            if (!reconcile) {
+                reset();
+                setIsLoading(true);
+            }
             const { loadGeneration } = useFolderStore.getState();
-            const isStale = () => ac.signal.aborted || useFolderStore.getState().loadGeneration !== loadGeneration;
+            const isStale = () => abortSignal.aborted || useFolderStore.getState().loadGeneration !== loadGeneration;
 
             try {
                 const hierarchy = await drive.getNodeHierarchy(folderNodeUid);
@@ -124,15 +140,20 @@ export function useFolder() {
                 });
 
                 try {
-                    const childUidsIterator = drive.iterateFolderChildrenNodeUids(folderNodeUid, undefined, ac.signal);
+                    const childUidsIterator = drive.iterateFolderChildrenNodeUids(
+                        folderNodeUid,
+                        undefined,
+                        abortSignal
+                    );
                     for await (const maybeNode of iterateNodesFromUidsGenerator(childUidsIterator, drive, {
-                        signal: ac.signal,
+                        signal: abortSignal,
                     })) {
                         try {
                             if (isStale()) {
                                 return;
                             }
 
+                            listedUids.add(maybeNode.uid);
                             const item = await mapNodeToFolderViewItem(maybeNode, folderShareId, drive);
                             itemsBatch.push(item);
                         } catch (e) {
@@ -148,7 +169,14 @@ export function useFolder() {
                 if (isStale()) {
                     return;
                 }
-                if (showErrorNotification) {
+                if (reconcile) {
+                    removeNotListed({
+                        before: uidsBefore,
+                        listed: listedUids,
+                        remove: useFolderStore.getState().removeItems,
+                    });
+                }
+                if (showErrorNotification && !reconcile) {
                     createNotification({
                         type: 'error',
                         text: c('Error').t`We were not able to load some items`,
@@ -161,9 +189,12 @@ export function useFolder() {
                 }
                 const error =
                     e instanceof Error ? e : new Error(c('Error').t`Something went wrong during folder listing`);
+                if (reconcile) {
+                    throw error;
+                }
                 handleFolderError(error);
             } finally {
-                if (!isStale()) {
+                if (!isStale() && !reconcile) {
                     setIsLoading(false);
                 }
             }

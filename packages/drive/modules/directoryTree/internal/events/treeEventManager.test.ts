@@ -269,6 +269,32 @@ describe('TreeEventManager', () => {
             }
         );
 
+        it.each([BusDriverEventName.CREATED_NODES, BusDriverEventName.MOVED_NODES])(
+            '%s – new node in expanded folder → added with its scope, so it reloads on REFRESH_TREE',
+            async (type) => {
+                const { store, manager } = createManager();
+                const parent = makeItem({ nodeUid: 'parent-folder' });
+                store.getState().addItem(parent);
+                store.getState().setExpanded(parent.treeItemId, true);
+                mockedGetNodeEntity.mockReturnValue({
+                    node: {
+                        uid: 'new-folder',
+                        name: 'New Folder',
+                        type: NodeType.Folder,
+                        parentUid: 'parent-folder',
+                        treeEventScopeId: 'my-files-scope',
+                    } as any,
+                    errors: new Map(),
+                });
+                mockedGetDrive.mockReturnValue({ getNode: vi.fn().mockResolvedValue({ ok: true, value: {} }) } as any);
+                expandSection(store, manager, 'myFiles');
+
+                await fireEvent({ type, items: [{ uid: 'new-folder', parentUid: 'parent-folder' }] });
+
+                expect(store.getState().items.get('new-folder')?.treeEventScopeId).toBe('my-files-scope');
+            }
+        );
+
         it('DELETED_NODES – node in expanded folder → remove from state', async () => {
             const { store, manager } = createManager();
             store.getState().addItem(makeItem({ nodeUid: 'folder-1' }));

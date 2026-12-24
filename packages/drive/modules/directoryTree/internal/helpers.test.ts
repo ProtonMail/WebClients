@@ -1,7 +1,8 @@
 import { sendErrorReport } from '../../../legacy/errorHandling';
 import type { NodeEntity, ProtonDriveClient } from '../../../sdk';
-import { MemberRole } from '../../../sdk';
-import { findEffectiveRole } from './helpers';
+import { MemberRole, NodeType } from '../../../sdk';
+import { findEffectiveRole, getFoldersToReloadByDepth, makeTreeItemId } from './helpers';
+import type { TreeStoreItem } from './types';
 
 vi.mock('../../../legacy/errorHandling');
 
@@ -155,5 +156,72 @@ describe('findEffectiveRole', () => {
             expect(mockDrive.getNode).not.toHaveBeenCalled();
             expect(result).toBe(MemberRole.Admin);
         });
+    });
+});
+
+describe('getFoldersToReloadByDepth', () => {
+    const SCOPE_ID = 'scope';
+
+    const createItem = (
+        nodeUid: string,
+        parentUid: string | null,
+        overrides?: Partial<TreeStoreItem>
+    ): TreeStoreItem => ({
+        nodeUid,
+        parentUid,
+        treeItemId: makeTreeItemId(parentUid, nodeUid),
+        name: nodeUid,
+        type: NodeType.Folder,
+        expandable: true,
+        isSharedWithMe: false,
+        treeEventScopeId: SCOPE_ID,
+        ...overrides,
+    });
+
+    const toMaps = (items: TreeStoreItem[], expandedUids: string[]) => ({
+        items: new Map(items.map((item) => [item.nodeUid, item])),
+        expandedTreeIds: new Map(
+            items.filter((item) => expandedUids.includes(item.nodeUid)).map((item) => [item.treeItemId, true])
+        ),
+    });
+
+    it('should list parents before their children, including collapsed ancestors of expanded folders', () => {
+        const { items, expandedTreeIds } = toMaps(
+            [createItem('root', null), createItem('a', 'root'), createItem('b', 'a'), createItem('c', 'root')],
+            ['root', 'b']
+        );
+
+        expect(getFoldersToReloadByDepth(items, expandedTreeIds, SCOPE_ID)).toEqual([['root'], ['a'], ['b']]);
+    });
+
+    it('should only list folders of the scope', () => {
+        const { items, expandedTreeIds } = toMaps(
+            [
+                createItem('section', null, { treeEventScopeId: undefined }),
+                createItem('a', 'section'),
+                createItem('other', 'section', { treeEventScopeId: 'other-scope' }),
+            ],
+            ['section', 'a', 'other']
+        );
+
+        expect(getFoldersToReloadByDepth(items, expandedTreeIds, SCOPE_ID)).toEqual([['a']]);
+    });
+
+    it('should skip folders whose parent is not in the tree anymore', () => {
+        const { items, expandedTreeIds } = toMaps(
+            [createItem('root', null), createItem('orphan', 'removed')],
+            ['root', 'orphan']
+        );
+
+        expect(getFoldersToReloadByDepth(items, expandedTreeIds, SCOPE_ID)).toEqual([['root']]);
+    });
+
+    it('should keep a directly shared folder whose parent is not in the tree', () => {
+        const { items, expandedTreeIds } = toMaps(
+            [createItem('shared', 'not-loaded', { isSharedWithMe: true }), createItem('child', 'shared')],
+            ['shared', 'child']
+        );
+
+        expect(getFoldersToReloadByDepth(items, expandedTreeIds, SCOPE_ID)).toEqual([['shared'], ['child']]);
     });
 });

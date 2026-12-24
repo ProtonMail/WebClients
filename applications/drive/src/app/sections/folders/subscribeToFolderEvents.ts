@@ -1,5 +1,5 @@
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
-import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { BusDriverEventName, getBusDriver, reloadOnMissedEvents } from '@proton/drive/modules/busDriver';
 import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getDrive } from '@proton/drive/sdk';
 
@@ -18,7 +18,15 @@ const getFolderViewItemFromUid = async (uid: string, folder: FolderViewData) => 
     return undefined;
 };
 
-export const subscribeToFolderEvents = (treeEventScopeId: string) => {
+type SubscribeToFolderEventsOptions = {
+    // Reloads the folder when events of its scope were missed.
+    onRefreshTree: (folder: FolderViewData, abortSignal: AbortSignal) => Promise<void>;
+};
+
+export const subscribeToFolderEvents = (
+    treeEventScopeId: string,
+    { onRefreshTree }: SubscribeToFolderEventsOptions
+) => {
     getBusDriver().subscribeSdkEventsScope(treeEventScopeId, 'folders');
 
     // Loads are not awaited, so many can end in the same task: writing each
@@ -101,7 +109,23 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
         }
     });
 
+    // Events were missed: the folder reloads and reconciles, keeping what it
+    // shows while reloading and if the reload fails.
+    const unsubscribeFromMissedEvents = reloadOnMissedEvents(getBusDriver(), {
+        isShownScope: (scopeId) => {
+            const { folder, treeEventScopeId: folderTreeEventScopeId } = useFolderStore.getState();
+            return Boolean(folder) && scopeId === folderTreeEventScopeId;
+        },
+        reload: async (_, abortSignal) => {
+            const { folder } = useFolderStore.getState();
+            if (folder) {
+                await onRefreshTree(folder, abortSignal);
+            }
+        },
+    });
+
     return () => {
+        unsubscribeFromMissedEvents();
         unsubscribeFromEvents();
         addedItems.drain();
         void getBusDriver().unsubscribeSdkEventsScope(treeEventScopeId, 'folders');

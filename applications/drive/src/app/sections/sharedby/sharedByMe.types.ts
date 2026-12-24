@@ -27,7 +27,7 @@ export type SharedByMeItem = {
 type SharedByMeStoreState = {
     getSharedByMeItem: (uid: string) => SharedByMeItem | undefined;
     setSharedByMeItem: (item: SharedByMeItem) => void;
-    removeSharedByMeItem: (uid: string) => void;
+    removeSharedByMeItems: (uids: readonly string[]) => void;
 };
 
 export type GetSharedByMeStoreState = () => SharedByMeStoreState;

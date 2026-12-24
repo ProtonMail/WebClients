@@ -31,6 +31,8 @@ const mockGetNodeEntity = vi.mocked(getNodeEntity);
 const mockGetNodeLocation = vi.mocked(getFormattedNodeLocation);
 const mockGetSignatureIssues = vi.mocked(getSignatureIssues);
 const mockGetOldestShareCreationTime = vi.mocked(getOldestShareCreationTime);
+// Reloads still running, unless a test ends them.
+const reload = vi.fn((_signal: AbortSignal) => new Promise<void>(() => {}));
 
 const mockDrive = {
     getNode: vi.fn(),
@@ -39,12 +41,24 @@ const mockDrive = {
 
 const mockEventManager = {
     subscribe: vi.fn(),
+    isMyFilesOrPhotosScope: vi.fn((id: string) => id === 'my-files-scope' || id === 'my-photos-scope'),
+};
+
+const getSubscribedHandler = (eventName: BusDriverEventName) => {
+    const call = mockEventManager.subscribe.mock.calls.find((call) => call[0] === eventName);
+    if (!call) {
+        throw new Error(`Nothing subscribed to ${eventName}`);
+    }
+    return call[1];
 };
 
 const mockStore = {
     getSharedByMeItem: vi.fn(),
     setSharedByMeItem: vi.fn(),
-    removeSharedByMeItem: vi.fn(),
+    updateSharedByMeItem: vi.fn(),
+    removeSharedByMeItems: vi.fn(),
+    sharedByMeItems: new Map(),
+    setLoading: vi.fn(),
 };
 
 const createMockNode = (overrides = {}) =>
@@ -81,7 +95,7 @@ describe('subscribeToSharedByMeEvents', () => {
     beforeEach(() => {
         vi.clearAllMocks();
 
-        mockUnsubscribeFunctions = [vi.fn(), vi.fn(), vi.fn()];
+        mockUnsubscribeFunctions = [vi.fn(), vi.fn(), vi.fn(), vi.fn()];
 
         mockGetDrivePerNodeType.mockReturnValue(mockDrive as any);
         mockGetBusDriver.mockReturnValue(mockEventManager as any);
@@ -91,6 +105,7 @@ describe('subscribeToSharedByMeEvents', () => {
                 BusDriverEventName.CREATED_NODES,
                 BusDriverEventName.UPDATED_NODES,
                 BusDriverEventName.DELETED_NODES,
+                BusDriverEventName.REFRESH_TREE,
             ].indexOf(eventType);
             return mockUnsubscribeFunctions[index];
         });
@@ -117,15 +132,16 @@ describe('subscribeToSharedByMeEvents', () => {
     });
 
     it('should subscribe to all required event types', () => {
-        subscribeToSharedByMeEvents(() => mockStore);
+        subscribeToSharedByMeEvents(() => mockStore, { reload });
 
         expect(mockEventManager.subscribe).toHaveBeenCalledWith(BusDriverEventName.CREATED_NODES, expect.any(Function));
         expect(mockEventManager.subscribe).toHaveBeenCalledWith(BusDriverEventName.UPDATED_NODES, expect.any(Function));
         expect(mockEventManager.subscribe).toHaveBeenCalledWith(BusDriverEventName.DELETED_NODES, expect.any(Function));
+        expect(mockEventManager.subscribe).toHaveBeenCalledWith(BusDriverEventName.REFRESH_TREE, expect.any(Function));
     });
 
     it('should return cleanup function that unsubscribes from all events', () => {
-        const cleanup = subscribeToSharedByMeEvents(() => mockStore);
+        const cleanup = subscribeToSharedByMeEvents(() => mockStore, { reload });
 
         cleanup();
 
@@ -139,9 +155,7 @@ describe('subscribeToSharedByMeEvents', () => {
 
         beforeEach(() => {
             subscribeToSharedByMeEvents(() => mockStore);
-            createdNodesHandler = mockEventManager.subscribe.mock.calls.find(
-                (call) => call[0] === BusDriverEventName.CREATED_NODES
-            )![1];
+            createdNodesHandler = getSubscribedHandler(BusDriverEventName.CREATED_NODES);
         });
 
         it('should add new shared items not yet in store', async () => {
@@ -205,9 +219,7 @@ describe('subscribeToSharedByMeEvents', () => {
 
         beforeEach(() => {
             subscribeToSharedByMeEvents(() => mockStore);
-            updatedNodesHandler = mockEventManager.subscribe.mock.calls.find(
-                (call) => call[0] === BusDriverEventName.UPDATED_NODES
-            )![1];
+            updatedNodesHandler = getSubscribedHandler(BusDriverEventName.UPDATED_NODES);
         });
 
         it('should remove items that are no longer shared', async () => {
@@ -219,7 +231,7 @@ describe('subscribeToSharedByMeEvents', () => {
 
             await updatedNodesHandler(event, mockDrive);
 
-            expect(mockStore.removeSharedByMeItem).toHaveBeenCalledWith('node-uid-123');
+            expect(mockStore.removeSharedByMeItems).toHaveBeenCalledWith(['node-uid-123']);
             expect(mockStore.setSharedByMeItem).not.toHaveBeenCalled();
         });
 
@@ -249,7 +261,7 @@ describe('subscribeToSharedByMeEvents', () => {
 
             await updatedNodesHandler(event, mockDrive);
 
-            expect(mockStore.removeSharedByMeItem).not.toHaveBeenCalled();
+            expect(mockStore.removeSharedByMeItems).not.toHaveBeenCalled();
         });
 
         it('should handle errors and not update items when node update fails', async () => {
@@ -274,34 +286,18 @@ describe('subscribeToSharedByMeEvents', () => {
 
         beforeEach(() => {
             subscribeToSharedByMeEvents(() => mockStore);
-            deletedNodesHandler = mockEventManager.subscribe.mock.calls.find(
-                (call) => call[0] === BusDriverEventName.DELETED_NODES
-            )![1];
+            deletedNodesHandler = getSubscribedHandler(BusDriverEventName.DELETED_NODES);
         });
 
-        it('should remove deleted items that exist in store', async () => {
-            mockStore.getSharedByMeItem.mockReturnValue(createMockSharedByMeItem());
-
+        it('removes the deleted items in one batch, the store skipping those it does not show', async () => {
             const event = {
                 uids: ['node-uid-123', 'node-uid-456'],
             };
 
             await deletedNodesHandler(event);
 
-            expect(mockStore.removeSharedByMeItem).toHaveBeenCalledWith('node-uid-123');
-            expect(mockStore.removeSharedByMeItem).toHaveBeenCalledWith('node-uid-456');
-        });
-
-        it('should not remove items that are not in store', async () => {
-            mockStore.getSharedByMeItem.mockReturnValue(undefined);
-
-            const event = {
-                uids: ['node-uid-123'],
-            };
-
-            await deletedNodesHandler(event);
-
-            expect(mockStore.removeSharedByMeItem).not.toHaveBeenCalled();
+            expect(mockStore.removeSharedByMeItems).toHaveBeenCalledTimes(1);
+            expect(mockStore.removeSharedByMeItems).toHaveBeenCalledWith(['node-uid-123', 'node-uid-456']);
         });
     });
 
@@ -310,9 +306,7 @@ describe('subscribeToSharedByMeEvents', () => {
 
         beforeEach(() => {
             subscribeToSharedByMeEvents(() => mockStore);
-            createdNodesHandler = mockEventManager.subscribe.mock.calls.find(
-                (call) => call[0] === BusDriverEventName.CREATED_NODES
-            )![1];
+            createdNodesHandler = getSubscribedHandler(BusDriverEventName.CREATED_NODES);
         });
 
         it('should create item with public link when available', async () => {
@@ -374,6 +368,64 @@ describe('subscribeToSharedByMeEvents', () => {
                     haveSignatureIssues: true,
                 })
             );
+        });
+    });
+
+    describe('REFRESH_TREE event handler', () => {
+        const getRefreshTreeHandler = () =>
+            mockEventManager.subscribe.mock.calls.find(([type]) => type === BusDriverEventName.REFRESH_TREE)?.[1];
+
+        it('reloads the shared items', async () => {
+            subscribeToSharedByMeEvents(() => mockStore, { reload });
+
+            await getRefreshTreeHandler()({
+                type: BusDriverEventName.REFRESH_TREE,
+                treeEventScopeId: 'my-files-scope',
+            });
+
+            expect(reload).toHaveBeenCalledWith(expect.any(AbortSignal));
+        });
+
+        it('reloads when events of the photos were missed', async () => {
+            subscribeToSharedByMeEvents(() => mockStore, { reload });
+
+            await getRefreshTreeHandler()({
+                type: BusDriverEventName.REFRESH_TREE,
+                treeEventScopeId: 'my-photos-scope',
+            });
+
+            expect(reload).toHaveBeenCalled();
+        });
+
+        it('does not follow missed events without a reload', () => {
+            subscribeToSharedByMeEvents(() => mockStore);
+
+            expect(getRefreshTreeHandler()).toBeUndefined();
+        });
+
+        it('ignores missed events of other scopes', async () => {
+            subscribeToSharedByMeEvents(() => mockStore, { reload });
+
+            await getRefreshTreeHandler()({
+                type: BusDriverEventName.REFRESH_TREE,
+                treeEventScopeId: 'shared-folder-scope',
+            });
+
+            expect(reload).not.toHaveBeenCalled();
+        });
+
+        it('aborts the previous reload when a new one starts, and on cleanup', async () => {
+            const cleanup = subscribeToSharedByMeEvents(() => mockStore, { reload });
+            const refreshTreeHandler = getRefreshTreeHandler();
+
+            await refreshTreeHandler({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: 'my-files-scope' });
+            await refreshTreeHandler({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: 'my-files-scope' });
+            const [firstSignal, secondSignal] = reload.mock.calls.map(([signal]) => signal);
+            expect(firstSignal.aborted).toBe(true);
+            expect(secondSignal.aborted).toBe(false);
+
+            cleanup();
+            expect(secondSignal.aborted).toBe(true);
         });
     });
 });

@@ -46,7 +46,7 @@ BusDriver
 
 ### Polling
 
-- The first context creates the client's SDK scheduler and adds the scope to it, which polls it right away. Without a cursor, that first poll returns a `FastForward` with the latest event ID.
+- The first context creates the client's SDK scheduler and adds the scope to it, which polls it right away, once: for another scope, the poll the SDK starts when putting it in the foreground is skipped. Without a cursor, that first poll returns a `FastForward` with the latest event ID.
 - A scope given by its ID that is the client's own scope counts as the own scope: it's polled once.
 - Only one poll per scope runs at a time. A poll requested meanwhile runs once more after it, so that it gets the latest events.
 - Double-clicking a sidebar item polls My files right away (`pollSdkEventsMyUpdatesNow`).
@@ -62,9 +62,18 @@ BusDriver
 | --- | --- |
 | `NodeCreated`, `NodeUpdated`, `NodeDeleted` | `CREATED_NODES`, `UPDATED_NODES`, `DELETED_NODES` |
 | `SharedWithMeUpdated` (core events) | `REFRESH_SHARED_WITH_ME` |
-| `TreeRefresh` | `REFRESH_TREE`: events were missed. Trash, devices, the photos timeline and albums reload what they show of the scope; the other views don't reload on it yet |
+| `TreeRefresh` | `REFRESH_TREE`: events were missed, views of the scope reload |
 | `FastForward` | None, cursor only |
 | `TreeRemove` | None: the scope isn't accessible anymore. It's not polled until its contexts leave and come back. Reported for the own scope only. A scope polled without a cursor throws `UnsubscribeFromEventsSourceError` instead, handled the same. A shared scope polled from a cursor whose access was removed is refused with `NOT_ALLOWED` (2011, no membership anymore), handled the same too |
+
+A view that handles `REFRESH_TREE` reloads only for the scopes it shows, aborts its reload still running, and keeps what it shows while reloading. Once the listing succeeds, it drops what was shown before and is no longer listed; a failed reload keeps everything.
+
+- Folders, Shared by me and the folder tree reload in the background: no loading state, performance metric or notification. A Shared by me reload that replaces its first load still running takes over that load's loading state and notification. Trash, devices and Photos show their loading state while reloading; Trash also records its performance metric and notifies once about items that failed to load. In every view, a failed reload is reported by `reloadOnMissedEvents`, without a notification.
+- Trash and Shared by me show My files and the photos (`isMyFilesScope`, `isMyPhotosScope`), devices My files, Photos its own scope and the open album's, and the folder view the open folder's scope.
+- The folder tree reloads the expanded folders of the scope and their ancestors in it, parents first, up to 4 folders at once. A folder no longer listed is dropped with its subtree; a folder shared directly with the user that left its parent goes back under Shared with me. The lists of devices and of Shared with me are not reloaded: Shared with me changes arrive as `REFRESH_SHARED_WITH_ME`.
+
+- `reloadOnMissedEvents` does the subscription, the scope filter and the aborts, and reports a failed reload without a notification. A reload aborts the previous one of the same scope; a view that lists several scopes in one reload (Trash, Shared by me, Photos) aborts the previous one of any scope (`abortPrevious: 'anyScope'`), so two full reloads never run at once.
+- `removeNotListed` drops what was shown before and is no longer listed, once a listing has succeeded.
 
 ### Failures
 

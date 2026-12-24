@@ -3,8 +3,12 @@ import { useCallback, useEffect, useRef } from 'react';
 import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
+import runInQueue from '@proton/shared/lib/helpers/runInQueue';
+import noop from '@proton/utils/noop';
+
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
 import { MemberRole, NodeType, useDrive } from '../../../sdk';
+import { getBusDriver, reloadOnMissedEvents, removeNotListed } from '../../busDriver';
 import { createIntervalBuffer } from '../../intervalBuffer';
 import { getDeviceName, getNodeName, iterateNodesFromUidsGenerator } from '../../nodes';
 import { directoryTreeStoreFactory } from './directoryTreeStoreFactory';
@@ -14,12 +18,51 @@ import {
     DEVICES_ROOT_ID,
     SHARED_WITH_ME_ROOT_ID,
     findEffectiveRole,
+    getDeviceTreeEventScopeId,
+    getFoldersToReloadByDepth,
     getNodeUidFromTreeItemId,
     makeTreeItemId,
 } from './helpers';
 import { toTree } from './toTree';
 import type { DirectoryTreeStore, TreeStoreItem } from './types';
 import { DirectoryTreeRootType } from './types';
+
+// Folders of one tree level reloaded at the same time after missed events.
+const MAX_PARALLEL_FOLDER_RELOADS = 4;
+
+/**
+ * Removes nodes and everything loaded under them, in one store write. A node
+ * shared with the user directly is also listed in "Shared with me", which
+ * stores it once: it moves back there with its subtree. That section removes
+ * it if it was unshared.
+ */
+function removeSubtrees(useDirectoryTreeStore: DirectoryTreeStore, nodeUids: readonly string[]) {
+    const { items, removeItems, updateItem } = useDirectoryTreeStore.getState();
+    const childUidsByParent = new Map<string | null, string[]>();
+    for (const item of items.values()) {
+        const childUids = childUidsByParent.get(item.parentUid) ?? [];
+        childUids.push(item.nodeUid);
+        childUidsByParent.set(item.parentUid, childUids);
+    }
+    const removedUids: string[] = [];
+    const collect = (nodeUid: string) => {
+        const item = items.get(nodeUid);
+        if (!item) {
+            return;
+        }
+        if (item.isSharedWithMe) {
+            updateItem(nodeUid, {
+                parentUid: SHARED_WITH_ME_ROOT_ID,
+                treeItemId: makeTreeItemId(SHARED_WITH_ME_ROOT_ID, nodeUid),
+            });
+            return;
+        }
+        childUidsByParent.get(nodeUid)?.forEach(collect);
+        removedUids.push(nodeUid);
+    };
+    nodeUids.forEach(collect);
+    removeItems(removedUids);
+}
 
 interface DirectoryTreeOptions {
     onlyFolders?: boolean;
@@ -80,9 +123,11 @@ function useDirectoryTree(
             const batch = createIntervalBuffer<TreeStoreItem>(addItems, abortSignal);
             try {
                 for await (const device of drive.iterateDevices(abortSignal)) {
+                    const treeEventScopeId = await getDeviceTreeEventScopeId(drive, device.rootFolderUid);
                     batch.push({
                         nodeUid: device.rootFolderUid,
                         treeItemId: makeTreeItemId(DEVICES_ROOT_ID, device.rootFolderUid),
+                        treeEventScopeId,
                         parentUid: DEVICES_ROOT_ID,
                         name: getDeviceName(device),
                         type: DirectoryTreeRootType.Device,
@@ -137,7 +182,12 @@ function useDirectoryTree(
     );
 
     const loadChildren = useCallback(
-        async (parentUid: string, abortSignal: AbortSignal) => {
+        async (
+            parentUid: string,
+            abortSignal: AbortSignal,
+            // Background reloads fail silently: the error is only reported.
+            { showNotification = true }: { showNotification?: boolean } = {}
+        ) => {
             const maybeItem = useDirectoryTreeStore.getState().items.get(parentUid);
             if (!maybeItem) {
                 const error = new Error(c('Error').t`Failed to expand folder`);
@@ -184,12 +234,18 @@ function useDirectoryTree(
                 );
             }, abortSignal);
             try {
+                const childUidsBeforeLoad = useDirectoryTreeStore
+                    .getState()
+                    .getItemsByParentUid(parentUid)
+                    .map((child) => child.nodeUid);
+                const loadedUids = new Set<string>();
                 const iterateOptions = options?.onlyFolders ? { type: NodeType.Folder } : undefined;
                 const childUidsIterator = drive.iterateFolderChildrenNodeUids(parentUid, iterateOptions, abortSignal);
                 for await (const node of iterateNodesFromUidsGenerator(childUidsIterator, drive, {
                     signal: abortSignal,
                 })) {
                     const { uid, type, treeEventScopeId, deprecatedShareId } = node;
+                    loadedUids.add(uid);
                     const name = getNodeName(node);
                     const highestEffectiveRole = options?.loadPermissions
                         ? await findEffectiveRole(drive, node)
@@ -206,10 +262,21 @@ function useDirectoryTree(
                         deprecatedShareId,
                     });
                 }
+                // Children loaded before but not listed anymore were removed
+                // meanwhile (e.g. while events were missed). Children added
+                // during the listing are kept, and so are children moved to
+                // another folder meanwhile.
+                removeNotListed({
+                    before: childUidsBeforeLoad,
+                    listed: loadedUids,
+                    remove: (uids) => removeSubtrees(useDirectoryTreeStore, uids),
+                    shouldRemove: (uid) => useDirectoryTreeStore.getState().items.get(uid)?.parentUid === parentUid,
+                });
             } catch (error) {
                 handleSdkError(error, {
                     fallbackMessage: 'Failed to expand folder',
                     extra: { uid: parentUid },
+                    showNotification,
                 });
                 throw error;
             } finally {
@@ -261,6 +328,37 @@ function useDirectoryTree(
         },
         [changeExpanded, expandedTreeIds, loadChildren, eventManager]
     );
+    // Events of the scope were missed: reload every expanded folder of it.
+    // Parents reload first: a folder removed meanwhile is then dropped by its
+    // parent's reload, with its subtree, instead of failing to load.
+    // A new refresh of a scope aborts the one of the same scope still running.
+    useEffect(() => {
+        const getLevels = (treeEventScopeId: string) => {
+            const { items, expandedTreeIds } = useDirectoryTreeStore.getState();
+            return getFoldersToReloadByDepth(items, expandedTreeIds, treeEventScopeId);
+        };
+        return reloadOnMissedEvents(getBusDriver(), {
+            isShownScope: (treeEventScopeId) => getLevels(treeEventScopeId).length > 0,
+            reload: async (treeEventScopeId, signal) => {
+                for (const level of getLevels(treeEventScopeId)) {
+                    await runInQueue(
+                        level.map((nodeUid) => async () => {
+                            if (signal.aborted || !useDirectoryTreeStore.getState().items.has(nodeUid)) {
+                                return;
+                            }
+                            // Already reported by loadChildren.
+                            await loadChildren(nodeUid, signal, { showNotification: false }).catch(noop);
+                        }),
+                        MAX_PARALLEL_FOLDER_RELOADS
+                    );
+                    if (signal.aborted) {
+                        return;
+                    }
+                }
+            },
+        });
+    }, [loadChildren, useDirectoryTreeStore]);
+
     // Stop ongoing work and unregister when closing modal
     useEffect(() => {
         const controllers = expandAbortControllers.current;
@@ -279,12 +377,13 @@ function useDirectoryTree(
             const myFilesRootUid = myFilesRoot.uid;
             try {
                 const node = await drive.getNode(rootNodeUid);
-                const { uid, type } = node;
-                eventManager.setRootedOutsideMyFiles(node.treeEventScopeId !== myFilesRoot.treeEventScopeId);
+                const { uid, type, treeEventScopeId } = node;
+                eventManager.setRootedOutsideMyFiles(treeEventScopeId !== myFilesRoot.treeEventScopeId);
                 const nodeRootTreeItemId = makeTreeItemId(null, uid);
                 addItem({
                     nodeUid: uid,
                     treeItemId: nodeRootTreeItemId,
+                    treeEventScopeId,
                     parentUid: null,
                     name: uid === myFilesRootUid ? c('Title').t`My files` : getNodeName(node),
                     type,
@@ -309,11 +408,12 @@ function useDirectoryTree(
     );
 
     const initializeAllRoots = useCallback(
-        (myFilesRootUid: string) => {
-            const myFilesRootTreeItemId = makeTreeItemId(null, myFilesRootUid);
+        (myFilesRoot: { uid: string; treeEventScopeId: string }) => {
+            const myFilesRootTreeItemId = makeTreeItemId(null, myFilesRoot.uid);
             addItem({
-                nodeUid: myFilesRootUid,
+                nodeUid: myFilesRoot.uid,
                 treeItemId: myFilesRootTreeItemId,
+                treeEventScopeId: myFilesRoot.treeEventScopeId,
                 parentUid: null,
                 name: c('Title').t`My files`,
                 type: DirectoryTreeRootType.FilesRoot,
@@ -354,14 +454,13 @@ function useDirectoryTree(
     const initializeTree = useCallback(async () => {
         const strategy = options?.treeRootsStrategy ?? { type: 'ALL_ROOTS' };
         const myFilesRoot = await drive.getMyFilesRootFolder();
-        const myFilesRootUid = myFilesRoot.uid;
 
         if (strategy.type === 'FROM_NODE') {
             await initializeFromNode(strategy.rootNodeUid, myFilesRoot);
             return;
         }
 
-        initializeAllRoots(myFilesRootUid);
+        initializeAllRoots(myFilesRoot);
     }, [options?.treeRootsStrategy, drive, initializeFromNode, initializeAllRoots]);
 
     const get = useCallback((uid: string) => items.get(uid), [items]);

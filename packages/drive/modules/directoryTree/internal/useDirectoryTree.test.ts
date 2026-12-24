@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { Mocked } from 'vitest';
 
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
-import { getBusDriver } from '../../../modules/busDriver';
+import { BusDriverEventName, getBusDriver } from '../../../modules/busDriver';
 import { MemberRole, NodeType, getDrive, useDrive } from '../../../sdk';
 import { TreeEventManager } from './events/treeEventManager';
 import { DEVICES_ROOT_ID, SHARED_WITH_ME_ROOT_ID, makeTreeItemId } from './helpers';
@@ -42,7 +42,9 @@ const TEST_CONTEXT = 'directoryTree-test';
 const createDirectoryTreeHookForTest = () => {
     const hook = directoryTreeFactory();
     type DirectoryTreeHook = typeof hook;
-    return (options?: Parameters<DirectoryTreeHook>[1]) => hook(TEST_CONTEXT, options);
+    return Object.assign((options?: Parameters<DirectoryTreeHook>[1]) => hook(TEST_CONTEXT, options), {
+        getStore: hook.getStore,
+    });
 };
 
 const createMockDevice = (rootFolderUid: string, name: string) => ({
@@ -553,6 +555,7 @@ describe('useDirectoryTree', () => {
             expect(mockedHandleSdkError).toHaveBeenCalledWith(expect.any(Error), {
                 fallbackMessage: 'Failed to expand folder',
                 extra: { uid: MY_FILES_ROOT_UID },
+                showNotification: true,
             });
 
             // Item stays expanded (no collapse on error), but has no children loaded
@@ -751,8 +754,441 @@ describe('useDirectoryTree', () => {
         });
     });
 
-    describe('event subscriptions', () => {
-        it('should follow events of a tree started from a node', async () => {
+    describe('refresh tree', () => {
+        const SCOPE_ID = 'my-files-scope';
+
+        const getRefreshTreeListener = () => {
+            const subscribeCalls = vi.mocked(getBusDriver().subscribe).mock.calls;
+            const call = subscribeCalls.find(([eventName]) => eventName === BusDriverEventName.REFRESH_TREE);
+            if (!call) {
+                throw new Error('Not subscribed to REFRESH_TREE');
+            }
+            return call[1];
+        };
+
+        // The listener starts the reload without waiting for it: the mocked
+        // listings only chain promises, so the reload is done after a macrotask.
+        const waitForReload = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+        const refreshTree = async (treeEventScopeId: string) => {
+            const listener = getRefreshTreeListener();
+            await act(async () => {
+                void listener({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId }, {} as any);
+                await waitForReload();
+            });
+        };
+
+        const renderExpandedMyFiles = async () => {
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: SCOPE_ID,
+            });
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([
+                    createMockNode('child-1', 'Child 1', NodeType.Folder),
+                    createMockNode('child-2', 'Child 2', NodeType.Folder),
+                ])
+            );
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const hook = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await hook.result.current.initializeTree();
+                await hook.result.current.toggleExpand(makeTreeItemId(null, MY_FILES_ROOT_UID));
+            });
+            return { ...hook, store: useDirectoryTreeWithStore.getStore() };
+        };
+
+        it('should write the children listed by a reload in one batch', async () => {
+            const { result, store } = await renderExpandedMyFiles();
+            let writesAddingItems = 0;
+            const stopListening = store.subscribe((state, previous) => {
+                if (state.items.size > previous.items.size) {
+                    writesAddingItems++;
+                }
+            });
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator(
+                    ['child-1', 'child-2', 'child-3', 'child-4'].map((uid) => createMockNode(uid, uid, NodeType.Folder))
+                )
+            );
+
+            await refreshTree(SCOPE_ID);
+            stopListening();
+
+            expect(writesAddingItems).toBe(1);
+            expect(result.current.get('child-4')).toBeDefined();
+        });
+
+        it('should reload expanded folders of the scope and drop children removed meanwhile', async () => {
+            const { result } = await renderExpandedMyFiles();
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([createMockNode('child-1', 'Child 1', NodeType.Folder)])
+            );
+
+            await refreshTree(SCOPE_ID);
+
+            const myFiles = findTreeItem(result.current.treeRoots, MY_FILES_ROOT_UID);
+            expect(mockFolderChildren).toHaveBeenCalledTimes(2);
+            expect(myFiles.children['child-1']).toBeDefined();
+            expect(myFiles.children['child-2']).toBeUndefined();
+        });
+
+        it('should keep children added while the folder reloads', async () => {
+            const { result } = await renderExpandedMyFiles();
+            mockGetNode.mockResolvedValue(createMockNode('added-child', 'Added child', NodeType.Folder));
+            mockFolderChildren.mockImplementationOnce(async function* () {
+                // Created after the listing got past it, and added by its event.
+                await result.current.addNode('added-child', MY_FILES_ROOT_UID, 'Added child');
+                yield createMockNode('child-1', 'Child 1', NodeType.Folder);
+            });
+
+            await refreshTree(SCOPE_ID);
+
+            const myFiles = findTreeItem(result.current.treeRoots, MY_FILES_ROOT_UID);
+            expect(myFiles.children['child-1']).toBeDefined();
+            expect(myFiles.children['added-child']).toBeDefined();
+            expect(myFiles.children['child-2']).toBeUndefined();
+        });
+
+        it('should abort a reload still running when the tree refreshes again', async () => {
+            await renderExpandedMyFiles();
+            const listener = getRefreshTreeListener();
+            const event = { type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: SCOPE_ID } as const;
+            const signals: AbortSignal[] = [];
+            const { promise: listingBlocked, resolve: releaseListing } = Promise.withResolvers<void>();
+            mockFolderChildren.mockImplementation(async function* (_uid: string, _options: any, signal: AbortSignal) {
+                signals.push(signal);
+                await listingBlocked;
+                yield* [];
+            });
+
+            await act(async () => {
+                void listener(event, {} as any);
+                await vi.waitFor(() => expect(signals).toHaveLength(1));
+                void listener(event, {} as any);
+                await vi.waitFor(() => expect(signals).toHaveLength(2));
+
+                expect(signals[0].aborted).toBe(true);
+                expect(signals[1].aborted).toBe(false);
+
+                releaseListing();
+                await waitForReload();
+            });
+        });
+
+        it('should not abort the reload of another scope', async () => {
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: SCOPE_ID,
+            });
+            const sharedFolder = {
+                ...createMockNode('shared-folder', 'Shared folder', NodeType.Folder),
+                treeEventScopeId: 'other-scope',
+            };
+            mockSharedWithMeNodes.mockReturnValue(createMockIterator([sharedFolder]));
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([])).mockReturnValueOnce(createMockIterator([]));
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, MY_FILES_ROOT_UID));
+                await result.current.toggleExpand(makeTreeItemId(null, SHARED_WITH_ME_ROOT_ID));
+                await result.current.toggleExpand(makeTreeItemId(SHARED_WITH_ME_ROOT_ID, 'shared-folder'));
+            });
+            const listener = getRefreshTreeListener();
+            const signals = new Map<string, AbortSignal>();
+            const { promise: listingBlocked, resolve: releaseListing } = Promise.withResolvers<void>();
+            mockFolderChildren.mockImplementation(async function* (uid: string, _options: any, signal: AbortSignal) {
+                signals.set(uid, signal);
+                await listingBlocked;
+                yield* [];
+            });
+
+            await act(async () => {
+                void listener({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: SCOPE_ID }, {} as any);
+                await vi.waitFor(() => expect(signals.has(MY_FILES_ROOT_UID)).toBe(true));
+                void listener({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: 'other-scope' }, {} as any);
+                await vi.waitFor(() => expect(signals.has('shared-folder')).toBe(true));
+
+                expect(signals.get(MY_FILES_ROOT_UID)?.aborted).toBe(false);
+
+                releaseListing();
+                await waitForReload();
+            });
+        });
+
+        it('should not hold up the event while the reload runs', async () => {
+            await renderExpandedMyFiles();
+            const listener = getRefreshTreeListener();
+            mockFolderChildren.mockImplementation(async function* () {
+                await new Promise(() => {});
+                yield* [];
+            });
+
+            await act(async () => {
+                const listenerDone = Promise.resolve(
+                    listener({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: SCOPE_ID }, {} as any)
+                ).then(() => 'done');
+                const stillPending = waitForReload().then(() => 'pending');
+
+                expect(await Promise.race([listenerDone, stillPending])).toBe('done');
+            });
+        });
+
+        it('should reload at most 4 folders of a level at a time', async () => {
+            const childUids = Array.from({ length: 10 }, (_, index) => `child-${index}`);
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: SCOPE_ID,
+            });
+            const listChildren = (uid: string) =>
+                uid === MY_FILES_ROOT_UID
+                    ? childUids.map((childUid) => ({
+                          ...createMockNode(childUid, childUid, NodeType.Folder),
+                          treeEventScopeId: SCOPE_ID,
+                      }))
+                    : [];
+            mockFolderChildren.mockImplementation((uid: string) => createMockIterator(listChildren(uid)));
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, MY_FILES_ROOT_UID));
+                for (const childUid of childUids) {
+                    await result.current.toggleExpand(makeTreeItemId(MY_FILES_ROOT_UID, childUid));
+                }
+            });
+
+            let inFlight = 0;
+            let maxInFlight = 0;
+            const reloaded: string[] = [];
+            mockFolderChildren.mockImplementation(async function* (uid: string) {
+                inFlight++;
+                maxInFlight = Math.max(maxInFlight, inFlight);
+                await waitForReload();
+                inFlight--;
+                reloaded.push(uid);
+                yield* listChildren(uid);
+            });
+
+            const listener = getRefreshTreeListener();
+            await act(async () => {
+                void listener({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: SCOPE_ID }, {} as any);
+                await vi.waitFor(() => expect(reloaded).toHaveLength(11));
+            });
+
+            expect(maxInFlight).toBe(4);
+        });
+
+        it('should keep a child moved to another folder while its old folder reloads', async () => {
+            const { result } = await renderExpandedMyFiles();
+            mockGetNode.mockResolvedValue(createMockNode('child-2', 'Child 2', NodeType.Folder));
+            mockFolderChildren.mockImplementationOnce(async function* () {
+                // Moved into child-1 after the listing got past it, and moved by its event.
+                await result.current.addNode('child-2', 'child-1', 'Child 2');
+                yield createMockNode('child-1', 'Child 1', NodeType.Folder);
+            });
+
+            await refreshTree(SCOPE_ID);
+
+            expect(result.current.get('child-2')?.parentUid).toBe('child-1');
+        });
+
+        const createScopedFolder = (uid: string) => ({
+            ...createMockNode(uid, uid, NodeType.Folder),
+            treeEventScopeId: SCOPE_ID,
+        });
+
+        // My files > folder-a > folder-b > folder-c, every folder expanded.
+        const renderExpandedBranch = async () => {
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: SCOPE_ID,
+            });
+            mockFolderChildren
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-a')]))
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-b')]))
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-c')]));
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const hook = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await hook.result.current.initializeTree();
+                await hook.result.current.toggleExpand(makeTreeItemId(null, MY_FILES_ROOT_UID));
+                await hook.result.current.toggleExpand(makeTreeItemId(MY_FILES_ROOT_UID, 'folder-a'));
+                await hook.result.current.toggleExpand(makeTreeItemId('folder-a', 'folder-b'));
+            });
+            mockFolderChildren.mockClear();
+            mockedHandleSdkError.mockClear();
+            return { ...hook, store: useDirectoryTreeWithStore.getStore() };
+        };
+
+        it('should reload parents before their expanded children', async () => {
+            await renderExpandedBranch();
+            mockFolderChildren
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-a')]))
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-b')]))
+                .mockReturnValueOnce(createMockIterator([createScopedFolder('folder-c')]));
+
+            await refreshTree(SCOPE_ID);
+
+            expect(mockFolderChildren.mock.calls.map(([uid]) => uid)).toEqual([
+                MY_FILES_ROOT_UID,
+                'folder-a',
+                'folder-b',
+            ]);
+        });
+
+        it('should drop an expanded folder removed meanwhile with its subtree, without reloading it', async () => {
+            const { result } = await renderExpandedBranch();
+            // folder-a was deleted while events were missed.
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([]));
+
+            await refreshTree(SCOPE_ID);
+
+            expect(mockFolderChildren.mock.calls.map(([uid]) => uid)).toEqual([MY_FILES_ROOT_UID]);
+            expect(mockedHandleSdkError).not.toHaveBeenCalled();
+            expect(result.current.get('folder-a')).toBeUndefined();
+            expect(result.current.get('folder-b')).toBeUndefined();
+            expect(result.current.get('folder-c')).toBeUndefined();
+        });
+
+        it('should drop a removed folder with its subtree in one store write, keeping a shared folder in Shared with me', async () => {
+            const { result, store } = await renderExpandedBranch();
+            const items = new Map(store.getState().items);
+            const folderC = items.get('folder-c');
+            if (!folderC) {
+                throw new Error('folder-c is not loaded');
+            }
+            items.set('folder-c', { ...folderC, isSharedWithMe: true });
+            store.setState({ items });
+            const removeItems = vi.spyOn(store.getState(), 'removeItems');
+            // folder-a was deleted while events were missed.
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([]));
+
+            await refreshTree(SCOPE_ID);
+
+            expect(removeItems).toHaveBeenCalledTimes(1);
+            expect([...removeItems.mock.calls[0][0]].sort()).toEqual(['folder-a', 'folder-b']);
+            expect(result.current.get('folder-c')?.parentUid).toBe(SHARED_WITH_ME_ROOT_ID);
+        });
+
+        it('should keep in Shared with me a directly shared child moved out of its folder', async () => {
+            createMyFilesRoot();
+            const sharedFolder = {
+                ...createMockNode('shared-folder', 'Shared folder', NodeType.Folder),
+                treeEventScopeId: SCOPE_ID,
+            };
+            const sharedChild = createMockNode('shared-child', 'Shared child', NodeType.Folder);
+            mockSharedWithMeNodes.mockReturnValue(createMockIterator([sharedFolder, sharedChild]));
+            // The directly shared child is also listed inside the shared folder.
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([sharedChild]));
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, SHARED_WITH_ME_ROOT_ID));
+                await result.current.toggleExpand(makeTreeItemId(SHARED_WITH_ME_ROOT_ID, 'shared-folder'));
+            });
+            const sharedFolderItem = () =>
+                findTreeItem(result.current.treeRoots, SHARED_WITH_ME_ROOT_ID).children['shared-folder'];
+            expect(sharedFolderItem().children['shared-child']).toBeDefined();
+
+            // The child was moved out of the folder while events were missed.
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([]));
+            await refreshTree(SCOPE_ID);
+
+            const sharedRoot = findTreeItem(result.current.treeRoots, SHARED_WITH_ME_ROOT_ID);
+            expect(sharedFolderItem().children['shared-child']).toBeUndefined();
+            expect(sharedRoot.children['shared-child']).toBeDefined();
+        });
+
+        it('should neither notify nor report twice when a reload fails', async () => {
+            await renderExpandedMyFiles();
+            const error = new Error('Offline');
+            mockFolderChildren.mockImplementationOnce(async function* () {
+                yield* [];
+                throw error;
+            });
+            mockedHandleSdkError.mockClear();
+            vi.mocked(sendErrorReport).mockClear();
+
+            await refreshTree(SCOPE_ID);
+
+            expect(mockedHandleSdkError).toHaveBeenCalledTimes(1);
+            expect(mockedHandleSdkError).toHaveBeenCalledWith(
+                error,
+                expect.objectContaining({ showNotification: false })
+            );
+            expect(sendErrorReport).not.toHaveBeenCalled();
+        });
+
+        it('should not reload folders of other scopes', async () => {
+            await renderExpandedMyFiles();
+
+            await refreshTree('other-scope');
+
+            expect(mockFolderChildren).toHaveBeenCalledTimes(1);
+        });
+
+        it('should reload an expanded device and drop children removed meanwhile', async () => {
+            const DEVICE_ROOT_UID = 'device-root-uid';
+            createMyFilesRoot();
+            mockIterateDevices.mockReturnValue(createMockIterator([createMockDevice(DEVICE_ROOT_UID, 'Laptop')]));
+            mockGetNode.mockResolvedValue({ uid: DEVICE_ROOT_UID, treeEventScopeId: SCOPE_ID });
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([
+                    createMockNode('child-1', 'Child 1', NodeType.Folder),
+                    createMockNode('child-2', 'Child 2', NodeType.Folder),
+                ])
+            );
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, DEVICES_ROOT_ID));
+                await result.current.toggleExpand(makeTreeItemId(DEVICES_ROOT_ID, DEVICE_ROOT_UID));
+            });
+
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([createMockNode('child-1', 'Child 1', NodeType.Folder)])
+            );
+            await refreshTree(SCOPE_ID);
+
+            const device = findTreeItem(result.current.treeRoots, DEVICES_ROOT_ID).children[DEVICE_ROOT_UID];
+            expect(mockFolderChildren).toHaveBeenCalledTimes(2);
+            expect(device.children['child-1']).toBeDefined();
+            expect(device.children['child-2']).toBeUndefined();
+        });
+
+        it('should still list a device whose root node cannot be loaded', async () => {
+            createMyFilesRoot();
+            mockIterateDevices.mockReturnValue(createMockIterator([createMockDevice('device-root-uid', 'Laptop')]));
+            mockGetNode.mockRejectedValue(new Error('Failed to load node'));
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() => useDirectoryTreeWithStore());
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, DEVICES_ROOT_ID));
+            });
+
+            const devicesRoot = findTreeItem(result.current.treeRoots, DEVICES_ROOT_ID);
+            expect(devicesRoot.children['device-root-uid'].name).toBe('Laptop');
+        });
+
+        it('should reload the root folder of a tree started from a node', async () => {
             const ROOT_FOLDER_UID = 'root-folder-uid';
             mockGetMyFilesRootFolder.mockResolvedValue({
                 uid: MY_FILES_ROOT_UID,
@@ -762,10 +1198,13 @@ describe('useDirectoryTree', () => {
             });
             mockGetNode.mockResolvedValue({
                 ...createMockNode(ROOT_FOLDER_UID, 'Root folder', NodeType.Folder),
-                treeEventScopeId: 'my-files-scope',
+                treeEventScopeId: SCOPE_ID,
             });
             mockFolderChildren.mockReturnValueOnce(
-                createMockIterator([createMockNode('child-1', 'Child 1', NodeType.Folder)])
+                createMockIterator([
+                    createMockNode('child-1', 'Child 1', NodeType.Folder),
+                    createMockNode('child-2', 'Child 2', NodeType.Folder),
+                ])
             );
 
             const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
@@ -778,11 +1217,21 @@ describe('useDirectoryTree', () => {
                 await result.current.initializeTree();
             });
             await waitFor(() =>
-                expect(findTreeItem(result.current.treeRoots, ROOT_FOLDER_UID).children['child-1']).toBeDefined()
+                expect(findTreeItem(result.current.treeRoots, ROOT_FOLDER_UID).children['child-2']).toBeDefined()
             );
-
+            // The expanded root is subscribed to its scope, so its events and refreshes reach the tree.
             expect(getMockEventManagerInstance().syncSubscriptions).toHaveBeenCalled();
             expect(getMockEventManagerInstance().setRootedOutsideMyFiles).toHaveBeenCalledWith(false);
+
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([createMockNode('child-1', 'Child 1', NodeType.Folder)])
+            );
+            await refreshTree(SCOPE_ID);
+
+            const rootFolder = findTreeItem(result.current.treeRoots, ROOT_FOLDER_UID);
+            expect(mockFolderChildren).toHaveBeenCalledTimes(2);
+            expect(rootFolder.children['child-1']).toBeDefined();
+            expect(rootFolder.children['child-2']).toBeUndefined();
         });
 
         it('should not follow My files events for a tree started from a folder shared with the user', async () => {

@@ -67,7 +67,7 @@ export function FolderView({ shareId, nodeUid }: FolderViewProps) {
     useEffect(() => {
         const ac = new AbortController();
         if (nodeUid) {
-            void load(nodeUid, shareId, ac);
+            void load(nodeUid, shareId, ac.signal);
         }
         return () => {
             ac.abort();

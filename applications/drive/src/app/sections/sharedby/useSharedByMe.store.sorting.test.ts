@@ -155,4 +155,22 @@ describe('useSharedByMeStore sorting', () => {
             expect(getOrder()).toEqual(['a', 'b']);
         });
     });
+
+    describe('removeSharedByMeItems', () => {
+        it('removes the given items and keeps the state when none of them is shown', () => {
+            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
+
+            useSharedByMeStore.getState().removeSharedByMeItems(['a']);
+            expect(getOrder()).toEqual(['b']);
+
+            const before = useSharedByMeStore.getState();
+            const onChange = vi.fn();
+            const stopListening = useSharedByMeStore.subscribe(onChange);
+            useSharedByMeStore.getState().removeSharedByMeItems(['unknown']);
+            stopListening();
+            expect(useSharedByMeStore.getState()).toBe(before);
+            expect(onChange).not.toHaveBeenCalled();
+        });
+    });
 });

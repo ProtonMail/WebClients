@@ -16,6 +16,7 @@ import { useLegacyContextShareHandler } from '../legacy/hooks/drive/useLegacyCon
 import useDriveNavigation from '../legacy/hooks/drive/useNavigate';
 import { FolderView } from '../sections/folders/FolderView/FolderView';
 import { subscribeToFolderEvents } from '../sections/folders/subscribeToFolderEvents';
+import { useFolder } from '../sections/folders/useFolder';
 import { useFolderStore } from '../sections/folders/useFolder.store';
 
 type DriveSectionRouteProps = { shareId?: string; type?: LinkURLType; linkId?: string };
@@ -81,13 +82,16 @@ export function FolderContainer() {
     }, [shareId, linkId, withLoading, navigateToRoot, setFolder, handleContextShare]);
 
     const treeEventScopeId = useFolderStore((state) => state.treeEventScopeId);
+    const { load } = useFolder();
 
     useEffect(() => {
         if (!treeEventScopeId) {
             return;
         }
-        return subscribeToFolderEvents(treeEventScopeId);
-    }, [treeEventScopeId]);
+        return subscribeToFolderEvents(treeEventScopeId, {
+            onRefreshTree: (folder, abortSignal) => load(folder.uid, folder.shareId, abortSignal, { reconcile: true }),
+        });
+    }, [treeEventScopeId, load]);
 
     // Should never happened as the routing are asking for them explicitely
     if (!shareId || !linkId) {
