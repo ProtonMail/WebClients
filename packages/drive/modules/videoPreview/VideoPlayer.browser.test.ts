@@ -181,3 +181,38 @@ it('enters and exits fullscreen without starting playback', async () => {
     await player.enterAndExitFullscreen();
     await player.waitForPaused();
 });
+
+it('reads frame quality only while performance details are expanded', async () => {
+    await expect.poll(() => media.sample?.width ?? 0).toBeGreaterThan(0);
+    expect(media.sample?.totalFrames).toBeUndefined();
+    await media.monitorPerformance(true);
+    expect(media.sample?.totalFrames).toBeDefined();
+    await media.monitorPerformance(false);
+    const last = media.sample;
+    await player.resume.click();
+    await expect.poll(() => media.video.currentTime, { timeout: 5000 }).toBeGreaterThan(1.5);
+    expect(media.sample).toBe(last);
+});
+
+it('reports a track switch superseded by seeks while reads are pending', async () => {
+    await expect.poll(() => media.sample?.width ?? 0).toBeGreaterThan(0);
+    expect(media.profile?.details).toMatchObject({ format: 'mkv', audioTracks: 2 });
+    await expect.poll(() => media.profile?.details?.videoMbps ?? 0).toBeGreaterThan(0);
+    expect(media.profile?.details?.fps).toBeGreaterThan(0);
+    media.delayReads();
+    let audio;
+    try {
+        audio = await player.selectAudioTrack('last');
+        await driver.expect.visible(player.loading);
+        await player.seekTo(42);
+        await player.seekTo(17);
+        await expect.poll(() => media.events.filter((e) => e === 'seek_request').length).toBe(2);
+    } finally {
+        media.releaseReads();
+    }
+    await waitForPosition(17);
+    expect(media.audioId).toBe(audio);
+    expect(media.events).toContain('audio_change');
+    expect(media.events).toContain('superseded');
+    expect(media.events).toContain('restart_ready');
+});

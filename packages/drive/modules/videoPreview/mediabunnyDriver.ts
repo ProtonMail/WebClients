@@ -17,7 +17,9 @@ import {
 
 import { createMatroskaAacTimeline } from './aacTimeline';
 import { type AudioTranscoder, getTranscodeOutput } from './dolbyOutput';
+import { classifyCodecs } from './mediaCodecs';
 import { createMediaOutput, openMediaSource } from './mediaOutput';
+import type { MediaProfile } from './mediaProfile';
 import type { VideoPlaybackDriver } from './mountPlayback';
 import { createPlaybackBudget } from './playbackBudget';
 import { PlaybackError, classifyPlaybackError, withPlaybackResult } from './playbackError';
@@ -26,6 +28,18 @@ declare global {
     interface Window {
         ManagedMediaSource?: typeof MediaSource;
     }
+}
+
+function detectedFormat(
+    format: Awaited<ReturnType<Input['getFormat']>>
+): NonNullable<MediaProfile['details']>['format'] {
+    if (format === MATROSKA) {
+        return 'mkv';
+    }
+    if (format === WEBM) {
+        return 'webm';
+    }
+    return format === QTFF ? 'quicktime' : 'mp4';
 }
 
 export function createMediabunnyDriver(
@@ -164,7 +178,10 @@ export function createMediabunnyDriver(
                         duration,
                         budget,
                         outputFormat,
-                        format === MATROSKA,
+                        {
+                            format: detectedFormat(format),
+                            audioTracks: tracks.length,
+                        },
                         addConvertedAudio
                     );
                 } catch (error) {
@@ -194,7 +211,7 @@ export function createMediabunnyDriver(
 
 type PlaybackAudioTrack = { track: InputAudioTrack; codecString: string } & (
     | { mode: 'copy'; codec: AudioCodec; config: AudioDecoderConfig }
-    | { mode: 'convert'; input: 'dolby' | 'dts'; codec: 'aac' | 'opus'; sampleRate: number }
+    | { mode: 'convert'; input: 'dolby' | 'dts'; channels: number; codec: 'aac' | 'opus'; sampleRate: number }
 );
 
 type PlaybackFormat = Mp4OutputFormat | WebMOutputFormat;
@@ -278,6 +295,7 @@ async function playableAudio(
                         track,
                         mode: 'convert',
                         input: dts ? 'dts' : 'dolby',
+                        channels: config.numberOfChannels,
                         sampleRate: config.sampleRate,
                         ...target,
                     });
@@ -292,17 +310,36 @@ async function playableAudio(
 
 /** Remux from the preceding keyframe, preserving the source timestamps across seeks. */
 async function playFrom(
-    { video, time: start, signal }: Parameters<VideoPlaybackDriver['play']>[0],
+    { video, time: start, signal, onProfile }: Parameters<VideoPlaybackDriver['play']>[0],
     MediaSourceClass: typeof MediaSource,
     videoTrack: InputVideoTrack,
     audio: PlaybackAudioTrack | undefined,
     duration: number,
     budget: ReturnType<typeof createPlaybackBudget>,
     format: PlaybackFormat,
-    matroska: boolean,
+    sourceInfo: Pick<NonNullable<MediaProfile['details']>, 'format' | 'audioTracks'>,
     addConvertedAudio?: AudioTranscoder
 ) {
     const videoCodec = await videoTrack.getCodec();
+    const profile = classifyCodecs(
+        videoCodec,
+        audio?.mode === 'convert' ? audio.input : audio?.codec,
+        audio?.mode === 'convert'
+    );
+    const config = audio?.mode === 'copy' ? audio.config : audio;
+    const details: NonNullable<MediaProfile['details']> = {
+        ...sourceInfo,
+        duration: Number.isFinite(duration) && duration > 0 ? duration : undefined,
+        channels: audio?.mode === 'copy' ? audio.config.numberOfChannels : audio?.channels,
+        sampleRate: config?.sampleRate,
+        outputCodec: audio?.mode === 'convert' ? audio.codec : undefined,
+    };
+    const publish = () => {
+        if (!signal.aborted) {
+            onProfile?.({ ...profile, details: { ...details } });
+        }
+    };
+    publish();
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoCodec || !videoConfig) {
         throw new PlaybackError('unsupported_video');
@@ -336,9 +373,28 @@ async function playFrom(
             first: typeof keyframe,
             source?: EncodedVideoPacketSource | EncodedAudioPacketSource
         ) {
+            // Estimate the source rates from the first two seconds already being remuxed.
+            // Do not probe the rest of the file or count remux overhead as encoded data.
+            let seconds = 0;
+            let bytes = 0;
+            let packets = 0;
             for await (const packet of sink.packets(first ?? undefined)) {
                 signal.throwIfAborted();
                 budget.addPacket(packet.byteLength);
+                if (onProfile && seconds < 2 && packets < 512 && packet.duration > 0) {
+                    seconds += packet.duration;
+                    bytes += packet.byteLength;
+                    packets++;
+                    if (seconds >= 2 && Number.isFinite(seconds)) {
+                        if (sink === videoPackets) {
+                            details.fps = packets / seconds;
+                            details.videoMbps = (8 * bytes) / seconds / 1e6;
+                        } else {
+                            details.audioKbps = (8 * bytes) / seconds / 1000;
+                        }
+                        publish();
+                    }
+                }
                 yield packet;
             }
             source?.close();
@@ -370,7 +426,9 @@ async function playFrom(
         }
         if (sound && audio?.mode === 'copy' && encoded) {
             const normalize =
-                matroska && audio.codec === 'aac' ? createMatroskaAacTimeline(audio.config.description) : undefined;
+                sourceInfo.format === 'mkv' && audio.codec === 'aac'
+                    ? createMatroskaAacTimeline(audio.config.description)
+                    : undefined;
             for await (const packet of interleave(sound)) {
                 await encoded.add(normalize ? normalize(packet) : packet, { decoderConfig: audio.config });
             }

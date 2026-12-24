@@ -59,6 +59,7 @@ interface Props {
     date?: Date | string | number;
     children?: ReactNode;
     assistantButton?: ReactNode;
+    videoDiagnostics?: ReactNode;
     additionalAction?: ReactNode;
 }
 
@@ -82,6 +83,7 @@ const Header = ({
     date,
     children,
     assistantButton,
+    videoDiagnostics,
     additionalAction,
 }: Props) => {
     const [isSaving, withSaving] = useLoading();
@@ -148,6 +150,7 @@ const Header = ({
             {children}
             <div className="flex items-center">
                 {assistantButton}
+                {videoDiagnostics}
                 {isLargeViewport && onOpenInDocs && openInDocsType && (
                     <Button
                         title={getOpenInDocsString(openInDocsType, mimeType)}

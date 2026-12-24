@@ -7,6 +7,7 @@ import { traceError } from '@proton/shared/lib/helpers/sentry';
 import { initDownloadSW } from '../../modules/fileSaver/download';
 import { isFragmentedMp4, startMseStream } from './mseStreaming';
 import { useVideoStreaming } from './streaming';
+import { createVideoDiagnostics } from './videoDiagnostics';
 
 vi.mock('../../modules/fileSaver/download');
 vi.mock('@proton/drive/modules/videoPreview', () => ({
@@ -264,17 +265,24 @@ describe('useVideoStreaming', () => {
         vi.mocked(isFragmentedMp4).mockReturnValue(true);
         vi.mocked(startMseStream).mockReturnValue({ url: 'blob:fallback', dispose: vi.fn(), onSeek: vi.fn() });
         const drive = createFakeDrive(isoBox('ftyp'));
+        const diagnostics = createVideoDiagnostics('video/mp4');
         const { result } = renderHook(() =>
-            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/mp4' })
+            useVideoStreaming({
+                diagnostics,
+                enableStreamPlayer: true,
+                drive,
+                nodeUid: 'node-1',
+                mimeType: 'video/mp4',
+            })
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'delayed_start', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, 'blob:fallback');
-        expect(traceError).toHaveBeenCalledWith(expect.any(Error), {
-            level: 'debug',
-            fingerprint: ['proton-stream', 'playback', 'delayed_start'],
-            tags: { component: 'drive-proton-stream', errorType: 'delayed_start', phase: 'playback', format: 'mp4' },
+        expect(traceError).not.toHaveBeenCalled();
+        expect(diagnostics.snapshot()).toMatchObject({
+            route: 'mse',
+            lastIssue: { phase: 'playback', code: 'delayed_start', format: 'mp4', route: 'sandbox' },
         });
         expect(mockedInitDownloadSW).not.toHaveBeenCalled();
     });
@@ -332,8 +340,10 @@ describe('useVideoStreaming', () => {
         vi.mocked(mountVideoPlayer).mockImplementationOnce(() => {
             throw new Error('private-file.webm');
         });
+        const diagnostics = createVideoDiagnostics('video/webm; name=private-file.webm');
         const { result } = renderHook(() =>
             useVideoStreaming({
+                diagnostics,
                 enableStreamPlayer: true,
                 drive,
                 nodeUid: 'private-node',
@@ -346,14 +356,14 @@ describe('useVideoStreaming', () => {
         });
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-private-node');
         expect(traceError).toHaveBeenCalledOnce();
-        const [error, context] = vi.mocked(traceError).mock.calls[0];
-        expect(error).toEqual(new Error('Proton Stream fell back to native playback'));
+        const [error] = vi.mocked(traceError).mock.calls[0];
+        expect(error).toEqual(new Error('Drive video preview issue'));
         expect(error).not.toHaveProperty('cause');
-        expect(context).toEqual({
-            level: 'warning',
-            fingerprint: ['proton-stream', 'startup', 'sandbox'],
-            tags: { component: 'drive-proton-stream', errorType: 'sandbox', phase: 'startup', format: 'webm' },
+        expect(diagnostics.snapshot()).toMatchObject({
+            route: 'sw',
+            lastIssue: { phase: 'startup', code: 'sandbox', format: 'webm' },
         });
+        expect(JSON.stringify(diagnostics.snapshot())).not.toContain('private');
     });
 
     it('changes the Service Worker stream URL when nodeUid changes, so the <video> reloads', async () => {

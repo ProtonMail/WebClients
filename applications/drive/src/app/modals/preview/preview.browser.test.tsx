@@ -62,3 +62,30 @@ describe('preview max size', () => {
         });
     });
 });
+
+const unreadableVideo = { name: 'broken.mp4', mime: 'video/mp4', content: { type: 'size', size: '1B' } } as const;
+
+describe('video diagnostics', () => {
+    test.scoped({ volumeConfig: { unreadableVideo }, featureFlags: ['DriveWebVideoStreaming'] });
+
+    test('keeps the export available when the preview cannot read the video', async ({ fileBrowser, previewPage }) => {
+        await fileBrowser.openItem(unreadableVideo.name);
+        await previewPage.verifyPreviewText(unreadableVideo.name);
+        await previewPage.openVideoDiagnostics();
+        await previewPage.verifyVideoLogExportAvailable();
+        await previewPage.expandVideoPerformance();
+        await previewPage.closeVideoDiagnostics();
+        await previewPage.close();
+    });
+});
+
+describe('standard video preview', () => {
+    const standardVideo = { ...unreadableVideo, name: 'standard.mp4' };
+    test.scoped({ volumeConfig: { standardVideo } });
+
+    test('does not expose diagnostics when streaming is disabled', async ({ fileBrowser, previewPage }) => {
+        await fileBrowser.openItem(standardVideo.name);
+        await previewPage.verifyPreviewText(standardVideo.name);
+        await previewPage.verifyVideoDiagnosticsHidden();
+    });
+});
