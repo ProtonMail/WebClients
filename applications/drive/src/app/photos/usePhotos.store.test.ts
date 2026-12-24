@@ -361,49 +361,27 @@ describe('usePhotosStore', () => {
         });
 
         it('is not marked as loaded while the first load runs', () => {
-            usePhotosStore.getState().setLoading(true);
+            usePhotosStore.getState().startLoading();
 
             expect(usePhotosStore.getState().isLoading).toBe(true);
             expect(usePhotosStore.getState().hasEverLoaded).toBe(false);
         });
 
         it('is marked as loaded once the first load ends', () => {
-            usePhotosStore.getState().setLoading(true);
-            usePhotosStore.getState().setLoading(false);
+            usePhotosStore.getState().startLoading();
+            usePhotosStore.getState().endLoading();
 
             expect(usePhotosStore.getState().isLoading).toBe(false);
             expect(usePhotosStore.getState().hasEverLoaded).toBe(true);
         });
 
         it('stays marked as loaded during a later load', () => {
-            usePhotosStore.getState().setLoading(true);
-            usePhotosStore.getState().setLoading(false);
+            usePhotosStore.getState().startLoading();
+            usePhotosStore.getState().endLoading();
 
-            usePhotosStore.getState().setLoading(true);
+            usePhotosStore.getState().startLoading();
 
             expect(usePhotosStore.getState().isLoading).toBe(true);
-            expect(usePhotosStore.getState().hasEverLoaded).toBe(true);
-        });
-
-        it('setHasEverLoaded marks the photos as loaded', () => {
-            usePhotosStore.getState().setHasEverLoaded();
-
-            expect(usePhotosStore.getState().hasEverLoaded).toBe(true);
-        });
-
-        it('checkAndSetHasEverLoaded does not mark the photos as loaded while loading', () => {
-            usePhotosStore.setState({ isLoading: true });
-
-            usePhotosStore.getState().checkAndSetHasEverLoaded();
-
-            expect(usePhotosStore.getState().hasEverLoaded).toBe(false);
-        });
-
-        it('checkAndSetHasEverLoaded marks the photos as loaded when not loading', () => {
-            usePhotosStore.setState({ isLoading: false });
-
-            usePhotosStore.getState().checkAndSetHasEverLoaded();
-
             expect(usePhotosStore.getState().hasEverLoaded).toBe(true);
         });
     });
