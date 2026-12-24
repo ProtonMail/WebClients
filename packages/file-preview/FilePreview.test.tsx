@@ -10,6 +10,22 @@ describe('FilePreviewContent', () => {
         URL.revokeObjectURL = vi.fn();
     });
 
+    it('uses the Drive splash only when the streaming preview asks for it', () => {
+        const preview = render(
+            <FilePreviewContent mimeType="video/mp4" isLoading videoStreaming={{ isLoading: true }} />
+        );
+        expect(preview.getByText('Loading preview')).toBeInTheDocument();
+        preview.rerender(
+            <FilePreviewContent
+                mimeType="video/mp4"
+                isLoading
+                videoStreaming={{ isLoading: true, showDriveSplash: true }}
+            />
+        );
+        expect(preview.getByRole('status', { name: 'Loading video…' })).toBeInTheDocument();
+        expect(preview.queryByText('Loading preview')).toBeNull();
+    });
+
     it.each([
         ['text/pdf', 'invoice.pdf', PDF, 'pdf'],
         ['application/octet-stream', 'SCAN.PDF', PDF, 'pdf'],

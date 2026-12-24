@@ -11,7 +11,8 @@ export type VideoStreamingResult = {
     onVideoPlaybackError: (error?: unknown) => void;
     isLoading: boolean;
     videoRef?: (element: HTMLVideoElement | null) => void;
-    mountPlayer?: (mount: HTMLElement) => () => void;
+    showDriveSplash?: boolean;
+    mountPlayer?: (mount: HTMLElement, onReady: () => void) => () => void;
 };
 
 export interface PreviewRawState {

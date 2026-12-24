@@ -1,6 +1,9 @@
-import { type MutableRefObject, type SyntheticEvent, useCallback, useEffect, useRef } from 'react';
+import { type MutableRefObject, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
+
+import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import DriveLogo from '@proton/components/components/logo/DriveLogo';
 
 import { useVideoAutoPlay } from './hooks/useVideoAutoPlay';
 
@@ -12,11 +15,24 @@ type VideoStreamingPreviewProps = {
         url?: string;
         onVideoPlaybackError?: (error?: SyntheticEvent<HTMLVideoElement, Event>) => void;
         videoRef?: (element: HTMLVideoElement | null) => void;
-        mountPlayer?: (mount: HTMLElement) => () => void;
+        mountPlayer?: (mount: HTMLElement, onReady: () => void) => () => void;
     };
     imgThumbnailUrl?: string;
     isSharedFile?: boolean;
 };
+
+export function VideoSplash({ ready = false, thumbnail }: { ready?: boolean; thumbnail?: string }) {
+    return (
+        <output
+            className={ready ? 'video-splash video-splash--ready' : 'video-splash'}
+            aria-hidden={ready}
+            aria-label={c('Info').t`Loading video…`}
+        >
+            {thumbnail?.startsWith('blob:') && <img src={thumbnail} alt="" className="video-splash-thumbnail" />}
+            <DriveLogo variant="glyph-only" scale={2} hasTitle={false} />
+        </output>
+    );
+}
 
 export const VideoStreamingPreview: React.FC<VideoStreamingPreviewProps> = ({
     isSharedFile,
@@ -27,9 +43,10 @@ export const VideoStreamingPreview: React.FC<VideoStreamingPreviewProps> = ({
     const videoRef = useRef<HTMLVideoElement>(null);
     const mountRef = useRef<HTMLDivElement>(null);
     const mountPlayer = videoStreaming.mountPlayer;
+    const [readyPlayer, setReadyPlayer] = useState<typeof mountPlayer>();
     useEffect(() => {
         if (!isLoading && mountPlayer && mountRef.current) {
-            return mountPlayer(mountRef.current);
+            return mountPlayer(mountRef.current, () => setReadyPlayer(() => mountPlayer));
         }
     }, [isLoading, mountPlayer]);
     const videoAutoPlay = useVideoAutoPlay();
@@ -52,7 +69,12 @@ export const VideoStreamingPreview: React.FC<VideoStreamingPreviewProps> = ({
     );
 
     if (!isLoading && mountPlayer) {
-        return <div ref={mountRef} className="w-full h-full p-8" />;
+        return (
+            <div className="relative w-full h-full">
+                <div ref={mountRef} className="w-full h-full p-8" />
+                <VideoSplash ready={readyPlayer === mountPlayer} thumbnail={imgThumbnailUrl} />
+            </div>
+        );
     }
 
     return (

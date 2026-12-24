@@ -78,6 +78,20 @@ it('returns a safe result for a driver startup exception and falls back once', a
     expect(mount).not.toHaveBeenCalled();
 });
 
+it('keeps the splash until the sandbox reports playable data', async () => {
+    mount.mockReturnValueOnce(vi.fn());
+    const onReady = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), vi.fn(), { onReady });
+    try {
+        await frame.mountPlayer.mock.results[0].value;
+        expect(onReady).not.toHaveBeenCalled();
+        frame.mountPlayer.mock.calls[0][0].postMessage({ event: 'canplay' });
+        await vi.waitFor(() => expect(onReady).toHaveBeenCalledOnce());
+    } finally {
+        dispose();
+    }
+});
+
 it('uses the same fallback for playback failures after startup', async () => {
     mount.mockReturnValueOnce(vi.fn());
     const fail = vi.fn();

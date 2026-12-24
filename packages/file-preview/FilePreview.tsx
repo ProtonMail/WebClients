@@ -48,7 +48,7 @@ import SignatureIssue from './SignatureIssue';
 import TextPreview from './TextPreview';
 import UnsupportedPreview from './UnsupportedPreview';
 import VideoPreview from './VideoPreview';
-import { VideoStreamingPreview } from './VideoStreamingPreview';
+import { VideoSplash, VideoStreamingPreview } from './VideoStreamingPreview';
 import { isPdfContent } from './pdfContentDetection';
 import type { DownloadHandler } from './useDownloading';
 import useDownloading from './useDownloading';
@@ -92,10 +92,12 @@ interface FilePreviewProps {
 
     // For Video Streaming
     videoStreaming?: {
+        isLoading?: boolean;
         url?: string;
         onVideoPlaybackError?: (error?: unknown) => void;
         videoRef?: (element: HTMLVideoElement | null) => void;
-        mountPlayer?: (mount: HTMLElement) => () => void;
+        showDriveSplash?: boolean;
+        mountPlayer?: (mount: HTMLElement, onReady: () => void) => () => void;
     };
 
     contents?: Uint8Array<ArrayBuffer>[];
@@ -169,13 +171,7 @@ export const FilePreviewContent = ({
     sheetsEnabled?: boolean;
 
     // For Video Streaming
-    videoStreaming?: {
-        isLoading?: boolean;
-        url?: string;
-        onVideoPlaybackError?: (error?: unknown) => void;
-        videoRef?: (element: HTMLVideoElement | null) => void;
-        mountPlayer?: (mount: HTMLElement) => () => void;
-    };
+    videoStreaming?: FilePreviewProps['videoStreaming'];
 
     contents?: Uint8Array<ArrayBuffer>[];
 
@@ -197,13 +193,21 @@ export const FilePreviewContent = ({
     const mimeType = unsafeMimeType === undefined ? undefined : sanitizeMimeType(unsafeMimeType);
     const isTooLarge = isPreviewTooLarge(mimeType, fileSize);
 
+    const loader =
+        videoStreaming?.showDriveSplash || videoStreaming?.mountPlayer ? (
+            <div className="file-preview-container">
+                <VideoSplash thumbnail={imgThumbnailUrl} />
+            </div>
+        ) : (
+            <PreviewLoader />
+        );
     const renderPreview = () => {
         if (error) {
             return <PreviewError error={error} />;
         }
 
         if (shouldShowLoader) {
-            return <PreviewLoader />;
+            return loader;
         }
 
         if (signatureConfirmation && !forcePreview) {
@@ -214,7 +218,7 @@ export const FilePreviewContent = ({
 
         if (mimeType && isVideo(mimeType) && videoStreaming) {
             if (videoStreaming.isLoading) {
-                return <PreviewLoader />;
+                return loader;
             }
             return (
                 <VideoStreamingPreview
@@ -362,7 +366,7 @@ export const FilePreviewContent = ({
         );
     };
 
-    return <>{isMetaLoading ? <PreviewLoader /> : renderPreview()}</>;
+    return <>{isMetaLoading ? loader : renderPreview()}</>;
 };
 
 const FilePreview = (

@@ -8,6 +8,10 @@ The first driver uses MediaBunny to read Matroska (MKV), WebM, MP4 (including fr
 
 Keep Proton Stream changes behind `DriveWebVideoStreaming`. Preserve the native preview routing and stream behavior when the flag is off. Apply shared fixes to the existing preview when the bug also occurs with the flag off, and cover that path with a regression test.
 
+## Preview controls
+
+Drive keeps the splash visible until the player reports its first playable frame. The sandbox sends `canplay` over the existing file port. This notification does not change reader priority. Subsequent stalls and seeks show a small ring after 180 ms. Pausing exposes a central resume button. Playback settings include speed, audio when several tracks are playable, and subtitles when available. The host supplies the theme colors and translated labels when the player mounts.
+
 ## From a file to a frame
 
 ```mermaid

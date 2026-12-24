@@ -40,7 +40,8 @@ export function mountNativeVideoPlayer(
     mount: HTMLElement,
     url: string,
     onError: (error: Event) => void,
-    durationHint?: number
+    durationHint?: number,
+    onReady?: () => void
 ) {
     const video = document.createElement('video');
     const lifetime = new AbortController();
@@ -50,7 +51,7 @@ export function mountNativeVideoPlayer(
     video.disableRemotePlayback = true;
     video.muted = shouldMuteAutoplay(navigator);
 
-    const controls = createVideoControls(video, getVideoLabels(), {
+    const controls = createVideoControls(video, getVideoLabels(mount), {
         durationHint,
         toggle() {
             if (video.paused) {
@@ -90,6 +91,7 @@ export function mountNativeVideoPlayer(
     video.addEventListener(
         'canplay',
         () => {
+            onReady?.();
             if (!document.hidden && video.paused) {
                 void video.play().catch(update);
             }
@@ -116,10 +118,12 @@ export function mountVideoPlayer(
     onFailure: (failure: VideoPreviewFailure) => void,
     {
         duration,
+        onReady,
         initialBytes,
         openReader,
     }: {
         duration?: number;
+        onReady?: () => void;
         initialBytes?: Uint8Array<ArrayBuffer>;
         openReader?: (signal: AbortSignal) => Promise<SeekableReadableStream>;
     } = {}
@@ -128,7 +132,7 @@ export function mountVideoPlayer(
     let closeFrame: (() => void) | undefined;
     const autoplay = !document.hidden;
     const muted = shouldMuteAutoplay(navigator);
-    const labels = getVideoLabels();
+    const labels = getVideoLabels(mount);
     const header = initialBytes && new Blob([initialBytes.subarray(0, Math.min(size, BLOCK_SIZE))]);
 
     function dispose() {
@@ -413,6 +417,10 @@ export function mountVideoPlayer(
                 });
             },
             ({ event }) => {
+                if (event === 'canplay') {
+                    onReady?.();
+                    return;
+                }
                 if (event !== 'seeking') {
                     paused = event !== 'playing';
                 }

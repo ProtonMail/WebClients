@@ -1,3 +1,53 @@
 .drive-video-player {
 	border-radius: 1rem;
 }
+
+.video-splash {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	pointer-events: none;
+	overflow: hidden;
+	background: radial-gradient(
+		ellipse,
+		color-mix(in srgb, #8454ff 10%, var(--background-norm)),
+		var(--background-norm) 66%
+	);
+
+	&-thumbnail {
+		position: absolute;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		filter: blur(16px);
+		opacity: 0.22;
+	}
+
+	.logo {
+		position: relative;
+	}
+
+	&--ready {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			opacity 360ms ease,
+			visibility 360ms;
+
+		.logo {
+			filter: drop-shadow(0 6px 24px #855aff55);
+			transition:
+				opacity 180ms ease,
+				transform 240ms ease;
+		}
+
+		&--ready .logo {
+			opacity: 0;
+			transform: scale(0.95);
+		}
+	}
+}

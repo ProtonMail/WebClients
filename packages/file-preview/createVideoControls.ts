@@ -16,7 +16,8 @@ export interface VideoControlLabels {
     dtsUnavailable: string;
     subtitles: string;
     off: string;
-    tracks: string;
+    settings: string;
+    theme?: { background: string; text: string; muted: string; border: string; accent: string };
     fullscreen: string;
     exitFullscreen: string;
     loading: string;
@@ -82,7 +83,7 @@ export function createVideoControls(
     const time = document.createElement('span');
     const loading = createStreamLoader(labels.loading);
     const play = createButton(true);
-    const pausedOverlay = createButton(true);
+    const pausedOverlay = createButton();
     Object.assign(pausedOverlay.style, {
         position: 'absolute',
         gridArea: '1 / 1',
@@ -91,30 +92,56 @@ export function createVideoControls(
         transform: 'translate(-50%, -50%)',
         width: '64px',
         height: '64px',
+        border: '1px solid #ffffff42',
+        backdropFilter: 'blur(14px)',
+        backgroundColor: '#171325b8',
+        boxShadow: '0 4px 24px #09061636',
     });
-    setIcon(pausedOverlay, 'pause', labels.resumePlayback, 28);
+    pausedOverlay.hidden = true;
+    pausedOverlay.onpointerenter = () => {
+        pausedOverlay.style.backgroundColor = '#6545da';
+    };
+    pausedOverlay.onpointerleave = () => {
+        pausedOverlay.style.backgroundColor = '#171325b8';
+    };
+    setIcon(pausedOverlay, 'play', labels.resumePlayback, 28);
     const mute = createButton();
     const fullscreen = createButton();
     const timeline = createStreamSlider(labels.seek, formatTime);
     const sound = createStreamSlider(labels.volume);
     const seek = timeline.input;
     const volume = sound.input;
-    const speed = document.createElement('select');
     Object.assign(playback.style, {
         position: 'absolute',
         insetInline: '0',
         bottom: '0',
         display: 'grid',
-        padding: '36px clamp(14px, 3%, 32px) 14px',
+        padding: '48px clamp(14px, 3%, 32px) 14px',
         background: 'linear-gradient(transparent, rgba(6,5,14,.72) 42%, rgba(6,5,14,.94))',
         transition: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'none' : 'opacity 200ms',
         color: '#fff',
         colorScheme: 'dark',
         font: '500 14px/1.4 Geist, system-ui, sans-serif',
     });
+    const volumeGroup = document.createElement('div');
+    Object.assign(volumeGroup.style, { display: 'flex', alignItems: 'center' });
+    volumeGroup.append(mute, sound.element);
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const updateVolumeWidth = () => {
+        const expanded = !finePointer.matches || volumeGroup.matches(':hover, :focus-within');
+        const expandedWidth = surface.clientWidth < 480 ? '48px' : '74px';
+        sound.element.style.width = expanded ? expandedWidth : '0px';
+        sound.element.style.opacity = expanded ? '1' : '0';
+    };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sound.element.style.transition = 'width 180ms ease, opacity 160ms ease';
+    }
+    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+        volumeGroup.addEventListener(event, updateVolumeWidth, { signal });
+    }
     const updateLayout = () => {
         const compact = surface.clientWidth < 480;
-        sound.element.style.width = compact ? '48px' : '74px';
+        updateVolumeWidth();
         sound.element.hidden = surface.clientWidth < 380;
         tracks.panel.style.maxHeight = Math.max(60, surface.clientHeight - 100) + 'px';
         row.style.gap = compact ? '2px' : '10px';
@@ -128,28 +155,6 @@ export function createVideoControls(
     seek.step = '0.1';
     volume.max = '1';
     volume.step = '0.05';
-    speed.setAttribute('aria-label', labels.speed);
-    Object.assign(speed.style, {
-        minHeight: '32px',
-        font: 'inherit',
-        borderRadius: '8px',
-        border: '0',
-        appearance: 'none',
-        textAlign: 'center',
-        width: '50px',
-        padding: '0',
-        cursor: 'pointer',
-        color: 'inherit',
-        background: '#ffffff1c',
-    });
-    for (const rate of [0.5, 0.75, 1, 1.25, 1.5, 2]) {
-        const option = document.createElement('option');
-        option.value = String(rate);
-        option.textContent = `${rate}×`;
-        option.style.background = '#1c1b20';
-        speed.append(option);
-    }
-
     let dragging = false;
     let pendingPosition: number | undefined;
     let knownDuration = 0;
@@ -176,9 +181,6 @@ export function createVideoControls(
         setIcon(mute, muted ? 'muted' : 'sound', muted ? labels.unmute : labels.mute);
         volume.value = String(video.muted ? 0 : video.volume);
         sound.paint();
-    };
-    const updateSpeed = () => {
-        speed.value = String(video.playbackRate);
     };
     const nativeVideo = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
     const isFullscreen = () => surface.ownerDocument.fullscreenElement === surface;
@@ -216,39 +218,22 @@ export function createVideoControls(
         updateTime();
     }
     play.addEventListener('click', actions.toggle, { signal });
-    pausedOverlay.addEventListener('click', actions.toggle, { signal });
-    let hoveringVideo = false;
-    const updatePauseIcon = () => {
-        const showPlay = hoveringVideo || pausedOverlay.matches(':focus-visible');
-        setIcon(pausedOverlay, showPlay ? 'play' : 'pause', labels.resumePlayback, 28);
-    };
-    surface.addEventListener(
-        'pointerover',
-        (event) => {
-            const { target, pointerType } = event;
-            hoveringVideo =
-                pointerType !== 'touch' &&
-                (target === video || (target instanceof Node && pausedOverlay.contains(target)));
-            updatePauseIcon();
-        },
-        { signal }
-    );
-    surface.addEventListener(
-        'pointerleave',
+    pausedOverlay.addEventListener(
+        'click',
         () => {
-            hoveringVideo = false;
-            updatePauseIcon();
+            video.focus({ preventScroll: true });
+            actions.toggle();
         },
         { signal }
     );
-    pausedOverlay.addEventListener('focus', updatePauseIcon, { signal });
-    pausedOverlay.addEventListener('blur', updatePauseIcon, { signal });
     video.addEventListener(
         'keydown',
         (event) => {
             if (event.key === ' ') {
                 event.preventDefault();
-                actions.toggle();
+                if (!event.repeat) {
+                    actions.toggle();
+                }
             } else if (!seek.disabled && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
                 event.preventDefault();
                 const next = position() + (event.key === 'ArrowRight' ? 5 : -5);
@@ -290,14 +275,6 @@ export function createVideoControls(
         },
         { signal }
     );
-    speed.addEventListener(
-        'change',
-        () => {
-            video.defaultPlaybackRate = Number(speed.value);
-            video.playbackRate = video.defaultPlaybackRate;
-        },
-        { signal }
-    );
     fullscreen.addEventListener(
         'click',
         () => {
@@ -313,18 +290,18 @@ export function createVideoControls(
     );
     video.addEventListener('progress', () => timeline.paintBuffer(video.buffered), { signal });
     video.addEventListener('volumechange', updateVolume, { signal });
-    video.addEventListener('ratechange', updateSpeed, { signal });
+
     document.addEventListener('fullscreenchange', updateFullscreen, { signal });
     updateTime();
     updateVolume();
-    updateSpeed();
+
     updateFullscreen();
     const tools = document.createElement('div');
     Object.assign(tools.style, { display: 'flex', alignItems: 'center', gap: '6px', marginInlineStart: 'auto' });
-    tools.append(speed, tracks.element, fullscreen);
-    row.append(play, mute, sound.element, time, tools);
+    tools.append(tracks.element, fullscreen);
+    row.append(play, volumeGroup, time, tools);
     playback.append(timeline.element, row);
-    surface.append(playback, pausedOverlay, loading.element);
+    surface.append(pausedOverlay, playback, loading.element);
     const captions = keepCaptionsAboveControls(video, playback, signal);
     const observer = new ResizeObserver(() => {
         updateLayout();
@@ -353,7 +330,7 @@ export function createVideoControls(
         if (
             video.paused ||
             video.ended ||
-            tracks.element.open ||
+            tracks.isOpen() ||
             dragging ||
             (keyboard && playback.contains(document.activeElement)) ||
             !loading.element.hidden
@@ -429,7 +406,14 @@ export function createVideoControls(
     for (const event of ['playing', 'pause', 'ended', 'waiting', 'seeked', 'canplay']) {
         video.addEventListener(event, showControls, { signal });
     }
-    tracks.element.addEventListener('toggle', showControls, { signal });
+    tracks.element.addEventListener(
+        'toggle',
+        () => {
+            pausedOverlay.style.visibility = tracks.isOpen() ? 'hidden' : '';
+            showControls();
+        },
+        { signal }
+    );
     showControls();
 
     return {
@@ -464,6 +448,7 @@ export function createVideoControls(
             setIcon(play, playing ? 'pause' : 'play', playing ? labels.pause : labels.play);
             const buffering = pendingPosition !== undefined || (playing && video.readyState < video.HAVE_FUTURE_DATA);
             loading.show(buffering);
+            // Keep one stable resume affordance, including during rapid pause/play cycles.
             pausedOverlay.hidden =
                 playing || buffering || !!video.error || video.seeking || video.readyState < video.HAVE_CURRENT_DATA;
             updateTime();

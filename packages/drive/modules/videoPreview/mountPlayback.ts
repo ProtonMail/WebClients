@@ -135,6 +135,7 @@ export function mountPlayback(
                 }
             });
     }
+    let ready = false;
     video.oncanplay = () => {
         // The old source can still emit canplay while the replacement is probing metadata.
         if (
@@ -142,6 +143,10 @@ export function mountPlayback(
             video.readyState >= video.HAVE_FUTURE_DATA &&
             (video.currentSrc !== pendingSeek.previousSrc || video.srcObject !== pendingSeek.previousSrcObject)
         ) {
+            if (!ready) {
+                ready = true;
+                onPlaybackEvent?.('canplay');
+            }
             const { resume } = pendingSeek;
             pendingSeek = undefined;
             if (resume && !document.hidden) {

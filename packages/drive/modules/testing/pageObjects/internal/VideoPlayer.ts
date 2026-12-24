@@ -10,14 +10,14 @@ export class VideoPlayer {
     readonly loading: PageLocator;
     readonly resume: PageLocator;
     readonly video: PageLocator;
-    private readonly audioMenu: PageLocator;
+    private readonly settings: PageLocator;
 
     constructor(private readonly driver: PageDriver) {
-        const { root, actions } = driver;
+        const { root } = driver;
         this.video = root.getByTestId('video-player:video');
-        this.audioMenu = actions.getByTitle(root, 'Audio track', { exact: true });
-        this.audio = root.getByRole('combobox', { name: 'Audio track', exact: true });
-        this.speed = root.getByRole('combobox', { name: 'Playback speed', exact: true });
+        this.settings = this.button('Playback settings');
+        this.audio = this.button('Audio track');
+        this.speed = this.button('Playback speed');
         this.position = root.getByRole('slider', { name: 'Playback position', exact: true });
         this.volume = root.getByRole('slider', { name: 'Volume', exact: true });
         this.loading = root.getByRole('status');
@@ -33,8 +33,10 @@ export class VideoPlayer {
     }
 
     async changeSpeed(speed: number) {
-        await this.driver.actions.selectOption(this.speed, String(speed));
-        await this.driver.expect.value(this.speed, String(speed));
+        await this.settings.click();
+        await this.speed.click();
+        await this.button(`${speed}×`).click();
+        await this.driver.actions.press(this.speed, 'Escape');
     }
 
     async verifyTimelineHint(time: string) {
@@ -54,20 +56,21 @@ export class VideoPlayer {
         await this.driver.expect.visible(enter);
     }
 
+    private get choices() {
+        return this.driver.root.getByRole('group', { name: 'Playback settings' }).getByRole('button');
+    }
+
     async showSubtitleTrack(value: string) {
-        const { root, actions, expect } = this.driver;
-        const menu = actions.getByTitle(root, /^(Audio & subtitles|Subtitles)$/);
-        const select = root.getByRole('combobox', { name: 'Subtitles', exact: true });
-        await menu.click();
-        await expect.visible(select);
-        await actions.selectOption(select, value);
-        await expect.value(select, value);
-        await actions.press(select, 'Escape');
-        await expect.hidden(select);
+        await this.settings.click();
+        const subtitles = this.button('Subtitles');
+        await subtitles.click();
+        await this.choices.nth(value === '' ? 1 : Number(value) + 2).click();
+        await this.driver.actions.press(subtitles, 'Escape');
+        await this.driver.expect.hidden(subtitles);
     }
 
     async openAudioMenu() {
-        await this.audioMenu.click();
+        await this.settings.click();
         await this.driver.expect.visible(this.audio);
     }
 
@@ -78,23 +81,22 @@ export class VideoPlayer {
 
     async selectAudioTrack(track: 'first' | 'last') {
         await this.openAudioMenu();
-        const options = this.audio.getByRole('option');
-        const value = await this.driver.actions.getAttribute(
-            track === 'first' ? options.first() : options.last(),
-            'value'
-        );
+        await this.audio.click();
+        const item = track === 'first' ? this.choices.nth(1) : this.choices.last();
+        const value = await this.driver.actions.getAttribute(item, 'value');
         if (!value) {
             throw new Error('Audio option is missing its track ID');
         }
-        await this.driver.actions.selectOption(this.audio, value);
-        await this.driver.expect.value(this.audio, value);
+        await item.click();
         await this.closeAudioMenu();
         return Number(value);
     }
 
     async verifyAudioTrackCount(count: number) {
         await this.openAudioMenu();
-        await this.driver.expect.count(this.audio.getByRole('option'), count);
+        await this.audio.click();
+        await this.driver.expect.count(this.choices, count + 1);
+        await this.audio.click();
         await this.closeAudioMenu();
     }
 
