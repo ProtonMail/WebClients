@@ -38,8 +38,16 @@ vi.mock('./DeleteAdminRoleModal', () => ({
 }));
 vi.mock('./AdminRoleModal', () => ({
     __esModule: true,
-    default: ({ detail, canEdit }: { detail?: OrganizationRoleDetail; canEdit: boolean }) => (
-        <div>{`Modal for ${detail?.Role.Name ?? 'a new role'}${canEdit ? '' : ' (read-only)'}`}</div>
+    default: ({
+        detail,
+        canEdit,
+        initialTab,
+    }: {
+        detail?: OrganizationRoleDetail;
+        canEdit: boolean;
+        initialTab: string;
+    }) => (
+        <div>{`Modal for ${detail?.Role.Name ?? 'a new role'} on ${initialTab}${canEdit ? '' : ' (read-only)'}`}</div>
     ),
 }));
 vi.mock('./RoleHoldersList', () => ({
@@ -229,7 +237,7 @@ describe('AdminRolesSection', () => {
         it('offers Add admin role to admins who may create roles', () => {
             const { unmount } = renderSection([helpdesk], false, { actorPermissions: ['account.role.create'] });
             fireEvent.click(screen.getByRole('button', { name: 'Add admin role' }));
-            expect(screen.getByText('Modal for a new role')).toBeInTheDocument();
+            expect(screen.getByText('Modal for a new role on name')).toBeInTheDocument();
             unmount();
 
             renderSection([helpdesk], false, { actorPermissions: [] });
@@ -242,7 +250,7 @@ describe('AdminRolesSection', () => {
             });
 
             fireEvent.click(screen.getByRole('button', { name: 'Organization Admin' }));
-            expect(screen.getByText('Modal for Owner (read-only)')).toBeInTheDocument();
+            expect(screen.getByText('Modal for Owner on name (read-only)')).toBeInTheDocument();
         });
 
         it('opens a custom role from Edit in its menu', () => {
@@ -251,7 +259,35 @@ describe('AdminRolesSection', () => {
             fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
             fireEvent.click(screen.getByText('Edit'));
 
-            expect(screen.getByText('Modal for Helpdesk')).toBeInTheDocument();
+            expect(screen.getByText('Modal for Helpdesk on name')).toBeInTheDocument();
+        });
+
+        it('opens a role on its groups from Assign groups', () => {
+            renderSection([userAdmin], false, { actorPermissions: ['account.role.assign'] });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+            fireEvent.click(screen.getByText('Assign groups'));
+
+            expect(screen.getByText('Modal for User Admin on groups (read-only)')).toBeInTheDocument();
+        });
+
+        it('offers only Assign users on Organization Admin, which groups cannot hold', () => {
+            renderSection([owner], false, { actorPermissions: ['account.role.assign'] });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+            expect(screen.queryByText('Assign groups')).not.toBeInTheDocument();
+            fireEvent.click(screen.getByText('Assign users'));
+
+            expect(screen.getByText('Modal for Owner on users (read-only)')).toBeInTheDocument();
+        });
+
+        it('opens a custom role on its permissions from Set permission', () => {
+            renderSection([helpdesk], false, { actorPermissions: ['account.role.update', ...helpdesk.Permissions] });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+            fireEvent.click(screen.getByText('Set permission'));
+
+            expect(screen.getByText('Modal for Helpdesk on permissions')).toBeInTheDocument();
         });
     });
 

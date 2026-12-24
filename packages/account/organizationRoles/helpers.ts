@@ -119,6 +119,8 @@ export const canDeleteRole = ({ role, ...context }: RoleActionContext & { role: 
 
 export interface RoleActions {
     canEdit: boolean;
+    /** Assign the role to users and groups, or unassign it */
+    canAssign: boolean;
     canDuplicate: boolean;
     /** Show Delete in the menu */
     showDelete: boolean;
@@ -129,6 +131,7 @@ export interface RoleActions {
 /** What the current user may do with a role, for its row menu. */
 export const getRoleActions = ({ role, ...context }: RoleActionContext & { role: RoleIdentity }): RoleActions => ({
     canEdit: canEditRole({ ...context, role }),
+    canAssign: canAssignRole(context),
     canDuplicate: canDuplicateRole(context),
     showDelete: canActOnRole('account.role.delete', context),
     canDelete: canDeleteRole({ ...context, role }),

@@ -15,8 +15,8 @@ import { getIsSystemGroup } from '@proton/account/groups/groupFlags';
 import { useGroups } from '@proton/account/groups/hooks';
 import { useGroupRoles } from '@proton/account/groups/useGroupRoles';
 import { invalidateMembersRoles } from '@proton/account/members';
-import { provideOrgKeyAccessToMember } from '@proton/account/members/actions';
-import { useGetMembers, useMembers } from '@proton/account/members/hooks';
+import { provideOrgKeyAccessToGroupMembers as provideOrgKeyAccessToGroupMembersThunk } from '@proton/account/members/actions';
+import { useMembers } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { isOrgKeyRequired, isOwnerRole } from '@proton/account/organizationRoles/helpers';
 import { useGetOrganizationRoles } from '@proton/account/organizationRoles/hooks';
@@ -34,7 +34,7 @@ import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/fo
 import type { Group } from '@proton/shared/lib/interfaces/Group';
 import { GroupFlags, GroupPermissions } from '@proton/shared/lib/interfaces/Group';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
-import { GROUP_MEMBER_PERMISSIONS, GROUP_MEMBER_TYPE } from '@proton/shared/lib/interfaces/GroupMember';
+import { GROUP_MEMBER_PERMISSIONS } from '@proton/shared/lib/interfaces/GroupMember';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
 import setsContainSameElements from '@proton/utils/setsContainSameElements';
 
@@ -84,7 +84,6 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
             ),
     });
     const getGroupMembers = useGetGroupMembers();
-    const getLatestMembers = useGetMembers();
     const { getMemberPublicKeys } = useGroupKeys();
 
     const addGroupMembers = async (group: Group, emails: string[]) => {
@@ -230,32 +229,8 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
         }
     };
 
-    const provideOrgKeyAccessToGroupMembers = async (
-        groupMembers: GroupMember[],
-        onCancel?: () => boolean
-    ): Promise<{ cancelled: boolean; errors: unknown[] }> => {
-        const errors: unknown[] = [];
-        const latestMembers = await getLatestMembers();
-        for (const groupMember of groupMembers) {
-            if (onCancel?.()) {
-                return { cancelled: true, errors };
-            }
-            if (groupMember.Type === GROUP_MEMBER_TYPE.EXTERNAL) {
-                continue;
-            }
-            const member = groupMember.Email ? addressEmailToMemberMap[groupMember.Email] : undefined;
-            if (!member) {
-                continue;
-            }
-            const latestMember = latestMembers.find(({ ID }) => ID === member.ID) ?? member;
-            try {
-                await dispatch(provideOrgKeyAccessToMember({ member: latestMember, api }));
-            } catch (error) {
-                errors.push(error);
-            }
-        }
-        return { cancelled: false, errors };
-    };
+    const provideOrgKeyAccessToGroupMembers = (groupMembers: GroupMember[], isCancelRequested?: () => boolean) =>
+        dispatch(provideOrgKeyAccessToGroupMembersThunk({ groupMembers, api, isCancelRequested }));
 
     const invalidateGroupMemberRoles = (groupMembersToInvalidate: GroupMember[]) => {
         // One commit for the whole group: dispatching per member re-renders the members table each time.

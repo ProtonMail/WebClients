@@ -1,5 +1,3 @@
-import { useCallback, useState } from 'react';
-
 import { c, msgid } from 'ttag';
 
 import { useOrganizationRoleDetails } from '@proton/account/organizationRoleDetails/hooks';
@@ -8,7 +6,7 @@ import { getPermissionCounts, getPermissionTotal } from '@proton/account/organiz
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePagination from '@proton/components/components/pagination/usePagination';
 import Table from '@proton/components/components/table/Table';
@@ -33,6 +31,7 @@ import CountDropdown from './CountDropdown';
 import DeleteAdminRoleModal from './DeleteAdminRoleModal';
 import PermissionsList from './PermissionsList';
 import RoleHoldersList from './RoleHoldersList';
+import { AdminRoleModalTab } from './adminRoleModalTab';
 import { getGroupCount, getUserCount } from './helpers';
 import useAdminRoleActions from './useAdminRoleActions';
 
@@ -106,28 +105,16 @@ const AdminRolesSection = () => {
     const total = catalog?.length ? getPermissionTotal(catalog) : undefined;
     const allRoles = roleDetails ?? [];
     const { page, list, onNext, onPrevious, onSelect } = usePagination(allRoles, 1, PAGE_SIZE);
-    const { canCreate, getActions, duplicateRole, deleteRole } = useAdminRoleActions();
-    const roleModal = useModalStateObject();
-    const { openModal: openRoleModal } = roleModal;
-    // undefined when creating a role
-    const [roleToOpen, setRoleToOpen] = useState<OrganizationRoleDetail>();
-    const handleOpen = useCallback(
-        (detail?: OrganizationRoleDetail) => {
-            setRoleToOpen(detail);
-            openRoleModal(true);
-        },
-        [openRoleModal]
-    );
-    const deleteModal = useModalStateObject();
-    const { openModal: openDeleteModal } = deleteModal;
-    const [roleToDelete, setRoleToDelete] = useState<OrganizationRoleDetail>();
-    const handleDelete = useCallback(
-        (detail: OrganizationRoleDetail) => {
-            setRoleToDelete(detail);
-            openDeleteModal(true);
-        },
-        [openDeleteModal]
-    );
+    const { canCreate, canAssignNewRole, getActions, duplicateRole, deleteRole } = useAdminRoleActions();
+    const [{ data: roleToOpen, ...roleModalProps }, openRoleModal, renderRoleModal] = useModalStateWithData<{
+        /** None when creating a role */
+        detail?: OrganizationRoleDetail;
+        tab: AdminRoleModalTab;
+    }>();
+    const handleOpen = (detail?: OrganizationRoleDetail, tab = AdminRoleModalTab.Name) =>
+        openRoleModal({ detail, tab });
+    const [{ data: roleToDelete, ...deleteModalProps }, openDeleteModal, renderDeleteModal] =
+        useModalStateWithData<OrganizationRoleDetail>();
 
     if (loading) {
         return <Loader />;
@@ -202,7 +189,7 @@ const AdminRolesSection = () => {
                                         actions={getActions(detail)}
                                         onEdit={handleOpen}
                                         onDuplicate={duplicateRole}
-                                        onDelete={handleDelete}
+                                        onDelete={openDeleteModal}
                                     />
                                 </TableCell>
                             </TableRow>
@@ -222,18 +209,20 @@ const AdminRolesSection = () => {
                     />
                 </div>
             )}
-            {roleModal.render && (
+            {renderRoleModal && roleToOpen && (
                 <AdminRoleModal
-                    detail={roleToOpen}
-                    canEdit={roleToOpen ? getActions(roleToOpen).canEdit : canCreate}
-                    {...roleModal.modalProps}
+                    detail={roleToOpen.detail}
+                    initialTab={roleToOpen.tab}
+                    canEdit={roleToOpen.detail ? getActions(roleToOpen.detail).canEdit : canCreate}
+                    canAssign={roleToOpen.detail ? getActions(roleToOpen.detail).canAssign : canAssignNewRole}
+                    {...roleModalProps}
                 />
             )}
-            {deleteModal.render && roleToDelete && (
+            {renderDeleteModal && roleToDelete && (
                 <DeleteAdminRoleModal
                     detail={roleToDelete}
                     onDelete={() => deleteRole(roleToDelete)}
-                    {...deleteModal.modalProps}
+                    {...deleteModalProps}
                 />
             )}
         </SettingsSectionWide>

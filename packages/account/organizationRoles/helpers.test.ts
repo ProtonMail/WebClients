@@ -119,19 +119,21 @@ describe('canDuplicateRole, canDeleteRole and getRoleActions', () => {
     it('greys out Delete on predefined roles only for admins who may delete custom roles', () => {
         expect(getRoleActions({ ...context, role: custom('Pass Admin') })).toEqual({
             canEdit: false,
+            canAssign: false,
             canDuplicate: true,
             showDelete: true,
             canDelete: true,
         });
         expect(getRoleActions({ ...context, role: predefined('Security Admin') })).toEqual({
             canEdit: false,
+            canAssign: false,
             canDuplicate: true,
             showDelete: true,
             canDelete: false,
         });
         expect(
             getRoleActions({ ...context, role: predefined('Security Admin'), actorPermissions: rolePermissions })
-        ).toEqual({ canEdit: false, canDuplicate: false, showDelete: false, canDelete: false });
+        ).toEqual({ canEdit: false, canAssign: false, canDuplicate: false, showDelete: false, canDelete: false });
     });
 
     it('allows editing custom roles with account.role.update', () => {
