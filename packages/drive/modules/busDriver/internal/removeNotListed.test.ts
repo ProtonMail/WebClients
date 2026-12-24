@@ -1,4 +1,4 @@
-import { removeNotListed } from './removeNotListed';
+import { reloadAndRemoveNotListed, removeNotListed } from './removeNotListed';
 
 describe('removeNotListed', () => {
     it('removes what was shown before and is not listed anymore', () => {
@@ -34,5 +34,37 @@ describe('removeNotListed', () => {
 
         expect(remove).toHaveBeenCalledWith(['removed']);
         expect(shouldRemove).not.toHaveBeenCalledWith('listed');
+    });
+});
+
+describe('reloadAndRemoveNotListed', () => {
+    it('reads what is shown before the listing starts', async () => {
+        let shown = ['a', 'b'];
+        const remove = vi.fn();
+
+        await reloadAndRemoveNotListed({
+            shown: () => shown,
+            load: async () => {
+                shown = ['a', 'b', 'added-meanwhile'];
+                return new Set(['a']);
+            },
+            remove,
+        });
+
+        expect(remove).toHaveBeenCalledWith(['b']);
+    });
+
+    it('removes nothing when the listing fails', async () => {
+        const remove = vi.fn();
+
+        await expect(
+            reloadAndRemoveNotListed({
+                shown: () => ['a'],
+                load: () => Promise.reject(new Error('listing failed')),
+                remove,
+            })
+        ).rejects.toThrow('listing failed');
+
+        expect(remove).not.toHaveBeenCalled();
     });
 });

@@ -4,9 +4,9 @@ import { getNodeAncestry } from '@proton/drive/modules/nodes';
 import { MemberRole, getDriveForPhotos } from '@proton/drive/sdk';
 
 import { createDebouncedBuffer } from '../../utils/createDebouncedBuffer';
-import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import type { GetPhotosStoreState, PhotoItem } from '../photos.types';
 import { useAlbumsStore } from '../useAlbums.store';
+import { toAlbumItem } from '../utils/toAlbumItem';
 
 export const refreshAlbumMetadata = async (albumNodeUid: string) => {
     const drive = getDriveForPhotos();
@@ -39,44 +39,25 @@ export const refreshAlbumMetadata = async (albumNodeUid: string) => {
         return;
     }
 
-    const rootNodeSharedId = ancestry.value[0].deprecatedShareId;
-    const album = {
-        nodeUid: node.uid,
-        coverNodeUid: albumAttributes.coverPhotoNodeUid,
-        photoCount: albumAttributes.photoCount,
-        lastActivityTime: albumAttributes.lastActivityTime,
-        name: node.name,
-        createTime: node.creationTime,
-        directRole: node.directRole,
-        isShared: node.isShared,
-        isOwner: !Boolean(node.membership),
-        hasSignatureIssues: !getSignatureIssues(maybeAlbumNode).ok,
-        ownedBy: node.ownedBy.email,
-        parentNodeUid: node.parentUid,
-        treeEventScopeId: node.treeEventScopeId,
-        members,
-        deprecatedShareId: rootNodeSharedId,
-    };
+    const album = { ...toAlbumItem(maybeAlbumNode, ancestry.value[0].deprecatedShareId), members };
     albumsStore.upsertAlbum(album);
     return album;
 };
 
+// Returns the UIDs of the album's photos listed. Throws if the listing fails.
 export const loadCurrentAlbum = async (
     albumNodeUid: string,
     getPhotosStoreState: GetPhotosStoreState,
     abortSignal?: AbortSignal
-) => {
+): Promise<Set<string>> => {
     const drive = getDriveForPhotos();
     const albumsStore = useAlbumsStore.getState();
     albumsStore.setCurrentAlbumNodeUid(albumNodeUid);
-    albumsStore.setLoading(true);
+    albumsStore.startLoading();
     try {
-        const album = await refreshAlbumMetadata(albumNodeUid);
-        if (album) {
-            albumsStore.upsertAlbum(album);
-        }
+        await refreshAlbumMetadata(albumNodeUid);
 
-        const collectedUids: string[] = [];
+        const listedUids = new Set<string>();
         const photosStore = getPhotosStoreState();
 
         const { push, drain } = createDebouncedBuffer<PhotoItem>((items) => {
@@ -88,7 +69,7 @@ export const loadCurrentAlbum = async (
         });
 
         for await (const photoItem of drive.iterateAlbum(albumNodeUid, abortSignal)) {
-            collectedUids.push(photoItem.nodeUid);
+            listedUids.add(photoItem.nodeUid);
             const existing = photosStore.getPhotoItem(photoItem.nodeUid);
             push({
                 nodeUid: photoItem.nodeUid,
@@ -98,9 +79,8 @@ export const loadCurrentAlbum = async (
             });
         }
         drain();
-    } catch (e) {
-        handleSdkError(e);
+        return listedUids;
     } finally {
-        albumsStore.setLoading(false);
+        albumsStore.endLoading();
     }
 };

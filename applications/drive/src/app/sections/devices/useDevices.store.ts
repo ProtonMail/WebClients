@@ -5,6 +5,7 @@ import { type SortConfig, SortField } from '@proton/drive/modules/sorting';
 import type { Device } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
+import { endLoadingState, startLoadingState } from '../../utils/loadingState';
 import { DEVICES_SORT_CONFIG, sortDeviceItems } from './devices.sorting';
 
 // SDK Device has a more complex type for "name" prop than what we need
@@ -20,18 +21,21 @@ interface DeviceStore {
     direction: SORT_DIRECTION;
     sortConfig: SortConfig;
 
+    // Loads in progress: a reload can start while another load still runs.
+    pendingLoads: number;
     isLoading: boolean;
     hasEverLoaded: boolean;
 
     setItem: (device: Device) => void;
     updateItem: (uid: string, updates: Partial<StoreDevice>) => void;
-    removeItem: (uid: string) => void;
+    removeItems: (uids: readonly string[]) => void;
     clearAll: () => void;
 
     getItem: (uid: string) => StoreDevice | undefined;
 
-    setLoading: (isLoading: boolean) => void;
     setSorting: (params: { sortField: SortField; direction: SORT_DIRECTION; sortConfig: SortConfig }) => void;
+    startLoading: () => void;
+    endLoading: () => void;
 
     renameDevice: (uid: string, name: string) => void;
     getByRootFolderUid: (rootFolderUid: string) => StoreDevice | undefined;
@@ -52,6 +56,8 @@ export const useDevicesStore = create<DeviceStore>()((set, get) => ({
     direction: SORT_DIRECTION.ASC,
     sortConfig: DEVICES_SORT_CONFIG,
 
+    pendingLoads: 0,
+    // Nothing is listed before the first load: show it as loading.
     isLoading: true,
     hasEverLoaded: false,
 
@@ -75,18 +81,21 @@ export const useDevicesStore = create<DeviceStore>()((set, get) => ({
             return { items, sortedItemUids: resort(items, state) };
         }),
 
-    removeItem: (uid: string) =>
+    removeItems: (uids: readonly string[]) =>
         set((state) => {
+            if (!uids.some((uid) => state.items.has(uid))) {
+                return state;
+            }
             const items = new Map(state.items);
-            items.delete(uid);
+            for (const uid of uids) {
+                items.delete(uid);
+            }
             return { items, sortedItemUids: resort(items, state) };
         }),
 
-    setLoading: (isLoading: boolean) =>
-        set((state) => ({
-            isLoading,
-            hasEverLoaded: state.hasEverLoaded || !isLoading,
-        })),
+    startLoading: () => set(startLoadingState),
+
+    endLoading: () => set(endLoadingState),
 
     setSorting: ({ sortField, direction, sortConfig }) =>
         set((state) => ({

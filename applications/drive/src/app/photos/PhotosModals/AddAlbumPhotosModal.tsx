@@ -8,6 +8,7 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { type ModalStateReturnObj, useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { loadThumbnail, useThumbnail } from '@proton/drive/modules/thumbnails';
 import { getDriveForPhotos } from '@proton/drive/sdk';
 import { IcAlbumFolder } from '@proton/icons/icons/IcAlbumFolder';
@@ -223,7 +224,7 @@ export const AddAlbumPhotosModal = ({
                 return;
             }
             const abortController = new AbortController();
-            void loadAllAlbums(abortController.signal);
+            void loadAllAlbums(abortController.signal).catch(handleSdkError);
             return function abortLoadAlbums() {
                 abortController.abort();
             };

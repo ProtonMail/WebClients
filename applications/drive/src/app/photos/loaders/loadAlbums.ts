@@ -1,11 +1,12 @@
-import { handleSdkError, sendErrorReport } from '@proton/drive/legacy/errorHandling';
+import { sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import { reloadAndRemoveNotListed } from '@proton/drive/modules/busDriver';
 import { getNodeAncestry, iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { type PhotoNode, getDriveForPhotos } from '@proton/drive/sdk';
 
 import { createDebouncedBuffer } from '../../utils/createDebouncedBuffer';
-import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { type AlbumItem, useAlbumsStore } from '../useAlbums.store';
+import { toAlbumItem } from '../utils/toAlbumItem';
 
 const loadAlbumsFromIterator = async (iterator: AsyncIterable<PhotoNode>): Promise<Set<string>> => {
     const drive = getDriveForPhotos();
@@ -25,68 +26,67 @@ const loadAlbumsFromIterator = async (iterator: AsyncIterable<PhotoNode>): Promi
             continue;
         }
 
-        const rootNodeSharedId = ancestry.value[0].deprecatedShareId;
         fetchedUids.add(albumNode.uid);
-        push({
-            nodeUid: albumNode.uid,
-            coverNodeUid: albumAttributes.coverPhotoNodeUid,
-            photoCount: albumAttributes.photoCount,
-            lastActivityTime: albumAttributes.lastActivityTime,
-            name: albumNode.name,
-            createTime: albumNode.creationTime,
-            isShared: albumNode.isShared,
-            directRole: albumNode.directRole,
-            hasSignatureIssues: !getSignatureIssues(maybeAlbum).ok,
-            // TODO: Check if it it's bulletproof
-            isOwner: !Boolean(albumNode.membership),
-            ownedBy: albumNode.ownedBy.email,
-            parentNodeUid: albumNode.parentUid,
-            treeEventScopeId: albumNode.treeEventScopeId,
-            deprecatedShareId: rootNodeSharedId,
-        });
+        // The share ID is on the top root node.
+        push(toAlbumItem(maybeAlbum, ancestry.value[0].deprecatedShareId));
     }
     drain();
     return fetchedUids;
 };
 
+// Album list loaders: they reconcile the list on every load, as before, and
+// throw if the listing fails. Albums shown before the listing started and not
+// listed anymore are removed; albums added meanwhile (created, or by events)
+// are kept.
+
 export const loadSharedWithMeAlbums = async (abortSignal?: AbortSignal) => {
     const drive = getDriveForPhotos();
-    useAlbumsStore.getState().setLoadingList(true);
+    const { startLoadingList, endLoadingList } = useAlbumsStore.getState();
+    startLoadingList();
     try {
-        const fetchedUids = await loadAlbumsFromIterator(
-            iterateNodesFromUidsGenerator(drive.iterateSharedWithMeNodeUids(abortSignal), drive, {
-                signal: abortSignal,
-            })
-        );
-        useAlbumsStore.getState().cleanupStaleAlbums(fetchedUids, false);
-    } catch (e) {
-        handleSdkError(e);
+        await reloadAndRemoveNotListed({
+            shown: () => {
+                const { albums, albumsUids } = useAlbumsStore.getState();
+                return albumsUids.filter((uid) => !albums.get(uid)?.isOwner);
+            },
+            load: () =>
+                loadAlbumsFromIterator(
+                    iterateNodesFromUidsGenerator(drive.iterateSharedWithMeNodeUids(abortSignal), drive, {
+                        signal: abortSignal,
+                    })
+                ),
+            remove: (uids) => useAlbumsStore.getState().removeNodes(uids),
+        });
     } finally {
-        useAlbumsStore.getState().setLoadingList(false);
+        endLoadingList();
     }
 };
 
 export const loadAllAlbums = async (abortSignal?: AbortSignal) => {
     const drive = getDriveForPhotos();
+    const { startLoadingList, endLoadingList } = useAlbumsStore.getState();
+    startLoadingList();
     try {
-        useAlbumsStore.getState().setLoadingList(true);
-        const [ownedSeenUids, sharedSeenUids] = await Promise.all([
-            loadAlbumsFromIterator(
-                iterateNodesFromUidsGenerator(drive.experimental.iterateAlbumUids(abortSignal), drive, {
-                    signal: abortSignal,
-                })
-            ),
-            loadAlbumsFromIterator(
-                iterateNodesFromUidsGenerator(drive.iterateSharedWithMeNodeUids(abortSignal), drive, {
-                    signal: abortSignal,
-                })
-            ),
-        ]);
-        const fetchedUids = new Set([...ownedSeenUids, ...sharedSeenUids]);
-        useAlbumsStore.getState().cleanupStaleAlbums(fetchedUids);
-    } catch (e) {
-        handleSdkError(e);
+        await reloadAndRemoveNotListed({
+            shown: () => useAlbumsStore.getState().albumsUids,
+            load: async () => {
+                const [ownedSeenUids, sharedSeenUids] = await Promise.all([
+                    loadAlbumsFromIterator(
+                        iterateNodesFromUidsGenerator(drive.experimental.iterateAlbumUids(abortSignal), drive, {
+                            signal: abortSignal,
+                        })
+                    ),
+                    loadAlbumsFromIterator(
+                        iterateNodesFromUidsGenerator(drive.iterateSharedWithMeNodeUids(abortSignal), drive, {
+                            signal: abortSignal,
+                        })
+                    ),
+                ]);
+                return new Set([...ownedSeenUids, ...sharedSeenUids]);
+            },
+            remove: (uids) => useAlbumsStore.getState().removeNodes(uids),
+        });
     } finally {
-        useAlbumsStore.getState().setLoadingList(false);
+        endLoadingList();
     }
 };

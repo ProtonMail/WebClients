@@ -62,7 +62,7 @@ BusDriver
 | --- | --- |
 | `NodeCreated`, `NodeUpdated`, `NodeDeleted` | `CREATED_NODES`, `UPDATED_NODES`, `DELETED_NODES` |
 | `SharedWithMeUpdated` (core events) | `REFRESH_SHARED_WITH_ME` |
-| `TreeRefresh` | `REFRESH_TREE`: events were missed. No view reloads on it yet |
+| `TreeRefresh` | `REFRESH_TREE`: events were missed. Trash, devices, the photos timeline and albums reload what they show of the scope; the other views don't reload on it yet |
 | `FastForward` | None, cursor only |
 | `TreeRemove` | None: the scope isn't accessible anymore. It's not polled until its contexts leave and come back. Reported for the own scope only. A scope polled without a cursor throws `UnsubscribeFromEventsSourceError` instead, handled the same. A shared scope polled from a cursor whose access was removed is refused with `NOT_ALLOWED` (2011, no membership anymore), handled the same too |
 

@@ -292,7 +292,7 @@ export const PhotosLayout = () => {
             const abortController = new AbortController();
             const unsub = getBusDriver().subscribe(BusDriverEventName.REFRESH_SHARED_WITH_ME, async () => {
                 await Promise.all([
-                    loadSharedWithMeAlbums(abortController.signal),
+                    loadSharedWithMeAlbums(abortController.signal).catch(handleSdkError),
                     loadAlbumInvitations(abortController.signal),
                 ]);
             });

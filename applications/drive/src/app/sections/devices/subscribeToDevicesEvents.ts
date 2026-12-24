@@ -1,6 +1,19 @@
-import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import {
+    BusDriverEventName,
+    getBusDriver,
+    reloadAndRemoveNotListed,
+    reloadOnMissedEvents,
+} from '@proton/drive/modules/busDriver';
 
+import { loadDevices } from './loaders/loadDevices';
 import { useDevicesStore } from './useDevices.store';
+
+const reloadDevices = (abortSignal: AbortSignal) =>
+    reloadAndRemoveNotListed({
+        shown: () => useDevicesStore.getState().items.keys(),
+        load: () => loadDevices(abortSignal),
+        remove: (uids) => useDevicesStore.getState().removeItems(uids),
+    });
 
 export const subscribeToDevicesEvents = () => {
     const unsubscribeFromEvents = getBusDriver().subscribe(BusDriverEventName.ALL, async (event) => {
@@ -13,14 +26,20 @@ export const subscribeToDevicesEvents = () => {
                 }
                 break;
             case BusDriverEventName.REMOVED_DEVICES:
-                for (const uid of event.deviceUids) {
-                    store.removeItem(uid);
-                }
+                store.removeItems(event.deviceUids);
                 break;
         }
     });
 
+    // Events were missed, devices removed meanwhile are unknown. Devices are
+    // listed from My files.
+    const unsubscribeFromMissedEvents = reloadOnMissedEvents(getBusDriver(), {
+        isShownScope: (treeEventScopeId) => getBusDriver().isMyFilesScope(treeEventScopeId),
+        reload: (_, abortSignal) => reloadDevices(abortSignal),
+    });
+
     return () => {
+        unsubscribeFromMissedEvents();
         unsubscribeFromEvents();
     };
 };

@@ -1,13 +1,18 @@
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import type { BusDriverClient } from '@proton/drive/modules/busDriver';
-import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import {
+    BusDriverEventName,
+    getBusDriver,
+    reloadAndRemoveNotListed,
+    reloadOnMissedEvents,
+} from '@proton/drive/modules/busDriver';
 import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getFormattedNodeLocation } from '@proton/drive/modules/nodes';
-import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getRootNode } from '../../utils/sdk/mapNodeToLegacyItem';
+import { loadTrashNodes, loadTrashPhotoNodes } from './loaders/loadTrashNodes';
 import { trashLogDebug } from './trashLogger';
 import { type TrashItem, createTrashItem, useTrashStore } from './useTrash.store';
 
@@ -25,26 +30,18 @@ const getNode = async (uid: string, client: BusDriverClient) => {
     return {};
 };
 
-// Trash lists only the user's own nodes, from My files and Photos. Other
-// scopes, such as folders shared with the user and expanded in the sidebar
-// tree, also send UPDATED_NODES when their owner trashes a node.
-// A root that fails to load is reported and matches nothing: the other one
-// still does.
-const isInOwnScope = async (treeEventScopeId: string) => {
-    const roots = await Promise.allSettled([
-        getDrive().getMyFilesRootFolder(),
-        getDriveForPhotos().getMyPhotosRootFolder(),
-    ]);
-    let isOwn = false;
-    for (const root of roots) {
-        if (root.status === 'rejected') {
-            handleSdkError(root.reason, { showNotification: false, fallbackMessage: 'Unhandled Error' });
-        } else if (root.value.treeEventScopeId === treeEventScopeId) {
-            isOwn = true;
-        }
-    }
-    return isOwn;
-};
+const reloadTrash = (abortSignal: AbortSignal) =>
+    reloadAndRemoveNotListed({
+        shown: () => useTrashStore.getState().items.keys(),
+        load: async () => {
+            const [driveUids, photosUids] = await Promise.all([
+                loadTrashNodes(abortSignal),
+                loadTrashPhotoNodes(abortSignal),
+            ]);
+            return new Set([...driveUids, ...photosUids]);
+        },
+        remove: (uids) => useTrashStore.getState().removeItems(uids),
+    });
 
 export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
@@ -84,7 +81,15 @@ export const subscribeToTrashEvents = () => {
                             client
                         );
                         // Still trashed once loaded: it may have been restored meanwhile.
-                        if (rawNode && node && rawNode.trashTime && (await isInOwnScope(rawNode.treeEventScopeId))) {
+                        // Trash lists only the user's own nodes, from My files and Photos.
+                        // Other scopes, such as folders shared with the user and expanded
+                        // in the sidebar tree, also send UPDATED_NODES when trashed.
+                        if (
+                            rawNode &&
+                            node &&
+                            rawNode.trashTime &&
+                            getBusDriver().isMyFilesOrPhotosScope(rawNode.treeEventScopeId)
+                        ) {
                             addedItems.push(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
                         }
                     }
@@ -96,7 +101,16 @@ export const subscribeToTrashEvents = () => {
         }
     });
 
+    // Events were missed, items removed meanwhile are unknown. Trash only
+    // lists My files and the photos, and reloads both whatever the scope.
+    const unsubscribeFromMissedEvents = reloadOnMissedEvents(eventManager, {
+        isShownScope: (treeEventScopeId) => getBusDriver().isMyFilesOrPhotosScope(treeEventScopeId),
+        reload: (_, abortSignal) => reloadTrash(abortSignal),
+        abortPrevious: 'anyScope',
+    });
+
     return () => {
+        unsubscribeFromMissedEvents();
         unsubscribeFromEvents();
         addedItems.drain();
         void getBusDriver().unsubscribePhotosEventsMyUpdates('trashPhotos');

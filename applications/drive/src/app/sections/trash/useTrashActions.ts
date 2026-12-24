@@ -73,7 +73,7 @@ export const useTrashActions = () => {
     };
 
     const handleRestore = async (selectedNodes: SelectedNode[]) => {
-        const { setLoading } = useTrashStore.getState();
+        const { startLoading, endLoading } = useTrashStore.getState();
         const nodesMap = new Map(selectedNodes.map((item) => [item.uid, item]));
         const driveUids = selectedNodes.filter((node) => node.type !== NodeType.Photo).map((n) => n.uid);
         const photoUids = selectedNodes.filter((node) => node.type === NodeType.Photo).map((n) => n.uid);
@@ -83,7 +83,7 @@ export const useTrashActions = () => {
         const failureItems: { uid: string; error: Error }[] = [];
 
         try {
-            setLoading('restore', true);
+            startLoading();
             // TODO: We need to better handle error management, check for ProtonDriveError instance
             for await (const result of drive.restoreNodes(driveUids)) {
                 if (result.ok) {
@@ -102,7 +102,7 @@ export const useTrashActions = () => {
         } catch (e) {
             handleSdkError(e);
         } finally {
-            setLoading('restore', false);
+            endLoading();
         }
 
         const successItems = [...successDriveUids, ...successPhotoUids]

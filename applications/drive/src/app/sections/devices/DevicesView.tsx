@@ -1,36 +1,41 @@
 import { useEffect } from 'react';
 
+import { c } from 'ttag';
+
 import useAppTitle from '@proton/components/hooks/useAppTitle';
+import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 
 import { getDevicesSectionName } from '../../legacy/components/sections/Devices/constants';
 import { ToolbarRow } from '../../statelessComponents/ToolbarRow/ToolbarRow';
 import { DevicesBrowser } from './DevicesBrowser';
 import { useDevicesActions } from './actions/useDevicesActions';
 import { DevicesToolbar } from './connectedComponents/DevicesToolbar';
+import { loadDevices } from './loaders/loadDevices';
 import { subscribeToDevicesEvents } from './subscribeToDevicesEvents';
-import { useLoadDevices } from './useLoadDevices';
 
 export function DevicesView() {
     const sectionTitle = getDevicesSectionName();
     useAppTitle(sectionTitle);
     const { modals, handleRename, handleRemove } = useDevicesActions();
-    const { loadDevices } = useLoadDevices();
 
     useEffect(() => {
         const ac = new AbortController();
-        void loadDevices(ac);
+        void loadDevices(ac.signal).catch((error) =>
+            handleSdkError(error, { fallbackMessage: c('Notification').t`Error while listing devices` })
+        );
         return () => {
             ac.abort();
         };
-    }, [loadDevices]);
+    }, []);
 
+    // Subscribe once: unsubscribing aborts a reload after REFRESH_TREE.
     useEffect(() => {
         const unsubscribe = subscribeToDevicesEvents();
 
         return () => {
             unsubscribe();
         };
-    });
+    }, []);
 
     return (
         <>

@@ -3,6 +3,8 @@ import { create } from 'zustand';
 import { SdkClient, getBusDriver } from '@proton/drive/modules/busDriver';
 import type { Member, MemberRole } from '@proton/drive/sdk';
 
+import { endLoadingState, startLoadingState } from '../utils/loadingState';
+
 export interface AlbumItem {
     nodeUid: string;
     coverNodeUid: string | undefined;
@@ -26,20 +28,23 @@ export interface AlbumItem {
 interface AlbumsStore {
     albums: Map<string, AlbumItem>;
     albumsUids: string[];
+    // List loads in progress: a reload can start while another load still runs.
+    pendingListLoads: number;
     isLoadingList: boolean;
     hasEverLoadedList: boolean;
 
     currentAlbumNodeUid: string | undefined;
     getCurrentAlbum: () => AlbumItem | undefined;
+    // Album loads in progress, whatever the album: the loading state ends with the last one.
+    pendingLoads: number;
     isLoading: boolean;
     hasEverLoaded: boolean;
 
-    setAlbums: (albums: AlbumItem[]) => void;
     upsertAlbums: (albums: AlbumItem[]) => void;
     upsertAlbum: (album: AlbumItem) => void;
     removeNodes: (uids: readonly string[]) => void;
-    cleanupStaleAlbums: (fetchedUids: Set<string>, isOwner?: boolean) => void;
-    setLoadingList: (loading: boolean) => void;
+    startLoadingList: () => void;
+    endLoadingList: () => void;
 
     setCurrentAlbumNodeUid: (nodeUid: string) => void;
     setCoverNodeUid: (coverNodeUid: string) => void;
@@ -50,9 +55,8 @@ interface AlbumsStore {
     addPhotoNodeUid: (albumUid: string, uid: string) => void;
     removePhotoNodeUids: (albumUid: string, uids: string[]) => void;
 
-    setLoading: (loading: boolean) => void;
-    setHasEverLoaded: () => void;
-    checkAndSetHasEverLoaded: () => void;
+    startLoading: () => void;
+    endLoading: () => void;
 
     subscribeToAlbumEvents: (treeEventScopeId: string, context: string) => Promise<() => Promise<void>>;
 }
@@ -67,6 +71,7 @@ const sortAlbumUidsByLastActivity = (uids: string[], albums: Map<string, AlbumIt
 export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
     albums: new Map(),
     albumsUids: [],
+    pendingListLoads: 0,
     isLoadingList: false,
     hasEverLoadedList: false,
 
@@ -75,17 +80,9 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
         const state = get();
         return state.currentAlbumNodeUid ? state.albums.get(state.currentAlbumNodeUid) : undefined;
     },
+    pendingLoads: 0,
     isLoading: false,
     hasEverLoaded: false,
-
-    setAlbums: (albums) => {
-        const map = new Map(albums.map((a) => [a.nodeUid, a]));
-        const albumsUids = sortAlbumUidsByLastActivity(
-            albums.map((a) => a.nodeUid),
-            map
-        );
-        set({ albums: map, albumsUids, isLoadingList: false, hasEverLoadedList: true });
-    },
 
     upsertAlbums: (albums) => {
         set((state) => {
@@ -143,31 +140,28 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
         });
     },
 
-    cleanupStaleAlbums: (fetchedUids, isOwner) => {
+    startLoadingList: () =>
         set((state) => {
-            const albums = new Map(state.albums);
-            for (const [uid, album] of albums) {
-                if (fetchedUids.has(uid)) {
-                    continue;
-                }
-                if (isOwner === undefined || album.isOwner === isOwner) {
-                    albums.delete(uid);
-                }
-            }
-            return { albums, albumsUids: state.albumsUids.filter((uid) => albums.has(uid)) };
-        });
-    },
+            const { pendingLoads, isLoading } = startLoadingState({ pendingLoads: state.pendingListLoads });
+            return { pendingListLoads: pendingLoads, isLoadingList: isLoading };
+        }),
 
-    setLoadingList: (loading) => {
-        set({ isLoadingList: loading });
-    },
+    endLoadingList: () =>
+        set((state) => {
+            const { pendingLoads, isLoading, hasEverLoaded } = endLoadingState({
+                pendingLoads: state.pendingListLoads,
+                hasEverLoaded: state.hasEverLoadedList,
+            });
+            return { pendingListLoads: pendingLoads, isLoadingList: isLoading, hasEverLoadedList: hasEverLoaded };
+        }),
 
     setCurrentAlbumNodeUid: (nodeUid) => {
         set((state) => {
             if (state.currentAlbumNodeUid === nodeUid) {
                 return state;
             }
-            return { currentAlbumNodeUid: nodeUid, isLoading: false, hasEverLoaded: false };
+            // The loading state follows the loads in progress (pendingLoads), not the album.
+            return { currentAlbumNodeUid: nodeUid, hasEverLoaded: false };
         });
     },
 
@@ -186,7 +180,7 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
     },
 
     clearCurrentAlbum: () => {
-        set({ currentAlbumNodeUid: undefined, isLoading: false, hasEverLoaded: false });
+        set({ currentAlbumNodeUid: undefined, hasEverLoaded: false });
     },
 
     setPhotoNodeUids: (uids: string[]) => {
@@ -261,19 +255,9 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
         });
     },
 
-    setLoading: (loading: boolean) => {
-        set({ isLoading: loading });
-        get().checkAndSetHasEverLoaded();
-    },
+    startLoading: () => set(startLoadingState),
 
-    setHasEverLoaded: () => set({ hasEverLoaded: true }),
-
-    checkAndSetHasEverLoaded: () => {
-        const state = get();
-        if (!state.isLoading && !state.hasEverLoaded) {
-            state.setHasEverLoaded();
-        }
-    },
+    endLoading: () => set(endLoadingState),
 
     subscribeToAlbumEvents: async (treeEventScopeId: string, context: string) => {
         getBusDriver().subscribePhotosEventsScope(treeEventScopeId, context);

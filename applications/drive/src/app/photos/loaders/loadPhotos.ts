@@ -1,16 +1,22 @@
 import { getDriveForPhotos } from '@proton/drive/sdk';
 
 import { createDebouncedBuffer } from '../../utils/createDebouncedBuffer';
-import { type PhotoItem, usePhotosStore } from '../usePhotos.store';
+import type { GetPhotosStoreState, PhotoItem } from '../photos.types';
 
-export const loadTimelinePhotos = async (abortSignal: AbortSignal) => {
+// Returns the UIDs of the photos listed. Throws if the listing fails.
+export const loadTimelinePhotos = async (
+    getPhotosStoreState: GetPhotosStoreState,
+    abortSignal: AbortSignal
+): Promise<Set<string>> => {
     const drive = getDriveForPhotos();
-    const photosStore = usePhotosStore.getState();
-    photosStore.setLoading(true);
-    const { push, drain } = createDebouncedBuffer<PhotoItem>((items) => usePhotosStore.getState().setPhotoItems(items));
+    const photosStore = getPhotosStoreState();
+    photosStore.startLoading();
+    const { push, drain } = createDebouncedBuffer<PhotoItem>((items) => getPhotosStoreState().setPhotoItems(items));
 
     try {
+        const listedUids = new Set<string>();
         for await (const photo of drive.iterateTimeline(abortSignal)) {
+            listedUids.add(photo.nodeUid);
             push({
                 nodeUid: photo.nodeUid,
                 captureTime: photo.captureTime,
@@ -19,7 +25,8 @@ export const loadTimelinePhotos = async (abortSignal: AbortSignal) => {
             });
         }
         drain();
+        return listedUids;
     } finally {
-        photosStore.setLoading(false);
+        photosStore.endLoading();
     }
 };

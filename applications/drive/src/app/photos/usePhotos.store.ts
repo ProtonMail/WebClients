@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { getBusDriver } from '@proton/drive/modules/busDriver';
 
+import { endLoadingState, startLoadingState } from '../utils/loadingState';
 import type { PhotoItem } from './photos.types';
 import { subscribeToPhotosEvents } from './subscribeToPhotosEvents';
 
@@ -11,6 +12,8 @@ interface PhotosStore {
     photoTimelineUids: Set<string>;
     photoItems: Map<string, PhotoItem>;
 
+    // Timeline loads in progress: a reload can start while another load still runs.
+    pendingLoads: number;
     isLoading: boolean;
     hasEverLoaded: boolean;
 
@@ -28,9 +31,8 @@ interface PhotosStore {
     setPhotoItemsWithoutTimeline: (photos: PhotoItem[]) => void;
     addRelatedPhotoNodeUid: (mainPhotoNodeUid: string, relatedPhotoNodeUid: string) => void;
 
-    setLoading: (loading: boolean) => void;
-    setHasEverLoaded: () => void;
-    checkAndSetHasEverLoaded: () => void;
+    startLoading: () => void;
+    endLoading: () => void;
 
     subscribeToEvents: (context: string) => Promise<void>;
     unsubscribeFromEvents: (context: string) => Promise<void>;
@@ -41,6 +43,7 @@ export const usePhotosStore = create<PhotosStore>()((set, get) => {
         photoTimelineUids: new Set(),
         photoItems: new Map(),
 
+        pendingLoads: 0,
         isLoading: false,
         hasEverLoaded: false,
 
@@ -153,19 +156,9 @@ export const usePhotosStore = create<PhotosStore>()((set, get) => {
             });
         },
 
-        setLoading: (loading: boolean) => {
-            set({ isLoading: loading });
-            get().checkAndSetHasEverLoaded();
-        },
+        startLoading: () => set(startLoadingState),
 
-        setHasEverLoaded: () => set({ hasEverLoaded: true }),
-
-        checkAndSetHasEverLoaded: () => {
-            const state = get();
-            if (!state.isLoading && !state.hasEverLoaded) {
-                state.setHasEverLoaded();
-            }
-        },
+        endLoading: () => set(endLoadingState),
 
         subscribeToEvents: async (context: string) => {
             const { activeContexts, eventSubscription } = get();
