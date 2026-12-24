@@ -1,8 +1,8 @@
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getDrive } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { mapNodeToFolderViewItem } from './mapNodeToFolderViewItem';
 import type { FolderViewData, FolderViewItem } from './useFolder.store';
 import { useFolderStore } from './useFolder.store';

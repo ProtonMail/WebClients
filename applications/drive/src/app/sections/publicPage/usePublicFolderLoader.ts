@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { MemberRole } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { getNodeDisplaySize } from '../../utils/sdk/getNodeDisplaySize';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getPublicLinkClient } from './publicLinkClient';

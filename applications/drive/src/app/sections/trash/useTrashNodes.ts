@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { driveMetrics } from '@proton/drive/modules/metrics';
 import {
     getFormattedNodeLocation,
@@ -10,7 +11,6 @@ import {
 } from '@proton/drive/modules/nodes';
 import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getRootNode } from '../../utils/sdk/mapNodeToLegacyItem';
 import { type TrashItem, createTrashItem, useTrashStore } from './useTrash.store';

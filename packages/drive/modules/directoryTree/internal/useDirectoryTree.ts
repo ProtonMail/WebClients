@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
 import { MemberRole, NodeType, useDrive } from '../../../sdk';
+import { createIntervalBuffer } from '../../intervalBuffer';
 import { getDeviceName, getNodeName, iterateNodesFromUidsGenerator } from '../../nodes';
 import { directoryTreeStoreFactory } from './directoryTreeStoreFactory';
 import { iterateSharedWithMeNodes } from './events/iterateSharedWithMeNodes';
@@ -17,7 +18,7 @@ import {
     makeTreeItemId,
 } from './helpers';
 import { toTree } from './toTree';
-import type { DirectoryTreeStore } from './types';
+import type { DirectoryTreeStore, TreeStoreItem } from './types';
 import { DirectoryTreeRootType } from './types';
 
 interface DirectoryTreeOptions {
@@ -40,10 +41,11 @@ function useDirectoryTree(
 ) {
     const { drive } = useDrive();
 
-    const { items, addItem, expandedTreeIds, changeExpanded, updateItem } = useDirectoryTreeStore(
+    const { items, addItem, addItems, expandedTreeIds, changeExpanded, updateItem } = useDirectoryTreeStore(
         useShallow((state) => ({
             items: state.items,
             addItem: state.addItem,
+            addItems: state.addItems,
             expandedTreeIds: state.expandedTreeIds,
             changeExpanded: state.setExpanded,
             updateItem: state.updateItem,
@@ -75,9 +77,10 @@ function useDirectoryTree(
 
     const loadDevices = useCallback(
         async (abortSignal: AbortSignal) => {
+            const batch = createIntervalBuffer<TreeStoreItem>(addItems, abortSignal);
             try {
                 for await (const device of drive.iterateDevices(abortSignal)) {
-                    addItem({
+                    batch.push({
                         nodeUid: device.rootFolderUid,
                         treeItemId: makeTreeItemId(DEVICES_ROOT_ID, device.rootFolderUid),
                         parentUid: DEVICES_ROOT_ID,
@@ -91,39 +94,46 @@ function useDirectoryTree(
             } catch (error) {
                 handleSdkError(error, { fallbackMessage: 'Failed to load devices' });
                 throw error;
+            } finally {
+                batch.drain();
             }
         },
-        [addItem, drive]
+        [addItems, drive]
     );
 
     const loadSharedWithMe = useCallback(
         async (abortSignal: AbortSignal) => {
-            for (const { node } of await iterateSharedWithMeNodes(abortSignal)) {
-                const { uid, type, treeEventScopeId, deprecatedShareId } = node;
-                const name = getNodeName(node);
+            const batch = createIntervalBuffer<TreeStoreItem>(addItems, abortSignal);
+            try {
+                for (const { node } of await iterateSharedWithMeNodes(abortSignal)) {
+                    const { uid, type, treeEventScopeId, deprecatedShareId } = node;
+                    const name = getNodeName(node);
 
-                if (options?.onlyFolders && type !== NodeType.Folder) {
-                    continue;
+                    if (options?.onlyFolders && type !== NodeType.Folder) {
+                        continue;
+                    }
+
+                    const highestEffectiveRole = options?.loadPermissions
+                        ? await findEffectiveRole(drive, node)
+                        : undefined;
+                    batch.push({
+                        nodeUid: uid,
+                        treeItemId: makeTreeItemId(SHARED_WITH_ME_ROOT_ID, uid),
+                        parentUid: SHARED_WITH_ME_ROOT_ID,
+                        name,
+                        type,
+                        expandable: type === NodeType.Folder,
+                        isSharedWithMe: true,
+                        highestEffectiveRole,
+                        treeEventScopeId,
+                        deprecatedShareId,
+                    });
                 }
-
-                const highestEffectiveRole = options?.loadPermissions
-                    ? await findEffectiveRole(drive, node)
-                    : undefined;
-                addItem({
-                    nodeUid: uid,
-                    treeItemId: makeTreeItemId(SHARED_WITH_ME_ROOT_ID, uid),
-                    parentUid: SHARED_WITH_ME_ROOT_ID,
-                    name,
-                    type,
-                    expandable: type === NodeType.Folder,
-                    isSharedWithMe: true,
-                    highestEffectiveRole,
-                    treeEventScopeId,
-                    deprecatedShareId,
-                });
+            } finally {
+                batch.drain();
             }
         },
-        [drive, options?.onlyFolders, options?.loadPermissions, addItem]
+        [drive, options?.onlyFolders, options?.loadPermissions, addItems]
     );
 
     const loadChildren = useCallback(
@@ -142,6 +152,10 @@ function useDirectoryTree(
 
             if (parentUid === DEVICES_ROOT_ID) {
                 await loadDevices(abortSignal);
+                // Dropped items would make the parent look empty, which hides its arrow.
+                if (abortSignal.aborted) {
+                    return;
+                }
                 const hasChildren = useDirectoryTreeStore.getState().getItemsByParentUid(parentUid).length > 0;
                 updateItem(parentUid, { hasLoadedChildren: true, hasChildren });
                 return;
@@ -149,11 +163,26 @@ function useDirectoryTree(
 
             if (parentUid === SHARED_WITH_ME_ROOT_ID) {
                 await loadSharedWithMe(abortSignal);
+                // Dropped items would make the parent look empty, which hides its arrow.
+                if (abortSignal.aborted) {
+                    return;
+                }
                 const hasChildren = useDirectoryTreeStore.getState().getItemsByParentUid(parentUid).length > 0;
                 updateItem(parentUid, { hasLoadedChildren: true, hasChildren });
                 return;
             }
 
+            // Cached nodes resolve without a pause: adding them one by one chains renders until React throws.
+            const batch = createIntervalBuffer<Omit<TreeStoreItem, 'isSharedWithMe'>>((children) => {
+                const { items: currentItems } = useDirectoryTreeStore.getState();
+                addItems(
+                    children.map((child) => ({
+                        ...child,
+                        // We need to preserve value between item displayed in the root of shares and deeply nested child that is also shared.
+                        isSharedWithMe: currentItems.get(child.nodeUid)?.isSharedWithMe ?? false,
+                    }))
+                );
+            }, abortSignal);
             try {
                 const iterateOptions = options?.onlyFolders ? { type: NodeType.Folder } : undefined;
                 const childUidsIterator = drive.iterateFolderChildrenNodeUids(parentUid, iterateOptions, abortSignal);
@@ -165,8 +194,7 @@ function useDirectoryTree(
                     const highestEffectiveRole = options?.loadPermissions
                         ? await findEffectiveRole(drive, node)
                         : undefined;
-                    const existingItem = useDirectoryTreeStore.getState().items.get(uid);
-                    addItem({
+                    batch.push({
                         nodeUid: uid,
                         parentUid,
                         treeItemId: makeTreeItemId(parentUid, uid),
@@ -174,8 +202,6 @@ function useDirectoryTree(
                         name,
                         type,
                         expandable: type === NodeType.Folder,
-                        // We need to preserve value between item displayed in the root of shares and deeply nested child that is also shared.
-                        isSharedWithMe: existingItem?.isSharedWithMe ?? false,
                         highestEffectiveRole,
                         deprecatedShareId,
                     });
@@ -187,8 +213,11 @@ function useDirectoryTree(
                 });
                 throw error;
             } finally {
-                const hasChildren = useDirectoryTreeStore.getState().getItemsByParentUid(parentUid).length > 0;
-                updateItem(parentUid, { hasLoadedChildren: true, hasChildren });
+                batch.drain();
+                if (!abortSignal.aborted) {
+                    const hasChildren = useDirectoryTreeStore.getState().getItemsByParentUid(parentUid).length > 0;
+                    updateItem(parentUid, { hasLoadedChildren: true, hasChildren });
+                }
             }
         },
         [
@@ -198,7 +227,7 @@ function useDirectoryTree(
             options?.onlyFolders,
             options?.loadPermissions,
             drive,
-            addItem,
+            addItems,
             updateItem,
         ]
     );

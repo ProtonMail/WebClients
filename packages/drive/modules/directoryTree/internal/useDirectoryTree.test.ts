@@ -652,6 +652,35 @@ describe('useDirectoryTree', () => {
             expect(abortSignalReceived?.aborted).toBe(true);
         });
 
+        it.each([
+            ['My files', MY_FILES_ROOT_UID],
+            ['Computers', DEVICES_ROOT_ID],
+            ['Shared with me', SHARED_WITH_ME_ROOT_ID],
+        ])('should neither add children nor mark %s as loaded once aborted', async (_, rootUid) => {
+            createMyFilesRoot();
+
+            const useDirectoryTreeWithStore = directoryTreeFactory();
+            const { result, unmount } = renderHook(() => useDirectoryTreeWithStore(TEST_CONTEXT));
+
+            // One child, both as a node and as a device, then the tree closes before the first batch is written.
+            const listThenClose = async function* () {
+                yield { ...createMockNode('child-1', 'Child 1', NodeType.Folder), rootFolderUid: 'child-1' };
+                unmount();
+            };
+            mockFolderChildren.mockImplementation(listThenClose);
+            mockIterateDevices.mockImplementation(listThenClose);
+            mockSharedWithMeNodes.mockImplementation(listThenClose);
+
+            await act(async () => {
+                await result.current.initializeTree();
+                await result.current.toggleExpand(makeTreeItemId(null, rootUid));
+            });
+
+            const { items } = useDirectoryTreeWithStore.getStore().getState();
+            expect(items.has('child-1')).toBe(false);
+            expect(items.get(rootUid)?.hasLoadedChildren).toBeUndefined();
+        });
+
         it('should track separate abort controllers for each expanded branch', async () => {
             createMyFilesRoot();
 

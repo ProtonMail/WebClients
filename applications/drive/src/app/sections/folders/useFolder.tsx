@@ -5,13 +5,13 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { EnrichedError, handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { useFlagsDriveSheet } from '@proton/drive/modules/flags';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { driveMetrics } from '@proton/drive/modules/metrics';
 import { getNodeName, iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { MemberRole, useDrive } from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { useDevicesStore } from '../devices/useDevices.store';
 import { mapNodeToFolderViewItem } from './mapNodeToFolderViewItem';
 import { type FolderViewItem, useFolderStore } from './useFolder.store';

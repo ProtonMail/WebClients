@@ -2,10 +2,10 @@ import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import type { BusDriverClient } from '@proton/drive/modules/busDriver';
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getFormattedNodeLocation } from '@proton/drive/modules/nodes';
 import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getRootNode } from '../../utils/sdk/mapNodeToLegacyItem';
 import { trashLogDebug } from './trashLogger';
