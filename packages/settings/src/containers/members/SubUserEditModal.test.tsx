@@ -81,6 +81,12 @@ vi.mock('@proton/account/organizationRoles/hooks', async () => {
     };
 });
 
+let mockIsSelf = true;
+vi.mock('@proton/account/user/hooks', async () => ({
+    ...(await vi.importActual('@proton/account/user/hooks')),
+    useUser: () => [{ isSelf: mockIsSelf }, false],
+}));
+
 const defaultOrganization = { MaxVPN: 0, MaxAI: 0, MaxLumo: 0 } as Organization;
 let mockOrganization = defaultOrganization;
 vi.mock('@proton/account/organization/hooks', () => ({
@@ -180,6 +186,7 @@ describe('SubUserEditModal', () => {
         mockAdminRolesUI = AdminRolesUIState.Enabled;
         mockCanUpdateUsers = true;
         mockActorRoles = [];
+        mockIsSelf = true;
     });
 
     describe('without the AdminRoles entitlement', () => {
@@ -346,6 +353,82 @@ describe('SubUserEditModal', () => {
 
         expect(screen.getByLabelText('User Admin')).toBeEnabled();
         expect(screen.queryByRole('button', { name: /Assigned by a group/ })).not.toBeInTheDocument();
+    });
+
+    it('explains that the Organization Admin role is locked while signed in as another user', () => {
+        mockIsSelf = false;
+        mockActorRoles = [mockOwnerRole];
+        renderModal(getMember({ UserOrganizationRoles: [getRoleAssignment(mockOwnerRole)] }));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        expect(screen.getByLabelText('User Admin')).toBeEnabled();
+        expect(
+            screen.getByText(
+                "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it."
+            )
+        ).toBeInTheDocument();
+    });
+
+    it('does not explain the signed in as another user lock in an own session', () => {
+        mockActorRoles = [mockOwnerRole];
+        renderModal(getMember({}));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.queryByText(/while signed in as another user/)).not.toBeInTheDocument();
+    });
+
+    it('does not explain the signed in as another user lock without the Organization Admin role', () => {
+        mockIsSelf = false;
+        mockActorRoles = [mockUserAdminRole];
+        renderModal(getMember({ UserOrganizationRoles: [getRoleAssignment(mockOwnerRole)] }));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        expect(screen.queryByText(/while signed in as another user/)).not.toBeInTheDocument();
+    });
+
+    it('does not explain the signed in as another user lock when the organization key is loaded', () => {
+        mockIsSelf = false;
+        mockActorRoles = [mockOwnerRole];
+        mockOrganizationKey = passwordlessOrganizationKey;
+        renderModal(getMember({ UserOrganizationRoles: [getRoleAssignment(mockOwnerRole)] }));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.getByLabelText('Organization Admin')).toBeEnabled();
+        expect(screen.queryByText(/while signed in as another user/)).not.toBeInTheDocument();
+    });
+
+    it('explains the own roles lock to a User Admin editing their own member', () => {
+        mockActorRoles = [mockUserAdminRole];
+        renderModal(getMember({ Self: 1, UserOrganizationRoles: [getRoleAssignment(mockUserAdminRole)] }));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        expect(screen.getByLabelText('User Admin')).toBeDisabled();
+        expect(
+            screen.getByText("You can't change your own roles. Ask another admin to change them.")
+        ).toBeInTheDocument();
+    });
+
+    it('explains the own roles lock over the signed in as another user lock when editing self', () => {
+        mockIsSelf = false;
+        mockActorRoles = [mockOwnerRole];
+        renderModal(getMember({ Self: 1, UserOrganizationRoles: [getRoleAssignment(mockOwnerRole)] }));
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        expect(screen.getByLabelText('User Admin')).toBeDisabled();
+        expect(
+            screen.getByText("You can't change your own roles. Ask another admin to change them.")
+        ).toBeInTheDocument();
+        expect(screen.queryByText(/while signed in as another user/)).not.toBeInTheDocument();
     });
 
     it('disables role selection when the member roles failed to load', () => {

@@ -68,6 +68,7 @@ import { getMemberAddresses, membersThunk } from '../members';
 import { unprivatizeSelfForMsp } from '../members/unprivatizeActions';
 import { type OrganizationState, organizationActions, organizationThunk } from '../organization';
 import type { OrganizationRolesState } from '../organizationRoles';
+import { OwnerRoleLockReason } from '../organizationRoles/helpers';
 import type { SubscriptionState } from '../subscription';
 import { userKeysThunk } from '../userKeys';
 import type { RoleChangeClassification } from './classifyRoleChange';
@@ -125,6 +126,11 @@ export const getEditOwnRolesText = () => {
     return c('user_modal').t`You can't change your own roles. Ask another admin to change them.`;
 };
 
+export const getSignedInAsUserOwnerRoleText = () => {
+    return c('user_modal')
+        .t`You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.`;
+};
+
 export const getNextSignInForAdminText = () => {
     return c('user_modal').t`This user gets administrator rights the next time they sign in.`;
 };
@@ -132,12 +138,15 @@ export const getNextSignInForAdminText = () => {
 export const getRolesTabBanner = ({
     showUpgrade,
     pendingInvitation,
-    isEditingSelf = false,
+    ownerRoleLockReason,
+    isSignedInAsUser = false,
     requiresSignInForAdmin = false,
 }: {
     showUpgrade: boolean;
     pendingInvitation: boolean;
-    isEditingSelf?: boolean;
+    ownerRoleLockReason?: OwnerRoleLockReason;
+    /** An admin signed in as a member doesn't load the organization key */
+    isSignedInAsUser?: boolean;
     requiresSignInForAdmin?: boolean;
 }): string | undefined => {
     if (showUpgrade) {
@@ -146,8 +155,12 @@ export const getRolesTabBanner = ({
     if (pendingInvitation) {
         return getAssignRolesInvitationText();
     }
-    if (isEditingSelf) {
+    if (ownerRoleLockReason === OwnerRoleLockReason.EditingSelf) {
         return getEditOwnRolesText();
+    }
+    // An admin can also lack the organization key in their own session, which this text doesn't explain
+    if (ownerRoleLockReason === OwnerRoleLockReason.NoOrgKey && isSignedInAsUser) {
+        return getSignedInAsUserOwnerRoleText();
     }
     if (requiresSignInForAdmin) {
         return getNextSignInForAdminText();

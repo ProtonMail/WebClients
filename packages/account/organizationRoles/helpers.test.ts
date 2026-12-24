@@ -2,20 +2,25 @@
 import { addLocale, useLocale as setLocale } from 'ttag';
 
 import {
+    type OrganizationRole,
     type OrganizationRoleDetail,
     PERMISSION_FLAGS,
+    PREDEFINED_ROLE_NAME,
     ROLE_TYPE,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import {
+    OwnerRoleLockReason,
     canAssignRole,
     canCreateRole,
     canDeleteRole,
     canDuplicateRole,
     canEditRole,
+    canManageOwnerRole,
     getCustomRolePermissions,
     getDuplicateRoleName,
     getOrgKeyRoleIDs,
+    getOwnerRoleLockReason,
     getPermissionsRequireOrgKey,
     getRoleActions,
     getTranslatedRoleName,
@@ -284,4 +289,25 @@ describe('getDuplicateRoleName', () => {
         expect(second.endsWith(' 2')).toBe(true);
         expect(isValidRoleName(second)).toBe(true);
     });
+});
+
+describe('getOwnerRoleLockReason', () => {
+    const owner = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.OWNER } as OrganizationRole;
+    const userAdmin = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.USER_ADMIN } as OrganizationRole;
+
+    it.each([
+        { roles: undefined, isEditingSelf: false, hasOrgKeyAccess: true, expected: OwnerRoleLockReason.NotOwner },
+        { roles: [userAdmin], isEditingSelf: true, hasOrgKeyAccess: false, expected: OwnerRoleLockReason.EditingSelf },
+        { roles: [userAdmin], isEditingSelf: false, hasOrgKeyAccess: false, expected: OwnerRoleLockReason.NotOwner },
+        { roles: [owner], isEditingSelf: true, hasOrgKeyAccess: false, expected: OwnerRoleLockReason.EditingSelf },
+        { roles: [owner], isEditingSelf: false, hasOrgKeyAccess: false, expected: OwnerRoleLockReason.NoOrgKey },
+        { roles: [owner], isEditingSelf: false, hasOrgKeyAccess: true, expected: undefined },
+    ])(
+        'returns $expected for isEditingSelf=$isEditingSelf and hasOrgKeyAccess=$hasOrgKeyAccess',
+        ({ roles, isEditingSelf, hasOrgKeyAccess, expected }) => {
+            const params = { currentUserRoles: roles, isEditingSelf, hasOrgKeyAccess };
+            expect(getOwnerRoleLockReason(params)).toBe(expected);
+            expect(canManageOwnerRole(params)).toBe(expected === undefined);
+        }
+    );
 });
