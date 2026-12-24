@@ -497,6 +497,9 @@
       "Add address or domain": [
         "Adăugare adresă sau domeniu în"
       ],
+      "Add admin role": [
+        "Adăugare rol de administrator"
+      ],
       "Add and verify": [
         "Adăugare și verificare"
       ],
@@ -593,6 +596,9 @@
       "Apply": [
         "Aplicare"
       ],
+      "Apply code": [
+        "Aplicare cod"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Aplicare filtru „${ Name }” la mesajele existente"
       ],
@@ -662,8 +668,17 @@
       "Change": [
         "Schimbare"
       ],
+      "Change billing address": [
+        "Modificare adresă de facturare"
+      ],
+      "Change billing period": [
+        "Modificare perioadă de facturare"
+      ],
       "Change configuration": [
         "Modificare configurație"
+      ],
+      "Change currency": [
+        "Modificare monedă"
       ],
       "Change email": [
         "Modificare e-mail"
@@ -673,6 +688,9 @@
       ],
       "Change password": [
         "Modificare parolă"
+      ],
+      "Change payment method": [
+        "Modificare metodă de plată"
       ],
       "Change plan": [
         "Modificare abonament"
@@ -1880,6 +1898,9 @@
       "Remove calendar": [
         "Eliminare calendar"
       ],
+      "Remove code": [
+        "Eliminare cod"
+      ],
       "Remove domain": [
         "Ștergere domeniu"
       ],
@@ -3014,6 +3035,9 @@
       ],
       "Private scheduling": [
         "Planificări private"
+      ],
+      "Private translation": [
+        "Traduceri private"
       ],
       "Secure and end-to-end encrypted": [
         "Securizat și criptat bilateral"
@@ -4268,11 +4292,11 @@
       "Limited favorites": [
         "Favorite limitate"
       ],
+      "More daily chats": [
+        "Mai multe conversații zilnice"
+      ],
       "Strict no-logs policy": [
         "Politică strictă fără înregistrări"
-      ],
-      "Unlimited daily chats": [
-        "Conversații zilnice nelimitate"
       ],
       "Unlimited favorites for quick access": [
         "Favorite nelimitate pentru o accesare rapidă"
@@ -4402,6 +4426,9 @@
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
         "Invitație în așteptare. Nu puteți utiliza API-ul ${ LUMO_APP_NAME } până când invitația este acceptată."
       ],
+      "Privacy-first AI assistant": [
+        "Asistent de IA orientat spre confidențialitate"
+      ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
       ],
@@ -4419,6 +4446,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
+      ],
       "Admin": [
         "Administrator"
       ],
@@ -8231,9 +8261,6 @@
       "Expired": [
         "Expirat."
       ],
-      "Failed loading group members": [
-        "Eroare la încărcarea membrilor grupului."
-      ],
       "Failed to activate your address. Please try again.": [
         "Activarea adresei a eșuat. Reîncercați."
       ],
@@ -8477,9 +8504,6 @@
       ],
       "Name required": [
         "Numele este obligatoriu"
-      ],
-      "Network error": [
-        "Eroare de rețea."
       ],
       "No active sessions": [
         "Nu sunt sesiuni active."
@@ -8725,6 +8749,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Modificările rolurilor nu au fost salvate deoarece rolurile utilizatorului nu au putut fi încărcate."
       ],
+      "Role name already taken": [
+        "Numele rolului este deja utilizat."
+      ],
       "Select a user from your organization.": [
         "Selectați un utilizator din organizație."
       ],
@@ -8947,6 +8974,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Acest fișier de recuperare nu se potrivește cu datele actuale de recuperare ale contului. Poate fi învechit sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
       ],
+      "This role no longer exists": [
+        "Acest rol nu mai există."
+      ],
       "This service account no longer exists.": [
         "Acest cont de serviciu nu mai există."
       ],
@@ -9009,6 +9039,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Folosiți litere mici, cifre și cratime."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Folosiți doar litere, cifre și spații simple între cuvinte."
       ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
@@ -10469,6 +10502,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Adăugați roluri delegate unui grup pentru a acorda membrilor săi doar permisiunile specifice de care au nevoie, păstrând puterea de administrator complet separată și mediul securizat."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Rolurile de grup existente rămân active până la eliminarea lor. Treceți la un abonament superior pentru a atribui roluri noi grupurilor."
+      ],
       "General": [
         "Generale"
       ],
@@ -11366,6 +11402,12 @@
         "${ n } adrese",
         "${ n } de adrese"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicație terță)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } pentru Android"
       ],
@@ -11559,6 +11601,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — **aliasuri de tip „hide-my-email”** nelimitate și **alerte de pe internetul ascuns** în cazul în care datele vă sunt vreodată divulgate."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — cu aliasuri de tip „hide-my-email” nelimitate și alerte de pe dark web în cazul în care datele vă sunt vreodată divulgate."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Trebuie ${ vpnPlus } pentru conexiunea la nivel de țară."
@@ -12831,6 +12876,9 @@
       "Enter the reserved email address and the email address used during reservation.": [
         "Introduceți adresa de e-mail rezervată și adresa de e-mail utilizată la rezervare."
       ],
+      "Enter the role name and description.": [
+        "Introduceți numele și descrierea rolului."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Introduceți codul de verificare care a fost trimis la ${ destinationText }."
       ],
@@ -13092,6 +13140,9 @@
       "Here's what happens when you continue:": [
         "Iată ce se va întâmpla după ce continuați:"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Aliasuri hide-my-email și alerte de pe dark web"
+      ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Ascunde informațiile de identificare încărcând conținutul de la distanță prin intermediul unui proxy. Opțiunea de stocare conținut ca atașament."
       ],
@@ -13202,6 +13253,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Dacă v-ați resetat recent parola, puteți folosi ${ recoveryMethodLink } pentru a vă debloca datele. Dacă acest lucru se datorează unei resetări a parolei vechi, puteți opri afișarea din nou a mesajului."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Dacă ați efectuat deja o plată, anulați-o și așteptați aici până când aceasta este confirmată."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Dacă aveți contul gestionat de o organizație, contactați administratorul pentru a vă reseta parola."
@@ -14657,6 +14711,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Asta ar putea dura ceva timp. Nu închideți această pagină și nu vă deconectați de la internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Aceasta generează o nouă adresă Bitcoin și o nouă sumă. Trimiteți Bitcoin doar către adresa nouă."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Această metodă de recuperare a datelor necesită o opțiune de resetare a parolei (e-mail sau SMS)."
       ],
@@ -14672,8 +14729,14 @@
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Această adresă de Gmail este înregistrată cu un alt cont ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI și altele). Lucrăm pentru a face această conexiune perfectă, dar deocamdată va trebui să parcurgeți câțiva pași."
       ],
+      "This Gmail is a Google Workspace account. You can only connect a personal Gmail address at the moment.": [
+        "Acest Gmail este un cont Google Workspace. În prezent, puteți conecta doar o adresă de Gmail personală."
+      ],
       "This Gmail is already connected to your ${ BRAND_NAME } account. There's nothing else you need to do.": [
         "Acest cont Gmail este deja conectat la contul personal ${ BRAND_NAME }. Nu mai trebuie să faceți nimic altceva."
+      ],
+      "This Gmail is on your ${ BRAND_NAME } account but isn't connected anymore. Reconnect it to keep getting your Gmail emails in ${ BRAND_NAME } Mail.": [
+        "Acest cont de Gmail este asociat contului ${ BRAND_NAME }, dar nu mai este conectat. Reconectați-l pentru a primi în continuare mesajele din Gmail în ${ BRAND_NAME } Mail."
       ],
       "This Gmail is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
         "Această adresă Gmail este utilizată pentru a vă conecta la un alt cont ${ BRAND_NAME }. Facem procesul de conectare fluid, dar, pentru moment, va trebui să parcurgeți câțiva pași."
@@ -15274,6 +15337,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Trebuie să autentificăm plata cu banca dvs."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verificăm dacă ați efectuat plata în Bitcoin doar atunci când Bitcoin este selectat. Dacă reveniți ulterior la Bitcoin, adresa rămâne aceeași."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Se recomandă adăugarea de servere în locuri diferite (unul pe oraș) pentru a maximiza redundanța."
@@ -17923,6 +17989,9 @@
       "Optional": [
         "Opțional"
       ],
+      "Optional add-ons": [
+        "Module opționale"
+      ],
       "or": [
         "SAU"
       ],
@@ -18132,6 +18201,12 @@
       ],
       "Reward": [
         "Recompensă"
+      ],
+      "Role description": [
+        "Descriere rol"
+      ],
+      "Role name": [
+        "Nume rol"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -19519,6 +19594,9 @@
       ],
       "Email writing assistant": [
         "Asistent de scriere pentru e-mail"
+      ],
+      "End-to-end encrypted video calls": [
+        "Apeluri video criptate bilateral"
       ],
       "Includes these features:": [
         "Include aceste funcții:"
@@ -28007,6 +28085,9 @@
       "Role deleted": [
         "Rol șters."
       ],
+      "Role updated": [
+        "Rolul s-a actualizat."
+      ],
       "Server copied to clipboard": [
         "Adresa serverului a fost copiată în memorie."
       ],
@@ -28727,6 +28808,9 @@
       "Application access": [
         "Acces aplicație"
       ],
+      "Apply code?": [
+        "Aplicați codul?"
+      ],
       "Apply filter to existing messages": [
         "Aplicare filtru la mesajele existente"
       ],
@@ -28848,6 +28932,15 @@
       "Categories": [
         "Categorii"
       ],
+      "Change billing address?": [
+        "Modificați adresa de facturare?"
+      ],
+      "Change billing period?": [
+        "Modificați perioada de facturare?"
+      ],
+      "Change currency?": [
+        "Modificare monedă"
+      ],
       "Change login password": [
         "Modificare parolă conectare"
       ],
@@ -28859,6 +28952,12 @@
       ],
       "Change password": [
         "Modificare parolă"
+      ],
+      "Change payment method?": [
+        "Modificați metoda de plată?"
+      ],
+      "Change plan?": [
+        "Modificați planul?"
       ],
       "Change primary key?": [
         "Schimbați cheia principală?"
@@ -29002,6 +29101,9 @@
       ],
       "Create account": [
         "Creare cont"
+      ],
+      "Create admin role": [
+        "Creare rol de administrator"
       ],
       "Create Gateway": [
         "Creare poartă de acces"
@@ -29302,6 +29404,9 @@
       "Easy Switch from Google Drive": [
         "Easy Switch din Google Drive"
       ],
+      "Edit admin role": [
+        "Editare rol de administrator"
+      ],
       "Edit billing address": [
         "Editare adresă de facturare"
       ],
@@ -29585,6 +29690,9 @@
       ],
       "Good to know before you connect": [
         "Bine de știut înainte de conectare"
+      ],
+      "Google Workspace isn't supported": [
+        "Google Workspace nu este suportat"
       ],
       "Grant access": [
         "Aprobare acces"
@@ -30044,6 +30152,9 @@
       "Recommended actions": [
         "Acțiuni recomandate"
       ],
+      "Reconnect this Gmail?": [
+        "Reconectați acest cont de Gmail?"
+      ],
       "Reconnect your account": [
         "Reconectați-vă contul"
       ],
@@ -30079,6 +30190,9 @@
       ],
       "Remove calendar": [
         "Eliminare calendar"
+      ],
+      "Remove code?": [
+        "Eliminați codul?"
       ],
       "Remove device?": [
         "Eliminați dispozitivul?"
@@ -30166,6 +30280,9 @@
       ],
       "Revoke certificate?": [
         "Anulați certificatul?"
+      ],
+      "Role details": [
+        "Detalii rol"
       ],
       "Same inbox, shorter email address": [
         "Același cont, adresă de e-mail mai scurtă"
@@ -31775,6 +31892,9 @@
       ],
       "Email": [
         "E-mail"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Rolurile existente rămân active până la eliminarea lor. Abonamentul vă permite să atribuiți doar rolul de administrator al organizației."
       ],
       "General": [
         "General"

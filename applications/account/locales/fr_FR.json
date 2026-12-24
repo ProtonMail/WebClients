@@ -497,6 +497,9 @@
       "Add address or domain": [
         "Ajouter une adresse ou un domaine"
       ],
+      "Add admin role": [
+        "Ajouter le rôle d'administrateur"
+      ],
       "Add and verify": [
         "Ajouter et vérifier"
       ],
@@ -593,6 +596,9 @@
       "Apply": [
         "Appliquer"
       ],
+      "Apply code": [
+        "Appliquer le code"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Appliquer le filtre « ${ Name } » aux messages existants"
       ],
@@ -662,8 +668,17 @@
       "Change": [
         "Modifier"
       ],
+      "Change billing address": [
+        "Changer l'adresse de facturation"
+      ],
+      "Change billing period": [
+        "Changer la période de facturation"
+      ],
       "Change configuration": [
         "Modifier la configuration"
+      ],
+      "Change currency": [
+        "Changer de devise"
       ],
       "Change email": [
         "Modifier l'e-mail"
@@ -673,6 +688,9 @@
       ],
       "Change password": [
         "Changer le mot de passe"
+      ],
+      "Change payment method": [
+        "Changer de moyen de paiement"
       ],
       "Change plan": [
         "Changer d’abonnement"
@@ -1880,6 +1898,9 @@
       "Remove calendar": [
         "Retirer le calendrier"
       ],
+      "Remove code": [
+        "Retirer le code"
+      ],
       "Remove domain": [
         "Retirer le domaine"
       ],
@@ -3002,6 +3023,9 @@
       ],
       "Private scheduling": [
         "Calendrier privé"
+      ],
+      "Private translation": [
+        "Traduction privée"
       ],
       "Secure and end-to-end encrypted": [
         "Sécurisé et chiffré de bout en bout"
@@ -4240,11 +4264,11 @@
       "Limited favorites": [
         "Favoris limités"
       ],
+      "More daily chats": [
+        "Plus de discussions quotidiennes"
+      ],
       "Strict no-logs policy": [
         "Politique stricte de non-journalisation (no log)"
-      ],
-      "Unlimited daily chats": [
-        "Chats quotidiens illimités"
       ],
       "Unlimited favorites for quick access": [
         "Favoris illimités pour un accès rapide"
@@ -4372,6 +4396,9 @@
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
         "Invitation en attente. Impossible d'utiliser l'API ${ LUMO_APP_NAME } tant qu'elle n'a pas été acceptée."
       ],
+      "Privacy-first AI assistant": [
+        "Assistant IA axé sur la confidentialité"
+      ],
       "Private video calls for the conversations that matter.": [
         "Appels vidéo privés pour les conversations qui comptent."
       ],
@@ -4389,6 +4416,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
+      ],
       "Admin": [
         "Administrateur"
       ],
@@ -8178,9 +8208,6 @@
       "Expired": [
         "Expiré"
       ],
-      "Failed loading group members": [
-        "Le chargement des membres du groupe n'a pas abouti."
-      ],
       "Failed to activate your address. Please try again.": [
         "Impossible d'activer votre adresse. Veuillez réessayer."
       ],
@@ -8423,9 +8450,6 @@
       "Name required": [
         "Le nom est nécessaire."
       ],
-      "Network error": [
-        "Erreur de réseau "
-      ],
       "No active sessions": [
         "Aucune session n'est active."
       ],
@@ -8665,6 +8689,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Les modifications de rôles n'ont pas été enregistrées car les rôles de l'utilisateur n'ont pas pu être chargés."
       ],
+      "Role name already taken": [
+        "Ce nom de rôle est déjà pris."
+      ],
       "Select a user from your organization.": [
         "Sélectionnez un utilisateur de votre organisation."
       ],
@@ -8887,6 +8914,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Ce fichier de récupération ne correspond pas aux données de récupération actuelles de votre compte. Il est peut-être obsolète ou appartient à un autre compte. Essayez plutôt une autre méthode de récupération."
       ],
+      "This role no longer exists": [
+        "Ce rôle n'existe plus."
+      ],
       "This service account no longer exists.": [
         "Ce compte de service n'existe plus."
       ],
@@ -8949,6 +8979,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Utilisez des lettres minuscules, chiffres et traits d’union."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilisez uniquement des lettres, des chiffres et des espaces simples entre les mots"
       ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
@@ -10393,6 +10426,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Ajoutez des rôles délégués à un groupe pour accorder à ses membres uniquement les autorisations spécifiques dont ils ont besoin, en gardant le pouvoir d'administrateur complet séparé et votre environnement sécurisé."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Les rôles de groupe existants restent actifs tant qu'ils ne sont pas retirés. Changez d'abonnement pour attribuer de nouveaux rôles aux groupes."
+      ],
       "General": [
         "Général"
       ],
@@ -11258,6 +11294,12 @@
         "${ n } adresse",
         "${ n } adresses"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (application tiers)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } pour Android"
       ],
@@ -11432,6 +11474,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } cache votre trafic. ${ PASS_SHORT_APP_NAME } cache votre identité : alias de messagerie **hide-my-email** illimités et **alertes dark web** en cas de fuite de vos données."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } masque votre trafic. ${ PASS_SHORT_APP_NAME } masque votre identité, avec des alias hide-my-email illimités et des alertes dark web en cas de fuite de vos données."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } est nécessaire pour une connexion au niveau d'un pays."
@@ -12688,6 +12733,9 @@
       "Enter the reserved email address and the email address used during reservation.": [
         "Saisissez l'adresse e-mail réservée et l'adresse e-mail utilisée lors de la réservation."
       ],
+      "Enter the role name and description.": [
+        "Saisissez le nom et la description du rôle."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Saisissez le code de vérification qui a été envoyé à ${ destinationText }."
       ],
@@ -12949,6 +12997,9 @@
       "Here's what happens when you continue:": [
         "Voici ce qui se passe lorsque vous continuez :"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias « hide-my-email » et alertes dark web"
+      ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Masque les informations d'identification en chargeant le contenu distant à travers un proxy. Possibilité de conserver le contenu sous forme de pièces jointes."
       ],
@@ -13059,6 +13110,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Si vous avez récemment réinitialisé votre mot de passe, vous pouvez ${ recoveryMethodLink } pour déverrouiller vos données. Si cela est dû à une ancienne réinitialisation de mot de passe, vous pouvez empêcher le message d'apparaître."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Si vous avez déjà envoyé un paiement, annulez et patientez ici jusqu'à sa confirmation."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Si votre compte est géré par une organisation, contactez votre administrateur pour réinitialiser votre mot de passe."
@@ -14505,6 +14559,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Cela peut prendre un moment. Ne fermez pas cette page et ne vous déconnectez pas d'internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Cette opération crée une nouvelle adresse Bitcoin et un nouveau montant. Envoyez des bitcoins uniquement à la nouvelle adresse."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Cette méthode de récupération des données nécessite une option de réinitialisation du mot de passe (e-mail ou SMS)."
       ],
@@ -15122,6 +15179,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Nous devons authentifier votre paiement auprès de votre banque."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Nous vérifions la réception de votre paiement en Bitcoin uniquement lorsque Bitcoin est sélectionné. Si vous revenez à Bitcoin plus tard, l'adresse restera la même."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Nous recommandons d'ajouter des serveurs dans différents emplacements (un par ville) pour maximiser la redondance."
@@ -16914,6 +16974,12 @@
       "Characters": [
         "Caractères"
       ],
+      "Characters in": [
+        "Caractères en entrée"
+      ],
+      "Characters out": [
+        "Caractères en sortie"
+      ],
       "Choose a name for the generated certificate file": [
         "Choisissez un nom pour le fichier de certificat à générer."
       ],
@@ -17743,6 +17809,9 @@
       "Optional": [
         "Facultatif"
       ],
+      "Optional add-ons": [
+        "Modules complémentaires facultatifs"
+      ],
       "or": [
         "ou"
       ],
@@ -17952,6 +18021,12 @@
       ],
       "Reward": [
         "Récompense"
+      ],
+      "Role description": [
+        "Description du rôle"
+      ],
+      "Role name": [
+        "Nom du rôle"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
@@ -19320,6 +19395,9 @@
       ],
       "Email writing assistant": [
         "Assistant d’aide à la rédaction de message"
+      ],
+      "End-to-end encrypted video calls": [
+        "Appels vidéo chiffrée de bout en bout"
       ],
       "Includes these features:": [
         "Inclut ces fonctionnalités :"
@@ -21654,7 +21732,7 @@
         "Texte brut"
       ],
       "Previous 30 days": [
-        "30 derniers jours"
+        "Les 30 jours précédents"
       ],
       "Push notifications": [
         "Notifications push"
@@ -22979,6 +23057,9 @@
       "No permission": [
         "Aucune autorisation"
       ],
+      "Organization filters": [
+        "Filtres de l'organisation"
+      ],
       "Organization key": [
         "Clé de l'organisation"
       ],
@@ -23055,6 +23136,83 @@
       ],
       "update": [
         "mettre à jour"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Ajouter et vérifier des domaines, définir une adresse catch-all"
+      ],
+      "Choose which apps and features can be used": [
+        "Choisir les applications et les fonctionnalités utilisables"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Définir la durée de conservation des messages de l'organisation"
+      ],
+      "Create, edit and assign admin roles": [
+        "Créer, modifier et attribuer des rôles d'admin"
+      ],
+      "Manage groups of your organization": [
+        "Gérer les groupes de votre organisation"
+      ],
+      "Manage service accounts and their access": [
+        "Gérer les comptes de service et leurs accès"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gérer les serveurs ${ VPN_SHORT_APP_NAME } partagés et les personnes autorisées à les utiliser"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gérer les sites pour lesquels le remplissage automatique de ${ PASS_SHORT_APP_NAME } est suspendu"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gérer les indésirables et les listes d'adresses bloquées et autorisées de tous les membres"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gérer la clé qui protège les données de votre organisation"
+      ],
+      "Manage users of your organization": [
+        "Gérer les utilisateurs de votre organisation"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gérer les propriétaires des coffres-forts de l'organisation"
+      ],
+      "See and remove the devices users sign in with": [
+        "Voir et retirer les appareils avec lesquels les utilisateurs se connectent"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Voir les connexions et les changements sur vos passerelles ${ VPN_SHORT_APP_NAME }"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Voir comment votre équipe utilise ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Consulter la sécurité des mots de passe et l'utilisation de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Voir qui s'est connecté à vos comptes et à quel moment"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Définir les règles relatives aux mots de passe et à l'authentification à deux facteurs"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Définir des règles pour la création, le verrouillage et le partage des coffres-forts"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Définir les règles applicables aux mots de passe générés par les membres"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configurer des passerelles ${ VPN_SHORT_APP_NAME }, ajouter des serveurs et affecter des utilisateurs"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configurer l'authentification unique avec le fournisseur d'identité"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Définir le nom, le logo et l'image de marque de l'organisation"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Synchroniser automatiquement les utilisateurs depuis votre fournisseur d'identité"
+      ],
+      "Update the encryption keys of users": [
+        "Mettre à jour les clés de chiffrement des utilisateurs"
       ]
     },
     "Permission section": {
@@ -27581,6 +27739,9 @@
       "Role deleted": [
         "Le rôle a été supprimé"
       ],
+      "Role updated": [
+        "Le rôle a été mis à jour"
+      ],
       "Server copied to clipboard": [
         "Serveur copié dans le presse-papiers"
       ],
@@ -28288,6 +28449,9 @@
       "Application access": [
         "Accès a l'application"
       ],
+      "Apply code?": [
+        "Appliquer le code ?"
+      ],
       "Apply filter to existing messages": [
         "Appliquer le filtre aux messages existants"
       ],
@@ -28407,6 +28571,15 @@
       "Categories": [
         "Catégories"
       ],
+      "Change billing address?": [
+        "Changer l'adresse de facturation ?"
+      ],
+      "Change billing period?": [
+        "Changer la période de facturation ?"
+      ],
+      "Change currency?": [
+        "Changer de devise ?"
+      ],
       "Change login password": [
         "Changer le mot de passe de connexion"
       ],
@@ -28418,6 +28591,12 @@
       ],
       "Change password": [
         "Changer le mot de passe"
+      ],
+      "Change payment method?": [
+        "Changer de moyen de paiement ?"
+      ],
+      "Change plan?": [
+        "Changer d’abonnement ?"
       ],
       "Change primary key?": [
         "Modifier la clé principale ?"
@@ -28560,6 +28739,9 @@
       ],
       "Create account": [
         "Créer un compte"
+      ],
+      "Create admin role": [
+        "Créer le rôle d'administrateur"
       ],
       "Create Gateway": [
         "Créer une passerelle"
@@ -28858,6 +29040,9 @@
       ],
       "Easy Switch from Google Drive": [
         "Easy Switch depuis Google Drive"
+      ],
+      "Edit admin role": [
+        "Modifier le rôle d'administrateur"
       ],
       "Edit billing address": [
         "Modifier l'adresse de facturation"
@@ -29635,6 +29820,9 @@
       "Remove calendar": [
         "Retirer le calendrier"
       ],
+      "Remove code?": [
+        "Retirer le code ?"
+      ],
       "Remove device?": [
         "Retirer l'appareil ?"
       ],
@@ -29721,6 +29909,9 @@
       ],
       "Revoke certificate?": [
         "Révoquer le certificat ?"
+      ],
+      "Role details": [
+        "Informations sur le rôle"
       ],
       "Same inbox, shorter email address": [
         "La même boite de réception, avec une adresse e-mail plus courte"
@@ -31324,6 +31515,9 @@
       ],
       "Email": [
         "E-mail"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Les rôles existants restent actifs jusqu'à leur retrait. Votre abonnement vous permet d'attribuer uniquement le rôle d'admin de l'organisation."
       ],
       "General": [
         "Général"

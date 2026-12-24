@@ -109,6 +109,9 @@
       "Automatic renewal": [
         "Аўтаматычнае падаўжэнне"
       ],
+      "Automatic top-up": [
+        "Аўтаматычнае папаўненне"
+      ],
       "Automatically delete data": [
         "Аўтаматычна выдаляць даныя"
       ],
@@ -494,6 +497,9 @@
       "Add address or domain": [
         "Дадаць адрас або дамен"
       ],
+      "Add admin role": [
+        "Дадаць ролю адміністратара"
+      ],
       "Add and verify": [
         "Дадаць і спраўдзіць"
       ],
@@ -590,6 +596,9 @@
       "Apply": [
         "Прымяніць"
       ],
+      "Apply code": [
+        "Прымяніць код"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Прымяніць фільтр “${ Name }” да існуючых паведамленняў"
       ],
@@ -659,8 +668,17 @@
       "Change": [
         "Змяніць"
       ],
+      "Change billing address": [
+        "Змяніць плацежны адрас"
+      ],
+      "Change billing period": [
+        "Змяніць разліковы перыяд"
+      ],
       "Change configuration": [
         "Змяніць канфігурацыю"
+      ],
+      "Change currency": [
+        "Змяніць валюту"
       ],
       "Change email": [
         "Змяніць электронную пошту"
@@ -670,6 +688,9 @@
       ],
       "Change password": [
         "Змяніць пароль"
+      ],
+      "Change payment method": [
+        "Змяніць спосаб аплаты"
       ],
       "Change plan": [
         "Змяніць тарыфны план"
@@ -1873,6 +1894,9 @@
       ],
       "Remove calendar": [
         "Выдаліць каляндар"
+      ],
+      "Remove code": [
+        "Выдаліць код"
       ],
       "Remove domain": [
         "Выдаліць дамен"
@@ -4225,11 +4249,11 @@
       "Limited favorites": [
         "Абмежаваная колькасць абраных"
       ],
+      "More daily chats": [
+        "Больш штодзённых чатаў"
+      ],
       "Strict no-logs policy": [
         "Палітыка строгай адсутнасці журналаў актыўнасці"
-      ],
-      "Unlimited daily chats": [
-        "Неабмежаваныя штодзённыя чаты"
       ],
       "Unlimited favorites for quick access": [
         "Неабмежаваная колькасць абраных для хуткага доступу"
@@ -8030,9 +8054,6 @@
       "Expired": [
         "Пратэрмінавана"
       ],
-      "Failed loading group members": [
-        "Збой загрузкі ўдзельнікаў групы"
-      ],
       "Failed to activate your address. Please try again.": [
         "Не ўдалося актываваць ваш адрас. Паўтарыце спробу."
       ],
@@ -8275,9 +8296,6 @@
       ],
       "Name required": [
         "Патрабуецца назва"
-      ],
-      "Network error": [
-        "Памылка сеткі"
       ],
       "No active sessions": [
         "Няма актыўных сеансаў"
@@ -11140,6 +11158,9 @@
         "${ n } адрасоў",
         "${ n } адрасоў"
       ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } для Android"
       ],
@@ -13113,6 +13134,12 @@
       ],
       "Loading ${ appName }": [
         "Загрузка ${ appName }"
+      ],
+      "Loading API keys…": [
+        "Загрузка ключоў API…"
+      ],
+      "Loading balance…": [
+        "Загрузка балансу…"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Пачакайце, адбываецца загрузка календара. Вы будзеце перанакіраваны на нашу платформу планавання Calendly, якая адкрыецца ў новай укладцы."
@@ -17296,6 +17323,9 @@
       "Optional": [
         "Неабавязкова"
       ],
+      "Optional add-ons": [
+        "Неабавязковыя дадаткі"
+      ],
       "or": [
         "або"
       ],
@@ -17505,6 +17535,12 @@
       ],
       "Reward": [
         "Узнагарода"
+      ],
+      "Role description": [
+        "Апісанне ролі"
+      ],
+      "Role name": [
+        "Назва ролі"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Жэнева"
@@ -17787,6 +17823,9 @@
       ],
       "Unlimited logins and devices": [
         "Неабмежаваная колькасць запісаў уваходу і прылад"
+      ],
+      "Unlocks free trial": [
+        "Разблакіраваць бясплатны пробны перыяд"
       ],
       "Updates": [
         "Абнаўленні"
@@ -19429,6 +19468,9 @@
       ],
       "Back": [
         "Назад"
+      ],
+      "Back to ${ appName }": [
+        "Вярнуцца ў ${ appName }"
       ],
       "Back to calendar": [
         "Вярнуцца ў каляндар"
@@ -21285,6 +21327,9 @@
       "Plain text": [
         "Звычайны тэкст"
       ],
+      "Previous 30 days": [
+        "Папярэднія 30 дзён"
+      ],
       "Push notifications": [
         "Push-апавяшчэнні"
       ],
@@ -22615,6 +22660,9 @@
       ],
       "No permission": [
         "Няма дазволу"
+      ],
+      "Organization filters": [
+        "Фільтры арганізацыі"
       ],
       "Organization key": [
         "Ключ арганізацыі"
@@ -27315,6 +27363,9 @@
       "Role deleted": [
         "Роля выдалена"
       ],
+      "Role updated": [
+        "Роля абноўлена"
+      ],
       "Server copied to clipboard": [
         "Сервер скапіяваны ў буфер абмену"
       ],
@@ -28048,6 +28099,9 @@
       "Application access": [
         "Доступ да праграмы"
       ],
+      "Apply code?": [
+        "Прымяніць код?"
+      ],
       "Apply filter to existing messages": [
         "Прымяніць фільтр да існуючых паведамленняў"
       ],
@@ -28171,6 +28225,15 @@
       "Categories": [
         "Катэгорыі"
       ],
+      "Change billing address?": [
+        "Змяніць плацежны адрас?"
+      ],
+      "Change billing period?": [
+        "Змяніць разліковы перыяд?"
+      ],
+      "Change currency?": [
+        "Змяніць валюту?"
+      ],
       "Change login password": [
         "Змяніць пароль уваходу"
       ],
@@ -28182,6 +28245,12 @@
       ],
       "Change password": [
         "Змяніць пароль"
+      ],
+      "Change payment method?": [
+        "Змяніць спосаб аплаты?"
+      ],
+      "Change plan?": [
+        "Змяніць тарыфны план?"
       ],
       "Change primary key?": [
         "Змяніць асноўны ключ?"
@@ -28326,6 +28395,9 @@
       ],
       "Create account": [
         "Стварыць уліковы запіс"
+      ],
+      "Create admin role": [
+        "Стварэнне ролі адміністратара"
       ],
       "Create Gateway": [
         "Стварэнне шлюза"
@@ -28626,6 +28698,9 @@
       ],
       "Easy Switch from Google Drive": [
         "Easy Switch з Google Drive"
+      ],
+      "Edit admin role": [
+        "Рэдагаваць ролю адміністратара"
       ],
       "Edit billing address": [
         "Рэдагаваць адрас аплаты"
@@ -29365,6 +29440,9 @@
       "Recommended actions": [
         "Рэкамендаваныя дзеянні"
       ],
+      "Reconnect this Gmail?": [
+        "Перападключыць гэты Gmail?"
+      ],
       "Reconnect your account": [
         "Перападключыць свой уліковы запіс"
       ],
@@ -29400,6 +29478,9 @@
       ],
       "Remove calendar": [
         "Выдаліць каляндар"
+      ],
+      "Remove code?": [
+        "Выдаліць код?"
       ],
       "Remove device?": [
         "Выдаліць прыладу?"
@@ -29487,6 +29568,9 @@
       ],
       "Revoke certificate?": [
         "Адклікаць сертыфікат?"
+      ],
+      "Role details": [
+        "Падрабязнасці ролі"
       ],
       "Same inbox, shorter email address": [
         "Тая ж паштовая скрыня, карацейшы адрас электроннай пошты"

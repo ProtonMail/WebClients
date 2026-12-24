@@ -4231,11 +4231,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Más conversaciones diarias"
+      ],
       "Strict no-logs policy": [
         "Política estricta de cero registros"
-      ],
-      "Unlimited daily chats": [
-        "Chats diarios ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para un acceso rápido"
@@ -4363,6 +4363,9 @@
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
         "Invitación pendiente. No puede usar la ${ LUMO_APP_NAME } API hasta que lo acepten."
       ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA para Privacy-first"
+      ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
       ],
@@ -4380,6 +4383,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
+      ],
       "Admin": [
         "Administrador"
       ],
@@ -8165,9 +8171,6 @@
       "Expired": [
         "Expirado"
       ],
-      "Failed loading group members": [
-        "Error al cargar los miembros del grupo"
-      ],
       "Failed to activate your address. Please try again.": [
         "No se pudo activar tu dirección. Inténtalo de nuevo."
       ],
@@ -8409,9 +8412,6 @@
       ],
       "Name required": [
         "Nombre requerido"
-      ],
-      "Network error": [
-        "Error de red"
       ],
       "No active sessions": [
         "No hay sesiones activas"
@@ -11245,6 +11245,12 @@
         "${ n } dirección",
         "${ n } direcciones"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicación de terceros)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } para Android"
       ],
@@ -11419,6 +11425,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } oculta tu tráfico. ${ PASS_SHORT_APP_NAME } oculta tu identidad — **alias de «hide-my-email»** ilimitados y **alertas de la Dark Web** si tus datos se filtran alguna vez."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta el tráfico. Si alguna vez su información se filtra ${ PASS_SHORT_APP_NAME } oculta su identidad con alias ilimitados hide-my-email y alertas de la dark-web."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Se requiere ${ vpnPlus } para conectarte a un país específico."
@@ -12929,6 +12938,9 @@
       ],
       "Here's what happens when you continue:": [
         "Esto es lo que ocurre si continúas:"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email alias y alertas de la dark-web"
       ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Oculta la información de identificación cargando el contenido remoto a través de un proxy. Existe una opción para almacenar el contenido como archivos adjuntos."
@@ -17724,6 +17736,9 @@
       "Optional": [
         "Opcional"
       ],
+      "Optional add-ons": [
+        "Complementos opcionales"
+      ],
       "or": [
         "o"
       ],
@@ -17938,7 +17953,7 @@
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
       ],
       "Scrollable content": [
-        "Contenido desplegable"
+        "Contenido desplazable"
       ],
       "Search": [
         "Buscar"
@@ -19298,6 +19313,9 @@
       ],
       "Email writing assistant": [
         "Asistente de redacción de correos"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ],
       "Includes these features:": [
         "Incluye estas funciones:"
