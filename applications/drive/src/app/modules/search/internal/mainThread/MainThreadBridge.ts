@@ -9,14 +9,6 @@ import { type SearchMetrics, searchMetrics } from '../shared/searchMetrics';
 import type { TreeEventScopeId } from '../shared/types';
 import { CryptoProxyBridge } from './CryptoProxyBridge';
 
-export type FetchLastEventIdForTreeScopeId = (
-    treeEventScopeId: string,
-    abortSignal: AbortController
-) => Promise<{
-    EventID: string;
-    Code: number;
-}>;
-
 /** Subset of ProtonDriveClient used by DriveSdkBridge. */
 export interface SdkDriveClient {
     getMyFilesRootFolder(): Promise<NodeEntity>;
@@ -26,17 +18,18 @@ export interface SdkDriveClient {
     iterateNodes(uids: string[]): AsyncIterable<MaybeMissingNode>;
 }
 
-/** Subset of ProtonDriveClient used by DriveSdkForSearchBridge. */
-export interface SearchDriveClient {
-    subscribeToTreeEvents(
+/**
+ * Source of Drive events used by SearchEventsBridge (BusDriver). Search
+ * listens to the My files events polled for the app, with its own cursor:
+ * it catches up from it first, then gets the events with the app.
+ */
+export interface SearchEventsSource {
+    subscribeEventsConsumer(
         treeEventScopeId: string,
-        callback: (event: DriveEvent) => Promise<void>
-    ): Promise<{ dispose(): void }>;
-}
-
-/** Subset of LatestEventIdProvider used by MainThreadBridge. */
-export interface EventIdStorage {
-    saveLatestEventId(treeEventScopeId: string, eventId: string): void;
+        consumer: { id: string; cursor?: string; onEvent: (event: DriveEvent) => Promise<void> }
+    ): void;
+    unsubscribeEventsConsumer(treeEventScopeId: string, consumerId: string): void;
+    getLatestEventId(treeEventScopeId: string): Promise<string>;
 }
 
 export interface DriveSdkBridgeInterface {
@@ -52,23 +45,19 @@ export interface DriveSdkBridgeInterface {
 // methods while the actual execution happens on the main thread.
 export class MainThreadBridge {
     public readonly driveSdk: DriveSdkBridgeInterface;
-    public readonly driveSdkForSearch: DriveSdkForSearchBridge;
+    public readonly searchEvents: SearchEventsBridge;
     public readonly cryptoProxyBridge: CryptoProxyBridge;
-    private readonly fetchLastEventIdFn: FetchLastEventIdForTreeScopeId;
-    private readonly latestEventIdProvider: EventIdStorage;
+    private readonly eventsSource: SearchEventsSource;
 
     constructor(
         driveClient: SdkDriveClient,
-        driveClientForSearchEvents: SearchDriveClient,
-        latestEventIdProvider: EventIdStorage,
-        fetchLastEventIdForTreeScopeId: FetchLastEventIdForTreeScopeId,
+        eventsSource: SearchEventsSource,
         getUserKeys: () => Promise<DecryptedKey[]>
     ) {
         this.driveSdk = new DriveSdkBridge(driveClient);
-        this.driveSdkForSearch = new DriveSdkForSearchBridge(driveClientForSearchEvents);
+        this.searchEvents = new SearchEventsBridge(eventsSource);
         this.cryptoProxyBridge = new CryptoProxyBridge(getUserKeys);
-        this.latestEventIdProvider = latestEventIdProvider;
-        this.fetchLastEventIdFn = fetchLastEventIdForTreeScopeId;
+        this.eventsSource = eventsSource;
 
         // Bind methods so they survive Comlink proxy dispatch (which loses `this`).
         this.fetchLastEventIdForTreeScopeId = this.fetchLastEventIdForTreeScopeId.bind(this);
@@ -76,14 +65,17 @@ export class MainThreadBridge {
         this.dispatchSearchMetric = this.dispatchSearchMetric.bind(this);
     }
 
-    // AbortController can't be serialized across Comlink, so we create a fresh one here.
-    async fetchLastEventIdForTreeScopeId(treeEventScopeId: string): Promise<{ EventID: string; Code: number }> {
+    async fetchLastEventIdForTreeScopeId(treeEventScopeId: string): Promise<string> {
         Logger.info(`MainThreadBridge: fetchLastEventIdForTreeScopeId for scope ${treeEventScopeId}`);
-        return this.fetchLastEventIdFn(treeEventScopeId, new AbortController());
+        return this.eventsSource.getLatestEventId(treeEventScopeId);
     }
 
+    /**
+     * Sets the cursor the next subscription of the scope resumes from. The
+     * worker persists the cursor of what it indexed and restores it here.
+     */
     updateLatestEventId(treeEventScopeId: string, eventId: string): void {
-        this.latestEventIdProvider.saveLatestEventId(treeEventScopeId, eventId);
+        this.searchEvents.setStartCursor(treeEventScopeId, eventId);
     }
 
     /**
@@ -159,42 +151,53 @@ export class DriveSdkBridge {
     }
 }
 
-export class DriveSdkForSearchBridge {
-    private activeSubscriptions = new Map<TreeEventScopeId, { dispose(): void }>();
+const SEARCH_EVENTS_CONSUMER_ID = 'search';
 
-    constructor(private readonly driveClient: SearchDriveClient) {}
+export class SearchEventsBridge {
+    // Callbacks of the populators registered on each scope. The scope is
+    // subscribed once: its events go to every populator of it.
+    private scopeCallbacks = new Map<TreeEventScopeId, ((event: DriveEvent) => void)[]>();
 
-    async subscribeToTreeEvents(
+    private startCursors = new Map<string, string>();
+
+    constructor(private readonly eventsSource: SearchEventsSource) {}
+
+    setStartCursor(treeEventScopeId: string, eventId: string): void {
+        this.startCursors.set(treeEventScopeId, eventId);
+    }
+
+    async subscribeToScopeEvents(
         treeEventScopeId: TreeEventScopeId,
         onEvent: (event: DriveEvent) => void
     ): Promise<void> {
-        Logger.info(`DriveSdkForSearchBridge: subscribing to tree events for scope ${treeEventScopeId}`);
-
-        if (this.activeSubscriptions.has(treeEventScopeId)) {
-            Logger.warn(`Duplicate tree event subscription for scope ${treeEventScopeId}`);
-        }
-
-        const subscription = await this.driveClient.subscribeToTreeEvents(
-            treeEventScopeId,
-            async (event: DriveEvent) => {
-                onEvent(event);
-            }
-        );
-
-        this.activeSubscriptions.set(treeEventScopeId, subscription);
-    }
-
-    disposeTreeEventSubscription(treeEventScopeId: TreeEventScopeId): void {
-        const subscription = this.activeSubscriptions.get(treeEventScopeId);
-        if (!subscription) {
-            Logger.info(
-                `DriveSdkForSearchBridge: no active subscription for scope ${treeEventScopeId}, nothing to dispose`
-            );
+        const callbacks = this.scopeCallbacks.get(treeEventScopeId);
+        if (callbacks) {
+            callbacks.push(onEvent);
             return;
         }
 
-        Logger.info(`DriveSdkForSearchBridge: disposing tree event subscription for scope ${treeEventScopeId}`);
-        subscription.dispose();
-        this.activeSubscriptions.delete(treeEventScopeId);
+        Logger.info(`SearchEventsBridge: subscribing to tree events for scope ${treeEventScopeId}`);
+        const scopeCallbacks = [onEvent];
+        this.scopeCallbacks.set(treeEventScopeId, scopeCallbacks);
+        this.eventsSource.subscribeEventsConsumer(treeEventScopeId, {
+            id: SEARCH_EVENTS_CONSUMER_ID,
+            cursor: this.startCursors.get(treeEventScopeId),
+            onEvent: async (event: DriveEvent) => {
+                for (const callback of scopeCallbacks) {
+                    callback(event);
+                }
+            },
+        });
+    }
+
+    disposeTreeEventSubscription(treeEventScopeId: TreeEventScopeId): void {
+        if (!this.scopeCallbacks.has(treeEventScopeId)) {
+            Logger.info(`SearchEventsBridge: no active subscription for scope ${treeEventScopeId}, nothing to dispose`);
+            return;
+        }
+
+        Logger.info(`SearchEventsBridge: disposing tree event subscription for scope ${treeEventScopeId}`);
+        this.eventsSource.unsubscribeEventsConsumer(treeEventScopeId, SEARCH_EVENTS_CONSUMER_ID);
+        this.scopeCallbacks.delete(treeEventScopeId);
     }
 }

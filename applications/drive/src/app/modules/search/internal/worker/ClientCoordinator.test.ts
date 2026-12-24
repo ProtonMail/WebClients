@@ -192,6 +192,68 @@ describe('ClientCoordinator', () => {
         });
     });
 
+    describe('hidden active client', () => {
+        it('hands over to a visible client once the active one stays hidden for 2 heartbeats', () => {
+            const listener = vi.fn();
+            coordinator.subscribeClientChanged(listener);
+            coordinator.register(USER_1, CLIENT_1, BRIDGE);
+            coordinator.register(USER_1, CLIENT_2, BRIDGE);
+            listener.mockClear();
+
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_2, true);
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_1);
+
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_2, true);
+
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_2);
+            expect(listener).toHaveBeenCalledTimes(1);
+            expect(listener).toHaveBeenCalledWith(expect.objectContaining({ clientId: CLIENT_2 }));
+        });
+
+        it('keeps the active client while it is visible or has not sent a heartbeat yet', () => {
+            coordinator.register(USER_1, CLIENT_1, BRIDGE);
+            coordinator.register(USER_1, CLIENT_2, BRIDGE);
+
+            coordinator.heartbeat(CLIENT_2, true);
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_1);
+
+            coordinator.heartbeat(CLIENT_1, true);
+            coordinator.heartbeat(CLIENT_2, true);
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_1);
+        });
+
+        it('keeps the active client when it is hidden only briefly', () => {
+            const listener = vi.fn();
+            coordinator.subscribeClientChanged(listener);
+            coordinator.register(USER_1, CLIENT_1, BRIDGE);
+            coordinator.register(USER_1, CLIENT_2, BRIDGE);
+            listener.mockClear();
+
+            // Quick switches to the other tab and back.
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_2, true);
+            coordinator.heartbeat(CLIENT_1, true);
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_2, true);
+
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_1);
+            expect(listener).not.toHaveBeenCalled();
+        });
+
+        it('does not hand over to a hidden client', () => {
+            coordinator.register(USER_1, CLIENT_1, BRIDGE);
+            coordinator.register(USER_1, CLIENT_2, BRIDGE);
+
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_1, false);
+            coordinator.heartbeat(CLIENT_2, false);
+
+            expect(coordinator.getActiveClientId()).toBe(CLIENT_1);
+        });
+    });
+
     describe('subscribeClientChanged', () => {
         it('unsubscribe stops notifications', () => {
             const listener = vi.fn();

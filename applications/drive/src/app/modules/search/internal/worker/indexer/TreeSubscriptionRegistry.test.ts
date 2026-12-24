@@ -58,6 +58,14 @@ describe('TreeSubscriptionRegistry integration', () => {
         expect(reg?.lastEventId).toBe('evt-1');
     });
 
+    it('register() subscribes to events from the registered cursor', async () => {
+        const registry = await TreeSubscriptionRegistry.create(bridge.asBridge(), db);
+
+        await registry.register(SCOPE_1, makeTestPopulator('pop-1'), 'evt-7', 1000);
+
+        expect(bridge.getSubscribedCursor(SCOPE_1)).toBe('evt-7');
+    });
+
     it('register() deduplicates by populator UID', async () => {
         const registry = await TreeSubscriptionRegistry.create(bridge.asBridge(), db);
         const populator = makeTestPopulator('pop-1');
@@ -80,6 +88,19 @@ describe('TreeSubscriptionRegistry integration', () => {
         await registry.register(SCOPE_1, pop2, 'evt-1', 1000);
 
         expect(registry.getAllRegistrations()).toHaveLength(2);
+    });
+
+    it('register() delivers the events of a scope to every populator under it', async () => {
+        const registry = await TreeSubscriptionRegistry.create(bridge.asBridge(), db);
+        await registry.register(SCOPE_1, makeTestPopulator('pop-1'), 'evt-1', 1000);
+        await registry.register(SCOPE_1, makeTestPopulator('pop-2'), 'evt-1', 1000);
+
+        bridge.emitEvent(SCOPE_1, { type: 'node_created', eventId: 'e1' } as any);
+
+        for (const registration of registry.getAllRegistrations()) {
+            expect(registration.collector.peek()).toEqual([expect.objectContaining({ eventId: 'e1' })]);
+        }
+        registry.dispose();
     });
 
     it('getAllRegistrations() returns all registrations across scopes', async () => {

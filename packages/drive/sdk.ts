@@ -1,11 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import type {
-    MetricEvent,
-    ProtonDriveCryptoCache,
-    LatestEventIdProvider as SdkLatestEventIdProvider,
-    Telemetry,
-} from '@protontech/drive-sdk';
+import type { MetricEvent } from '@protontech/drive-sdk';
 import { MemoryCache, NodeType, ProtonDriveClient, VERSION } from '@protontech/drive-sdk';
 import { ProtonDrivePhotosClient } from '@protontech/drive-sdk/dist/protonDrivePhotosClient';
 import { type LogHandler, LogLevel, type MetricHandler, type MetricRecord } from '@protontech/drive-sdk/dist/telemetry';
@@ -108,13 +103,8 @@ export {
     ValidationError,
 } from '@protontech/drive-sdk';
 
-// Shared config and telemetry for all SDK instances.
-let config: { baseUrl: string; clientUid: string } | undefined;
-let telemetry: Telemetry<MetricEvent> | undefined;
-
 let driveLatestEventIdProvider: LatestEventIdProvider;
 let driveEntitiesCacheSingleton: MemoryCache<string> | undefined;
-let driveCryptoCacheSingleton: ProtonDriveCryptoCache | undefined;
 
 let photosLatestEventIdProvider: LatestEventIdProvider;
 let photosEntitiesCacheSingleton: MemoryCache<string> | undefined;
@@ -161,7 +151,7 @@ export function useDrive() {
             metricHandler?: MetricHandler<MetricEvent>;
         }) => {
             const clientUid = getClientUid();
-            config = {
+            const config = {
                 baseUrl: `${window.location.host}/api`,
                 clientUid,
             };
@@ -178,16 +168,15 @@ export function useDrive() {
             );
 
             loggingSingleton = options.logging || new Logging({ sentryComponent: 'drive-sdk-log' });
-            telemetry = initTelemetry(options.userPlan, loggingSingleton, options.metricHandler, debug);
+            const telemetry = initTelemetry(options.userPlan, loggingSingleton, options.metricHandler, debug);
 
             driveLatestEventIdProvider = new LatestEventIdProvider();
-            driveCryptoCacheSingleton = new MemoryCache();
             driveEntitiesCacheSingleton = new MemoryCache<string>();
 
             const driveClient = new ProtonDriveClient({
                 httpClient,
                 entitiesCache: driveEntitiesCacheSingleton,
-                cryptoCache: driveCryptoCacheSingleton,
+                cryptoCache: new MemoryCache(),
                 account,
                 openPGPCryptoModule,
                 srpModule,
@@ -273,42 +262,6 @@ export function useDrive() {
              * This is an experimental feature that might change without a warning.
              */
             photos: sdkClients.photos,
-
-            /**
-             * Create a dedicated search SDK instance with a customizable LatestEventIdProvider
-             * @param params Create
-             * @returns
-             */
-            createSearchDriveInstance: (params: { latestEventIdProvider: SdkLatestEventIdProvider }) => {
-                if (sdkClients.searchForTest) {
-                    return sdkClients.searchForTest;
-                }
-                if (!driveEntitiesCacheSingleton) {
-                    throw new Error('[createSearchDriveInstance] Entity cache required');
-                }
-                if (!driveCryptoCacheSingleton) {
-                    throw new Error('[createSearchDriveInstance] Crypto cache required');
-                }
-                if (!config) {
-                    throw new Error('[createSearchDriveInstance] SDK config required');
-                }
-                if (!telemetry) {
-                    throw new Error('[createSearchDriveInstance] SDK telemetry required');
-                }
-
-                return new ProtonDriveClient({
-                    httpClient,
-                    entitiesCache: driveEntitiesCacheSingleton,
-                    cryptoCache: driveCryptoCacheSingleton,
-                    account,
-                    openPGPCryptoModule,
-                    srpModule,
-                    latestEventIdProvider: params.latestEventIdProvider,
-                    config: config,
-                    telemetry: telemetry,
-                    featureFlagProvider,
-                });
-            },
 
             /** Only used for transition to sdk */
             unsafeRemoveNodeFromCache: useCallback(async (nodeUid: string) => {

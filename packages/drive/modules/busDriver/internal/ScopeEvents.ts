@@ -78,6 +78,21 @@ const documentVisibility: PageVisibility = {
  */
 export const PAUSE_WHEN_HIDDEN_AFTER_MS = 30 * 1000;
 
+export type ScopeEventsListener = {
+    id: string;
+    treeEventScopeId: string;
+    /**
+     * Last event ID the listener processed, e.g. persisted by search. The
+     * listener first catches up from it alone, then gets the events of My
+     * files with everyone else. Events between both cursors are delivered
+     * twice, so the listener must be idempotent. Omit to start from now.
+     * If the events can't be listed from it, the listener gets a TreeRefresh
+     * instead and must reload everything.
+     */
+    cursor?: string;
+    onEvent: (event: DriveEvent) => Promise<void>;
+};
+
 type Options = {
     client: ScopeEventsClient;
     getOwnTreeEventScopeId: () => Promise<string>;
@@ -134,6 +149,11 @@ export class ScopeEvents {
     private pauseTimeout: ReturnType<typeof setTimeout> | undefined;
 
     private contexts = new Map<ScopeKey, Set<string>>();
+
+    // Listeners of the own scope with their own cursor (search). Each one is
+    // also a context of the own scope. Loops that await go over a copy, as
+    // listeners can be added or removed meanwhile.
+    private listeners = new Map<string, ScopeEventsListener & { catchUpCursor?: string }>();
 
     // Scheduler and own scope are resolved once, retried on the next change
     // or poll if it failed.
@@ -212,6 +232,37 @@ export class ScopeEvents {
     }
 
     /**
+     * Adds a listener of the own scope resuming from its own cursor. It
+     * keeps the own scope polled like a context.
+     */
+    addListener(listener: ScopeEventsListener) {
+        if (this.stopped) {
+            return;
+        }
+        this.listeners.set(listener.id, { ...listener, catchUpCursor: listener.cursor });
+        this.subscribe(listener.id);
+        if (this.ownTreeEventScopeId !== undefined && this.polled.has(this.ownTreeEventScopeId)) {
+            // Catch up right away instead of at the next tick.
+            void this.poll(this.ownTreeEventScopeId);
+        }
+    }
+
+    removeListener(id: string) {
+        this.listeners.delete(id);
+        this.unsubscribe(id);
+    }
+
+    /**
+     * Returns the latest event ID of a scope without processing events.
+     */
+    async getLatestEventId(treeEventScopeId: string, signal?: AbortSignal): Promise<string> {
+        for await (const event of this.client.iterateEvents(treeEventScopeId, undefined, signal)) {
+            return event.eventId;
+        }
+        throw new Error('No latest event ID returned for the scope');
+    }
+
+    /**
      * Polls the own scope right away, e.g. on user request. Does nothing if
      * no context needs it or polling is paused.
      */
@@ -249,6 +300,7 @@ export class ScopeEvents {
     stop() {
         this.stopped = true;
         this.contexts.clear();
+        this.listeners.clear();
         this.abortController.abort();
         this.stopListeningToVisibility();
         clearTimeout(this.pauseTimeout);
@@ -424,65 +476,252 @@ export class ScopeEvents {
         try {
             const { ownTreeEventScopeId } = await this.getSetup();
             const isOwnScope = treeEventScopeId === ownTreeEventScopeId;
-            const cursor = this.cursors.get(treeEventScopeId);
-            const events = this.client.iterateEvents(treeEventScopeId, cursor, signal);
-            for await (const event of batchDeletions(events)) {
-                if (signal.aborted) {
-                    return;
+
+            // Only the own scope (My files) has listeners, with a cursor or not.
+            for (const listener of isOwnScope ? this.listeners.values() : []) {
+                if (listener.treeEventScopeId !== treeEventScopeId) {
+                    sendErrorReport(new Error('Events listener of another scope ignored'));
+                    this.removeListener(listener.id);
                 }
-                if (event.type === DriveEventType.TreeRemove) {
-                    this.loseAccess(treeEventScopeId, isOwnScope);
-                    return;
+            }
+
+            // Listeners refreshed in this poll, so that each gets one TreeRefresh.
+            const refreshedListeners = new Set<string>();
+
+            // Listeners behind (e.g. search after a reload) catch up alone
+            // first, in this poll so that it never runs alongside another.
+            for (const listener of isOwnScope ? [...this.listeners.values()] : []) {
+                if (listener.catchUpCursor === undefined) {
+                    continue;
                 }
-                // A failing listener must not block the others, nor stop
-                // the cursor: the event would be delivered again forever.
+                const isListening = () => this.listeners.get(listener.id) === listener;
+                let needsRefresh = false;
                 try {
-                    await this.onEvent(event);
+                    const isCursorRemoved = await this.iterate(
+                        this.client.iterateEvents(treeEventScopeId, listener.catchUpCursor, signal),
+                        signal,
+                        async (event) => {
+                            // A listener removed meanwhile gets nothing more.
+                            if (isListening()) {
+                                await deliver(listener.onEvent, event);
+                            }
+                        },
+                        (eventId) => {
+                            listener.catchUpCursor = eventId;
+                        }
+                    );
+                    if (signal.aborted) {
+                        return;
+                    }
+                    if (isCursorRemoved) {
+                        // The saved cursor is unknown (e.g. too old): the
+                        // scope itself is checked by the shared poll below.
+                        sendErrorReport(new Error('Events listener cursor not accessible, refreshing the listener'));
+                        needsRefresh = true;
+                    } else {
+                        // Up to date: it gets the next events with everyone else.
+                        const caughtUpTo = listener.catchUpCursor;
+                        listener.catchUpCursor = undefined;
+                        if (!this.cursors.has(treeEventScopeId) && caughtUpTo !== undefined && isListening()) {
+                            // The shared poll would otherwise start from the latest
+                            // event, skipping the ones since the catch-up ended.
+                            this.cursors.set(treeEventScopeId, caughtUpTo);
+                        }
+                    }
                 } catch (error) {
-                    sendErrorReport(error);
+                    if (error instanceof AbortError || signal.aborted) {
+                        return;
+                    }
+                    // A catch-up that fails must not stop the events of the app.
+                    this.reportFailure(error, isOwnScope);
+                    // An invalid saved cursor fails every time: refresh the
+                    // listener instead of retrying it forever. Other errors
+                    // are retried at the next poll.
+                    needsRefresh = error instanceof ValidationError;
                 }
-                this.cursors.set(treeEventScopeId, event.eventId);
+                if (needsRefresh) {
+                    await this.refreshListener(listener, treeEventScopeId, signal, isListening);
+                    refreshedListeners.add(listener.id);
+                }
+            }
+
+            const sharedCursor = this.cursors.get(treeEventScopeId);
+            const events = this.client.iterateEvents(treeEventScopeId, sharedCursor, signal);
+            const isScopeRemoved = await this.iterate(
+                batchDeletions(isOwnScope ? this.deliverToListeners(events, signal) : events),
+                signal,
+                (event) => deliver(this.onEvent, event),
+                (eventId) => {
+                    this.cursors.set(treeEventScopeId, eventId);
+                }
+            );
+            if (isScopeRemoved && !signal.aborted) {
+                if (isOwnScope && sharedCursor !== undefined) {
+                    // The own scope stays the user's: from a cursor, this
+                    // means the events since it can't be listed anymore.
+                    await this.refreshOwnScope(treeEventScopeId, signal, refreshedListeners);
+                } else {
+                    await this.loseAccess(treeEventScopeId, isOwnScope);
+                }
             }
         } catch (error) {
             if (error instanceof AbortError || signal.aborted) {
                 return;
             }
-            const ownTreeEventScopeId = await this.setup
-                ?.then((setup) => setup.ownTreeEventScopeId)
-                .catch(() => undefined);
+            const isOwnScope = treeEventScopeId === this.ownTreeEventScopeId;
             // Without a cursor, the SDK throws this instead of yielding
             // TreeRemove when the scope isn't accessible.
             if (error instanceof UnsubscribeFromEventsSourceError) {
-                this.loseAccess(treeEventScopeId, treeEventScopeId === ownTreeEventScopeId);
+                await this.loseAccess(treeEventScopeId, isOwnScope);
                 return;
             }
             // From a cursor, a shared scope whose access was removed is
             // refused instead (no membership in it anymore). The own scope
             // can't lose its membership: such an error there is reported.
-            if (treeEventScopeId !== ownTreeEventScopeId && isNotAllowedError(error)) {
-                this.loseAccess(treeEventScopeId, false);
+            if (!isOwnScope && isNotAllowedError(error)) {
+                await this.loseAccess(treeEventScopeId, false);
                 return;
             }
-            logger.warn('Failed to process events');
-            metrics.drive_sync_errors_total.increment({
-                type: getSyncErrorType(error),
-                shareType: treeEventScopeId === ownTreeEventScopeId ? this.syncErrorShareType : 'shared',
-            });
-            sendErrorReport(error);
+            this.reportFailure(error, isOwnScope);
+        }
+    }
+
+    // The events of the own scope can't be listed from the shared cursor: it
+    // continues from the latest event, and BusDriver and the listeners get a
+    // TreeRefresh to reload. If the latest event fails to load, processEvents
+    // handles it: only a scope not accessible from there either is lost,
+    // otherwise it's retried from the same cursor at the next poll.
+    private async refreshOwnScope(treeEventScopeId: string, signal: AbortSignal, refreshedListeners: Set<string>) {
+        const eventId = await this.moveToLatestEvent(treeEventScopeId, signal);
+        sendErrorReport(new Error('Own scope events not listed from the cursor, refreshing'));
+        const event = treeRefresh(treeEventScopeId, eventId);
+        await deliver(this.onEvent, event);
+        for (const listener of [...this.listeners.values()]) {
+            listener.catchUpCursor = undefined;
+            // Already refreshed by its catch-up in this poll.
+            if (!refreshedListeners.has(listener.id)) {
+                await deliver(listener.onEvent, event);
+            }
+        }
+    }
+
+    // The listener can't catch up from its cursor: it gets a TreeRefresh
+    // (search reindexes) at the shared cursor, then the next events with
+    // everyone else.
+    private async refreshListener(
+        listener: ScopeEventsListener & { catchUpCursor?: string },
+        treeEventScopeId: string,
+        signal: AbortSignal,
+        isListening: () => boolean
+    ) {
+        let eventId = this.cursors.get(treeEventScopeId);
+        if (eventId === undefined) {
+            try {
+                // The shared poll continues from there, so that the listener
+                // gets every event after it.
+                eventId = await this.moveToLatestEvent(treeEventScopeId, signal);
+            } catch (error) {
+                // Stopped or scope lost: processEvents ends the poll.
+                if (signal.aborted || error instanceof UnsubscribeFromEventsSourceError) {
+                    throw error;
+                }
+                // Retried at the next poll. The shared poll still runs.
+                this.reportFailure(error, true);
+                return;
+            }
+        }
+        listener.catchUpCursor = undefined;
+        if (isListening()) {
+            await deliver(listener.onEvent, treeRefresh(treeEventScopeId, eventId));
+        }
+    }
+
+    // Moves the shared cursor to the latest event, skipping the ones before.
+    private async moveToLatestEvent(treeEventScopeId: string, signal: AbortSignal): Promise<string> {
+        const eventId = await this.getLatestEventId(treeEventScopeId, signal);
+        signal.throwIfAborted();
+        this.cursors.set(treeEventScopeId, eventId);
+        return eventId;
+    }
+
+    private reportFailure(error: unknown, isOwnScope: boolean) {
+        logger.warn('Failed to process events');
+        metrics.drive_sync_errors_total.increment({
+            type: getSyncErrorType(error),
+            shareType: isOwnScope ? this.syncErrorShareType : 'shared',
+        });
+        sendErrorReport(error);
+    }
+
+    /**
+     * Iterates events from the cursor to the latest one. Returns true, and
+     * stops, if the events are not accessible from the cursor anymore
+     * (TreeRemove): the caller decides what it means.
+     */
+    private async iterate<Event extends ScopeEvent>(
+        events: AsyncIterable<Event>,
+        signal: AbortSignal,
+        onEvent: (event: Event) => Promise<void>,
+        setCursor: (eventId: string) => void
+    ): Promise<boolean> {
+        for await (const event of events) {
+            if (signal.aborted) {
+                return false;
+            }
+            if (event.type === DriveEventType.TreeRemove) {
+                return true;
+            }
+            await onEvent(event);
+            setCursor(event.eventId);
+        }
+        return false;
+    }
+
+    // Listeners that caught up (search) get each event of the shared poll, with
+    // its own ID, before the app. Deletions are batched for the app only: those
+    // of a batch interrupted before reaching the app come again at the next
+    // poll, like any event between two cursors.
+    private async *deliverToListeners(events: AsyncIterable<DriveEvent>, signal: AbortSignal) {
+        for await (const event of events) {
+            if (!signal.aborted && event.type !== DriveEventType.TreeRemove) {
+                for (const listener of [...this.listeners.values()]) {
+                    if (listener.catchUpCursor === undefined) {
+                        await deliver(listener.onEvent, event);
+                    }
+                }
+            }
+            yield event;
         }
     }
 
     // The user can't access the scope anymore: expected for a shared one
-    // (unshared, deleted), not for the own one. Not polled again until every
-    // context left it.
-    private loseAccess(treeEventScopeId: string, isOwnScope: boolean) {
+    // (unshared, deleted), not for the own one, whose listeners (search)
+    // drop their data. Not polled again until every context left it.
+    private async loseAccess(treeEventScopeId: string, isOwnScope: boolean) {
         if (isOwnScope) {
             sendErrorReport(new Error('Own scope events are not accessible anymore'));
+            for (const listener of [...this.listeners.values()]) {
+                await deliver(listener.onEvent, { type: DriveEventType.TreeRemove, treeEventScopeId, eventId: 'none' });
+            }
         }
         this.accessLost.add(treeEventScopeId);
         this.cursors.delete(treeEventScopeId);
         void this.sync();
     }
+}
+
+// A failing listener must not block the others, nor stop the cursor: the
+// event would be delivered again forever.
+async function deliver<Event extends ScopeEvent>(onEvent: (event: Event) => Promise<void>, event: Event) {
+    try {
+        await onEvent(event);
+    } catch (error) {
+        sendErrorReport(error);
+    }
+}
+
+function treeRefresh(treeEventScopeId: string, eventId: string): DriveEvent {
+    return { type: DriveEventType.TreeRefresh, treeEventScopeId, eventId };
 }
 
 function isNotAllowedError(error: unknown) {

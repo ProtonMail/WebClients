@@ -107,7 +107,7 @@ export class TreeSubscriptionRegistry {
         };
 
         // Registry owns the subscription: push into buffer + schedule.
-        await this.bridge.driveSdkForSearch.subscribeToTreeEvents(
+        await this.bridge.searchEvents.subscribeToScopeEvents(
             treeEventScopeId,
             Comlink.proxy((event) => {
                 collector.push(event);
@@ -156,7 +156,7 @@ export class TreeSubscriptionRegistry {
                 }
                 reg.collector.dispose();
             }
-            this.bridge.driveSdkForSearch.disposeTreeEventSubscription(treeEventScopeId);
+            this.bridge.searchEvents.disposeTreeEventSubscription(treeEventScopeId);
             this.entries.delete(treeEventScopeId);
         }
         // Delete the persisted subscription unconditionally (symmetric with register()'s putSubscription):
@@ -172,7 +172,7 @@ export class TreeSubscriptionRegistry {
                 }
                 reg.collector.dispose();
             }
-            this.bridge.driveSdkForSearch.disposeTreeEventSubscription(scopeId);
+            this.bridge.searchEvents.disposeTreeEventSubscription(scopeId);
         }
         this.entries.clear();
     }

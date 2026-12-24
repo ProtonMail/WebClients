@@ -626,6 +626,79 @@ describe('ScopeEvents', () => {
             expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
         });
 
+        it('refreshes the own scope when its events are not listed from the cursor anymore', async () => {
+            const { events, scheduler, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            nextIteration([treeRemove(OWN)]);
+            // The latest event ID, still accessible.
+            nextIteration([fastForward('e-9')]);
+            await tick();
+            await tick();
+
+            expect(onEvent).toHaveBeenLastCalledWith(
+                expect.objectContaining({ type: DriveEventType.TreeRefresh, treeEventScopeId: OWN, eventId: 'e-9' })
+            );
+            expect(scheduler.removeScope).not.toHaveBeenCalled();
+            expect(cursorsUsed().at(-1)).toBe('e-9');
+        });
+
+        it('keeps the cursor and the own scope when the latest event ID fails to load', async () => {
+            const { events, scheduler, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([new ConnectionError('Offline')]);
+            await tick();
+            await tick();
+
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+            expect(scheduler.removeScope).not.toHaveBeenCalled();
+            // Retried from the same cursor.
+            expect(cursorsUsed().at(-1)).toBe('e-0');
+        });
+
+        it('drops the own scope refresh when stopped while it loads the latest event ID', async () => {
+            const { events, client, onEvent, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            nextIteration([treeRemove(OWN)]);
+            client.iterateEvents.mockImplementationOnce(() =>
+                (async function* () {
+                    events.stop();
+                    yield fastForward('e-9');
+                })()
+            );
+            await tick();
+
+            expect(onEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: DriveEventType.TreeRefresh }));
+        });
+
+        it('stops polling the own scope when it is not accessible from the latest event either', async () => {
+            const { events, scheduler, onEvent, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([new UnsubscribeFromEventsSourceError('Not found')]);
+            await tick();
+            await flush();
+
+            expect(onEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: DriveEventType.TreeRefresh }));
+            expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+        });
+
         it('stops polling and reports once when the own scope is not accessible on the first poll', async () => {
             const { events, scheduler, tick, nextIteration, cursorsUsed } = setup();
             events.subscribe('folders');
@@ -729,6 +802,325 @@ describe('ScopeEvents', () => {
             events.subscribe('folders', SHARED);
             await flush();
             expect(scheduler.addScope.mock.calls.filter(([scope]) => scope === SHARED)).toHaveLength(2);
+        });
+    });
+
+    describe('listeners with their own cursor', () => {
+        const makeListener = (cursor?: string, treeEventScopeId = OWN) => ({
+            id: 'search',
+            treeEventScopeId,
+            cursor,
+            onEvent: vi.fn(async (_event: DriveEvent) => {}),
+        });
+
+        it('gives the own scope refresh to listeners, with the latest event ID', async () => {
+            const { events, tick, nextIteration } = setup();
+            const listener = makeListener();
+            events.addListener(listener);
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([fastForward('e-9')]);
+            await tick();
+
+            expect(listener.onEvent).toHaveBeenLastCalledWith(
+                expect.objectContaining({ type: DriveEventType.TreeRefresh, eventId: 'e-9' })
+            );
+        });
+
+        it('refreshes a listener once when its catch-up and the shared poll both lose the cursor', async () => {
+            const { events, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+
+            const listener = makeListener('old-cursor');
+            // Catch-up from the listener's cursor, then the shared poll from e-0.
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([fastForward('e-9')]);
+            events.addListener(listener);
+            await flush();
+            await tick();
+
+            const refreshes = listener.onEvent.mock.calls.filter(
+                ([event]) => event.type === DriveEventType.TreeRefresh
+            );
+            expect(refreshes).toHaveLength(1);
+        });
+
+        it('catches up from its cursor alone, then gets the events with everyone', async () => {
+            const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-5')]);
+            await tick();
+
+            const listener = makeListener('e-2');
+            nextIteration([nodeEvent('e-3'), nodeEvent('e-4'), nodeEvent('e-5')]);
+            events.addListener(listener);
+            // Joins the catch-up poll started by addListener.
+            await events.pollNow();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => event.eventId)).toEqual(['e-3', 'e-4', 'e-5']);
+            expect(onEvent.mock.calls.map(([event]) => event.eventId)).toEqual(['e-5']);
+
+            nextIteration([nodeEvent('e-6')]);
+            await tick();
+
+            expect(listener.onEvent).toHaveBeenLastCalledWith(expect.objectContaining({ eventId: 'e-6' }));
+            expect(onEvent).toHaveBeenLastCalledWith(expect.objectContaining({ eventId: 'e-6' }));
+            const cursors = cursorsUsed();
+            // Catches up once from its own cursor, all other polls use the shared one.
+            expect(cursors.filter((cursor) => cursor === 'e-2')).toHaveLength(1);
+            expect(cursors.slice(2).every((cursor) => cursor === 'e-5')).toBe(true);
+        });
+
+        it('gets each deletion with its own ID while the app gets them in one batch', async () => {
+            const { events, onEvent, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-0')]);
+            await tick();
+            const listener = makeListener();
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([deletion('a'), deletion('b'), nodeEvent('c')]);
+            await tick();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => event)).toEqual([
+                deletion('a'),
+                deletion('b'),
+                nodeEvent('c'),
+            ]);
+            expect(onEvent.mock.calls.slice(1).map(([event]) => event)).toEqual([
+                { type: DriveEventType.NodeDeleted, nodeUids: ['a', 'b'], eventId: 'b' },
+                nodeEvent('c'),
+            ]);
+        });
+
+        it('keeps the own scope polled like a context', async () => {
+            const { events, scheduler } = setup();
+
+            events.addListener(makeListener());
+            await flush();
+            expect(scheduler.addScope).toHaveBeenCalledWith(OWN);
+
+            events.removeListener('search');
+            await flush();
+            expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+        });
+
+        it('resumes catching up from where it failed', async () => {
+            const { events, tick, nextIteration, cursorsUsed } = setup();
+            const listener = makeListener('e-2');
+            nextIteration([nodeEvent('e-3'), new ConnectionError('Offline')]);
+            events.addListener(listener);
+            await flush();
+
+            await tick();
+            await tick();
+
+            // The shared poll still runs after the failed catch-up, then
+            // continues from where the catch-up ended.
+            expect(cursorsUsed()).toEqual(['e-2', undefined, 'e-3', 'e-3']);
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+        });
+
+        it('continues the shared poll from where the catch-up ended when it has no cursor yet', async () => {
+            const { events, tick, nextIteration, cursorsUsed } = setup();
+            const listener = makeListener('c-0');
+            nextIteration([nodeEvent('e-1')]);
+            events.addListener(listener);
+            await flush();
+
+            await tick();
+
+            expect(cursorsUsed()).toEqual(['c-0', 'e-1']);
+            expect(listener.onEvent.mock.calls.map(([event]) => event.type)).toEqual([DriveEventType.NodeUpdated]);
+        });
+
+        it('refreshes a listener whose saved cursor is invalid, once, and keeps the events of the app', async () => {
+            const { events, client, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('e-5')]);
+            await tick();
+            const listener = makeListener('invalid-cursor');
+            client.iterateEvents.mockImplementation((_scope, cursor) =>
+                cursor === 'invalid-cursor' ? iterate([new ValidationError('Invalid cursor')]) : iterate([])
+            );
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([nodeEvent('e-6')]);
+            await tick();
+            await tick();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => [event.type, event.eventId])).toEqual([
+                [DriveEventType.TreeRefresh, 'e-5'],
+                [DriveEventType.NodeUpdated, 'e-6'],
+            ]);
+            expect(onEvent).toHaveBeenLastCalledWith(expect.objectContaining({ eventId: 'e-6' }));
+            expect(cursorsUsed().filter((cursor) => cursor === 'invalid-cursor')).toHaveLength(1);
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+        });
+
+        it('refreshes a listener whose saved cursor is not accessible, without stopping the own scope', async () => {
+            const { events, client, onEvent, scheduler, tick, cursorsUsed } = setup();
+            const listener = makeListener('unknown-cursor');
+            client.iterateEvents.mockImplementation((_scope, cursor) => {
+                if (cursor === 'unknown-cursor') {
+                    return iterate([treeRemove(OWN)]);
+                }
+                return iterate(cursor === undefined ? [fastForward('e-latest')] : [nodeEvent('e-1')]);
+            });
+            events.addListener(listener);
+            await flush();
+
+            await tick();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => [event.type, event.eventId])).toEqual([
+                [DriveEventType.TreeRefresh, 'e-latest'],
+                [DriveEventType.NodeUpdated, 'e-1'],
+            ]);
+            expect(onEvent).toHaveBeenCalledWith(expect.objectContaining({ eventId: 'e-1' }));
+            expect(cursorsUsed()).toEqual(['unknown-cursor', undefined, 'e-latest']);
+            expect(scheduler.removeScope).not.toHaveBeenCalled();
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+        });
+
+        it('loses the own scope once when refreshing a listener finds it not accessible', async () => {
+            const { events, onEvent, scheduler, tick, nextIteration, cursorsUsed } = setup();
+            const listener = makeListener('unknown-cursor');
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([new UnsubscribeFromEventsSourceError('Not found')]);
+            await tick();
+            await flush();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => event.type)).toEqual([DriveEventType.TreeRemove]);
+            expect(onEvent).not.toHaveBeenCalled();
+            expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+            // No shared poll after the scope is lost.
+            expect(cursorsUsed()).toEqual(['unknown-cursor', undefined]);
+            // The refused cursor and the lost scope, not a sync failure.
+            expect(sendErrorReport).toHaveBeenCalledTimes(2);
+            expect(metrics.drive_sync_errors_total.increment).not.toHaveBeenCalled();
+        });
+
+        it('keeps the events of the app when the latest event ID fails to load for a listener', async () => {
+            const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            const listener = makeListener('unknown-cursor');
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([treeRemove(OWN)]);
+            nextIteration([new ConnectionError('Offline')]);
+            nextIteration([fastForward('e-1')]);
+            await tick();
+            await tick();
+
+            expect(onEvent).toHaveBeenCalledWith(expect.objectContaining({ eventId: 'e-1' }));
+            // The listener retries its own cursor at the next poll.
+            expect(cursorsUsed().slice(0, 4)).toEqual(['unknown-cursor', undefined, undefined, 'unknown-cursor']);
+        });
+
+        it('aborts the refresh of a listener when stopped', async () => {
+            const { events, client, tick, nextIteration } = setup();
+            const listener = makeListener('unknown-cursor');
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([treeRemove(OWN)]);
+            client.iterateEvents.mockImplementationOnce((_scope, _cursor, signal) =>
+                (async function* () {
+                    events.stop();
+                    signal?.throwIfAborted();
+                    yield fastForward('e-9');
+                })()
+            );
+            await tick();
+
+            expect(listener.onEvent).not.toHaveBeenCalled();
+            expect(client.iterateEvents).toHaveBeenCalledTimes(2);
+            // Only the refused cursor.
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+        });
+
+        it('stops delivering to a listener removed during its catch-up', async () => {
+            const { events, tick, nextIteration } = setup();
+            const listener = makeListener('e-0');
+            listener.onEvent.mockImplementationOnce(async () => {
+                events.removeListener('search');
+            });
+            nextIteration([nodeEvent('e-1'), nodeEvent('e-2')]);
+            events.subscribe('folders');
+            events.addListener(listener);
+            await flush();
+
+            await tick();
+
+            expect(listener.onEvent.mock.calls.map(([event]) => event.eventId)).toEqual(['e-1']);
+        });
+
+        it('gives the removal of the own scope to listeners, whatever their cursor', async () => {
+            const { events, onEvent, scheduler, tick, nextIteration } = setup();
+            const listener = makeListener('e-2');
+            nextIteration([nodeEvent('e-3')]);
+            nextIteration([treeRemove(OWN)]);
+            // Not accessible from the latest event either.
+            nextIteration([new UnsubscribeFromEventsSourceError('Not found')]);
+            events.addListener(listener);
+            await flush();
+            await tick();
+            await flush();
+
+            expect(listener.onEvent).toHaveBeenLastCalledWith(
+                expect.objectContaining({ type: DriveEventType.TreeRemove })
+            );
+            expect(onEvent).not.toHaveBeenCalled();
+            expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+        });
+
+        it('ignores listeners of another scope', async () => {
+            const { events, client, tick } = setup();
+            const listener = makeListener('e-2', SHARED);
+            events.addListener(listener);
+            await flush();
+            await tick();
+
+            expect(client.iterateEvents).not.toHaveBeenCalledWith(SHARED, expect.anything(), expect.anything());
+            expect(listener.onEvent).not.toHaveBeenCalled();
+            expect(sendErrorReport).toHaveBeenCalled();
+        });
+
+        it('ignores listeners of another scope without a cursor too', async () => {
+            const { events, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            const listener = makeListener(undefined, SHARED);
+            events.addListener(listener);
+            await flush();
+
+            nextIteration([nodeEvent('e-1')]);
+            await tick();
+
+            expect(listener.onEvent).not.toHaveBeenCalled();
+            expect(sendErrorReport).toHaveBeenCalledTimes(1);
+        });
+
+        it('returns the latest event ID without delivering events', async () => {
+            const { events, onEvent, nextIteration } = setup();
+            nextIteration([fastForward('e-latest')]);
+
+            await expect(events.getLatestEventId(OWN)).resolves.toBe('e-latest');
+            expect(onEvent).not.toHaveBeenCalled();
         });
     });
 
