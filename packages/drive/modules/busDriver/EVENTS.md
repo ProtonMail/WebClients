@@ -9,7 +9,7 @@ How Drive Web learns about changes made elsewhere (other tabs, devices, people),
     - **Photos:** only in the Photos section, Trash and Shared by me, which list photos too.
     - **An open shared folder or album:** only while it's open.
     - **Never** the items listed in Shared with me, nor shared folders expanded in a folder tree: that would be one scope per sharer, every 30s.
-2. **Polling goes on while the page is hidden.** Pausing it then is a follow-up.
+2. **Nothing is polled once the page has stayed hidden for 30 s** (`PAUSE_WHEN_HIDDEN_AFTER_MS`). Every scope is then removed from the scheduler, and added back when the page is visible again. Adding a scope polls it right away, from its cursor. Quick tab switches change nothing, and a page opened hidden is paused right away. The search module still polls on its own while hidden, until it moves to the shared polling (rule 7).
 3. **Shared content relies on core events.** New shares, invitations, lost access and shared-with-me changes arrive as `SharedWithMeUpdated` → `REFRESH_SHARED_WITH_ME`. Shared folders reload when expanded in a tree.
 4. **The SDK owns timing and retries.**
     - The scheduler polls every scope in the foreground, every 30s: the client's own scope always is, another scope is put there when added. It plans the next poll once the current one has ended.
@@ -39,7 +39,7 @@ BusDriver
        └── each SDK event → BusDriver event, with the client that produced it
 ```
 
-- **Context:** a view or feature that needs a scope's events, e.g. `mainContainer`, `folders`, `photosProvider`, `album-photos`, or a folder tree with My files content expanded. A scope is polled while at least one context needs it.
+- **Context:** a view or feature that needs a scope's events, e.g. `mainContainer`, `folders`, `photosProvider`, `album-photos`, or a folder tree with My files content expanded. A scope is polled while at least one context needs it and polling is not paused.
 - **Core events** come from the host app's event manager, through `subscribeSdkDriveEvents` → `experimental.processCoreEvent` on both clients. They are not polled here.
 
 ## Behaviour
@@ -47,10 +47,11 @@ BusDriver
 ### Polling
 
 - The first context creates the client's SDK scheduler and adds the scope to it, which polls it right away, once: for another scope, the poll the SDK starts when putting it in the foreground is skipped. Without a cursor, that first poll returns a `FastForward` with the latest event ID.
+- A scope subscribed while polling is paused, without a cursor, is polled once outside the scheduler to get that starting cursor. The changes made until the page is shown are then delivered. If that poll fails, it's reported and not retried while polling stays paused, unless the contexts change: the scope then starts from the latest event when the page is shown, and the changes made while it was hidden are not delivered.
 - A scope given by its ID that is the client's own scope counts as the own scope: it's polled once.
 - Only one poll per scope runs at a time. A poll requested meanwhile runs once more after it, so that it gets the latest events.
 - Double-clicking a sidebar item polls My files right away (`pollSdkEventsMyUpdatesNow`).
-- When the last context of a scope unsubscribes, the scope is removed from the scheduler right away. A poll in progress ends normally, and no other one is scheduled. Its cursor is kept.
+- When the last context of a scope unsubscribes, or polling pauses, the scope is removed from the scheduler right away. A poll in progress ends normally, and no other one is scheduled. Its cursor is kept.
 - If creating the scheduler or resolving the own scope fails (e.g. offline), it's reported. The next change or manual poll tries again.
 
 ### Delivery
@@ -86,7 +87,7 @@ On session removal, `resetEvents()` stops both services:
 
 - it aborts the running polls;
 - it removes every scope from the scheduler right away;
-- it ignores later ticks.
+- it ignores later ticks and visibility changes.
 
 The next session creates new services, with new cursors.
 
@@ -98,4 +99,4 @@ The next session creates new services, with new cursors.
 ## SDK follow-ups
 
 - `EventScheduler.stop()`.
-- Pausing a scope.
+- Pausing a scope. Today a paused page removes it and adds it back, which polls it right away.

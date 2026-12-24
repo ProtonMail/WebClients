@@ -5,7 +5,13 @@ import { UnsubscribeFromEventsSourceError } from '@protontech/drive-sdk/dist/int
 import metrics from '@proton/metrics/metricsInstance';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
-import { type ScopeEvent, ScopeEvents, type ScopeEventsClient } from './ScopeEvents';
+import {
+    PAUSE_WHEN_HIDDEN_AFTER_MS,
+    type PageVisibility,
+    type ScopeEvent,
+    ScopeEvents,
+    type ScopeEventsClient,
+} from './ScopeEvents';
 import { sendErrorReport } from './errorHandling';
 
 vi.mock('../../../sdk', () => vi.importActual('@protontech/drive-sdk'));
@@ -66,7 +72,7 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const instances: ScopeEvents[] = [];
 
-function setup() {
+function setup({ visible = true, pauseWhenHiddenAfterMs = 0 } = {}) {
     let schedulerCallback: ((treeEventScopeId: string) => Promise<void>) | undefined;
     const scheduler = {
         addScope: vi.fn(),
@@ -83,11 +89,33 @@ function setup() {
     const getOwnTreeEventScopeId = vi.fn(async () => OWN);
     const onEvent = vi.fn(async (_event: ScopeEvent) => {});
 
+    let isVisible = visible;
+    let visibilityListener: (() => void) | undefined;
+    const visibility: PageVisibility = {
+        isVisible: () => isVisible,
+        onChange: (listener) => {
+            visibilityListener = listener;
+            return () => {
+                visibilityListener = undefined;
+            };
+        },
+    };
+    const changeVisibility = (value: boolean) => {
+        isVisible = value;
+        visibilityListener?.();
+    };
+    const setVisible = async (value: boolean) => {
+        changeVisibility(value);
+        await flush();
+    };
+
     const events = new ScopeEvents({
         client: client as unknown as ScopeEventsClient,
         getOwnTreeEventScopeId,
         onEvent,
         syncErrorShareType: 'main',
+        visibility,
+        pauseWhenHiddenAfterMs,
     });
     instances.push(events);
 
@@ -105,7 +133,18 @@ function setup() {
     const cursorsUsed = (treeEventScopeId = OWN) =>
         client.iterateEvents.mock.calls.filter((call) => call[0] === treeEventScopeId).map((call) => call[1]);
 
-    return { events, client, scheduler, getOwnTreeEventScopeId, onEvent, tick, nextIteration, cursorsUsed };
+    return {
+        events,
+        client,
+        scheduler,
+        getOwnTreeEventScopeId,
+        onEvent,
+        tick,
+        nextIteration,
+        setVisible,
+        changeVisibility,
+        cursorsUsed,
+    };
 }
 
 describe('ScopeEvents', () => {
@@ -279,6 +318,124 @@ describe('ScopeEvents', () => {
 
             expect(cursorsUsed(OWN)).toEqual([undefined, 'own-0']);
             expect(cursorsUsed(SHARED)).toEqual([undefined, 'shared-0']);
+        });
+    });
+
+    describe('page visibility', () => {
+        describe('quick tab switches', () => {
+            beforeEach(() => {
+                vi.useFakeTimers();
+            });
+
+            afterEach(() => {
+                vi.useRealTimers();
+            });
+
+            const setupWithDelay = async () => {
+                const context = setup({ pauseWhenHiddenAfterMs: PAUSE_WHEN_HIDDEN_AFTER_MS });
+                context.events.subscribe('folders');
+                await vi.advanceTimersByTimeAsync(0);
+                return context;
+            };
+
+            it('keeps polling when the page is shown again within the delay', async () => {
+                const { scheduler, client, changeVisibility } = await setupWithDelay();
+
+                changeVisibility(false);
+                await vi.advanceTimersByTimeAsync(PAUSE_WHEN_HIDDEN_AFTER_MS - 1);
+                changeVisibility(true);
+                await vi.advanceTimersByTimeAsync(PAUSE_WHEN_HIDDEN_AFTER_MS);
+
+                expect(scheduler.removeScope).not.toHaveBeenCalled();
+                expect(scheduler.addScope).toHaveBeenCalledTimes(1);
+                expect(client.iterateEvents).not.toHaveBeenCalled();
+            });
+
+            it('pauses once the page stayed hidden for the delay, and polls once when shown', async () => {
+                const { scheduler, changeVisibility } = await setupWithDelay();
+
+                changeVisibility(false);
+                await vi.advanceTimersByTimeAsync(PAUSE_WHEN_HIDDEN_AFTER_MS);
+                expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+
+                changeVisibility(true);
+                await vi.advanceTimersByTimeAsync(0);
+                // Adding the scope back polls it right away.
+                expect(scheduler.addScope).toHaveBeenCalledTimes(2);
+            });
+        });
+
+        it('adds no scope to the scheduler while the page is hidden', async () => {
+            const { events, scheduler } = setup({ visible: false });
+
+            events.subscribe('folders');
+            events.subscribe('album', SHARED);
+            await flush();
+
+            expect(scheduler.addScope).not.toHaveBeenCalled();
+        });
+
+        it('gets the starting cursor of a scope subscribed while the page is hidden', async () => {
+            const { events, client, scheduler, onEvent, tick, nextIteration, setVisible, cursorsUsed } = setup({
+                visible: false,
+            });
+            nextIteration([fastForward('own-0')]);
+
+            events.subscribe('folders');
+            events.subscribe('trash');
+            await flush();
+
+            expect(scheduler.addScope).not.toHaveBeenCalled();
+            expect(cursorsUsed(OWN)).toEqual([undefined]);
+
+            // Once it has a cursor, it's not polled again while hidden.
+            events.subscribe('photos');
+            await flush();
+            expect(client.iterateEvents).toHaveBeenCalledTimes(1);
+
+            await setVisible(true);
+            expect(scheduler.addScope).toHaveBeenCalledWith(OWN);
+            nextIteration([nodeEvent('own-1')]);
+            await tick(OWN);
+
+            expect(cursorsUsed(OWN)).toEqual([undefined, 'own-0']);
+            expect(onEvent.mock.calls.map(([event]) => event.eventId)).toEqual(['own-0', 'own-1']);
+        });
+
+        it('removes every scope when the page is hidden and adds them back, from their cursors, when shown', async () => {
+            const { events, scheduler, tick, nextIteration, setVisible, cursorsUsed } = setup();
+            events.subscribe('mainContainer');
+            events.subscribe('folders', SHARED);
+            await flush();
+            nextIteration([fastForward('own-0')]);
+            await tick(OWN);
+
+            await setVisible(false);
+            expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
+            expect(scheduler.removeScope).toHaveBeenCalledWith(SHARED);
+
+            await tick(OWN);
+            expect(cursorsUsed(OWN)).toEqual([undefined]);
+
+            await setVisible(true);
+            expect(scheduler.addScope.mock.calls.filter(([scope]) => scope === OWN)).toHaveLength(2);
+            expect(scheduler.setForeground.mock.calls.filter(([scope]) => scope === SHARED)).toHaveLength(2);
+
+            await tick(OWN);
+            expect(cursorsUsed(OWN)).toEqual([undefined, 'own-0']);
+        });
+
+        it('does not poll on demand while the page is hidden', async () => {
+            const { events, client, tick, nextIteration, setVisible } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([fastForward('own-0')]);
+            await tick();
+            await setVisible(false);
+
+            await events.pollNow();
+
+            expect(client.iterateEvents).toHaveBeenCalledTimes(1);
         });
     });
 
@@ -552,7 +709,7 @@ describe('ScopeEvents', () => {
         });
 
         it('stops polling another scope the user lost access to until it is subscribed again', async () => {
-            const { events, scheduler, tick, nextIteration } = setup();
+            const { events, scheduler, tick, nextIteration, setVisible } = setup();
             events.subscribe('folders', SHARED);
             await flush();
 
@@ -563,8 +720,8 @@ describe('ScopeEvents', () => {
             expect(scheduler.removeScope).toHaveBeenCalledWith(SHARED);
 
             // Not added back while the same contexts are there.
-            events.subscribe('mainContainer');
-            await flush();
+            await setVisible(false);
+            await setVisible(true);
             expect(scheduler.addScope.mock.calls.filter(([scope]) => scope === SHARED)).toHaveLength(1);
 
             events.unsubscribe('folders', SHARED);
@@ -603,13 +760,15 @@ describe('ScopeEvents', () => {
             expect(scheduler.removeScope).toHaveBeenCalledWith(OWN);
         });
 
-        it('ignores ticks and subscriptions after stop', async () => {
-            const { events, client, scheduler, tick } = setup();
+        it('ignores ticks, subscriptions and visibility changes after stop', async () => {
+            const { events, client, scheduler, tick, setVisible } = setup();
             events.subscribe('folders');
             await flush();
 
             events.stop();
             events.subscribe('trash');
+            await setVisible(false);
+            await setVisible(true);
             await tick();
             await events.pollNow();
             await flush();
