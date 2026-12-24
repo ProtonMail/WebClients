@@ -233,7 +233,6 @@ describe('AdminRoleModal', () => {
             fields: { name: ' Pass Admin ', description: 'Runs Pass', permissions: [] },
             groups: noChanges,
             users: noChanges,
-            catalog,
         });
         expect(createNotification).toHaveBeenCalledWith({ text: 'Role created' });
     });

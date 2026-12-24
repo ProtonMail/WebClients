@@ -4,12 +4,13 @@ import { c } from 'ttag';
 
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { canManageOwnerRole, getUserSourcedRoleIds, isOwnerRole } from '@proton/account/organizationRoles/helpers';
-import { useOrganizationRoles } from '@proton/account/organizationRoles/hooks';
-import { useUserPermissions } from '@proton/account/userPermissions/hooks';
+import { useAssignableRoleIDs, useOrganizationRoles } from '@proton/account/organizationRoles/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { OrganizationRole, RoleAssignment } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { ROLE_SOURCE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import type { RoleRow } from './RoleCheckList';
 import RoleCheckList from './RoleCheckList';
@@ -25,17 +26,30 @@ interface Props {
     banner?: ReactNode;
 }
 
+/** Predefined roles first, then custom roles by name */
+const sortRoles = (roles: OrganizationRole[]) => [
+    ...roles.filter(({ Type }) => Type !== ROLE_TYPE.CUSTOM),
+    ...roles
+        .filter(({ Type }) => Type === ROLE_TYPE.CUSTOM)
+        .sort((a, b) => a.Name.localeCompare(b.Name, undefined, { sensitivity: 'base' })),
+];
+
 const buildRows = ({
     organizationRoles = [],
     assignments = [],
     selectedRoles,
     lockOwnerRow,
+    assignableRoleIDs,
+    showCustomRoles,
     disabled = false,
     isGroupContext,
     restrictAssignments = false,
 }: Pick<Props, 'assignments' | 'selectedRoles' | 'disabled' | 'isGroupContext' | 'restrictAssignments'> & {
     organizationRoles?: OrganizationRole[];
     lockOwnerRow: boolean;
+    /** Not checked when missing */
+    assignableRoleIDs?: Set<string>;
+    showCustomRoles: boolean;
 }): RoleRow[] => {
     const groupByRoleId = new Map(
         assignments
@@ -55,16 +69,26 @@ const buildRows = ({
         }
     }
 
-    const availableRoles = [...roles.values()].filter((role) => !isGroupContext || !isOwnerRole(role));
-    return availableRoles.map(({ OrganizationRoleID, Name, Type, Description }) => {
+    const assignedRoleIds = new Set(assignments.map(({ Role }) => Role.OrganizationRoleID));
+    const isVisible = (role: OrganizationRole) => {
+        // Groups can't hold Organization Admin
+        if (isGroupContext && isOwnerRole(role)) {
+            return false;
+        }
+        // Assigned ones stay visible, so that they can be removed
+        return showCustomRoles || role.Type !== ROLE_TYPE.CUSTOM || assignedRoleIds.has(role.OrganizationRoleID);
+    };
+    const availableRoles = sortRoles([...roles.values()]).filter(isVisible);
+    return availableRoles.map((role) => {
+        const { OrganizationRoleID } = role;
         const hasGroupSource = groupByRoleId.has(OrganizationRoleID);
         const isDirect = directRoleIds.has(OrganizationRoleID);
         const isSelected = selectedRoles.has(OrganizationRoleID);
 
         const isGroupLocked = hasGroupSource && !(isDirect && isSelected);
-        const isOwner = isOwnerRole({ Name, Type });
         // An unsaved removal can be undone without granting a new role.
-        const isRoleLocked = isOwner ? lockOwnerRow : restrictAssignments && !isDirect;
+        const isRoleLocked = isOwnerRole(role) ? lockOwnerRow : restrictAssignments && !isDirect;
+        const isAssignLocked = assignableRoleIDs !== undefined && !assignableRoleIDs.has(OrganizationRoleID);
         const groupName = groupByRoleId.get(OrganizationRoleID) ?? null;
 
         let badge = null;
@@ -72,15 +96,14 @@ const buildRows = ({
         if (isGroupLocked) {
             badge = groupName ? c('user_modal').t`(via ${groupName})` : c('user_modal').t`(via group)`;
             tooltip = c('tooltip').t`Assigned by a group. Remove the user from the group to change this role`;
+        } else if (isAssignLocked && !disabled) {
+            tooltip = c('tooltip').t`You don't have permission to assign this role`;
         }
 
         return {
-            id: OrganizationRoleID,
-            name: Name,
-            type: Type,
-            description: Description,
+            role,
             isChecked: isGroupLocked || isSelected,
-            isDisabled: disabled || isGroupLocked || isRoleLocked,
+            isDisabled: disabled || isGroupLocked || isRoleLocked || isAssignLocked,
             badge,
             tooltip,
         };
@@ -99,6 +122,11 @@ const RolesAndPermissionsTab = ({
 }: Props) => {
     const [organizationRoles, loadingRoles] = useOrganizationRoles();
     const [userPermissions] = useUserPermissions();
+    const [adminRolesUIState] = useAdminRolesUI();
+    // TODO: drop the flag checks with CustomAdminRoles
+    const isCustomAdminRolesEnabled = useFlag('CustomAdminRoles');
+    const checksAssignment = isCustomAdminRolesEnabled && adminRolesUIState === AdminRolesUIState.Enabled;
+    const { assignableRoleIDs, isLoading: loadingAssignableRoles } = useAssignableRoleIDs(checksAssignment);
     const [organizationKey] = useOrganizationKey();
     const lockOwnerRow = !canManageOwnerRole({
         currentUserRoles: userPermissions?.Roles,
@@ -110,7 +138,9 @@ const RolesAndPermissionsTab = ({
         assignments,
         selectedRoles,
         lockOwnerRow,
-        disabled,
+        assignableRoleIDs,
+        showCustomRoles: isCustomAdminRolesEnabled,
+        disabled: disabled || (checksAssignment && !assignableRoleIDs),
         isGroupContext,
         restrictAssignments,
     });
@@ -144,7 +174,7 @@ const RolesAndPermissionsTab = ({
         <div className="flex flex-column gap-4 mt-6">
             <p className="color-weak m-0">{getDescription()}</p>
             {banner && <Banner variant={BannerVariants.INFO}>{banner}</Banner>}
-            {loadingRoles ? (
+            {loadingRoles || loadingAssignableRoles ? (
                 <div className="flex justify-center py-4">
                     <CircleLoader />
                 </div>

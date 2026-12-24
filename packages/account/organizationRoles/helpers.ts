@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type {
     OrganizationRole,
+    OrganizationRoleDetail,
     PermissionCatalogEntry,
     RoleAssignment,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
@@ -27,7 +28,7 @@ export const getGroupSourcedRoleIds = (roles: RoleAssignment[]): Set<string> =>
     getRoleIdsBySource(roles, ROLE_SOURCE.GROUP);
 
 /** The name of a predefined role, or `undefined` for a custom role. */
-const getPredefinedRoleName = (role: RoleIdentity): string | undefined =>
+export const getPredefinedRoleName = (role: RoleIdentity): string | undefined =>
     role.Type === ROLE_TYPE.PREDEFINED ? role.Name : undefined;
 
 export const isOrgKeyRequired = (role: RoleIdentity): boolean =>
@@ -78,6 +79,14 @@ export const isAssignableToCustomRole = (entry: PermissionCatalogEntry | undefin
 
 export const getPermissionsRequireOrgKey = (permissions: string[], catalog: PermissionCatalogEntry[]): boolean =>
     catalog.some((entry) => permissions.includes(entry.Permission) && isSensitivePermission(entry));
+
+/** The roles with a sensitive permission, predefined or custom. */
+export const getOrgKeyRoleIDs = (details: OrganizationRoleDetail[], catalog: PermissionCatalogEntry[]): Set<string> =>
+    new Set(
+        details
+            .filter(({ Permissions }) => getPermissionsRequireOrgKey(Permissions, catalog))
+            .map(({ Role }) => Role.OrganizationRoleID)
+    );
 
 interface RoleActionContext {
     rolePermissions: string[];

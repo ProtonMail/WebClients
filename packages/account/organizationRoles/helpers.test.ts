@@ -1,7 +1,11 @@
 // Renamed: not a React hook
 import { addLocale, useLocale as setLocale } from 'ttag';
 
-import { PERMISSION_FLAGS, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import {
+    type OrganizationRoleDetail,
+    PERMISSION_FLAGS,
+    ROLE_TYPE,
+} from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import {
     canAssignRole,
@@ -11,6 +15,7 @@ import {
     canEditRole,
     getCustomRolePermissions,
     getDuplicateRoleName,
+    getOrgKeyRoleIDs,
     getPermissionsRequireOrgKey,
     getRoleActions,
     getTranslatedRoleName,
@@ -59,6 +64,24 @@ describe('permission catalog', () => {
         expect(getPermissionsRequireOrgKey(['pass.policy.read', 'account.user.delete'], catalog)).toBe(true);
         expect(getPermissionsRequireOrgKey(['pass.policy.read'], catalog)).toBe(false);
         expect(getPermissionsRequireOrgKey(['unknown.permission.read'], catalog)).toBe(false);
+    });
+
+    it('lists the roles with a sensitive permission, predefined or custom', () => {
+        const detail = (OrganizationRoleID: string, Type: ROLE_TYPE, Permissions: string[]) =>
+            ({ Role: { OrganizationRoleID, Type, Name: OrganizationRoleID }, Permissions }) as OrganizationRoleDetail;
+
+        const roleIDs = getOrgKeyRoleIDs(
+            [
+                detail('owner', ROLE_TYPE.PREDEFINED, ['account.user.delete', 'pass.policy.read']),
+                detail('security-admin', ROLE_TYPE.PREDEFINED, ['pass.policy.read']),
+                detail('helpdesk', ROLE_TYPE.CUSTOM, ['account.user.delete']),
+                detail('viewer', ROLE_TYPE.CUSTOM, []),
+            ],
+            catalog
+        );
+
+        expect([...roleIDs]).toEqual(['owner', 'helpdesk']);
+        expect(getOrgKeyRoleIDs([detail('helpdesk', ROLE_TYPE.CUSTOM, ['account.user.delete'])], []).size).toBe(0);
     });
 });
 

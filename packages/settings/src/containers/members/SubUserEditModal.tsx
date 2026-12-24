@@ -16,8 +16,8 @@ import {
     getRolesTabBanner,
 } from '@proton/account/organizationKey/actions';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
-import { isOrgKeyRequired, isOwnerRole } from '@proton/account/organizationRoles/helpers';
-import { useOrganizationRoles } from '@proton/account/organizationRoles/hooks';
+import { isOwnerRole } from '@proton/account/organizationRoles/helpers';
+import { useOrganizationRoles, useRolesRequireOrgKey } from '@proton/account/organizationRoles/hooks';
 import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
@@ -204,9 +204,9 @@ const SubUserEditModal = ({
     const hasVPN = Boolean(organization?.MaxVPN);
     const unprivatization = getMemberUnprivatizationMode(member);
     const isPendingMagicLinkInvite = unprivatization.mode === MemberUnprivatizationMode.MagicLinkInvite;
-    const selectedRolesRequireOrgKey =
-        organizationRoles?.some((role) => selectedRoles.has(role.OrganizationRoleID) && isOrgKeyRequired(role)) ??
-        false;
+    const selectedRolesRequireOrgKey = useRolesRequireOrgKey(
+        organizationRoles?.filter((role) => selectedRoles.has(role.OrganizationRoleID)) ?? []
+    );
     const requiresSignInForAdmin =
         passwordlessMode &&
         Boolean(member.SSO) &&

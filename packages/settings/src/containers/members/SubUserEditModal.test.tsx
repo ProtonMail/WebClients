@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { editMember } from '@proton/account/members/editMember';
+import type * as RoleHelpers from '@proton/account/organizationRoles/helpers';
 import { AdminRolesUIState } from '@proton/account/userPermissions/hooks';
 import { MEMBER_PRIVATE, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import type { EnhancedMember, MemberUnprivatization } from '@proton/shared/lib/interfaces/Member';
@@ -71,9 +72,14 @@ const mockUserAdminRole: OrganizationRole = {
     Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.USER_ADMIN,
 };
-vi.mock('@proton/account/organizationRoles/hooks', () => ({
-    useOrganizationRoles: () => [[mockOwnerRole, mockUserAdminRole], false],
-}));
+vi.mock('@proton/account/organizationRoles/hooks', async () => {
+    const { isOrgKeyRequired } = await vi.importActual<typeof RoleHelpers>('@proton/account/organizationRoles/helpers');
+    return {
+        useOrganizationRoles: () => [[mockOwnerRole, mockUserAdminRole], false],
+        useRolesRequireOrgKey: (roles: OrganizationRole[]) => roles.some(isOrgKeyRequired),
+        useAssignableRoleIDs: () => ({ assignableRoleIDs: undefined, isLoading: false }),
+    };
+});
 
 const defaultOrganization = { MaxVPN: 0, MaxAI: 0, MaxLumo: 0 } as Organization;
 let mockOrganization = defaultOrganization;

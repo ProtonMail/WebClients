@@ -22,16 +22,18 @@ import {
 } from '../members/actions';
 import type { OrganizationKeyState } from '../organizationKey';
 import type { OrganizationRolesState } from '../organizationRoles';
-import {
-    getPermissionsRequireOrgKey,
-    getUserSourcedRoleIds,
-    isOrgKeyRequired,
-    isRoleNameTaken,
-} from '../organizationRoles/helpers';
+import type { OrgKeyRolesState } from '../organizationRoles/actions';
+import { getPermissionsRequireOrgKey, getUserSourcedRoleIds, isRoleNameTaken } from '../organizationRoles/helpers';
+import { permissionCatalogThunk } from '../permissionCatalog';
 import { type CustomRoleFields, createCustomOrganizationRole, updateCustomOrganizationRole } from './actions';
 import { type OrganizationRoleDetailsState, organizationRoleDetailsThunk } from './index';
 
-type RoleGroupsState = GroupMembersState & MembersState & KtState & OrganizationKeyState & OrganizationRolesState;
+type RoleGroupsState = GroupMembersState &
+    MembersState &
+    KtState &
+    OrganizationKeyState &
+    OrganizationRolesState &
+    OrgKeyRolesState;
 
 type RoleGroupsDispatch = ThunkDispatch<RoleGroupsState, ProtonThunkArguments, UnknownAction>;
 
@@ -119,11 +121,11 @@ export const changeGroupsRole = ({
     };
 };
 
-type RoleUsersState = MembersState & KtState & OrganizationKeyState & OrganizationRolesState;
+type RoleUsersState = MembersState & KtState & OrganizationKeyState & OrganizationRolesState & OrgKeyRolesState;
 
 /**
- * Assigns or unassigns the role on one member, as the Edit user modal does: assigning Organization Admin, or another
- * predefined role that needs the organization key, also promotes the member in the same request.
+ * Assigns or unassigns the role on one member, as the Edit user modal does: assigning a role that needs the
+ * organization key also gives the member the key.
  */
 const changeMemberRole = async (
     dispatch: ThunkDispatch<RoleUsersState, ProtonThunkArguments, UnknownAction>,
@@ -145,8 +147,7 @@ const changeMemberRole = async (
 };
 
 /**
- * Assigns or unassigns the role on members, one at a time. Returns the members that failed, without throwing. Members
- * of a custom role don't get the organization key here: see `provideOrgKeyToRoleHolders`.
+ * Assigns or unassigns the role on members, one at a time. Returns the members that failed, without throwing.
  */
 export const changeUsersRole = ({
     roleID,
@@ -232,7 +233,7 @@ export type SaveRoleResult =
 /**
  * Creates or updates a role and who holds it. The order never grants more than asked, even when a step fails and the
  * next ones don't run: the removed groups and users lose the role, then the role changes, then the added groups and
- * users get it, then everyone who now needs the organization key gets it.
+ * users get it, then those who still lack the organization key get it.
  */
 export const saveOrganizationRole = ({
     current,
@@ -240,7 +241,6 @@ export const saveOrganizationRole = ({
     fields,
     groups,
     users,
-    catalog,
 }: {
     /** The role as it is now, or none to create it */
     current: OrganizationRoleDetail | undefined;
@@ -249,7 +249,6 @@ export const saveOrganizationRole = ({
     fields: CustomRoleFields;
     groups: RoleHolderChanges;
     users: RoleHolderChanges;
-    catalog: PermissionCatalogEntry[];
 }): ThunkAction<
     Promise<SaveRoleResult>,
     OrganizationRoleDetailsState & RoleGroupsState & RoleUsersState,
@@ -266,16 +265,18 @@ export const saveOrganizationRole = ({
             }
         };
 
-        if (isRoleChanged) {
-            try {
+        let catalog: PermissionCatalogEntry[];
+        try {
+            catalog = await dispatch(permissionCatalogThunk());
+            if (isRoleChanged) {
                 // A fresh list, so a name taken since the edit started is found before anything changes
                 const roleDetails = await dispatch(organizationRoleDetailsThunk({ cache: CacheType.None }));
                 if (isRoleNameTaken({ name: fields.name, roles: roleDetails.map(({ Role }) => Role), roleID })) {
                     return { status: 'nameTaken', removed: false };
                 }
-            } catch (error) {
-                return { status: 'failed', removed: false, error };
             }
+        } catch (error) {
+            return { status: 'failed', removed: false, error };
         }
 
         const failedIDs: string[] = [];
@@ -318,21 +319,18 @@ export const saveOrganizationRole = ({
         await collect(dispatch(changeGroupsRole({ ...addition, groupIDs: groups.add })));
         await collect(dispatch(changeUsersRole({ ...addition, memberIDs: users.add })));
 
-        const requiresOrgKey = ({ Role, Permissions }: OrganizationRoleDetail) =>
-            catalog.length ? getPermissionsRequireOrgKey(Permissions, catalog) : isOrgKeyRequired(Role);
+        const requiresOrgKey = ({ Permissions }: OrganizationRoleDetail) =>
+            getPermissionsRequireOrgKey(Permissions, catalog);
         if (requiresOrgKey(detail)) {
             // Those who keep the role lack the key only when the role didn't need it before
             const startsRequiringOrgKey = current && !requiresOrgKey(current);
-            const getIDsNeedingKey = ({ add, keep }: RoleHolderChanges) => [
-                ...add.filter((id) => !failedIDs.includes(id)),
-                ...(startsRequiringOrgKey ? keep : []),
-            ];
+            const addedGroupIDs = groups.add.filter((id) => !failedIDs.includes(id));
             await collect(
                 dispatch(
                     provideOrgKeyToRoleHolders({
-                        groupIDs: getIDsNeedingKey(groups),
-                        // Members got Organization Admin, or another predefined role needing the key, with their promotion
-                        memberIDs: isOrgKeyRequired(role) ? [] : getIDsNeedingKey(users),
+                        groupIDs: startsRequiringOrgKey ? [...addedGroupIDs, ...groups.keep] : addedGroupIDs,
+                        // The added users got the key with the role
+                        memberIDs: startsRequiringOrgKey ? users.keep : [],
                         api,
                     })
                 )

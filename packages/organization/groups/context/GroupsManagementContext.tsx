@@ -18,7 +18,8 @@ import { invalidateMembersRoles } from '@proton/account/members';
 import { provideOrgKeyAccessToGroupMembers as provideOrgKeyAccessToGroupMembersThunk } from '@proton/account/members/actions';
 import { useMembers } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { isOrgKeyRequired, isOwnerRole } from '@proton/account/organizationRoles/helpers';
+import { getRolesRequireOrgKey } from '@proton/account/organizationRoles/actions';
+import { isOwnerRole } from '@proton/account/organizationRoles/helpers';
 import { useGetOrganizationRoles } from '@proton/account/organizationRoles/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
@@ -273,10 +274,11 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
             return;
         }
 
-        const addedRoleIds = [...desiredRoleIds].filter((id) => !currentRoleIds.has(id));
-        const addedRolesRequireOrgKey = organizationRoles.some(
-            (role) => addedRoleIds.includes(role.OrganizationRoleID) && isOrgKeyRequired(role)
+        const addedRoles = organizationRoles.filter(
+            ({ OrganizationRoleID }) =>
+                desiredRoleIds.has(OrganizationRoleID) && !currentRoleIds.has(OrganizationRoleID)
         );
+        const addedRolesRequireOrgKey = await dispatch(getRolesRequireOrgKey(addedRoles));
 
         await dispatch(updateGroupRoles({ group, currentRoleIds, desiredRoleIds, api }));
 

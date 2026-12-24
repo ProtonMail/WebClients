@@ -30,7 +30,8 @@ import type { AddressesState } from '../addresses';
 import { addressesThunk } from '../addresses';
 import { bootstrapEvent } from '../bootstrap/action';
 import { serverEvent } from '../eventLoop';
-import { getGroupSourcedRoleIds, getUserSourcedRoleIds, isOrgKeyRequired } from '../organizationRoles/helpers';
+import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
+import { getGroupSourcedRoleIds, getUserSourcedRoleIds } from '../organizationRoles/helpers';
 import type { UserState } from '../user';
 import { type UserPermissionsState, userPermissionsThunk } from '../userPermissions';
 import { getMember } from './getMember';
@@ -621,7 +622,12 @@ export const updateMemberRoleByIds = ({
     currentRoleIds: Set<string>;
     desiredRoleIds: Set<string>;
     api: Api;
-}): ThunkAction<Promise<RoleAssignmentsResult>, MembersState, ProtonThunkArguments, UnknownAction> => {
+}): ThunkAction<
+    Promise<RoleAssignmentsResult>,
+    MembersState & OrgKeyRolesState,
+    ProtonThunkArguments,
+    UnknownAction
+> => {
     return async (dispatch) => {
         const add = [...desiredRoleIds].filter((id) => !currentRoleIds.has(id));
         const remove = [...currentRoleIds].filter((id) => !desiredRoleIds.has(id));
@@ -641,7 +647,10 @@ export const updateMemberRoleByIds = ({
             })
         );
 
-        const desiredRolesRequireOrgKey = RoleAssignments.some(({ Role }) => isOrgKeyRequired(Role));
+        // The roles are saved: if unsure, refresh anyway
+        const desiredRolesRequireOrgKey = await dispatch(
+            getRolesRequireOrgKey(RoleAssignments.map(({ Role }) => Role))
+        ).catch(() => false);
         if (remove.length > 0 && !desiredRolesRequireOrgKey) {
             // The API demotes the member when its last org key role is removed
             // Refresh the roles already before next event loop, but fail gracefully
@@ -664,7 +673,12 @@ export const updateMemberRoles = ({
     currentRoles: RoleAssignment[];
     desiredRoleIds: Set<string>;
     api: Api;
-}): ThunkAction<Promise<RoleAssignmentsResult>, MembersState, ProtonThunkArguments, UnknownAction> => {
+}): ThunkAction<
+    Promise<RoleAssignmentsResult>,
+    MembersState & OrgKeyRolesState,
+    ProtonThunkArguments,
+    UnknownAction
+> => {
     return async (dispatch) => {
         const currentRoleIds = getUserSourcedRoleIds(currentRoles);
         const groupSourcedRoleIds = getGroupSourcedRoleIds(currentRoles);

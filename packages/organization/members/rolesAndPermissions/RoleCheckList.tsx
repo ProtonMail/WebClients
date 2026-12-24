@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
-import { getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
+import { getPredefinedRoleName, getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import Info from '@proton/components/components/link/Info';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import { PREDEFINED_ROLE_NAME, type ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { type OrganizationRole, PREDEFINED_ROLE_NAME } from '@proton/shared/lib/interfaces/OrganizationRole';
 import clsx from '@proton/utils/clsx';
 
 const ROLE_KNOWLEDGE_BASE_LINKS: Record<string, string> = {
@@ -14,7 +14,13 @@ const ROLE_KNOWLEDGE_BASE_LINKS: Record<string, string> = {
     [PREDEFINED_ROLE_NAME.SECURITY_ADMIN]: '/admin-roles#security-admin',
 };
 
-const getFallbackDescription = (roleName: string, isGroupContext: boolean): string | null => {
+const getKnowledgeBaseLink = (role: OrganizationRole): string | undefined => {
+    const roleName = getPredefinedRoleName(role);
+    return roleName ? ROLE_KNOWLEDGE_BASE_LINKS[roleName] : undefined;
+};
+
+const getFallbackDescription = (role: OrganizationRole, isGroupContext: boolean): string | null => {
+    const roleName = getPredefinedRoleName(role);
     if (isGroupContext) {
         switch (roleName) {
             case PREDEFINED_ROLE_NAME.USER_ADMIN:
@@ -38,10 +44,7 @@ const getFallbackDescription = (roleName: string, isGroupContext: boolean): stri
 };
 
 export interface RoleRow {
-    id: string;
-    name: string;
-    type: ROLE_TYPE;
-    description: string | null;
+    role: OrganizationRole;
     isChecked: boolean;
     isDisabled: boolean;
     badge: string | null;
@@ -57,8 +60,9 @@ interface Props {
 const RoleCheckList = ({ rows, onToggle, isGroupContext = false }: Props) => {
     return (
         <div className="flex flex-column gap-3">
-            {rows.map(({ id, name, type, description, isChecked, isDisabled, badge, tooltip }) => {
-                const resolvedDescription = description || getFallbackDescription(name, isGroupContext);
+            {rows.map(({ role, isChecked, isDisabled, badge, tooltip }) => {
+                const id = role.OrganizationRoleID;
+                const knowledgeBaseLink = getKnowledgeBaseLink(role);
                 return (
                     <div key={id} className="flex flex-nowrap items-start gap-2 py-2">
                         <Checkbox
@@ -70,16 +74,16 @@ const RoleCheckList = ({ rows, onToggle, isGroupContext = false }: Props) => {
                         />
                         <div className={clsx('flex-1', isDisabled && 'color-disabled')}>
                             <label htmlFor={`role-${id}`} className={clsx(!isDisabled && 'cursor-pointer')}>
-                                {getTranslatedRoleName({ Name: name, Type: type })}
+                                {getTranslatedRoleName(role)}
                                 {badge && <span className="ml-1">{badge}</span>}
                             </label>
                             {tooltip && <Info buttonClass="align-text-bottom ml-1" title={tooltip} />}
                             <div className={clsx('text-sm', !isDisabled && 'color-weak')}>
-                                {resolvedDescription}
-                                {ROLE_KNOWLEDGE_BASE_LINKS[name] && (
+                                {role.Description || getFallbackDescription(role, isGroupContext)}
+                                {knowledgeBaseLink && (
                                     <>
                                         <br />
-                                        <Href href={getKnowledgeBaseUrl(ROLE_KNOWLEDGE_BASE_LINKS[name])}>
+                                        <Href href={getKnowledgeBaseUrl(knowledgeBaseLink)}>
                                             {c('Link').t`Details`}
                                         </Href>
                                     </>

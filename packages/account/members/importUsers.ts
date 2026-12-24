@@ -16,6 +16,7 @@ import type { KtState } from '../kt';
 import { type OrganizationState, organizationThunk } from '../organization';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import type { OrganizationRolesState } from '../organizationRoles';
+import type { OrgKeyRolesState } from '../organizationRoles/actions';
 import { createMember } from './createMember';
 import InvalidAddressesError from './errors/InvalidAddressesError';
 import UnavailableAddressesError from './errors/UnavailableAddressesError';
@@ -83,7 +84,13 @@ export const importUsers = ({
     onImportProgress: (progress: number) => void;
 }): ThunkAction<
     Promise<ImportUsersResult>,
-    KtState & MembersState & OrganizationState & OrganizationKeyState & AddressesState & OrganizationRolesState,
+    KtState &
+        MembersState &
+        OrganizationState &
+        OrganizationKeyState &
+        AddressesState &
+        OrganizationRolesState &
+        OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {

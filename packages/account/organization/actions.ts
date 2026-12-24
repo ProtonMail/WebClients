@@ -20,6 +20,7 @@ import {
     getKeyRotationPayload,
 } from '../organizationKey/actions';
 import type { OrganizationRolesState } from '../organizationRoles';
+import type { OrgKeyRolesState } from '../organizationRoles/actions';
 import { type SubscriptionState, subscriptionThunk } from '../subscription';
 import { userThunk } from '../user';
 
@@ -39,7 +40,7 @@ export const setSelfQuota = (
     quota: number
 ): ThunkAction<
     Promise<void>,
-    OrganizationState & MemberState & RotateOrganizationKeysState & OrganizationRolesState,
+    OrganizationState & MemberState & RotateOrganizationKeysState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {

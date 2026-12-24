@@ -74,4 +74,5 @@ const slice = createSlice({
 
 export const organizationRoleDetailsReducer = { [name]: slice.reducer };
 export const organizationRoleDetailsThunk = modelThunk.thunk;
+export const roleDetailsLoaded = modelThunk.fulfilled;
 export const { roleDetailCreated, roleDetailUpdated, roleDetailDeleted } = slice.actions;

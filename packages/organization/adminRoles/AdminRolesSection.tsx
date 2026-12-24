@@ -101,7 +101,7 @@ const AssignedTo = ({
 const AdminRolesSection = () => {
     const [roleDetails, loading] = useOrganizationRoleDetails();
     const [catalog] = usePermissionCatalog();
-    // An empty catalog (still loading, or an environment without it) means the total is unknown
+    // The total is unknown while the catalog is loading
     const total = catalog?.length ? getPermissionTotal(catalog) : undefined;
     const allRoles = roleDetails ?? [];
     const { page, list, onNext, onPrevious, onSelect } = usePagination(allRoles, 1, PAGE_SIZE);

@@ -2,7 +2,8 @@ import { c, msgid } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { getIsScimGroup, getIsScimGroupPendingKeys } from '@proton/account/groups/groupFlags';
-import { getTranslatedRoleName, isOrgKeyRequired } from '@proton/account/organizationRoles/helpers';
+import { getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
+import { useRolesRequireOrgKey } from '@proton/account/organizationRoles/hooks';
 import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/selectors';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -91,7 +92,7 @@ const ViewGroup = () => {
 
     const groupRoles = groupRolesMap[group.ID] ?? [];
     const roleNames = groupRoles.map((assignment) => getTranslatedRoleName(assignment.Role)).join(', ');
-    const groupHasOrgKeyRole = groupRoles.some(({ Role }) => isOrgKeyRequired(Role));
+    const groupHasOrgKeyRole = useRolesRequireOrgKey(groupRoles.map(({ Role }) => Role));
 
     const isScimGroup = getIsScimGroup(group);
     const isScimGroupPendingKeys = getIsScimGroupPendingKeys(group);
@@ -253,6 +254,7 @@ const ViewGroup = () => {
                             addressToMemberMap={addressToMemberMap}
                             loading={loadingGroupMembers || addingMembers}
                             group={group}
+                            groupHasOrgKeyRole={groupHasOrgKeyRole}
                             canChangeVisibility={showMailFeatures}
                             showMailFeatures={showMailFeatures}
                         />

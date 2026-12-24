@@ -19,6 +19,7 @@ import { type MembersState, getMemberRolesBatch, invalidateMembersRoles } from '
 import { unprivatizeMembersManual } from '../members/unprivatizeMembers';
 import type { OrganizationKeyState } from '../organizationKey';
 import type { OrganizationRolesState } from '../organizationRoles';
+import type { OrgKeyRolesState } from '../organizationRoles/actions';
 import { ItemStatus, OrgKeyDemotionApproval, Phase } from './index';
 
 type RequiredState = GroupsState &
@@ -26,6 +27,7 @@ type RequiredState = GroupsState &
     MembersState &
     OrganizationKeyState &
     OrganizationRolesState &
+    OrgKeyRolesState &
     KtState;
 
 type ScimDispatch = ThunkDispatch<RequiredState, ProtonThunkArguments, UnknownAction>;

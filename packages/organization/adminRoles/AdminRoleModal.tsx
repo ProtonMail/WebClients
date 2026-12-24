@@ -212,7 +212,6 @@ const AdminRoleModal = ({ detail, canEdit, canAssign, initialTab = AdminRoleModa
                 fields: { name: model.name, description: model.description, permissions: model.permissions },
                 groups,
                 users,
-                catalog,
             })
         );
 
