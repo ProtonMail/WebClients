@@ -51,6 +51,11 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Dodaj ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Dodaj ${ count } datoteku",
+        "Dodaj ${ count } datoteke",
+        "Dodaj ${ count } datoteka"
+      ],
       "Add ${ name }": [
         "Dodaj ${ name }"
       ],
@@ -204,6 +209,9 @@
       "Clear": [
         "Očisti"
       ],
+      "Clear all": [
+        "Očisti sve"
+      ],
       "Clear browser data": [
         "Očisti podatke preglednika"
       ],
@@ -290,6 +298,9 @@
       ],
       "Copy email to clipboard": [
         "Kopiraj adresu e-pošte u međuspremnik"
+      ],
+      "Copy here": [
+        "Kopiraj ovdje"
       ],
       "Copy invite link": [
         "Kopiraj poveznicu za poziv"
@@ -517,6 +528,9 @@
       "Forgot password?": [
         "Zaboravili ste lozinku?"
       ],
+      "Forward": [
+        "Naprijed"
+      ],
       "Forward as attachment": [
         "Proslijedi kao privitak"
       ],
@@ -601,6 +615,9 @@
       "Hide more benefits": [
         "Sakrij više pogodnosti"
       ],
+      "Hide selected files": [
+        "Sakrij odabrane datoteke"
+      ],
       "Image could not be loaded with tracker protection.": [
         "Slika se nije mogla učitati uz zaštitu od praćenja."
       ],
@@ -645,6 +662,9 @@
       ],
       "Keep my subscription": [
         "Zadrži pretplatu"
+      ],
+      "Keep uploading": [
+        "Nastavi učitavanje"
       ],
       "Later": [
         "Kasnije"
@@ -741,6 +761,9 @@
       ],
       "Move": [
         "Premjesti"
+      ],
+      "Move here": [
+        "Premjesti ovdje"
       ],
       "Move to folder": [
         "Premjesti u mapu"
@@ -889,6 +912,9 @@
       "Remove": [
         "Ukloni"
       ],
+      "Remove ${ file.name }": [
+        "Ukloni ${ file.name }"
+      ],
       "Remove access": [
         "Ukloni pristup"
       ],
@@ -996,6 +1022,9 @@
       ],
       "Save changes": [
         "Spremi promjene"
+      ],
+      "Save here": [
+        "Spremi ovdje"
       ],
       "Save photo to your gallery": [
         "Spremi fotografiju u svoju galeriju"
@@ -1150,6 +1179,9 @@
       "Skip verification": [
         "Preskoči provjeru"
       ],
+      "Sort by ${ sortLabel }": [
+        "Razvrstaj prema: ${ sortLabel }"
+      ],
       "Special Offer": [
         "Posebna ponuda"
       ],
@@ -1173,6 +1205,9 @@
       ],
       "Stop transfers": [
         "Zaustavi prijenose"
+      ],
+      "Stop uploading": [
+        "Zaustavi učitavanje"
       ],
       "Submit": [
         "Pošalji"
@@ -1263,6 +1298,9 @@
       ],
       "Upgrade now": [
         "Nadogradi sada"
+      ],
+      "Upload": [
+        "Učitaj"
       ],
       "Upload and share files": [
         "Učitaj i podijeli datoteke"
@@ -1952,11 +1990,11 @@
       "Limited favorites": [
         "Ograničen broj omiljenih stavki"
       ],
+      "More daily chats": [
+        "Više razgovora dnevno"
+      ],
       "Strict no-logs policy": [
         "Stroga politika bez zapisivanja"
-      ],
-      "Unlimited daily chats": [
-        "Neograničen broj razgovora dnevno"
       ],
       "Unlimited favorites for quick access": [
         "Neograničen broj omiljenih stavki za brzi pristup"
@@ -1986,6 +2024,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Brzi razgovori i napredne značajke umjetne inteligencije."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
@@ -3263,6 +3304,18 @@
         "Preuzmi za Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } mapa",
+        "${ count } mape",
+        "${ count } mapa"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } stavka",
+        "${ itemCount } stavke",
+        "${ itemCount } stavki"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Otvori u ${ DRIVE_SHORT_APP_NAME }"
@@ -3425,6 +3478,12 @@
         "Nije uspjelo premještanje ${ failureItems.length } stavke",
         "Nije uspjelo premještanje ${ failureItems.length } stavki"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Datoteka ${ name } prazna je pa nije učitana"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Datoteka ${ name } učitana je, ali je nije bilo moguće dodati na popis"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Vaše je korisničko ime ${ user.Name }. Da biste stvorili adresu ${ emailAddress }, otvorite Postavke > Identitet i adrese > Kratka domena (pm.me)"
       ],
@@ -3545,6 +3604,9 @@
       "Could not unlock this item": [
         "Ovu stavku nije moguće otključati"
       ],
+      "Couldn't load this folder.": [
+        "Ovu mapu nije moguće učitati."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Datoteku nije moguće pročitati s Vašeg uređaja. Možda je premještena, izbrisana ili joj preglednik više ne može pristupiti. Ponovno je ispustite ili je učitajte gumbom Učitaj."
       ],
@@ -3618,6 +3680,9 @@
       "External invitations are temporarily disabled.": [
         "Vanjske pozivnice privremeno su onemogućene."
       ],
+      "Failed to add the files. Try again.": [
+        "Dodavanje datoteka nije uspjelo. Pokušajte ponovno."
+      ],
       "Failed to change permissions settings": [
         "Promjena postavki dozvola nije uspjela"
       ],
@@ -3666,6 +3731,9 @@
       "Failed to get inviter keys": [
         "Dohvaćanje ključeva osobe koja je poslala pozivnicu nije uspjelo"
       ],
+      "Failed to load files": [
+        "Učitavanje datoteka nije uspjelo"
+      ],
       "Failed to load signature details, please try again later": [
         "Učitavanje pojedinosti o potpisu nije uspjelo, pokušajte ponovno kasnije"
       ],
@@ -3681,6 +3749,9 @@
       "Failed to load the STL preview": [
         "Učitavanje STL pregleda nije uspjelo"
       ],
+      "Failed to open folder": [
+        "Otvaranje mape nije uspjelo"
+      ],
       "Failed to open to contact": [
         "Neuspješno otvaranje kontakta"
       ],
@@ -3695,6 +3766,12 @@
       ],
       "Failed to update public share node": [
         "Ažuriranje čvora javnog dijeljenja nije uspjelo"
+      ],
+      "Failed to upload ${ name }": [
+        "Učitavanje datoteke ${ name } nije uspjelo"
+      ],
+      "Failed to upload files": [
+        "Učitavanje datoteka nije uspjelo"
       ],
       "Failed to verify invitation": [
         "Provjera pozivnice nije uspjela"
@@ -5388,6 +5465,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skriva Vaš promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet\nuz neograničen broj **pseudonima za skrivanje adrese e-pošte (hide-my-email)** i **upozorenja s mračnog weba** u slučaju curenja Vaših podataka."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } član)",
         "(${ memberCount } člana)",
@@ -5618,6 +5698,9 @@
       "Can't move a folder into itself": [
         "Nije moguće premjestiti mapu u samu sebe"
       ],
+      "Can't move to another location": [
+        "Premještanje na drugu lokaciju nije moguće"
+      ],
       "Can't read this file": [
         "Ovu datoteku nije moguće pročitati"
       ],
@@ -5638,6 +5721,9 @@
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Provjera kontakta ${ progress } od ${ max }..."
+      ],
+      "Checking if you can upload into this folder": [
+        "Provjerava se možete li učitavati datoteke u ovu mapu"
       ],
       "Choose a plan that works best for you.": [
         "Odaberite plan koji Vam najviše odgovara."
@@ -5683,6 +5769,9 @@
       ],
       "Copy your referral link": [
         "Kopiraj svoju poveznicu preporuke"
+      ],
+      "Could not check folder permissions": [
+        "Nije moguće provjeriti dozvole za mapu"
       ],
       "Could not scan file for malware": [
         "Nije bilo moguće provjeriti sadrži li datoteka zlonamjeran softver"
@@ -5905,6 +5994,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Samo datoteke (bez fotografija, ${ DOCS_APP_NAME } ili ${ SHEETS_APP_NAME }) – ukupno do 100 GB, 100 000 datoteka i 50 GB po datoteci"
       ],
+      "Files still uploading will be cancelled.": [
+        "Prekinut će se sva učitavanja datoteka koja su još u tijeku."
+      ],
       "Find your files": [
         "Pronađite svoje datoteke"
       ],
@@ -5952,6 +6044,9 @@
       ],
       "here": [
         "ovdje"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
       ],
       "High Priority": [
         "Visoki prioritet"
@@ -6269,11 +6364,17 @@
       "No email address": [
         "Nema adresa e-pošte"
       ],
+      "No folders here": [
+        "Ovdje nema mapa"
+      ],
       "No group found": [
         "Nije pronađena nijedna grupa"
       ],
       "No issue found": [
         "Nema pronađenih problema"
+      ],
+      "No other folders here": [
+        "Ovdje nema drugih mapa"
       ],
       "No payment is required at this time.": [
         "Trenutno nije potrebno plaćanje."
@@ -6304,6 +6405,9 @@
       ],
       "Not in My files": [
         "Nije u prikazu Moje datoteke"
+      ],
+      "Not supported": [
+        "Nije podržano"
       ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Napomena: podaci i dalje mogu biti lokalno dostupni na uređajima na kojima ste instalirali ${ DRIVE_APP_NAME }."
@@ -6337,6 +6441,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Vlasnik je jedan ili više Vaših pouzdanih ključeva označio kao „ugrožene”. Preporučujemo da uklonite povjerenje za ove ključeve."
+      ],
+      "Open a folder first": [
+        "Najprije otvorite mapu"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Za učitavanje otvorite mapu na ovom uređaju"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorite mapu u koju želite učitati datoteke"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otvorite vodič za preporučene radnje i korisne poveznice."
@@ -6633,6 +6746,11 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Odaberite zadani format e-pošte koji želite da se koristi prilikom slanja e-pošte na ovu adresu e-pošte."
       ],
+      "Select up to ${ maxItems } file": [
+        "Odaberite najviše ${ maxItems } datoteku",
+        "Odaberite najviše ${ maxItems } datoteke",
+        "Odaberite najviše ${ maxItems } datoteka"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Odaberite koje kalendare želite uvesti. Novi kalendar bit će stvoren za svaki uvezeni kalendar, ovisno o broju kalendara dostupnih u Vašoj pretplati."
       ],
@@ -6817,6 +6935,9 @@
       "This folder is empty": [
         "Ova mapa je prazna"
       ],
+      "This folder is view only": [
+        "Ovu mapu možete samo pregledavati"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Ovo je naziv ili nadimak organizacije koji će vidjeti Vaši korisnici. Možete ga promijeniti u bilo kojem trenutku."
       ],
@@ -6978,6 +7099,14 @@
       "Unsupported file type for Photos": [
         "Nepodržana vrsta datoteke za Fotografije"
       ],
+      "Up to ${ maxItems }": [
+        "Do ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviše ${ maxItems } datoteka",
+        "Najviše ${ maxItems } datoteke",
+        "Najviše ${ maxItems } datoteka"
+      ],
       "Update required": [
         "Potrebno je ažuriranje"
       ],
@@ -7011,6 +7140,9 @@
       "Uploading": [
         "Učitavanje"
       ],
+      "Uploading ${ progress }%": [
+        "Učitavanje ${ progress } %"
+      ],
       "Uppercase and lowercase letters": [
         "Velika i mala slova"
       ],
@@ -7037,6 +7169,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Broj verzije uspješno je kopiran u međuspremnik"
+      ],
+      "View only": [
+        "Samo pregledavanje"
       ],
       "View request": [
         "Prikaži zahtjev"
@@ -7233,6 +7368,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Možete uključiti obavijesti da biste dobili upozorenja kada u tu mapu stignu nove poruke e-pošte."
+      ],
+      "You can't upload into this folder": [
+        "U ovu mapu ne možete učitavati datoteke"
       ],
       "You cannot undo this action.": [
         "Ne možete poništiti ovu radnju."
@@ -7656,6 +7794,9 @@
       "Billing cycle": [
         "Ciklus naplate"
       ],
+      "Breadcrumb": [
+        "Navigacijski put"
+      ],
       "Browser": [
         "Preglednik"
       ],
@@ -7892,6 +8033,9 @@
       "Folder": [
         "Mapa"
       ],
+      "Folder ${ row.name }": [
+        "Mapa ${ row.name }"
+      ],
       "Folder location": [
         "Lokacija mape"
       ],
@@ -8012,6 +8156,9 @@
       "My Albums": [
         "Moji albumi"
       ],
+      "My files": [
+        "Moje datoteke"
+      ],
       "Name": [
         "Naziv"
       ],
@@ -8039,6 +8186,9 @@
       "Notification": [
         "Obavijest"
       ],
+      "Open ${ row.name }": [
+        "Otvori „${ row.name }”"
+      ],
       "Operating system": [
         "Operativni sustav"
       ],
@@ -8047,6 +8197,9 @@
       ],
       "Optional": [
         "Neobavezno"
+      ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
       ],
       "Other": [
         "Ostalo"
@@ -8759,6 +8912,9 @@
         "Uključena ${ seats } licenca",
         "Uključene ${ seats } licence",
         "Uključeno ${ seats } licenci"
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
@@ -11135,6 +11291,9 @@
       "Name or email address": [
         "Naziv ili adresa e-pošte"
       ],
+      "New folder": [
+        "Nova mapa"
+      ],
       "New name": [
         "Novi naziv"
       ],
@@ -12741,6 +12900,9 @@
       "Add credit/debit card": [
         "Dodaj kreditnu/debitnu karticu"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Dodajte datoteke iz aplikacije ${ DRIVE_APP_NAME }"
+      ],
       "Add to ${ groupCount } group": [
         "Dodaj u ${ groupCount } grupu",
         "Dodaj u ${ groupCount } grupe",
@@ -12888,6 +13050,11 @@
       ],
       "Continue with partial import?": [
         "Nastaviti s djelomičnim uvozom?"
+      ],
+      "Copy ${ count } item": [
+        "Kopiraj ${ count } stavku",
+        "Kopiraj ${ count } stavke",
+        "Kopiraj ${ count } stavki"
       ],
       "Coupon": [
         "Kupon"
@@ -13244,6 +13411,11 @@
       "More storage needed to finish your import": [
         "Za dovršetak uvoza treba više prostora za pohranu"
       ],
+      "Move ${ count } item": [
+        "Premjesti ${ count } stavku",
+        "Premjesti ${ count } stavke",
+        "Premjesti ${ count } stavki"
+      ],
       "My files": [
         "Moje datoteke"
       ],
@@ -13441,6 +13613,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Spremite za kasnije u aplikaciji ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Spremi u mapu"
+      ],
       "Search": [
         "Pretraga"
       ],
@@ -13552,6 +13727,9 @@
       "Stop transfers?": [
         "Zaustaviti prijenose?"
       ],
+      "Stop uploading?": [
+        "Zaustaviti učitavanje?"
+      ],
       "Subscribe to ${ planTitle }": [
         "Pretplatite se na paket ${ planTitle }"
       ],
@@ -13561,8 +13739,14 @@
       "Summary": [
         "Sažetak"
       ],
+      "This file has a missing or invalid signature": [
+        "Potpis ove datoteke nedostaje ili nije valjan"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Ovoj datoteci nedostaje potpis ili je nevaljan. Idite na Izbornik (⋮) → Pojedinosti za informacije."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Potpis ove mape nedostaje ili nije valjan"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Ovoj mapi nedostaje potpis ili je nevaljan. Idite na Izbornik (⋮) → Pojedinosti za informacije."

@@ -51,6 +51,12 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Pridať ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Pridať ${ count } súbor",
+        "Pridať ${ count } súbory",
+        "Pridať ${ count } súborov",
+        "Pridať ${ count } súborov"
+      ],
       "Add ${ name }": [
         "Pridať ${ name }"
       ],
@@ -206,6 +212,9 @@
       ],
       "Clear": [
         "Vyčistiť"
+      ],
+      "Clear all": [
+        "Vyčistiť všetko"
       ],
       "Clear browser data": [
         "Vymazať údaje prehliadača"
@@ -522,6 +531,9 @@
       "Forgot password?": [
         "Zabudli ste heslo?"
       ],
+      "Forward": [
+        "Dopredu"
+      ],
       "Forward as attachment": [
         "Preposlať ako prílohu"
       ],
@@ -606,6 +618,9 @@
       "Hide more benefits": [
         "Skryť viac výhod"
       ],
+      "Hide selected files": [
+        "Skryť vybrané súbory"
+      ],
       "Image could not be loaded with tracker protection.": [
         "Obrázok sa nepodarilo načítať s ochranou sledovania."
       ],
@@ -650,6 +665,9 @@
       ],
       "Keep my subscription": [
         "Ponechať moje predplatné"
+      ],
+      "Keep uploading": [
+        "Pokračovať v nahrávaní"
       ],
       "Later": [
         "Neskôr"
@@ -893,6 +911,9 @@
       ],
       "Remove": [
         "Vymazať"
+      ],
+      "Remove ${ file.name }": [
+        "Odstrániť ${ file.name }"
       ],
       "Remove access": [
         "Odstrániť prístup"
@@ -1155,6 +1176,9 @@
       "Skip verification": [
         "Preskočiť overenie"
       ],
+      "Sort by ${ sortLabel }": [
+        "Zoradiť podľa: ${ sortLabel }"
+      ],
       "Special Offer": [
         "Špeciálna ponuka"
       ],
@@ -1178,6 +1202,9 @@
       ],
       "Stop transfers": [
         "Zastaviť prenosy"
+      ],
+      "Stop uploading": [
+        "Zastaviť nahrávanie"
       ],
       "Submit": [
         "Potvrdiť"
@@ -1268,6 +1295,9 @@
       ],
       "Upgrade now": [
         "Aktualizovať teraz"
+      ],
+      "Upload": [
+        "Nahrať"
       ],
       "Upload and share files": [
         "Nahrávanie a zdieľanie súborov"
@@ -1979,9 +2009,6 @@
       ],
       "Strict no-logs policy": [
         "Prísna zásada neuchovávania záznamov"
-      ],
-      "Unlimited daily chats": [
-        "Neobmedzené denné chaty"
       ],
       "Unlimited favorites for quick access": [
         "Neobmedzené obľúbené položky pre rýchly prístup"
@@ -3451,6 +3478,12 @@
         "${ failureItems.length } položiek sa nepodarilo presunúť",
         "${ failureItems.length } položiek sa nepodarilo presunúť"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Súbor ${ name } je prázdny, preto sa nenahral"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Súbor ${ name } sa nahral, ale nepodarilo sa ho pridať do zoznamu"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } je vaše používateľské meno. Pre vytvorenie ${ emailAddress } prejdite do Nastavenia > Identita a adresy > Krátka doména (pm.me)"
       ],
@@ -3571,6 +3604,9 @@
       "Could not unlock this item": [
         "Túto položku sa nepodarilo odomknúť"
       ],
+      "Couldn't load this folder.": [
+        "Tento priečinok sa nepodarilo načítať."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
       ],
@@ -3646,6 +3682,9 @@
       "External invitations are temporarily disabled.": [
         "Externé pozvánky sú dočasne zablokované."
       ],
+      "Failed to add the files. Try again.": [
+        "Súbory sa nepodarilo pridať. Skúste to znova."
+      ],
       "Failed to change permissions settings": [
         "Zmena nastavení oprávnení zlyhala"
       ],
@@ -3694,6 +3733,9 @@
       "Failed to get inviter keys": [
         "Nepodarilo sa získať kľúče pozývajúceho"
       ],
+      "Failed to load files": [
+        "Súbory sa nepodarilo načítať"
+      ],
       "Failed to load signature details, please try again later": [
         "Nepodarilo sa načítať podrobnosti podpisu, skúste to neskôr"
       ],
@@ -3723,6 +3765,12 @@
       ],
       "Failed to update public share node": [
         "Nepodarilo sa aktualizovať uzol verejného zdieľania"
+      ],
+      "Failed to upload ${ name }": [
+        "Nepodarilo sa nahrať súbor ${ name }"
+      ],
+      "Failed to upload files": [
+        "Súbory sa nepodarilo nahrať"
       ],
       "Failed to verify invitation": [
         "Overenie pozvánky zlyhalo"
@@ -5722,6 +5770,9 @@
       "Checking contact ${ progress } of ${ max }...": [
         "Vyhľadávanie kontaktu ${ progress } o ${ max }..."
       ],
+      "Checking if you can upload into this folder": [
+        "Overuje sa, či môžete nahrávať do tohto priečinka"
+      ],
       "Choose a plan that works best for you.": [
         "Vyberte si plán, ktorý vám najviac vyhovuje."
       ],
@@ -5991,6 +6042,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Iba súbory (bez fotografií, ${ DOCS_APP_NAME } alebo ${ SHEETS_APP_NAME }) – celkovo až 100 GB, 100 000 súborov a 50 GB na jeden súbor"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Nahrávanie nedokončených súborov sa zruší."
       ],
       "Find your files": [
         "Nájdite svoje súbory"
@@ -6397,6 +6451,9 @@
       "Not in My files": [
         "Nie je v Mojich súboroch"
       ],
+      "Not supported": [
+        "Nepodporované"
+      ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Poznámka: dáta môžu byť stále dostupné lokálne na zariadeniach, kde ste nainštalovali ${ DRIVE_APP_NAME }."
       ],
@@ -6429,6 +6486,12 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Jeden alebo viac dôveryhodných kľúčov bol vlastníkom označený ako \"kompromitovaný\". Odporúčame, aby ste u takýchto kľúčov vybrali voľbu \"Nedôverovať\"."
+      ],
+      "Open a folder of this device to upload into it": [
+        "Otvorte priečinok tohto zariadenia, ak doň chcete nahrávať"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorte priečinok, ak doň chcete nahrávať"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otvorte príručku s odporúčanými akciami a užitočnými odkazmi."
@@ -6726,6 +6789,12 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Vyberte formát emailu, ktorý chcete aby bol použitý ako predvolený pre zasielanie emailu na túto emailovú adresu."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Vyberte najviac ${ maxItems } súbor",
+        "Vyberte najviac ${ maxItems } súbory",
+        "Vyberte najviac ${ maxItems } súborov",
+        "Vyberte najviac ${ maxItems } súborov"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Vyberte, ktoré kalendáre chcete importovať. Pre každý importovaný kalendár sa vytvorí nový kalendár podľa počtu kalendárov dostupných vo vašom pláne."
@@ -7072,6 +7141,15 @@
       "Unsupported file type for Photos": [
         "Nepodporovaný typ súboru pre Fotografie"
       ],
+      "Up to ${ maxItems }": [
+        "Najviac ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviac ${ maxItems } súbor",
+        "Najviac ${ maxItems } súbory",
+        "Najviac ${ maxItems } súborov",
+        "Najviac ${ maxItems } súborov"
+      ],
       "Update required": [
         "Je potrebná aktualizácia"
       ],
@@ -7105,6 +7183,9 @@
       "Uploading": [
         "Nahrávanie"
       ],
+      "Uploading ${ progress }%": [
+        "Nahrávanie: ${ progress } %"
+      ],
       "Uppercase and lowercase letters": [
         "Veľké a malé písmená"
       ],
@@ -7131,6 +7212,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Číslo verzie bolo úspešne skopírované do schránky"
+      ],
+      "View only": [
+        "Len na prezeranie"
       ],
       "View request": [
         "Zobraziť žiadosť"
@@ -7332,6 +7416,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Môžete zapnúť notifikácie, aby ste dostali upozornenie, keď vám do tohto priečinka prídu nové správy."
+      ],
+      "You can't upload into this folder": [
+        "Do tohto priečinka nemôžete nahrávať"
       ],
       "You cannot undo this action.": [
         "Túto akciu nie je možné vrátiť späť."
@@ -7764,6 +7851,9 @@
       "Billing cycle": [
         "Fakturačné obdobie"
       ],
+      "Breadcrumb": [
+        "Navigačná cesta"
+      ],
       "Browser": [
         "Prehliadač"
       ],
@@ -8001,6 +8091,9 @@
       "Folder": [
         "Priečinok"
       ],
+      "Folder ${ row.name }": [
+        "Priečinok ${ row.name }"
+      ],
       "Folder location": [
         "Umiestnenie priečinka"
       ],
@@ -8120,6 +8213,9 @@
       ],
       "My Albums": [
         "Moje albumy"
+      ],
+      "My files": [
+        "Moje súbory"
       ],
       "Name": [
         "Meno"
@@ -12967,6 +13063,9 @@
       "Add credit/debit card": [
         "Pridať platobnú kartu"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Pridať súbory z ${ DRIVE_APP_NAME }"
+      ],
       "Add to ${ groupCount } group": [
         "Pridať do ${ groupCount } skupiny",
         "Pridať do ${ groupCount } skupín",
@@ -13786,6 +13885,9 @@
       "Stop transfers?": [
         "Zastaviť prenosy?"
       ],
+      "Stop uploading?": [
+        "Zastaviť nahrávanie?"
+      ],
       "Subscribe to ${ planTitle }": [
         "Odoberať ${ planTitle }"
       ],
@@ -13795,8 +13897,14 @@
       "Summary": [
         "Zhrnutie"
       ],
+      "This file has a missing or invalid signature": [
+        "Tento súbor nemá podpis alebo má neplatný podpis"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Tento súbor má chýbajúci alebo neplatný podpis. Pre informácie prejdite do Menu (⋮) → Podrobnosti."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Tento priečinok nemá podpis alebo má neplatný podpis"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Tento priečinok má chýbajúci alebo neplatný podpis. Pre viac informácií prejdite do Menu (⋮) → Podrobnosti."

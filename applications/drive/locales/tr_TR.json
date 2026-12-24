@@ -51,6 +51,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } ekle"
       ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
+      ],
       "Add ${ name }": [
         "${ name } ekle"
       ],
@@ -201,6 +205,9 @@
       "Clear": [
         "Temizle"
       ],
+      "Clear all": [
+        "Tümünü temizle"
+      ],
       "Clear browser data": [
         "Tarayıcı verilerini temizle"
       ],
@@ -287,6 +294,9 @@
       ],
       "Copy email to clipboard": [
         "E-postayı panoya kopyala"
+      ],
+      "Copy here": [
+        "Buraya kopyala"
       ],
       "Copy invite link": [
         "Davet bağlantısını kopyala"
@@ -512,6 +522,9 @@
       "Forgot password?": [
         "Parolamı unuttum"
       ],
+      "Forward": [
+        "İlet"
+      ],
       "Forward as attachment": [
         "Ek dosya olarak ilet"
       ],
@@ -596,6 +609,9 @@
       "Hide more benefits": [
         "Diğer faydaları gizle"
       ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
+      ],
       "Image could not be loaded with tracker protection.": [
         "Görsel, etkinlik izleyici koruması tarafından yüklenmedi."
       ],
@@ -640,6 +656,9 @@
       ],
       "Keep my subscription": [
         "Aboneliğimi sürdür"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
       ],
       "Later": [
         "Daha sonra"
@@ -736,6 +755,9 @@
       ],
       "Move": [
         "Taşı"
+      ],
+      "Move here": [
+        "Buraya taşı"
       ],
       "Move to folder": [
         "Klasöre taşı"
@@ -884,6 +906,9 @@
       "Remove": [
         "Kaldır"
       ],
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
+      ],
       "Remove access": [
         "Erişimi kaldır"
       ],
@@ -991,6 +1016,9 @@
       ],
       "Save changes": [
         "Değişiklikleri kaydet"
+      ],
+      "Save here": [
+        "Buraya kaydet"
       ],
       "Save photo to your gallery": [
         "Fotoğrafı galerinize kaydedin"
@@ -1145,6 +1173,9 @@
       "Skip verification": [
         "Doğrulamayı atla"
       ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
       "Special Offer": [
         "Özel teklif"
       ],
@@ -1168,6 +1199,9 @@
       ],
       "Stop transfers": [
         "Aktarımları durdur"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
       ],
       "Submit": [
         "Gönder"
@@ -1258,6 +1292,9 @@
       ],
       "Upgrade now": [
         "Şimdi yükselt"
+      ],
+      "Upload": [
+        "Yükle"
       ],
       "Upload and share files": [
         "Dosyaları yükleyin ve paylaşın"
@@ -1927,11 +1964,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -1961,6 +1998,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Yüksek hızlı sohbetler ve gelişmiş yapay zeka özellikleri."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
@@ -3238,6 +3278,16 @@
         "Windows için indirin"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
@@ -3399,6 +3449,12 @@
         "${ failureItems.length } öge taşınamadı",
         "${ failureItems.length } öge taşınamadı"
       ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Kullanıcı adınız: ${ user.Name }. ${ emailAddress } oluşturmak için lütfen Ayarlar > Kimlik ve adresler > Kısa etki alanı (pm.me) bölümüne gidin."
       ],
@@ -3519,6 +3575,9 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Bu dosya aygıtınızdan okunamadı. Dosya taşınmış veya silinmiş olabilir ya da tarayıcı dosyanın erişimini kaybetmiş olabilir. Dosyayı tekrar sürükleyip bırakın ya da Yükle düğmesini kullanarak yükleyin."
       ],
@@ -3590,6 +3649,9 @@
       "External invitations are temporarily disabled.": [
         "Dış davetler geçici olarak yapılamıyor."
       ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
+      ],
       "Failed to change permissions settings": [
         "İzin ayarları değiştirilemedi"
       ],
@@ -3638,6 +3700,9 @@
       "Failed to get inviter keys": [
         "Davet edilenin anahtarları alınamadı"
       ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
       "Failed to load signature details, please try again later": [
         "İmza ayrıntıları yüklenemedi. Lütfen bir süre sonra yeniden deneyin"
       ],
@@ -3653,6 +3718,9 @@
       "Failed to load the STL preview": [
         "STL ön izlemesi yüklenemedi"
       ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
+      ],
       "Failed to open to contact": [
         "Kişiye açılamadı"
       ],
@@ -3667,6 +3735,12 @@
       ],
       "Failed to update public share node": [
         "Herkese açık paylaşım noktası güncellenemedi"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
       ],
       "Failed to verify invitation": [
         "Davet doğrulanamadı"
@@ -5309,6 +5383,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } üye)",
         "(${ memberCount } üye)"
@@ -5535,6 +5612,9 @@
       "Can't move a folder into itself": [
         "Klasör kendi içine taşınamaz"
       ],
+      "Can't move to another location": [
+        "Başka bir konuma taşınamıyor"
+      ],
       "Can't read this file": [
         "Bu dosya okunamadı"
       ],
@@ -5555,6 +5635,9 @@
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Kişi denetleniyor ${ progress }/${ max }..."
+      ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
       ],
       "Choose a plan that works best for you.": [
         "Size en uygun tarifeyi seçin."
@@ -5600,6 +5683,9 @@
       ],
       "Copy your referral link": [
         "Öneri bağlantınızı kopyalayın"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
       ],
       "Could not scan file for malware": [
         "Dosyada kötü amaçlı yazılım taraması yapılamadı"
@@ -5818,6 +5904,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Yalnızca dosyalar (fotoğraf dışında, ${ DOCS_APP_NAME } veya ${ SHEETS_APP_NAME }) – toplamda en fazla 100 GB, 100.000 dosya ve dosya başına 50 GB"
       ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
+      ],
       "Find your files": [
         "Dosyalarınızı bulun"
       ],
@@ -5865,6 +5954,9 @@
       ],
       "here": [
         "buraya"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
       ],
       "High Priority": [
         "Yüksek öncelik"
@@ -6177,11 +6269,17 @@
       "No email address": [
         "E-posta adresi yok"
       ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
       "No group found": [
         "Grup bulunamadı"
       ],
       "No issue found": [
         "Herhangi bir sorun bulunamadı"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
       ],
       "No payment is required at this time.": [
         "Şu anda herhangi bir ödeme gerekmiyor."
@@ -6212,6 +6310,9 @@
       ],
       "Not in My files": [
         "Dosyalarımda değil"
+      ],
+      "Not supported": [
+        "Desteklenmiyor"
       ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Not: Veriler, ${ DRIVE_APP_NAME } kurulu aygıtlarda yerel olarak bulunmayı sürdürebilir."
@@ -6245,6 +6346,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Güvenilen anahtarlarınızın bir ya da birkaçı sahipleri tarafından \"ele geçirilmiş\" olarak işaretlenmiş. Bu anahtarla \"güvenmemeniz\" önerilir."
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Önerilen işlemler ve yararlı bağlantılar için rehberi açın."
@@ -6539,6 +6649,10 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Bu adrese, bir e-posta gönderilirken varsayılan olarak kullanılmasını istediğiniz e-posta biçimini seçin."
       ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Hangi takvimlerin içe aktarılacağını seçin. İçe aktarılan her takvim için tarifenizde bulunan takvim sayısına göre yeni bir takvim oluşturulur."
       ],
@@ -6721,6 +6835,9 @@
       "This folder is empty": [
         "Bu klasör boş"
       ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Kullanıcılarınıza görüntülenecek kuruluş adınız veya kısaltmanız. İstediğiniz zaman değiştirebilirsiniz."
       ],
@@ -6881,6 +6998,13 @@
       "Unsupported file type for Photos": [
         "Fotoğraflar için dosya türü desteklenmiyor"
       ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
+      ],
       "Update required": [
         "Güncelleme gerekli"
       ],
@@ -6914,6 +7038,9 @@
       "Uploading": [
         "Yükleniyor"
       ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
+      ],
       "Uppercase and lowercase letters": [
         "Büyük ve küçük harfler"
       ],
@@ -6940,6 +7067,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Sürüm numarası kopyalandı"
+      ],
+      "View only": [
+        "Yalnızca görüntüleme"
       ],
       "View request": [
         "İsteği görüntüle"
@@ -7131,6 +7261,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
+      ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
       ],
       "You cannot undo this action.": [
         "Bu işlemi geri alamazsınız."
@@ -7545,6 +7678,9 @@
       "Billing cycle": [
         "Fatura dönemi"
       ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
       "Browser": [
         "Tarayıcı"
       ],
@@ -7780,6 +7916,9 @@
       "Folder": [
         "Klasör"
       ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
       "Folder location": [
         "Klasör konumu"
       ],
@@ -7900,6 +8039,9 @@
       "My Albums": [
         "Albümlerim"
       ],
+      "My files": [
+        "Dosyalarım"
+      ],
       "Name": [
         "Ad"
       ],
@@ -7927,6 +8069,9 @@
       "Notification": [
         "Bildirim"
       ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
       "Operating system": [
         "İşletim sistemi"
       ],
@@ -7935,6 +8080,9 @@
       ],
       "Optional": [
         "İsteğe bağlı"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ],
       "Other": [
         "Diğer"
@@ -8632,6 +8780,9 @@
       "${ seats } seat included": [
         "${ seats } koltuk ile",
         "${ seats } koltuk ile"
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
@@ -10950,6 +11101,9 @@
       "Name or email address": [
         "Ad ya da e-posta adresi"
       ],
+      "New folder": [
+        "Yeni klasör"
+      ],
       "New name": [
         "Yeni ad"
       ],
@@ -12512,6 +12666,9 @@
       "Add credit/debit card": [
         "Kredi ya da banka kartı ekle"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
       "Add to ${ groupCount } group": [
         "${ groupCount } gruba ekle",
         "${ groupCount } gruba ekle"
@@ -12657,6 +12814,10 @@
       ],
       "Continue with partial import?": [
         "Kısmi içe aktarmay ile ilerlensin mi?"
+      ],
+      "Copy ${ count } item": [
+        "${ count } öğeyi kopyala",
+        "${ count } öğeyi kopyala"
       ],
       "Coupon": [
         "Kupon"
@@ -13008,6 +13169,10 @@
       "More storage needed to finish your import": [
         "İçe aktarım işleminizi tamamlamak için daha fazla depolama alanı gerekli"
       ],
+      "Move ${ count } item": [
+        "${ count } öğeyi taşı",
+        "${ count } öğeyi taşı"
+      ],
       "My files": [
         "Dosyalarım"
       ],
@@ -13204,6 +13369,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Daha sonra kullanmak için ${ DRIVE_APP_NAME } üzerine kaydet"
       ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
       "Search": [
         "Ara"
       ],
@@ -13315,6 +13483,9 @@
       "Stop transfers?": [
         "Aktarımlar durdurulsun mu?"
       ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
+      ],
       "Subscribe to ${ planTitle }": [
         "${ planTitle } tarifesine abone olun"
       ],
@@ -13324,8 +13495,14 @@
       "Summary": [
         "Özet"
       ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Bu dosyanın imzası eksik ya da geçersiz. Bilgi almak için Menü (⋮) → Bilgiler bölümüne gidin."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Bu klasörün imzası eksik ya da geçersiz. Bilgi almak için Menü (⋮) → Bilgiler bölümüne gidin."

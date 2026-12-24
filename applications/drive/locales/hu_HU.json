@@ -672,6 +672,9 @@
       "Remove": [
         "Eltávolítás"
       ],
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
+      ],
       "Remove access": [
         "Hozzáférés eltávolítása"
       ],
@@ -923,6 +926,9 @@
       ],
       "Upgrade now": [
         "Váltás nagyobb csomagra"
+      ],
+      "Upload": [
+        "Feltöltés"
       ],
       "Upload and share files": [
         "Fájlok feltöltése és megosztása"
@@ -1224,7 +1230,7 @@
         "Probléma az alkalmazással"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -1442,9 +1448,6 @@
       ],
       "Strict no-logs policy": [
         "Szigorú naplózásmentes irányelv"
-      ],
-      "Unlimited daily chats": [
-        "Korlátlan napi csevegés"
       ],
       "Unlimited favorites for quick access": [
         "Korlátlan számú kedvenc, a gyors eléréshez"
@@ -5102,6 +5105,9 @@
       "Version number successfully copied to clipboard": [
         "A verziószám sikeresen másolva a vágólapra"
       ],
+      "View only": [
+        "Csak megtekintés"
+      ],
       "View request": [
         "Kérelem megtekintése"
       ],
@@ -5721,6 +5727,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Legalább ${ MIN_PASSWORD_LENGTH } karakterrel kell rendelkeznie."
+      ],
+      "My files": [
+        "Saját fájlok"
       ],
       "Name": [
         "Név"

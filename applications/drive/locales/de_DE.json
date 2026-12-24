@@ -285,6 +285,9 @@
       "Copy email to clipboard": [
         "E-Mail in Zwischenablage kopieren"
       ],
+      "Copy here": [
+        "Hierhin kopieren"
+      ],
       "Copy invite link": [
         "Einladungslink kopieren"
       ],
@@ -734,6 +737,9 @@
       "Move": [
         "Verschieben"
       ],
+      "Move here": [
+        "Hierhin verschieben"
+      ],
       "Move to folder": [
         "In Ordner verschieben"
       ],
@@ -881,6 +887,9 @@
       "Remove": [
         "Entfernen"
       ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
+      ],
       "Remove access": [
         "Zugriff entfernen"
       ],
@@ -988,6 +997,9 @@
       ],
       "Save changes": [
         "Änderungen speichern"
+      ],
+      "Save here": [
+        "Hier speichern"
       ],
       "Save photo to your gallery": [
         "Foto in deiner Galerie speichern"
@@ -1255,6 +1267,9 @@
       ],
       "Upgrade now": [
         "Jetzt upgraden"
+      ],
+      "Upload": [
+        "Hochladen"
       ],
       "Upload and share files": [
         "Dateien hochladen und teilen"
@@ -1924,11 +1939,11 @@
       "Limited favorites": [
         "Begrenzte Favoriten"
       ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
+      ],
       "Strict no-logs policy": [
         "Strenge \"No Logs\"-Richtlinie"
-      ],
-      "Unlimited daily chats": [
-        "Unbegrenzte tägliche Chats"
       ],
       "Unlimited favorites for quick access": [
         "Unbegrenzte Favoriten für schnellen Zugriff"
@@ -1958,6 +1973,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Schnelle Chats und erweiterte KI-Funktionen."
+      ],
+      "Privacy-first AI assistant": [
+        "Datenschutzorientierter KI-Assistent"
       ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
@@ -3229,6 +3247,16 @@
         "Für Windows herunterladen"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "In ${ DRIVE_SHORT_APP_NAME } öffnen"
@@ -3643,6 +3671,9 @@
       ],
       "Failed to load the STL preview": [
         "Das Laden der STL-Vorschau ist fehlgeschlagen"
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
       ],
       "Failed to open to contact": [
         "Fehler beim Öffnen des Kontakts"
@@ -5297,6 +5328,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität - unbegrenzte **Hide-my-email Aliase** und **Dark-Web-Warnungen**, falls deine Daten je nach außen gelangen."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email Aliasen und Dark-Web-Warnungen, falls deine Daten je nach außen gelangen."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } Mitglied)",
         "(${ memberCount } Mitglieder)"
@@ -5523,6 +5557,9 @@
       "Can't move a folder into itself": [
         "Ein Ordner kann nicht in sich selbst verschoben werden."
       ],
+      "Can't move to another location": [
+        "Konnte nicht an einen anderen Speicherort verschoben werden"
+      ],
       "Can't read this file": [
         "Die Datei konnte nicht gelesen werden"
       ],
@@ -5588,6 +5625,9 @@
       ],
       "Copy your referral link": [
         "Einladungslink kopieren"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
       ],
       "Could not scan file for malware": [
         "Die Datei konnte nicht auf Malware überprüft werden"
@@ -5853,6 +5893,9 @@
       ],
       "here": [
         "hier"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-Aliasse und und Darknet-Warnmeldungen"
       ],
       "High Priority": [
         "Hohe Priorität"
@@ -6165,11 +6208,17 @@
       "No email address": [
         "Keine E-Mail-Adresse"
       ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
       "No group found": [
         "Keine Gruppe gefunden"
       ],
       "No issue found": [
         "Kein Problem gefunden"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
       ],
       "No payment is required at this time.": [
         "Zu diesem Zeitpunkt ist keine Zahlung erforderlich."
@@ -6233,6 +6282,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Einer oder mehrere deiner vertrauenswürdigen Schlüssel wurden durch dessen Besitzer als „kompromittiert“ gemeldet. Wir empfehlen dir, die betroffenen Schlüssel als „nicht vertrauenswürdig“ zu markieren."
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Öffne die Anleitung für empfohlene Aktionen und hilfreiche Links."
@@ -6709,6 +6761,9 @@
       "This folder is empty": [
         "Dieser Ordner ist leer."
       ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Dies ist ein Name oder ein Spitzname für deine Organisation, der deinen Benutzern angezeigt wird. Du kannst ihn jederzeit ändern."
       ],
@@ -6925,6 +6980,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer erfolgreich in die Zwischenablage kopiert"
+      ],
+      "View only": [
+        "Nur anzeigen"
       ],
       "View request": [
         "Anfrage ansehen"
@@ -7885,6 +7943,9 @@
       "My Albums": [
         "Meine Alben"
       ],
+      "My files": [
+        "Meine Dateien"
+      ],
       "Name": [
         "Name"
       ],
@@ -7912,6 +7973,9 @@
       "Notification": [
         "Benachrichtigung"
       ],
+      "Open ${ row.name }": [
+        "${ row.name } öffnen"
+      ],
       "Operating system": [
         "Betriebssystem"
       ],
@@ -7920,6 +7984,9 @@
       ],
       "Optional": [
         "Optional"
+      ],
+      "Optional add-ons": [
+        "Optionale Add-ons"
       ],
       "Other": [
         "Weitere"
@@ -8617,6 +8684,9 @@
       "${ seats } seat included": [
         "${ seats } Benutzerlizenz enthalten",
         "${ seats } Benutzerlizenzen enthalten"
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-zu-Ende-verschlüsselte Video-Anrufe"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
@@ -10989,6 +11059,9 @@
       "Name or email address": [
         "Name und E-Mail-Adresse"
       ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
       "New name": [
         "Neuer Name"
       ],
@@ -12691,6 +12764,10 @@
       "Continue with partial import?": [
         "Mit Teilimport fortfahren?"
       ],
+      "Copy ${ count } item": [
+        "${ count } Eintrag kopieren",
+        "${ count } Einträge kopieren"
+      ],
       "Coupon": [
         "Gutschein"
       ],
@@ -13038,6 +13115,10 @@
       "More storage needed to finish your import": [
         "Um den Import abzuschließen, wird mehr Speicherplatz benötigt"
       ],
+      "Move ${ count } item": [
+        "${ count } Eintrag verschieben",
+        "${ count } Einträge verschieben"
+      ],
       "My files": [
         "Meine Dateien"
       ],
@@ -13233,6 +13314,9 @@
       ],
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Für später speichern in ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "In Ordner speichern"
       ],
       "Search": [
         "Suchen"
