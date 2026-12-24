@@ -1123,9 +1123,6 @@
       "Open debug menu": [
         "Åpne feilsøkingsmenyen"
       ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Åpne i ${ DRIVE_SHORT_APP_NAME }"
-      ],
       "Open Mailing lists": [
         "Åpne E-postlister"
       ],
@@ -1629,6 +1626,9 @@
       ],
       "Toggle settings": [
         "Åpne/lukke innstillinger"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Vis/skjul undermapper i ${ itemName }"
       ],
       "Toggle VPN dashboard": [
         "Veksle VPN-kontrollpanel"
@@ -2845,9 +2845,6 @@
       ],
       "Strict no-logs policy": [
         "Strenge retningslinjer mot loggføring"
-      ],
-      "Unlimited daily chats": [
-        "Ubegrenset antall daglige chatter"
       ],
       "Unlimited favorites for quick access": [
         "Ubegrenset antall favoritter for rask tilgang"
@@ -4781,11 +4778,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } er oppdatert. Oppfrisk siden."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } for <${ email }>. Du kan legge til en annen nøkkel eller deaktivere kryptering for denne kontakten for å løse problemet."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kan også sjekke vår ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } element kunne ikke flyttes",
+        "${ failureItems.length } elementer kunne ikke flyttes"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } er ditt brukernavn. For å opprette ${ emailAddress }, gå til Innstillinger > Identitet og adresser > Kort domene (pm.me)"
@@ -4867,6 +4871,9 @@
       ],
       "Cannot export this contact": [
         "Kan ikke eksportere denne kontakten"
+      ],
+      "Cannot find move target": [
+        "Finner ikke flyttemålet"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan ikke flytte elementet uten et gyldig navn. Gi elementet nytt navn først."
@@ -5039,9 +5046,6 @@
       "Expiration date cannot be in the past": [
         "Utløpsdatoen kan ikke være i fortiden"
       ],
-      "Failed loading group members": [
-        "Kunne ikke laste inn gruppemedlemmer"
-      ],
       "Failed to create folder": [
         "Kunne ikke opprette mappe"
       ],
@@ -5068,6 +5072,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Kryptering av vedlegg mislyktes. Forsøk igjen."
+      ],
+      "Failed to expand folder": [
+        "Kunne ikke utvide mappen"
       ],
       "Failed to get invitee keys": [
         "Kunne ikke hente nøklene til den inviterte"
@@ -5229,9 +5236,6 @@
       ],
       "Name must not be empty": [
         "Navn kan ikke være tomt"
-      ],
-      "Network error": [
-        "Nettverksfeil"
       ],
       "Network error: Please check your connection and try again.": [
         "Nettverksfeil: kontroller tilkoblingen og prøv på nytt."
@@ -7481,6 +7485,9 @@
         "Alle kontaktene dine blir importert, opptil en grense på ${ maxContact }.",
         "Alle kontaktene dine blir importert, opptil en grense på ${ maxContact }."
       ],
+      "Already in this folder": [
+        "Allerede i denne mappen"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -7642,6 +7649,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Finner ikke hva du ser etter? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Kan ikke flytte en mappe inn i seg selv"
+      ],
+      "Can't write into folder": [
+        "Kan ikke skrive inn i mappen"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Husker du ikke passordet ditt? Vi kan hjelpe deg slette den krypterte informasjonen til alle kontakter kryptert med denne nøkkelen, og i prosessen avvise advarselen."
@@ -9028,6 +9041,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Det virker som du er à jour nå"
+      ],
+      "Select a destination folder": [
+        "Velg en målmappe"
+      ],
+      "Select a folder to move to.": [
+        "Velg en mappe du vil flytte til."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Velg alle ${ elementsCount } i ${ location }",
@@ -13375,8 +13394,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" opprettet"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" flyttet"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } opprettet"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } element flyttet",
+        "${ numberOfItems } elementer flyttet"
       ],
       "${ reason } has been disabled": [
         "${ reason } er deaktivert"
@@ -13401,6 +13427,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Møte-ID kopiert til utklippstavlen"
+      ],
+      "Move ${ n } file": [
+        "Flytt ${ n } fil",
+        "Flytt ${ n } filer"
+      ],
+      "Move ${ n } folder": [
+        "Flytt ${ n } mappe",
+        "Flytt ${ n } mapper"
+      ],
+      "Move ${ n } item": [
+        "Flytt ${ n } element",
+        "Flytt ${ n } elementer"
       ],
       "Passcode copied to clipboard": [
         "Passkode kopiert til utklippstavlen"
@@ -14597,6 +14635,9 @@
       ],
       "Enter a name": [
         "Skriv inn et navn"
+      ],
+      "Enter a new folder name": [
+        "Angi et nytt mappenavn"
       ],
       "Filter folders": [
         "Filtrer mapper"
@@ -17085,6 +17126,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Lag bedre e-poster med ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Opprett en ny mappe"
       ],
       "Create contact": [
         "Opprett kontakt"

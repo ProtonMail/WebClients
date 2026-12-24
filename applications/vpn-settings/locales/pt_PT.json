@@ -90,11 +90,17 @@
       "Close account": [
         "Fechar conta"
       ],
+      "Compare plans": [
+        "Comparar planos"
+      ],
       "Connected addresses": [
         "Endereços ligados"
       ],
       "Connected apps": [
         "Aplicações conectadas"
+      ],
+      "Custom domain": [
+        "Domínio personalizado"
       ],
       "Customer support": [
         "Apoio ao cliente"
@@ -180,6 +186,9 @@
       "Referral link": [
         "Hiperligação de recomendação"
       ],
+      "Referral rewards": [
+        "Recompensas por recomendação"
+      ],
       "Reset member password": [
         "Redefinir palavra-passe de membro"
       ],
@@ -191,6 +200,9 @@
       ],
       "Shared server access": [
         "Acesso de servidor partilhado"
+      ],
+      "Sign-in history": [
+        "Histórico de autenticação"
       ],
       "Stop subscription renewal": [
         "Parar renovação da subscrição"
@@ -218,6 +230,9 @@
       ],
       "Trusted contacts": [
         "Contactos confiáveis"
+      ],
+      "Upgrade plan": [
+        "Atualizar plano"
       ],
       "Video conferencing": [
         "Videoconferência"
@@ -322,6 +337,9 @@
       "Add referral link to ${ MAIL_APP_NAME } signature": [
         "Adicionar ligação de referência à assinatura de ${ MAIL_APP_NAME }"
       ],
+      "Add service account": [
+        "Adicionar conta de serviço"
+      ],
       "Add user": [
         "Adicionar utilizador"
       ],
@@ -394,6 +412,9 @@
       "Change": [
         "Alterar"
       ],
+      "Change billing period": [
+        "Alterar período de faturação"
+      ],
       "Change configuration": [
         "Alterar a configuração"
       ],
@@ -405,6 +426,9 @@
       ],
       "Change password": [
         "Alterar a palavra-passe"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
       ],
       "Change plan": [
         "Alterar plano"
@@ -2581,9 +2605,6 @@
       ],
       "Strict no-logs policy": [
         "Política rigorosa de não registo de atividade"
-      ],
-      "Unlimited daily chats": [
-        "Conversas diárias ilimitadas"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -4960,6 +4981,9 @@
       "Calendar limit reached": [
         "Chegou ao número limite de calendários"
       ],
+      "Changes could not be saved. Please try again.": [
+        "Não foi possível guardar as alterações. Por favor, tente novamente."
+      ],
       "Checkout expired, please try again": [
         "A finalização da compra expirou. Tente novamente."
       ],
@@ -5327,6 +5351,9 @@
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Alguns dos nomes das suas etiquetas excedem o limite máximo de carateres do ${ MAIL_APP_NAME }. Personalize a importação para editar esses nomes."
       ],
+      "Some service account keys could not be decrypted.": [
+        "Não foi possível desencriptar algumas chaves da conta de serviço "
+      ],
       "Something went wrong while fetching available domains": [
         "Ocorreu um erro ao obter os domínios disponíveis"
       ],
@@ -5476,6 +5503,12 @@
       ],
       "Wrong verification code. Please make sure you copied the verification code correctly and try again. It can take up to 24 hours for changes to take effect.": [
         "Código de verificação errado. Verifique se copiou o código de verificação corretamente e tente de novo. Pode levar até 24 horas para que as alterações surtam efeito."
+      ],
+      "You do not have permission to delete service accounts.": [
+        "Não tem permissão para eliminar as contas de serviço."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Não tem permissão para atualizar as contas de serviço."
       ],
       "You have reached the maximum number of calendars.": [
         "Atingiu o número máximo de calendários."
@@ -6450,6 +6483,9 @@
       "App": [
         "Aplicação"
       ],
+      "Assigned to": [
+        "Atribuído a"
+      ],
       "Best deal": [
         "Melhor oferta"
       ],
@@ -6503,6 +6539,9 @@
       ],
       "Protection": [
         "Protecção"
+      ],
+      "Role": [
+        "Função"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Poupe em grande nas melhores promoções do ${ VPN_APP_NAME }"
@@ -7435,6 +7474,9 @@
       "Allow users to connect to secure shared servers from the **Countries** section of the ${ VPN_APP_NAME } app.": [
         "Permita que os utilizadores se conectem para proteger os servidores partilhados na secção **Países** da aplicação do ${ VPN_APP_NAME }."
       ],
+      "Allow your organization to use the ${ LUMO_APP_NAME } API": [
+        "Permita que a sua organização utilize a API do ${ LUMO_APP_NAME }"
+      ],
       "Allowing QR code sign-in will let you sign in by scanning a QR code if you forget your password. All you need is to be signed in to a ${ BRAND_NAME } service on another device.": [
         "Permitir o início de sessão por código QR permitir-lhe-á iniciar sessão digitalizando um código QR se se esquecer da sua palavra-passe. Tudo o que precisa é de ter a sessão iniciada num serviço da ${ BRAND_NAME } noutro dispositivo."
       ],
@@ -7443,6 +7485,9 @@
       ],
       "Already allocated": [
         "Já foi alocado"
+      ],
+      "Already approved this sign-in?": [
+        "Já aprovou esta autenticação?"
       ],
       "Already used": [
         "Já utilizado"
@@ -7638,6 +7683,9 @@
       ],
       "Compromised": [
         "Comprometido"
+      ],
+      "Configure Always-on VPN": [
+        "Configurar Sempre com VPN"
       ],
       "Configure SAML authentication for your organization through an identity provider (IdP). This will enable SAML for the whole organization.": [
         "Configure a autenticação SAML para a sua organização através de um fornecedor de identidade. Isto irá ativar o SAML para toda a organização."
@@ -8915,6 +8963,9 @@
       "Smart Routed through: ${ joinedCountries }.": [
         "Encaminhado de forma inteligente através de: ${ joinedCountries }."
       ],
+      "Smart Routing": [
+        "Smart Routing"
+      ],
       "Some ${ BRAND_NAME } apps may not support security keys yet. If you turn off authenticator app 2FA, you may not be able to sign in to those apps.": [
         "Algumas aplicações da ${ BRAND_NAME } podem ainda não suportar as chaves de segurança. Se desativar a aplicação de autenticação 2FA, poderá não conseguir iniciar a sessão nessas aplicações."
       ],
@@ -9138,6 +9189,12 @@
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Este serviço não está disponível para utilizadores que iniciam sessão com o início de sessão único."
+      ],
+      "This sign-in request is no longer pending": [
+        "Este pedido de autenticação já não está pendente"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Esta autenticação não foi aprovada. Esta foi negada por outra sessão ou o pedido expirou."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Este utilizador é responsável pelos pagamentos da sua organização. Ao despromovê-lo, a responsabilidade desses pagamentos passará a ser sua."
@@ -10974,11 +11031,17 @@
       "Send crash reports": [
         "Enviar relatórios de erro fatal"
       ],
+      "Send invoices by email": [
+        "Enviar faturas por correio eletrónico"
+      ],
       "Sequences": [
         "Sequências"
       ],
       "Server name": [
         "Nome do servidor"
+      ],
+      "Share your invite link": [
+        "Partilhe a sua hiperligação de convite"
       ],
       "Share your referral link": [
         "Partilhar a sua ligação de referência"
@@ -11074,6 +11137,9 @@
       "Unlimited": [
         "Ilimitado"
       ],
+      "Upgrade": [
+        "Atualizar"
+      ],
       "Upload 1 or more encryption keys": [
         "Envie 1 ou mais chaves de encriptação"
       ],
@@ -11103,6 +11169,9 @@
       ],
       "Value": [
         "Valor"
+      ],
+      "Vault": [
+        "Cofre"
       ],
       "Verification code": [
         "Código de verificação"
@@ -11980,8 +12049,14 @@
       "Today": [
         "Hoje"
       ],
+      "Today, ${ time }": [
+        "Hoje, ${ time }"
+      ],
       "Yesterday": [
         "Ontem"
+      ],
+      "Yesterday, ${ time }": [
+        "Ontem, ${ time }"
       ]
     },
     "Message": {
@@ -13218,6 +13293,9 @@
       "During your first month of using a ${ BRAND_NAME } product": [
         "Durante o seu primeiro mês de utilização de um produto da ${ BRAND_NAME }"
       ],
+      "Email subscriptions": [
+        "Subscrições de E-mail"
+      ],
       "In-app notifications": [
         "Notificações na aplicação"
       ],
@@ -13692,6 +13770,9 @@
       ]
     },
     "organization key reset": {
+      "Can you reach out to other administrators?": [
+        "Pode contactar outros administradores?"
+      ],
       "Converting users to private": [
         "A converter utilizadores para privado"
       ],
@@ -14420,20 +14501,69 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Permissões das políticas do ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
       "No permission": [
         "Sem permissão"
       ],
       "Organization only": [
         "Apenas a organização"
       ],
+      "Password generation rule": [
+        "Regra da geração de palavra-passe"
+      ],
       "Receive from all": [
         "Receber de todos"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
       ],
       "Send to all": [
         "Enviar a todos"
       ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
       "Setup incomplete": [
         "A configuração está incompleta."
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "Vault ownership": [
+        "Dono do cofre"
+      ]
+    },
+    "Permission action": {
+      "enable or disable accounts": [
+        "ativar ou desativar as contas"
+      ],
+      "export": [
+        "exportar"
+      ]
+    },
+    "Permission section": {
+      "Organization settings": [
+        "Definições da organização"
       ]
     },
     "Placeholder": {
@@ -15650,6 +15780,9 @@
       ],
       "Final approval needed to grant access across all ${ BRAND_NAME } services.": [
         "É necessária a aprovação final para conceder acesso a todos os serviços do ${ BRAND_NAME }."
+      ],
+      "Final approval needed to remove organization key access.": [
+        "Aprovação final necessária para remover o acesso da chave da organização."
       ],
       "From your identity provider": [
         "Do seu fornecedor de identidade"
@@ -18070,6 +18203,9 @@
       "Add users to \"${ policyName }\"": [
         "Adicionar utilizadores a «${ policyName }»"
       ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
       "Advanced recovery options": [
         "Opções avançadas de recuperação"
       ],
@@ -18181,6 +18317,9 @@
       "Catch-all address": [
         "Endereço Catch-All"
       ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
       "Change login password": [
         "Alterar a palavra-passe de início de sessão"
       ],
@@ -18192,6 +18331,12 @@
       ],
       "Change password": [
         "Alterar a palavra-passe"
+      ],
+      "Change payment method?": [
+        "Alterar o método de pagamento?"
+      ],
+      "Change plan?": [
+        "Alterar plano|"
       ],
       "Change role": [
         "Alterar a função"
@@ -18222,6 +18367,9 @@
       ],
       "Compare plans": [
         "Comparar planos"
+      ],
+      "Configure Always-on VPN device profile": [
+        "Configurar o perfil de dispositivo ’Sempre com VPN’"
       ],
       "Confirm": [
         "Confirmar"
@@ -18548,6 +18696,9 @@
       ],
       "Enable advanced account protection": [
         "Ativar a proteção avançada da conta"
+      ],
+      "Enable service account?": [
+        "Ativar a conta de serviço?"
       ],
       "Enhance security with 2FA": [
         "Aumente a segurança com a A2F"
@@ -18896,6 +19047,9 @@
       "Refer a friend": [
         "Indique um amigo"
       ],
+      "Refer businesses": [
+        "Recomendar empresas"
+      ],
       "Reject device?": [
         "Rejeitar o dispositivo?"
       ],
@@ -19003,6 +19157,9 @@
       ],
       "Send new invite?": [
         "Enviar um novo convite?"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
       ],
       "Session management": [
         "Gestão da sessão"
@@ -20143,6 +20300,9 @@
       "${ storage } shared": [
         "${ storage } partilhado"
       ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } de armazenamento"
+      ],
       "10 years": [
         "10 anos"
       ],
@@ -20342,6 +20502,9 @@
       "for ${ cycle } month": [
         "para ${ cycle } mês",
         "para ${ cycle } meses"
+      ],
+      "Premium calendar features": [
+        "Funcionalidades Premium do calendário"
       ]
     },
     "VPNClient": {

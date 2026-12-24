@@ -2682,9 +2682,6 @@
       "Strict no-logs policy": [
         "Строгая политика отсутствия журналов активности"
       ],
-      "Unlimited daily chats": [
-        "Неограниченное количество ежедневных чатов"
-      ],
       "Unlimited favorites for quick access": [
         "Неограниченное количество избранного для быстрого получения доступа"
       ],
@@ -4610,11 +4607,20 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } не может подключиться к вашему внешнему аккаунту"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } обновился. Обновите страницу."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } для <${ email }>. Вы можете добавить другой ключ или отключить шифрование для этого контакта, чтобы решить проблему."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Вы можете также проверить нашу ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Не удалось переместить ${ failureItems.length } элемент",
+        "Не удалось переместить ${ failureItems.length } элемента",
+        "Не удалось переместить ${ failureItems.length } элементов",
+        "Не удалось переместить ${ failureItems.length } элемента"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } - это ваше имя пользователя. Чтобы создать ${ emailAddress }, перейдите в Настройки > Идентификация и адреса > Короткий домен (pm.me)"
@@ -4681,6 +4687,9 @@
       ],
       "Cannot export this contact": [
         "Не удается экспортировать этот контакт"
+      ],
+      "Cannot find move target": [
+        "Не удается найти целевую папку перемещения"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "Невозможно установить срок действия, превышающий лимит, разрешенный политикой хранения."
@@ -4793,14 +4802,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Ошибка при загрузке вложений. Сообщение не отправлено."
       ],
-      "Failed loading group members": [
-        "Ошибка при загрузке членов группы"
-      ],
       "Failed to create folder": [
         "Не удалось создать папку"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Не удалось зашифровать вложение. Попробуйте еще раз."
+      ],
+      "Failed to expand folder": [
+        "Не удалось развернуть папку"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Не удалось загрузить данные о подписке. Повторите попытку позже."
@@ -4906,9 +4915,6 @@
       ],
       "Name is required": [
         "Требуется имя"
-      ],
-      "Network error": [
-        "Ошибка сети"
       ],
       "Network error: Please check your connection and try again.": [
         "Ошибка сети: пожалуйста, проверьте своё подключение и попробуйте снова."
@@ -7071,6 +7077,9 @@
         "Все ваши контакты будут импортированы, до лимита в ${ maxContact } контактов",
         "Все ваши контакты будут импортированы, до лимита в ${ maxContact } контактов"
       ],
+      "Already in this folder": [
+        "Уже в этой папке"
+      ],
       "American Express SafeKey logo": [
         "Логотип American Express SafeKey"
       ],
@@ -7226,6 +7235,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Can't find what you're looking for? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Нельзя переместить папку саму в себя"
+      ],
+      "Can't write into folder": [
+        "Не удается выполнить запись в папку"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Не помните ваш пароль? Мы можем помочь вам удалить данные зашифрованные этим ключом для всех контактов и таким образом убрать это оповещение."
@@ -8312,6 +8327,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Похоже, делать тут пока нечего"
+      ],
+      "Select a destination folder": [
+        "Выберите конечную папку"
+      ],
+      "Select a folder to move to.": [
+        "Выберите папку для перемещения."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Выбрать все ${ elementsCount } в ${ location }",
@@ -12343,8 +12364,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" успешно создано"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" перемещено"
+      ],
       "${ Filter.Name } created": [
         "Фильтр ${ Filter.Name } создан"
+      ],
+      "${ numberOfItems } item moved": [
+        "Перемещен ${ numberOfItems } элемент",
+        "Перемещено ${ numberOfItems } элемента",
+        "Перемещено ${ numberOfItems } элементов",
+        "Перемещено ${ numberOfItems } элемента"
       ],
       "${ reason } has been disabled": [
         "${ reason } был отключен"
@@ -12369,6 +12399,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "Идентификатор митинга скопирован в буфер обмена"
+      ],
+      "Move ${ n } file": [
+        "Переместить ${ n } файл",
+        "Переместить ${ n } файла",
+        "Переместить ${ n } файлов",
+        "Переместить ${ n } файлов"
+      ],
+      "Move ${ n } folder": [
+        "Переместить ${ n } папку",
+        "Переместить ${ n } папки",
+        "Переместить ${ n } папок",
+        "Переместить ${ n } папок"
+      ],
+      "Move ${ n } item": [
+        "Переместить ${ n } элемент",
+        "Переместить ${ n } элемента",
+        "Переместить ${ n } элементов",
+        "Переместить ${ n } элементов"
       ],
       "Passcode copied to clipboard": [
         "Код доступа скопирован в буфер обмена"
@@ -13365,6 +13413,9 @@
       ],
       "Enter a name": [
         "Введите имя"
+      ],
+      "Enter a new folder name": [
+        "Введите новое имя папки"
       ],
       "Filter folders": [
         "Фильтровать папки"
@@ -15918,6 +15969,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Создавайте лучшие электронные письма с помощью ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Создать новую папку"
       ],
       "Create contact": [
         "Создать контакт"

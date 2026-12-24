@@ -51,6 +51,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Προσθήκη ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Προσθήκη ${ count } αρχείου",
+        "Προσθήκη ${ count } αρχείων"
+      ],
       "Add ${ name }": [
         "Προσθέστε το ${ name }"
       ],
@@ -201,6 +205,9 @@
       "Clear": [
         "Καθαρισμός"
       ],
+      "Clear all": [
+        "Εκκαθάριση όλων"
+      ],
       "Clear browser data": [
         "Εκκαθάριση δεδομένων περιηγητή"
       ],
@@ -287,6 +294,9 @@
       ],
       "Copy email to clipboard": [
         "Αντιγραφή μηνύματος στο πρόχειρο"
+      ],
+      "Copy here": [
+        "Αντιγραφή εδώ"
       ],
       "Copy invite link": [
         "Αντιγραφή συνδέσμου πρόσκλησης"
@@ -512,6 +522,9 @@
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
       ],
+      "Forward": [
+        "Προώθηση"
+      ],
       "Forward as attachment": [
         "Προώθηση ως συνημμένο"
       ],
@@ -596,6 +609,9 @@
       "Hide more benefits": [
         "Απόκρυψη περισσότερων οφελών"
       ],
+      "Hide selected files": [
+        "Απόκρυψη επιλεγμένων αρχείων"
+      ],
       "Image could not be loaded with tracker protection.": [
         "Η εικόνα απέτυψε να φορτωθεί με προστασία παρακολούθησης."
       ],
@@ -640,6 +656,9 @@
       ],
       "Keep my subscription": [
         "Διατηρήστε την συνδρομή μου"
+      ],
+      "Keep uploading": [
+        "Συνέχιση μεταφόρτωσης"
       ],
       "Later": [
         "Αργότερα"
@@ -736,6 +755,9 @@
       ],
       "Move": [
         "Μετακίνηση"
+      ],
+      "Move here": [
+        "Μετακίνηση εδώ"
       ],
       "Move to folder": [
         "Μετακίνηση σε φάκελο"
@@ -884,6 +906,9 @@
       "Remove": [
         "Αφαίρεση"
       ],
+      "Remove ${ file.name }": [
+        "Αφαίρεση ${ file.name }"
+      ],
       "Remove access": [
         "Αφαίρεση πρόσβασης"
       ],
@@ -991,6 +1016,9 @@
       ],
       "Save changes": [
         "Αποθήκευση αλλαγών"
+      ],
+      "Save here": [
+        "Αποθήκευση εδώ"
       ],
       "Save photo to your gallery": [
         "Αποθήκευση φωτογραφίας στη γκαλερί σας"
@@ -1145,6 +1173,9 @@
       "Skip verification": [
         "Παράλειψη επαλήθευσης"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ταξινόμηση κατά ${ sortLabel }"
+      ],
       "Special Offer": [
         "Ειδική Προσφορά"
       ],
@@ -1168,6 +1199,9 @@
       ],
       "Stop transfers": [
         "Διακοπή μεταφορών"
+      ],
+      "Stop uploading": [
+        "Διακοπή μεταφόρτωσης"
       ],
       "Submit": [
         "Υποβολή"
@@ -1258,6 +1292,9 @@
       ],
       "Upgrade now": [
         "Αναβάθμιση τώρα"
+      ],
+      "Upload": [
+        "Ανέβασμα"
       ],
       "Upload and share files": [
         "Μεταφορτώστε και μοιραστείτε αρχεία"
@@ -1927,11 +1964,11 @@
       "Limited favorites": [
         "Περιορισμένα αγαπημένα"
       ],
+      "More daily chats": [
+        "Περισσότερες καθημερινές συνομιλίες"
+      ],
       "Strict no-logs policy": [
         "Αυστηρή πολιτική μη διατήρησης αρχείων καταγραφής"
-      ],
-      "Unlimited daily chats": [
-        "Απεριόριστες καθημερινές συνομιλίες"
       ],
       "Unlimited favorites for quick access": [
         "Απεριόριστα αγαπημένα για γρήγορη πρόσβαση"
@@ -1961,6 +1998,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Υψηλής ταχύτητας συνομιλίες και προηγμένα χαρακτηριστικά AI."
+      ],
+      "Privacy-first AI assistant": [
+        "Βοηθός Τεχνητής Νοημοσύνης με προτεραιότητα την προστασία της ιδιωτικής ζωής"
       ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
@@ -3238,6 +3278,16 @@
         "Λήψη για Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Άνοιγμα σε ${ DRIVE_SHORT_APP_NAME }"
@@ -3399,6 +3449,12 @@
         "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείου",
         "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείων"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Το ${ name } ανέβηκε, αλλά δεν ήταν δυνατό να προστεθεί στη λίστα"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } είναι το όνομα χρήστη σας. Για να δημιουργήσετε το ${ emailAddress }, παρακαλούμε μεταβείτε στις Ρυθμίσεις > Ταυτότητα και διευθύνσεις > Σύντομος τομέας (pm.me)"
       ],
@@ -3519,6 +3575,9 @@
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
       ],
+      "Couldn't load this folder.": [
+        "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου από τη συσκευή σας. Μπορεί να έχει μετακινηθεί, διαγραφεί ή το πρόγραμμα περιήγησης να έχασε πρόσβαση σε αυτό. Μεταφέρετε το ξανά ή ανεβάστε το με το κουμπί «Μεταφόρτωση»."
       ],
@@ -3590,6 +3649,9 @@
       "External invitations are temporarily disabled.": [
         "Οι εξωτερικές προσκλήσεις είναι προσωρινά απενεργοποιημένες"
       ],
+      "Failed to add the files. Try again.": [
+        "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
+      ],
       "Failed to change permissions settings": [
         "Αποτυχία αλλαγής ρυθμίσεων δικαιωμάτων"
       ],
@@ -3638,6 +3700,9 @@
       "Failed to get inviter keys": [
         "Αποτυχία λήψης κλειδιών προσκλητού"
       ],
+      "Failed to load files": [
+        "Αποτυχία φόρτωσης αρχείων"
+      ],
       "Failed to load signature details, please try again later": [
         "Αποτυχία φόρτωσης λεπτομερειών υπογραφής, παρακαλούμε δοκιμάστε ξανά αργότερα"
       ],
@@ -3653,6 +3718,9 @@
       "Failed to load the STL preview": [
         "Αποτυχία φόρτωσης της προεπισκόπησης STL"
       ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
+      ],
       "Failed to open to contact": [
         "Αποτυχία ανοίγματος επαφής"
       ],
@@ -3667,6 +3735,12 @@
       ],
       "Failed to update public share node": [
         "Αποτυχία ενημέρωσης δημόσιου κόμβου κοινοποίησης"
+      ],
+      "Failed to upload ${ name }": [
+        "Αποτυχία μεταφόρτωσης του ${ name }"
+      ],
+      "Failed to upload files": [
+        "Αποτυχία μεταφόρτωσης αρχείων"
       ],
       "Failed to verify invitation": [
         "Αποτυχία επαλήθευσης πρόσκλησης"
@@ -5309,6 +5383,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας\n— απεριόριστα **hide-my-email ψευδώνυμα** και **ειδοποιήσεις dark-web** εάν τα δεδομένα σας διαρρεύσουν ποτέ."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας, με απεριόριστα hide-my-email ψευδώνυμα και ειδοποιήσεις dark-web σε περίπτωση διαρροής των δεδομένων σας."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } μέλος)",
         "(${ memberCount } μέλη)"
@@ -5535,6 +5612,9 @@
       "Can't move a folder into itself": [
         "Δεν είναι δυνατή η μετακίνηση ενός φακέλου μέσα στον ίδιο τον φάκελο"
       ],
+      "Can't move to another location": [
+        "Δεν είναι δυνατή η μετακίνηση σε άλλη τοποθεσία"
+      ],
       "Can't read this file": [
         "Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου"
       ],
@@ -5555,6 +5635,9 @@
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Έλεγχος επαφής ${ progress } από ${ max }..."
+      ],
+      "Checking if you can upload into this folder": [
+        "Έλεγχος αν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ],
       "Choose a plan that works best for you.": [
         "Επιλέξτε το πλάνο που σας ταιριάζει καλύτερα."
@@ -5600,6 +5683,9 @@
       ],
       "Copy your referral link": [
         "Αντιγράψτε τον σύνδεσμο παραπομπής σας"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
       ],
       "Could not scan file for malware": [
         "Δεν ήταν δυνατή η σάρωση του αρχείου για κακόβουλο λογισμικό"
@@ -5818,6 +5904,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Μόνο αρχεία (όχι φωτογραφίες, ${ DOCS_APP_NAME } ή ${ SHEETS_APP_NAME }) - έως 100 GB συνολικά, 100.000 αρχεία και 50 GB ανά αρχείο"
       ],
+      "Files still uploading will be cancelled.": [
+        "Τα αρχεία που εξακολουθούν να μεταφορτώνονται θα ακυρωθούν."
+      ],
       "Find your files": [
         "Βρείτε τα αρχεία σας"
       ],
@@ -5865,6 +5954,9 @@
       ],
       "here": [
         "εδώ"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email ψευδωνύμα και ειδοποιήσεις dark-web"
       ],
       "High Priority": [
         "Υψηλή προτεραιότητα"
@@ -6177,11 +6269,17 @@
       "No email address": [
         "Δεν υπάρχει διεύθυνση E-mail"
       ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
       "No group found": [
         "Καμία ομάδα δεν βρέθηκε"
       ],
       "No issue found": [
         "Δεν βρέθηκε πρόβλημα"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
       ],
       "No payment is required at this time.": [
         "Δεν απαιτείται πληρωμή αυτή τη στιγμή."
@@ -6212,6 +6310,9 @@
       ],
       "Not in My files": [
         "Όχι στα Αρχεία μου"
+      ],
+      "Not supported": [
+        "Δεν υποστηρίζεται"
       ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Σημείωση: Σε συσκευές όπου εγκαταστήσατε το ${ DRIVE_APP_NAME }, κάποια δεδομένα ίσως είναι ακόμα διαθέσιμα."
@@ -6245,6 +6346,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Ένα η περισσότερα από τα αξιόπιστα κλειδιά σας έχουν επισημανθεί ως \"παραβιασμένα\" από τον κάτοχό τους. Σας συνιστούμε να τα επισημάνετε ως \"μη αξιόπιστα\"."
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ανοίξτε έναν φάκελο αυτής της συσκευής για να ανεβάσετε αρχεία σε αυτόν"
+      ],
+      "Open a folder to upload into it": [
+        "Ανοίξτε έναν φάκελο για μεταφόρτωση σε αυτόν"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Ανοίξτε τον οδηγό για προτεινόμενες ενέργειες και χρήσιμους συνδέσμους."
@@ -6539,6 +6649,10 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Επιλέξτε τη μορφή ηλεκτρονικού ταχυδρομείου που θέλετε να χρησιμοποιηθεί από προεπιλογή κατά την αποστολή ενός E-mail σε αυτό το E-mail."
       ],
+      "Select up to ${ maxItems } file": [
+        "Επιλέξτε έως ${ maxItems } αρχείο",
+        "Επιλέξτε έως ${ maxItems } αρχεία"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Επιλέξτε ποια ημερολόγια θέλετε να εισαγάγετε. Θα δημιουργηθεί ένα νέο ημερολόγιο για κάθε εισαγόμενο ημερολόγιο σύμφωνα με τον αριθμό των ημερολογίων που είναι διαθέσιμα στο πλάνο σας."
       ],
@@ -6721,6 +6835,9 @@
       "This folder is empty": [
         "Αυτός ο φάκελος είναι κενός"
       ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Αυτό είναι ένα όνομα ή παρατσούκλι για τον οργανισμό σας, το οποίο θα βλέπουν οι χρήστες σας. Μπορείτε να το αλλάξετε ανά πάσα στιγμή."
       ],
@@ -6881,6 +6998,13 @@
       "Unsupported file type for Photos": [
         "Μη υποστηριζόμενος τύπος αρχείου για Φωτογραφίες"
       ],
+      "Up to ${ maxItems }": [
+        "Έως και ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Έως ${ maxItems } αρχείο",
+        "Έως ${ maxItems } αρχεία"
+      ],
       "Update required": [
         "Απαιτείται ενημέρωση"
       ],
@@ -6914,6 +7038,9 @@
       "Uploading": [
         "Γίνεται μεταφόρτωση"
       ],
+      "Uploading ${ progress }%": [
+        "Μεταφόρτωση ${ progress }%"
+      ],
       "Uppercase and lowercase letters": [
         "Κεφαλαία και πεζά γράμματα"
       ],
@@ -6940,6 +7067,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Ο αριθμός έκδοσης αντιγράφηκε με επιτυχία στο πρόχειρο"
+      ],
+      "View only": [
+        "Ανάγνωση μόνο"
       ],
       "View request": [
         "Προβολή αίτησης"
@@ -7131,6 +7261,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Μπορείτε να ενεργοποιήσετε τις ειδοποιήσεις, για να λαμβάνετε ειδοποιήσεις όταν φτάνουν νέα email σε αυτόν το φάκελο."
+      ],
+      "You can't upload into this folder": [
+        "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ],
       "You cannot undo this action.": [
         "Δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια."
@@ -7545,6 +7678,9 @@
       "Billing cycle": [
         "Κύκλος χρέωσης"
       ],
+      "Breadcrumb": [
+        "Ίχνος πλοήγησης"
+      ],
       "Browser": [
         "Πρόγραμμα περιήγησης"
       ],
@@ -7780,6 +7916,9 @@
       "Folder": [
         "Φάκελος"
       ],
+      "Folder ${ row.name }": [
+        "Φάκελος ${ row.name }"
+      ],
       "Folder location": [
         "Τοποθεσία φακέλου"
       ],
@@ -7900,6 +8039,9 @@
       "My Albums": [
         "Τα Άλμπουμ μου"
       ],
+      "My files": [
+        "Τα Αρχεία μου"
+      ],
       "Name": [
         "Όνομα"
       ],
@@ -7927,6 +8069,9 @@
       "Notification": [
         "Ειδοποίηση"
       ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
+      ],
       "Operating system": [
         "Λειτουργικό σύστημα (OS)"
       ],
@@ -7935,6 +8080,9 @@
       ],
       "Optional": [
         "Προαιρετικό"
+      ],
+      "Optional add-ons": [
+        "Προαιρετικά πρόσθετα"
       ],
       "Other": [
         "Άλλο"
@@ -8632,6 +8780,9 @@
       "${ seats } seat included": [
         "${ seats } θέση περιλαμβάνεται",
         "${ seats } θέσεις περιλαμβάνονται"
+      ],
+      "End-to-end encrypted video calls": [
+        "Διατερματικά κρυπτογραφημένες βιντεοκλήσεις"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Μπορείτε να έχετε έως και ${ TRIAL_MAX_MEET_SEATS } θέσεις ${ MEET_SHORT_APP_NAME } κατά τη διάρκεια της δοκιμαστικής περιόδου."
@@ -10950,6 +11101,9 @@
       "Name or email address": [
         "Όνομα ή ηλ. διεύθυνση"
       ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
       "New name": [
         "Νέο όνομα"
       ],
@@ -12512,6 +12666,9 @@
       "Add credit/debit card": [
         "Προσθήκη πιστωτικής/χρεωστικής κάρτας"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Προσθήκη αρχείων από ${ DRIVE_APP_NAME }"
+      ],
       "Add to ${ groupCount } group": [
         "Προσθέστε στη ${ groupCount } ομάδα επαφών",
         "Προσθέστε στις ${ groupCount } ομάδες επαφών"
@@ -12657,6 +12814,10 @@
       ],
       "Continue with partial import?": [
         "Συνέχιση με μερική εισαγωγή;"
+      ],
+      "Copy ${ count } item": [
+        "Αντιγραφή ${ count } στοιχείου",
+        "Αντιγραφή ${ count } στοιχείων"
       ],
       "Coupon": [
         "Κουπόνι"
@@ -13008,6 +13169,10 @@
       "More storage needed to finish your import": [
         "Απαιτείται περισσότερος αποθηκευτικός χώρος για την ολοκλήρωση της εισαγωγής σας"
       ],
+      "Move ${ count } item": [
+        "Μετακίνηση ${ count } στοιχείου",
+        "Μετακίνηση ${ count } στοιχείων"
+      ],
       "My files": [
         "Τα αρχεία μου"
       ],
@@ -13204,6 +13369,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Αποθηκεύστε το για αργότερα στο ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
       "Search": [
         "Αναζήτηση"
       ],
@@ -13315,6 +13483,9 @@
       "Stop transfers?": [
         "Διακοπή μεταφορών;"
       ],
+      "Stop uploading?": [
+        "Διακοπή μεταφόρτωσης;"
+      ],
       "Subscribe to ${ planTitle }": [
         "Εγγραφείτε στο ${ planTitle }"
       ],
@@ -13324,8 +13495,14 @@
       "Summary": [
         "Περίληψη"
       ],
+      "This file has a missing or invalid signature": [
+        "Αυτός το αρχείο έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Αυτό το αρχείο έχει απούσα ή μη έγκυρη υπογραφή. Για πληροφορίες, μεταβείτε στο Μενού (⋮) → Λεπτομέρειες."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Αυτός ο φάκελος έχει απούσα ή μη έγκυρη υπογραφή. Για πληροφορίες, μεταβείτε στο Μενού (⋮) → Λεπτομέρειες."

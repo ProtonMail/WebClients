@@ -1055,6 +1055,9 @@
       "move emails to": [
         "mover e-mails para"
       ],
+      "Move here": [
+        "Mover aqui"
+      ],
       "Move to": [
         "Mover para"
       ],
@@ -1154,14 +1157,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Abrir ${ name } no ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Abrir ${ row.name }"
-      ],
       "Open debug menu": [
         "Abrir o menu de depuração"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Abrir no ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Abrir listas de e-mails"
@@ -1676,6 +1673,9 @@
       "Toggle settings": [
         "Alternar configurações"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Expandir/recolher subpastas de ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Alternar painel da VPN"
       ],
@@ -1936,6 +1936,11 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Renomear ${ label } para…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open file": [
+        "Abrir arquivo"
       ]
     },
     "Action: Sheets": {
@@ -2899,11 +2904,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Mais bate-papos diários"
+      ],
       "Strict no-logs policy": [
         "Política rigorosa de inexistência de registros"
-      ],
-      "Unlimited daily chats": [
-        "Bate-papos diários ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -4267,6 +4272,9 @@
       "Available storage: ${ storageText }": [
         "Armazenamento disponível: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Voltar para Free, a não ser que faça upgrade"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Bloqueie a capacidade do Google de criar um perfil seu. O Gmail não pode ver o que você faz no ${ MAIL_APP_NAME }"
       ],
@@ -4869,11 +4877,18 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } não pode se conectar na sua conta externa"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } foi atualizado. Recarregue a página"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } para <${ email }>. Você pode adicionar outra chave ou desligar a criptografia para este contato para resolver o problema."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Você também pode conferir nossa ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Erro ao mover ${ failureItems.length } item",
+        "Erro ao mover ${ failureItems.length } itens"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } está em branco e não foi enviado"
@@ -4958,6 +4973,9 @@
       ],
       "Cannot export this contact": [
         "Não é possível exportar este contato."
+      ],
+      "Cannot find move target": [
+        "Não foi possível encontrar o destino do movimento"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Não é possível mover o item sem um nome válido, por favor, renomeie o item primeiro"
@@ -5139,9 +5157,6 @@
       "Expiration date cannot be in the past": [
         "A data de expiração não pode ser anterior ao passado"
       ],
-      "Failed loading group members": [
-        "Falha ao carregar membros do grupo"
-      ],
       "Failed to add the files. Try again.": [
         "Erro ao adicionar o arquivo. Tente novamente."
       ],
@@ -5171,6 +5186,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Erro na criptografia do anexo. Tente novamente."
+      ],
+      "Failed to expand folder": [
+        "Falha ao expandir a pasta"
       ],
       "Failed to get invitee keys": [
         "Falha ao obter as chaves do convidado"
@@ -5344,9 +5362,6 @@
       ],
       "Name must not be empty": [
         "O nome não pode estar vazio"
-      ],
-      "Network error": [
-        "Erro de rede"
       ],
       "Network error: Please check your connection and try again.": [
         "Erro de conexão: Verifique sua conexão com a internet e tente novamente."
@@ -7615,6 +7630,9 @@
         "Todos os seus contatos serão importados, até o limite de ${ maxContact }",
         "Todos os seus contatos serão importados, até o limite de ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Já nesta pasta"
+      ],
       "American Express SafeKey logo": [
         "Logotipo do American Express SafeKey"
       ],
@@ -7776,6 +7794,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Não consegue encontrar o que procura? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Não é possível mover uma pasta para si mesma"
+      ],
+      "Can't write into folder": [
+        "Não é possível escrever na pasta"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Não consegue lembrar sua senha? Nós podemos ajudar a limpar os dados criptografados de todos os contatos criptografados com esta chave e, no processo, descartar o alerta."
@@ -8795,6 +8819,9 @@
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Uma ou mais de suas chaves de confiança foram marcadas como \"comprometidas\" pelo proprietário. Recomendamos que você \"desconfie\" dessas chaves."
       ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
       "open draft": [
         "abrir rascunho"
       ],
@@ -9195,6 +9222,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Parece que você está a par de tudo agora"
+      ],
+      "Select a destination folder": [
+        "Selecione uma pasta de destino"
+      ],
+      "Select a folder to move to.": [
+        "Selecione uma pasta para onde deseja mover."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Selecione ${ elementsCount } item em ${ location }",
@@ -11415,6 +11448,9 @@
       "One-time codes": [
         "Código de uso único"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operacional"
       ],
@@ -11423,6 +11459,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionais"
       ],
       "or": [
         "ou"
@@ -12234,6 +12273,14 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Ativar ${ reason }"
+      ]
+    },
+    "Lumo safety check": {
+      "Couldn't check": [
+        "Não foi possível verificar"
+      ],
+      "Not sure": [
+        "Não tenho certeza"
       ]
     },
     "lumo_2026: feature": {
@@ -13586,8 +13633,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" criado com sucesso"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" movido"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } criado"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } item movido",
+        "${ numberOfItems } itens movidos"
       ],
       "${ reason } has been disabled": [
         "${ reason } foi desativado"
@@ -13612,6 +13666,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "O ID da reunião foi copiado para área de transferência"
+      ],
+      "Move ${ n } file": [
+        "Mover ${ n } arquivo",
+        "Mover ${ n } arquivos"
+      ],
+      "Move ${ n } folder": [
+        "Mover ${ n } pasta",
+        "Mover ${ n } pastas"
+      ],
+      "Move ${ n } item": [
+        "Mover ${ n } item",
+        "Mover ${ n } itens"
       ],
       "Passcode copied to clipboard": [
         "Código de acesso copiado para a área de transferência"
@@ -14818,6 +14884,9 @@
       "Enter a name": [
         "Insira um nome"
       ],
+      "Enter a new folder name": [
+        "Digite o nome para nova pasta"
+      ],
       "Filter folders": [
         "Filtrar pastas"
       ],
@@ -15344,6 +15413,9 @@
       ],
       "Starred": [
         "Favorito"
+      ],
+      "Unread": [
+        "Não lida"
       ]
     },
     "Section": {
@@ -17344,6 +17416,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Crie e-mails melhores com o ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Criar uma pasta"
       ],
       "Create contact": [
         "Criar contato"

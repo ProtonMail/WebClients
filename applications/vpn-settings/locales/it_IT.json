@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Aggiungi un indirizzo o un dominio"
       ],
+      "Add admin role": [
+        "Aggiungi ruolo di amministratore"
+      ],
       "Add and verify": [
         "Aggiungi e verifica"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Applica"
+      ],
+      "Apply code": [
+        "Applica il codice"
       ],
       "Approve": [
         "Approva"
@@ -496,8 +502,17 @@
       "Change": [
         "Modifica"
       ],
+      "Change billing address": [
+        "Cambia indirizzo di fatturazione"
+      ],
+      "Change billing period": [
+        "Cambia il periodo di fatturazione"
+      ],
       "Change configuration": [
         "Modificare la configurazione"
+      ],
+      "Change currency": [
+        "Cambia valuta"
       ],
       "Change email": [
         "Modifica email"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Cambia la password"
+      ],
+      "Change payment method": [
+        "Cambiare metodo di pagamento?"
       ],
       "Change plan": [
         "Cambia piano"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Rimuovi pulsante"
+      ],
+      "Remove code": [
+        "Rimuovi codice"
       ],
       "Remove domain": [
         "Rimuovi dominio"
@@ -2756,11 +2777,11 @@
       "Limited favorites": [
         "Numero limitato di preferiti"
       ],
+      "More daily chats": [
+        "Più chat quotidiane"
+      ],
       "Strict no-logs policy": [
         "Rigida politica contro i registri"
-      ],
-      "Unlimited daily chats": [
-        "Numero illimitato di chat al giorno"
       ],
       "Unlimited favorites for quick access": [
         "Preferiti senza limiti per consultazione rapida"
@@ -2790,6 +2811,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Chat veloci e funzioni AI avanzate."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistente IA che mette la privacy al primo posto"
       ],
       "Private video calls for the conversations that matter.": [
         "Videochiamate private per le conversazioni importanti."
@@ -5553,6 +5577,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Le modifiche ai ruoli non sono state salvate perché non è stato possibile caricare i ruoli dell'utente."
       ],
+      "Role name already taken": [
+        "Nome del ruolo già in uso"
+      ],
       "Select a user from your organization.": [
         "Seleziona un utente dalla tua organizzazione."
       ],
@@ -5688,6 +5715,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Questo file di recupero non corrisponde ai dati di recupero attuali del tuo account. Potrebbe essere obsoleto o appartenere a un account diverso. Prova un altro metodo di recupero."
       ],
+      "This role no longer exists": [
+        "Questo ruolo non esiste più"
+      ],
       "This service account no longer exists.": [
         "Quest'account di servizio non esiste più."
       ],
@@ -5738,6 +5768,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Usa lettere minuscole, numeri e trattini."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilizzare solo lettere, cifre e singoli spazi tra le parole"
       ],
       "Username must begin with a letter or digit": [
         "Il nome utente deve iniziare con una lettera o un numero."
@@ -6749,6 +6782,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Aggiungi ruoli delegati a un gruppo per concedere ai suoi membri solo le autorizzazioni specifiche di cui hanno bisogno, mantenendo separati i poteri di amministratore completo e sicuro il tuo ambiente."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "I ruoli di gruppo esistenti rimangono attivi finché non vengono rimossi. Effettua l'upgrade a un piano superiore per assegnare nuovi ruoli ai gruppi."
+      ],
       "General": [
         "Generale"
       ],
@@ -7546,6 +7582,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di perdite dei tuoi dati."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità, con alias hide-my-email illimitati e avvisi sul dark web nel caso in cui i tuoi dati vengano divulgati."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } richiesta per la connessione a livello di Paese."
@@ -8432,6 +8471,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Inserisci la password dell'organizzazione per ripristinare i privilegi di amministratore. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Inserisci il nome e la descrizione del ruolo."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Inserisci il codice di verifica inviato a ${ destinationText }."
       ],
@@ -8585,6 +8627,9 @@
       "here": [
         "qui"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias Hide-my-email e avvisi sul dark web"
+      ],
       "High Priority": [
         "Priorità alta"
       ],
@@ -8653,6 +8698,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Se hai reimpostato di recente la password, puoi ${ recoveryMethodLink } per sbloccare i tuoi dati. Se ciò è dovuto a una vecchia reimpostazione della password, puoi fare in modo che il messaggio non venga più visualizzato."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Se hai già effettuato un pagamento, annulla e attendi qui la conferma."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Se il tuo account è gestito da un'organizzazione, contatta l'amministratore per reimpostare la password."
@@ -9635,6 +9683,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Questo potrebbe richiedere del tempo. Non chiudere questa pagina e non disconnetterti da Internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Quest'operazione creerà un nuovo indirizzo Bitcoin e un nuovo importo. Invia Bitcoin solo al nuovo indirizzo."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Questo metodo di recupero dati richiede un'opzione di reimpostazione della password (email o SMS)"
       ],
@@ -10057,6 +10108,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Abbiamo bisogno di verificare il tuo pagamento con la tua banca."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verrà verificato il pagamento in Bitcoin solo quando è selezionata l'opzione Bitcoin. Se in seguito torni a utilizzare Bitcoin, l'indirizzo rimarrà invariato."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Ti consigliamo di aggiungere server in diverse località (uno per città) per massimizzare la ridondanza."
@@ -11476,6 +11530,9 @@
       "Optional": [
         "Facoltativo"
       ],
+      "Optional add-ons": [
+        "Componenti aggiuntivi opzionali"
+      ],
       "Organization name": [
         "Nome dell'organizzazione"
       ],
@@ -11613,6 +11670,12 @@
       ],
       "Reward": [
         "Ricompensa"
+      ],
+      "Role description": [
+        "Descrizione del ruolo"
+      ],
+      "Role name": [
+        "Nome del ruolo"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -12559,6 +12622,9 @@
       "${ seats } seat included": [
         "${ seats } licenza inclusa",
         "${ seats } licenze incluse"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videochiamate crittografate end-to-end"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puoi avere fino a ${ TRIAL_MAX_MEET_SEATS } licenze ${ MEET_SHORT_APP_NAME } durante il periodo di prova."
@@ -18708,6 +18774,9 @@
       "Role deleted": [
         "Ruolo eliminato"
       ],
+      "Role updated": [
+        "Ruolo aggiornato"
+      ],
       "Service account deleted": [
         "Account di servizio eliminato"
       ],
@@ -19228,6 +19297,9 @@
       "Application access": [
         "Accesso all'applicazione"
       ],
+      "Apply code?": [
+        "Applicare il codice?"
+      ],
       "Apply gift code": [
         "Applica codice regalo"
       ],
@@ -19303,6 +19375,15 @@
       "Catch-all address": [
         "Indirizzi Catch-all"
       ],
+      "Change billing address?": [
+        "Cambiare l'indirizzo di fatturazione?"
+      ],
+      "Change billing period?": [
+        "Cambiare il periodo di fatturazione?"
+      ],
+      "Change currency?": [
+        "Cambiare valuta?"
+      ],
       "Change login password": [
         "Cambia la password di accesso"
       ],
@@ -19314,6 +19395,12 @@
       ],
       "Change password": [
         "Modifica la password"
+      ],
+      "Change payment method?": [
+        "Cambiare il metodo di pagamento?"
+      ],
+      "Change plan?": [
+        "Cambiare piano?"
       ],
       "Change role": [
         "Modifica privilegi"
@@ -19399,6 +19486,9 @@
       ],
       "Create a new gateway": [
         "Crea un nuovo gateway"
+      ],
+      "Create admin role": [
+        "Crea ruolo di amministratore"
       ],
       "Create Gateway": [
         "Crea Gateway"
@@ -19619,6 +19709,9 @@
       ],
       "Downloads": [
         "Download"
+      ],
+      "Edit admin role": [
+        "Modifica ruolo di amministratore"
       ],
       "Edit billing address": [
         "Modifica indirizzo di fatturazione"
@@ -20060,6 +20153,9 @@
       "Remove Always-on VPN device profile": [
         "Rimuovi il profilo del dispositivo VPN sempre attivo"
       ],
+      "Remove code?": [
+        "Rimuovere il codice?"
+      ],
       "Remove device?": [
         "Rimuovere il dispositivo?"
       ],
@@ -20134,6 +20230,9 @@
       ],
       "Revoke certificate?": [
         "Revoca il certificato?"
+      ],
+      "Role details": [
+        "Dettagli del ruolo"
       ],
       "SAML authentication": [
         "Autenticazione SAML"
@@ -21227,6 +21326,9 @@
       ],
       "Email": [
         "Email"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "I ruoli esistenti rimangono attivi finché non vengono rimossi. Il tuo piano ti consente di assegnare solo il ruolo di Amministratore dell'organizzazione."
       ],
       "General": [
         "Generale"

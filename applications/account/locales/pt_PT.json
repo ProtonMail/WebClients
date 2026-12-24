@@ -121,11 +121,17 @@
       "Close account": [
         "Fechar conta"
       ],
+      "Compare plans": [
+        "Comparar planos"
+      ],
       "Connected addresses": [
         "Endereços ligados"
       ],
       "Connected apps": [
         "Aplicações conectadas"
+      ],
+      "Custom domain": [
+        "Domínio personalizado"
       ],
       "Customer support": [
         "Apoio ao cliente"
@@ -165,6 +171,9 @@
       ],
       "Inbox layout": [
         "Disposição da caixa de entrada"
+      ],
+      "Inbox tabs": [
+        "Separadores de caixa de entrada"
       ],
       "Included apps": [
         "Aplicações incluídas"
@@ -208,6 +217,9 @@
       "Out of office": [
         "Ausente do escritório"
       ],
+      "Outlook, Apple Mail, and Thunderbird": [
+        "Outlook, Apple Mail, e Thunderbird"
+      ],
       "Password reminder": [
         "Lembrete da palavra-passe"
       ],
@@ -241,6 +253,9 @@
       "Referral link": [
         "Hiperligação de recomendação"
       ],
+      "Referral rewards": [
+        "Recompensas por recomendação"
+      ],
       "Reset member password": [
         "Redefinir palavra-passe de membro"
       ],
@@ -252,6 +267,9 @@
       ],
       "Shared server access": [
         "Acesso de servidor partilhado"
+      ],
+      "Sign-in history": [
+        "Histórico de autenticação"
       ],
       "Stop subscription renewal": [
         "Parar renovação da subscrição"
@@ -279,6 +297,9 @@
       ],
       "Trusted contacts": [
         "Contactos confiáveis"
+      ],
+      "Upgrade plan": [
+        "Atualizar plano"
       ],
       "Video conferencing": [
         "Videoconferência"
@@ -428,6 +449,9 @@
       "Add referral link to ${ MAIL_APP_NAME } signature": [
         "Adicionar ligação de referência à assinatura de ${ MAIL_APP_NAME }"
       ],
+      "Add service account": [
+        "Adicionar conta de serviço"
+      ],
       "Add sieve filter": [
         "Adicionar filtro Sieve"
       ],
@@ -533,6 +557,9 @@
       "Change": [
         "Alterar"
       ],
+      "Change billing period": [
+        "Alterar período de faturação"
+      ],
       "Change configuration": [
         "Alterar a configuração"
       ],
@@ -544,6 +571,9 @@
       ],
       "Change password": [
         "Alterar a palavra-passe"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
       ],
       "Change plan": [
         "Alterar plano"
@@ -1499,6 +1529,9 @@
       "Maybe later": [
         "Talvez mais tarde"
       ],
+      "Migrate": [
+        "Migrar"
+      ],
       "More": [
         "Mais"
       ],
@@ -1576,6 +1609,9 @@
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Abrir definições do ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ company.name } manually": [
+        "Abrir manualmente ${ company.name }"
       ],
       "Open ${ PASS_APP_NAME } in your browser": [
         "Abra o ${ PASS_APP_NAME } no seu navegador"
@@ -1889,6 +1925,9 @@
       "See plan features": [
         "Veja as funcionalidades do plano"
       ],
+      "See where you’re signed in": [
+        "Veja onde tem a sessão iniciada"
+      ],
       "Select": [
         "Selecionar"
       ],
@@ -2182,6 +2221,9 @@
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Alternar ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Toggle calendar list": [
+        "Alternar lista de calendário"
       ],
       "Top up": [
         "Recarregar"
@@ -2789,6 +2831,9 @@
       ],
       "Private scheduling": [
         "Agenda privada"
+      ],
+      "Private translation": [
+        "Tradução privada"
       ],
       "Secure cloud storage": [
         "Armazenamento na nuvem seguro"
@@ -3477,6 +3522,11 @@
         "Problema de acesso à página web"
       ]
     },
+    "Business signup action": {
+      "Start using ${ planTitle } now": [
+        "Começar a utilizar agora o ${ planTitle }"
+      ]
+    },
     "Button": {
       "Cancel": [
         "Cancelar"
@@ -3926,9 +3976,6 @@
       ],
       "Strict no-logs policy": [
         "Política rigorosa de não registo de atividade"
-      ],
-      "Unlimited daily chats": [
-        "Conversas diárias ilimitadas"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -7470,6 +7517,9 @@
       "Cannot verify who uploaded this file": [
         "Não é possível verificar quem enviou este ficheiro"
       ],
+      "Changes could not be saved. Please try again.": [
+        "Não foi possível guardar as alterações. Por favor, tente novamente."
+      ],
       "Checkout expired, please try again": [
         "A finalização da compra expirou. Tente novamente."
       ],
@@ -7601,9 +7651,6 @@
       "Expired": [
         "Expirado"
       ],
-      "Failed loading group members": [
-        "Falha ao carregar membros do grupo"
-      ],
       "Failed to activate your address. Please try again.": [
         "Não foi possível ativar o seu endereço. Tente novamente."
       ],
@@ -7618,6 +7665,9 @@
       ],
       "Failed to decrypt content key: ${ message }": [
         "Não foi possível desencriptar a chave do conteúdo: ${ message }"
+      ],
+      "Failed to decrypt revision metadata": [
+        "Não foi possível desencriptar os metadados da revisão"
       ],
       "Failed to get active sessions. Please ${ refresh } or try again later.": [
         "Erro ao obter sessões ativas. ${ refresh } ou tente novamente mais tarde."
@@ -7803,9 +7853,6 @@
       ],
       "Name required": [
         "Nome obrigatório"
-      ],
-      "Network error": [
-        "Erro de rede"
       ],
       "No active sessions": [
         "Sem sessões ativas"
@@ -8001,6 +8048,9 @@
         "Destinatário duplicado removido: ${ joinedRecipients }",
         "Destinatários duplicados removidos: ${ joinedRecipients }"
       ],
+      "Request aborted": [
+        "Pedido abortado"
+      ],
       "Request timed out": [
         "O pedido expirou"
       ],
@@ -8057,6 +8107,9 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Alguns dos nomes das suas etiquetas excedem o limite máximo de carateres do ${ MAIL_APP_NAME }. Personalize a importação para editar esses nomes."
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Não foi possível desencriptar algumas chaves da conta de serviço "
       ],
       "Something went wrong": [
         "Algo correu mal"
@@ -8295,6 +8348,12 @@
       "You do not have access to this item": [
         "Não tem acesso a este artigo"
       ],
+      "You do not have permission to delete service accounts.": [
+        "Não tem permissão para eliminar as contas de serviço."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Não tem permissão para atualizar as contas de serviço."
+      ],
       "You have reached the maximum number of calendars.": [
         "Atingiu o número máximo de calendários."
       ],
@@ -8498,6 +8557,9 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Peça ao seu administrador para ativar o monitor de conta."
+      ],
+      "Check your internet connection and try again.": [
+        "Verifique a sua ligação à Internet e tente novamente."
       ],
       "Error: ${ errorMessage }": [
         "Erro: ${ errorMessage }"
@@ -9650,6 +9712,9 @@
       "App": [
         "Aplicação"
       ],
+      "Assigned to": [
+        "Atribuído a"
+      ],
       "Best deal": [
         "Melhor oferta"
       ],
@@ -9721,6 +9786,9 @@
       ],
       "Protection": [
         "Protecção"
+      ],
+      "Role": [
+        "Função"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Poupe em grande nas melhores promoções do ${ VPN_APP_NAME }"
@@ -10453,6 +10521,9 @@
         "${ n } endereço",
         "${ n } endereços"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicação de terceiros)"
+      ],
       "${ name } for Android": [
         "${ name } para Android"
       ],
@@ -10913,6 +10984,9 @@
       "Allow users to connect to secure shared servers from the **Countries** section of the ${ VPN_APP_NAME } app.": [
         "Permita que os utilizadores se conectem para proteger os servidores partilhados na secção **Países** da aplicação do ${ VPN_APP_NAME }."
       ],
+      "Allow your organization to use the ${ LUMO_APP_NAME } API": [
+        "Permita que a sua organização utilize a API do ${ LUMO_APP_NAME }"
+      ],
       "Allowing QR code sign-in will let you sign in by scanning a QR code if you forget your password. All you need is to be signed in to a ${ BRAND_NAME } service on another device.": [
         "Permitir o início de sessão por código QR permitir-lhe-á iniciar sessão digitalizando um código QR se se esquecer da sua palavra-passe. Tudo o que precisa é de ter a sessão iniciada num serviço da ${ BRAND_NAME } noutro dispositivo."
       ],
@@ -10921,6 +10995,9 @@
       ],
       "Already allocated": [
         "Já foi alocado"
+      ],
+      "Already approved this sign-in?": [
+        "Já aprovou esta autenticação?"
       ],
       "Already used": [
         "Já utilizado"
@@ -11264,6 +11341,9 @@
       ],
       "Compromised": [
         "Comprometido"
+      ],
+      "Configure Always-on VPN": [
+        "Configurar Sempre com VPN"
       ],
       "Configure SAML authentication for your organization through an identity provider (IdP). This will enable SAML for the whole organization.": [
         "Configure a autenticação SAML para a sua organização através de um fornecedor de identidade. Isto irá ativar o SAML para toda a organização."
@@ -11775,6 +11855,9 @@
       "Failed to fetch logs.": [
         "Erro na obtenção dos registos."
       ],
+      "Fast and focused. Email and calendar, right on your desktop.": [
+        "Rápido e focado. E-mail e calendário, diretamente no seu ambiente de trabalho."
+      ],
       "Featured in": [
         "Em destaque em"
       ],
@@ -11801,6 +11884,12 @@
       ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Os filtros funcionam em todos os e-mails, incluindo recebidos e enviados. Cada filtro deve conter pelo menos um nome, uma condição e uma acção."
+      ],
+      "Find your files": [
+        "Encontrar os seus ficheiros"
+      ],
+      "Folders are where your messages are stored. A message can only be in one folder.": [
+        "As pastas estão onde sao guardadas as suas mensagens. Uma mensagem só pode estar numa pasta."
       ],
       "for ${ price }": [
         "por ${ price }"
@@ -13049,11 +13138,17 @@
       "Signing out of other devices": [
         "A terminar sessão nos outros dispositivos"
       ],
+      "Signup link no longer valid": [
+        "A hiperligação de autenticação já não é válida"
+      ],
       "Smart Routed through a different country.": [
         "Encaminhado de forma inteligente através de outro país."
       ],
       "Smart Routed through: ${ joinedCountries }.": [
         "Encaminhado de forma inteligente através de: ${ joinedCountries }."
+      ],
+      "Smart Routing": [
+        "Smart Routing"
       ],
       "SMTP submission allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME } for your custom domain addresses.": [
         "A submissao por SMTP permite que os dispositivos ou serviços de terceiros enviem correio eletrónico através do ${ MAIL_APP_NAME } para os seus endereços de domínio personalizado."
@@ -13292,6 +13387,9 @@
       "These credentials cannot be used to sign in to our official ${ VPN_APP_NAME } apps. ${ learnMore }": [
         "Estas credenciais não podem ser utilizadas para iniciar sessão na nossa aplicação oficial ${ VPN_APP_NAME }. ${ learnMore }"
       ],
+      "They'll be in a new folder in My files.": [
+        "Eles irão estar numa nova pasta em 'Meus Ficheiros'."
+      ],
       "This account has been suspended due to a potential policy violation.": [
         "Esta conta foi suspensa devido a uma potencial violação da política."
       ],
@@ -13369,6 +13467,12 @@
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Este serviço não está disponível para utilizadores que iniciam sessão com o início de sessão único."
+      ],
+      "This sign-in request is no longer pending": [
+        "Este pedido de autenticação já não está pendente"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Esta autenticação não foi aprovada. Esta foi negada por outra sessão ou o pedido expirou."
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "Este token não estará disponível depois de fechar esta janela e não deve partilhá-lo com ninguém."
@@ -14285,6 +14389,9 @@
       "Your Always-on VPN device profile is ready to deploy.": [
         "O perfil de dispositivo de VPN sempre ativa está pronto para ser implementado."
       ],
+      "Your browser blocked the new tab.": [
+        "O seu navegador bloqueou o novo separador."
+      ],
       "Your calls to the ${ LUMO_APP_NAME } API.": [
         "As suas chamadas para a API do ${ LUMO_APP_NAME }."
       ],
@@ -14293,6 +14400,9 @@
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Os seus dados estão prontos para serem importados de ${ importedEmailAddressStrong } para a sua conta ${ BRAND_NAME }."
+      ],
+      "Your default language and time for ${ BRAND_NAME } services.": [
+        "O seu idioma predefinido e a hora para os serviços do ${ BRAND_NAME }."
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
         "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
@@ -14305,6 +14415,9 @@
       ],
       "your encrypted data will be locked": [
         "os seus dados encriptados serão bloqueados"
+      ],
+      "Your files have been successfully imported and encrypted from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Os seus ficheiros foram importados com sucesso e encriptados do Google Drive para ${ DRIVE_APP_NAME }."
       ],
       "Your files will be encrypted and then saved": [
         "Os seus ficheiros serão encriptados e depois guardados"
@@ -15323,6 +15436,9 @@
       ],
       "Auto-advance": [
         "Avanço automático"
+      ],
+      "Auto-delete trash and spam": [
+        "eliminar automaticamente o lixo e lixo eletrónico"
       ],
       "Auto-detect primary time zone": [
         "Detetar automaticamente o fuso horário principal"
@@ -16516,6 +16632,9 @@
       "Send in": [
         "Enviar em"
       ],
+      "Send invoices by email": [
+        "Enviar faturas por correio eletrónico"
+      ],
       "Sequences": [
         "Sequências"
       ],
@@ -16527,6 +16646,9 @@
       ],
       "Settings": [
         "Definições"
+      ],
+      "Share your invite link": [
+        "Partilhe a sua hiperligação de convite"
       ],
       "Share your referral link": [
         "Partilhar a sua ligação de referência"
@@ -16621,6 +16743,9 @@
       ],
       "Start weekday": [
         "Dia útil de início"
+      ],
+      "Start with your most recent": [
+        "Começar com a mais recente"
       ],
       "Starts with": [
         "Começa com"
@@ -16751,6 +16876,9 @@
       "Updates - Automated confirmations, alerts, and account updates": [
         "Atualizações - Confirmações automáticas, alertas e atualizações de conta"
       ],
+      "Upgrade": [
+        "Atualizar"
+      ],
       "Upload 1 or more encryption keys": [
         "Envie 1 ou mais chaves de encriptação"
       ],
@@ -16807,6 +16935,9 @@
       ],
       "VAT number": [
         "Número de IVA"
+      ],
+      "Vault": [
+        "Cofre"
       ],
       "Vault, item & secure link sharing": [
         "Partilha de cofre, itens e ligações seguras"
@@ -17940,8 +18071,14 @@
       "Today": [
         "Hoje"
       ],
+      "Today, ${ time }": [
+        "Hoje, ${ time }"
+      ],
       "Yesterday": [
         "Ontem"
+      ],
+      "Yesterday, ${ time }": [
+        "Ontem, ${ time }"
       ]
     },
     "Message": {
@@ -19443,6 +19580,9 @@
       "During your first month of using a ${ BRAND_NAME } product": [
         "Durante o seu primeiro mês de utilização de um produto da ${ BRAND_NAME }"
       ],
+      "Email subscriptions": [
+        "Subscrições de E-mail"
+      ],
       "In-app notifications": [
         "Notificações na aplicação"
       ],
@@ -20235,6 +20375,9 @@
       ]
     },
     "organization key reset": {
+      "Can you reach out to other administrators?": [
+        "Pode contactar outros administradores?"
+      ],
       "Converting users to private": [
         "A converter utilizadores para privado"
       ],
@@ -21299,20 +21442,69 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Permissões das políticas do ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
       "No permission": [
         "Sem permissão"
       ],
       "Organization only": [
         "Apenas a organização"
       ],
+      "Password generation rule": [
+        "Regra da geração de palavra-passe"
+      ],
       "Receive from all": [
         "Receber de todos"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
       ],
       "Send to all": [
         "Enviar a todos"
       ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
       "Setup incomplete": [
         "A configuração está incompleta."
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "Vault ownership": [
+        "Dono do cofre"
+      ]
+    },
+    "Permission action": {
+      "enable or disable accounts": [
+        "ativar ou desativar as contas"
+      ],
+      "export": [
+        "exportar"
+      ]
+    },
+    "Permission section": {
+      "Organization settings": [
+        "Definições da organização"
       ]
     },
     "Personal calendar section description": {
@@ -21574,6 +21766,9 @@
       ],
       "Comprehensive privacy and security suite.": [
         "Conjunto completo de privacidade e segurança."
+      ],
+      "Confidential video conferencing for your business.": [
+        "Conferência de vídeo confidencial para o seu negócio."
       ],
       "Defeat spam, tracking, and ads with encrypted email and a secure calendar.": [
         "Combata o lixo eletrónico, a monitorização, e os anúncios com ''e-mail'' encriptado e um calendário seguro."
@@ -22811,6 +23006,9 @@
       ],
       "Final approval needed to grant access across all ${ BRAND_NAME } services.": [
         "É necessária a aprovação final para conceder acesso a todos os serviços do ${ BRAND_NAME }."
+      ],
+      "Final approval needed to remove organization key access.": [
+        "Aprovação final necessária para remover o acesso da chave da organização."
       ],
       "From your identity provider": [
         "Do seu fornecedor de identidade"
@@ -26173,6 +26371,9 @@
       "Add ${ PASS_APP_NAME } to ${ browserName }": [
         "Adicionar ${ PASS_APP_NAME } a ${ browserName }"
       ],
+      "Add ${ PASS_APP_NAME } to your browser": [
+        "Adicionar o ${ PASS_APP_NAME } ao seu navegador."
+      ],
       "Add ${ totalServerCount } server?": [
         "Adicionar ${ totalServerCount } servidor?",
         "Adicionar ${ totalServerCount } servidores?"
@@ -26264,11 +26465,17 @@
       "Addresses": [
         "Endereços"
       ],
+      "Admin roles": [
+        "Funções de administrador"
+      ],
       "Advanced recovery options": [
         "Opções avançadas de recuperação"
       ],
       "Allocate storage": [
         "Alocar armazenamento"
+      ],
+      "Allow access to connect your Gmail": [
+        "Permitir acesso para conetar o seu Gmail"
       ],
       "Already have multiple accounts?": [
         "Já tem várias contas?"
@@ -26425,6 +26632,9 @@
       "Categories": [
         "Categorias"
       ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
       "Change login password": [
         "Alterar a palavra-passe de início de sessão"
       ],
@@ -26436,6 +26646,12 @@
       ],
       "Change password": [
         "Alterar a palavra-passe"
+      ],
+      "Change payment method?": [
+        "Alterar o método de pagamento?"
+      ],
+      "Change plan?": [
+        "Alterar plano|"
       ],
       "Change primary key?": [
         "Alterar chave primária?"
@@ -26488,6 +26704,9 @@
       "Compromised passwords": [
         "Palavras-passe comprometidas"
       ],
+      "Configure Always-on VPN device profile": [
+        "Configurar o perfil de dispositivo ’Sempre com VPN’"
+      ],
       "Configure migration": [
         "Configurar migração"
       ],
@@ -26523,6 +26742,9 @@
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
+      ],
+      "Connect your ${ ACCOUNT_APP_NAME }": [
+        "Ligue a sua ${ ACCOUNT_APP_NAME }"
       ],
       "Connect your custom domain": [
         "Ligue o seu domínio personalizado"
@@ -26605,6 +26827,9 @@
       ],
       "Created": [
         "Criação"
+      ],
+      "Creating accounts": [
+        "Criação de contas"
       ],
       "Creating user accounts": [
         "Criação das contas de utilizador"
@@ -26738,6 +26963,9 @@
       ],
       "Delete user?": [
         "Eliminar utilizador?"
+      ],
+      "Delete version history?": [
+        "Eliminar o histórico da versão?"
       ],
       "Deny access to user?": [
         "Recusar o acesso ao utilizador?"
@@ -26943,6 +27171,9 @@
       "Enable advanced account protection": [
         "Ativar a proteção avançada da conta"
       ],
+      "Enable service account?": [
+        "Ativar a conta de serviço?"
+      ],
       "Encryption and keys": [
         "Encriptação e chaves"
       ],
@@ -27003,6 +27234,9 @@
       ],
       "Filters": [
         "Filtros"
+      ],
+      "Final step": [
+        "Passo final"
       ],
       "Find email or username": [
         "Encontrar e-mail ou utilizador"
@@ -27569,6 +27803,9 @@
       "Refer a friend": [
         "Indique um amigo"
       ],
+      "Refer businesses": [
+        "Recomendar empresas"
+      ],
       "Reject device?": [
         "Rejeitar o dispositivo?"
       ],
@@ -27721,6 +27958,9 @@
       ],
       "Send new invite?": [
         "Enviar um novo convite?"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
       ],
       "Session limit reached": [
         "Atingido o limite da sessão"
@@ -28515,6 +28755,9 @@
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "O Gmail categoriza automaticamente alguns e-mails como Social ou Promoções. Pode selecionar para onde importar estes e-mails."
       ],
+      "Grant access to your ${ providerName } account to start a migration": [
+        "Conceda acesso à sua conta ${ providerName } para iniciar uma migração"
+      ],
       "Group emails in the same conversation together in your Inbox or display them separately.": [
         "Agrupar e-mails da mesma conversa na sua caixa de entrada ou mostrá-los separadamente."
       ],
@@ -29293,6 +29536,9 @@
       "${ storage } shared": [
         "${ storage } partilhado"
       ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } de armazenamento"
+      ],
       "10 years": [
         "10 anos"
       ],
@@ -29492,6 +29738,9 @@
       "for ${ cycle } month": [
         "para ${ cycle } mês",
         "para ${ cycle } meses"
+      ],
+      "Premium calendar features": [
+        "Funcionalidades Premium do calendário"
       ]
     },
     "VPNClient": {
@@ -29650,6 +29899,9 @@
       ],
       "Please check that the extension is properly installed and enabled": [
         "Verifique se a extensão está corretamente instalada e ativada."
+      ],
+      "Please don’t close or refresh this window.": [
+        "Por favor, não feche ou atualize esta janela."
       ],
       "Please update the extension to its latest version": [
         "Atualize a extensão para a versão mais recente."

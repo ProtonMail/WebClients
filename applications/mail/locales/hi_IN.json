@@ -2732,9 +2732,6 @@
       "Strict no-logs policy": [
         "सख्त नो-लॉग्स नीति"
       ],
-      "Unlimited daily chats": [
-        "असीमित दैनिक चैट"
-      ],
       "Unlimited favorites for quick access": [
         "त्वरित एक्सेस के लिए असीमित पसंदीदा"
       ],
@@ -4646,11 +4643,18 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } आपके बाहरी खाते से कनेक्ट नहीं कर सकता"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } को अपडेट किया गया है। कृपया पृष्ठ को पुनश्चर्या करें।"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "<${ email }> के लिए ${ error.message }। समस्या सुलझाने के लिए आप दूसरी चाबी जोड़ सकते है या इस संपर्क के लिए एन्क्रिप्शन अक्षम कर दें।"
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }। हमारा ${ statusPageLink } भी देखें"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } आइटम ले जाने में विफल रहा",
+        "${ failureItems.length } आइटम ले जाने में विफल रहे"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } आपका यूज़रनेम है। ${ emailAddress } बनाने के लिए, कृपया सेटिंग > पहचान और पता > छोटा डोमेन (pm.me) पर जाएं"
@@ -4732,6 +4736,9 @@
       ],
       "Cannot export this contact": [
         "यह संपर्क निर्यात नहीं किया जा सकता"
+      ],
+      "Cannot find move target": [
+        "ले जाने का लक्षित स्थान नहीं मिला"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "मान्य नाम के बिना आइटम को ले जाया नहीं जा सकता, कृपया पहले आइटम का नाम बदलें"
@@ -4890,9 +4897,6 @@
       "Expiration date cannot be in the past": [
         "समय सीमा की तारीख अतीत में नहीं हो सकती"
       ],
-      "Failed loading group members": [
-        "ग्रुप के सदस्यों को लोड करने में विफल"
-      ],
       "Failed to create folder": [
         "फोल्डर बनाने में विफल"
       ],
@@ -4919,6 +4923,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "अनुलग्नक एन्क्रिप्ट करने में विफल। कृपया पुन: प्रयास करें।"
+      ],
+      "Failed to expand folder": [
+        "फोल्डर को विस्तारित करने में विफल"
       ],
       "Failed to get inviter keys": [
         "न्योता भेजने वाले की कुंजियां लेने में असफल।"
@@ -5068,9 +5075,6 @@
       ],
       "Name must not be empty": [
         "नाम खाली नहीं होना चाहिए।"
-      ],
-      "Network error": [
-        "नेटवर्क गड़बड़ी"
       ],
       "Network error: Please check your connection and try again.": [
         "नेटवर्क त्रुटि: कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।"
@@ -7236,6 +7240,9 @@
         "आपके सभी संपर्क आयात किए जाएंगे, जिनकी अधिकतम सीमा ${ maxContact } है",
         "आपके सभी संपर्क आयात किए जाएंगे, जिनकी अधिकतम सीमा ${ maxContact } है"
       ],
+      "Already in this folder": [
+        "पहले से ही इस फोल्डर में है"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey लोगो"
       ],
@@ -7388,6 +7395,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "जिसकी तलाश है, वह नहीं मिल रहा? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "किसी फोल्डर को उसी के अंदर नहीं ले जाया जा सकता"
+      ],
+      "Can't write into folder": [
+        "फोल्डर में लिखा नहीं जा सकता"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "आपका पासवर्ड याद नहीं है? हम इस कुंजी के साथ एन्क्रिप्ट किए गए सभी संपर्कों के एन्क्रिप्टेड डेटा को साफ़ करने में आपकी सहायता कर सकते हैं और प्रक्रिया में अलर्ट को खारिज कर सकते हैं।"
@@ -8713,6 +8726,12 @@
       ],
       "Seems like you are all caught up for now": [
         "कुछ नया नहीं है"
+      ],
+      "Select a destination folder": [
+        "एक गंतव्य फोल्डर चुनें"
+      ],
+      "Select a folder to move to.": [
+        "स्थानांतरित करने के लिए फ़ोल्डर चुनें।"
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location } में सभी ${ elementsCount } चुनें",
@@ -12792,8 +12811,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" सफलतापूर्वक बनाया गया"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" ले जाया गया"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } बनाया गया"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } आइटम ले जाया गया",
+        "${ numberOfItems } आइटम ले जाए गए"
       ],
       "${ reason } has been disabled": [
         "${ reason } को अक्षम कर दिया गया है"
@@ -12818,6 +12844,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "मीटिंग आईडी क्लिपबोर्ड पर कॉपी की गई"
+      ],
+      "Move ${ n } file": [
+        "${ n } फाइल ले जाए",
+        "${ n } फाइलें ले जाए"
+      ],
+      "Move ${ n } folder": [
+        "${ n } फोल्डर को ले जाएँ",
+        "${ n } फोल्डर को ले जाएँ"
+      ],
+      "Move ${ n } item": [
+        "${ n } चीज़ ले जाए",
+        "${ n } चीज़े ले जाए"
       ],
       "Passcode copied to clipboard": [
         "पासकोड क्लिपबोर्ड पर कॉपी किया गया"
@@ -13852,6 +13890,9 @@
       ],
       "Enter a name": [
         "नाम दर्ज करें"
+      ],
+      "Enter a new folder name": [
+        "एक नया फोल्डर नाम डालें"
       ],
       "Filter folders": [
         "फिल्टर फोल्डर"
@@ -16244,6 +16285,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } के साथ बेहतर ईमेल बनाएं"
+      ],
+      "Create a new folder": [
+        "नया फोल्डर बनाएं"
       ],
       "Create contact": [
         "संपर्क बनाएं"

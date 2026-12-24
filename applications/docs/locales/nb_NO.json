@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Aktiver gjennoppretting"
       ],
+      "Add": [
+        "Legg til"
+      ],
       "Add a payment method": [
         "Legg til betalingsmåte"
       ],
@@ -90,6 +93,9 @@
       ],
       "Chat with us": [
         "Snakk med oss"
+      ],
+      "Clear": [
+        "Tøm"
       ],
       "Close": [
         "Lukk"
@@ -331,6 +337,9 @@
       "More info: ${ safeTitle }": [
         "Mer informasjon: ${ safeTitle }"
       ],
+      "More options": [
+        "Flere valg"
+      ],
       "More options for accounts": [
         "Flere alternativer for kontoer"
       ],
@@ -354,6 +363,9 @@
       ],
       "Next month": [
         "Neste måned"
+      ],
+      "Next page": [
+        "Neste side"
       ],
       "No, it wasn't me": [
         "Nei, det var ikke meg"
@@ -397,6 +409,9 @@
       "Previous month": [
         "Forrige måned"
       ],
+      "Previous page": [
+        "Forrige side"
+      ],
       "Print": [
         "Skriv ut"
       ],
@@ -414,6 +429,9 @@
       ],
       "Remove": [
         "Fjern"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
       ],
       "Remove access": [
         "Fjern tilgang"
@@ -630,6 +648,9 @@
       ],
       "Upgrade now": [
         "Oppgrader nå"
+      ],
+      "Upload": [
+        "Last opp"
       ],
       "Upload and share files": [
         "Last opp og del filer"
@@ -1079,9 +1100,6 @@
       ],
       "Strict no-logs policy": [
         "Strenge retningslinjer mot loggføring"
-      ],
-      "Unlimited daily chats": [
-        "Ubegrenset antall daglige chatter"
       ],
       "Unlimited favorites for quick access": [
         "Ubegrenset antall favoritter for rask tilgang"
@@ -2325,6 +2343,9 @@
       "Could not unlock this item": [
         "Kunne ikke låse opp dette elementet"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Det er ikke tillatt å opprette dokumenter i elementer som ikke er mapper."
       ],
@@ -2503,6 +2524,9 @@
       "No file data was received. Please try again.": [
         "Ingen fildata ble mottatt. Prøv på nytt."
       ],
+      "No file to upload": [
+        "Ingen fil å laste opp"
+      ],
       "Not a valid number": [
         "Ikke et gyldig tall"
       ],
@@ -2602,6 +2626,9 @@
       ],
       "Something went wrong": [
         "Noe gikk galt"
+      ],
+      "Something went wrong, please try again later": [
+        "Noe gikk galt. Prøv igjen senere"
       ],
       "Something went wrong. Please try again.": [
         "Noe gikk galt. Forsøk igjen."
@@ -2723,6 +2750,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Kan ikke laste VPN-kontrollpanelet. Kontroller tilkoblingen og prøv på nytt."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukjent konfliktstrategi: ${ strategy }"
+      ],
       "Unknown error": [
         "Ukjent feil"
       ],
@@ -2731,6 +2761,9 @@
       ],
       "Update Too Large": [
         "Oppdatering for stor"
+      ],
+      "Upload failed": [
+        "Opplasting mislyktes"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Bruk små bokstaver, tall og bindestreker."
@@ -2764,6 +2797,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Vi kunne ikke sende en bekreftelseskode med denne metoden."
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke laste inn enkelte elementer"
       ],
       "Wrong billing address": [
         "Feil faktureringsadresse"
@@ -3078,9 +3114,9 @@
         "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
         "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } valgt",
-        "${ selection.selectedIds.length } valgt"
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgt"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
@@ -3761,8 +3797,14 @@
       "The document could not be loaded.": [
         "Dokumentet kunne ikke lastes inn."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Nedlastingsantallet inkluderer både faktiske nedlastinger og forekomster der filer forhåndsvises."
+      ],
       "The editor could not be loaded.": [
         "Editoren kunne ikke lastes inn."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De krypterte dataene er litt større på grunn av overbelastingen av kryptering og signaturer, som sikrer sikkerheten til dataene dine."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Den eksponerte informasjonen ble lekket fra en tredjepartstjeneste. ${ BRAND_NAME }-kontoinformasjonen din forblir sikker og kryptert. ${ learnMoreLink }."
@@ -3811,6 +3853,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Dette dokumentet finnes kanskje ikke, eller du har kanskje ikke tillatelse til å vise det. Du kan prøve å laste inn siden på nytt for å se om problemet vedvarer, eller ta kontakt med eieren for å få tilgang."
+      ],
+      "This folder is empty": [
+        "Denne mappen er tom"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Dette er et navn eller kallenavn for organisasjonen din som brukerne dine vil se. Du kan endre det når som helst."
@@ -3868,6 +3913,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Oppgrader for å beholde ${ planTitle } fordelene dine."
+      ],
+      "Uploaded": [
+        "Lastet opp"
       ],
       "Uppercase and lowercase letters": [
         "Store og små bokstaver"
@@ -4251,6 +4299,9 @@
       "Integrated 2FA authenticator": [
         "Integrert 2FA-autentisering"
       ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
       "Let our AI help with this request": [
         "La vår KI hjelpe med denne forespørselen"
       ],
@@ -4272,11 +4323,17 @@
       "Mark as verified": [
         "Merk som verifisert"
       ],
+      "Modified": [
+        "Endret"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Må minst ha ${ MIN_PASSWORD_LENGTH } tegn"
       ],
       "My files": [
         "Mine filer"
+      ],
+      "Name": [
+        "Navn"
       ],
       "Navigation": [
         "Navigasjon"
@@ -4334,6 +4391,9 @@
       ],
       "Shared with me": [
         "Delt med meg"
+      ],
+      "Size": [
+        "Størrelse"
       ],
       "Skip feedback": [
         "Hopp over tilbakemelding"
@@ -6539,6 +6599,12 @@
       "New spreadsheet": [
         "Nytt regneark"
       ],
+      "Open in ${ appName }": [
+        "Åpne i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Åpne i ${ appName } (beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Tabulatorseparerte verdier (.tsv)"
       ]
@@ -7417,6 +7483,9 @@
       ],
       "Something went wrong": [
         "Noe gikk galt"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ],
       "Stop sharing?": [
         "Avslutt deling?"

@@ -36,11 +36,17 @@
       "12-word phrase": [
         "12개의 구문"
       ],
+      "Access tokens": [
+        "액세스 토큰"
+      ],
       "Account events": [
         "계정 이벤트"
       ],
       "Active sessions": [
         "활성 세션"
+      ],
+      "Admin permissions": [
+        "관리자 권한"
       ],
       "Advanced account protection": [
         "향상된 계정 보호 기능"
@@ -51,6 +57,18 @@
       "Allow list": [
         "허용 목록"
       ],
+      "API access": [
+        "API 접근"
+      ],
+      "API credits": [
+        "API 크레딧"
+      ],
+      "API keys": [
+        "API 키"
+      ],
+      "API usage": [
+        "API 사용량"
+      ],
       "Audit log": [
         "감사 로그"
       ],
@@ -60,6 +78,9 @@
       "Automatic renewal": [
         "자동 갱신"
       ],
+      "Automatic top-up": [
+        "자동 충전"
+      ],
       "Automatically delete data": [
         "데이터 자동 삭제"
       ],
@@ -68,6 +89,9 @@
       ],
       "Blog articles": [
         "블로그 글"
+      ],
+      "Bulk user import": [
+        "사용자 대량 가져오기"
       ],
       "Business referral link": [
         "비즈니스 추천 링크"
@@ -83,6 +107,9 @@
       ],
       "Connected addresses": [
         "연결된 주소"
+      ],
+      "Connected apps": [
+        "연결된 앱"
       ],
       "Connection events": [
         "연결된 이벤트"
@@ -104,6 +131,9 @@
       ],
       "Desktop and mobile apps": [
         "데스크톱 및 모바일 앱"
+      ],
+      "Digital legacy": [
+        "디지털 유산"
       ],
       "Downgrade to Free": [
         "Free로 다운그레이드"
@@ -162,11 +192,20 @@
       "Light mode": [
         "라이트 모드"
       ],
+      "Members": [
+        "구성원"
+      ],
       "Mnemonic": [
         "니모닉"
       ],
+      "Onboarding checklist": [
+        "온보딩 체크리스트"
+      ],
       "One-time code": [
         "일회용 코드"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional 무료 체험"
       ],
       "Password reminder": [
         "비밀번호 알림"
@@ -213,6 +252,9 @@
       "Referral rewards": [
         "추천인 보상"
       ],
+      "Reminder": [
+        "미리 알림"
+      ],
       "Reset member password": [
         "구성원 비밀번호 재설정"
       ],
@@ -252,8 +294,17 @@
       "Telemetry": [
         "텔레메트리"
       ],
+      "Tokens": [
+        "토큰"
+      ],
+      "Top up": [
+        "충전"
+      ],
       "Trusted contact": [
         "신뢰하는 연락처"
+      ],
+      "Trusted contacts": [
+        "신뢰할 수 있는 연락처"
       ],
       "Upgrade plan": [
         "플랜 업그레이드"
@@ -283,6 +334,12 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 상점"
       ],
+      "30d": [
+        "30일"
+      ],
+      "About ${ name }": [
+        "${ name }에 관하여"
+      ],
       "Actions": [
         "작업"
       ],
@@ -291,6 +348,9 @@
       ],
       "Activate": [
         "활성화"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME } 활성화"
       ],
       "Activate organization key": [
         "조직 키 활성화하기"
@@ -307,6 +367,9 @@
       "Add ${ BRAND_NAME } address": [
         "${ BRAND_NAME } 주소 추가"
       ],
+      "Add ${ name }": [
+        "${ name } 추가"
+      ],
       "Add a payment method": [
         "결제 방법 추가하기"
       ],
@@ -318,6 +381,9 @@
       ],
       "Add address or domain": [
         "주소 및 도메인 추가"
+      ],
+      "Add admin role": [
+        "관리자 역할 추가"
       ],
       "Add and verify": [
         "추가 및 확인"
@@ -352,6 +418,9 @@
       "Add referral link to ${ MAIL_APP_NAME } signature": [
         "${ MAIL_APP_NAME } 서명에 추천인 링크 추가"
       ],
+      "Add service account": [
+        "서비스 계정 추가"
+      ],
       "Add user": [
         "사용자 추가"
       ],
@@ -370,6 +439,9 @@
       "Apply": [
         "적용"
       ],
+      "Apply code": [
+        "코드 적용"
+      ],
       "Approve": [
         "승인"
       ],
@@ -387,6 +459,9 @@
       ],
       "Back": [
         "이전"
+      ],
+      "Back to menu": [
+        "메뉴로 돌아가기"
       ],
       "Back to sign in": [
         "로그인으로 돌아가기"
@@ -421,8 +496,17 @@
       "Change": [
         "변경"
       ],
+      "Change billing address": [
+        "청구 주소 변경"
+      ],
+      "Change billing period": [
+        "결제 주기 변경"
+      ],
       "Change configuration": [
         "구성 변경"
+      ],
+      "Change currency": [
+        "통화 변경"
       ],
       "Change email": [
         "이메일 변경"
@@ -432,6 +516,12 @@
       ],
       "Change password": [
         "비밀번호 변경"
+      ],
+      "Change payment method": [
+        "결제 수단 변경"
+      ],
+      "Change plan": [
+        "플랜 변경"
       ],
       "Change second password": [
         "2차 비밀번호 변경하기"
@@ -694,6 +784,9 @@
       "Done": [
         "완료"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] }(으)로 다운그레이드"
+      ],
       "Download": [
         "다운로드"
       ],
@@ -714,6 +807,9 @@
       ],
       "Download recovery file": [
         "복구 파일 다운로드"
+      ],
+      "Download recovery kit": [
+        "복구 키트 다운로드"
       ],
       "Download updated file": [
         "업데이트된 파일 다운로드"
@@ -1129,6 +1225,9 @@
       "Recover data": [
         "데이터 복구"
       ],
+      "Recover previous account": [
+        "이전 계정 복구"
+      ],
       "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
         "복구 점수 ${ maxScore }점 만점에 ${ score }점, ${ scoreLabel }, 세부사항 보기"
       ],
@@ -1165,6 +1264,9 @@
       "Remove button": [
         "버튼 삭제"
       ],
+      "Remove code": [
+        "코드 제거"
+      ],
       "Remove domain": [
         "도메인 제거"
       ],
@@ -1176,6 +1278,9 @@
       ],
       "Remove gift code": [
         "기프트 코드 삭제"
+      ],
+      "Remove pending server ${ serverLocation }": [
+        "대기 중인 서버 ${ serverLocation } 제거"
       ],
       "Removed ${ memberName } as group owner": [
         "${ memberName }을 그룹 소유자에서 삭제했습니다"
@@ -1369,11 +1474,17 @@
       "Set up a custom domain": [
         "커스텀 도메인 설정"
       ],
+      "Set up a domain": [
+        "도메인 설정"
+      ],
       "Set up account recovery": [
         "계정 복구 설정"
       ],
       "Set up email forwarding": [
         "이메일 가져오기 설정"
+      ],
+      "Set up emergency access": [
+        "비상 접근 설정"
       ],
       "Set up recovery": [
         "복구 설정"
@@ -1404,6 +1515,9 @@
       ],
       "Show more benefits": [
         "더 많은 혜택 보기"
+      ],
+      "Show plan details": [
+        "플랜 상세 정보 표시"
       ],
       "Show preview": [
         "미리보기 표시"
@@ -1471,6 +1585,9 @@
       "Support": [
         "지원"
       ],
+      "Switch": [
+        "전환"
+      ],
       "Switch account": [
         "계정 전환"
       ],
@@ -1486,8 +1603,14 @@
       "Take a tour": [
         "둘러보기"
       ],
+      "Take the survey": [
+        "설문조사 참여"
+      ],
       "Template with invite links": [
         "초대 링크 템플릿"
+      ],
+      "Template with passwords": [
+        "비밀번호가 포함된 템플릿"
       ],
       "Test": [
         "테스트"
@@ -1585,6 +1708,9 @@
       "Use authentication code": [
         "인증 코드 사용"
       ],
+      "Use for SSO only": [
+        "SSO 전용으로 사용"
+      ],
       "Use group sending permissions": [
         "그룹 발송 권한들 사용하기"
       ],
@@ -1642,6 +1768,9 @@
       "View recovery setup details": [
         "복구 방법 설정 정보 보기"
       ],
+      "View request": [
+        "요청 보기"
+      ],
       "Void": [
         "버리기"
       ],
@@ -1689,6 +1818,9 @@
     "Action for user session": {
       "Revoke": [
         "취소"
+      ],
+      "Revoke session of ${ appName }": [
+        "${ appName } 세션 취소"
       ]
     },
     "Action subscription": {
@@ -1752,6 +1884,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ LUMO_APP_NAME } 시트 ${ seats }개"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats }개 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미 사용 권한"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ MEET_APP_NAME } 라이선스 ${ seats }개"
@@ -1913,11 +2048,17 @@
       "3 new admin roles": [
         "새로운 관리자 역할 3개"
       ],
+      "Assign admin roles to groups. Manage access for many users at once and update it automatically when people join or leave.": [
+        "그룹에 관리자 역할을 할당하세요. 한 번에 여러 사용자의 접근을 관리하고 사용자가 가입하거나 탈퇴할 때 자동으로 업데이트합니다."
+      ],
       "Assign specific admin roles. Give each admin only the access they need to limit the impact of compromised accounts and accidental errors.": [
         "특정 관리자 역할을 할당합니다. 각 관리자에게 손상된 계정 및 우발적인 오류의 영향을 제한하기 위해 필요한 접근 권한만 부여하십시오."
       ],
       "Choose from three new admin roles. Each admin receives only the access they need.": [
         "세 가지 새로운 관리자 규칙을 선택하세요. 각 관리자는 필요한 만큼의 규칙만을 부여받습니다."
+      ],
+      "Choose from two new admin roles. Each admin receives only the access they need.": [
+        "새로운 관리자 역할 두 가지 중에서 선택하세요. 각 관리자는 필요한 접근 권한만 받습니다."
       ],
       "Configure security policies, data retention, and VPN infrastructure, and manage audit logs.": [
         "보안 정책, 데이터 보존 및 VPN 인프라를 구성하고 감사 로그를 관리합니다."
@@ -2021,6 +2162,9 @@
       "When you cancel, your free trial won’t be converted to a paid subscription, but you can still enjoy plan benefits until the end of the trial period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "취소시 무료 체험이 유료 구독으로 전환되지 않지만, 체험 기간이 끝날 때까지 플랜의 혜택을 계속 누리실 수 있습니다. 기간 종료 후 ${ BRAND_NAME } 무료 플랜으로 자동 다운그레이드됩니다."
       ],
+      "When you cancel, your free trial won’t be converted to a paid subscription.": [
+        "취소하면 무료 체험이 유료 구독으로 전환되지 않습니다."
+      ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
         "체험 기간 동안 최대 ${ TRIAL_MAX_DEDICATED_IPS }개의 전용 서버를 사용할 수 있습니다."
       ],
@@ -2075,6 +2219,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "현재 세션"
+      ],
+      "Update app to enable PQC support": [
+        "PQC 지원을 활성화하려면 앱 업데이트"
       ]
     },
     "bf2023: Action": {
@@ -2196,6 +2343,14 @@
         "연간"
       ]
     },
+    "Billing type": {
+      "Billed at renewal": [
+        "갱신 시 청구됨"
+      ],
+      "Prepaid": [
+        "선불"
+      ]
+    },
     "Blog": {
       "${ VPN_APP_NAME }'s no-logs policy confirmed by an external audit": [
         "${ VPN_APP_NAME } VPN의 무로그 정책은 외부 감사에 의해 확인되었습니다."
@@ -2265,6 +2420,11 @@
       ],
       "Working with sensitive data?": [
         "민감한 데이터를 다루고 계신가요?"
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
       ]
     },
     "Bug category": {
@@ -2556,9 +2716,6 @@
       "Strict no-logs policy": [
         "엄격한 무로그 정책"
       ],
-      "Unlimited daily chats": [
-        "무제한 일일 채팅"
-      ],
       "Unlimited favorites for quick access": [
         "빠른 접근을 위한 무제한 즐겨찾기"
       ],
@@ -2684,6 +2841,12 @@
       ],
       "Upload any new files": [
         "새로운 파일 업로드를 할 수 없게 됩니다"
+      ],
+      "When your ${ planDisplayName } subscription ends on ${ endDate }, you'll lose its features. If your usage then exceeds your plan limits, some features may be temporarily unavailable.": [
+        "${ planDisplayName } 구독이 ${ endDate }에 종료되면 해당 기능이 제공되지 않습니다. 이후 사용량이 플랜 한도를 초과하면 일부 기능을 일시적으로 사용하지 못할 수 있습니다."
+      ],
+      "When your subscription ends on ${ endDate }, you'll lose its features. If your usage then exceeds your plan limits, some features may be temporarily unavailable.": [
+        "${ endDate }에 구독이 종료되면 해당 기능을 이용하실 수 없습니다. 이후 사용량이 플랜 한도를 초과하면 일부 기능을 일시적으로 사용하지 못할 수 있습니다."
       ]
     },
     "Confirm modal title": {
@@ -3666,6 +3829,9 @@
       ],
       "/user per month": [
         "/월 사용자 당"
+      ],
+      "for the first month": [
+        "첫 한달간"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3719,6 +3885,12 @@
       "Delete domain?": [
         "도메인을 삭제합니까?"
       ],
+      "Delete subdomain?": [
+        "서브도메인을 삭제합니까?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "이 서브도메인을 받기 전까지 시간이 약간 소요될 수 있습니다."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "${ domainName } 도메인을 삭제할 경우 도메인과 관련된 모든 주소도 비활성화됩니다."
       ]
@@ -3744,6 +3916,9 @@
     "Description": {
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "${ BRAND_NAME }의 강력한 종단 간 암호화 기술로 인해, 오직 회원님만 데이터를 잠금 해제할 수 있습니다. 데이터 접근 권한을 상실하지 않기 위해 복구 방법을 설정하세요."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME }의 종단간 암호화는 비밀번호를 분실한 경우 관리자만 데이터를 잠금 해제할 수 있음을 의미합니다."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DRIVE_APP_NAME }의 ${ DOCS_SHORT_APP_NAME }를 사용하면 안전하고 암호화된 환경에서 다른 사람들과 함께 작업할 수 있습니다."
@@ -3774,6 +3949,9 @@
       ],
       "Bring over your files and folders from another provider.": [
         "다른 서비스 제공자로부터 회원님의 파일과 폴더를 가져올 수 있습니다."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "단 몇 단계의 마이그레이션 마법사로 팀의 이메일, 캘린더 및 연락처를 ${ BRAND_NAME }로 손쉽게 가져오세요."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "자신의 도메인에서 전문 이메일 주소로 신뢰와 브랜드 인지도를 구축하세요."
@@ -3899,7 +4077,7 @@
         "${ BRAND_NAME }과 오류 로그 공유"
       ],
       "Share performance data and usage statistics with ${ BRAND_NAME }": [
-        "${ BRAND_NAME }에 성능 데이터 및 사용 통계 공유"
+        "${ BRAND_NAME }과 성능 데이터 및 사용 통계 공유"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "공유 캘린더로 동기화 및 일정 예약을 간소화하세요."
@@ -3909,6 +4087,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "아래 복구 방법으로 ${ BRAND_NAME } 계정에 다시 접근할 수 있으나, 암호화된 데이터를 복구할 수는 없습니다."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "비밀번호를 분실할 경우 ${ BRAND_NAME } 계정에 다시 접근할 수 있습니다."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "${ BRAND_NAME } 계정에 다시 액세스할 수 있습니다."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "권한이 사라졌거나 비밀번호가 바뀌었을 때 일어날 수 있습니다."
@@ -3952,6 +4136,9 @@
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "떠나시는 모습을 보니 아쉽네요. 잠시 시간을 내어주셔서 취소하시려는 이유에 대해 알려주시면 정말 감사하겠습니다. 회원님의 소중한 의견은 ${ BRAND_NAME }을 모든 사용자에게 더 나은 서비스로 만드는 데 있어서 큰 도움이 됩니다."
       ],
+      "Where you're signed in": [
+        "로그인된 곳"
+      ],
       "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
         "비상 접근 기능을 설정하면 예기치 못한 상황에 대비해 내 데이터를 어떻게 처리할지 미리 정할 수 있습니다. 내가 직접 로그인할 수 없을 때 ${ BRAND_NAME } 계정에 안전하게 접근할 수 있는 신뢰할 수 있는 연락처를 지정해 보세요."
       ],
@@ -3981,6 +4168,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "${ MAIL_APP_NAME } 무료 계정에 저장공간이 제한되어 있으므로 가장 최근의 Gmail 이메일만 불러옵니다."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "팀 이메일 주소는 you@yourdomain.com 형식으로 사용됩니다."
       ]
     },
     "description": {
@@ -4013,6 +4203,17 @@
         "주소를 비활성화합니까?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "비공개 사용자의 주소는 전환할 수 없습니다. 계속하기 전 비활성화가 필요합니다."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "${ domainName }의 전체 주소가 외부 주소로 전환됩니다. 더 이상 이메일을 수발신할 수 없으며 종단간 암호화 또한 더 이상 적용되지 않습니다. 그러나 사용자들은 여전히 SSO를 통해 로그인할 수 있습니다."
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "${ domainName }의 주소를 외부 주소로 변환하는 중입니다."
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "첫 달 ${ offerPrice }. 이후 월 ${ regularPrice }로 갱신되며, 언제든지 취소할 수 있습니다."
@@ -4036,6 +4237,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "${ BRAND_NAME }에 의해 관리되는 DNS"
+      ],
       "Verified": [
         "인증됨"
       ]
@@ -4507,6 +4711,9 @@
       "Add 1 more": [
         "한 명 더 추가하기"
       ],
+      "Add contact": [
+        "연락처 추가"
+      ],
       "Add emergency contact": [
         "비상 연락처 추가"
       ],
@@ -4759,6 +4966,9 @@
       "They may ask to access your account in case of an emergency.": [
         "아래 사용자가 비밀번호 분실 등의 비상 상황에서 회원님의 계정에 접근을 요청할 수 있습니다."
       ],
+      "They will receive access automatically **today**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
+        "상대방은 **오늘**, 즉 **${ formattedAccessibleAt }**에 자동으로 접근 권한을 받게 됩니다. 언제든지 요청을 거부하거나 즉시 접근 권한을 부여할 수 있습니다."
+      ],
       "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
         "**${ days }**일 **${ formattedAccessibleAt }**일 후에 접근 권한이 자동으로 부여됩니다. 언제든지 요청을 거부하거나 즉시 접근 권한을 부여할 수 있습니다."
       ],
@@ -4882,6 +5092,9 @@
       ],
       "A group with this name already exists": [
         "이 이름을 가진 그룹이 이미 있습니다"
+      ],
+      "Add and verify a custom domain to create service accounts.": [
+        "서비스 계정을 생성하려면 사용자 지정 도메인을 추가하고 인증하십시오."
       ],
       "Address cannot be yours": [
         "주소를 내 소유로 할 수 없습니다"
@@ -5126,6 +5339,9 @@
       "Organization key must be activated to create non-private users": [
         "개인이 아닌 사용자를 생성하려면 조직 키는 활성화 상태여야 합니다."
       ],
+      "Organization users could not be loaded. Please try again.": [
+        "조직 구성원을 불러오지 못했습니다. 다시 시도해 주세요."
+      ],
       "Password is required": [
         "비밀번호가 필요함"
       ],
@@ -5255,8 +5471,14 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "사용자 규칙을 불러올 수 없으므로 규칙 변경 사항을 저장할 수 없습니다."
       ],
+      "Select a user from your organization.": [
+        "조직에서 사용자를 선택하세요."
+      ],
       "Server not found": [
         "서버를 찾을 수 없습니다"
+      ],
+      "Service accounts could not be loaded.": [
+        "서비스 계정을 불러오지 못했습니다."
       ],
       "Signature verification failed": [
         "서명 검증 실패"
@@ -5294,6 +5516,12 @@
       "Tab closed": [
         "탭 닫힘"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "이미 사용 중인 하위 도메인입니다. 다른 도메인을 선택하세요."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "새 비밀번호가 설정되기 전에 관리자의 승인이 만료되었습니다."
+      ],
       "The amount due has changed. Please try again.": [
         "결제 예정 가격이 변경되었습니다. 다시 시도해 주세요."
       ],
@@ -5321,17 +5549,29 @@
       "The service account address is unavailable. Please try again.": [
         "서비스 계정 주소를 사용할 수 없습니다. 나중에 다시 시도하세요."
       ],
+      "The service account could not be updated. Please try again.": [
+        "서비스 계정을 업데이트하지 못했습니다. 다시 시도해 주십시오."
+      ],
       "The service account keys are unavailable. Please try again.": [
         "서비스 계정 키를 사용할 수 없습니다. 다시 시도하세요."
       ],
+      "The session has expired. Please try again.": [
+        "세션이 만료되었습니다. 다시 시도해 주세요."
+      ],
       "The total could not be calculated. Change the amount to try again.": [
         "지불할 금액을 계산할 수 없습니다. 변경 후 다시 시도하세요."
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "업로드한 파일은 복구 파일이나 비공개 키가 아닙니다. 파일 확인 후 다시 시도하십시오."
       ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "외부 계정에 너무 많은 폴더가 있습니다. 일부 폴더를 삭제하려면 사용자 지정 가져오기를 설정하세요."
       ],
       "There was an error, please try again.": [
         "오류가 발생했습니다. 다시 시도해 주세요."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "복구 파일이 계정의 현재 복구 데이터와 일치하지 않습니다. 오래되었거나 다른 계정에 귀속되었을 가능성이 있습니다. 대신 다른 복구 방법을 시도할 수 있습니다."
       ],
       "This code or link is no longer valid. Please try again.": [
         "이 코드 또는 링크는 더 이상 유효하지 않습니다. 다시 시도해 주세요."
@@ -5362,6 +5602,12 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "이 복구 키로 계정을 복구할 수 없습니다. 추후 계정 복구를 위해 복구 키를 새로 생성할 수 있습니다."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "복구 파일이 계정의 현재 복구 데이터와 일치하지 않습니다. 오래되었거나 다른 계정에 귀속되었을 가능성이 있습니다. 대신 다른 복구 방법을 시도할 수 있습니다."
+      ],
+      "This service account no longer exists.": [
+        "존재하지 않는 서비스 계정입니다."
       ],
       "To create non-private user accounts and access their accounts, you'll need to restore your administrator privileges.": [
         "개인이 아닌 사용자를 생성하거나 해당 계정에 접근하도록 하려면, 관리자 권한을 복원해야만 합니다."
@@ -5396,6 +5642,9 @@
       "Unlock your organization key to assign managers.": [
         "매니저를 할당하려면 조직 키를 잠금 해제하세요."
       ],
+      "Unlock your organization key to set up this service account.": [
+        "이 서비스 계정을 설정하려면 조직 키를 잠금 해제하십시오."
+      ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "업로드된 파일이 유효하지 않은 비공개 키입니다. 인증 후 다시 시도하세요."
       ],
@@ -5404,6 +5653,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "SSO가 구성된 도메인의 이메일을 사용하세요"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "소문자, 숫자, 하이픈(-)을 사용하십시오."
       ],
       "Username must begin with a letter or digit": [
         "사용자명은 문자로 시작해야 합니다"
@@ -5437,6 +5689,9 @@
       ],
       "You do not have permission to delete service accounts.": [
         "이 서비스 계정을 삭제할 권한이 없습니다."
+      ],
+      "You do not have permission to make these changes.": [
+        "이 변경 사항을 적용할 권한이 없습니다."
       ],
       "You do not have permission to update service accounts.": [
         "이 서비스 계정을 업데이트할 권한이 없습니다."
@@ -6104,6 +6359,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "이 브라우저는 해당 보안 키를 지원하지 않습니다. 다른 브라우저에서 다시 시도하십시오."
+      ],
+      "This security key is already registered to your account.": [
+        "이 보안 키는 이미 계정에 등록되어 있습니다."
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "기기에서 보안 키 요청을 완료하지 못했습니다. 다시 시도하거나 다른 기기에서 키를 등록하십시오."
       ]
     },
     "fido2: Info": {
@@ -6157,6 +6418,9 @@
       ],
       "Use a physical U2F or FIDO2 key": [
         "물리적 U2F 또는 FIDO2 키를 사용"
+      ],
+      "Use this device's fingerprint, face, PIN or screen lock": [
+        "이 기기의 지문, 얼굴, PIN 또는 화면 잠금을 사용하십시오."
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "최대 ${ maxSecurityKeyLength }개 보안 키 개수에 도달했습니다."
@@ -6380,6 +6644,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "위임된 역할을 그룹에 추가하여 구성원에게 필요한 특정 권한만 부여하세요. 이를 통해 전체 관리자 권한을 분리하여 안전한 환경을 유지할 수 있습니다."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "이미 존재하는 그룹 규칙은 삭제 전까지 활성 상태를 유지합니다. 그룹에 새로운 역할을 할당하려면 현재 플랜을 업그레이드하세요."
+      ],
       "General": [
         "일반"
       ],
@@ -6399,6 +6666,9 @@
       ],
       "App": [
         "앱"
+      ],
+      "Assigned to": [
+        "할당 대상:"
       ],
       "Best deal": [
         "초특가"
@@ -6427,6 +6697,9 @@
       "IP address": [
         "IP 주소"
       ],
+      "IP, location and ISP": [
+        "IP, 위치 및 ISP"
+      ],
       "Key type": [
         "키 유형"
       ],
@@ -6450,6 +6723,9 @@
       ],
       "Protection": [
         "보호"
+      ],
+      "Role": [
+        "역할"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "최고의 ${ VPN_APP_NAME } 특가로 크게 절약하세요"
@@ -6885,6 +7161,9 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName }에서 ${ enableDesktopNotifications }하려면 권한이 필요합니다."
       ],
+      "${ areas } page access": [
+        "${ areas } 페이지 접근"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ BRAND_NAME } 비즈니스 플랜이 비즈니스를 안전하게 보호하는 동시에, 팀이 효율적이고 조직적으로 일하는 데 필요한 모든 협업 도구를 제공합니다."
       ],
@@ -6915,11 +7194,29 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount }개 캘린더로 병합됨"
       ],
+      "${ changes } permission": [
+        "${ changes } 권한"
+      ],
+      "${ changes }/${ total } permission": [
+        "권한 ${ changes }/${ total }개"
+      ],
+      "${ count } group": [
+        "${ count }개 그룹"
+      ],
+      "${ count } user": [
+        "${ count }명 사용자"
+      ],
+      "${ count } user connected": [
+        "${ count }명 사용자 연결됨"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount }개 국가 활성화됨"
       ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, 단 나의 ${ RecoveryContactsLink }(으)로 복구 가능:"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining }일"
       ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% 할인"
@@ -6935,6 +7232,12 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: 저화질 미리보기"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount }개 그룹 선택됨"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } 및 ${ userPart } 선택됨"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ canHaveTwoFAMembersLength }명 중 ${ hasTwoFAMembersLength }명의 가족 구성원이 2단계 인증을 사용합니다."
@@ -6975,11 +7278,20 @@
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME }개 시트"
       ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery }명 구성원이 복구 방법을 설정하지 않았습니다."
+      ],
       "${ n } address": [
         "${ n }개 주소"
       ],
       "${ nameElement } will be removed from your allow list.": [
         "사용자의 허용 목록에서 ${ nameElement }이(가) 삭제됩니다."
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement }이(가) 차단 목록에서 제거됩니다."
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement }이(가) 스팸 목록에서 제거됩니다."
       ],
       "${ none }: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.": [
         "${ none }: 무단 이메일을 격리하거나 거부하지 마세요. 보통, 이 정책을 문제 해결이나 테스트에만 사용합니다."
@@ -7014,6 +7326,9 @@
       "${ planName } expires today.": [
         "${ planName }이(가) 오늘 만료됩니다."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle }은(는) 신규 계정에서만 사용할 수 있습니다."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "조직용 ${ PROTON_SENTINEL_NAME }은 보안 위협으로부터 사용자를 보호하기 위해 24시간 작동하는 정교한 AI 시스템과 보안계 전문가들로 이루워진 고급 계정 보호 프로그램입니다."
       ],
@@ -7043,6 +7358,9 @@
       ],
       "${ remainingAddresses.length } more address": [
         "주소 더 보기 (${ remainingAddresses.length })"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정으로 새로운 로그인 시도가 ${ requestCount }건 있어 승인이 필요합니다."
       ],
       "${ resultsCount } result found": [
         "${ resultsCount }개 결과 발견"
@@ -7074,8 +7392,14 @@
       "${ total } user found": [
         "${ total }명 사용자 찾음"
       ],
+      "${ userCount } user selected": [
+        "${ userCount }명 사용자 선택됨"
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다\n— 무제한 **hide-my-email 별칭** 및 데이터 유출 시 **다크 웹 알림**을 제공합니다."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다. 또한 무제한 hide-my-email 별칭 및 데이터 유출 시 다크 웹 알림을 제공합니다."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "국가 수준의 접속에는 ${ vpnPlus }가 필요합니다."
@@ -7182,6 +7506,9 @@
       "Account successfully updated": [
         "계정을 성공적으로 업그레이드 했습니다."
       ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "${ PROTON_SENTINEL_NAME }을(를) 활성화하여 위치, 인터넷 제공업체 및 의심스러운 활동 추적을 시작하세요."
+      ],
       "active": [
         "활성화"
       ],
@@ -7245,6 +7572,9 @@
       "Adding gateway server: ${ serverNumber } / ${ total }": [
         "게이트웨이 서버 생성 중: ${ serverNumber } / ${ total }"
       ],
+      "Adding service account": [
+        "서비스 계정 추가 중"
+      ],
       "Address copied to clipboard": [
         "주소가 클립보드에 복사됨"
       ],
@@ -7284,6 +7614,9 @@
       "All users": [
         "모든 사용자"
       ],
+      "All users selected": [
+        "모든 사용자 선택됨"
+      ],
       "All your changes will be lost.": [
         "저장하지 않은 변경사항은 손실됩니다."
       ],
@@ -7314,6 +7647,9 @@
       "Already allocated": [
         "이미 할당 됨"
       ],
+      "Already approved this sign-in?": [
+        "이미 이 로그인을 승인하셨습니까?"
+      ],
       "Already used": [
         "이미 사용됨"
       ],
@@ -7325,6 +7661,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "최소 금액 (${ amount })보다 적습니다."
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "관리자 역할은 조직 구성원에게 할당할 수 있는 관리자 권한 그룹입니다."
       ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "조직 관리자가 비밀번호 재설정을 거절했습니다. 문제 재발 시 관리자에게 문의하세요."
@@ -7506,6 +7845,9 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "${ strong }(으)로 새 인증 코드를 보내려면 \"새 코드 요청\"을 클릭하세요. 이 전화번호가 잘못된 경우 \"수정\"을 클릭하여 수정하세요."
       ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "${ viewRequest }을(를) 클릭한 다음 화면의 지시를 따르십시오."
+      ],
       "Click **Request password reset** and follow the prompts.": [
         "**비밀번호 재설정 요청**을 클릭하고 안내를 따르세요."
       ],
@@ -7532,6 +7874,12 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Okta, Microsoft Azure, Google Identity Platform과 같은 ID 제공자를 통해 SAML 인증을 구성하십시오. 이것으로 조직 전체에 SAML을 활성화하게 됩니다."
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "사용자를 추가하려면 도메인을 연결하거나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
+      "Connect a domain to add users.": [
+        "사용자를 추가하려면 도메인을 연결하세요."
       ],
       "Connection data will be available in around 1 hour.": [
         "연결 데이터가 한 시간 내에 사용 가능합니다."
@@ -7655,6 +8003,9 @@
       ],
       "Deleting ${ deletedServerCount } gateway server": [
         "${ deletedServerCount }개 게이트웨이 서버 삭제 중"
+      ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "${ name }을(를) 삭제하면 모든 액세스 토큰이 취소되고 관리자가 제거됩니다."
       ],
       "Depending on your settings, they may receive access immediately, or after a designated **waiting period.**": [
         "설정에 따라 접근 권한을 즉시 회복할 수도, 혹은 설정된 **대기 기간**에 따라 일정 시간 이후에 다시 회복할 수 있습니다."
@@ -7815,6 +8166,9 @@
       "Employees can't go online without a VPN connection": [
         "VPN 없이는 직원이 온라인에 접속할 수 없습니다."
       ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "${ name }을(를) 활성화하여 ${ BRAND_NAME } 서비스에 다시 접근할 수 있도록 하세요."
+      ],
       "Enable auto-renew to keep access to Plus servers and features.": [
         "Plus 서버와 기능에 계속 접근하기 위해 자동 갱신을 활성화하세요"
       ],
@@ -7898,6 +8252,9 @@
       ],
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "조직 비밀번호를 입력해 관리자의 특권을 복구하세요. ${ learnMore }"
+      ],
+      "Enter the role name and description.": [
+        "규칙 이름 및 설명을 입력하세요."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "${ destinationText }(으)로 인증 코드가 전송되었습니다."
@@ -8052,6 +8409,9 @@
       "here": [
         "여기"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 별칭 및 다크웹 알림"
+      ],
       "High Priority": [
         "중요도 높음"
       ],
@@ -8078,6 +8438,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "가능하다면 로그인할 때 이전에 로그인한 적이 있는 기기나 브라우저를 사용하세요."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "프롬프트가 표시되지 않으면 위에 나열된 앱이나 웹 브라우저 중 한 곳에서 계정 설정으로 이동하십시오."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "계정을 만드는 데 문제가 있는 경우 초대를 요청하면 영업일 기준 1일 이내에 응답해 드려요."
@@ -8117,6 +8480,12 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "최근에 비밀번호를 재설정했다면, ${ recoveryMethodLink }을 통해 데이터를 잠금 해제할 수 있습니다. 오래전의 비밀번호 재설정 때문이라면, 이 메시지가 다시 나타나지 않도록 중지할 수 있습니다"
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "이미 결제를 완료했다면 취소하고 확인될 때까지 여기서 기다리십시오."
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "조직에서 계정을 관리하는 경우 관리자에게 문의하여 비밀번호를 재설정하십시오."
       ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "회원님의 조직에 공인이 있거나, 민감한 데이터를 처리하거나, 사이버 공격의 표적이 될 수 있다면, 조직 내 모든 구성원을 위해 ${ PROTON_SENTINEL_NAME }을 활성화할 것을 강력히 권장합니다."
@@ -8310,6 +8679,9 @@
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "계정의 비밀번호를 잊어버렸을 때 다시 계정에 로그인할 수 있도록 ${ addARecoveryMethod }를 권장합니다."
       ],
+      "Manage account recovery settings for your organization members.": [
+        "조직 구성원들에 대한 계정 복구 설정을 관리하세요."
+      ],
       "Manage groups in your identity provider": [
         "나의 신원 제공자에서 그룹 관리"
       ],
@@ -8433,8 +8805,14 @@
       "None selected": [
         "선택되지 않음"
       ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "아직 승인되지 않았습니다. 다른 기기에서 로그인을 승인한 후 다시 시도하십시오."
+      ],
       "Not detected correctly? Choose your provider from the list.": [
         "정확하게 감지되지 않았다면? 리스트에서 사용 중인 플랫폼을 찾아보세요."
+      ],
+      "Not recorded": [
+        "기록되지 않음"
       ],
       "Number of dedicated servers in the organization": [
         "조직의 전용 서버 수"
@@ -8474,6 +8852,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "권장 조치 및 유용한 링크들이 포함된 가이드를 열어보세요."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "레코드를 추가하려면 ${ dnsSettingsLink }을(를) 여세요"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "브라우저에서 활성 세션을 열고 **설정 → 모든 설정 → 복구 → 비밀번호 재설정 설정**으로 이동하세요"
@@ -8663,6 +9044,12 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "사용 중인 MDM으로 모든 Mac에 ${ mobileConfigArtifact }을(를) 배포하세요."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "${ providerName } DNS를 어디서, 어떻게 업데이트하는지에 대해 ${ guideLink } 읽어보세요."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "DNS를 어디서, 어떻게 업데이트하는지에 대해 ${ guideLink }읽어보세요."
       ],
       "Recently used servers:": [
         "최근 사용된 서버:"
@@ -9042,8 +9429,14 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "이 작업은 몇 분이 소요될 수 있습니다. 이 페이지를 닫거나 인터넷 연결을 끊지 마세요."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "새로운 Bitcoin 주소와 금액이 생성됩니다. 새로운 주소로만 Bitcoin을 보내십시오."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "해당 데이터 복구 방법을 설정하려면 비밀번호 재설정 방법 (이메일 또는 SMS)이 필요합니다."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "현재 플랜에서 이 기능이 지원되지 않습니다. 접근 권한을 얻으려면 관리자에게 문의하세요."
       ],
       "This file is too large to preview": [
         "용량이 너무 커 미리보기를 사용할 수 없는 파일입니다."
@@ -9070,16 +9463,25 @@
         "이 메시지는 지원 팀으로 전해지지 않으므로, 당사 서비스에 문제가 있거나 필요한 조치가 있다면 ${ supportLink }."
       ],
       "This name can't be changed later.": [
-        "이 이름은 나중에 변경할 수 있습니다."
+        "이 이름은 나중에 변경할 수 없습니다."
+      ],
+      "This page will continue to the next step.": [
+        "이 페이지는 다음 단계를 진행합니다."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "이 비밀번호는 회원님의 ${ BRAND_NAME } 계정에 로그인할 때 사용됩니다"
+      ],
+      "This role can't be edited": [
+        "이 역할은 편집할 수 없습니다."
       ],
       "This service is not available to users signing in with single sign-on.": [
         "이 서비스는 싱글 사인온(SSO) 사용자에게 제공되지 않습니다"
       ],
       "This sign-in request is no longer pending": [
         "로그인 요청이 더 이상 대기 중이지 않습니다."
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "이 로그인은 승인되지 않았습니다. 다른 세션에서 거부되었거나 요청이 만료되었습니다."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "이 사용자는 현재 조직의 지불에 대한 책임이 있습니다. 이 멤버를 강등하면 귀하가 조직에 대한 지불 책임을 지게 됩니다."
@@ -9168,6 +9570,9 @@
       "To create your first user group, go to": [
         "첫 사용자 그룹을 생성하려면,"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "첫 사용자 그룹을 생성하려면 ${ groupsLink }(으)로 이동하세요."
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "암호 재설정 후 잠긴 데이터를 해독하고 보려면 복구 방법을 선택하세요."
       ],
@@ -9210,8 +9615,14 @@
       "To proceed, we must verify the request.": [
         "계속하기 위해, 요청 검증이 필요합니다."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "계정을 보호하려면 본인 확인이 필요합니다."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "계정과 데이터에 다시 접근할 수 있도록, 사용자의 계정과 연결된 12개 단어로 구성된 복구 키를 입력하십시오."
+      ],
+      "To remove Always-on VPN, delete ${ profileFile } from ${ policiesPath } on every device. The ${ VPN_APP_NAME } client stops enforcing the profile as soon as it detects the file is gone.": [
+        "VPN 항상 켜기을 제거하려면 모든 기기의 ${ policiesPath }에서 ${ profileFile }을(를) 삭제하십시오. ${ VPN_APP_NAME } 클라이언트는 파일이 사라진 것을 감지하는 즉시 프로필 적용을 중단합니다."
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "인터넷 연결을 안전하게 보호하기 위해, 기기에 맞는 ${ VPN_APP_NAME } 애플리케이션을 다운로드 및 설치하여 서버에 접속하세요."
@@ -9261,8 +9672,14 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID 공급자에 의해 생성된 고유 ID는 일반적으로 ID 공급자의 이름이 포함된 URL의 형태입니다. (예: e.g. https://idp.example.com/XXXXX)"
       ],
+      "Unique name": [
+        "고유 이름"
+      ],
       "Unknown app": [
         "알 수 없는 앱"
+      ],
+      "Unlock your organization key to create service accounts and assign managers.": [
+        "조직 키를 잠금 해제하여 서비스 계정을 생성하고 관리자를 지정하세요."
       ],
       "Unsaved changes": [
         "저장되지 않은 변경 사항"
@@ -9300,6 +9717,9 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "${ monitorLink } 잠금을 해제하려면 업그레이드하세요"
       ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME }을 활성화하려면 업그레이드하세요"
+      ],
       "Upload your completed CSV file to create accounts": [
         "계정을 생성하려면 완료된 CSV 파일을 업로드해주세요"
       ],
@@ -9320,6 +9740,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "이미 가지고 계신 이메일을 사용하거나 무료 ${ protonDomain } 주소를 생성하세요."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "영문, 숫자, 하이픈(-)만 사용할 수 있습니다."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "현재 로드 및 위치에 따라 최상의 서버 사용: ${ formattedBestServerName }"
@@ -9423,6 +9846,9 @@
       "We need to authenticate your payment with your bank.": [
         "은행의 결제 수단 인증이 필요합니다."
       ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Bitcoin이 선택되어 있는 동안에만 Bitcoin 결제를 확인합니다. 나중에 Bitcoin으로 다시 전환해도 주소는 그대로 유지됩니다."
+      ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "중복성을 최대화하기 위해 서로 다른 위치에 서버를 하나씩 추가하는 것을 권장합니다."
       ],
@@ -9462,6 +9888,9 @@
       "We'll send a new verification code to ${ strong }": [
         "${ strong } 에 새 인증 코드를 보내드려요."
       ],
+      "We're building a new way for you to manage your organization, and we're looking for specific users to join a video call and try an early version. Curious if you'd be a good match? Answer a few quick questions to see if you can participate.": [
+        "조직을 관리하는 새로운 방식을 구축하고 있으며, 화상 통화에 참여하여 초기 버전을 체험해 볼 특정 사용자를 찾고 있습니다. 적합한 대상인지 궁금하신가요? 간단한 몇 가지 질문에 답하고 참여 가능 여부를 확인해 보세요."
+      ],
       "Web sessions detected:": [
         "감지된 웹 세션:"
       ],
@@ -9498,6 +9927,9 @@
       "When you cancel, your subscription won't be renewed, but you can still enjoy plan benefits until the end of the subscription period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "취소하면 사용자의 구독이 갱신되지 않지만 여전히 구독 종료 기간까지 플랜 혜택을 계속 누릴 수 있습니다. 종료 이후부터는 ${ BRAND_NAME } 무료 플랜으로 자동 다운그레이드될 예정입니다."
       ],
+      "When you cancel, your subscription won't start after the trial period.": [
+        "구독을 취소하면 무료 체험 기간이 끝난 후 구독이 시작되지 않습니다."
+      ],
       "When you cancel, your subscription won't start, but you can still enjoy plan benefits until the end of the trial period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "취소하면 사용자의 구독이 갱신되지 않지만 여전히 구독 종료 기간까지 플랜 혜택을 계속 누릴 수 있습니다. 종료 이후부터는 ${ BRAND_NAME } 무료 플랜으로 자동 다운그레이드될 예정입니다."
       ],
@@ -9515,6 +9947,9 @@
       ],
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "${ AUTHENTICATOR_APP_NAME }로:"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "${ groupUserCount }명의 사용자가 그룹을 통해 규칙을 할당받았습니다."
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "${ boldProfessionalPlan } 플랜으로, 조직에 ${ boldDedicatedServers }를 구매하고 ${ boldGateways }를 설정하여 누가 접근할 수 있는지 제어할 수 있습니다."
@@ -9624,6 +10059,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "한 번에 하나의 채팅 인스턴스만 열 수 있습니다. 새 대화를 시작하기 전에 이전 대화를 닫아 주시기 바랍니다."
       ],
+      "You can safely close this tab.": [
+        "이 탭을 안전하게 닫으십시오."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "만약 이 폴더에 새로운 이메일 메시지가 도착한다면 알림을 켜서 알 수 있습니다."
       ],
@@ -9632,6 +10070,9 @@
       ],
       "You can't send more than ${ emailSendLimitNumber } email invite for the next 24 hours": [
         "다음 24시간 동안 ${ emailSendLimitNumber } 개 이상의 이메일 초대를 보낼 수 없습니다"
+      ],
+      "You cancel it in the store.": [
+        "스토어에서 취소하십시오."
       ],
       "You cannot refer ${ MAIL_APP_NAME } users": [
         "${ MAIL_APP_NAME } 사용자를 초대할 수 없습니다"
@@ -9663,6 +10104,9 @@
       "You have an open invoice ${ payInvoiceLink }": [
         "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
       ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "${ dueDate }까지 미납된 청구서가 있습니다. ${ payInvoiceLink }"
+      ],
       "You have no invoices.": [
         "청구서가 없습니다."
       ],
@@ -9683,6 +10127,9 @@
       ],
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "조직 관리자가 제공한 백업 조직 키 비밀번호로 조직 개인 키를 활성화해야 합니다."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "소유권을 확인하려면 이 도메인의 DNS 설정을 제어해야 합니다."
       ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "결제 수단으로 추가하려면 PayPal 계정과 연결된 신용 카드 또는 은행 계좌가 있어야 합니다."
@@ -9762,6 +10209,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "${ VPN_APP_NAME }과 ${ MAIL_APP_NAME } 계정이 연결되어 있습니다. 둘 다 삭제하기 위해 ${ loginLink }에서 로그인하여 계정을 삭제해 주세요."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "접근 권한이 곧 제한됩니다. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }의 혜택을 유지하려면 ${ subscribeLink }하거나 ${ downgradeLink }하세요."
+      ],
       "Your account activity is visible in the ${ accountMonitorLink }.": [
         "계정 활동은 ${ accountMonitorLink }에서 확인할 수 있습니다."
       ],
@@ -9771,8 +10221,14 @@
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "사용자의 계정에 현재 매입자 납부제도(Reverse charge)가 적용되도록 설정되어 있습니다. 이는 현재 선택한 플랜에서는 지원되지 않습니다. 계속 진행하려면 청구 주소에서 VAT 번호를 제거하거나 다른 플랜을 선택하십시오."
       ],
+      "Your account was created, but we couldn't finish setting up your plan.": [
+        "계정이 생성되었지만 플랜 설정을 완료하지 못했습니다."
+      ],
       "Your account was successfully updated with this promotion": [
         "사용자의 계정이 해당 프로모션으로 성공적으로 업데이트되었습니다"
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "새 비밀번호를 설정하기 전에 관리자 승인이 만료되었습니다. 처음부터 다시 시작하고 관리자에게 비밀번호 재설정 승인을 다시 요청하십시오."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "VPN 항상 켜기 프로파일이 베포될 준비가 완료되었습니다."
@@ -9821,6 +10277,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "회원님의 계정을 속한 조직이 관리하고 있습니다. 조직의 관리자가 비밀번호 재설정 요청을 수락할 수 있도록 확인 코드를 공유해 주세요."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "조직에서 복구 이메일을 관리합니다. 변경하려면 관리자에게 문의하십시오."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "사용자의 조직이 싱글 사인 온 (SSO)를 사용합니다. SSO 제공자로 로그인을 탭하세요."
@@ -9909,6 +10368,9 @@
     "Info (Scribe)": {
       "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses } or ${ addMoreSeats }": [
         "이메일 작성, 답장 및 교정을 지원합니다. 비활성화된 경우 관리자만 접근할 수 있습니다. 개별 사용자를 ${ userAndAddresses }에서 또는 ${ addMoreSeats }하여 관리합니다."
+      ],
+      "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses }.": [
+        "이메일 작성, 답장 및 교정을 지원합니다. 비활성화된 경우 관리자만 접근할 수 있습니다. 개별 사용자를 ${ userAndAddresses }에서 관리합니다."
       ]
     },
     "Info for cash payment method": {
@@ -10111,6 +10573,9 @@
       ],
       "Access tokens": [
         "액세스 토큰"
+      ],
+      "Account credit": [
+        "계정 크레딧"
       ],
       "Account holder": [
         "예금주"
@@ -10379,6 +10844,9 @@
       "Date": [
         "날짜"
       ],
+      "Dedicated servers": [
+        "전용 서버"
+      ],
       "Default language": [
         "기본 언어"
       ],
@@ -10532,6 +11000,9 @@
       "Gateway name": [
         "게이트웨이 이름"
       ],
+      "Gateway name requirements": [
+        "게이트웨이 이름 필수"
+      ],
       "Get the deal": [
         "특가로 구매"
       ],
@@ -10586,6 +11057,9 @@
       "Issuer ID": [
         "Issuer ID"
       ],
+      "Item": [
+        "항목"
+      ],
       "Keep me signed in": [
         "로그인 상태 유지"
       ],
@@ -10615,6 +11089,9 @@
       ],
       "Level for NetShield blocker filtering": [
         "NetShield 차단 필터링 수준"
+      ],
+      "Load of ${ ip }": [
+        "${ ip }의 부하율"
       ],
       "Login restrictions": [
         "로그인 제한"
@@ -10712,6 +11189,9 @@
       "No filter": [
         "필터 없음"
       ],
+      "No manager": [
+        "관리자 없음"
+      ],
       "Non-standard ports": [
         "비표준 포트"
       ],
@@ -10748,6 +11228,9 @@
       "Optional": [
         "선택 사항"
       ],
+      "Optional add-ons": [
+        "선택 애드온"
+      ],
       "Organization name": [
         "조직 이름"
       ],
@@ -10780,6 +11263,9 @@
       ],
       "Payment method": [
         "결제 수단"
+      ],
+      "Peak load": [
+        "최대 부하"
       ],
       "Pending": [
         "대기 중"
@@ -10862,6 +11348,9 @@
       "Require 2FA for everyone": [
         "전체 구성원에 2단계 인증 요구"
       ],
+      "Require admin approval": [
+        "관리자 승인 필요"
+      ],
       "Require password check-ins": [
         "비밀번호 확인 요청 필수화"
       ],
@@ -10880,8 +11369,14 @@
       "Reward": [
         "보상"
       ],
+      "Role description": [
+        "역할 설명"
+      ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "서울 종로구 청와대로 1"
+      ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
       ],
       "Search": [
         "검색"
@@ -11039,6 +11534,9 @@
       "Value": [
         "값"
       ],
+      "Vault": [
+        "보관함"
+      ],
       "Verification code": [
         "인증 코드"
       ],
@@ -11133,6 +11631,11 @@
         "수신"
       ]
     },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "해당 서브도메인은 ${ BRAND_NAME }에서 제공되며 DNS 레코드는 사용자에 의해 관리됩니다."
+      ]
+    },
     "Label for adding a new custom domain": {
       "Add a domain that you own to your ${ MAIL_APP_NAME } account.": [
         "${ MAIL_APP_NAME } 계정에 소유 중인 도메인을 추가하세요."
@@ -11217,6 +11720,9 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "${ providerName } DNS 설정"
+      ],
       "Account monitor": [
         "활동 모니터링"
       ],
@@ -11557,11 +12063,40 @@
       "Enable detailed events": [
         "상세한 이벤트 기록 활성화"
       ],
+      "Records the IP addresses for each event": [
+        "각 이벤트의 IP 주소 기록"
+      ],
       "Track IP addresses, locations, internet provider, and suspicious activity": [
         "IP 주소, 위치, 인터넷 서비스 제공자 및 의심스러운 활동에 대해 추적합니다"
       ],
       "Tracks all authentication attempts": [
         "모든 인증 시도 추적"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2배 기본 사용량"
+      ],
+      "Everything in Free, and:": [
+        "Free에서의 모든 기능 포함:"
+      ],
+      "Extended image generation": [
+        "확장된 이미지 생성"
+      ],
+      "Limited image generation": [
+        "제한된 이미지 생성"
+      ],
+      "Limited messages and chat history": [
+        "제한된 메시지 및 채팅 기록"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "제한된 스킬, 프로젝트 및 예약 작업"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "더 많은 스킬, 프로젝트 및 예약 작업"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -11860,6 +12395,9 @@
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "커스텀 이메일 주소 (예: you@yourcompany.com)을 설정하려면 ${ BRAND_NAME }에 사용자의 지정 도메인을 연결하세요. 마법사가 이 과정을 가이드해 드립니다."
       ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "도메인을 가지고 있지 않다면? ${ apex }(에)서 서브도메인을 받아보세요.(예: yourcompany${ apex })"
+      ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "조직 전체에 걸친 ${ PASS_APP_NAME } 활동을 확인하세요."
       ],
@@ -12085,6 +12623,9 @@
       ],
       "${ n } custom email domain": [
         "사용자 지정 이메일 도메인 ${ n }개"
+      ],
+      "${ n } device": [
+        "${ n }개 기기"
       ],
       "${ n } email address": [
         "이메일 주소 ${ n }개"
@@ -12655,6 +13196,9 @@
       "Unlimited privacy and more storage for up to 2 people.": [
         "최대 두 명을 위한 무제한 개인정보 보호 및 추가적인 저장공간."
       ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "구독 중 최소 하나에 프로모션 가격이 적용되어 있습니다. 계정을 삭제하면 모든 프로모션 가격 혜택이 상실되며, 새 계정을 생성하더라도 해당 가격을 다시 이용할 수 없습니다."
+      ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "현재 플랜을 프로모션이 적용된 가격으로 즐기고 계십니다. 만약 계정을 삭제하신다면, 프로모션이 적용된 가격을 잃게되어 만일 새로운 계정을 추가한다고 하더라도 다시 누리실 수 없습니다."
       ],
@@ -13069,6 +13613,9 @@
       ],
       "Recovery checklist": [
         "복구 방법 체크리스트"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "복구 수단을 최신 상태로 유지하도록 상기시켜 줍니다."
       ]
     },
     "ngc_access_banner: action": {
@@ -13562,6 +14109,9 @@
       "Get in touch with your other administrators, to see if they can help. They will be able to restore your privileges after using a data recovery method.": [
         "다른 관리자가 이 문제에 대해 도움을 줄 수 있는지 여부를 물어보세요. 다른 데이터 복구 방법을 사용한 뒤에는 사용자의 관리자 권한을 복구할 수 있습니다."
       ],
+      "I've notified my users that they'll receive an unprivatization request.": [
+        "사용자들에게 비공개 해제 요청을 받게 될 것임을 통지했습니다."
+      ],
       "Non-private users": [
         "공개 사용자"
       ],
@@ -13665,6 +14215,9 @@
       "File in PNG or JPEG format": [
         "PNG 또는 JPEG 형식"
       ],
+      "Square image": [
+        "사각형 이미지"
+      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "다른 사용자가 웹 앱에 로그인했을 때 사용자의 ${ BRAND_NAME } 아이콘 대신 로고를 보게 됩니다."
       ]
@@ -13742,9 +14295,29 @@
         "${ upsellPlanTitle } 플랜"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "다운그레이드 확인"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n }개 사용자 계정"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "사용자 당 ${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }개 사용 권한 제한"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS }개 금고"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "사용자 당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
         "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
@@ -13758,14 +14331,26 @@
       "Advanced account protection": [
         "고급 계정 보호"
       ],
+      "Detailed activity logs": [
+        "더 섬세한 활동 로그"
+      ],
       "File attachments (up to 10GB)": [
         "파일 첨부 (최대 10GB)"
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 없음"
       ],
+      "No policy management": [
+        "정책 관리 없음"
+      ],
       "Team policies": [
         "팀 정책"
+      ],
+      "Unlimited seats": [
+        "무제한 사용 권한"
+      ],
+      "Unlimited vaults": [
+        "무제한 금고"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13956,6 +14541,9 @@
       ],
       "Edit billing address": [
         "청구 주소 수정"
+      ],
+      "Expiry": [
+        "만료"
       ],
       "Got it": [
         "확인"
@@ -14229,6 +14817,12 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } 정책 권한"
+      ],
+      "Access control": [
+        "접근 제어"
+      ],
       "Activity monitor - ${ PASS_APP_NAME }": [
         "활동 모니터링 - ${ PASS_APP_NAME }"
       ],
@@ -14238,31 +14832,188 @@
       "Activity monitor - Account": [
         "활동 모니터링 - 계정"
       ],
+      "Admin roles": [
+        "관리자 역할"
+      ],
+      "Customization": [
+        "사용자 지정"
+      ],
+      "Data retention": [
+        "데이터 보존"
+      ],
+      "Devices": [
+        "기기"
+      ],
+      "Domain names": [
+        "도메인 이름"
+      ],
+      "Gateways": [
+        "게이트웨이"
+      ],
       "Groups": [
         "그룹"
       ],
       "No permission": [
         "권한 없음"
       ],
+      "Organization filters": [
+        "조직 필터"
+      ],
+      "Organization key": [
+        "조직 키"
+      ],
       "Organization only": [
         "조직 전용"
+      ],
+      "Password generation rule": [
+        "비밀번호 생성 규칙"
+      ],
+      "Pause list": [
+        "일시 정지 목록"
       ],
       "Receive from all": [
         "모두에게서 받기"
       ],
+      "Reports": [
+        "보고서"
+      ],
+      "SAML configuration": [
+        "SAML 구성"
+      ],
+      "SCIM configuration": [
+        "SCIM 구성"
+      ],
+      "Security policies": [
+        "보안 정책"
+      ],
       "Send to all": [
         "모두에게 보내기"
       ],
+      "Service accounts": [
+        "서비스 계정"
+      ],
       "Setup incomplete": [
         "설치가 완료되지 않음"
+      ],
+      "Shared servers": [
+        "공유된 서버"
+      ],
+      "User keys": [
+        "사용자 키"
+      ],
+      "Users": [
+        "사용자"
+      ],
+      "Vault ownership": [
+        "금고 소유권"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "할당"
+      ],
+      "can approve password reset": [
+        "비밀번호 재설정 승인 가능"
+      ],
+      "create": [
+        "만들기"
+      ],
+      "delete": [
+        "삭제"
+      ],
+      "enable or disable accounts": [
+        "계정 활성화 또는 비활성화"
+      ],
+      "export": [
+        "내보내기"
+      ],
+      "impersonation": [
+        "사칭"
+      ],
+      "read": [
+        "읽기"
+      ],
+      "update": [
+        "업데이트"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "도메인을 추가 및 확인하고 catch-all 주소를 설정하세요"
+      ],
+      "Choose which apps and features can be used": [
+        "사용할 수 있는 앱과 기능 선택"
+      ],
+      "Control how long your organization's emails are kept": [
+        "조직의 이메일 보관 기간 설정"
+      ],
+      "Create, edit and assign admin roles": [
+        "관리자 역할 생성, 편집 및 할당"
+      ],
+      "Manage groups of your organization": [
+        "조직의 그룹 관리"
+      ],
+      "Manage service accounts and their access": [
+        "서비스 계정 및 접근 권한 관리"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "모든 구성원의 스팸, 차단 및 허용 목록 관리"
+      ],
+      "Manage the key that protects your organization's data": [
+        "조직의 데이터를 보호하는 키 관리"
+      ],
+      "Manage users of your organization": [
+        "조직의 사용자 관리"
+      ],
+      "Manage who owns your organization's vaults": [
+        "조직의 금고 소유자 관리"
+      ],
+      "See and remove the devices users sign in with": [
+        "사용자가 로그인에 사용하는 기기 확인 및 제거"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "비밀번호 건강도와 ${ PASS_SHORT_APP_NAME } 사용량 확인"
+      ],
+      "See who signed in to your accounts and when": [
+        "누가 언제 계정에 로그인했는지 확인"
+      ],
+      "Set password rules and two-factor requirements": [
+        "비밀번호 규칙 및 2단계 인증 요건 설정"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "금고 생성, 잠금 및 공유 규칙 설정"
+      ],
+      "Set the rules for passwords generated by members": [
+        "구성원이 생성하는 비밀번호의 규칙 설정"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "ID 공급자를 통한 싱글 사인온 설정"
+      ],
+      "Set your organization's name, logo and branding": [
+        "조직 이름, 로고 및 브랜딩 설정"
+      ],
+      "Sync users from your identity provider automatically": [
+        "ID 공급자에서 사용자 자동 동기화"
+      ],
+      "Update the encryption keys of users": [
+        "사용자의 암호화 키 업데이트"
       ]
     },
     "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
       "Monitoring": [
         "모니터링"
       ],
+      "Organization settings": [
+        "조직 설정"
+      ],
       "Other": [
         "기타"
+      ],
+      "User management": [
+        "사용자 관리"
       ]
     },
     "Placeholder": {
@@ -14377,6 +15128,9 @@
       "Search": [
         "검색"
       ],
+      "Search for a service account": [
+        "서비스 계정 검색"
+      ],
       "Search for a user or address": [
         "사용자 및 주소를 검색하세요"
       ],
@@ -14417,6 +15171,9 @@
         "부가가치세 번호"
       ],
       "Your organization name": [
+        "조직 이름"
+      ],
+      "your-organization": [
         "조직 이름"
       ],
       "yourdomain.com": [
@@ -14656,6 +15413,9 @@
       ],
       "Score: ${ score } / ${ maxScore }": [
         "점수: ${ score } / ${ maxScore }"
+      ],
+      "Solid recovery setup": [
+        "안전한 복구 설정"
       ],
       "Strong": [
         "강력함"
@@ -15400,6 +16160,9 @@
       "Sign in wasn't successfully completed.": [
         "로그인이 성공적으로 완료되지 못했습니다."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "SSO를 통한 로그인은 **${ email }**(에)서 사용할 수 없습니다. **${ domainName }**의 소유권이 여전히 확인되어 있는지와 현재 플랜이 SSO 사용 가능한지 여부를 확인한 다음 다시 시도하세요."
+      ],
       "Something went wrong": [
         "문제가 발생했습니다"
       ]
@@ -15477,11 +16240,17 @@
       "Approve changes from your identity provider": [
         "신원 제공자의 변경 사항 승인"
       ],
+      "Approve permission changes for your organization": [
+        "조직의 권한 변경 사항 승인"
+      ],
       "Final approval needed to grant access across all ${ BRAND_NAME } services.": [
         "모든 ${ BRAND_NAME } 서비스 접근 권한을 부여하려면 최종 승인을 받아야 합니다."
       ],
       "Final approval needed to remove organization key access.": [
         "조직 키 접근 권한을 제거하려면 최종 승인이 필요합니다."
+      ],
+      "Final approval needed to revoke their organization keys.": [
+        "조직 키를 취소하려면 최종 승인이 필요합니다."
       ],
       "From your identity provider": [
         "신원 제공자 제공"
@@ -15694,8 +16463,17 @@
       "Active": [
         "활성"
       ],
+      "Disabled": [
+        "사용 안 함"
+      ],
+      "No manager": [
+        "관리자 없음"
+      ],
       "No tokens": [
         "토큰 없음"
+      ],
+      "Unknown": [
+        "알 수 없음"
       ]
     },
     "session_recovery:available:action": {
@@ -16464,6 +17242,9 @@
       "Sign-in requested on another device. Was it you?": [
         "다른 기기에서 로그인이 요청되었습니다. 본인이 맞나요?"
       ],
+      "Signing in": [
+        "로그인 중"
+      ],
       "Single sign-on may not function correctly without an organization identity. Set an identity to ensure reliable authentication.": [
         "조직 신원 없이는 싱글 사인 온(SSO)가 제대로 작동되지 않을 수 있습니다. 안정적인 인증을 보장하기 위해 신원을 설정하십시오."
       ],
@@ -16506,6 +17287,9 @@
       "User details:": [
         "사용자 세부 정보:"
       ],
+      "Verification didn't finish": [
+        "인증을 완료하지 못했습니다"
+      ],
       "Welcome": [
         "환영합니다"
       ],
@@ -16520,6 +17304,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "기존 비밀번호는 계정의 **백업 비밀번호가 됩니다**. 차후 신규 기기에서 계속 싱글 사인 온 (SSO) 인증에 해당 비밀번호를 사용할 수 있습니다."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "조직의 로그인 정보를 요청한 ${ BRAND_NAME } 창으로 전송하지 못했습니다. 해당 창으로 돌아가 다시 시도하십시오."
       ],
       "Your SSO configuration will be deleted.": [
         "SSO 구성 또한 삭제됩니다."
@@ -16563,11 +17350,20 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "활성 세션 ${ count }개"
+      ],
+      "${ count } data breach": [
+        "데이터 유출 ${ count }건"
+      ],
       "${ count } person": [
         "${ count }명"
       ],
       "... waiting": [
         "... 대기 중"
+      ],
+      "Activate": [
+        "활성화"
       ],
       "Add a phone number": [
         "복구 휴대폰 추가"
@@ -16590,8 +17386,14 @@
       "Disabled": [
         "비활성화됨"
       ],
+      "Enable": [
+        "활성화"
+      ],
       "Enabled": [
         "활성화됨"
+      ],
+      "failed": [
+        "실패"
       ],
       "finalizing": [
         "마무리 중"
@@ -16607,6 +17409,9 @@
       ],
       "Last event ${ date }": [
         "마지막 이벤트 ${ date }일"
+      ],
+      "No events yet": [
+        "이벤트 없음"
       ],
       "Not saved": [
         "저장되지 않음"
@@ -16800,6 +17605,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play용: 사용자의 Play Store 계정에 로그인하고 ${ subscriptions }을 누르세요."
+      ],
       "Got it": [
         "확인하였습니다."
       ],
@@ -16820,6 +17628,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "iOS 앱에서 플랜을 구매하여 사용하고 있습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면, Apple App Store에서 변경이 필요합니다."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "플랜이 Android 및 iOS 앱을 통해 구매되었습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면 구매한 스토어에서 변경이 필요합니다."
       ]
     },
     "subscription downgrading info": {
@@ -17392,6 +18203,9 @@
       "Problem reported": [
         "문제 제보됨"
       ],
+      "Role created": [
+        "역할 생성됨"
+      ],
       "Service account deleted": [
         "서비스 계정 삭제됨"
       ],
@@ -17400,6 +18214,9 @@
       ],
       "Service account enabled": [
         "서비스 계정 활성화됨"
+      ],
+      "Service account saved": [
+        "서비스 계정이 저장되었습니다."
       ],
       "Session revoked": [
         "세션 취소됨"
@@ -17442,11 +18259,17 @@
       "Domain deleted": [
         "도메인 삭제됨"
       ],
+      "Domain is now used for SSO only": [
+        "이제부터 도메인이 SSO 전용으로 사용됩니다."
+      ],
       "Invitation resent": [
         "초대를 다시 보냈습니다"
       ],
       "Sessions revoked": [
         "세션 취소됨"
+      ],
+      "SSO email updated": [
+        "SSO 이메일 업데이트됨"
       ],
       "User deleted": [
         "사용자 삭제됨"
@@ -17556,6 +18379,9 @@
     "Table header": {
       "Actions": [
         "동작"
+      ],
+      "Managers": [
+        "관리자"
       ],
       "Service name": [
         "서비스 이름"
@@ -17821,6 +18647,9 @@
       "Add pm.me subdomain": [
         "pm.me 하위 도매인 생성"
       ],
+      "Add service account": [
+        "서비스 계정 추가"
+      ],
       "Add to allow list": [
         "허용 리스트에 추가"
       ],
@@ -17841,6 +18670,9 @@
       ],
       "Add users to \"${ policyName }\"": [
         "\"${ policyName }\"에 사용자 추가"
+      ],
+      "Admin roles": [
+        "관리자 역할"
       ],
       "Advanced configuration": [
         "고급 설정"
@@ -17869,6 +18701,12 @@
       "Amount due": [
         "지불할 금액"
       ],
+      "API keys": [
+        "API 키"
+      ],
+      "API usage": [
+        "API 사용량"
+      ],
       "App": [
         "앱"
       ],
@@ -17878,8 +18716,14 @@
       "Application access": [
         "애플리케이션 접근"
       ],
+      "Apply code?": [
+        "코드를 적용하시겠습니까?"
+      ],
       "Apply gift code": [
         "기프트 코드 적용"
+      ],
+      "Approval expired": [
+        "승인이 만료되었습니다"
       ],
       "Approve changes": [
         "변경 사항 승인"
@@ -17910,6 +18754,9 @@
       ],
       "Auto-deletion is active": [
         "자동 삭제가 이제 활성 상태입니다."
+      ],
+      "Balance": [
+        "잔액"
       ],
       "Billing cycle": [
         "결제 주기"
@@ -17944,6 +18791,15 @@
       "Catch-all address": [
         "Catch-all 주소"
       ],
+      "Change billing address?": [
+        "청구 주소를 변경하시겠습니까?"
+      ],
+      "Change billing period?": [
+        "결제 주기를 변경하시겠습니까?"
+      ],
+      "Change currency?": [
+        "통화를 변경하시겠습니까?"
+      ],
       "Change login password": [
         "로그인 비밀번호 변경"
       ],
@@ -17955,6 +18811,12 @@
       ],
       "Change password": [
         "비밀번호 변경"
+      ],
+      "Change payment method?": [
+        "결제 수단 변경?"
+      ],
+      "Change plan?": [
+        "플랜을 변경하시겠습니까?"
       ],
       "Change role": [
         "역할 변경"
@@ -18040,7 +18902,13 @@
       "Create a new gateway": [
         "새로운 게이트웨이 생성"
       ],
+      "Create admin role": [
+        "관리자 역할 생성"
+      ],
       "Create Gateway": [
+        "게이트웨이 생성"
+      ],
+      "Create gateway": [
         "게이트웨이 생성"
       ],
       "Create group": [
@@ -18063,6 +18931,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "${ BRAND_NAME } 주소를 생성하세요"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 하위 도메인 만들기"
       ],
       "Created": [
         "생성함"
@@ -18151,11 +19022,17 @@
       "Delete account": [
         "계정 삭제"
       ],
+      "Delete from list?": [
+        "목록에서 삭제하시겠습니까?"
+      ],
       "Delete group?": [
         "그룹을 삭제하시겠습니까?"
       ],
       "Delete organization logo?": [
         "조직 로고를 삭제하시겠습니까?"
+      ],
+      "Delete service account?": [
+        "서비스 계정을 삭제하시겠습니까?"
       ],
       "Delete the server (you will still be able to recover it for ${ days } day)": [
         "서버 삭제 (${ days }일 동안 복구할 수 있음.)"
@@ -18244,6 +19121,9 @@
       "Downloads": [
         "다운로드"
       ],
+      "Edit admin role": [
+        "관리자 역할 편집"
+      ],
       "Edit billing address": [
         "청구 주소 수정"
       ],
@@ -18262,6 +19142,9 @@
       "Edit email address": [
         "이메일 주소 변경"
       ],
+      "Edit gateway": [
+        "게이트웨이 편집"
+      ],
       "Edit Gateway ${ currentName }": [
         "${ currentName } 게이트웨이 편집"
       ],
@@ -18276,6 +19159,9 @@
       ],
       "Edit servers": [
         "서버 편집"
+      ],
+      "Edit service account": [
+        "서비스 계정 편집"
       ],
       "Edit the list of servers of the gateway": [
         "게이트웨이 서버 목록 편집"
@@ -18403,6 +19289,9 @@
       "Help center": [
         "지원 센터"
       ],
+      "Help shape ${ BRAND_NAME }'s admin experience": [
+        "${ BRAND_NAME } 관리자 환경 개선에 참여하기"
+      ],
       "Helping activists in Hong Kong": [
         "홍콩의 활동가 지원"
       ],
@@ -18414,6 +19303,9 @@
       ],
       "How did you find out about us?": [
         "저희를 어떻게 알게 되셨나요?"
+      ],
+      "How to approve this session": [
+        "이 세션을 승인하는 방법"
       ],
       "How to choose a good logo": [
         "최고의 로고를 선택하는 방법"
@@ -18495,6 +19387,9 @@
       ],
       "Minicalendar": [
         "간편 캘린더"
+      ],
+      "Moving from ${ displayName }?": [
+        "${ displayName }(에)서 이동합니까?"
       ],
       "Multi-user support": [
         "다중 사용자 지원"
@@ -18649,6 +19544,9 @@
       "Recovery file": [
         "복구 파일"
       ],
+      "Recovery options": [
+        "복구 방법"
+      ],
       "Recovery phrase": [
         "복구 키"
       ],
@@ -18663,6 +19561,9 @@
       ],
       "Remove Always-on VPN device profile": [
         "VPN 항상 켜기 기기 프로파일 삭제"
+      ],
+      "Remove code?": [
+        "코드를 삭제하시겠습니까?"
       ],
       "Remove device?": [
         "기기를 삭제할까요?"
@@ -18730,6 +19631,9 @@
       "Reverse charge not supported": [
         "매입자 납부제도(Reverse charge)가 지원되지 않습니다."
       ],
+      "Review changes": [
+        "변경사항 검토"
+      ],
       "Review new gateway": [
         "새 게이트웨이 검토"
       ],
@@ -18792,6 +19696,9 @@
       ],
       "Set up email forwarding": [
         "이메일 가져오기 설정"
+      ],
+      "Set up your email domain": [
+        "이메일 도메인 설정"
       ],
       "Set up your organization": [
         "내 조직 설정하기"
@@ -19304,6 +20211,12 @@
       "Edit label names": [
         "라벨 이름 편집"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "이 정보를 보려면 ${ PROTON_SENTINEL_NAME }을(를) 활성화하십시오."
+      ],
+      "Enable detailed events to see the IP address": [
+        "IP 주소를 확인하려면 상세 이벤트를 활성화하세요."
+      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "사용자의 인증 제공자로 부터 받은 엔드포인트 URL (예: https://idp.example.com/sso/saml)"
       ],
@@ -19351,6 +20264,12 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "출처 IP 주소 및 인터넷 서비스 제공자(ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "출발지 IP 주소, 대략적인 위치 및 인터넷 서비스 제공업체(ISP)"
+      ],
+      "People who trust you to request access to their account": [
+        "본인 계정에 대한 접근 권한을 요청하도록 신뢰하는 사람입니다."
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "만약 비밀번호를 분실한 경우 즉시 계정과 암호화된 데이터를 잠금 해제할 수 있도록 12개의 긴 단어로 이루어진 복구 키를 저장하세요."
@@ -19443,6 +20362,9 @@
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
         "${ PASS_APP_NAME }: 모든 기기의 로그인을 보호하세요. 무제한 별칭, 공유, 통합형 2FA와 더 많은 기능을 갖추고 있습니다."
+      ],
+      "Assigned by a group. Remove the user from the group to change this role": [
+        "그룹에서 할당되었습니다. 이 역할을 변경하려면 그룹에서 사용자를 제거하세요."
       ],
       "Disables end-to-end email encryption for this group": [
         "이 그룹의 종단간 이메일 암호화를 비활성화합니다"
@@ -19842,6 +20764,9 @@
       "Send invite link via email instead": [
         "대신 이메일로 초대 링크 보내기"
       ],
+      "This user gets administrator rights the next time they sign in.": [
+        "해당 사용자는 다음 번에 로그인할 때 관리자 권한을 곧바로 얻습니다."
+      ],
       "This will create a new ${ MAIL_APP_NAME } address.": [
         "이 작업은 새로운 ${ MAIL_APP_NAME } 주소를 생성합니다."
       ],
@@ -19919,11 +20844,29 @@
       "${ meet }, ${ lumo } and Scribe included": [
         "${ meet }, ${ lumo } 및 Scribe 포함됨"
       ],
+      "${ storage } shared": [
+        "${ storage } 공유됨"
+      ],
       "${ visionaryStorage } storage": [
         "${ visionaryStorage } 저장공간"
       ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "매년마다 ${ yearlyTotal }(이)가 청구됩니다."
+      ],
+      "10 years": [
+        "10년"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "${ VPN_APP_NAME } 서버의 고성능·고용량 등급으로, 서버당 공유 인원이 훨씬 적고 ${ BRAND_NAME } 소유 IP 주소를 사용합니다. 지원되는 곳에서는 빠른 연결이 자동 선택합니다."
+      ],
+      "Calendars": [
+        "캘린더"
+      ],
       "Early access to new features": [
         "새로운 기능에 대한 얼리 액세스"
+      ],
+      "Email addresses": [
+        "이메일 주소"
       ],
       "Everything in ${ unlimitedName }, plus:": [
         "${ unlimitedName }(에)서의 모든 것, 게다가:"
@@ -19931,14 +20874,53 @@
       "Exclusive to subscribers": [
         "구독자 특전"
       ],
+      "Feature": [
+        "기능"
+      ],
+      "Group plans": [
+        "그룹 플랜"
+      ],
+      "Included": [
+        "포함됨"
+      ],
       "Includes Ultra servers, reserved for you": [
         "나를 위해 예약된 Ultra 서버 포함"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "2014년에 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }을 가능하게 해준 크라우드펀딩 후원자들의 이름을 따서 지어진 특별 플랜. 모든 유료 ${ BRAND_NAME } 서비스를 하나의 플랜인 Visionary에서 누려보세요."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "추가 금액 없이 신규 ${ BRAND_NAME } 서비스 경험"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "신규 서비스는 추가 비용이 청구되지 않으며 추후 추가될 기능에 대한 얼리 엑세스 자격을 받습니다."
+      ],
+      "Not included": [
+        "포함되지 않음"
       ],
       "Password vaults": [
         "비밀번호 금고"
       ],
+      "Previous versions": [
+        "기존 버전"
+      ],
       "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
         "보안 이메일, ${ VPN_SHORT_APP_NAME }, 클라우드 저장공간, 비밀번호 관리자가 포함된 개인정보 보호 제품군을 하나의 번들로 이용하세요."
+      ],
+      "Subscribers only": [
+        "구독자 특전"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "최대 ${ limit }"
+      ],
+      "VPN devices at once": [
+        "한 번에 연결 가능한 VPN 기기"
+      ],
+      "Your plan": [
+        "나의 플랜"
       ]
     },
     "VPN B2B cancellation reason": {

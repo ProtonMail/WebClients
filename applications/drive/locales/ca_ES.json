@@ -51,6 +51,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Afegeix ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Afegeix ${ count } fitxer",
+        "Afegeix ${ count } fitxers"
+      ],
       "Add ${ name }": [
         "Afegeix ${ name }"
       ],
@@ -201,6 +205,9 @@
       "Clear": [
         "Neteja"
       ],
+      "Clear all": [
+        "Neteja-ho tot"
+      ],
       "Clear browser data": [
         "Neteja les dades del navegador"
       ],
@@ -287,6 +294,9 @@
       ],
       "Copy email to clipboard": [
         "Copiar correu electrònic al porta-retalls"
+      ],
+      "Copy here": [
+        "Copia aquí"
       ],
       "Copy invite link": [
         "Copia l'enllaç d'invitació"
@@ -512,6 +522,9 @@
       "Forgot password?": [
         "Heu oblidat la contrasenya?"
       ],
+      "Forward": [
+        "Reenvia"
+      ],
       "Forward as attachment": [
         "Reenvia com a adjunt"
       ],
@@ -596,6 +609,9 @@
       "Hide more benefits": [
         "Amaga més avantatges"
       ],
+      "Hide selected files": [
+        "Amaga els fitxers seleccionats"
+      ],
       "Image could not be loaded with tracker protection.": [
         "La imatge no s'ha pogut carregar amb la protecció contra el rastreig."
       ],
@@ -640,6 +656,9 @@
       ],
       "Keep my subscription": [
         "Mantén la subscripció"
+      ],
+      "Keep uploading": [
+        "Continua carregant"
       ],
       "Later": [
         "Més tard"
@@ -736,6 +755,9 @@
       ],
       "Move": [
         "Mou"
+      ],
+      "Move here": [
+        "Mou aquí"
       ],
       "Move to folder": [
         "Mou a la carpeta"
@@ -884,6 +906,9 @@
       "Remove": [
         "Esborra"
       ],
+      "Remove ${ file.name }": [
+        "Esborra ${ file.name }"
+      ],
       "Remove access": [
         "Esborra l'accés"
       ],
@@ -991,6 +1016,9 @@
       ],
       "Save changes": [
         "Desa els canvis"
+      ],
+      "Save here": [
+        "Desar-ho aquí"
       ],
       "Save photo to your gallery": [
         "Desa la foto a la galeria"
@@ -1145,6 +1173,9 @@
       "Skip verification": [
         "Omet la verificació"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ordena per ${ sortLabel }"
+      ],
       "Special Offer": [
         "Oferta especial"
       ],
@@ -1168,6 +1199,9 @@
       ],
       "Stop transfers": [
         "Atura les transferències"
+      ],
+      "Stop uploading": [
+        "Atura la càrrega"
       ],
       "Submit": [
         "Envia"
@@ -1258,6 +1292,9 @@
       ],
       "Upgrade now": [
         "Millora el pla ara"
+      ],
+      "Upload": [
+        "Carrega"
       ],
       "Upload and share files": [
         "Carrega i comparteix fitxers"
@@ -1927,11 +1964,11 @@
       "Limited favorites": [
         "Nombre de preferits limitat"
       ],
+      "More daily chats": [
+        "Més xats diaris"
+      ],
       "Strict no-logs policy": [
         "Política estricta de no guardar registres"
-      ],
-      "Unlimited daily chats": [
-        "Xats diaris il·limitats"
       ],
       "Unlimited favorites for quick access": [
         "Preferits il·limitats per a un accés ràpid"
@@ -1961,6 +1998,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Xats d'alta velocitat i característiques d'IA avançades."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
@@ -3238,6 +3278,16 @@
         "Descarrega per a Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetes"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Obre a ${ DRIVE_SHORT_APP_NAME }"
@@ -3399,6 +3449,12 @@
         "No s'ha pogut moure ${ failureItems.length } element",
         "No s'han pogut moure ${ failureItems.length } elements"
       ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } és buit i no s'ha carregat"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "S'ha carregat ${ name }, però no s'ha pogut afegir a la llista"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } és el vostre nom d'usuari. Per a crear ${ emailAddress }, aneu a Preferències > Identitat i adreces > Domini curt (pm.me)"
       ],
@@ -3519,6 +3575,9 @@
       "Could not unlock this item": [
         "No s'ha pogut desbloquejar aquest element"
       ],
+      "Couldn't load this folder.": [
+        "No s'ha pogut carregar aquesta carpeta."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
       ],
@@ -3590,6 +3649,9 @@
       "External invitations are temporarily disabled.": [
         "Les invitacions externes estan desactivades temporalment."
       ],
+      "Failed to add the files. Try again.": [
+        "No s'han pogut afegir els fitxers. Torneu-ho a provar."
+      ],
       "Failed to change permissions settings": [
         "No s'han pogut canviar les preferències de permisos"
       ],
@@ -3638,6 +3700,9 @@
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
       ],
+      "Failed to load files": [
+        "No s'han pogut carregar els fitxers"
+      ],
       "Failed to load signature details, please try again later": [
         "No s'han pogut carregar els detalls de la signatura. Torneu-ho a provar més tard."
       ],
@@ -3653,6 +3718,9 @@
       "Failed to load the STL preview": [
         "No s'ha pogut carregar la previsualització STL."
       ],
+      "Failed to open folder": [
+        "No s'ha pogut obrir la carpeta"
+      ],
       "Failed to open to contact": [
         "No s'ha pogut obrir el contacte"
       ],
@@ -3667,6 +3735,12 @@
       ],
       "Failed to update public share node": [
         "No s'ha pogut actualitzar el node de compartició públic"
+      ],
+      "Failed to upload ${ name }": [
+        "No s'ha pogut carregar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No s'han pogut carregar els fitxers"
       ],
       "Failed to verify invitation": [
         "No s'ha pogut verificar la invitació"
@@ -5309,6 +5383,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } amaga el trànsit. ${ PASS_SHORT_APP_NAME } amaga la identitat — àlies de **hide-my-email** il·limitats i **alertes del web fosc** si les vostres dades es filtren."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } membre)",
         "(${ memberCount } membres)"
@@ -5535,6 +5612,9 @@
       "Can't move a folder into itself": [
         "No es pot moure una carpeta dins de si mateixa"
       ],
+      "Can't move to another location": [
+        "No es pot moure a una altra ubicació"
+      ],
       "Can't read this file": [
         "No es pot llegir aquest fitxer"
       ],
@@ -5555,6 +5635,9 @@
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Comprovant contacte ${ progress } de ${ max }..."
+      ],
+      "Checking if you can upload into this folder": [
+        "S'està comprovant si podeu carregar fitxers en aquesta carpeta"
       ],
       "Choose a plan that works best for you.": [
         "Trieu el pla que se us adapti millor."
@@ -5600,6 +5683,9 @@
       ],
       "Copy your referral link": [
         "Copieu el vostre enllaç de recomanació"
+      ],
+      "Could not check folder permissions": [
+        "No s'han pogut comprovar els permisos de la carpeta"
       ],
       "Could not scan file for malware": [
         "No s'ha pogut escanejar el fitxer per a detectar programari maliciós"
@@ -5818,6 +5904,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Només fitxers (ni fotos, ni ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }): fins a un total de 100 GB, 100.000 fitxers i 50 GB per fitxer"
       ],
+      "Files still uploading will be cancelled.": [
+        "Els fitxers que encara s'estan carregant es cancel·laran."
+      ],
       "Find your files": [
         "Trobeu els vostres fitxers"
       ],
@@ -5865,6 +5954,9 @@
       ],
       "here": [
         "aquí"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
       ],
       "High Priority": [
         "Alta prioritat"
@@ -6177,11 +6269,17 @@
       "No email address": [
         "Sense adreça de correu electrònic"
       ],
+      "No folders here": [
+        "Aquí no hi ha cap carpeta"
+      ],
       "No group found": [
         "No s'ha trobat cap grup"
       ],
       "No issue found": [
         "No s'ha trobat cap problema"
+      ],
+      "No other folders here": [
+        "Aquí no hi ha cap altra carpeta"
       ],
       "No payment is required at this time.": [
         "En aquest moment no cal pagar cap pagament."
@@ -6212,6 +6310,9 @@
       ],
       "Not in My files": [
         "No es troba a Els meus fitxers"
+      ],
+      "Not supported": [
+        "No compatible"
       ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Nota: les dades encara poden estar disponibles localment en dispositius on hàgiu instal·lat ${ DRIVE_APP_NAME }."
@@ -6245,6 +6346,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Una o més de les vostres claus de confiança han estat marcades com a \"compromeses\" pel seu propietari. Us recomanem que marqueu aquestes claus com a \"no confiables\"."
+      ],
+      "Open a folder first": [
+        "Obriu primer una carpeta"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Obriu una carpeta d'aquest dispositiu per a carregar-hi fitxers"
+      ],
+      "Open a folder to upload into it": [
+        "Obre una carpeta per carregar-hi fitxers"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Obriu la guia per a obtenir accions recomanades i enllaços útils."
@@ -6539,6 +6649,10 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Seleccioni el format de correu electronic que vols fer us per defecte quan enviis un correu electronic a aquesta direcció."
       ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona fins a ${ maxItems } fitxer",
+        "Selecciona fins a ${ maxItems } fitxers"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Seleccioneu quins calendaris importar. Es crearà un calendari per cada calendari importat segons el nombre de calendaris disponibles al vostre pla."
       ],
@@ -6721,6 +6835,9 @@
       "This folder is empty": [
         "Aquesta carpeta és buida."
       ],
+      "This folder is view only": [
+        "Aquesta carpeta és només de lectura"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Aquest és un nom o un sobrenom per a la vostra organització que els usuaris veuran. Podeu canviar-lo en qualsevol moment."
       ],
@@ -6881,6 +6998,13 @@
       "Unsupported file type for Photos": [
         "El tipus de fitxer no és compatible per a Fotos"
       ],
+      "Up to ${ maxItems }": [
+        "Fins a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fins a ${ maxItems } fitxer",
+        "Fins a ${ maxItems } fitxers"
+      ],
       "Update required": [
         "Es requereix una actualització"
       ],
@@ -6914,6 +7038,9 @@
       "Uploading": [
         "S'està pujant"
       ],
+      "Uploading ${ progress }%": [
+        "S'està carregant ${ progress }%"
+      ],
       "Uppercase and lowercase letters": [
         "Lletres majúscules i minúscules"
       ],
@@ -6940,6 +7067,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "El número de versió s'ha copiat al porta-retalls."
+      ],
+      "View only": [
+        "Només lectura"
       ],
       "View request": [
         "Mostra la sol·licitud"
@@ -7131,6 +7261,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Podeu activar les notificacions per obtenir alertes quan arribin missatges de correu electrònic nous en aquesta carpeta."
+      ],
+      "You can't upload into this folder": [
+        "No podeu carregar fitxers en aquesta carpeta"
       ],
       "You cannot undo this action.": [
         "No pots desfer aquesta acció."
@@ -7548,6 +7681,9 @@
       "Billing cycle": [
         "Cicle de facturació"
       ],
+      "Breadcrumb": [
+        "Ruta de navegació"
+      ],
       "Browser": [
         "Navegador"
       ],
@@ -7783,6 +7919,9 @@
       "Folder": [
         "Carpeta"
       ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
       "Folder location": [
         "Ubicació de la carpeta"
       ],
@@ -7903,6 +8042,9 @@
       "My Albums": [
         "Els meus àlbums"
       ],
+      "My files": [
+        "Els meus fitxers"
+      ],
       "Name": [
         "Nom"
       ],
@@ -7930,6 +8072,9 @@
       "Notification": [
         "Notificació"
       ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operatiu"
       ],
@@ -7938,6 +8083,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
       ],
       "Other": [
         "Altres"
@@ -8635,6 +8783,9 @@
       "${ seats } seat included": [
         "${ seats } llicència inclosa",
         "${ seats } llicències incloses"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
@@ -11010,6 +11161,9 @@
       "Name or email address": [
         "Nom o adreça de correu electrònic"
       ],
+      "New folder": [
+        "Nova carpeta"
+      ],
       "New name": [
         "Nom nou"
       ],
@@ -12572,6 +12726,9 @@
       "Add credit/debit card": [
         "Afegeix una targeta de crèdit/dèbit"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Afegeix fitxers des de ${ DRIVE_APP_NAME }"
+      ],
       "Add to ${ groupCount } group": [
         "Afegir a ${ groupCount } grup",
         "Afegir a ${ groupCount } grups"
@@ -12717,6 +12874,10 @@
       ],
       "Continue with partial import?": [
         "Continuar amb la importació parcial?"
+      ],
+      "Copy ${ count } item": [
+        "Copia ${ count } element",
+        "Copia ${ count } elements"
       ],
       "Coupon": [
         "Cupó"
@@ -13068,6 +13229,10 @@
       "More storage needed to finish your import": [
         "Us cal més emmagatzematge per a acabar la importació"
       ],
+      "Move ${ count } item": [
+        "Mou ${ count } element",
+        "Mou ${ count } elements"
+      ],
       "My files": [
         "Els meus fitxers"
       ],
@@ -13264,6 +13429,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Desa-ho per a més tard a ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Desar-ho a la carpeta"
+      ],
       "Search": [
         "Cerca"
       ],
@@ -13375,6 +13543,9 @@
       "Stop transfers?": [
         "Aturar transferències?"
       ],
+      "Stop uploading?": [
+        "Voleu aturar la càrrega?"
+      ],
       "Subscribe to ${ planTitle }": [
         "Subscripció a ${ planTitle }"
       ],
@@ -13384,8 +13555,14 @@
       "Summary": [
         "Resum"
       ],
+      "This file has a missing or invalid signature": [
+        "Aquest fitxer no té signatura o la signatura no és vàlida"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "A aquest fitxer li manca signatura o té una signatura no valida. Ves a (⋮) → Detalls per a més informació."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Aquesta carpeta no té signatura o la signatura no és vàlida"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "A aquesta carpeta li manca signatura o té una signatura no valida. Ves a (⋮) → Detalls per a més informació."

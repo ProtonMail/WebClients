@@ -2767,9 +2767,6 @@
       "Strict no-logs policy": [
         "Polityka braku przechowywania logów"
       ],
-      "Unlimited daily chats": [
-        "Nieograniczone codzienne czaty"
-      ],
       "Unlimited favorites for quick access": [
         "Nieograniczona liczba ulubionych zapewniająca szybki dostęp"
       ],
@@ -4704,11 +4701,20 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } nie może połączyć się z kontem zewnętrznym"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } został zaktualizowany. Odśwież stronę."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } dla adresu <${ email }>. Aby rozwiązać problem, możesz dodać inny klucz lub wyłączyć szyfrowanie dla tego kontaktu."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Możesz również sprawdzić naszą ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Przeniesienie ${ failureItems.length } elementu nie powiodło się",
+        "Przeniesienie ${ failureItems.length } elementów nie powiodło się",
+        "Przeniesienie ${ failureItems.length } elementów nie powiodło się",
+        "Przeniesienie ${ failureItems.length } elementów nie powiodło się"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Twoja nazwa użytkownika to ${ user.Name }. Aby utworzyć adres ${ emailAddress }, przejdź do: Ustawienia > Tożsamość i adresy > Krótka domena (pm.me)"
@@ -4778,6 +4784,9 @@
       ],
       "Cannot export this contact": [
         "Nie można wyeksportować tego kontaktu"
+      ],
+      "Cannot find move target": [
+        "Nie można znaleźć celu przeniesienia"
       ],
       "Cannot send an empty message. Message is not sent.": [
         "Nie można wysłać pustej wiadomości. Wiadomość nie została wysłana."
@@ -4902,14 +4911,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Wystąpił błąd podczas przesyłania załączników. Wiadomość nie została wysłana."
       ],
-      "Failed loading group members": [
-        "Błąd podczas wczytywania członków grupy"
-      ],
       "Failed to create folder": [
         "Nie udało się utworzyć folderu"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Nie udało się zaszyfrować załącznika. Spróbuj ponownie."
+      ],
+      "Failed to expand folder": [
+        "Nie udało się rozwinąć folderu"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Nie udało się załadować danych subskrypcji. Spróbuj ponownie później."
@@ -5018,9 +5027,6 @@
       ],
       "Name is required": [
         "Nazwa jest wymagana"
-      ],
-      "Network error": [
-        "Błąd sieci"
       ],
       "Network error: Please check your connection and try again.": [
         "Błąd sieci. Sprawdź połączenie i spróbuj ponownie."
@@ -7252,6 +7258,9 @@
         "Wszystkie Twoje kontakty zostaną zaimportowane, do limitu ${ maxContact }",
         "Wszystkie Twoje kontakty zostaną zaimportowane, do limitu ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Już w tym folderze"
+      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7413,6 +7422,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Nie widzisz tego, czego szukasz? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Nie można przenieść folderu do samego siebie"
+      ],
+      "Can't write into folder": [
+        "Nie można zapisać w folderze"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Nie pamiętasz hasła? Aby odrzucić powiadomienie, możesz usunąć dane wszystkich kontaktów zaszyfrowanych tym kluczem."
@@ -8679,6 +8694,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Wygląda na to, że jesteś już na bieżąco z wiadomościami"
+      ],
+      "Select a destination folder": [
+        "Wybierz folder docelowy"
+      ],
+      "Select a folder to move to.": [
+        "Wybierz folder do przeniesienia."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Zaznacz wszystkie ${ elementsCount } w ${ location }",
@@ -12877,8 +12898,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "Pomyślnie utworzono „${ ellipsedName }”"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "Element „${ ellipsedName }” został przeniesiony"
+      ],
       "${ Filter.Name } created": [
         "Filtr ${ Filter.Name } został utworzony"
+      ],
+      "${ numberOfItems } item moved": [
+        "Przeniesiono ${ numberOfItems } element",
+        "Przeniesiono ${ numberOfItems } elementy",
+        "Przeniesiono ${ numberOfItems } elementów",
+        "Przeniesiono ${ numberOfItems } elementy"
       ],
       "${ reason } has been disabled": [
         "${ reason } został wyłączony"
@@ -12903,6 +12933,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "Identyfikator spotkania został skopiowany do schowka"
+      ],
+      "Move ${ n } file": [
+        "Przenieś ${ n } plik",
+        "Przenieś ${ n } pliki",
+        "Przenieś ${ n } plików",
+        "Przenieś ${ n } plików"
+      ],
+      "Move ${ n } folder": [
+        "Przenieś ${ n } folder",
+        "Przenieś ${ n } foldery",
+        "Przenieś ${ n } folderów",
+        "Przenieś ${ n } folderów"
+      ],
+      "Move ${ n } item": [
+        "Przenieś ${ n } element",
+        "Przenieś ${ n } elementy",
+        "Przenieś ${ n } elementów",
+        "Przenieś ${ n } elementów"
       ],
       "Passcode copied to clipboard": [
         "Kod został skopiowany do schowka"
@@ -13975,6 +14023,9 @@
       ],
       "Enter a name": [
         "Wpisz nazwę"
+      ],
+      "Enter a new folder name": [
+        "Wpisz nową nazwę folderu"
       ],
       "Filter folders": [
         "Filtruj foldery"
@@ -16546,6 +16597,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Twórz lepsze wiadomości z ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Utwórz nowy folder"
       ],
       "Create contact": [
         "Utwórz kontakt"

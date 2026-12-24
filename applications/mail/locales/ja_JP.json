@@ -495,6 +495,9 @@
       "Dismiss": [
         "却下"
       ],
+      "Dismiss notification": [
+        "通知を消去"
+      ],
       "Display navigation bar": [
         "ナビゲーションバーを表示する"
       ],
@@ -1115,9 +1118,6 @@
       ],
       "Open debug menu": [
         "デバッグメニューを開く"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME } で開く"
       ],
       "Open Mailing lists": [
         "メーリングリストを開く"
@@ -2811,9 +2811,6 @@
       ],
       "Strict no-logs policy": [
         "厳格なノーログポリシー"
-      ],
-      "Unlimited daily chats": [
-        "無制限の毎日のチャット"
       ],
       "Unlimited favorites for quick access": [
         "無制限のクイックアクセスのお気に入り"
@@ -4755,11 +4752,17 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } が更新されました。 ページを更新してください。"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "<${ email }> で次のエラーが発生しました: ${ error.message }。この連絡先にほかのキーを追加するか、暗号化を無効にすることで問題は解決します。"
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }。必要に応じて${ statusPageLink }も確認してください。"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length }個のアイテムの移動に失敗しました"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "あなたのユーザー名は${ user.Name }です。 ${ emailAddress }を作成するには、設定 > 署名とアドレス > 短縮ドメイン (@pm.me) に移動してください。"
@@ -4841,6 +4844,9 @@
       ],
       "Cannot export this contact": [
         "この連絡先はエクスポートできません"
+      ],
+      "Cannot find move target": [
+        "移動先が見つかりません"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "有効な名前がないアイテムは移動できません。まずアイテムの名前を変更してください"
@@ -5013,9 +5019,6 @@
       "Expiration date cannot be in the past": [
         "有効期限に過去の日付を指定することはできません"
       ],
-      "Failed loading group members": [
-        "グループメンバーの読み込みに失敗しました"
-      ],
       "Failed to create folder": [
         "フォルダーの作成に失敗しました"
       ],
@@ -5042,6 +5045,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "添付ファイルの暗号化に失敗しました。もう一度お試しください。"
+      ],
+      "Failed to expand folder": [
+        "フォルダーの展開に失敗しました"
       ],
       "Failed to get invitee keys": [
         "招待者の暗号鍵の取得に失敗しました"
@@ -5201,9 +5207,6 @@
       ],
       "Name must not be empty": [
         "名前を入力してください"
-      ],
-      "Network error": [
-        "ネットワークエラーが発生しました"
       ],
       "Network error: Please check your connection and try again.": [
         "ネットワークエラー: インターネット接続を確認し、もう一度やり直してください。"
@@ -7390,6 +7393,9 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "${ maxContact } の制限まで、すべての連絡先がインポートされます"
       ],
+      "Already in this folder": [
+        "このフォルダに既にあります"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey ロゴ"
       ],
@@ -7548,6 +7554,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "探しているものが見つかりませんか? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "同じフォルダに移動することはできません"
+      ],
+      "Can't write into folder": [
+        "フォルダーにデータを追加できません"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "パスワードが思い出せませんか? この鍵で暗号化されたすべての連絡先の暗号化されたデータを消去し、アラートを消去する手助けをします。"
@@ -8916,6 +8928,12 @@
       ],
       "Seems like you are all caught up for now": [
         "現在、確認すべきメッセージはありません"
+      ],
+      "Select a destination folder": [
+        "移動先のフォルダを選択"
+      ],
+      "Select a folder to move to.": [
+        "移動先のフォルダーを選択します。"
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location } 内のすべての ${ elementsCount } を選択"
@@ -13120,8 +13138,14 @@
       "\"${ ellipsedName }\" created successfully": [
         "「${ ellipsedName }」を作成しました"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "「${ ellipsedName }」を移動しました"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } が作成されました"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems }個のアイテムが移動されました"
       ],
       "${ reason } has been disabled": [
         "${ reason } が無効になりました"
@@ -13146,6 +13170,15 @@
       ],
       "Meeting ID copied to clipboard": [
         "ミーティングIDがクリップボードにコピーされました"
+      ],
+      "Move ${ n } file": [
+        "${ n } 件のファイルの移動"
+      ],
+      "Move ${ n } folder": [
+        "${ n } 件のフォルダを移動"
+      ],
+      "Move ${ n } item": [
+        "${ n } 件のアイテムの移動"
       ],
       "Passcode copied to clipboard": [
         "パスコードがクリップボードにコピーされました"
@@ -14330,6 +14363,9 @@
       ],
       "Enter a name": [
         "名前を入力"
+      ],
+      "Enter a new folder name": [
+        "新しいフォルダ名を入力してください"
       ],
       "Filter folders": [
         "フォルダの絞り込み"
@@ -16766,6 +16802,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME }でより優れたメールを作成"
+      ],
+      "Create a new folder": [
+        "新規フォルダーの作成"
       ],
       "Create contact": [
         "連絡先の作成"

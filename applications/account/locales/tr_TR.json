@@ -497,6 +497,9 @@
       "Add address or domain": [
         "Adres ya da etki alanı ekle"
       ],
+      "Add admin role": [
+        "Yönetici rolü ekle"
+      ],
       "Add and verify": [
         "Ekle ve doğrula"
       ],
@@ -593,6 +596,9 @@
       "Apply": [
         "Uygula"
       ],
+      "Apply code": [
+        "Kodu uygula"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "“${ Name }” süzgecini var olan iletilere uygula"
       ],
@@ -662,8 +668,17 @@
       "Change": [
         "Değiştir"
       ],
+      "Change billing address": [
+        "Fatura adresini değiştir"
+      ],
+      "Change billing period": [
+        "Fatura dönemini değiştir"
+      ],
       "Change configuration": [
         "Yapılandırmayı değiştir"
+      ],
+      "Change currency": [
+        "Para birimini değiştir"
       ],
       "Change email": [
         "E-posta adresini değiştir"
@@ -673,6 +688,9 @@
       ],
       "Change password": [
         "Parolayı değiştir"
+      ],
+      "Change payment method": [
+        "Ödeme yöntemini değiştir"
       ],
       "Change plan": [
         "Tarifeyi değiştir"
@@ -1880,6 +1898,9 @@
       "Remove calendar": [
         "Takvimi kaldır"
       ],
+      "Remove code": [
+        "Kodu kaldır"
+      ],
       "Remove domain": [
         "Etki alanını kaldır"
       ],
@@ -3002,6 +3023,9 @@
       ],
       "Private scheduling": [
         "Gizliliği koruyan planlama"
+      ],
+      "Private translation": [
+        "Gizli çeviri"
       ],
       "Secure and end-to-end encrypted": [
         "Güvenli ve uçtan uca şifrelenmiş"
@@ -4240,11 +4264,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -4372,6 +4396,9 @@
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
         "Davet bekliyor. Kabul edilene kadar ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
       ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
+      ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
       ],
@@ -4389,6 +4416,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
+      ],
       "Admin": [
         "Yönetici"
       ],
@@ -8178,9 +8208,6 @@
       "Expired": [
         "Geçerlilik süresi dolmuş"
       ],
-      "Failed loading group members": [
-        "Grup üyeleri yüklenemedi"
-      ],
       "Failed to activate your address. Please try again.": [
         "Adresiniz kullanıma alınamadı. Lütfen yeniden deneyin."
       ],
@@ -8423,9 +8450,6 @@
       "Name required": [
         "Ad zorunludur"
       ],
-      "Network error": [
-        "Ağ sorunu"
-      ],
       "No active sessions": [
         "Herhangi bir etkin oturum yok"
       ],
@@ -8665,6 +8689,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Kullanıcının rolleri yüklenemediği için rol değişiklikleri kaydedilmedi."
       ],
+      "Role name already taken": [
+        "Bu rol adı zaten alınmış"
+      ],
       "Select a user from your organization.": [
         "Kuruluşunuzdan bir kullanıcı seçin."
       ],
@@ -8887,6 +8914,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Bu kurtarma dosyası hesabınızın güncel kurtarma verileriyle eşleşmiyor. Dosya güncel olmayabilir veya başka bir hesaba ait olabilir. Bunun yerine başka bir kurtarma yöntemi deneyin."
       ],
+      "This role no longer exists": [
+        "Bu rol artık mevcut değil"
+      ],
       "This service account no longer exists.": [
         "Bu hizmet hesabı artık yok."
       ],
@@ -8949,6 +8979,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Küçük harf, rakam ve tire kullanın."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Kelimeler arasında yalnızca harfleri, rakamları ve tek boşlukları kullanın"
       ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
@@ -10390,6 +10423,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Bir gruba devredilen roller ekleyerek üyelerine yalnızca gerek duydukları izinleri verin. Böylece tam yönetici yetkilerini ayrı tutun ve ortamınızın güvenliğini sağlayın."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Mevcut grup rolleri kaldırılana kadar aktif kalır. Gruplara yeni roller atamak için tarifenizi yükseltin."
+      ],
       "General": [
         "Genel"
       ],
@@ -11255,6 +11291,12 @@
         "${ n } adres",
         "${ n } adres"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (üçüncü taraf uygulama)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "Android için ${ name }"
       ],
@@ -11429,6 +11471,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Ülke düzeyinde bağlantı için ${ vpnPlus } tarifesi gereklidir."
@@ -12685,6 +12730,9 @@
       "Enter the reserved email address and the email address used during reservation.": [
         "Ayırtma sırasında kullanılan e-posta adresini ve ayırtılan e-posta adresini yazın."
       ],
+      "Enter the role name and description.": [
+        "Rol adını ve açıklamasını yazın."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "${ destinationText } alıcısına gönderilen doğrulama kodunu yazın."
       ],
@@ -12946,6 +12994,9 @@
       "Here's what happens when you continue:": [
         "İlerlediğinizde şunlar olacak:"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
+      ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Uzak içeriği bir vekil sunucu aracılığıyla yükleyerek tanımlayıcı bilgileri gizler. İçeriği ek dosya olarak kaydetme seçeneği."
       ],
@@ -13056,6 +13107,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Yakın zamanda parolanızı sıfırladıysanız, verilerinize erişmek için ${ recoveryMethodLink }. Bu durum, eski bir parola sıfırlamasından kaynaklanıyorsa, iletinin yeniden görünmesini engelleyebilirsiniz."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Ödemeyi zaten yaptıysanız işlemi iptal edin ve onaylanana kadar burada bekleyin."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Hesabınız bir kuruluş tarafından yönetiliyorsa parolanızı sıfırlamak için yöneticinizle iletişime geçin."
@@ -14502,6 +14556,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Bu işlemin tamamlanması biraz zaman alabilir. Bu sırada lütfen bu sayfayı kapatmayın veya internet bağlantınızı kesmeyin."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Bu işlem yeni bir Bitcoin adresi ve tutarı oluşturur. Bitcoin’i yalnızca bu yeni adrese gönderin."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Bu veri kurtarma yöntemi için bir parola sıfırlama seçeneği (e-posta veya SMS) gereklidir"
       ],
@@ -14517,8 +14574,14 @@
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Bu Gmail adresi başka bir ${ BRAND_NAME } hesabında kayıtlı (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI ve diğerleri). Bu bağlantıyı birleştirmeye çalışıyoruz, ancak şimdilik birkaç adım atmanız gerekecek."
       ],
+      "This Gmail is a Google Workspace account. You can only connect a personal Gmail address at the moment.": [
+        "Bu Gmail hesabı bir Google Workspace hesabıdır. Şu anda yalnızca kişisel Gmail adresi bağlayabilirsiniz."
+      ],
       "This Gmail is already connected to your ${ BRAND_NAME } account. There's nothing else you need to do.": [
         "Bu Gmail hesabı zaten ${ BRAND_NAME } hesabınıza bağlı. Yapmanız gereken başka bir şey yok."
+      ],
+      "This Gmail is on your ${ BRAND_NAME } account but isn't connected anymore. Reconnect it to keep getting your Gmail emails in ${ BRAND_NAME } Mail.": [
+        "Bu Gmail hesabı ${ BRAND_NAME } hesabınızda kayıtlı ancak artık bağlı değil. Gmail e-postalarınızı ${ BRAND_NAME } Mail üzerinden almaya devam etmek için hesabı yeniden bağlayın."
       ],
       "This Gmail is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
         "Bu Gmail hesabı başka bir ${ BRAND_NAME } hesabında oturum açmak için kullanılmış. Bağlantıyı düzeltiyoruz, ancak şimdi birkaç adım atmanız gerekecek."
@@ -15119,6 +15182,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Ödemenizi bankanızla doğrulamamız gerekiyor."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Bitcoin seçili olduğu sürece yalnızca Bitcoin ödemenizi kontrol ediyoruz. Daha sonra tekrar Bitcoin’e dönerseniz adres aynı kalır."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Yedekliliği en üst düzeye çıkarmak için farklı konumlardaki (her ilde bir tane) sunucuları eklemenizi öneririz."
@@ -17746,6 +17812,9 @@
       "Optional": [
         "İsteğe bağlı"
       ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
+      ],
       "or": [
         "ya da"
       ],
@@ -17955,6 +18024,12 @@
       ],
       "Reward": [
         "Ödül"
+      ],
+      "Role description": [
+        "Rol açıklaması"
+      ],
+      "Role name": [
+        "Rol adı"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -19323,6 +19398,9 @@
       ],
       "Email writing assistant": [
         "E-posta yazma yardımcısı"
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ],
       "Includes these features:": [
         "Şu özellikleri içerir:"
@@ -27661,6 +27739,9 @@
       "Role deleted": [
         "Rol silindi"
       ],
+      "Role updated": [
+        "Rol güncellendi"
+      ],
       "Server copied to clipboard": [
         "Sunucu panoya kopyalandı"
       ],
@@ -28368,6 +28449,9 @@
       "Application access": [
         "Uygulama erişimi"
       ],
+      "Apply code?": [
+        "Kod uygulansın mı?"
+      ],
       "Apply filter to existing messages": [
         "Süzgeci var olan iletilere uygula"
       ],
@@ -28487,6 +28571,15 @@
       "Categories": [
         "Kategoriler"
       ],
+      "Change billing address?": [
+        "Fatura adresi değiştirilsin mi?"
+      ],
+      "Change billing period?": [
+        "Fatura dönemi değiştirilsin mi?"
+      ],
+      "Change currency?": [
+        "Para birimi değiştirilsin mi?"
+      ],
       "Change login password": [
         "Oturum açma parolasını değiştir"
       ],
@@ -28498,6 +28591,12 @@
       ],
       "Change password": [
         "Parolayı değiştir"
+      ],
+      "Change payment method?": [
+        "Ödeme yöntemi değiştirilsin mi?"
+      ],
+      "Change plan?": [
+        "Tarife değiştirilsin mi?"
       ],
       "Change primary key?": [
         "Birincil anahtar değiştirilsin mi?"
@@ -28640,6 +28739,9 @@
       ],
       "Create account": [
         "Hesap aç"
+      ],
+      "Create admin role": [
+        "Yönetici rolü oluştur"
       ],
       "Create Gateway": [
         "Ağ geçidi ekle"
@@ -28939,6 +29041,9 @@
       "Easy Switch from Google Drive": [
         "Google Drive üzerinden Easy Switch"
       ],
+      "Edit admin role": [
+        "Yönetici rolünü düzenle"
+      ],
       "Edit billing address": [
         "Fatura adresini düzenle"
       ],
@@ -29221,6 +29326,9 @@
       ],
       "Good to know before you connect": [
         "Bağlantı kurmadan önce bilmek iyi oldu"
+      ],
+      "Google Workspace isn't supported": [
+        "Google Workspace desteklenmiyor"
       ],
       "Grant access": [
         "Erişim ver"
@@ -29679,6 +29787,9 @@
       "Recommended actions": [
         "Önerilen işlemler"
       ],
+      "Reconnect this Gmail?": [
+        "Bu Gmail hesabı yeniden bağlansın mı?"
+      ],
       "Reconnect your account": [
         "Hesabınızı yeniden bağlayın"
       ],
@@ -29714,6 +29825,9 @@
       ],
       "Remove calendar": [
         "Takvimi kaldır"
+      ],
+      "Remove code?": [
+        "Kod kaldırılsın mı?"
       ],
       "Remove device?": [
         "Aygıt kaldırılsın mı?"
@@ -29801,6 +29915,9 @@
       ],
       "Revoke certificate?": [
         "Sertifika geçersiz kılınsın mı?"
+      ],
+      "Role details": [
+        "Rol ayrıntıları"
       ],
       "Same inbox, shorter email address": [
         "Aynı gelen kutusu, daha kısa e-posta adresi"
@@ -31404,6 +31521,9 @@
       ],
       "Email": [
         "E-posta adresi"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Mevcut roller kaldırılana kadar etkin kalır. Tarifeniz yalnızca Kuruluş Yöneticisi rolünü atamanıza izin veriyor."
       ],
       "General": [
         "Genel"

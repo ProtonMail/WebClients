@@ -2645,9 +2645,6 @@
       "Strict no-logs policy": [
         "Tiukka lokivapaa käytäntö"
       ],
-      "Unlimited daily chats": [
-        "Rajattomasti päivittäisiä keskusteluja"
-      ],
       "Unlimited favorites for quick access": [
         "Loputtomasti suosikkeja nopean pääsyn takaamiseksi"
       ],
@@ -4541,11 +4538,18 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } ei voi yhdistää ulkoiseen tiliisi"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } on päivittynyt. Päivitä sivu."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } osoitteelle <${ email }>. Voit ratkaista ongelman lisäämällä eri avaimen tai poistamalla salauksen käytöstä tältä yhteystiedolta."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Lisäksi voit tarkastaa ${ statusPageLink }."
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } kohteen siirto epäonnistui",
+        "${ failureItems.length } kohteen siirto epäonnistui"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } on käyttäjätunnuksesi. Luodaksesi osoitteen ${ emailAddress }, avaa Asetukset > Identiteetti ja osoitteet > Lyhytosoite (pm.me)"
@@ -4612,6 +4616,9 @@
       ],
       "Cannot export this contact": [
         "Tätä yhteystietoa ei voida viedä"
+      ],
+      "Cannot find move target": [
+        "Siirtokohdetta ei löydy"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "Erääntymistä ei voi asettaa pidemmäksi kuin säilytyskäytäntö sallii."
@@ -4718,14 +4725,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Virhe siirrettäessä liitteitä. Viestiä ei lähetetty."
       ],
-      "Failed loading group members": [
-        "Ryhmän jäsenten lataaminen epäonnistui"
-      ],
       "Failed to create folder": [
         "Kansion luominen epäonnistui"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Liitteen salaus epäonnistui. Yritä uudelleen."
+      ],
+      "Failed to expand folder": [
+        "Kansion laajentaminen epäonnistui"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Tilaustietoja ei voitu ladata. Yritä myöhemmin uudelleen."
@@ -4841,9 +4848,6 @@
       ],
       "Name must not be empty": [
         "Nimi ei voi olla tyhjä"
-      ],
-      "Network error": [
-        "Verkkovirhe"
       ],
       "Network error: Please check your connection and try again.": [
         "Verkkovirhe: tarkista yhteytesi ja yritä uudelleen."
@@ -6866,6 +6870,9 @@
         "Kaikki yhteystiedot tuodaan ${ maxContact } yhteystiedon rajoitukseen saakka",
         "Kaikki yhteystiedot tuodaan ${ maxContact } yhteystiedon rajoitukseen saakka"
       ],
+      "Already in this folder": [
+        "Jo tässä kansiossa"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey -logo"
       ],
@@ -7018,6 +7025,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Etkö löydä etsimääsi? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Kansiota ei voi siirtää itseensä"
+      ],
+      "Can't write into folder": [
+        "Kansioon ei voida kirjoittaa"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Etkö muista salasanaasi? Voimme auttaa kaikkien tällä avaimella salattujen yhteystietojen salattujen tietojen tyhjennyksessä, jolloin myös hälytys kuittaantuu."
@@ -8081,6 +8094,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Kaikki näyttää olevan tällä erää ajan tasalla"
+      ],
+      "Select a destination folder": [
+        "Valitse kohdekansio"
+      ],
+      "Select a folder to move to.": [
+        "Valitse kohdekansio."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Valitse kaikki ${ elementsCount } sijainnista ${ location }",
@@ -11995,8 +12014,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" luotiin"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" siirretty"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } luotiin"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } kohde siirretty",
+        "${ numberOfItems } kohdetta siirretty"
       ],
       "${ reason } has been disabled": [
         "${ reason } poistettiin käytöstä"
@@ -12021,6 +12047,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Kokouksen ID kopioitiin leikepöydälle"
+      ],
+      "Move ${ n } file": [
+        "Siirrä ${ n } tiedosto",
+        "Siirrä ${ n } tiedostoa"
+      ],
+      "Move ${ n } folder": [
+        "Siirrä ${ n } kansio",
+        "Siirrä ${ n } kansiota"
+      ],
+      "Move ${ n } item": [
+        "Siirrä ${ n } kohde",
+        "Siirrä ${ n } kohdetta"
       ],
       "Passcode copied to clipboard": [
         "Tunnuskoodi kopioitiin leikepöydälle"
@@ -13008,6 +13046,9 @@
       ],
       "Enter a name": [
         "Syötä nimi"
+      ],
+      "Enter a new folder name": [
+        "Syötä kansion uusi nimi"
       ],
       "Filter folders": [
         "Suodata kansioita"
@@ -14374,7 +14415,7 @@
         "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa tiedostoillesi ja kuvillesi. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille ja tiedostoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, files, and passwords. You are also eligible for yearly storage bonuses.": [
         "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
@@ -15392,6 +15433,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Luo parempia sähköposteja ${ LUMO_SHORT_APP_NAME }:n avulla"
+      ],
+      "Create a new folder": [
+        "Luo uusi kansio"
       ],
       "Create contact": [
         "Luo yhteystieto"

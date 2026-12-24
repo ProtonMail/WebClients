@@ -1557,6 +1557,9 @@
       "Toggle settings": [
         "Перемкнути налаштування"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Розгорнути/згорнути підпапки ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Перемкнути панель керування VPN"
       ],
@@ -2746,9 +2749,6 @@
       ],
       "Strict no-logs policy": [
         "Суворе дотримання політики без журналювання"
-      ],
-      "Unlimited daily chats": [
-        "Необмежена кількість щоденних чатів"
       ],
       "Unlimited favorites for quick access": [
         "Необмежена кількість вибраного для швидкого доступу"
@@ -4670,11 +4670,20 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } не може під'єднатися до вашого зовнішнього облікового запису"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } оновлено. Будь ласка, оновіть сторінку."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } для <${ email }>. Щоб розв'язати проблему, можете додати інший ключ або вимкнути шифрування для цього контакту."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Ви також можете перевірити нашу ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Не вдалося перемістити ${ failureItems.length } елемент",
+        "Не вдалося перемістити ${ failureItems.length } елементи",
+        "Не вдалося перемістити ${ failureItems.length } елементів",
+        "Не вдалося перемістити ${ failureItems.length } елементів"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } – ваше ім'я користувача. Щоб створити ${ emailAddress }, відкрийте Налаштування > Особистість й адреси > Короткий домен (pm.me)"
@@ -4756,6 +4765,9 @@
       ],
       "Cannot export this contact": [
         "Неможливо експортувати цей контакт"
+      ],
+      "Cannot find move target": [
+        "Не вдалося знайти ціль переміщення"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Неможливо перемістити елемент без дійсної назви. Спочатку перейменуйте елемент."
@@ -4925,9 +4937,6 @@
       "Expiration date cannot be in the past": [
         "Дата закінчення терміну дії не може бути минулою"
       ],
-      "Failed loading group members": [
-        "Не вдалося завантажити учасників групи"
-      ],
       "Failed to create folder": [
         "Не вдалося створити папку"
       ],
@@ -4951,6 +4960,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Не вдалося зашифрувати вкладення. Спробуйте ще раз."
+      ],
+      "Failed to expand folder": [
+        "Не вдалося розгорнути папку"
       ],
       "Failed to get inviter keys": [
         "Не вдалося отримати ключі запрошувача"
@@ -5092,9 +5104,6 @@
       ],
       "Name must not be empty": [
         "Поле «Ім’я» не може бути порожнім"
-      ],
-      "Network error": [
-        "Помилка мережі"
       ],
       "Network error: Please check your connection and try again.": [
         "Мережева помилка: перевірте своє інтернет-з'єднання і спробуйте знову."
@@ -7365,6 +7374,9 @@
         "Усі ваші контакти будуть імпортовані, максимум до ${ maxContact }",
         "Усі ваші контакти будуть імпортовані, максимум до ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Уже в цій папці"
+      ],
       "American Express SafeKey logo": [
         "Логотип American Express SafeKey"
       ],
@@ -7529,6 +7541,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Не вдається знайти те, що шукали? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Неможливо перемістити папку саму в себе"
+      ],
+      "Can't write into folder": [
+        "Не вдається записати в папку"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Не можете згадати свій пароль? Ми можемо допомогти вам стерти зашифровані дані в усіх контактах, які були зашифровані цим ключем, а також в процесі відхилити попередження."
@@ -8696,6 +8714,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Здається, ви зараз з усім впоралися"
+      ],
+      "Select a destination folder": [
+        "Виберіть папку призначення"
+      ],
+      "Select a folder to move to.": [
+        "Виберіть теку для переміщення."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Вибрати всі ${ elementsCount } в ${ location }",
@@ -12886,8 +12910,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "«${ ellipsedName }» успішно створено"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "«${ ellipsedName }» переміщено"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } створено"
+      ],
+      "${ numberOfItems } item moved": [
+        "Переміщено ${ numberOfItems } елемент",
+        "Переміщено ${ numberOfItems } елементи",
+        "Переміщено ${ numberOfItems } елементів",
+        "Переміщено ${ numberOfItems } елементів"
       ],
       "${ reason } has been disabled": [
         "${ reason } вимкнено"
@@ -12912,6 +12945,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "Ідентифікатор наради скопійовано в буфер обміну"
+      ],
+      "Move ${ n } file": [
+        "Перемістити ${ n } файл",
+        "Перемістити ${ n } файли",
+        "Перемістити ${ n } файлів",
+        "Перемістити ${ n } файлів"
+      ],
+      "Move ${ n } folder": [
+        "Перемістити ${ n } теку",
+        "Перемістити ${ n } теки",
+        "Перемістити ${ n } тек",
+        "Перемістити ${ n } тек"
+      ],
+      "Move ${ n } item": [
+        "Перемістити ${ n } елемент",
+        "Перемістити ${ n } елементи",
+        "Перемістити ${ n } елементів",
+        "Перемістити ${ n } елементів"
       ],
       "Passcode copied to clipboard": [
         "Код доступу скопійовано в буфер обміну"
@@ -13942,6 +13993,9 @@
       ],
       "Enter a name": [
         "Введіть ім'я"
+      ],
+      "Enter a new folder name": [
+        "Уведіть нову назву теки"
       ],
       "Filter folders": [
         "Фільтр тек"
@@ -16527,6 +16581,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Створюйте кращі листи за допомогою ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Створити нову теку"
       ],
       "Create contact": [
         "Створити контакт"

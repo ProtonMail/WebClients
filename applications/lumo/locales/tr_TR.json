@@ -317,9 +317,6 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } ayarlarını aç"
       ],
-      "Open ${ row.name }": [
-        "${ row.name } aç"
-      ],
       "Open conversation": [
         "Yazışmayı aç"
       ],
@@ -1944,6 +1941,9 @@
       ]
     },
     "collider_2025: Error Message": {
+      "An administrator needs to add credits before you can keep chatting.": [
+        "Sohbetinize devam edebilmeniz için bir yöneticinin kredi eklemesi gerekiyor."
+      ],
       "Even after summarizing earlier messages, this conversation and its files don't fit. Remove some files or start a new chat.": [
         "Daha önceki iletileri özetledikten sonra bile, bu yazışma ve dosyaları uymuyor. Bazı dosyaları kaldırın veya yeni bir sohbet başlatın."
       ],
@@ -2053,6 +2053,9 @@
       ],
       "You've reached your limit for now": [
         "Şimdilik limitinize ulaştınız"
+      ],
+      "Your organization is out of ${ LUMO_SHORT_APP_NAME } credits": [
+        "Kuruluşunuzun ${ LUMO_SHORT_APP_NAME } kredisi kalmadı"
       ]
     },
     "collider_2025: Failure": {
@@ -2085,11 +2088,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -2812,6 +2815,9 @@
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "${ formatLabel } hazırlanıyor… (${ current } / ${ total })"
       ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
+      ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
       ],
@@ -3170,6 +3176,9 @@
       ],
       "${ contextLength } context": [
         "${ contextLength } bağlam"
+      ],
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
       ],
       "Added": [
         "Eklendi"
@@ -5262,8 +5271,14 @@
       "Cancel": [
         "İptal"
       ],
+      "Close": [
+        "Kapat"
+      ],
       "Close sidebar": [
         "Kenar çubuğunu kapat"
+      ],
+      "Confirm move": [
+        "Taşımayı onayla"
       ],
       "Create": [
         "Oluştur"
@@ -6038,6 +6053,9 @@
       "Also works for this category": [
         "Bu kategori için de çalışır"
       ],
+      "An attachment for this message is not ready. Try again once it has loaded.": [
+        "Bu mesajın ek dosyası henüz hazır değil. Yükleme tamamlandığında lütfen tekrar deneyin."
+      ],
       "An image link that could send information to another server when it loads.": [
         "Yüklendiğinde başka bir sunucuya bilgi gönderebilecek bir görsel bağlantısı."
       ],
@@ -6140,6 +6158,9 @@
       "Check what your AIs store about you and delete what you no longer need.": [
         "Yapay zeka sistemlerinizin sizinle ilgili hangi bilgileri tuttuğunu kontrol edin ve gerek duymadıklarınızı silin."
       ],
+      "Checking the chat’s messages and files before moving it to ${ projectName }. This can take a while on a slow connection.": [
+        "Sohbeti ${ projectName } üzerine taşımadan önce mesajları ve dosyaları kontrol ediliyor. Yavaş bağlantıda bu işlem biraz zaman alabilir."
+      ],
       "Checking your plan, try again in a moment.": [
         "Tarifeniz denetleniyor. Lütfen biraz sonra yeniden deneyin."
       ],
@@ -6182,6 +6203,9 @@
       "Code · ${ langLabel }": [
         "Kod · ${ langLabel }"
       ],
+      "Confirming moves the chat and its available files to ${ recovery.name }. Once the copy syncs, we remove the original chat.": [
+        "Onayladığınızda sohbet ve içindeki dosyalar ${ recovery.name } konumuna taşınır. Kopyalama işlemi tamamlandığında orijinal sohbeti sileriz."
+      ],
       "Connect ${ MAIL_APP_NAME }, your files, Jira, Linear and more, so ${ LUMO_SHORT_APP_NAME } can work with the things you already use.": [
         "${ MAIL_APP_NAME }, dosyalarınız, Jira, Linear ve diğer şeyleri ilişkilendirin. Böylece ${ LUMO_SHORT_APP_NAME } zaten kullandığınız uygulamalarla bütünleşik olarak çalışabilir."
       ],
@@ -6211,6 +6235,9 @@
       ],
       "Copied to clipboard": [
         "Panoya kopyalandı"
+      ],
+      "Could not load ${ filename }. You can continue without this file.": [
+        "${ filename } dosyası yüklenemedi. Bu dosya olmadan devam edebilirsiniz."
       ],
       "Create documents, images, and more in your chats. Sign in or create a free account to save your creations.": [
         "Sohbetlerinizde belgeler, görseller ve diğer şeyleri oluşturun. Yapıtlarınızı kaydetmek için oturum ya da ücretsiz bir hesap açın."
@@ -6386,6 +6413,9 @@
       "If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.": [
         "Claude size bir manifest JSON dosyası verirse içindeki bağlantıları kullanarak sohbet ZIP dosyalarınızı indirebilirsiniz. Ayrıca bir sonraki adımda manifest dosyasını yükleyebilirsiniz. Biz de size bağlantıları göstereceğiz."
       ],
+      "If the files may still be syncing, cancel and try again later. A copy may still be on the device that created the file or in an earlier download. If you think you have a copy, find it and save it before continuing.": [
+        "Dosyalar hâlâ eşitleniyor olabilir. Bu durumda işlemi iptal edin ve daha sonra tekrar deneyin. Dosyanın oluşturulduğu aygıtta veya daha önceki indirme işleminde bir kopyası hâlâ mevcut olabilir. Elinizde kopyası olduğunu düşünüyorsanız devam etmeden önce onu bulun ve kaydedin."
+      ],
       "Image": [
         "Görsel"
       ],
@@ -6458,9 +6488,6 @@
         "${ total } / ${ current } sohbet ${ projectName } projesine taşıyor…",
         "${ total } / ${ current } sohbet ${ projectName } projesine taşıyor…"
       ],
-      "Moving chat to ${ projectName }: downloading its messages and files. This can take a while on a slow connection.": [
-        "Sohbet ${ projectName } üzerine taşınıyor: İletiler ve dosyalar indiriliyor. Bu işlemin tamamlanması, yavaş bir bağlantıda biraz zaman alabilir."
-      ],
       "Moving chat to ${ projectName }: finishing up…": [
         "Sohbet ${ projectName } üzerine taşınıyor: Tamamlanıyor…"
       ],
@@ -6470,6 +6497,9 @@
       ],
       "Moving chat to ${ projectName }: saving the copy…": [
         "Sohbet ${ projectName } üzerine taşınıyor: Kopya kaydediliyor…"
+      ],
+      "Moving chat…": [
+        "Sohbet taşınıyor…"
       ],
       "Next run in ${ count } day": [
         "Sonraki yürütülme ${ count } gün içinde",
@@ -6724,6 +6754,9 @@
       ],
       "Skipped": [
         "Atlandı"
+      ],
+      "Some attachments could not be restored.": [
+        "Bazı ek dosyalar geri yüklenemedi."
       ],
       "Some chats could not be fully exported:": [
         "Bazı sohbetler tam olarak dışa aktarılamadı:"
@@ -7018,6 +7051,10 @@
       ],
       "Waiting for your approval": [
         "Onayınız bekleniyor"
+      ],
+      "We checked this device and the server and could not find ${ missingCount } file referenced by this chat.": [
+        "Bu aygıtı ve sunucuyu kontrol ettik ancak bu sohbetin atıfta bulunduğu ${ missingCount } dosyayı bulamadık.",
+        "Bu aygıtı ve sunucuyu kontrol ettik ancak bu sohbetin atıfta bulunduğu ${ missingCount } dosyayı bulamadık."
       ],
       "We couldn’t find a conversation download link in this manifest. Download your conversations ZIP from Claude, then upload it here.": [
         "Bu manifest dosyasında sohbet indirme bağlantısını bulamadık. Sohbetlerinizi Claude’dan ZIP dosyası olarak indirin ardından buraya yükleyin."
@@ -7495,6 +7532,9 @@
       ],
       "File path": [
         "Dosya yolu"
+      ],
+      "Filename unavailable": [
+        "Dosya adı mevcut değil"
       ],
       "Files": [
         "Dosyalar"
@@ -8687,6 +8727,10 @@
         "${ urlCount } adres",
         "${ urlCount } adres"
       ],
+      "Analysed a file": [
+        "Dosya analiz edildi",
+        "Dosyalar analiz edildi"
+      ],
       "Analysing a file": [
         "Dosya analiz ediliyor",
         "Dosyalar analiz ediliyor"
@@ -8715,6 +8759,10 @@
       ],
       "Checked prices": [
         "Fiyatlara bakıldı"
+      ],
+      "Checked the weather": [
+        "Hava durumu kontol edildi",
+        "Hava durumu tahminleri kontrol edildi"
       ],
       "Checked the weather in ${ location }": [
         "${ location } konumundaki hava durumuna bakıldı"
@@ -8851,6 +8899,10 @@
       ],
       "Licking the notes into shape": [
         "Notlar yalanarak şekillendiriliyor"
+      ],
+      "Looked at your image": [
+        "Görselinize bakıldı",
+        "Görsellerinize bakıldı"
       ],
       "Looked things up online": [
         "Çevrim içi bilgilere bakıldı"
@@ -9538,6 +9590,9 @@
       "Move to project": [
         "Projeye taşı"
       ],
+      "Move without missing files?": [
+        "Eksik dosyalar olmadan taşınsın mı?"
+      ],
       "Move your skills to ${ LUMO_SHORT_APP_NAME }": [
         "Yeteneklerinizi ${ LUMO_SHORT_APP_NAME } üzerine taşıyın"
       ],
@@ -9864,8 +9919,14 @@
       "Preview unavailable": [
         "Ön izleme kullanılamıyor"
       ],
+      "Some files could not be found. Choose Move to project from the affected chat’s menu to continue without the missing files.": [
+        "Bazı dosyalar bulunamadı. Eksik dosyalar olmadan devam etmek için ilgili sohbetin menüsünden Projeye taşı seçeneğini seçin."
+      ],
       "This folder contains ${ result.totalFiles } indexable files. Only the first ${ MAX_INDEXABLE_FILES } files were indexed. ${ result.skippedFiles } files were skipped.": [
         "Bu klasörde dizine eklenebilecek ${ result.totalFiles } dosya var. Yalnızca ilk ${ MAX_INDEXABLE_FILES } dosya dizine eklendi. ${ result.skippedFiles } dosya atlandı."
+      ],
+      "This move cannot be undone.": [
+        "Bu işlem geri alınamaz."
       ],
       "This will also permanently delete:": [
         "Bu işlem şunları da kalıcı olarak siler:"
@@ -11713,6 +11774,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
       "${ waiting } more approval waiting": [
         "${ waiting } onay daha bekliyor",
         "${ waiting } onay daha bekliyor"
@@ -11930,6 +11994,9 @@
       ],
       "Google Pay mark": [
         "Google Pay işareti"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Hesap açmakta sorun yaşıyorsanız, lütfen bir davet isteyin. Bir iş günü içinde size yanıt vereceğiz."
@@ -12649,6 +12716,9 @@
       "Notification": [
         "Bildirim"
       ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
       "Operating system": [
         "İşletim sistemi"
       ],
@@ -12657,6 +12727,9 @@
       ],
       "Optional": [
         "İsteğe bağlı"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ],
       "Other amount": [
         "Diğer tutar"
@@ -13602,6 +13675,9 @@
       "${ seats } seat included": [
         "${ seats } koltuk ile",
         "${ seats } koltuk ile"
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."

@@ -78,6 +78,9 @@
       "Automatic renewal": [
         "Аўтаматычнае падаўжэнне"
       ],
+      "Automatic top-up": [
+        "Аўтаматычнае папаўненне"
+      ],
       "Automatically delete data": [
         "Аўтаматычна выдаляць даныя"
       ],
@@ -385,6 +388,9 @@
       "Add address or domain": [
         "Дадаць адрас або дамен"
       ],
+      "Add admin role": [
+        "Дадаць ролю адміністратара"
+      ],
       "Add and verify": [
         "Дадаць і спраўдзіць"
       ],
@@ -438,6 +444,9 @@
       ],
       "Apply": [
         "Прымяніць"
+      ],
+      "Apply code": [
+        "Прымяніць код"
       ],
       "Approve": [
         "Ухваліць"
@@ -493,8 +502,17 @@
       "Change": [
         "Змяніць"
       ],
+      "Change billing address": [
+        "Змяніць плацежны адрас"
+      ],
+      "Change billing period": [
+        "Змяніць разліковы перыяд"
+      ],
       "Change configuration": [
         "Змяніць канфігурацыю"
+      ],
+      "Change currency": [
+        "Змяніць валюту"
       ],
       "Change email": [
         "Змяніць электронную пошту"
@@ -504,6 +522,9 @@
       ],
       "Change password": [
         "Змяніць пароль"
+      ],
+      "Change payment method": [
+        "Змяніць спосаб аплаты"
       ],
       "Change plan": [
         "Змяніць тарыфны план"
@@ -1260,6 +1281,9 @@
       ],
       "Remove button": [
         "Выдаліць кнопку"
+      ],
+      "Remove code": [
+        "Выдаліць код"
       ],
       "Remove domain": [
         "Выдаліць дамен"
@@ -2762,11 +2786,11 @@
       "Limited favorites": [
         "Абмежаваная колькасць абраных"
       ],
+      "More daily chats": [
+        "Больш штодзённых чатаў"
+      ],
       "Strict no-logs policy": [
         "Палітыка строгай адсутнасці журналаў актыўнасці"
-      ],
-      "Unlimited daily chats": [
-        "Неабмежаваныя штодзённыя чаты"
       ],
       "Unlimited favorites for quick access": [
         "Неабмежаваная колькасць абраных для хуткага доступу"
@@ -11350,6 +11374,9 @@
       "Optional": [
         "Неабавязкова"
       ],
+      "Optional add-ons": [
+        "Неабавязковыя дадаткі"
+      ],
       "Organization name": [
         "Назва арганізацыі"
       ],
@@ -11487,6 +11514,12 @@
       ],
       "Reward": [
         "Узнагарода"
+      ],
+      "Role description": [
+        "Апісанне ролі"
+      ],
+      "Role name": [
+        "Назва ролі"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Жэнева"
@@ -15199,6 +15232,9 @@
       "No permission": [
         "Няма дазволу"
       ],
+      "Organization filters": [
+        "Фільтры арганізацыі"
+      ],
       "Organization key": [
         "Ключ арганізацыі"
       ],
@@ -18693,6 +18729,9 @@
       "Role deleted": [
         "Роля выдалена"
       ],
+      "Role updated": [
+        "Роля абноўлена"
+      ],
       "Service account deleted": [
         "Сэрвісны ўліковы запіс выдалены"
       ],
@@ -19227,6 +19266,9 @@
       "Application access": [
         "Доступ да праграмы"
       ],
+      "Apply code?": [
+        "Прымяніць код?"
+      ],
       "Apply gift code": [
         "Прымяніць падарункавы код"
       ],
@@ -19302,6 +19344,15 @@
       "Catch-all address": [
         "Адрас для ўсёй пошты дамена"
       ],
+      "Change billing address?": [
+        "Змяніць плацежны адрас?"
+      ],
+      "Change billing period?": [
+        "Змяніць разліковы перыяд?"
+      ],
+      "Change currency?": [
+        "Змяніць валюту?"
+      ],
       "Change login password": [
         "Змяніць пароль уваходу"
       ],
@@ -19313,6 +19364,12 @@
       ],
       "Change password": [
         "Змяніць пароль"
+      ],
+      "Change payment method?": [
+        "Змяніць спосаб аплаты?"
+      ],
+      "Change plan?": [
+        "Змяніць тарыфны план?"
       ],
       "Change role": [
         "Змяніць ролю"
@@ -19400,6 +19457,9 @@
       ],
       "Create a new gateway": [
         "Стварэнне новага шлюза"
+      ],
+      "Create admin role": [
+        "Стварэнне ролі адміністратара"
       ],
       "Create Gateway": [
         "Стварэнне шлюза"
@@ -19622,6 +19682,9 @@
       ],
       "Downloads": [
         "Спампоўкі"
+      ],
+      "Edit admin role": [
+        "Рэдагаваць ролю адміністратара"
       ],
       "Edit billing address": [
         "Рэдагаваць адрас аплаты"
@@ -20061,6 +20124,9 @@
       "Remove Always-on VPN device profile": [
         "Выдаліць профіль прылады пастаяннай VPN"
       ],
+      "Remove code?": [
+        "Выдаліць код?"
+      ],
       "Remove device?": [
         "Выдаліць прыладу?"
       ],
@@ -20135,6 +20201,9 @@
       ],
       "Revoke certificate?": [
         "Адклікаць сертыфікат?"
+      ],
+      "Role details": [
+        "Падрабязнасці ролі"
       ],
       "SAML authentication": [
         "Аўтэнтыфікацыя SAML"

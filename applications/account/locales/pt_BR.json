@@ -109,6 +109,9 @@
       "Automatic renewal": [
         "Renovação automática"
       ],
+      "Automatic top-up": [
+        "Recarga automática"
+      ],
       "Automatically delete data": [
         "Exluir os dados automaticamente"
       ],
@@ -494,6 +497,9 @@
       "Add address or domain": [
         "Adicionar endereço ou domínio"
       ],
+      "Add admin role": [
+        "Adicionar função de administrador"
+      ],
       "Add and verify": [
         "Adicionar e verificar"
       ],
@@ -590,6 +596,9 @@
       "Apply": [
         "Aplicar"
       ],
+      "Apply code": [
+        "Aplicar código"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Aplicar o filtro «${ Name }» às mensagens existentes"
       ],
@@ -659,8 +668,17 @@
       "Change": [
         "Alterar"
       ],
+      "Change billing address": [
+        "Alterar endereço de faturamento"
+      ],
+      "Change billing period": [
+        "Alterar período de faturamento"
+      ],
       "Change configuration": [
         "Alterar configuração"
+      ],
+      "Change currency": [
+        "Alterar moeda"
       ],
       "Change email": [
         "Alterar e-mail"
@@ -670,6 +688,9 @@
       ],
       "Change password": [
         "Alterar senha"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
       ],
       "Change plan": [
         "Alterar plano"
@@ -2997,6 +3018,9 @@
       "Private scheduling": [
         "Agendamento privado"
       ],
+      "Private translation": [
+        "Tradução privada"
+      ],
       "Secure and end-to-end encrypted": [
         "Seguro e criptografado de ponta a ponta"
       ],
@@ -4231,11 +4255,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Mais bate-papos diários"
+      ],
       "Strict no-logs policy": [
         "Política rigorosa de inexistência de registros"
-      ],
-      "Unlimited daily chats": [
-        "Bate-papos diários ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -6048,6 +6072,9 @@
       ],
       "Available with ${ title }": [
         "Disponível com ${ title }"
+      ],
+      "Back to Free, unless you upgrade": [
+        "Voltar para Free, a não ser que faça upgrade"
       ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Bloqueie a capacidade do Google de criar um perfil seu. O Gmail não pode ver o que você faz no ${ MAIL_APP_NAME }"
@@ -8141,9 +8168,6 @@
       "Expired": [
         "Expirado"
       ],
-      "Failed loading group members": [
-        "Falha ao carregar membros do grupo"
-      ],
       "Failed to activate your address. Please try again.": [
         "Erro ao ativar o endereço. Tente novamente."
       ],
@@ -8385,9 +8409,6 @@
       ],
       "Name required": [
         "Nome obrigatório"
-      ],
-      "Network error": [
-        "Erro de rede"
       ],
       "No active sessions": [
         "Não há sessões ativas"
@@ -11209,6 +11230,12 @@
         "${ n } endereço",
         "${ n } endereços"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (aplicativo de terceiros)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } para Android"
       ],
@@ -12011,6 +12038,9 @@
       ],
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ao ativar esta opção, você só poderá iniciar sessão com seu nome de usuário, **${ username }**, ou com **${ firstEmail }**."
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Chamadas para a API do ${ LUMO_APP_NAME } da sua organização."
       ],
       "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
         "Chamadas para a API do ${ TRANSLATE_APP_NAME } da sua organização. Estas são pagas dos mesmos créditos que a API do ${ LUMO_SHORT_APP_NAME }."
@@ -14716,6 +14746,9 @@
       ],
       "Today": [
         "Hoje"
+      ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokens e créditos utilizados por cada membro nos últimos 30 dias e quem pode usar a API."
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Adicione créditos ao seu saldo da API de ${ LUMO_SHORT_APP_NAME }. O uso da API é descontado deste saldo."
@@ -17636,6 +17669,9 @@
       "Optional": [
         "Opcional"
       ],
+      "Optional add-ons": [
+        "Complementos opcionais"
+      ],
       "or": [
         "ou"
       ],
@@ -17845,6 +17881,9 @@
       ],
       "Reward": [
         "Recompensa"
+      ],
+      "Role name": [
+        "Nome da função"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -22959,6 +22998,14 @@
         "atualizar"
       ]
     },
+    "Permission description": {
+      "Manage groups of your organization": [
+        "Gerencie grupos da sua organização"
+      ],
+      "Manage users of your organization": [
+        "Gerencie usuários da sua organização"
+      ]
+    },
     "Permission section": {
       "Mail": [
         "Mail"
@@ -27475,6 +27522,9 @@
       "Role deleted": [
         "Funcção excluída"
       ],
+      "Role updated": [
+        "Função atualizada"
+      ],
       "Server copied to clipboard": [
         "Servidor copiado para a área de transferência"
       ],
@@ -28304,6 +28354,12 @@
       "Categories": [
         "Categorias"
       ],
+      "Change billing period?": [
+        "Alterar período de faturamento?"
+      ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
       "Change login password": [
         "Alterar a senha de login"
       ],
@@ -28315,6 +28371,12 @@
       ],
       "Change password": [
         "Alterar senha"
+      ],
+      "Change payment method?": [
+        "Alterar método de pagamento?"
+      ],
+      "Change plan?": [
+        "Alterar plano?"
       ],
       "Change primary key?": [
         "Alterar a chave principal?"
@@ -28457,6 +28519,9 @@
       ],
       "Create account": [
         "Criar conta"
+      ],
+      "Create admin role": [
+        "Criar função de administrador"
       ],
       "Create Gateway": [
         "Criar gateway"
@@ -28755,6 +28820,9 @@
       ],
       "Easy Switch from Google Drive": [
         "Easy Switch de Google Drive"
+      ],
+      "Edit admin role": [
+        "Edição função de administrador"
       ],
       "Edit billing address": [
         "Editar o endereço de cobrança"

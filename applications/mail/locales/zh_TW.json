@@ -969,8 +969,14 @@
       "move emails to": [
         "將電郵移動到"
       ],
+      "Move here": [
+        "移動到這裡"
+      ],
       "Move to": [
         "移至"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "移動至於 ${ DRIVE_APP_NAME } 的資料夾"
       ],
       "Move to archive": [
         "移動至封存檔"
@@ -1061,9 +1067,6 @@
       ],
       "Open debug menu": [
         "開啟偵錯選單"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "於 ${ DRIVE_SHORT_APP_NAME } 開啟"
       ],
       "Open navigation": [
         "開啟導覽"
@@ -1796,6 +1799,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "重新命名 ${ label } 至…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "開啟"
+      ],
+      "Open file": [
+        "打開檔案"
       ]
     },
     "Action: Sheets": {
@@ -2701,9 +2712,6 @@
       ],
       "Strict no-logs policy": [
         "嚴格的無紀錄日誌政策"
-      ],
-      "Unlimited daily chats": [
-        "無限每日聊天"
       ],
       "Unlimited favorites for quick access": [
         "快速存取至無限最愛"
@@ -4594,11 +4602,17 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME }無法連接外部帳號"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } 已更新。請重新整理此頁。"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "關於 <${ email }> 的 ${ error.message }。您可以針對此聯絡人加入另一組金鑰或是停用加密以解決問題。"
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }。您也可查看我們的${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } 個項目移動失敗"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "您的帳號名稱是 ${ user.Name }。如果要建立 ${ emailAddress } 這個電子郵件地址，請到「設定」>「身分 \n及地址」>「短網域名稱 (pm.me)」裡面去設定。"
@@ -4668,6 +4682,9 @@
       ],
       "Cannot export this contact": [
         "無法匯出通訊名片"
+      ],
+      "Cannot find move target": [
+        "找不到移動目標"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "無法設置長於保留政策允許的過期時間。"
@@ -4801,9 +4818,6 @@
       "Error while uploading attachments. Message is not sent.": [
         "上載附件時發生錯誤。郵件未能傳送。"
       ],
-      "Failed loading group members": [
-        "無法再入群組成員"
-      ],
       "Failed to create folder": [
         "建立資料夾失敗"
       ],
@@ -4821,6 +4835,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "加密附件失敗。請再試一次。"
+      ],
+      "Failed to expand folder": [
+        "展開資料夾失敗"
       ],
       "Failed to load subscription data. Please try again later.": [
         "無法載入訂閱資料。請稍後再試。"
@@ -4947,9 +4964,6 @@
       ],
       "Name must not be empty": [
         "名稱不得留空"
-      ],
-      "Network error": [
-        "網路連線錯誤"
       ],
       "Network error: Please check your connection and try again.": [
         "網路錯誤：請檢查您的連線，然後重試。"
@@ -6983,6 +6997,9 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "所有聯絡人將被匯入，上限至多 ${ maxContact }"
       ],
+      "Already in this folder": [
+        "已經在此資料夾"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey 標誌"
       ],
@@ -7129,6 +7146,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "找不到你要找的嗎?${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "無法將資料夾移動到自身"
+      ],
+      "Can't write into folder": [
+        "無法寫入資料夾"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "忘記密碼？我們可說明您清除所有聯絡人中以此金鑰加密的資料，從而關閉此提示。"
@@ -8323,6 +8346,12 @@
       ],
       "Seems like you are all caught up for now": [
         "目前您已完成最新進度"
+      ],
+      "Select a destination folder": [
+        "選擇一個目的文件夾"
+      ],
+      "Select a folder to move to.": [
+        "選擇要移動至的資料夾。"
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "選取全部 ${ elementsCount } 位置在 ${ location }"
@@ -10273,6 +10302,9 @@
       "One-time codes": [
         "一次性代碼"
       ],
+      "Open ${ row.name }": [
+        "開啟 ${ row.name }"
+      ],
       "Operating system": [
         "作業系統"
       ],
@@ -11055,6 +11087,17 @@
     "Log preference": {
       "Enable ${ reason }": [
         "啟用${ reason }"
+      ]
+    },
+    "Lumo safety check": {
+      "Be careful": [
+        "請小心"
+      ],
+      "Busy": [
+        "忙碌中"
+      ],
+      "Sent encrypted.": [
+        "已加密傳送."
       ]
     },
     "Mail import summary": {
@@ -12268,8 +12311,14 @@
       "\"${ ellipsedName }\" created successfully": [
         "「${ ellipsedName }」已成功創建"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "「${ ellipsedName }」已移動"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } 已創建"
+      ],
+      "${ numberOfItems } item moved": [
+        "已移動 ${ numberOfItems } 個項目"
       ],
       "${ reason } has been disabled": [
         "${ reason } 已停用。"
@@ -12294,6 +12343,15 @@
       ],
       "Meeting ID copied to clipboard": [
         "會議ID已複製到剪貼簿"
+      ],
+      "Move ${ n } file": [
+        "移動 ${ n } 個檔案"
+      ],
+      "Move ${ n } folder": [
+        "移動 ${ n } 個資料夾"
+      ],
+      "Move ${ n } item": [
+        "移動 ${ n } 個項目"
       ],
       "Passcode copied to clipboard": [
         "密碼數字已複製至剪貼簿"
@@ -13285,6 +13343,9 @@
       "Enter a name": [
         "輸入名稱"
       ],
+      "Enter a new folder name": [
+        "請輸入新的資料夾名稱"
+      ],
       "Filter folders": [
         "篩選資料夾"
       ],
@@ -13329,6 +13390,9 @@
       ],
       "Name or email address": [
         "名稱或電郵位址"
+      ],
+      "New folder": [
+        "新資料夾"
       ],
       "Optional feedback": [
         "選擇性意見回饋"
@@ -15655,6 +15719,9 @@
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "使用 ${ LUMO_SHORT_APP_NAME } 編寫更好的電子郵件"
       ],
+      "Create a new folder": [
+        "創建新資料夾"
+      ],
       "Create contact": [
         "創建聯絡人"
       ],
@@ -16246,6 +16313,9 @@
       "Same inbox, shorter email address": [
         "一樣的收件匣，較短的電郵位址"
       ],
+      "Save to folder": [
+        "儲存至資料夾"
+      ],
       "Schedule now, send later": [
         "現在排定，稍後寄送"
       ],
@@ -16398,6 +16468,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "若要預覽此試算表， 於 ${ SHEETS_APP_NAME } 開啟並下載它。"
+      ],
+      "Today": [
+        "今天"
       ],
       "Trash all messages?": [
         "將所有訊息移至垃圾桶？"

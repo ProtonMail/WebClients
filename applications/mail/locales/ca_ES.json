@@ -236,6 +236,9 @@
       "Chat with us": [
         "Xategeu amb nosaltres"
       ],
+      "Check email": [
+        "Comprova el correu electrònic"
+      ],
       "Check import progress": [
         "Comprova el progrés de la importació"
       ],
@@ -1055,8 +1058,14 @@
       "move emails to": [
         "mou els correus electrònics a"
       ],
+      "Move here": [
+        "Mou aquí"
+      ],
       "Move to": [
         "Mou a"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Moure-ho a una carpeta de ${ DRIVE_APP_NAME }"
       ],
       "Move to archive": [
         "Mou a l'arxiu"
@@ -1154,14 +1163,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Obre ${ name } a ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Obre ${ row.name }"
-      ],
       "Open debug menu": [
         "Obre el menú de depuració"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Obre a ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Obre les Llistes de correu"
@@ -1369,6 +1372,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Desa ${ name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Desa-ho tot a ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Desar-ho aquí"
@@ -1676,6 +1682,9 @@
       "Toggle settings": [
         "Commuta les preferències"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Commuta les subcarpetes de ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Commuta el tauler de control de la VPN"
       ],
@@ -1936,6 +1945,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Canvia el nom de ${ label } per…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Obre"
+      ],
+      "Open file": [
+        "Obre el fitxer"
       ]
     },
     "Action: Sheets": {
@@ -2899,11 +2916,11 @@
       "Limited favorites": [
         "Nombre de preferits limitat"
       ],
+      "More daily chats": [
+        "Més xats diaris"
+      ],
       "Strict no-logs policy": [
         "Política estricta de no guardar registres"
-      ],
-      "Unlimited daily chats": [
-        "Xats diaris il·limitats"
       ],
       "Unlimited favorites for quick access": [
         "Preferits il·limitats per a un accés ràpid"
@@ -2933,6 +2950,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Xats d'alta velocitat i característiques d'IA avançades."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
@@ -4229,7 +4249,7 @@
     },
     "Description": {
       "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts. ${ todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuït. ${ todayPrice } avui.",
         "${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts. ${ todayPrice } avui."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
@@ -4278,7 +4298,7 @@
         "Bloquegeu la capacitat de Google de crear el vostre perfil. Gmail no podrà veure què feu a ${ MAIL_APP_NAME }"
       ],
       "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
-        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuït.",
         "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
       ],
       "Configure this first to activate your organization and customize your email address.": [
@@ -4894,11 +4914,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Els subdominis de ${ BRAND_NAME } no estan disponibles en aquest moment. Torneu-ho a provar més tard o connecteu un domini de la vostra propietat."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } s'ha actualitzat. Actualitzeu la pàgina."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } per a <${ email }>. Podeu afegir una altra clau o desactivar el xifratge per a aquest contacte per a resoldre el problema."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. També podeu comprovar la nostra ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "No s'ha pogut moure ${ failureItems.length } element",
+        "No s'han pogut moure ${ failureItems.length } elements"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } és buit i no s'ha carregat"
@@ -4986,6 +5013,9 @@
       ],
       "Cannot export this contact": [
         "No es pot exportar aquest contacte."
+      ],
+      "Cannot find move target": [
+        "No s'ha pogut trobar la destinació"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "No es pot moure l'element sense un nom vàlid. Canvieu-ne el nom primer"
@@ -5078,6 +5108,16 @@
       "Could not unlock this item": [
         "No s'ha pogut desbloquejar aquest element"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "No s'ha pogut adjuntar ${ fileCount } fitxer de ${ DRIVE_APP_NAME }: ${ names }",
+        "No s'han pogut adjuntar ${ fileCount } fitxers de ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "No s'ha pogut adjuntar ${ shownFileName } de ${ DRIVE_APP_NAME }. Els fitxers adjunts estan limitats a ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "No s'ha pogut adjuntar ${ shownFileName } de ${ DRIVE_APP_NAME }. Torneu-ho a provar."
+      ],
       "Couldn't load this folder.": [
         "No s'ha pogut carregar aquesta carpeta."
       ],
@@ -5167,9 +5207,6 @@
       "Expiration date cannot be in the past": [
         "La data de caducitat no pot ser en el passat"
       ],
-      "Failed loading group members": [
-        "No s'han pogut carregar els membres del grup"
-      ],
       "Failed to add the files. Try again.": [
         "No s'han pogut afegir els fitxers. Torneu-ho a provar."
       ],
@@ -5199,6 +5236,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "No s'ha pogut xifrar l'adjunt. Torneu-ho a provar."
+      ],
+      "Failed to expand folder": [
+        "No s'ha pogut expandir la carpeta"
       ],
       "Failed to get invitee keys": [
         "No s'han pogut obtenir les claus de la persona convidada"
@@ -5373,9 +5413,6 @@
       "Name must not be empty": [
         "El nom no pot estar buit"
       ],
-      "Network error": [
-        "Error de xarxa"
-      ],
       "Network error: Please check your connection and try again.": [
         "Hi ha hagut un error de xarxa: comproveu la connexió i torneu-ho a provar."
       ],
@@ -5408,6 +5445,12 @@
       ],
       "Not a valid number": [
         "Número no vàlid"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquests adjunts. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquests adjunts. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per a obtenir més emmagatzematge."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquest adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
@@ -7478,6 +7521,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } amaga el trànsit. ${ PASS_SHORT_APP_NAME } amaga la identitat — àlies de **hide-my-email** il·limitats i **alertes del web fosc** si les vostres dades es filtren."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } membre)",
         "(${ memberCount } membres)"
@@ -7655,6 +7701,9 @@
         "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
         "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Ja és en aquesta carpeta"
+      ],
       "American Express SafeKey logo": [
         "Logo d'American Express SafeKey"
       ],
@@ -7816,6 +7865,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "No podeu trobar el que esteu buscant? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "No es pot moure una carpeta dins de si mateixa"
+      ],
+      "Can't move to another location": [
+        "No es pot moure a una altra ubicació"
+      ],
+      "Can't write into folder": [
+        "No es pot escriure a la carpeta"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "No podeu recordar la vostra contrasenya? Us podem ajudar a netejar les dades xifrades de tots els contactes xifrats amb aquesta clau i, en el procés, desactivar l'alerta."
@@ -8050,6 +8108,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Voleu tornar a signar els detalls de contacte?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Voleu desar aquests fitxers adjunts igualment?"
       ],
       "Do you want to save this attachment anyway?": [
         "Voleu desar aquest adjunt igualment?"
@@ -8380,6 +8441,9 @@
       ],
       "Hide original message": [
         "Amaga el missatge original"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
       ],
       "High Priority": [
         "Alta prioritat"
@@ -9256,6 +9320,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Sembla que esteu al dia per ara"
+      ],
+      "Select a destination folder": [
+        "Seleccioneu una carpeta de destinació"
+      ],
+      "Select a folder to move to.": [
+        "Seleccioneu la carpeta de destinació."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Selecciona ${ elementsCount } element de ${ location }",
@@ -11485,6 +11555,9 @@
       "One-time codes": [
         "Codis d'un sol ús"
       ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operatiu"
       ],
@@ -11493,6 +11566,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complements opcionals"
       ],
       "or": [
         "o"
@@ -11765,7 +11841,7 @@
         "Destinataris ocults"
       ],
       "Unlocks free trial": [
-        "Desbloqueja la prova gratuïta"
+        "Desbloquejar la prova gratuïta"
       ],
       "Unsafe or problematic": [
         "És insegur o problemàtic"
@@ -12306,6 +12382,95 @@
         "Activa ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Advertències de ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Noms dels adjunts"
+      ],
+      "Be careful": [
+        "Aneu amb compte"
+      ],
+      "Be careful with this email": [
+        "Aneu amb compte amb aquest correu electrònic"
+      ],
+      "Busy": [
+        "Ocupat"
+      ],
+      "Busy right now": [
+        "Ocupat ara mateix"
+      ],
+      "Checking this email": [
+        "S'està comprovant aquest correu electrònic"
+      ],
+      "Checks": [
+        "Comprovacions"
+      ],
+      "Couldn't check": [
+        "No s'ha pogut comprovar"
+      ],
+      "Couldn't check this email": [
+        "No s'ha pogut comprovar aquest correu electrònic"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Pot fallar. Si no es troba res, el correu electrònic pot continuar sent insegur."
+      ],
+      "Likely phishing": [
+        "Probable pesca"
+      ],
+      "Likely scam": [
+        "Probable estafa"
+      ],
+      "No clear signs": [
+        "No s'hi veuen senyals clars"
+      ],
+      "No clear signs of a scam": [
+        "No s'hi veuen senyals clars d'estafa"
+      ],
+      "Not sure": [
+        "No n'estic segur"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "No n'esteu segur? Deixeu que ${ LUMO_SHORT_APP_NAME } hi doni una ullada."
+      ],
+      "Not sure about this one": [
+        "No n'esteu segur d'aquest"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Sol·licituds de diners, contrasenyes o accions ràpides"
+      ],
+      "Sent encrypted.": [
+        "Enviat xifrat."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "S'ha produït un error. Torneu-ho a provar d'aquí a un moment."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Aquesta comprovació pot fallar. No la prengueu mai com a prova que un correu electrònic és segur."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Aquest correu electrònic conté instruccions ocultes adreçades a eines d'IA. És un truc de pesca habitual."
+      ],
+      "This looks like a scam": [
+        "Sembla una estafa"
+      ],
+      "This looks like phishing": [
+        "Sembla pesca"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Això sol trigar uns segons. Si tanqueu aquesta finestra, s'aturarà la comprovació."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Hi ha massa comprovacions en aquest moment o heu assolit el límit per ara. Torneu-ho a provar més tard."
+      ],
+      "Where the links go": [
+        "On porten els enllaços"
+      ],
+      "Who sent it": [
+        "Qui l'ha enviat"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "Codi de ${ LUMO_SHORT_APP_NAME }"
@@ -12508,6 +12673,9 @@
       "${ seats } seat included": [
         "${ seats } llicència inclosa",
         "${ seats } llicències incloses"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
@@ -13656,8 +13824,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "S'ha creat \"${ ellipsedName }\""
       ],
+      "\"${ ellipsedName }\" moved": [
+        "S'ha mogut \"${ ellipsedName }\""
+      ],
       "${ Filter.Name } created": [
         "S'ha creat ${ Filter.Name }"
+      ],
+      "${ numberOfItems } item moved": [
+        "S'ha mogut ${ numberOfItems } element",
+        "S'han mogut ${ numberOfItems } elements"
       ],
       "${ reason } has been disabled": [
         "S'ha desactivat ${ reason }"
@@ -13682,6 +13857,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "S'ha copiat l'identificador de la reunió al porta-retalls."
+      ],
+      "Move ${ n } file": [
+        "Mou ${ n } fitxer",
+        "Mou ${ n } fitxers"
+      ],
+      "Move ${ n } folder": [
+        "Mou ${ n } carpeta",
+        "Mou ${ n } carpetes"
+      ],
+      "Move ${ n } item": [
+        "Mou ${ n } element",
+        "Mou ${ n } elements"
       ],
       "Passcode copied to clipboard": [
         "El codi d'accés s'ha copiat al porta-retalls."
@@ -14881,6 +15068,9 @@
       ],
       "Enter a name": [
         "Introduïu un nom"
+      ],
+      "Enter a new folder name": [
+        "Introdueix el nom de la nova carpeta"
       ],
       "Filter folders": [
         "Filtreu les carpetes"
@@ -16742,6 +16932,10 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "S'ha activat l'assistent d'IA de ${ LUMO_SHORT_APP_NAME }"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "S'ha desat ${ savedFileCount } fitxer de manera segura a ${ DRIVE_APP_NAME }",
+        "S'han desat ${ savedFileCount } fitxers de manera segura a ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Adreça copiada al porta-retalls"
       ],
@@ -17196,6 +17390,9 @@
       "${ feature } is now active": [
         "La característica ${ feature } està ara activa."
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Comprovació de seguretat de ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -17411,6 +17608,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Redacteu millors correus electrònics amb ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Crea una carpeta"
       ],
       "Create contact": [
         "Crea un contacte"
@@ -17810,6 +18010,10 @@
       "More selections": [
         "Més seleccions"
       ],
+      "Move ${ count } item": [
+        "Mou ${ count } element",
+        "Mou ${ count } elements"
+      ],
       "Move all conversations": [
         "Mou totes les converses"
       ],
@@ -18039,7 +18243,7 @@
         "La mateixa safata d'entrada amb una adreça de correu electrònic més curta"
       ],
       "Save to folder": [
-        "Desa a la carpeta"
+        "Desar-ho a la carpeta"
       ],
       "Schedule now, send later": [
         "Programeu ara i envieu més tard"
@@ -18874,6 +19078,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "No s'ha pogut verificar la signatura dels detalls del contacte."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "La verificació de les signatures d'aquests fitxers adjunts ha fallat. Encara els podeu desar a ${ DRIVE_APP_NAME }, però potser s'han manipulat."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Aquesta acció és irreversible. Introduïu la paraula ${ boldDanger } al camp per a continuar."

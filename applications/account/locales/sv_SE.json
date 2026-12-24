@@ -593,6 +593,9 @@
       "Apply": [
         "Tillämpa"
       ],
+      "Apply code": [
+        "Tillämpa kod"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Tillämpa filter “${ Name }“ till befintliga meddelanden"
       ],
@@ -662,8 +665,17 @@
       "Change": [
         "Ändra"
       ],
+      "Change billing address": [
+        "Ändra faktureringsadress"
+      ],
+      "Change billing period": [
+        "Ändra faktureringsperiod"
+      ],
       "Change configuration": [
         "Ändra konfiguration"
+      ],
+      "Change currency": [
+        "Ändra valuta"
       ],
       "Change email": [
         "Ändra e-post"
@@ -673,6 +685,9 @@
       ],
       "Change password": [
         "Ändra lösenord"
+      ],
+      "Change payment method": [
+        "Ändra betalningsmetod"
       ],
       "Change plan": [
         "Ändra plan"
@@ -1879,6 +1894,9 @@
       ],
       "Remove calendar": [
         "Ta bort kalender"
+      ],
+      "Remove code": [
+        "Ta bort kod"
       ],
       "Remove domain": [
         "Ta bort domän"
@@ -4242,9 +4260,6 @@
       ],
       "Strict no-logs policy": [
         "Strikt policy att inte logga"
-      ],
-      "Unlimited daily chats": [
-        "Obegränsat antal dagliga chattar"
       ],
       "Unlimited favorites for quick access": [
         "Obegränsade favoriter för snabb åtkomst"
@@ -8178,9 +8193,6 @@
       "Expired": [
         "Löpt ut"
       ],
-      "Failed loading group members": [
-        "Misslyckades med att ladda gruppmedlemmar"
-      ],
       "Failed to activate your address. Please try again.": [
         "Misslyckades att aktivera din adress. Försök igen."
       ],
@@ -8422,9 +8434,6 @@
       ],
       "Name required": [
         "Namn krävs"
-      ],
-      "Network error": [
-        "Nätverksfel"
       ],
       "No active sessions": [
         "Inga aktiva sessioner"
@@ -8886,6 +8895,9 @@
       ],
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Denna återställningsfil matchar inte ditt kontos nuvarande återställningsdata. Den kan vara föråldrad eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
+      ],
+      "This role no longer exists": [
+        "Denna roll finns inte längre"
       ],
       "This service account no longer exists.": [
         "Det här servicekontot existerar inte längre."
@@ -12827,7 +12839,7 @@
         "För användare som byter till ${ MAIL_APP_NAME } från en annan e-posttjänst, välj fliken ${ boldAddresses } och lägg till alla aktiva e-postadresser innan du ändrar MX-posten för att säkerställa en smidig övergång."
       ],
       "Forgot password?": [
-        "Gömt lösenord?"
+        "Glömt lösenord?"
       ],
       "Free forever": [
         "Gratis för alltid"
@@ -17959,6 +17971,12 @@
       "Reward": [
         "Belöning"
       ],
+      "Role description": [
+        "Rollbeskrivning"
+      ],
+      "Role name": [
+        "Rollnamn"
+      ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
@@ -21388,7 +21406,7 @@
         " besök vårt ${ helpCenterLink } eller ${ contactSupportLink }."
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
-        "**Lägg till en betalningsmetod** för kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "**Lägg till en betalningsmetod** för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Avbryt när som helst innan dess.** Du kommer att kunna använda ${ planTitle } tills provperioden är slut, gratis."
@@ -27673,6 +27691,9 @@
       "Role deleted": [
         "Roll borttagen"
       ],
+      "Role updated": [
+        "Roll uppdaterad"
+      ],
       "Server copied to clipboard": [
         "Server kopierad till urklipp"
       ],
@@ -28383,6 +28404,9 @@
       "Application access": [
         "Applikationsåtkomst"
       ],
+      "Apply code?": [
+        "Tillämpa kod?"
+      ],
       "Apply filter to existing messages": [
         "Tillämpa filter till befintliga meddelanden"
       ],
@@ -28502,6 +28526,15 @@
       "Categories": [
         "Kategorier"
       ],
+      "Change billing address?": [
+        "Ändra faktureringsadress?"
+      ],
+      "Change billing period?": [
+        "Ändra faktureringsperiod?"
+      ],
+      "Change currency?": [
+        "Ändra valuta?"
+      ],
       "Change login password": [
         "Ändra lösenord för inloggning"
       ],
@@ -28513,6 +28546,12 @@
       ],
       "Change password": [
         "Ändra lösenord"
+      ],
+      "Change payment method?": [
+        "Ändra betalningsmetod?"
+      ],
+      "Change plan?": [
+        "Ändra paket?"
       ],
       "Change primary key?": [
         "Ändra primär nyckel?"
@@ -29732,6 +29771,9 @@
       ],
       "Remove calendar": [
         "Ta bort kalender"
+      ],
+      "Remove code?": [
+        "Ta bort kod?"
       ],
       "Remove device?": [
         "Ta bort enhet?"

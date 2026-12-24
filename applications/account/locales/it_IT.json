@@ -497,6 +497,9 @@
       "Add address or domain": [
         "Aggiungi un indirizzo o un dominio"
       ],
+      "Add admin role": [
+        "Aggiungi ruolo di amministratore"
+      ],
       "Add and verify": [
         "Aggiungi e verifica"
       ],
@@ -593,6 +596,9 @@
       "Apply": [
         "Applica"
       ],
+      "Apply code": [
+        "Applica il codice"
+      ],
       "Apply filter “${ Name }” to existing messages": [
         "Applica filtro \"${ Name }\" ai messaggi esistenti"
       ],
@@ -662,8 +668,17 @@
       "Change": [
         "Modifica"
       ],
+      "Change billing address": [
+        "Cambia indirizzo di fatturazione"
+      ],
+      "Change billing period": [
+        "Cambia il periodo di fatturazione"
+      ],
       "Change configuration": [
         "Modificare la configurazione"
+      ],
+      "Change currency": [
+        "Cambia valuta"
       ],
       "Change email": [
         "Modifica email"
@@ -673,6 +688,9 @@
       ],
       "Change password": [
         "Cambia la password"
+      ],
+      "Change payment method": [
+        "Cambiare metodo di pagamento?"
       ],
       "Change plan": [
         "Cambia piano"
@@ -1880,6 +1898,9 @@
       "Remove calendar": [
         "Rimuovi il calendario"
       ],
+      "Remove code": [
+        "Rimuovi codice"
+      ],
       "Remove domain": [
         "Rimuovi dominio"
       ],
@@ -3002,6 +3023,9 @@
       ],
       "Private scheduling": [
         "Agenda privata"
+      ],
+      "Private translation": [
+        "Traduzione privata"
       ],
       "Secure and end-to-end encrypted": [
         "Sicuro e con crittografia end-to-end"
@@ -4240,11 +4264,11 @@
       "Limited favorites": [
         "Numero limitato di preferiti"
       ],
+      "More daily chats": [
+        "Più chat quotidiane"
+      ],
       "Strict no-logs policy": [
         "Rigida politica contro i registri"
-      ],
-      "Unlimited daily chats": [
-        "Numero illimitato di chat al giorno"
       ],
       "Unlimited favorites for quick access": [
         "Preferiti senza limiti per consultazione rapida"
@@ -4337,7 +4361,7 @@
         "Con il consumo attuale, manca meno di un giorno"
       ],
       "Loading balance…": [
-        "Caricamento della bilancia…"
+        "Caricamento del saldo…"
       ],
       "Loading usage…": [
         "Caricamento dell'utilizzo in corso…"
@@ -4372,6 +4396,9 @@
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
         "Invito in sospeso. Impossibile utilizzare l'API ${ LUMO_APP_NAME } finché non viene accettato."
       ],
+      "Privacy-first AI assistant": [
+        "Assistente IA che mette la privacy al primo posto"
+      ],
       "Private video calls for the conversations that matter.": [
         "Videochiamate private per le conversazioni importanti."
       ],
@@ -4389,6 +4416,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
+      ],
       "Admin": [
         "Amministratore"
       ],
@@ -4493,7 +4523,7 @@
         "I pagamenti automatici sono disattivati per il tuo metodo di pagamento."
       ],
       "Automatic top-up failed.": [
-        "Verifica automatica non riuscita."
+        "Ricarica automatica non riuscita."
       ],
       "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
         "La ricarica automatica non è andata a buon fine. Aggiorna il tuo metodo di pagamento per riprendere le ricariche automatiche."
@@ -4534,7 +4564,7 @@
         "Ricarica automatica sospesa"
       ],
       "Balance settings": [
-        "Impostazioni bilanciate"
+        "Impostazioni del saldo"
       ],
       "Create new API key": [
         "Crea nuova chiave API"
@@ -8178,9 +8208,6 @@
       "Expired": [
         "Scaduto"
       ],
-      "Failed loading group members": [
-        "Impossibile caricare i membri del gruppo"
-      ],
       "Failed to activate your address. Please try again.": [
         "Impossibile attivare il tuo indirizzo. Riprova."
       ],
@@ -8423,9 +8450,6 @@
       "Name required": [
         "Nome obbligatorio"
       ],
-      "Network error": [
-        "Errore di rete"
-      ],
       "No active sessions": [
         "Nessuna sessione attiva"
       ],
@@ -8665,6 +8689,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Le modifiche ai ruoli non sono state salvate perché non è stato possibile caricare i ruoli dell'utente."
       ],
+      "Role name already taken": [
+        "Nome del ruolo già in uso"
+      ],
       "Select a user from your organization.": [
         "Seleziona un utente dalla tua organizzazione."
       ],
@@ -8887,6 +8914,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Questo file di recupero non corrisponde ai dati di recupero attuali del tuo account. Potrebbe essere obsoleto o appartenere a un account diverso. Prova un altro metodo di recupero."
       ],
+      "This role no longer exists": [
+        "Questo ruolo non esiste più"
+      ],
       "This service account no longer exists.": [
         "Quest'account di servizio non esiste più."
       ],
@@ -8949,6 +8979,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Usa lettere minuscole, numeri e trattini."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilizzare solo lettere, cifre e singoli spazi tra le parole"
       ],
       "Username must begin with a letter or digit": [
         "Il nome utente deve iniziare con una lettera o un numero."
@@ -10390,6 +10423,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Aggiungi ruoli delegati a un gruppo per concedere ai suoi membri solo le autorizzazioni specifiche di cui hanno bisogno, mantenendo separati i poteri di amministratore completo e sicuro il tuo ambiente."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "I ruoli di gruppo esistenti rimangono attivi finché non vengono rimossi. Effettua l'upgrade a un piano superiore per assegnare nuovi ruoli ai gruppi."
+      ],
       "General": [
         "Generale"
       ],
@@ -11255,6 +11291,12 @@
         "${ n } indirizzo",
         "${ n } indirizzi"
       ],
+      "${ name } (third-party app)": [
+        "${ name } (app di terze parti)"
+      ],
+      "${ name } CLI": [
+        "${ name } CLI"
+      ],
       "${ name } for Android": [
         "${ name } per Android"
       ],
@@ -11429,6 +11471,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di perdite dei tuoi dati."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità, con alias hide-my-email illimitati e avvisi sul dark web nel caso in cui i tuoi dati vengano divulgati."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } richiesta per la connessione a livello di Paese."
@@ -12685,6 +12730,9 @@
       "Enter the reserved email address and the email address used during reservation.": [
         "Inserisci l'indirizzo email prenotato e l'indirizzo email utilizzato durante la prenotazione."
       ],
+      "Enter the role name and description.": [
+        "Inserisci il nome e la descrizione del ruolo."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Inserisci il codice di verifica inviato a ${ destinationText }."
       ],
@@ -12946,6 +12994,9 @@
       "Here's what happens when you continue:": [
         "Ecco cosa succede se continui:"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias Hide-my-email e avvisi sul dark web"
+      ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Nasconde le informazioni di identificazione caricando il contenuto remoto tramite un proxy. Possibilità di memorizzare i contenuti come allegati."
       ],
@@ -13056,6 +13107,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Se hai reimpostato di recente la password, puoi ${ recoveryMethodLink } per sbloccare i tuoi dati. Se ciò è dovuto a una vecchia reimpostazione della password, puoi fare in modo che il messaggio non venga più visualizzato."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Se hai già effettuato un pagamento, annulla e attendi qui la conferma."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Se il tuo account è gestito da un'organizzazione, contatta l'amministratore per reimpostare la password."
@@ -14502,6 +14556,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Questo potrebbe richiedere del tempo. Non chiudere questa pagina e non disconnetterti da Internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Quest'operazione creerà un nuovo indirizzo Bitcoin e un nuovo importo. Invia Bitcoin solo al nuovo indirizzo."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Questo metodo di recupero dati richiede un'opzione di reimpostazione della password (email o SMS)"
       ],
@@ -14517,8 +14574,14 @@
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Questo indirizzo Gmail è registrato con un altro account ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI e altri). Stiamo lavorando per rendere questo collegamento immediato ma, per il momento, dovrai completare alcuni passaggi."
       ],
+      "This Gmail is a Google Workspace account. You can only connect a personal Gmail address at the moment.": [
+        "Quest'account Gmail non è un account Google Workspace. Al momento puoi connettere solo un indirizzo Gmail personale."
+      ],
       "This Gmail is already connected to your ${ BRAND_NAME } account. There's nothing else you need to do.": [
         "Questo account Gmail è già collegato al tuo account ${ BRAND_NAME }. Non devi fare nient’altro."
+      ],
+      "This Gmail is on your ${ BRAND_NAME } account but isn't connected anymore. Reconnect it to keep getting your Gmail emails in ${ BRAND_NAME } Mail.": [
+        "Quest'account Gmail è associato al tuo account ${ BRAND_NAME } ma non è più connesso. Riconnettilo per continuare a ricevere le tue email di Gmail in ${ BRAND_NAME } Mail."
       ],
       "This Gmail is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
         "Questo account Gmail viene utilizzato per accedere a un altro account ${ BRAND_NAME }. Stiamo lavorando per rendere il collegamento più fluido, ma per ora dovrai seguire alcuni passaggi."
@@ -15119,6 +15182,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Abbiamo bisogno di verificare il tuo pagamento con la tua banca."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verrà verificato il pagamento in Bitcoin solo quando è selezionata l'opzione Bitcoin. Se in seguito torni a utilizzare Bitcoin, l'indirizzo rimarrà invariato."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Ti consigliamo di aggiungere server in diverse località (uno per città) per massimizzare la ridondanza."
@@ -16915,7 +16981,7 @@
         "Caratteri in"
       ],
       "Characters out": [
-        "Fuori caratteri"
+        "Caratteri in uscita"
       ],
       "Choose a name for the generated certificate file": [
         "Scegli un nome per il file"
@@ -17746,6 +17812,9 @@
       "Optional": [
         "Facoltativo"
       ],
+      "Optional add-ons": [
+        "Componenti aggiuntivi opzionali"
+      ],
       "or": [
         "o"
       ],
@@ -17955,6 +18024,12 @@
       ],
       "Reward": [
         "Ricompensa"
+      ],
+      "Role description": [
+        "Descrizione del ruolo"
+      ],
+      "Role name": [
+        "Nome del ruolo"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -19323,6 +19398,9 @@
       ],
       "Email writing assistant": [
         "Assistente alla scrittura di email"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videochiamate crittografate end-to-end"
       ],
       "Includes these features:": [
         "Include queste funzionalità:"
@@ -21657,7 +21735,7 @@
         "Testo semplice"
       ],
       "Previous 30 days": [
-        "Ultimi 30 giorni"
+        "30 giorni precedenti"
       ],
       "Push notifications": [
         "Notifiche push"
@@ -27661,6 +27739,9 @@
       "Role deleted": [
         "Ruolo eliminato"
       ],
+      "Role updated": [
+        "Ruolo aggiornato"
+      ],
       "Server copied to clipboard": [
         "Server copiato negli appunti"
       ],
@@ -28368,6 +28449,9 @@
       "Application access": [
         "Accesso all'applicazione"
       ],
+      "Apply code?": [
+        "Applicare il codice?"
+      ],
       "Apply filter to existing messages": [
         "Applica filtro ai messaggi esistenti"
       ],
@@ -28487,6 +28571,15 @@
       "Categories": [
         "Categorie"
       ],
+      "Change billing address?": [
+        "Cambiare l'indirizzo di fatturazione?"
+      ],
+      "Change billing period?": [
+        "Cambiare il periodo di fatturazione?"
+      ],
+      "Change currency?": [
+        "Cambiare valuta?"
+      ],
       "Change login password": [
         "Cambia la password di accesso"
       ],
@@ -28498,6 +28591,12 @@
       ],
       "Change password": [
         "Modifica la password"
+      ],
+      "Change payment method?": [
+        "Cambiare il metodo di pagamento?"
+      ],
+      "Change plan?": [
+        "Cambiare piano?"
       ],
       "Change primary key?": [
         "Modificare la chiave principale?"
@@ -28640,6 +28739,9 @@
       ],
       "Create account": [
         "Crea account"
+      ],
+      "Create admin role": [
+        "Crea ruolo di amministratore"
       ],
       "Create Gateway": [
         "Crea Gateway"
@@ -28939,6 +29041,9 @@
       "Easy Switch from Google Drive": [
         "Passaggio semplice da Google Drive"
       ],
+      "Edit admin role": [
+        "Modifica ruolo di amministratore"
+      ],
       "Edit billing address": [
         "Modifica indirizzo di fatturazione"
       ],
@@ -29221,6 +29326,9 @@
       ],
       "Good to know before you connect": [
         "Cose da sapere prima di connettersi"
+      ],
+      "Google Workspace isn't supported": [
+        "Google Workspace non è supportato"
       ],
       "Grant access": [
         "Concedi accesso"
@@ -29679,6 +29787,9 @@
       "Recommended actions": [
         "Azioni consigliate"
       ],
+      "Reconnect this Gmail?": [
+        "Riconnettere quest'email?"
+      ],
       "Reconnect your account": [
         "Riconnetti il tuo account"
       ],
@@ -29714,6 +29825,9 @@
       ],
       "Remove calendar": [
         "Rimuovi il calendario"
+      ],
+      "Remove code?": [
+        "Rimuovere il codice?"
       ],
       "Remove device?": [
         "Rimuovere il dispositivo?"
@@ -29801,6 +29915,9 @@
       ],
       "Revoke certificate?": [
         "Revoca il certificato?"
+      ],
+      "Role details": [
+        "Dettagli del ruolo"
       ],
       "Same inbox, shorter email address": [
         "Stessa casella di posta, indirizzo email più corto"
@@ -31404,6 +31521,9 @@
       ],
       "Email": [
         "Email"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "I ruoli esistenti rimangono attivi finché non vengono rimossi. Il tuo piano ti consente di assegnare solo il ruolo di Amministratore dell'organizzazione."
       ],
       "General": [
         "Generale"

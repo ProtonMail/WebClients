@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Afegeix una adreça o domini"
       ],
+      "Add admin role": [
+        "Afegeix un rol d'administrador"
+      ],
       "Add and verify": [
         "Afegeix i verifica"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Aplica"
+      ],
+      "Apply code": [
+        "Aplica el codi"
       ],
       "Approve": [
         "Aprova"
@@ -496,8 +502,17 @@
       "Change": [
         "Canvia"
       ],
+      "Change billing address": [
+        "Canvia l'adreça de facturació"
+      ],
+      "Change billing period": [
+        "Canvia el període de facturació"
+      ],
       "Change configuration": [
         "Canvia la configuració"
+      ],
+      "Change currency": [
+        "Canvia la moneda"
       ],
       "Change email": [
         "Canvia el correu electrònic"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Canvia la contrasenya"
+      ],
+      "Change payment method": [
+        "Canvia el mètode de pagament"
       ],
       "Change plan": [
         "Canvia el pla"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Elimina el botó"
+      ],
+      "Remove code": [
+        "Esborra el codi"
       ],
       "Remove domain": [
         "Esborra el domini"
@@ -2756,11 +2777,11 @@
       "Limited favorites": [
         "Nombre de preferits limitat"
       ],
+      "More daily chats": [
+        "Més xats diaris"
+      ],
       "Strict no-logs policy": [
         "Política estricta de no guardar registres"
-      ],
-      "Unlimited daily chats": [
-        "Xats diaris il·limitats"
       ],
       "Unlimited favorites for quick access": [
         "Preferits il·limitats per a un accés ràpid"
@@ -2790,6 +2811,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Xats d'alta velocitat i característiques d'IA avançades."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistent d'IA centrat en la privacitat"
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
@@ -5553,6 +5577,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Els canvis de rol no s'han desat perquè no s'han pogut carregar els rols de l'usuari."
       ],
+      "Role name already taken": [
+        "El nom del rol ja està en ús"
+      ],
       "Select a user from your organization.": [
         "Seleccioneu un usuari de la vostra organització."
       ],
@@ -5688,6 +5715,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Aquest fitxer de recuperació no coincideix amb les dades de recuperació actuals del vostre compte. Potser està desactualitzat o pertany a un altre compte. Proveu un altre mètode de recuperació."
       ],
+      "This role no longer exists": [
+        "Aquest rol ja no existeix"
+      ],
       "This service account no longer exists.": [
         "Aquest compte de servei ja no existeix."
       ],
@@ -5738,6 +5768,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Feu servir lletres minúscules, números i guions."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Utilitzeu només lletres, dígits i un únic espai entre paraules"
       ],
       "Username must begin with a letter or digit": [
         "El nom d'usuari ha de començar amb una lletra o un dígit."
@@ -6749,6 +6782,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Afegiu rols delegats a un grup per a concedir als seus membres només els permisos específics que necessitin mentre es manté separat el poder d'administració total i el vostre entorn segur."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Els rols de grup existents es mantenen actius fins que s'eliminen. Milloreu el pla per assignar rols nous als grups."
+      ],
       "General": [
         "General"
       ],
@@ -7546,6 +7582,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } amaga el trànsit. ${ PASS_SHORT_APP_NAME } amaga la identitat — àlies de **hide-my-email** il·limitats i **alertes del web fosc** si les vostres dades es filtren."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } us amaga el trànsit. ${ PASS_SHORT_APP_NAME } us amaga la identitat, amb àlies il·limitats de hide-my-email i alertes del web fosc si mai es filtren les vostres dades."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Es requereix ${ vpnPlus } per a la conexió a nivell de país."
@@ -8432,6 +8471,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Introdueixi la Contrasenya d'organització per a restaurar els privilegis d'administrador. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Introdueix el nom i la descripció del rol."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Introduïu el codi de verificació que s’ha enviat a ${ destinationText }."
       ],
@@ -8585,6 +8627,9 @@
       "here": [
         "aquí"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Àlies de hide-my-email i alertes del web fosc"
+      ],
       "High Priority": [
         "Alta prioritat"
       ],
@@ -8653,6 +8698,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Si heu restablert la contrasenya fa poc, podeu ${ recoveryMethodLink } per a desbloquejar les dades. Si es deu a un restabliment de contrasenya antic, podeu fer que no es torni a mostrar el missatge."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Si ja heu enviat un pagament, cancel·leu i espereu aquí fins que es confirmi."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Si el vostre compte és gestionat per una organització, contacteu amb el vostre administrador per restablir la contrasenya."
@@ -9635,6 +9683,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Això pot trigar força temps. No tanqueu aquesta pàgina ni us desconnecteu d'internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Es crea una adreça i un import de Bitcoin nous. Envieu Bitcoin només a l'adreça nova."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Aquest mètode de recuperació de dades requereix una opció de restabliment de contrasenya (correu electrònic o SMS)"
       ],
@@ -10057,6 +10108,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Hem d'autenticar el vostre pagament amb el banc."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Només comprovem el pagament en Bitcoin mentre Bitcoin estigui seleccionat. Si hi torneu més endavant, l'adreça continuarà sent la mateixa."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Recomanem afegir servidors en diferents ubicacions (un per ciutat) per a maximitzar la redundància."
@@ -11476,6 +11530,9 @@
       "Optional": [
         "Opcional"
       ],
+      "Optional add-ons": [
+        "Complements opcionals"
+      ],
       "Organization name": [
         "Nom de l'organització"
       ],
@@ -11613,6 +11670,12 @@
       ],
       "Reward": [
         "Recompensa"
+      ],
+      "Role description": [
+        "Descripció del rol"
+      ],
+      "Role name": [
+        "Nom del rol"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
@@ -12559,6 +12622,9 @@
       "${ seats } seat included": [
         "${ seats } llicència inclosa",
         "${ seats } llicències incloses"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videotrucades xifrades d'extrem a extrem"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Podeu tenir fins a ${ TRIAL_MAX_MEET_SEATS } llicències de ${ MEET_SHORT_APP_NAME } durant el període de prova."
@@ -18713,6 +18779,9 @@
       "Role deleted": [
         "S'ha eliminat el rol"
       ],
+      "Role updated": [
+        "S'ha actualitzat el rol"
+      ],
       "Service account deleted": [
         "S'ha eliminat el compte de servei"
       ],
@@ -19233,6 +19302,9 @@
       "Application access": [
         "Accés a l'aplicació"
       ],
+      "Apply code?": [
+        "Voleu aplicar el codi?"
+      ],
       "Apply gift code": [
         "Aplicar el codi regal"
       ],
@@ -19308,6 +19380,15 @@
       "Catch-all address": [
         "Adreça d'arreplega"
       ],
+      "Change billing address?": [
+        "Voleu canviar l'adreça de facturació?"
+      ],
+      "Change billing period?": [
+        "Voleu canviar el període de facturació?"
+      ],
+      "Change currency?": [
+        "Voleu canviar la moneda?"
+      ],
       "Change login password": [
         "Canvia la contrasenya d'inici de sessió"
       ],
@@ -19319,6 +19400,12 @@
       ],
       "Change password": [
         "Canvia la contrasenya"
+      ],
+      "Change payment method?": [
+        "Voleu canviar el mètode de pagament?"
+      ],
+      "Change plan?": [
+        "Voleu canviar de pla?"
       ],
       "Change role": [
         "Canvia privilegis"
@@ -19404,6 +19491,9 @@
       ],
       "Create a new gateway": [
         "Crea una passarel·la"
+      ],
+      "Create admin role": [
+        "Crea un rol d'administrador"
       ],
       "Create Gateway": [
         "Crea una passarel·la"
@@ -19624,6 +19714,9 @@
       ],
       "Downloads": [
         "Descàrregues"
+      ],
+      "Edit admin role": [
+        "Edita el rol d'administrador"
       ],
       "Edit billing address": [
         "Edita l'adreça de la factura"
@@ -20065,6 +20158,9 @@
       "Remove Always-on VPN device profile": [
         "Esborra el perfil de dispositiu de la VPN sempre activa"
       ],
+      "Remove code?": [
+        "Voleu esborrar el codi?"
+      ],
       "Remove device?": [
         "Voleu esborrar el dispositiu?"
       ],
@@ -20139,6 +20235,9 @@
       ],
       "Revoke certificate?": [
         "Voleu revocar el certificat?"
+      ],
+      "Role details": [
+        "Detalls del rol"
       ],
       "SAML authentication": [
         "Autenticació SAML"
@@ -21232,6 +21331,9 @@
       ],
       "Email": [
         "Corrreu electrònic"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Els rols existents es mantenen actius fins que s'eliminen. El vostre pla només us permet assignar el rol d'administrador de l'organització."
       ],
       "General": [
         "General"

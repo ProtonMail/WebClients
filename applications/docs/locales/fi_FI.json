@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Aktivoi palautus"
       ],
+      "Add": [
+        "Lisää"
+      ],
       "Add account": [
         "Lisää tili"
       ],
@@ -81,6 +84,9 @@
       ],
       "Chat with us": [
         "Keskustele kanssamme"
+      ],
+      "Clear": [
+        "Tyhjennä"
       ],
       "Close": [
         "Sulje"
@@ -304,6 +310,9 @@
       "More info: ${ safeTitle }": [
         "Lisätietoja: ${ safeTitle }"
       ],
+      "More options": [
+        "Lisää asetuksia"
+      ],
       "More options for accounts": [
         "Lisää asetuksia tileille"
       ],
@@ -327,6 +336,9 @@
       ],
       "Next month": [
         "Seuraava kuukausi"
+      ],
+      "Next page": [
+        "Seuraava sivu"
       ],
       "No, thanks": [
         "Ei kiitos"
@@ -360,6 +372,9 @@
       ],
       "Previous month": [
         "Edellinen kuukausi"
+      ],
+      "Previous page": [
+        "Edellinen sivu"
       ],
       "Print": [
         "Tulosta"
@@ -588,6 +603,9 @@
       ],
       "Upgrade now": [
         "Päivitä tilaus nyt"
+      ],
+      "Upload": [
+        "Lähetä"
       ],
       "Upload and share files": [
         "Lähetä ja jaa tiedostoja"
@@ -990,9 +1008,6 @@
       ],
       "Strict no-logs policy": [
         "Tiukka lokivapaa käytäntö"
-      ],
-      "Unlimited daily chats": [
-        "Rajattomasti päivittäisiä keskusteluja"
       ],
       "Unlimited favorites for quick access": [
         "Loputtomasti suosikkeja nopean pääsyn takaamiseksi"
@@ -2272,6 +2287,9 @@
       "Name must not be empty": [
         "Nimi ei voi olla tyhjä"
       ],
+      "No file to upload": [
+        "Ei lähetettävää tiedostoa"
+      ],
       "Not a valid number": [
         "Virheellinen numero"
       ],
@@ -2375,6 +2393,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "VPN-hallintapaneelia ei voi ladata. Tarkista yhteytesi ja yritä uudelleen."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Tuntematon konfliktistrategia: ${ strategy }"
+      ],
       "Unknown error": [
         "Tuntematon virhe"
       ],
@@ -2383,6 +2404,9 @@
       ],
       "Update Too Large": [
         "Päivitys on liian suuri"
+      ],
+      "Upload failed": [
+        "Lähetys epäonnistui"
       ],
       "Username must begin with a letter or digit": [
         "Käyttäjätunnuksen on alettava kirjaimella tai numerolla"
@@ -2404,6 +2428,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Emme pystyneet lähettämään vahvistuskoodia tällä menetelmällä."
+      ],
+      "We were not able to load some items": [
+        "Emme voineet ladata joitakin kohteita"
       ],
       "Wrong billing address": [
         "Virheellinen laskutusosoite"
@@ -2645,6 +2672,10 @@
       ],
       "${ planName } expires today.": [
         "${ planName } erääntyy tänään."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valittu",
+        "${ selectedCount } valittu"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } naamioi IP-osoitteesi, jotta verkkosivustot eivät voi tunnistaa sinua."
@@ -3208,6 +3239,12 @@
       "The Beginning": [
         "Aloitus"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Latausmäärään sisältyy varsinaisten latausten lisäksi myös tiedostojen esikatselukerrat."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Salatut tiedot varaavat tietojasi suojaavan salauksen ja allekirjoitusten vuoksi hieman enemmän tallennustilaa."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Paljastuneet tiedot vuosivat ulkopuolisesta palvelusta. ${ BRAND_NAME }-tilisi tiedot ovat suojassa ja salattuina. ${ learnMoreLink }"
       ],
@@ -3237,6 +3274,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Tätä dokumenttia ei ehkä ole olemassa, tai sinulla ei ole lupaa tarkastella sitä. Voit yrittää ladata sivun uudelleen nähdäksesi, jatkuuko ongelma, tai ottaa yhteyttä sen omistajaan."
+      ],
+      "This folder is empty": [
+        "Kansio on tyhjä"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Tämä on nimi tai lempinimi organisaatiollesi, jonka käyttäjäsi näkevät. Voit muuttaa sitä milloin tahansa."
@@ -3282,6 +3322,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Päivitä säilyttääksesi ${ planTitle } tilauksesi edut."
+      ],
+      "Uploaded": [
+        "Tallennettu"
       ],
       "Uppercase and lowercase letters": [
         "Isot ja pienet kirjaimet"
@@ -3629,6 +3672,9 @@
       "Integrated 2FA authenticator": [
         "Sisäänrakennettu kaksivaiheinen todentaja"
       ],
+      "Item #${ position }": [
+        "Kohde #${ position }"
+      ],
       "Loading": [
         "Ladataan"
       ],
@@ -3644,11 +3690,17 @@
       "Mark as verified": [
         "Merkitse vahvistetuksi"
       ],
+      "Modified": [
+        "Muokattu"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Oltava vähintään ${ MIN_PASSWORD_LENGTH } merkkiä"
       ],
       "My files": [
         "Omat tiedostot"
+      ],
+      "Name": [
+        "Nimi"
       ],
       "Navigation": [
         "Navigaatio"
@@ -3700,6 +3752,9 @@
       ],
       "Shared with me": [
         "Jaettu minulle"
+      ],
+      "Size": [
+        "Koko"
       ],
       "Skip feedback": [
         "Ohita palaute"
@@ -5688,6 +5743,12 @@
       "New spreadsheet": [
         "Uusi laskentataulukko"
       ],
+      "Open in ${ appName }": [
+        "Avaa ${ appName } -sovelluksessa"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Avaa ${ appName } sovelluksessa (Beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Sarkaimilla erotetut arvot (.tsv)"
       ]
@@ -6536,6 +6597,9 @@
       ],
       "Something went wrong": [
         "Jotain meni pieleen"
+      ],
+      "Sort files/folders": [
+        "Järjestä tiedostot/kansiot"
       ],
       "Stop sharing?": [
         "Lopetetaanko jakaminen?"

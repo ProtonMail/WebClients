@@ -39,8 +39,14 @@
       "A to Z": [
         "오름차순"
       ],
+      "About ${ name }": [
+        "${ name }에 관하여"
+      ],
       "Activate": [
         "활성화"
+      ],
+      "Activate free trial": [
+        "무료 체험 활성화"
       ],
       "Activate recovery": [
         "복구 활성화"
@@ -53,6 +59,12 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } 추가"
+      ],
+      "Add ${ count } file": [
+        "파일 ${ count }개 추가"
+      ],
+      "Add ${ name }": [
+        "${ name } 추가"
       ],
       "Add a payment method": [
         "결제 방법 추가하기"
@@ -222,6 +234,9 @@
       "Chat with us": [
         "채팅으로 문의하기"
       ],
+      "Check email": [
+        "이메일 확인"
+      ],
       "Check import progress": [
         "가져오기 진행상황 확인"
       ],
@@ -239,6 +254,9 @@
       ],
       "Clear": [
         "비우기"
+      ],
+      "Clear all": [
+        "모두 지우기"
       ],
       "Clear all formatting": [
         "모든 서식 지우기"
@@ -390,6 +408,9 @@
       "Create an alias": [
         "별칭 생성"
       ],
+      "Create an email address": [
+        "이메일 주소 만들기"
+      ],
       "Create and copy alias": [
         "별칭 생성 및 복사"
       ],
@@ -500,6 +521,9 @@
       ],
       "Done": [
         "완료"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] }(으)로 다운그레이드"
       ],
       "Download": [
         "다운로드"
@@ -639,6 +663,9 @@
       "Formalize": [
         "형식화"
       ],
+      "Forward": [
+        "전달"
+      ],
       "Forward as attachment": [
         "첨부 파일로 전달"
       ],
@@ -683,6 +710,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "${ planOrAppName }(으)로 이동"
+      ],
+      "Go to inbox": [
+        "받은 편지함으로 이동"
       ],
       "Go to label": [
         "라벨로 이동"
@@ -1011,8 +1041,14 @@
       "move emails to": [
         "다음으로 메일 옮기기"
       ],
+      "Move here": [
+        "여기로 이동"
+      ],
       "Move to": [
         "다음으로 이동"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }의 폴더로 이동"
       ],
       "Move to archive": [
         "보관함으로 이동"
@@ -1104,11 +1140,11 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } 설정 열기"
       ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에서 ${ name } 열기"
+      ],
       "Open debug menu": [
         "디버그 매뉴 열기"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }에서 열기"
       ],
       "Open Mailing lists": [
         "메일링 목록 열기"
@@ -1314,6 +1350,12 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "${ name }을(를) ${ DRIVE_APP_NAME }에 저장"
       ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에 모두 저장"
+      ],
+      "Save here": [
+        "여기에 저장"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME }에 저장"
       ],
@@ -1337,6 +1379,9 @@
       ],
       "Search message content": [
         "메시지 내용 검색"
+      ],
+      "Search messages": [
+        "메시지 검색"
       ],
       "Searching in ${ folderName }. Change folder": [
         "${ folderName }(에)서 검색 중입니다. 폴더를 변경하세요"
@@ -1557,6 +1602,9 @@
       "Stop moving to Trash": [
         "휴지통으로 이동 중단"
       ],
+      "Stop uploading": [
+        "업로드 중지"
+      ],
       "Strikethrough": [
         "취소선"
       ],
@@ -1607,6 +1655,9 @@
       ],
       "Toggle settings": [
         "설정 켜기/끄기"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "${ itemName } 하위 폴더 전환"
       ],
       "Toggle VPN dashboard": [
         "VPN 대시보드 토글"
@@ -1847,6 +1898,11 @@
         "키 신뢰"
       ]
     },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName } 제거"
+      ]
+    },
     "Action: calendar widget": {
       "Open ${ CALENDAR_APP_NAME }": [
         "${ CALENDAR_APP_NAME } 열기"
@@ -1860,6 +1916,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "${ label }을(를) 다음으로 이름 변경하기..."
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "열기"
+      ],
+      "Open file": [
+        "파일 열기"
       ]
     },
     "Action: Sheets": {
@@ -1962,6 +2026,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ LUMO_APP_NAME } 시트 ${ seats }개"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats }개 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미 사용 권한"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ MEET_APP_NAME } 라이선스 ${ seats }개"
@@ -2257,6 +2324,11 @@
       ],
       "Yearly": [
         "연간"
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
       ]
     },
     "Bug category": {
@@ -2792,9 +2864,6 @@
       ],
       "Strict no-logs policy": [
         "엄격한 무로그 정책"
-      ],
-      "Unlimited daily chats": [
-        "무제한 일일 채팅"
       ],
       "Unlimited favorites for quick access": [
         "빠른 접근을 위한 무제한 즐겨찾기"
@@ -4043,6 +4112,9 @@
       ],
       "/user per month": [
         "/월 사용자 당"
+      ],
+      "for the first month": [
+        "첫 한달간"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4112,6 +4184,9 @@
       ]
     },
     "Description": {
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS }일 무료 체험, 오늘 ${ todayPrice }"
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DRIVE_APP_NAME }의 ${ DOCS_SHORT_APP_NAME }를 사용하면 안전하고 암호화된 환경에서 다른 사람들과 함께 작업할 수 있습니다."
       ],
@@ -4151,8 +4226,14 @@
       "Available storage: ${ storageText }": [
         "사용 가능한 저장공간: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "업그레이드하지 않으면 Free 플랜으로 전환됩니다"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Google의 염탐 가능성을 차단하세요. Gmail은 사용자가 ${ MAIL_APP_NAME }에서 무엇을 하는지 볼 수 없습니다."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "기존 이메일을 가져오고 새 이메일을 받아보세요. ${ BYOE_FREE_TRIAL_DAYS }일 동안 ${ mailPlusName } 혜택이 무료로 제공됩니다."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "먼저 구성하여 조직을 활성화한 뒤 이메일 주소를 사용자화하세요."
@@ -4211,6 +4292,9 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "글쓰기 도우미 및 기타 서비스에 대한 무제한 접근이 필요하다면 ${ BRAND_NAME } Duo로 업그레이드하세요."
       ],
+      "Full ${ mailPlusName } access": [
+        "${ mailPlusName } 전체 이용 권한"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "제3자 서비스로부터 비밀번호 혹은 다른 데이터가 유출되면 알림받으세요."
       ],
@@ -4259,6 +4343,9 @@
       "No labels": [
         "레이블 없음"
       ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "취소할 항목이 없습니다. 언제든지 업그레이드하세요."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } 안에서 Gmail을 읽고, 답장하고 관리하세요."
       ],
@@ -4289,6 +4376,9 @@
       "Simplify syncing and scheduling with shared calendars.": [
         "공유 캘린더로 동기화 및 일정 예약을 간소화하세요."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "이후 월 ${ monthlyPrice }. 언제든지 취소할 수 있습니다."
+      ],
       "This may happen if permissions were removed or your password changed.": [
         "권한이 사라졌거나 비밀번호가 바뀌었을 때 일어날 수 있습니다."
       ],
@@ -4306,6 +4396,9 @@
       ],
       "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면 구독에 추가해 주세요."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "글쓰기 도우미를 계속 사용하기 위해, 구독에 추가해 주세요."
@@ -4327,6 +4420,15 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 사용하려면 구독에 추가해 주세요."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "글쓰기 도우미 등을 사용하려면 ${ LUMO_SHORT_APP_NAME }(으)로 업그레이드해 주세요."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "첫 번째 Plus 기능을 체험해 보세요. 쇼핑, 뉴스레터 또는 필요한 용도에 맞게 추가 이메일 주소를 만들 수 있습니다."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "위치와 온라인 활동을 추적하는 광고주와 기타 사람들로부터의 추적을 방지하기 위해 이메일 추적기 보호 기능을 활성화하세요."
@@ -4363,6 +4465,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmail에서 회원님의 이메일을 불러오기 시작했습니다. 완료되면 알려드리겠습니다."
+      ],
+      "We’ll remind you before it ends": [
+        "종료 전에 알려드립니다"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "떠나시는 모습을 보니 아쉽네요. 잠시 시간을 내어주셔서 취소하시려는 이유에 대해 알려주시면 정말 감사하겠습니다. 회원님의 소중한 의견은 ${ BRAND_NAME }을 모든 사용자에게 더 나은 서비스로 만드는 데 있어서 큰 도움이 됩니다."
@@ -4409,6 +4514,9 @@
       "Your account and data recovery methods are set.": [
         "사용자의 계정과 데이터 복구 방법이 설정된 상태입니다."
       ],
+      "Your emails come with you": [
+        "이메일이 언제나 함께합니다"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "${ MAIL_APP_NAME } 무료 계정의 저장공간이 제한되어 있으므로 가장 최근의 Gmail 메시지 중 ${ newUserStorageText }만 불러옵니다."
       ],
@@ -4420,6 +4528,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "회원님의 플랜은 총 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 지원합니다"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "팀 이메일 주소는 you@yourdomain.com 형식으로 사용됩니다."
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "이미 10개 별칭을 생성했습니다. ${ BRAND_NAME } Unlimited로 무제한 별칭과 500 GB 스토리지를 받아보세요."
@@ -4520,6 +4631,14 @@
       ],
       "Download for Windows": [
         "Windows용 다운로드"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count }개 폴더"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount }개 항목"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4718,11 +4837,17 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME }가 업데이트 되었습니다. 페이지를 새로고침해 주십시오."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } for <${ email }>. 다른 키를 추가하거나 이 연락처에 대한 암호화를 비활성화하여 문제를 해결할 수 있습니다."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ${ statusPageLink }를 확인해볼 수도 있습니다"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length }개 항목 이동 실패"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name }이(가) 회원님의 사용자 이름입니다. ${ emailAddress }를 생성하려면, 설정 > 신원 및 주소 > 짧은 도메인 (pm.me)로 이동하세요."
@@ -4804,6 +4929,9 @@
       ],
       "Cannot export this contact": [
         "이 연락처를 불러올 수 없음"
+      ],
+      "Cannot find move target": [
+        "이동 대상을 찾을 수 없음"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "유효한 이름 없이는 항목을 이동할 수 없습니다. 항목 이동 전 이름을 변경하세요."
@@ -4895,8 +5023,23 @@
       "Could not unlock this item": [
         "이 항목을 잠금 해제할 수 없음"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "${ DRIVE_APP_NAME }에서 ${ fileCount }개의 파일을 첨부하지 못했습니다: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "${ DRIVE_APP_NAME }에서 ${ shownFileName }을(를) 첨부하지 못했습니다. 첨부 파일은 ${ readableAttachmentMaxSize }까지 허용됩니다."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "${ DRIVE_APP_NAME }에서 ${ shownFileName }을(를) 첨부하지 못했습니다. 다시 시도하십시오."
+      ],
+      "Couldn't load this folder.": [
+        "이 폴더를 불러올 수 없어요."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에 저장하지 못했습니다."
       ],
       "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
         "\"${ shownFileName }\"(을)를 ${ DRIVE_APP_NAME }로 저장할 수 없습니다"
@@ -4976,8 +5119,8 @@
       "Expiration date cannot be in the past": [
         "만료일은 과거일 수 없습니다"
       ],
-      "Failed loading group members": [
-        "그룹 구성원을 로드하는 데 실패했습니다"
+      "Failed to add the files. Try again.": [
+        "파일을 추가하지 못했어요. 다시 시도해 주세요."
       ],
       "Failed to create folder": [
         "폴더 생성 실패"
@@ -5006,14 +5149,23 @@
       "Failed to encrypt attachment. Please try again.": [
         "첨부 파일을 암호화하지 못했습니다. 다시 시도해주세요."
       ],
+      "Failed to expand folder": [
+        "폴더 확장 실패"
+      ],
       "Failed to get inviter keys": [
         "초대한 사람의 키를 받을 수 없음"
+      ],
+      "Failed to load files": [
+        "파일을 불러오지 못했어요"
       ],
       "Failed to load subscription data. Please try again later.": [
         "구독 데이터를 불러올 수 없습니다. 나중에 다시 시도하세요."
       ],
       "Failed to load the STL preview": [
         "STL 미리보기 불러오기 실패"
+      ],
+      "Failed to open folder": [
+        "폴더를 열지 못했습니다."
       ],
       "Failed to open to contact": [
         "연락처 열기 실패"
@@ -5153,9 +5305,6 @@
       "Name must not be empty": [
         "이름은 필수 입력 항목입니다"
       ],
-      "Network error": [
-        "네트워크 오류"
-      ],
       "Network error: Please check your connection and try again.": [
         "네트워크 오류: 연결 상태를 확인한 후 다시 시도해 주세요."
       ],
@@ -5188,6 +5337,12 @@
       ],
       "Not a valid number": [
         "유효하지 않은 번호"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "${ DRIVE_SHORT_APP_NAME } 저장 공간이 부족하여 이 첨부파일을 저장할 수 없습니다. ${ DRIVE_SHORT_APP_NAME }에서 공간을 확보한 후 다시 시도하십시오."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "${ DRIVE_SHORT_APP_NAME } 저장 공간이 부족하여 이 첨부파일을 저장할 수 없습니다. ${ DRIVE_SHORT_APP_NAME }에서 공간을 확보하거나 관리자에게 문의하여 저장 공간을 늘리십시오."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "이 첨부 파일을 저장하기에 충분한 ${ DRIVE_SHORT_APP_NAME } 저장공간이 없습니다. ${ DRIVE_SHORT_APP_NAME } 저장공간을 비우고 다시 시도하세요."
@@ -5420,6 +5575,9 @@
       "Something went wrong. Please try again.": [
         "문제가 발생했습니다. 다시 시도해주세요."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "문제가 발생했습니다. 페이지를 새로고치고 다시 시도하십시오."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "죄송합니다, ${ BRAND_NAME }이 메시지를 복호화 할 수 없습니다. 모든 키가 활성 상태인지 확인하세요."
       ],
@@ -5437,6 +5595,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "이 폴더의 이메일에는 해당 작업을 수행할 수 없습니다."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "이미 사용 중인 하위 도메인입니다. 다른 도메인을 선택하세요."
       ],
       "The amount due has changed. Please try again.": [
         "결제 예정 가격이 변경되었습니다. 다시 시도해 주세요."
@@ -5582,6 +5743,9 @@
       "Upload failed": [
         "업로드 실패"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "소문자, 숫자, 하이픈(-)을 사용하십시오."
+      ],
       "Username must begin with a letter or digit": [
         "사용자명은 문자로 시작해야 합니다"
       ],
@@ -5600,8 +5764,17 @@
       "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
         "${ MAIL_APP_NAME }에서 첨부 파일을 가져올 수 없습니다."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "무료 체험을 시작하지 못했습니다. 다시 시도해 주십시오."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "카드를 확인할 수 없습니다. 세부 정보를 확인하거나 다른 카드를 사용해 보십시오."
+      ],
       "We couldn’t send a verification code using this method.": [
         "해당 방법으로 인증 코드를 전송할 수 없습니다."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "파일을 암호화하는 중 문제가 발생했습니다."
       ],
       "We were not able to load some items": [
         "일부 항목을 불러올 수 없습니다"
@@ -6900,6 +7073,9 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "${ BRAND_NAME }의 비밀번호 관리자를 사용하면 암호가 생성, 저장 및 자동 완성되기 때문에 재설정할 필요가 없습니다."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS }일 무료"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME }은(는) 안전한 이벤트 동기화 및 암호화를 위해 ${ BRAND_NAME } 주소가 필요합니다. ${ claimAddressButton }."
       ],
@@ -6947,6 +7123,9 @@
       ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } ${ formattedTime }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining }일"
       ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount }개 대화가 다음으로 라벨됩니다:"
@@ -7080,8 +7259,14 @@
       "${ pureAttachmentsCount } file attached": [
         "파일 ${ pureAttachmentsCount }개 첨부됨"
       ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length }개의 간단한 질문에 답해 주세요. 답변은 향후 서비스 개발 방향을 결정하는 데 도움이 됩니다."
+      ],
       "${ receivedMessagesCount } email last month": [
         "지난달 이메일 ${ receivedMessagesCount }개"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정으로 새로운 로그인 시도가 ${ requestCount }건 있어 승인이 필요합니다."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal }개 중 ${ providerCalendars.length }개 캘린더"
@@ -7139,6 +7324,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다\n— 무제한 **hide-my-email 별칭** 및 데이터 유출 시 **다크 웹 알림**을 제공합니다."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다. 또한 무제한 hide-my-email 별칭 및 데이터 유출 시 다크 웹 알림을 제공합니다."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } 회원)"
@@ -7308,6 +7496,9 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "최대 ${ maxContact }개까지 연락처가 불러오기됩니다."
       ],
+      "Already in this folder": [
+        "폴더에 이미 존재함"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey 로고"
       ],
@@ -7389,6 +7580,9 @@
       "Are you sure you want to permanently delete this message?": [
         "이 메시지를 영구적으로 삭제하시겠습니까?"
       ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "관리자에게 플랜을 업그레이드하거나 ${ CALENDAR_APP_NAME }의 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
+      ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar.": [
         "관리자에게 플랜을 업그레이드하거나 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
       ],
@@ -7463,6 +7657,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "원하시는 것을 찾을 수 없으신가요? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "폴더를 자기자신 안으로 옮길 수 없습니다."
+      ],
+      "Can't move to another location": [
+        "다른 위치로 이동할 수 없습니다"
+      ],
+      "Can't write into folder": [
+        "폴더에 쓸 수 없습니다."
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "비밀번호를 잊어버리셨나요? 이 키로 암호화된 모든 연락처의 암호화된 데이터를 지우고 그 과정에서 경고를 해제하는 데 도움을 줄 수 있습니다."
@@ -7557,11 +7760,17 @@
       "Copied to clipboard": [
         "클립보드로 복사함"
       ],
+      "Copy one-time codes from recent emails in one click": [
+        "최근 이메일의 일회용 코드를 클릭 한 번으로 복사"
+      ],
       "Copy the link to clipboard": [
         "복사한 링크 붙이기"
       ],
       "Copy your referral link": [
         "나의 추천인 링크를 공유하세요"
+      ],
+      "Could not check folder permissions": [
+        "폴더 권한을 확인할 수 없습니다"
       ],
       "Couldn't save": [
         "저장하지 못했습니다"
@@ -7685,6 +7894,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "연락처 상세정보에 다시 서명 하시겠습니까?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "이 첨부파일을 그래도 저장하시겠습니까?"
       ],
       "Do you want to save this attachment anyway?": [
         "이 첨부 파일을 정말 저장하시겠습니까?"
@@ -7833,6 +8045,9 @@
       "Encrypt message": [
         "메시지 암호화"
       ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ DRIVE_SHORT_APP_NAME }에 ${ count }개의 파일을 암호화하여 저장하고 있습니다. 이메일 창을 닫아도 계속 진행됩니다."
+      ],
       "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
         "${ DRIVE_SHORT_APP_NAME }에 암호화하여 저장하는 중입니다. 이 이메일을 나가도 계속됩니다"
       ],
@@ -7944,6 +8159,9 @@
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "무료로 ${ ASSISTANT_TRIAL_TIME_DAYS }일 동안 사용해 보세요"
       ],
+      "Free until ${ trialEndLabel }": [
+        "${ trialEndLabel }까지 무료"
+      ],
       "From": [
         "보낸사람"
       ],
@@ -7961,6 +8179,9 @@
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "들어오는 청구서에 \"${ suggestedLabelName }\"와(과) 같은 색으로 구분된 라벨을 사용해 보세요. 청구서 처리가 완료되었다면, 라벨을 \"${ suggestedPaidLabelName }\"(으)로 바꿔보세요."
+      ],
+      "Gmail connected": [
+        "Gmail 연결됨"
       ],
       "Google Pay mark": [
         "Google Pay 표시"
@@ -7986,11 +8207,17 @@
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "${ LUMO_SHORT_APP_NAME }야! 나중에 자리를 비우게 될 것 같아서 자리 비움 자동 응답을 설정하고 싶어. 기간이 언제부터 언제까지인지, 뭐라고 보낼지 물어봐 줄래? 그리고 기능을 켜기 전에 메시지 내용부터 보여줘."
       ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "${ LUMO_SHORT_APP_NAME }, 지난 7일 동안 받은 이메일 중에서 실제로 답장이 필요한 메일이 뭔지 찾아줘. 각각 어떤 내용을 묻고 있는지 한 줄로 요약해 주고, 무시해도 되는 메일은 제외해 줘."
+      ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
         "${ LUMO_SHORT_APP_NAME }야! 메일함 관리에서 내가 어떻게 도와줄 수 있는지 알려줘. 어떤 일을 요청할 수 있고, 어떤 것은 도와줄 수 없어?"
       ],
       "Hide original message": [
         "처음 메시지 숨기기"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 별칭 및 다크웹 알림"
       ],
       "High Priority": [
         "중요도 높음"
@@ -8054,6 +8281,9 @@
       ],
       "Important note": [
         "중요 사항"
+      ],
+      "Importing in the background.": [
+        "백그라운드에서 가져오는 중입니다."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ toEmail }(에)서 ${ fromEmail }(으)로 데이터를 전달 중입니다."
@@ -8289,6 +8519,9 @@
       "More refine actions": [
         "더 다듬기"
       ],
+      "More storage for your import": [
+        "가져오기 저장공간 추가"
+      ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "대다수의 공용 WiFi 네트워크는 안전하지만 일부 네트워크는 보안이 취약하여 사이버 위협에 노출됩니다. VPN이 트래픽을 암호화하여 사용자를 보호합니다."
       ],
@@ -8303,6 +8536,9 @@
       ],
       "Move here": [
         "여기로 이동"
+      ],
+      "Move one-time code emails to Trash on copy": [
+        "일회용 인증 코드 이메일을 복사할 때 휴지통으로 이동합니다"
       ],
       "Move their past emails to Archive. You can still search them.": [
         "이전 메일을 보관함으로 이동합니다. 검색으로 언제든 다시 찾을 수 있습니다."
@@ -8358,6 +8594,9 @@
       "No folder selected": [
         "선택한 폴더가 없음"
       ],
+      "No folders here": [
+        "여기에 폴더가 없습니다"
+      ],
       "No group found": [
         "찾은 그룹 없음"
       ],
@@ -8378,6 +8617,9 @@
       ],
       "No more results found": [
         "결과를 찾을 수 없음"
+      ],
+      "No other folders here": [
+        "여기에 다른 폴더가 없습니다"
       ],
       "No payment is required at this time.": [
         "현재는 결제가 필요없습니다."
@@ -8432,6 +8674,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "신뢰할 수 있는 키 중 하나 이상이 소유자에 의해 \"유출되었음\"으로 표시되었습니다. 이 열쇠들을 \"신뢰하지 않는\" 것을 추천합니다."
+      ],
+      "Open a folder first": [
+        "먼저 폴더를 열어 주세요"
       ],
       "open draft": [
         "초안 열기"
@@ -8553,6 +8798,9 @@
       "Please try again using a different payment method, or contact your bank.": [
         "다른 결제 수단을 사용하거나, 은행에 연락하세요."
       ],
+      "Please update ${ MAIL_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "앱을 계속 사용하려면 ${ MAIL_APP_NAME }을(를) 업데이트하세요. ${ downloadUpdate }"
+      ],
       "Please use another browser or download the file.": [
         "파일을 다운로드 하거나 다른 브라우저를 사용하세요."
       ],
@@ -8570,6 +8818,12 @@
       ],
       "Preferences updated": [
         "설정 업데이트 완료"
+      ],
+      "Premium features from day one": [
+        "첫날부터 누리는 프리미엄 기능"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "${ shortcut }을(를) 눌러 클릭 한 번으로 ${ MAIL_APP_NAME }에 액세스하십시오."
       ],
       "Preview failed to be loaded": [
         "미리보기 불러오는 중 문제 발생"
@@ -8606,6 +8860,9 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "${ hideMyEmailAliasesLink }로 메일링 리스트나 스패머로 이메일이 유출되지 않도록 보호하세요."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "양자 내성 암호화를 활성화하여 미래의 양자 컴퓨터로부터 이메일을 보호하세요."
       ],
       "Public sharing of documents is not yet supported.": [
         "문서의 공개 공유가 아직 지원되지 않습니다."
@@ -8660,6 +8917,12 @@
       ],
       "Read your signature": [
         "서명 읽기"
+      ],
+      "Readdressed": [
+        "재작성됨"
+      ],
+      "Readdressed the draft": [
+        "초안을 다시 작성했어요"
       ],
       "Recipient: ": [
         "입금처: "
@@ -8727,6 +8990,12 @@
       "Revise the ${ draft }": [
         "${ draft } 수정하기"
       ],
+      "Rewrote and readdressed": [
+        "다시 쓰고 수신인을 변경했어요"
+      ],
+      "Rewrote and readdressed the draft": [
+        "초안을 다시 작성하고 수신인을 변경했어요"
+      ],
       "Rewrote the draft": [
         "초안 재작성"
       ],
@@ -8751,8 +9020,17 @@
       "Saved: ${ dateString }": [
         "저장됨: ${ dateString }"
       ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에 ${ name } 저장 중"
+      ],
       "Saving draft": [
         "임시 저장 중...\n"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "${ DRIVE_APP_NAME }에 저장 중…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "${ DRIVE_APP_NAME }에 저장 중… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "모바일 기기로 QR 코드를 스캔해보세요"
@@ -8796,11 +9074,20 @@
       "Seems like you are all caught up for now": [
         "아직까진 모두 확인한 것 같아요"
       ],
+      "Select a destination folder": [
+        "대상 폴더 선택"
+      ],
+      "Select a folder to move to.": [
+        "이동할 폴더 선택"
+      ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location }(에)서 모두 ${ elementsCount } 선택"
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "이 이메일 주소로 이메일을 보낼 때 기본적으로 사용할 이메일 형식을 선택하세요."
+      ],
+      "Select up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일 선택"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "불러올 캘린더를 선택하세요. 새 캘린더가 사용자 플랜의 가능한 한도 내에서 각각 생성됩니다."
@@ -8846,6 +9133,9 @@
       ],
       "Set auto-reply": [
         "자동 회신 설정"
+      ],
+      "Set my out of office": [
+        "부재중 설정하기"
       ],
       "Set signature": [
         "서명 설정"
@@ -9090,6 +9380,9 @@
       "This folder is empty": [
         "이 폴더는 비어 있어요"
       ],
+      "This folder is view only": [
+        "이 폴더는 보기 전용입니다"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "해당 Gmail 주소는 다른 ${ BRAND_NAME } 계정 (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI 등)과 연결되어 있습니다. 다른 주소와의 연결성을 향상시키기 위해 노력 중에 있지만, 아직까지는 회원님께서 수행해야 할 조치가 있습니다."
       ],
@@ -9184,7 +9477,7 @@
         "이 메시지는 내일 ${ value }에 만료됩니다"
       ],
       "This name can't be changed later.": [
-        "이 이름은 나중에 변경할 수 있습니다."
+        "이 이름은 나중에 변경할 수 없습니다."
       ],
       "This only needs to be done once.": [
         "이 작업은 한 번이면 됩니다."
@@ -9300,11 +9593,20 @@
       "Turn off auto-reply": [
         "자동 회신 비활성화"
       ],
+      "Turn off your away message": [
+        "자리 비움 메시지 끄기"
+      ],
+      "Turn on your away message": [
+        "부재중 메시지 켜기"
+      ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "이 브라우저에서 브라우저 저장소에 접근할 수 없습니다. 메시지 내용 검색을 사용하려면 권한이 필요합니다."
       ],
       "Unknown app": [
         "알 수 없는 앱"
+      ],
+      "Unlimited folders and labels": [
+        "무제한 폴더 및 라벨"
       ],
       "Unlock message": [
         "메시지 잠금 해제"
@@ -9326,6 +9628,9 @@
       ],
       "Unsupported file": [
         "지원되지 않는 파일"
+      ],
+      "Up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일"
       ],
       "Update filter": [
         "필터 업데이트"
@@ -9402,6 +9707,9 @@
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } 파일을 ${ DRIVE_SHORT_APP_NAME }에 업로드하고 있습니다"
       ],
+      "Uploading ${ progress }%": [
+        "${ progress }% 업로드 중"
+      ],
       "Uppercase and lowercase letters": [
         "대소문자"
       ],
@@ -9416,6 +9724,9 @@
       ],
       "Use keyboard shortcuts to manage your email faster.": [
         "이메일을 빠르게 관리하려면 키보드 단축키를 사용하세요."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "영문, 숫자, 하이픈(-)만 사용할 수 있습니다."
       ],
       "Users": [
         "사용자"
@@ -9500,6 +9811,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "${ strong } 에 새 인증 코드를 보내드려요."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Gmail에서 가져온 뉴스레터를 발신자별로 그룹화하여 메일링 리스트에 추가했습니다. 한곳에서 읽고, 보관하거나 구독을 취소하십시오."
       ],
       "Web URL": [
         "웹 URL"
@@ -9621,6 +9935,9 @@
       "You can use ${ VPN_APP_NAME } for free, today.": [
         "오늘 무료로 ${ VPN_APP_NAME }을 사용할 수 있습니다."
       ],
+      "You can't upload into this folder": [
+        "이 폴더에는 업로드할 수 없어요"
+      ],
       "You cannot reply from the invited address.": [
         "초대된 주소로 더 이상 회신할 수 없습니다."
       ],
@@ -9663,6 +9980,9 @@
       "You have an open invoice ${ payInvoiceLink }": [
         "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
       ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "${ dueDate }까지 미납된 청구서가 있습니다. ${ payInvoiceLink }"
+      ],
       "You have no conversations in this category": [
         "이 카테고리에는 대화가 없습니다"
       ],
@@ -9677,6 +9997,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "은행 웹사이트로 리다이렉트 됩니다."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "소유권을 확인하려면 이 도메인의 DNS 설정을 제어해야 합니다."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "${ categoryLabel } 카테고리의 대화 **${ checked }개**를 선택했습니다"
@@ -9717,6 +10040,9 @@
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "${ MAIL_APP_NAME } 활성화 전 까지 ${ count }개 도메인에서 이메일을 받지 않습니다. 언제든지. 설정 -> 도메인 이름에서 활성화 할 수 있습니다."
       ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "${ MAIL_APP_NAME }을(를) 활성화하기 전까지 ${ domainName }에서 이메일을 받을 수 없습니다. 설정 > 도메인 이름에서 언제든지 활성화할 수 있습니다."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "\"${ attachmentsFoundKeyword }\" 으로 작성하였지만, 추가된 첨부 파일이 없습니다. 이 메시지를 그대로 전송하시겠습니까?"
       ],
@@ -9750,11 +10076,20 @@
       "You've unsubscribed from ${ name }.": [
         "${ name }(으)로부터 구독 취소되었습니다."
       ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount }개의 메일링 리스트 구독을 취소했으며, 기존 이메일은 그대로 유지됩니다."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount }개의 메일링 리스트 구독을 취소했습니다."
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "고객님의 ${ BRAND_NAME } 계정이 정지되었습니다. 28일 뒤, 받은 편지함으로 이메일이 더 이상 전달되지 않으며, Drive 공유 링크가 잠기며, 더 이상 새로운 파일을 업로드 할 수 없습니다. 서비스를 계속 사용하려면, 기한이 지난 청구서를 결제해주세요."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 구독이 ${ PASS_SHORT_APP_NAME } 평생 플랜으로 대체됩니다. 구독의 잔여분이 사용자의 계정에 추가됩니다. ${ PASS_SHORT_APP_NAME } 평생 혜택은 갱신가격이 존재하지 않으며, ${ PASS_SHORT_APP_NAME }에 평생 접근할 수 있는 일회성 결제입니다."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "접근 권한이 곧 제한됩니다. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }의 혜택을 유지하려면 ${ subscribeLink }하거나 ${ downgradeLink }하세요."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "계정에 기한이 지난 청구서가 하나 이상 있습니다. 회원님의 계정 접근이 곧 제한됩니다. ${ payInvoiceLink }"
@@ -10083,6 +10418,9 @@
       "New message": [
         "새 메시지"
       ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "${ LUMO_SHORT_APP_NAME } 열기 / 입력창 포커스"
+      ],
       "Open command panel": [
         "제어판 열기"
       ],
@@ -10225,6 +10563,9 @@
       ],
       "Active filter:": [
         "활성 필터:"
+      ],
+      "Add a booking page to your email and let people pick a time that works.": [
+        "이메일에 예약 페이지를 추가하고 상대방이 편한 시간을 선택할 수 있게 하세요."
       ],
       "Add email address": [
         "이메일 주소 추가"
@@ -10423,6 +10764,12 @@
       ],
       "Confirm password": [
         "비밀번호 확인"
+      ],
+      "Connect and import": [
+        "연결 및 불러오기"
+      ],
+      "Connect only": [
+        "연결만 하기"
       ],
       "Contacts": [
         "연락처"
@@ -10898,6 +11245,9 @@
       "One-time codes": [
         "일회용 코드"
       ],
+      "Open ${ row.name }": [
+        "${ row.name } 열기"
+      ],
       "Operating system": [
         "운영체제"
       ],
@@ -10906,6 +11256,9 @@
       ],
       "Optional": [
         "선택 사항"
+      ],
+      "Optional add-ons": [
+        "선택 애드온"
       ],
       "or": [
         "또는"
@@ -11018,6 +11371,9 @@
       "Remove Zoom video conference": [
         "Zoom 화상 회의 삭제"
       ],
+      "Return on": [
+        "반환일"
+      ],
       "Reveal password": [
         "비밀번호 표시"
       ],
@@ -11026,6 +11382,9 @@
       ],
       "Row": [
         "행"
+      ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
       ],
       "Search": [
         "검색"
@@ -11170,6 +11529,9 @@
       ],
       "Undisclosed Recipients": [
         "받는 사람 비공개"
+      ],
+      "Unlocks free trial": [
+        "무료 체험 잠금 해제"
       ],
       "Unsafe or problematic": [
         "안전하지 않거나 문제의 여지가 있습니다"
@@ -11706,6 +12068,121 @@
         "${ reason } 활성화"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } 경고"
+      ],
+      "Attachment names": [
+        "첨부 파일 이름"
+      ],
+      "Be careful": [
+        "주의해 주세요"
+      ],
+      "Be careful with this email": [
+        "이 이메일은 주의해서 확인해 주세요"
+      ],
+      "Busy": [
+        "바쁨"
+      ],
+      "Busy right now": [
+        "지금은 바빠요"
+      ],
+      "Checking this email": [
+        "이 이메일 확인 중"
+      ],
+      "Checks": [
+        "검사"
+      ],
+      "Couldn't check": [
+        "확인할 수 없어요"
+      ],
+      "Couldn't check this email": [
+        "이 이메일을 확인할 수 없어요"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "결과가 정확하지 않을 수 있어요. 검색 결과가 없더라도 이메일이 여전히 안전하지 않을 수 있어요."
+      ],
+      "Likely phishing": [
+        "피싱 가능성 높음"
+      ],
+      "Likely scam": [
+        "사기 의심"
+      ],
+      "No clear signs": [
+        "뚜렷한 징후 없음"
+      ],
+      "No clear signs of a scam": [
+        "사기 징후가 감지되지 않아요"
+      ],
+      "Not sure": [
+        "확실하지 않음"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "이 이메일이 확실하지 않나요? ${ LUMO_SHORT_APP_NAME }에게 확인을 맡겨보세요."
+      ],
+      "Not sure about this one": [
+        "이 건은 확실하지 않아요"
+      ],
+      "Requests for money, passwords or quick action": [
+        "금전, 비밀번호 또는 빠른 조치를 요구하는 내용"
+      ],
+      "Sent encrypted.": [
+        "암호화되어 전송됨."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "문제가 발생했어요. 잠시 후 다시 시도해 주세요."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "이 검사는 잘못될 수 있어요. 이메일이 안전하다는 증거로 절대 믿지 마세요."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "이 이메일에는 AI 도구를 겨냥한 숨겨진 지침이 들어 있어요. 흔한 피싱 수법이에요."
+      ],
+      "This looks like a scam": [
+        "피싱 의심이 있어요"
+      ],
+      "This looks like phishing": [
+        "피싱으로 의심돼요"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "보통 몇 초 정도 걸려요. 이 창을 닫으면 검사가 중단돼요."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "현재 검사가 너무 많거나 한도에 도달했어요. 나중에 다시 시도해 주세요."
+      ],
+      "Where the links go": [
+        "링크가 이동하는 곳"
+      ],
+      "Who sent it": [
+        "보낸 사람"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2배 기본 사용량"
+      ],
+      "Everything in Free, and:": [
+        "Free에서의 모든 기능 포함:"
+      ],
+      "Extended image generation": [
+        "확장된 이미지 생성"
+      ],
+      "Limited image generation": [
+        "제한된 이미지 생성"
+      ],
+      "Limited messages and chat history": [
+        "제한된 메시지 및 채팅 기록"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "제한된 스킬, 프로젝트 및 예약 작업"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "더 많은 스킬, 프로젝트 및 예약 작업"
+      ]
+    },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "${ itemsToImportCount }개의 폴더에서 모든 메시지를 불러오며 해당 메시지에 다음 이름으로 라벨이 지정됩니다:"
@@ -11914,6 +12391,9 @@
       ],
       "How to import emails from Yahoo": [
         "Yahoo에서 이메일을 가져오는 방법"
+      ],
+      "Re-sign contact": [
+        "연락처 다시 서명"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12103,6 +12583,9 @@
       ],
       "${ n } custom email domain": [
         "사용자 지정 이메일 도메인 ${ n }개"
+      ],
+      "${ n } device": [
+        "${ n }개 기기"
       ],
       "${ n } email address": [
         "이메일 주소 ${ n }개"
@@ -12925,8 +13408,14 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\"이(가) 성공적으로 생성되었습니다"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" 항목이 이동되었습니다"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } 생성됨"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems }개 항목 이동"
       ],
       "${ reason } has been disabled": [
         "${ reason }이(가) 비활성화 되었습니다."
@@ -12951,6 +13440,15 @@
       ],
       "Meeting ID copied to clipboard": [
         "미팅 ID를 클립보드에 복사했습니다"
+      ],
+      "Move ${ n } file": [
+        "파일 ${ n }개 이동"
+      ],
+      "Move ${ n } folder": [
+        "폴더 ${ n }개 이동"
+      ],
+      "Move ${ n } item": [
+        "항목 ${ n }개 이동"
       ],
       "Passcode copied to clipboard": [
         "비밀번호를 클립보드에 복사했습니다"
@@ -13171,6 +13669,9 @@
       "A friend, family member or colleague": [
         "친구, 가족 구성원 및 동료"
       ],
+      "A review or article": [
+        "리뷰 또는 기사"
+      ],
       "A search engine or app store": [
         "검색 엔진 또는 앱 스토어"
       ],
@@ -13213,6 +13714,9 @@
       "Choose one": [
         "하나 선택"
       ],
+      "Choose up to three": [
+        "최대 3개 선택"
+      ],
       "Clear out deleted and spam emails after 30 days.": [
         "삭제되거나 스팸함에 보관된 이메일을 30일 후 삭제합니다."
       ],
@@ -13249,6 +13753,9 @@
       "How did you hear about ${ BRAND_NAME }?": [
         "${ BRAND_NAME }에 대해 들어보신 적 있나요?"
       ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }을(를) 어떻게 사용할 계획이신가요?"
+      ],
       "I don't want to use Big Tech anymore": [
         "더 이상 빅 테크 기업의 서비스를 이용하고 싶지 않아요."
       ],
@@ -13269,6 +13776,9 @@
       ],
       "iOS": [
         "iOS"
+      ],
+      "Just exploring for now": [
+        "나중에 둘러보기"
       ],
       "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
         "현재 이메일을 유지하고 추가적인 프라이버시 보호를 위해 ${ BRAND_NAME }를 사용해요."
@@ -13318,6 +13828,12 @@
       "Start using the shorter, catchier version of your email address.": [
         "더 짧고 매력있는 이메일 주소를 사용하세요."
       ],
+      "Switch from my current email to here over time": [
+        "현재 이메일에서 점진적으로 전환하기"
+      ],
+      "Tell us in a few words": [
+        "간단히 알려주세요"
+      ],
       "This is my first email": [
         "제 첫 이메일입니다"
       ],
@@ -13326,6 +13842,9 @@
       ],
       "Use it for private or sensitive mail": [
         "비공개 및 민감한 메일에 사용"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "로그인 및 계정에 주로 사용"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }에 오신 것을 환영해요"
@@ -13614,9 +14133,23 @@
         "${ upsellPlanTitle } 플랜"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "다운그레이드 확인"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n }개 사용자 계정"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "사용자 당 ${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }개 사용 권한 제한"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "사용자 당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
         "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
@@ -13636,8 +14169,17 @@
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 없음"
       ],
+      "No policy management": [
+        "정책 관리 없음"
+      ],
       "Team policies": [
         "팀 정책"
+      ],
+      "Unlimited seats": [
+        "무제한 사용 권한"
+      ],
+      "Unlimited vaults": [
+        "무제한 금고"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13752,6 +14294,9 @@
       ],
       "Edit billing address": [
         "청구 주소 수정"
+      ],
+      "Expiry": [
+        "만료"
       ],
       "Got it": [
         "확인"
@@ -14077,6 +14622,9 @@
       "Enter a name": [
         "이름 입력"
       ],
+      "Enter a new folder name": [
+        "새 폴더 이름을 입력하세요"
+      ],
       "Filter folders": [
         "폴더 필터"
       ],
@@ -14121,6 +14669,9 @@
       ],
       "Name or email address": [
         "이름 또는 이메일 주소"
+      ],
+      "New folder": [
+        "새 폴더"
       ],
       "Optional feedback": [
         "선택 피드백"
@@ -14231,6 +14782,9 @@
         "텍스트 및 키워드 입력"
       ],
       "Your organization name": [
+        "조직 이름"
+      ],
+      "your-organization": [
         "조직 이름"
       ],
       "yourdomain.com": [
@@ -14550,14 +15104,29 @@
       ]
     },
     "Search filter": {
+      "${ count } filter": [
+        "${ count }개 필터"
+      ],
+      "Category": [
+        "카테고리"
+      ],
       "Category:": [
         "카테고리:"
+      ],
+      "Custom range": [
+        "사용자 지정 범위"
+      ],
+      "Custom range…": [
+        "사용자 지정 범위…"
       ],
       "Date": [
         "날짜"
       ],
       "Date:": [
         "날짜:"
+      ],
+      "Has attachment": [
+        "첨부 파일 포함"
       ],
       "Has attachments": [
         "첨부 파일 포함"
@@ -14568,8 +15137,14 @@
       "Label:": [
         "라벨:"
       ],
+      "Remove ${ label }": [
+        "${ label } 제거"
+      ],
       "Starred": [
         "별표 표시됨"
+      ],
+      "Unread": [
+        "읽지 않음"
       ]
     },
     "Section": {
@@ -15187,11 +15762,17 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "구독에 포함된 내용을 확인하고 혜택을 누려보세요."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "${ driveLogo }을(를) 클릭하여 이메일 첨부 파일을 암호화된 상태로 ${ DRIVE_SHORT_APP_NAME }에 저장하십시오."
+      ],
       "Discover your subscription benefits": [
         "구독 혜택을 알아보세요"
       ],
       "Email tracking protection": [
         "이메일 트래킹 보호"
+      ],
+      "Keep your inbox this tidy": [
+        "받은편지함을 이와 같이 깔끔하게 유지하십시오."
       ],
       "New: save attachments to ${ DRIVE_APP_NAME }": [
         "신규: 첨부 파일을 ${ DRIVE_APP_NAME }에 저장하기"
@@ -15392,6 +15973,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play용: 사용자의 Play Store 계정에 로그인하고 ${ subscriptions }을 누르세요."
+      ],
       "Got it": [
         "확인하였습니다."
       ],
@@ -15412,6 +15996,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "iOS 앱에서 플랜을 구매하여 사용하고 있습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면, Apple App Store에서 변경이 필요합니다."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "플랜이 Android 및 iOS 앱을 통해 구매되었습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면 구매한 스토어에서 변경이 필요합니다."
       ]
     },
     "subscription downgrading info": {
@@ -15825,6 +16412,9 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "${ LUMO_SHORT_APP_NAME } AI 어시스턴트 활성화 됨"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount }개 파일이 ${ DRIVE_APP_NAME }에 안전하게 저장되었습니다."
+      ],
       "Address copied to clipboard": [
         "주소가 클립보드에 복사되었습니다"
       ],
@@ -16052,6 +16642,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "구독을 성공적으로 취소하셨습니다."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }”이(가) ${ DRIVE_APP_NAME }에 안전하게 저장되었습니다."
       ]
     },
     "Success notification": {
@@ -16261,6 +16854,9 @@
       "${ feature } is now active": [
         "${ feature }이(가) 이제 활성 상태입니다"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } 안전 검사"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
       ],
@@ -16372,6 +16968,9 @@
       "Block sender": [
         "발신자 차단"
       ],
+      "Bookmark your shortcut to privacy": [
+        "개인정보 보호를 위한 바로가기 북마크 추가"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "당신의 Gmail을 ${ MAIL_APP_NAME }로 가져오세요."
       ],
@@ -16465,6 +17064,9 @@
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME }로 더 나은 이메일 작성하기"
       ],
+      "Create a new folder": [
+        "새 폴더 만들기"
+      ],
       "Create contact": [
         "연락처 추가"
       ],
@@ -16476,6 +17078,9 @@
       ],
       "Create new group": [
         "새 그룹 만들기"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 하위 도메인 만들기"
       ],
       "Currency": [
         "통화"
@@ -16615,6 +17220,9 @@
       "Enable message content search": [
         "메시지 컨텐츠 검색 활성화"
       ],
+      "Encryption built for tomorrow": [
+        "미래를 대비하는 암호화"
+      ],
       "Enhance security with 2FA": [
         "2단계 인증으로 보안 강화시키기"
       ],
@@ -16744,6 +17352,9 @@
       "Insert contacts": [
         "연락처 입력"
       ],
+      "Insert image": [
+        "이미지 삽입"
+      ],
       "Invalid verification code": [
         "잘못된 검증 코드"
       ],
@@ -16845,6 +17456,9 @@
       ],
       "More selections": [
         "더 보기"
+      ],
+      "Move ${ count } item": [
+        "항목 ${ count }개 이동"
       ],
       "Move all conversations": [
         "모든 대화 이동"
@@ -17074,6 +17688,9 @@
       "Same inbox, shorter email address": [
         "같은 받은 편지함, 더 짧은 이메일 주소."
       ],
+      "Save to folder": [
+        "폴더에 저장"
+      ],
       "Schedule now, send later": [
         "지금 발송 예약하여 나중에 발송하기"
       ],
@@ -17149,6 +17766,9 @@
       "Set up email forwarding": [
         "이메일 가져오기 설정"
       ],
+      "Set up your email domain": [
+        "이메일 도메인 설정"
+      ],
       "Set up your family account": [
         "가족 계정 설정하기"
       ],
@@ -17206,6 +17826,9 @@
       "Start import process": [
         "불러오기 과정 시작"
       ],
+      "Start your free trial": [
+        "무료 체험 시작"
+      ],
       "Subject missing": [
         "제목을 찾을 수 없습니다."
       ],
@@ -17232,6 +17855,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "이 스프레드시트를 미리보려면, ${ SHEETS_APP_NAME }에서 열거나 다운로드하세요."
+      ],
+      "Today": [
+        "오늘"
       ],
       "Trash all messages?": [
         "모든 메시지를 휴지통으로 이동하시겠어요?"
@@ -17338,6 +17964,9 @@
       "When is it most important to use a VPN?": [
         "VPN을 사용해야 하는 가장 중요한 순간은 언제인가요?"
       ],
+      "With free trial": [
+        "무료 체험 이용 시"
+      ],
       "You are all set": [
         "모든 준비가 완료되었어요"
       ],
@@ -17347,8 +17976,14 @@
       "You open these sometimes": [
         "가끔 열어요"
       ],
+      "You read these often": [
+        "자주 읽는 항목입니다."
+      ],
       "You're in control": [
         "내가 직접 관리"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "${ mailPlusName } 무료 체험이 시작되었습니다!"
       ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "사용자의 ${ planName } 무료 체험이 ${ textDate }에 종료됩니다."
@@ -17482,6 +18117,9 @@
       "Not all information listed here was exposed for all users.": [
         "여기에 나열된 모든 정보가 모든 사용자에게 공개된 것은 아닙니다."
       ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에서 열기"
+      ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "사용자에게 서명하거나 암호화 할 때 사용할 PGP 체계를 선택해주세요. PGP/Inline은 일반 텍스트 메시지를 강제합니다"
       ],
@@ -17614,6 +18252,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "해당 사용자는 다음 번에 로그인할 때 관리자 권한을 곧바로 얻습니다."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "관리자 규칙을 사용하려면 지원하는 플랜으로 업그레이드하세요."
       ],
@@ -17652,8 +18293,44 @@
       ]
     },
     "Visionary upsell": {
+      "${ storage } shared": [
+        "${ storage } 공유됨"
+      ],
+      "10 years": [
+        "10년"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "${ VPN_APP_NAME } 서버의 고성능·고용량 등급으로, 서버당 공유 인원이 훨씬 적고 ${ BRAND_NAME } 소유 IP 주소를 사용합니다. 지원되는 곳에서는 빠른 연결이 자동 선택합니다."
+      ],
+      "Calendars": [
+        "캘린더"
+      ],
+      "Email addresses": [
+        "이메일 주소"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "2014년에 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }을 가능하게 해준 크라우드펀딩 후원자들의 이름을 따서 지어진 특별 플랜. 모든 유료 ${ BRAND_NAME } 서비스를 하나의 플랜인 Visionary에서 누려보세요."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "추가 금액 없이 신규 ${ BRAND_NAME } 서비스 경험"
+      ],
       "Password vaults": [
         "비밀번호 금고"
+      ],
+      "Previous versions": [
+        "기존 버전"
+      ],
+      "Subscribers only": [
+        "구독자 특전"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "최대 ${ limit }"
+      ],
+      "VPN devices at once": [
+        "한 번에 연결 가능한 VPN 기기"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -17796,6 +18473,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "연락처 상세 정보 서명 인증 실패."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "이 첨부 파일의 서명 확인에 실패했습니다. 여전히 ${ DRIVE_APP_NAME }에 저장할 수 있지만 변조되었을 수 있습니다."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "이 동작은 되돌릴 수 없습니다. 계속하기 위해 필드에 단어 ${ boldDanger } 을(를) 입력하세요."

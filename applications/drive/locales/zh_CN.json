@@ -861,6 +861,9 @@
       "Remove": [
         "移除"
       ],
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
+      ],
       "Remove access": [
         "移除访问权"
       ],
@@ -959,6 +962,9 @@
       ],
       "Save changes": [
         "保存更改"
+      ],
+      "Save here": [
+        "保存到此处"
       ],
       "Save photo to your gallery": [
         "将照片保存到您的相册"
@@ -1220,6 +1226,9 @@
       ],
       "Upgrade now": [
         "立即升级账户"
+      ],
+      "Upload": [
+        "已上传"
       ],
       "Upload and share files": [
         "上传并分享文件"
@@ -1864,11 +1873,11 @@
       "Limited favorites": [
         "收藏数量有限"
       ],
+      "More daily chats": [
+        "每日更多聊天次数"
+      ],
       "Strict no-logs policy": [
         "严格的无日志政策"
-      ],
-      "Unlimited daily chats": [
-        "无限聊天次数"
       ],
       "Unlimited favorites for quick access": [
         "无限收藏，快速访问"
@@ -1898,6 +1907,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "高速聊天和高级 AI 功能"
+      ],
+      "Privacy-first AI assistant": [
+        "以隐私为先的 AI 助手"
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要会话。"
@@ -3175,6 +3187,14 @@
         "下载 Windows 版"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 个文件夹"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 个项目"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "在 ${ DRIVE_SHORT_APP_NAME } 中打开"
@@ -3575,6 +3595,9 @@
       "Failed to load the STL preview": [
         "加载 STL 预览失败"
       ],
+      "Failed to open folder": [
+        "无法打开文件夹"
+      ],
       "Failed to open to contact": [
         "无法打开联系人"
       ],
@@ -3651,7 +3674,7 @@
         "公钥文件无效"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Invalid VAT number": [
         "无效增值税号"
@@ -5156,6 +5179,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
+      ],
       "(${ memberCount } member)": [
         "（${ memberCount } 位成员）"
       ],
@@ -5438,6 +5464,9 @@
       "Copy your referral link": [
         "复制您的推荐链接"
       ],
+      "Could not check folder permissions": [
+        "无法检查文件夹权限"
+      ],
       "Could not scan file for malware": [
         "无法扫描文件是否存在恶意软件"
       ],
@@ -5695,6 +5724,9 @@
       ],
       "here": [
         "此处"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 别名和暗网警报"
       ],
       "High Priority": [
         "首要优先顺序"
@@ -5987,11 +6019,17 @@
       "No email address": [
         "无邮箱地址"
       ],
+      "No folders here": [
+        "此处没有文件夹"
+      ],
       "No group found": [
         "未找到群组"
       ],
       "No issue found": [
         "未发现问题"
+      ],
+      "No other folders here": [
+        "此处没有其他文件夹"
       ],
       "No payment is required at this time.": [
         "目前不需要支付。"
@@ -6055,6 +6093,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "您信任的某些密钥已被其所有者标为「已泄露」，建议您不再信任这些密钥。"
+      ],
+      "Open a folder first": [
+        "请先打开文件夹"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "打开指南并查看推荐操作和实用链接。"
@@ -6509,6 +6550,9 @@
       "This folder is empty": [
         "此文件夹为空"
       ],
+      "This folder is view only": [
+        "此文件夹仅可查看"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "这是用户将看到的组织名称或昵称，您可以随时更改。"
       ],
@@ -6724,6 +6768,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "版本号已成功复制"
+      ],
+      "View only": [
+        "仅查看"
       ],
       "View request": [
         "查看请求"
@@ -7642,6 +7689,9 @@
       "My Albums": [
         "我的相册"
       ],
+      "My files": [
+        "我的文件"
+      ],
       "Name": [
         "名称"
       ],
@@ -7669,6 +7719,9 @@
       "Notification": [
         "通知"
       ],
+      "Open ${ row.name }": [
+        "打开 ${ row.name }"
+      ],
       "Operating system": [
         "操作系统"
       ],
@@ -7677,6 +7730,9 @@
       ],
       "Optional": [
         "非必填"
+      ],
+      "Optional add-ons": [
+        "可选附加组件"
       ],
       "Other": [
         "其他"
@@ -7746,6 +7802,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "可滚动内容"
       ],
       "Searchable": [
         "可搜索"
@@ -8338,6 +8397,9 @@
     "meet_2025: Info": {
       "${ seats } seat included": [
         "包含 ${ seats } 个席位"
+      ],
+      "End-to-end encrypted video calls": [
+        "端到端加密的视频通话"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "试用期间，最多可拥有 ${ TRIAL_MAX_MEET_SEATS } 个 ${ MEET_SHORT_APP_NAME } 席位"
@@ -10177,6 +10239,9 @@
       "Bank transfer": [
         "银行转款"
       ],
+      "Bitcoin": [
+        "Bitcoin"
+      ],
       "Credit/debit card": [
         "信用卡/借记卡"
       ],
@@ -10185,6 +10250,9 @@
       ],
       "New credit/debit card": [
         "添加信用卡/借记卡"
+      ],
+      "PayPal": [
+        "PayPal"
       ]
     },
     "Payment.Sepa.Action": {
@@ -10228,6 +10296,9 @@
       ],
       "Edit billing address": [
         "编辑账单地址"
+      ],
+      "Expiry": [
+        "过期时间"
       ],
       "Got it": [
         "了解"
@@ -10591,6 +10662,9 @@
       ],
       "Name or email address": [
         "用户名或邮箱地址"
+      ],
+      "New folder": [
+        "新建文件夹"
       ],
       "New name": [
         "新名称"
@@ -12790,6 +12864,9 @@
       ],
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "稍后保存在 ${ DRIVE_APP_NAME }"
+      ],
+      "Save to folder": [
+        "保存到文件夹"
       ],
       "Search": [
         "搜索"

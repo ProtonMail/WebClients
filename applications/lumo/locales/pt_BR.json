@@ -317,9 +317,6 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Abrir configurações do ${ CALENDAR_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Abrir ${ row.name }"
-      ],
       "Open conversation": [
         "Abrir conversa"
       ],
@@ -2073,11 +2070,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Mais bate-papos diários"
+      ],
       "Strict no-logs policy": [
         "Política rigorosa de inexistência de registros"
-      ],
-      "Unlimited daily chats": [
-        "Bate-papos diários ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -5250,6 +5247,9 @@
       "Cancel": [
         "Cancelar"
       ],
+      "Close": [
+        "Fechar"
+      ],
       "Close sidebar": [
         "Fechar barra lateral"
       ],
@@ -6439,9 +6439,6 @@
       "Moving ${ current } of ${ total } chat to ${ projectName }…": [
         "Movendo ${ current } de ${ total } bate-papo para ${ projectName }…",
         "Movendo ${ current } de ${ total } bate-papos para ${ projectName }…"
-      ],
-      "Moving chat to ${ projectName }: downloading its messages and files. This can take a while on a slow connection.": [
-        "Movendo conversa para ${ projectName }: baixando as mensagens e os arquivos. Isso pode demorar em uma conexão lenta."
       ],
       "Moving chat to ${ projectName }: finishing up…": [
         "Movendo conversa para ${ projectName }: finalizando…"
@@ -12002,6 +11999,9 @@
       "Number of dedicated VPN servers in the organization": [
         "Número de servidores VPN dedicados na organização."
       ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
       "or discover other features:": [
         "ou descubra outros recursos:"
       ],
@@ -12588,6 +12588,9 @@
       "Notification": [
         "Notificação"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operacional"
       ],
@@ -12596,6 +12599,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionais"
       ],
       "Other amount": [
         "Outra quantia"
@@ -13316,6 +13322,9 @@
         "Acesso à API, com ${ credits } crédito por mês por usuário",
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
+      "API access, with included monthly credits": [
+        "Acesso à API com créditos mensais incluídos"
+      ],
       "Everything in Basic, and:": [
         "Tudo do plano Basic e:"
       ],
@@ -13342,6 +13351,9 @@
       ],
       "Limited Skills, Projects, and scheduled tasks": [
         "Habilidades, projetos e tarefas agendadas limitadas"
+      ],
+      "Maximum context window": [
+        "Janela de contexto máximo"
       ],
       "Maximum image generation": [
         "Geração de imagens máxima"
@@ -13394,7 +13406,7 @@
         "Para equipes e organizações"
       ],
       "The best of ${ LUMO_SHORT_APP_NAME }, at no extra cost": [
-        "O melhor do${ LUMO_SHORT_APP_NAME }, sem custo adicional"
+        "O melhor do ${ LUMO_SHORT_APP_NAME }, sem custo adicional"
       ]
     },
     "lumo_2026: Title": {

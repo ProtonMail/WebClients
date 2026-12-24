@@ -350,6 +350,9 @@
       "Dismiss": [
         "却下"
       ],
+      "Dismiss notification": [
+        "通知を消去"
+      ],
       "Display navigation bar": [
         "ナビゲーションバーを表示する"
       ],
@@ -568,6 +571,9 @@
       ],
       "Loading Zoom configuration": [
         "Zoomの設定を読み込んでいます"
+      ],
+      "Log in now": [
+        "今すぐログイン"
       ],
       "Make this participant optional": [
         "この参加者の参加を任意にする"
@@ -1832,9 +1838,6 @@
       ],
       "Strict no-logs policy": [
         "厳格なノーログポリシー"
-      ],
-      "Unlimited daily chats": [
-        "無制限の毎日のチャット"
       ],
       "Unlimited favorites for quick access": [
         "無制限のクイックアクセスのお気に入り"
@@ -4529,6 +4532,9 @@
     "Form": {
       "Confirm your booking": [
         "予約を確認"
+      ],
+      "Log in to confirm": [
+        "ログインして確認"
       ]
     },
     "Google Meet": {
@@ -5895,6 +5901,9 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "手動で削除しない限り、回復に関する情報はこのデバイス上に保存され続けます。"
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "${ remaining }秒後にログイン画面へリダイレクトします"
+      ],
       "Referral link copied to your clipboard": [
         "招待リンクをクリップボードにコピーしました"
       ],
@@ -6051,6 +6060,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "この予約は${ CALENDAR_APP_NAME }経由で作成されました、これは${ BRAND_NAME }が提供するプライバシーを重視した製品群の一部です。"
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "このメールアドレスは現在ログインしているアカウントに紐付けられていません。${ switchAccountButton }を押して切り替えてください。"
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "この予定は主催者が内容を変更しています。この予定に対してのみ回答を変更してよろしいですか?"
       ],
@@ -6113,6 +6125,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "パスワードを忘れないよう、定期的に入力をお願いしております。入力の頻度は徐々に少なくなります。"
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "他の人が別の人になりすましていないかを確認するために、このアドレスを保有しているアカウントにログインしてください。"
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "連絡先に再署名するには、すべての連絡先をあなたのアカウントで利用可能な暗号鍵のリストに照らして確認する必要があります。 一致するものが見つからない場合、連絡先はプライマリ暗号鍵で再署名されます。"

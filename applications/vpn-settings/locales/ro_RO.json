@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Adăugare adresă sau domeniu în"
       ],
+      "Add admin role": [
+        "Adăugare rol de administrator"
+      ],
       "Add and verify": [
         "Adăugare și verificare"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Aplicare"
+      ],
+      "Apply code": [
+        "Aplicare cod"
       ],
       "Approve": [
         "Aprobare"
@@ -496,8 +502,17 @@
       "Change": [
         "Schimbare"
       ],
+      "Change billing address": [
+        "Modificare adresă de facturare"
+      ],
+      "Change billing period": [
+        "Modificare perioadă de facturare"
+      ],
       "Change configuration": [
         "Modificare configurație"
+      ],
+      "Change currency": [
+        "Modificare monedă"
       ],
       "Change email": [
         "Modificare e-mail"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Modificare parolă"
+      ],
+      "Change payment method": [
+        "Modificare metodă de plată"
       ],
       "Change plan": [
         "Modificare abonament"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Buton eliminare"
+      ],
+      "Remove code": [
+        "Eliminare cod"
       ],
       "Remove domain": [
         "Ștergere domeniu"
@@ -2781,11 +2802,11 @@
       "Limited favorites": [
         "Favorite limitate"
       ],
+      "More daily chats": [
+        "Mai multe conversații zilnice"
+      ],
       "Strict no-logs policy": [
         "Politică strictă fără înregistrări"
-      ],
-      "Unlimited daily chats": [
-        "Conversații zilnice nelimitate"
       ],
       "Unlimited favorites for quick access": [
         "Favorite nelimitate pentru o accesare rapidă"
@@ -2815,6 +2836,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Conversații rapide și funcții avansate de inteligență artificială."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent de IA orientat spre confidențialitate"
       ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
@@ -5596,6 +5620,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Modificările rolurilor nu au fost salvate deoarece rolurile utilizatorului nu au putut fi încărcate."
       ],
+      "Role name already taken": [
+        "Numele rolului este deja utilizat."
+      ],
       "Select a user from your organization.": [
         "Selectați un utilizator din organizație."
       ],
@@ -5731,6 +5758,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Acest fișier de recuperare nu se potrivește cu datele actuale de recuperare ale contului. Poate fi învechit sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
       ],
+      "This role no longer exists": [
+        "Acest rol nu mai există."
+      ],
       "This service account no longer exists.": [
         "Acest cont de serviciu nu mai există."
       ],
@@ -5781,6 +5811,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Folosiți litere mici, cifre și cratime."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Folosiți doar litere, cifre și spații simple între cuvinte."
       ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
@@ -6809,6 +6842,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Adăugați roluri delegate unui grup pentru a acorda membrilor săi doar permisiunile specifice de care au nevoie, păstrând puterea de administrator complet separată și mediul securizat."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Rolurile de grup existente rămân active până la eliminarea lor. Treceți la un abonament superior pentru a atribui roluri noi grupurilor."
+      ],
       "General": [
         "Generale"
       ],
@@ -7653,6 +7689,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — **aliasuri de tip „hide-my-email”** nelimitate și **alerte de pe internetul ascuns** în cazul în care datele vă sunt vreodată divulgate."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — cu aliasuri de tip „hide-my-email” nelimitate și alerte de pe dark web în cazul în care datele vă sunt vreodată divulgate."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Trebuie ${ vpnPlus } pentru conexiunea la nivel de țară."
@@ -8554,6 +8593,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Introduceți parola organizației pentru a restaura privilegiile administratorului. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Introduceți numele și descrierea rolului."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Introduceți codul de verificare care a fost trimis la ${ destinationText }."
       ],
@@ -8707,6 +8749,9 @@
       "here": [
         "aici"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Aliasuri hide-my-email și alerte de pe dark web"
+      ],
       "High Priority": [
         "Prioritate înaltă"
       ],
@@ -8775,6 +8820,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Dacă v-ați resetat recent parola, puteți folosi ${ recoveryMethodLink } pentru a vă debloca datele. Dacă acest lucru se datorează unei resetări a parolei vechi, puteți opri afișarea din nou a mesajului."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Dacă ați efectuat deja o plată, anulați-o și așteptați aici până când aceasta este confirmată."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Dacă aveți contul gestionat de o organizație, contactați administratorul pentru a vă reseta parola."
@@ -9764,6 +9812,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Asta ar putea dura ceva timp. Nu închideți această pagină și nu vă deconectați de la internet."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Aceasta generează o nouă adresă Bitcoin și o nouă sumă. Trimiteți Bitcoin doar către adresa nouă."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Această metodă de recuperare a datelor necesită o opțiune de resetare a parolei (e-mail sau SMS)."
       ],
@@ -10186,6 +10237,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Trebuie să autentificăm plata cu banca dvs."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Verificăm dacă ați efectuat plata în Bitcoin doar atunci când Bitcoin este selectat. Dacă reveniți ulterior la Bitcoin, adresa rămâne aceeași."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Se recomandă adăugarea de servere în locuri diferite (unul pe oraș) pentru a maximiza redundanța."
@@ -11626,6 +11680,9 @@
       "Optional": [
         "Opțional"
       ],
+      "Optional add-ons": [
+        "Module opționale"
+      ],
       "Organization name": [
         "Nume organizație"
       ],
@@ -11763,6 +11820,12 @@
       ],
       "Reward": [
         "Recompensă"
+      ],
+      "Role description": [
+        "Descriere rol"
+      ],
+      "Role name": [
+        "Nume rol"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -12725,6 +12788,9 @@
         "Licențe incluse: ${ seats }",
         "Licențe incluse: ${ seats }",
         "Licențe incluse: ${ seats }"
+      ],
+      "End-to-end encrypted video calls": [
+        "Apeluri video criptate bilateral"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puteți avea până la ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } licențe în perioada de evaluare."
@@ -18998,6 +19064,9 @@
       "Role deleted": [
         "Rol șters."
       ],
+      "Role updated": [
+        "Rolul s-a actualizat."
+      ],
       "Service account deleted": [
         "Cont de serviciu șters."
       ],
@@ -19525,6 +19594,9 @@
       "Application access": [
         "Acces aplicație"
       ],
+      "Apply code?": [
+        "Aplicați codul?"
+      ],
       "Apply gift code": [
         "Aplicare cod cadou"
       ],
@@ -19600,6 +19672,15 @@
       "Catch-all address": [
         "Adresă de agregare"
       ],
+      "Change billing address?": [
+        "Modificați adresa de facturare?"
+      ],
+      "Change billing period?": [
+        "Modificați perioada de facturare?"
+      ],
+      "Change currency?": [
+        "Modificare monedă"
+      ],
       "Change login password": [
         "Modificare parolă conectare"
       ],
@@ -19611,6 +19692,12 @@
       ],
       "Change password": [
         "Modificare parolă"
+      ],
+      "Change payment method?": [
+        "Modificați metoda de plată?"
+      ],
+      "Change plan?": [
+        "Modificați planul?"
       ],
       "Change role": [
         "Schimbare rol"
@@ -19697,6 +19784,9 @@
       ],
       "Create a new gateway": [
         "Creare poartă de acces"
+      ],
+      "Create admin role": [
+        "Creare rol de administrator"
       ],
       "Create Gateway": [
         "Creare poartă de acces"
@@ -19918,6 +20008,9 @@
       ],
       "Downloads": [
         "Descărcări"
+      ],
+      "Edit admin role": [
+        "Editare rol de administrator"
       ],
       "Edit billing address": [
         "Editare adresă de facturare"
@@ -20361,6 +20454,9 @@
       "Remove Always-on VPN device profile": [
         "Eliminare profil dispozitiv VPN activ permanent"
       ],
+      "Remove code?": [
+        "Eliminați codul?"
+      ],
       "Remove device?": [
         "Eliminați dispozitivul?"
       ],
@@ -20435,6 +20531,9 @@
       ],
       "Revoke certificate?": [
         "Anulați certificatul?"
+      ],
+      "Role details": [
+        "Detalii rol"
       ],
       "SAML authentication": [
         "Autentificare SAML"
@@ -21533,6 +21632,9 @@
       ],
       "Email": [
         "E-mail"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Rolurile existente rămân active până la eliminarea lor. Abonamentul vă permite să atribuiți doar rolul de administrator al organizației."
       ],
       "General": [
         "General"

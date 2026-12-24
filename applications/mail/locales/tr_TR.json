@@ -236,6 +236,9 @@
       "Chat with us": [
         "Bizimle canlı görüşün"
       ],
+      "Check email": [
+        "E-postayı kontrol et"
+      ],
       "Check import progress": [
         "İçe aktarma ilerlemesine bakın"
       ],
@@ -1055,8 +1058,14 @@
       "move emails to": [
         "e-postalar şuraya taşınsın"
       ],
+      "Move here": [
+        "Buraya taşı"
+      ],
       "Move to": [
         "Taşı"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } içindeki bir klasöre taşı"
       ],
       "Move to archive": [
         "Arşive taşı"
@@ -1154,14 +1163,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "${ name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
       ],
-      "Open ${ row.name }": [
-        "${ row.name } aç"
-      ],
       "Open debug menu": [
         "Hata ayıklama menüsünü aç"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
       ],
       "Open Mailing lists": [
         "E-posta listelerini aç"
@@ -1369,6 +1372,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "${ name } dosyasını ${ DRIVE_APP_NAME } üzerine kaydet"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Hepsini ${ DRIVE_APP_NAME } uygulamasına kaydet"
       ],
       "Save here": [
         "Buraya kaydet"
@@ -1676,6 +1682,9 @@
       "Toggle settings": [
         "Ayarları aç / kapat"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "${ itemName } alt klasörlerini aç/kapat"
+      ],
       "Toggle VPN dashboard": [
         "VPN panosunu aç/kapat"
       ],
@@ -1936,6 +1945,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "${ label } adını değiştir…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Aç"
+      ],
+      "Open file": [
+        "Dosya aç"
       ]
     },
     "Action: Sheets": {
@@ -2899,11 +2916,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -2933,6 +2950,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Yüksek hızlı sohbetler ve gelişmiş yapay zeka özellikleri."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
@@ -4894,11 +4914,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME } alt etki alanları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya sahip olduğunuz bir etki alanını bağlayın."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } güncellendi. Lütfen sayfayı yenileyin."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "<${ email }> için ${ error.message }. Bu sorunu çözmek için başka bir anahtar ekleyebilir ya da bu kişinin şifrelemesini kapatabilirsiniz."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ${ statusPageLink } üzerinden de kontrol edebilirsiniz."
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } öge taşınamadı",
+        "${ failureItems.length } öge taşınamadı"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } boş ve yüklenmemiş"
@@ -4986,6 +5013,9 @@
       ],
       "Cannot export this contact": [
         "Bu kişi dışa aktarılamadı"
+      ],
+      "Cannot find move target": [
+        "Taşıma hedefi bulunamadı"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Öge, geçerli bir adı olmadan taşınamaz. Lütfen önce ögeyi yeniden adlandırın"
@@ -5078,6 +5108,16 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "${ DRIVE_APP_NAME } uygulamasından ${ fileCount } dosya eklenemedi: ${ names }",
+        "${ DRIVE_APP_NAME } uygulamasından ${ fileCount } dosya eklenemedi: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "${ DRIVE_APP_NAME } uygulamasından ${ shownFileName } dosyası eklenemedi. Ek dosyalar ${ readableAttachmentMaxSize } ile sınırlıdır."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "${ DRIVE_APP_NAME } uygulamasından ${ shownFileName } dosyası eklenemedi. Tekrar deneyin."
+      ],
       "Couldn't load this folder.": [
         "Bu klasör yüklenemedi."
       ],
@@ -5167,9 +5207,6 @@
       "Expiration date cannot be in the past": [
         "Geçerlilik sonu tarihi geçmişte olamaz"
       ],
-      "Failed loading group members": [
-        "Grup üyeleri yüklenemedi"
-      ],
       "Failed to add the files. Try again.": [
         "Dosyalar eklenemedi. Lütfen tekrar deneyin."
       ],
@@ -5199,6 +5236,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Ek dosya şifrelenemedi. Lütfen yeniden deneyin."
+      ],
+      "Failed to expand folder": [
+        "Klasör genişletilemedi"
       ],
       "Failed to get invitee keys": [
         "Davetli anahtarları alınamadı"
@@ -5373,9 +5413,6 @@
       "Name must not be empty": [
         "Ad boş olamaz"
       ],
-      "Network error": [
-        "Ağ sorunu"
-      ],
       "Network error: Please check your connection and try again.": [
         "Ağ sorunu: Lütfen bağlantınızı denetleyip yeniden deneyin."
       ],
@@ -5408,6 +5445,12 @@
       ],
       "Not a valid number": [
         "Numara geçerli değil"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Bu ek dosyaları kaydetmek için ${ DRIVE_SHORT_APP_NAME } uygulamasında yeterli depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } uygulamasında yer açın ve tekrar deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Bu ek dosyaları kaydetmek için ${ DRIVE_SHORT_APP_NAME } uygulamasında yeterli depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } uygulamasında yer açın veya daha fazla depolama alanı almak için yöneticinize başvurun."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "Bu ek dosyayı kaydetmek için yeterli ${ DRIVE_SHORT_APP_NAME } depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } üzerinde yer açıp yeniden deneyin."
@@ -7478,6 +7521,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } üye)",
         "(${ memberCount } üye)"
@@ -7655,6 +7701,9 @@
         "${ maxContact } kişiye kadar olan tüm kişileriniz içe aktarılacak",
         "${ maxContact } kişiye kadar olan tüm kişileriniz içe aktarılacak"
       ],
+      "Already in this folder": [
+        "Zaten bu klasörde var"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logosu"
       ],
@@ -7816,6 +7865,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Aradığınızı bulamadınız mı? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Klasör kendi içine taşınamaz"
+      ],
+      "Can't move to another location": [
+        "Başka bir konuma taşınamıyor"
+      ],
+      "Can't write into folder": [
+        "Klasöre yazılamadı"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Parolanızı anımsayamıyor musunuz? Uyarıyı kaldırmak için bu anahtarla şifrelenmiş tüm kişilerin şifrelenmiş verilerini silmenize yardımcı olabiliriz."
@@ -8050,6 +8108,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Kişi bilgilerini yeniden imzalamak istiyor musunuz?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Bu ek dosyaları yine de kaydetmek istiyor musunuz?"
       ],
       "Do you want to save this attachment anyway?": [
         "Yine de bu ek dosyayı kaydetmek ister misiniz?"
@@ -8380,6 +8441,9 @@
       ],
       "Hide original message": [
         "Özgün iletiyi gizle"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
       ],
       "High Priority": [
         "Yüksek öncelik"
@@ -9256,6 +9320,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Şimdilik her şeyi okumuşsunuz gibi görünüyor"
+      ],
+      "Select a destination folder": [
+        "Hedef klasörü seçin"
+      ],
+      "Select a folder to move to.": [
+        "Taşınacak bir klasör seçin."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location } içindeki ${ elementsCount } ögeyi seç",
@@ -11485,6 +11555,9 @@
       "One-time codes": [
         "Tek kullanımlık kodlar"
       ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
+      ],
       "Operating system": [
         "İşletim sistemi"
       ],
@@ -11493,6 +11566,9 @@
       ],
       "Optional": [
         "İsteğe bağlı"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ],
       "or": [
         "ya da"
@@ -12306,6 +12382,95 @@
         "${ reason } özelliğini aç"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } uyarıları"
+      ],
+      "Attachment names": [
+        "Ek dosya adları"
+      ],
+      "Be careful": [
+        "Dikkatli olun"
+      ],
+      "Be careful with this email": [
+        "Bu e-postaya dikkat edin"
+      ],
+      "Busy": [
+        "Meşgul"
+      ],
+      "Busy right now": [
+        "Şu anda meşgul"
+      ],
+      "Checking this email": [
+        "Bu e-posta kontrol ediliyor"
+      ],
+      "Checks": [
+        "Kontrol etme"
+      ],
+      "Couldn't check": [
+        "Kontrol edilemedi"
+      ],
+      "Couldn't check this email": [
+        "Bu e-postayı kontrol edilemedi"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Bu yanlış olabilir. Herhangi bir şey bulunmasa bile e-posta yine de güvenli olmayabilir."
+      ],
+      "Likely phishing": [
+        "Muhtemelen bir kimlik avı girişimi"
+      ],
+      "Likely scam": [
+        "Muhtemelen dolandırıcılık"
+      ],
+      "No clear signs": [
+        "Belirgin bir işaret yok"
+      ],
+      "No clear signs of a scam": [
+        "Dolandırıcılıkla ilgili belirgin bir işaret yok"
+      ],
+      "Not sure": [
+        "Emin değilim"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Bu e-postadan emin değil misiniz? Bırakın ${ LUMO_SHORT_APP_NAME } bir göz atsın."
+      ],
+      "Not sure about this one": [
+        "Bundan pek emin değilim"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Para, parola veya acil eylem talepleri"
+      ],
+      "Sent encrypted.": [
+        "Şifrelenmiş olarak gönderildi."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Bir hata oluştu. Bir süre sonra tekrar deneyin."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Bu kontrol hatalı olabilir. Bunus asla e-postanın güvenli olduğunun kanıtı olarak kabul etmeyin."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Bu e-postada yapay zeka araçlarına yönelik gizli talimatlar bulunuyor. Bu yaygın bir kimlik avı girişimidir."
+      ],
+      "This looks like a scam": [
+        "Bu dolandırıcılık gibi görünüyor"
+      ],
+      "This looks like phishing": [
+        "Kimlik avı girişimi gibi görünüyor"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Bu işlem genellikle birkaç saniye sürer. Bu pencereyi kapatmak kontrolü durdurur."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Şu anda çok fazla deneme yapıldı ya da şimdilik limitinize ulaştınız. Daha sonra tekrar deneyin."
+      ],
+      "Where the links go": [
+        "Bağlantılar nereye yönlendiriyor"
+      ],
+      "Who sent it": [
+        "Bunu kim gönderdi"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -12508,6 +12673,9 @@
       "${ seats } seat included": [
         "${ seats } koltuk ile",
         "${ seats } koltuk ile"
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
@@ -13656,8 +13824,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" eklendi"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" taşındı"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } eklendi"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } öge taşındı",
+        "${ numberOfItems } öge taşındı"
       ],
       "${ reason } has been disabled": [
         "${ reason } kullanım dışı bırakıldı"
@@ -13682,6 +13857,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Görüşme kimliği panoya kopyalandı"
+      ],
+      "Move ${ n } file": [
+        "${ n } dosyayı taşı",
+        "${ n } dosyayı taşı"
+      ],
+      "Move ${ n } folder": [
+        "${ n } klasörü taşı",
+        "${ n } klasörü taşı"
+      ],
+      "Move ${ n } item": [
+        "${ n } ögeyi taşı",
+        "${ n } ögeyi taşı"
       ],
       "Passcode copied to clipboard": [
         "Parola panoya kopyalandı"
@@ -14881,6 +15068,9 @@
       ],
       "Enter a name": [
         "Bir ad yazın"
+      ],
+      "Enter a new folder name": [
+        "Yeni bir klasör adı yazın"
       ],
       "Filter folders": [
         "Klasörleri süz"
@@ -16742,6 +16932,10 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "${ LUMO_SHORT_APP_NAME } yapay zeka yardımcısı açık"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } dosya ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi",
+        "${ savedFileCount } dosya ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi"
+      ],
       "Address copied to clipboard": [
         "Adres panoya kopyalandı"
       ],
@@ -17196,6 +17390,9 @@
       "${ feature } is now active": [
         "${ feature } etkinleştirildi"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } Güvenlik Kontrolü"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
@@ -17411,6 +17608,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } ile daha iyi e-postalar oluşturun"
+      ],
+      "Create a new folder": [
+        "Yeni bir klasör ekle"
       ],
       "Create contact": [
         "Kişi ekle"
@@ -17809,6 +18009,10 @@
       ],
       "More selections": [
         "Diğer seçimler"
+      ],
+      "Move ${ count } item": [
+        "${ count } öğeyi taşı",
+        "${ count } öğeyi taşı"
       ],
       "Move all conversations": [
         "Tüm yazışmaları taşı"
@@ -18874,6 +19078,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Kişi bilgilerinin imzası doğrulanamadı."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Bu ek dosyaların imzaları doğrulama sürecinden geçemedi. Yine de ${ DRIVE_APP_NAME } uygulamasına kaydedebilirsiniz ancak üzerinde değişiklik yapılmış olabilir."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Bu işlem geri alınamaz. İlerlemek için lütfen kutuya ${ boldDanger } sözcüğünü yazın."

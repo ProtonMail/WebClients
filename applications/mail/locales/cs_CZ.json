@@ -2676,9 +2676,6 @@
       "Strict no-logs policy": [
         "Přísné zásady neukládání logů"
       ],
-      "Unlimited daily chats": [
-        "Neomezený denní limit konverzací"
-      ],
       "Unlimited favorites for quick access": [
         "Neomezený počet oblíbených pro rychlý přístup"
       ],
@@ -4598,11 +4595,20 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } se nemůže připojit k vašemu externímu účtu"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } byl aktualizován. Prosíme obnovte stránku."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } pro <${ email }>. Problém můžete vyřešit přidáním jiného klíče nebo vypnutím šifrování pro tento kontakt."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Můžete se také podívat na to, co říká naše ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } položku se nepodařilo přesunout",
+        "${ failureItems.length } položky se nepodařilo přesunout",
+        "${ failureItems.length } položek se nepodařilo přesunout",
+        "${ failureItems.length } položek se nepodařilo přesunout"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } je vaše uživatelské jméno. Pro vytvoření ${ emailAddress } jděte prosím do Nastavení > Identita a adresy > Krátká doména (pm.me)"
@@ -4669,6 +4675,9 @@
       ],
       "Cannot export this contact": [
         "Nelze exportovat tento kontakt"
+      ],
+      "Cannot find move target": [
+        "Nelze najít cíl přesunu"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "Nelze nastavit pozdější vypršení platnosti, než co povolují zásady uchovávání."
@@ -4781,14 +4790,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Chyba při nahrávání přílohy. Zpráva nebyla odeslána."
       ],
-      "Failed loading group members": [
-        "Načtení členů skupiny selhalo"
-      ],
       "Failed to create folder": [
         "Vytvoření složky selhalo"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Šifrování přílohy selhalo. Zkuste to prosím znovu."
+      ],
+      "Failed to expand folder": [
+        "Rozbalení složky selhalo"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Nepodařilo se načíst údaje o předplatném. Zkuste to prosím později."
@@ -4894,9 +4903,6 @@
       ],
       "Name is required": [
         "Název je povinný"
-      ],
-      "Network error": [
-        "Chyba sítě"
       ],
       "Network error: Please check your connection and try again.": [
         "Chyba sítě, zkontrolujte přípojení a zkuste to znovu."
@@ -7059,6 +7065,9 @@
         "Budou importovány všechny vaše kontakty až do limitu ${ maxContact }",
         "Budou importovány všechny vaše kontakty až do limitu ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Již v této složce"
+      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7214,6 +7223,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Nemůžete najít to, co hledáte? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Složku nelze přesunout do sebe"
+      ],
+      "Can't write into folder": [
+        "Nelze zapisovat do složky"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Nemůžete si vzpomenout na heslo? Můžeme vám pomoci smazat šifrovaná data všech kontaktů, která jsou šifrována tímto klíčem a zbavit se upozornění."
@@ -8303,6 +8318,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Zdá se, že prozatím nemáte co dohánět"
+      ],
+      "Select a destination folder": [
+        "Vyberte cílovou složku"
+      ],
+      "Select a folder to move to.": [
+        "Vyberte složku, do níž chcete přesunout."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Vybrat ${ elementsCount } v ${ location }",
@@ -12310,8 +12331,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" úspěšně vytvořena"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" přesunuto"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } byl vytvořen"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } položka přesunuta",
+        "${ numberOfItems } položky přesunuty",
+        "${ numberOfItems } položek přesunuto",
+        "${ numberOfItems } položek přesunuto"
       ],
       "${ reason } has been disabled": [
         "${ reason } byl deaktivován"
@@ -12336,6 +12366,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "ID schůzky zkopírováno do schránky"
+      ],
+      "Move ${ n } file": [
+        "Přesunout ${ n } soubor",
+        "Přesunout ${ n } soubory",
+        "Přesunout ${ n } souborů",
+        "Přesunout ${ n } souborů"
+      ],
+      "Move ${ n } folder": [
+        "Přesunout ${ n } složku",
+        "Přesunout ${ n } složky",
+        "Přesunout ${ n } složek",
+        "Přesunout ${ n } složek"
+      ],
+      "Move ${ n } item": [
+        "Přesunout ${ n } položku",
+        "Přesunout ${ n } položky",
+        "Přesunout ${ n } položek",
+        "Přesunout ${ n } položek"
       ],
       "Passcode copied to clipboard": [
         "Přístupový kód zkopírován do schránky"
@@ -13319,6 +13367,9 @@
       ],
       "Enter a name": [
         "Zadejte jméno"
+      ],
+      "Enter a new folder name": [
+        "Zadejte nový název složky"
       ],
       "Filter folders": [
         "Filtrovat složky"
@@ -15866,6 +15917,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Tvořte lepší e-maily s ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Vytvořit novou složku"
       ],
       "Create contact": [
         "Vytvořit kontakt"

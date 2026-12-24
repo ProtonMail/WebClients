@@ -317,9 +317,6 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Abrir la configuración de ${ CALENDAR_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Abrir ${ row.name }"
-      ],
       "Open conversation": [
         "Abrir conversación"
       ],
@@ -2082,11 +2079,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Más conversaciones diarias"
+      ],
       "Strict no-logs policy": [
         "Política estricta de cero registros"
-      ],
-      "Unlimited daily chats": [
-        "Chats diarios ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para un acceso rápido"
@@ -2809,6 +2806,9 @@
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "Preparando ${ formatLabel }… (${ current } de ${ total })"
       ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA para Privacy-first"
+      ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
       ],
@@ -3167,6 +3167,9 @@
       ],
       "${ contextLength } context": [
         "${ contextLength } de contexto"
+      ],
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
       ],
       "Added": [
         "Añadido"
@@ -5259,8 +5262,14 @@
       "Cancel": [
         "Cancelar"
       ],
+      "Close": [
+        "Cerrar"
+      ],
       "Close sidebar": [
         "Cerrar la barra lateral"
+      ],
+      "Confirm move": [
+        "Confirmar mover"
       ],
       "Create": [
         "Crear"
@@ -6137,6 +6146,9 @@
       "Check what your AIs store about you and delete what you no longer need.": [
         "Revisa lo que tus IA almacenan sobre ti y elimina lo que ya no necesites."
       ],
+      "Checking the chat’s messages and files before moving it to ${ projectName }. This can take a while on a slow connection.": [
+        "Revisando los mensajes de la conversación y los archivos antes de moverlos a ${ projectName }. Esto puede tardar en una conexión lenta."
+      ],
       "Checking your plan, try again in a moment.": [
         "Comprobando tu plan. Vuelve a intentarlo en un momento."
       ],
@@ -6178,6 +6190,9 @@
       ],
       "Code · ${ langLabel }": [
         "Código · ${ langLabel }"
+      ],
+      "Confirming moves the chat and its available files to ${ recovery.name }. Once the copy syncs, we remove the original chat.": [
+        "Al confirmar se mueve la conversación y sus archivos disponibles a ${ recovery.name }. Una vez que se sincronice la copia, eliminamos la conversación original."
       ],
       "Connect ${ MAIL_APP_NAME }, your files, Jira, Linear and more, so ${ LUMO_SHORT_APP_NAME } can work with the things you already use.": [
         "Conecta ${ MAIL_APP_NAME }, tus archivos, Jira, Linear y más, para que ${ LUMO_SHORT_APP_NAME }, pueda trabajar con lo que ya usas."
@@ -6383,6 +6398,9 @@
       "If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.": [
         "Si Claude le dio un archivo manifiesto JSON, use los vínculos del archivo para descargar sus archivos ZIP de conversación. Usted también puede subir los manifiestos en el siguiente paso y nosotros le mostraremos los vínculos."
       ],
+      "If the files may still be syncing, cancel and try again later. A copy may still be on the device that created the file or in an earlier download. If you think you have a copy, find it and save it before continuing.": [
+        "Si los archivos pudieran seguir sincronizándose, cancele e inténtelo más tarde. Una copia puede seguir en el dispositivo que creó el archivo o en una descarga anterior. Si cree tener una copia, encuéntrela y guárdela antes de continuar."
+      ],
       "Image": [
         "Imagen"
       ],
@@ -6455,9 +6473,6 @@
         "Moviendo ${ current } de ${ total } chats a ${ projectName }…",
         "Moviendo ${ current } de ${ total } chats a ${ projectName }…"
       ],
-      "Moving chat to ${ projectName }: downloading its messages and files. This can take a while on a slow connection.": [
-        "Moviendo el chat a ${ projectName }: descargando sus mensajes y archivos. Esto puede tardar un poco con una conexión lenta."
-      ],
       "Moving chat to ${ projectName }: finishing up…": [
         "Moviendo el chat a ${ projectName }: terminando…"
       ],
@@ -6467,6 +6482,9 @@
       ],
       "Moving chat to ${ projectName }: saving the copy…": [
         "Moviendo el chat a ${ projectName }: guardando la copia…"
+      ],
+      "Moving chat…": [
+        "Moviendo la conversación"
       ],
       "Next run in ${ count } day": [
         "Próxima ejecución en ${ count } día",
@@ -7016,6 +7034,10 @@
       "Waiting for your approval": [
         "Esperando tu aprobación"
       ],
+      "We checked this device and the server and could not find ${ missingCount } file referenced by this chat.": [
+        "Verificamos este dispositivo y el servidor y no pudimos encontrar el archivo ${ missingCount } referenciado en esta conversación.",
+        "Verificamos este dispositivo y el servidor y no pudimos encontrar los archivos ${ missingCount } referenciados en esta conversación."
+      ],
       "We couldn’t find a conversation download link in this manifest. Download your conversations ZIP from Claude, then upload it here.": [
         "No pudimos encontrar un vínculo de descarga de la conversación en este manifiesto. Descargue sus ZIP de conversaciones desde Claude, y luego súbalos aquí."
       ],
@@ -7492,6 +7514,9 @@
       ],
       "File path": [
         "Ruta del archivo"
+      ],
+      "Filename unavailable": [
+        "Nombre de archivo no disponible"
       ],
       "Files": [
         "Archivos"
@@ -8684,6 +8709,10 @@
         "${ urlCount } URL",
         "${ urlCount } URLs"
       ],
+      "Analysed a file": [
+        "Se analizó un archivo",
+        "Archivos analizados"
+      ],
       "Analysing a file": [
         "Analizando un archivo",
         "Analizando archivos"
@@ -8712,6 +8741,10 @@
       ],
       "Checked prices": [
         "Consultó los precios"
+      ],
+      "Checked the weather": [
+        "Estado del clima verificado",
+        "Pronóstico del tiempo verificado"
       ],
       "Checked the weather in ${ location }": [
         "Consultó el tiempo en ${ location }"
@@ -8848,6 +8881,10 @@
       ],
       "Licking the notes into shape": [
         "Dándole forma a las notas"
+      ],
+      "Looked at your image": [
+        "Imagen analizada",
+        "Imágenes analizadas"
       ],
       "Looked things up online": [
         "Buscó información en línea"
@@ -9535,6 +9572,9 @@
       "Move to project": [
         "Mover al proyecto"
       ],
+      "Move without missing files?": [
+        "¿Mover sin los archivos faltantes?"
+      ],
       "Move your skills to ${ LUMO_SHORT_APP_NAME }": [
         "Lleva tus skills a ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -9861,8 +9901,14 @@
       "Preview unavailable": [
         "Vista previa no disponible"
       ],
+      "Some files could not be found. Choose Move to project from the affected chat’s menu to continue without the missing files.": [
+        "Algunos archivos no se pudieron encontrar. Para continuar sin los archivos faltantes, seleccione Mover a proyecto desde el menú de la conversación afectada."
+      ],
       "This folder contains ${ result.totalFiles } indexable files. Only the first ${ MAX_INDEXABLE_FILES } files were indexed. ${ result.skippedFiles } files were skipped.": [
         "Esta carpeta contiene ${ result.totalFiles } archivos indexables. Solo se indexaron los primeros ${ MAX_INDEXABLE_FILES } archivos. Se omitieron ${ result.skippedFiles } archivos."
+      ],
+      "This move cannot be undone.": [
+        "Esta acción no se puede deshacer."
       ],
       "This will also permanently delete:": [
         "Esto también se eliminará permanentemente:"
@@ -11697,6 +11743,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } oculta tu tráfico. ${ PASS_SHORT_APP_NAME } oculta tu identidad — **alias de «hide-my-email»** ilimitados y **alertas de la Dark Web** si tus datos se filtran alguna vez."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta el tráfico. Si alguna vez su información se filtra ${ PASS_SHORT_APP_NAME } oculta su identidad con alias ilimitados hide-my-email y alertas de la dark-web."
+      ],
       "${ waiting } more approval waiting": [
         "${ waiting } en espera de aprobación",
         "${ waiting } más esperando aprobación"
@@ -11911,6 +11960,9 @@
       ],
       "Google Pay mark": [
         "marca de Google Pay"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email alias y alertas de la dark-web"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Si tienes problemas para crear tu cuenta, solicita una invitación y responderemos en un día hábil."
@@ -12618,6 +12670,9 @@
       "Notification": [
         "Notificación"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operativo"
       ],
@@ -12626,6 +12681,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
       ],
       "Other amount": [
         "Otra cantidad"
@@ -12658,7 +12716,7 @@
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
       ],
       "Scrollable content": [
-        "Contenido desplegable"
+        "Contenido desplazable"
       ],
       "Shared with me": [
         "Compartido conmigo"
@@ -13571,6 +13629,9 @@
       "${ seats } seat included": [
         "${ seats } licencia incluida",
         "${ seats } licencias incluidas"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puedes tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."

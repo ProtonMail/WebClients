@@ -2079,7 +2079,7 @@
         "Probléma az alkalmazással"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -2574,9 +2574,6 @@
       ],
       "Strict no-logs policy": [
         "Szigorú naplózásmentes irányelv"
-      ],
-      "Unlimited daily chats": [
-        "Korlátlan napi csevegés"
       ],
       "Unlimited favorites for quick access": [
         "Korlátlan számú kedvenc, a gyors eléréshez"
@@ -4437,6 +4434,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } nem tudd kapcsolódni az ön külső fiókjaihoz."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "A ${ DRIVE_APP_NAME } frissítve lett. Kérjük, frissítse az oldalt."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message }. Címzett: <${ email }>. A megoldáshoz megadhat egy másik kulcsot, vagy kikapcsolhatja a titkosítást ehhez a címzetthez."
       ],
@@ -4717,9 +4717,6 @@
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "A név maximum ${ MAX_NODE_NAME_LENGTH } karakter hosszú lehet",
         "A név maximum ${ MAX_NODE_NAME_LENGTH } karakter hosszú lehet"
-      ],
-      "Network error": [
-        "Hálózati hiba"
       ],
       "Network error: Please check your connection and try again.": [
         "Hálózati hiba: Ellenőrizze a kapcsolatot és próbálkozzon újra."
@@ -7889,6 +7886,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Úgy tűnik minden el van intézve"
+      ],
+      "Select a destination folder": [
+        "Válasszon ki egy célmappát"
+      ],
+      "Select a folder to move to.": [
+        "Válasszon ki egy mappát, ahová szeretné áthelyezni."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Minden (${ elementsCount }) üzenet kiválasztása, itt: ${ location }",
@@ -11632,6 +11635,18 @@
       "Meeting ID copied to clipboard": [
         "A találkozó azonosítója a vágólapra másolva"
       ],
+      "Move ${ n } file": [
+        "${ n } fájl áthelyezése",
+        "${ n } fájl áthelyezése"
+      ],
+      "Move ${ n } folder": [
+        "${ n } mappa áthelyezése",
+        "${ n } mappa áthelyezése"
+      ],
+      "Move ${ n } item": [
+        "${ n } elem áthelyezése",
+        "${ n } elem áthelyezése"
+      ],
       "Passcode copied to clipboard": [
         "A jelkód a vágólapra másolva"
       ],
@@ -12445,6 +12460,9 @@
       ],
       "End date": [
         "Befejező dátum"
+      ],
+      "Enter a new folder name": [
+        "Adja meg az új mappa nevét"
       ],
       "Filter folders": [
         "Mappák szűrése"
@@ -14720,6 +14738,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Írjon jobb emaileket a ${ LUMO_SHORT_APP_NAME } segítségével!"
+      ],
+      "Create a new folder": [
+        "Új mappa létrehozása"
       ],
       "Create contact": [
         "Névjegy létrehozása"

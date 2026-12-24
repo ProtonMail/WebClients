@@ -2624,9 +2624,6 @@
       "Strict no-logs policy": [
         "ჩვენ არ ვინახავთ ჟურნალს"
       ],
-      "Unlimited daily chats": [
-        "შეუზღუდავი ყოველდღიური ჩატები"
-      ],
       "Unlimited favorites for quick access": [
         "განუსაზღვრელი რჩეულები სწრაფი წვდომისთვის"
       ],
@@ -4514,11 +4511,18 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } თქვენს გარე ანგარიშს ვერ დაუკავშირდა"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } განახლდა. თავიდან ჩატვირთეთ გვერდი."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } <${ email }>-სთვის. ამ პრობლემის გადასაწყვეტად შეგიძლიათ, დაამატოთ კიდევ ერთი გასაღები ან გამორთოთ შიფრაცია."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ასევე შეგიძლიათ, შეამოწმოთ ჩვენი ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } ელემენტის გადატანა ჩავარდა",
+        "${ failureItems.length } ელემენტის გადატანა ჩავარდა"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } არის თქვენი მომხმარებლის სახელი. ${ emailAddress }-ის შესაქმნელად, გთხოვთ, გადახვიდეთ აქ: პარამეტრები > იდენტობა და მისამართები > მოკლე დომენი (pm.me)"
@@ -4585,6 +4589,9 @@
       ],
       "Cannot export this contact": [
         "ამ კონტაქტის გატანა შეუძლებელია"
+      ],
+      "Cannot find move target": [
+        "გადატანის სამიზნე აღმოჩენილი არაა"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "ვადა შენარჩუნების პოლიტიკაზე გრძელი ვერ იქნება."
@@ -4691,14 +4698,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "მისამაგრებელი ფაილების ატვირთვის შეცდომა: შეტყობინება არ გაგზავნილა."
       ],
-      "Failed loading group members": [
-        "ჯგუფის წევრების ჩატვირთვა ჩავარდა"
-      ],
       "Failed to create folder": [
         "საქაღალდის შექმნა ჩავარდა"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "მიმაგრებული ფაილის დაშიფვრის შეცდომა. თავიდან სცადეთ."
+      ],
+      "Failed to expand folder": [
+        "საქაღალდის ჩამოშლა ჩავარდა"
       ],
       "Failed to load subscription data. Please try again later.": [
         "გამოწერის მონაცემების ჩატვირთვა ვერ მოხერხდა. გთხოვთ, მოგვიანებით სცადოთ."
@@ -4802,9 +4809,6 @@
       ],
       "Name is required": [
         "სახელი აუცილებელია"
-      ],
-      "Network error": [
-        "ქსელის შეცდომა"
       ],
       "Network error: Please check your connection and try again.": [
         "ქსელის შეცდომა: შეამოწმეთ თქვენი შეერთება და თავიდან სცადეთ."
@@ -6797,6 +6801,9 @@
         "შემოტანილი იქნება ყველა თქვენი კონტაქტი. ლიმიტია ${ maxContact }",
         "შემოტანილი იქნება ყველა თქვენი კონტაქტი. ლიმიტია ${ maxContact }"
       ],
+      "Already in this folder": [
+        "უკვე ამ საქაღალდეშია"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey-ის ლოგო"
       ],
@@ -6943,6 +6950,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "ვერ იპოვეთ, რასაც ეძებდით? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "საქაღალდეს თავის თავში ვერ გადაიტანთ"
+      ],
+      "Can't write into folder": [
+        "საქაღალდეში ჩაწერა შეუძლებელია"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "ვერ იხსენებთ პაროლს? ჩვენ შეგვიძლია, მოგაშოროთ ამ გასაღებით დაშიფრული ყველა მონაცემი და, ამავე დროს, გაფრთხილებაც მოგაშოროთ."
@@ -7954,6 +7967,12 @@
       ],
       "Seems like you are all caught up for now": [
         "მგონი აქ ჯერ საქმე აღარ გაქვთ"
+      ],
+      "Select a destination folder": [
+        "აირჩიეთ სამიზნე საქაღალდე"
+      ],
+      "Select a folder to move to.": [
+        "აირჩიეთ საქაღალდე, სადაც გადაიტანთ."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location }-ში ყველა ${ elementsCount }-ის მონიშვნა",
@@ -11808,8 +11827,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "„${ ellipsedName }“ წარმატებით შეიქმნა"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "„${ ellipsedName }“ გადატანილია"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } შეიქმნა"
+      ],
+      "${ numberOfItems } item moved": [
+        "გადატანილია ${ numberOfItems } ელემენტი",
+        "გადატანილია ${ numberOfItems } ელემენტი"
       ],
       "${ reason } has been disabled": [
         "${ reason } გაითიშა"
@@ -11834,6 +11860,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "შეხვედრის ID დაკოპირდა ბუფერში"
+      ],
+      "Move ${ n } file": [
+        "${ n } ფაილის გადატანა",
+        "${ n } ფაილის გადატანა"
+      ],
+      "Move ${ n } folder": [
+        "${ n } საქაღალდის გადატანა",
+        "${ n } საქაღალდის გადატანა"
+      ],
+      "Move ${ n } item": [
+        "${ n } ელემენტის გადატანა",
+        "${ n } ელემენტის გადატანა"
       ],
       "Passcode copied to clipboard": [
         "წვდომის კოდი დაკოპირდა გაცვლის ბუფერში"
@@ -12793,6 +12831,9 @@
       ],
       "Enter a name": [
         "შეიყვანეთ სახელი"
+      ],
+      "Enter a new folder name": [
+        "შეიყვანეთ ახალი საქაღალდის სახელი"
       ],
       "Filter folders": [
         "საქაღალდეების გაფილტვრა"
@@ -15166,6 +15207,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "შექმენით უკეთესი ელფოსტა ${ LUMO_SHORT_APP_NAME }-თან ერთად"
+      ],
+      "Create a new folder": [
+        "ახალი საქაღალდის შექმნა"
       ],
       "Create contact": [
         "კონტაქტის შექმნა"

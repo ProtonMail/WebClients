@@ -317,9 +317,6 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Apri impostazioni ${ CALENDAR_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Apri ${ row.name }"
-      ],
       "Open conversation": [
         "Apri conversazione"
       ],
@@ -1553,7 +1550,7 @@
         "Ultimi 90 giorni"
       ],
       "Previous 30 days": [
-        "Ultimi 30 giorni"
+        "30 giorni precedenti"
       ]
     },
     "collider_2025: Description": {
@@ -1944,6 +1941,9 @@
       ]
     },
     "collider_2025: Error Message": {
+      "An administrator needs to add credits before you can keep chatting.": [
+        "Un amministratore ha bisogno di aggiungere crediti prima che tu possa continuare a chattare."
+      ],
       "Even after summarizing earlier messages, this conversation and its files don't fit. Remove some files or start a new chat.": [
         "Anche dopo aver riassunto i messaggi precedenti, questa conversazione e i relativi file non rientrano nei limiti consentiti. Elimina alcuni file oppure avvia una nuova chat."
       ],
@@ -2053,6 +2053,9 @@
       ],
       "You've reached your limit for now": [
         "Per ora hai raggiunto il tuo limite"
+      ],
+      "Your organization is out of ${ LUMO_SHORT_APP_NAME } credits": [
+        "La tua organizzazione ha esaurito i crediti ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025: Failure": {
@@ -2085,11 +2088,11 @@
       "Limited favorites": [
         "Numero limitato di preferiti"
       ],
+      "More daily chats": [
+        "Più chat quotidiane"
+      ],
       "Strict no-logs policy": [
         "Rigida politica contro i registri"
-      ],
-      "Unlimited daily chats": [
-        "Numero illimitato di chat al giorno"
       ],
       "Unlimited favorites for quick access": [
         "Preferiti senza limiti per consultazione rapida"
@@ -2645,7 +2648,7 @@
         "Caricamento dei modelli disponibili…"
       ],
       "Loading balance…": [
-        "Caricamento della bilancia…"
+        "Caricamento del saldo…"
       ],
       "Loading subscription details": [
         "Caricamento dei dettagli dell'abbonamento in corso"
@@ -2811,6 +2814,9 @@
       ],
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "Preparazione di ${ formatLabel }… (${ current } su ${ total })"
+      ],
+      "Privacy-first AI assistant": [
+        "Assistente IA che mette la privacy al primo posto"
       ],
       "Private video calls for the conversations that matter.": [
         "Videochiamate private per le conversazioni importanti."
@@ -3170,6 +3176,9 @@
       ],
       "${ contextLength } context": [
         "${ contextLength } contesto"
+      ],
+      "${ start } – ${ end }": [
+        "${ start } – ${ end }"
       ],
       "Added": [
         "Aggiunto"
@@ -3718,7 +3727,7 @@
         "I pagamenti automatici sono disattivati per il tuo metodo di pagamento."
       ],
       "Automatic top-up failed.": [
-        "Verifica automatica non riuscita."
+        "Ricarica automatica non riuscita."
       ],
       "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
         "La ricarica automatica non è andata a buon fine. Aggiorna il tuo metodo di pagamento per riprendere le ricariche automatiche."
@@ -3891,7 +3900,7 @@
         "Ricarica automatica sospesa"
       ],
       "Balance settings": [
-        "Impostazioni bilanciate"
+        "Impostazioni del saldo"
       ],
       "Build intelligent apps, privately.": [
         "Crea app intelligenti, privatamente."
@@ -5262,8 +5271,14 @@
       "Cancel": [
         "Annulla"
       ],
+      "Close": [
+        "Chiudi"
+      ],
       "Close sidebar": [
         "Chiudi la barra laterale"
+      ],
+      "Confirm move": [
+        "Conferma spostamento"
       ],
       "Create": [
         "Crea"
@@ -6038,6 +6053,9 @@
       "Also works for this category": [
         "Adatto anche a questa categoria"
       ],
+      "An attachment for this message is not ready. Try again once it has loaded.": [
+        "Un allegato per questo messaggio non è pronto. Riprova non appena sarà caricato."
+      ],
       "An image link that could send information to another server when it loads.": [
         "Un link a un'immagine che, al momento del caricamento, potrebbe inviare informazioni a un altro server."
       ],
@@ -6140,6 +6158,9 @@
       "Check what your AIs store about you and delete what you no longer need.": [
         "Verifica ciò che l'IA memorizza su di te ed elimina ciò che non ti serve più."
       ],
+      "Checking the chat’s messages and files before moving it to ${ projectName }. This can take a while on a slow connection.": [
+        "Sto controllando i messaggi e i file della chat prima di spostarli in ${ projectName }. Quest'operazione potrebbe richiedere del tempo con una connessione lenta."
+      ],
       "Checking your plan, try again in a moment.": [
         "Verifica il tuo piano e riprova tra un attimo."
       ],
@@ -6182,6 +6203,9 @@
       "Code · ${ langLabel }": [
         "Codice · ${ langLabel }"
       ],
+      "Confirming moves the chat and its available files to ${ recovery.name }. Once the copy syncs, we remove the original chat.": [
+        "Dopo la conferma, la chat e i relativi file vengono spostati in ${ recovery.name }. Una volta sincronizzata la copia, la chat originale verrà eliminata."
+      ],
       "Connect ${ MAIL_APP_NAME }, your files, Jira, Linear and more, so ${ LUMO_SHORT_APP_NAME } can work with the things you already use.": [
         "Connetti ${ MAIL_APP_NAME }; i file Jira, Linear e molto altro, in modo che ${ LUMO_SHORT_APP_NAME } possa lavorare con ciò che già utilizzi."
       ],
@@ -6211,6 +6235,9 @@
       ],
       "Copied to clipboard": [
         "Copiato negli appunti"
+      ],
+      "Could not load ${ filename }. You can continue without this file.": [
+        "Impossibile caricare ${ filename }. Puoi continuare senza questo file."
       ],
       "Create documents, images, and more in your chats. Sign in or create a free account to save your creations.": [
         "Crea documenti, immagini e altro ancora nelle tue chat. Accedi o crea un account gratuito per salvare le tue creazioni."
@@ -6386,6 +6413,9 @@
       "If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.": [
         "Se Claude ti fornisce un file manifesto JSON, usa i link al suo interno per scaricare i file ZIP della conversazione. Puoi anche caricare il manifesto nel passaggio successivo e ti verrà mostrato il link."
       ],
+      "If the files may still be syncing, cancel and try again later. A copy may still be on the device that created the file or in an earlier download. If you think you have a copy, find it and save it before continuing.": [
+        "Se i file sono ancora in fase di sincronizzazione, annulla e riprova più tardi. Una copia potrebbe essere ancora presente sul dispositivo che ha creato il file o in un download precedente. Se pensi di averne una copia, trovala e salvala prima di continuare."
+      ],
       "Image": [
         "Immagine"
       ],
@@ -6458,9 +6488,6 @@
         "Spartizione di ${ current } su ${ total } conversazione in ${ projectName }…",
         "Spartizione di ${ current } su ${ total } conversazioni in ${ projectName }…"
       ],
-      "Moving chat to ${ projectName }: downloading its messages and files. This can take a while on a slow connection.": [
-        "Spostamento della chat su ${ projectName }: scaricamento dei messaggi e dei file. L'operazione potrebbe richiedere un po' di tempo se la connessione è lenta."
-      ],
       "Moving chat to ${ projectName }: finishing up…": [
         "Spostamento della chat in ${ projectName } quasi terminato..."
       ],
@@ -6470,6 +6497,9 @@
       ],
       "Moving chat to ${ projectName }: saving the copy…": [
         "Spostamento della chat su ${ projectName }: salvataggio della copia in corso…"
+      ],
+      "Moving chat…": [
+        "Spostamento della chat in corso…"
       ],
       "Next run in ${ count } day": [
         "Prossima esecuzione tra ${ count } giorno",
@@ -6724,6 +6754,9 @@
       ],
       "Skipped": [
         "Saltati"
+      ],
+      "Some attachments could not be restored.": [
+        "Impossibile ripristinare alcuni allegati."
       ],
       "Some chats could not be fully exported:": [
         "Impossibile esportare completamente alcune chat:"
@@ -7018,6 +7051,10 @@
       ],
       "Waiting for your approval": [
         "In attesa di approvazione"
+      ],
+      "We checked this device and the server and could not find ${ missingCount } file referenced by this chat.": [
+        "Questo dispositivo e il server sono stati controllati e non è stato possibile trovare il file ${ missingCount } a cui fa riferimento questa chat.",
+        "Questo dispositivo e il server sono stati controllati e non è stato possibile trovare i file ${ missingCount } a cui fa riferimento questa chat."
       ],
       "We couldn’t find a conversation download link in this manifest. Download your conversations ZIP from Claude, then upload it here.": [
         "Impossibile trovare un link per il download della conversazione in questo manifesto. Scarica il file ZIP della conversazione da Claude, poi caricalo qui."
@@ -7495,6 +7532,9 @@
       ],
       "File path": [
         "Percorso file"
+      ],
+      "Filename unavailable": [
+        "Nome del file non disponibile"
       ],
       "Files": [
         "File"
@@ -8687,6 +8727,10 @@
         "${ urlCount } URL",
         "${ urlCount } URL"
       ],
+      "Analysed a file": [
+        "Ho analizzato un file",
+        "Ho analizzato dei file"
+      ],
       "Analysing a file": [
         "Sto analizzando un file",
         "Sto analizzando dei file"
@@ -8715,6 +8759,10 @@
       ],
       "Checked prices": [
         "Verifica dei prezzi"
+      ],
+      "Checked the weather": [
+        "Ho controllato il meteo",
+        "Ho controllato le previsioni del tempo"
       ],
       "Checked the weather in ${ location }": [
         "Ho controllato le previsioni del tempo a ${ location }"
@@ -8851,6 +8899,10 @@
       ],
       "Licking the notes into shape": [
         "Riorganizza gli appunti"
+      ],
+      "Looked at your image": [
+        "Ho dato un'occhiata alla tua immagine",
+        "Ho dato un'occhiata alle tue immagini"
       ],
       "Looked things up online": [
         "Ricerca online completata"
@@ -9538,6 +9590,9 @@
       "Move to project": [
         "Sposta a progetto"
       ],
+      "Move without missing files?": [
+        "Spostare senza i file mancanti?"
+      ],
       "Move your skills to ${ LUMO_SHORT_APP_NAME }": [
         "Trasferisci le tue competenze su ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -9864,8 +9919,14 @@
       "Preview unavailable": [
         "Anteprima non disponibile"
       ],
+      "Some files could not be found. Choose Move to project from the affected chat’s menu to continue without the missing files.": [
+        "Impossibile trovare alcuni file. Scegli Sposta a progetto dal menu della chat interessata per continuare senza i file mancanti."
+      ],
       "This folder contains ${ result.totalFiles } indexable files. Only the first ${ MAX_INDEXABLE_FILES } files were indexed. ${ result.skippedFiles } files were skipped.": [
         "Questa cartella contiene ${ result.totalFiles } file indicizzabili. Sono stati indicizzati solo i primi ${ MAX_INDEXABLE_FILES } file. ${ result.skippedFiles } file sono stati ignorati."
+      ],
+      "This move cannot be undone.": [
+        "Impossibile annullare questo spostamento."
       ],
       "This will also permanently delete:": [
         "Questo eliminerà anche permanentemente:"
@@ -11713,6 +11774,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di perdite dei tuoi dati."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità, con alias hide-my-email illimitati e avvisi sul dark web nel caso in cui i tuoi dati vengano divulgati."
+      ],
       "${ waiting } more approval waiting": [
         "${ waiting } altra approvazione in attesa",
         "${ waiting } altre approvazioni in attesa"
@@ -11930,6 +11994,9 @@
       ],
       "Google Pay mark": [
         "Marchio Google Pay"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias Hide-my-email e avvisi sul dark web"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Se stai avendo problemi con la creazione del tuo account, chiedi un invito e ti risponderemo entro un giorno lavorativo."
@@ -12649,6 +12716,9 @@
       "Notification": [
         "Notifica"
       ],
+      "Open ${ row.name }": [
+        "Apri ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operativo"
       ],
@@ -12657,6 +12727,9 @@
       ],
       "Optional": [
         "Facoltativo"
+      ],
+      "Optional add-ons": [
+        "Componenti aggiuntivi opzionali"
       ],
       "Other amount": [
         "Altro importo"
@@ -13602,6 +13675,9 @@
       "${ seats } seat included": [
         "${ seats } licenza inclusa",
         "${ seats } licenze incluse"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videochiamate crittografate end-to-end"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puoi avere fino a ${ TRIAL_MAX_MEET_SEATS } licenze ${ MEET_SHORT_APP_NAME } durante il periodo di prova."

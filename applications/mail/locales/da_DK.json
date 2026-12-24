@@ -1606,6 +1606,9 @@
       "Toggle settings": [
         "Åbn/luk indstillinger"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Vis/skjul undermapper i ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Slå VPN-kontrolpanel til/fra"
       ],
@@ -2807,9 +2810,6 @@
       ],
       "Strict no-logs policy": [
         "Streng nul-log-politik"
-      ],
-      "Unlimited daily chats": [
-        "Ubegrænsede daglige chats"
       ],
       "Unlimited favorites for quick access": [
         "Ubegrænsede favoritter til hurtig adgang"
@@ -4722,11 +4722,18 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan ikke oprette forbindelse til din eksterne konto"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } er blevet opdateret. Opdater siden."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } for <${ email }>. Du kan tilføje en anden nøgle eller deaktivere kryptering for denne kontakt for at løse problemet."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kan også tjekke vores ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } element kunne ikke flyttes",
+        "${ failureItems.length } elementer kunne ikke flyttes"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } er dit brugernavn. For at oprette ${ emailAddress } skal du gå til Indstillinger > Identitet og adresser > Kort domæne (pm.me)"
@@ -4808,6 +4815,9 @@
       ],
       "Cannot export this contact": [
         "Kan ikke eksportere denne kontakt"
+      ],
+      "Cannot find move target": [
+        "Kan ikke finde mål for flytningen"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan ikke flytte et element uden et gyldigt navn – omdøb det først"
@@ -4977,9 +4987,6 @@
       "Expiration date cannot be in the past": [
         "Udløbsdatoen kan ikke være i fortiden"
       ],
-      "Failed loading group members": [
-        "Kunne ikke indlæse gruppemedlemmer"
-      ],
       "Failed to create folder": [
         "Kunne ikke oprette mappe"
       ],
@@ -5006,6 +5013,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Kryptering af vedhæftning mislykkedes. Forsøg igen."
+      ],
+      "Failed to expand folder": [
+        "Kunne ikke udvide mappe"
       ],
       "Failed to get invitee keys": [
         "Kunne ikke hente de inviteredes nøgler"
@@ -5167,9 +5177,6 @@
       ],
       "Name must not be empty": [
         "Navnet må ikke være tomt"
-      ],
-      "Network error": [
-        "Netværksfejl"
       ],
       "Network error: Please check your connection and try again.": [
         "Netværksfejl: Tjek din forbindelse og forsøg igen."
@@ -7395,6 +7402,9 @@
         "Alle dine kontakter, op til en grænse på ${ maxContact }, vil blive importeret",
         "Alle dine kontakter, op til en grænse på ${ maxContact }, vil blive importeret"
       ],
+      "Already in this folder": [
+        "Allerede i denne mappe"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -7553,6 +7563,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Kan du ikke finde det, du leder efter? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Kan ikke flytte en mappe ind i sig selv"
+      ],
+      "Can't write into folder": [
+        "Kan ikke skrive i mappen"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Kan du ikke huske din adgangskode? Vi kan hjælpe dig med at rydde de krypterede data for alle kontakter krypteret med denne nøgle og i processen afvise advarslen."
@@ -8909,6 +8925,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Det ser ud til, at du er nået i bund"
+      ],
+      "Select a destination folder": [
+        "Vælg en destinationsmappe"
+      ],
+      "Select a folder to move to.": [
+        "Vælg en mappe at flytte til."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Vælg alle ${ elementsCount } i ${ location }",
@@ -13224,8 +13246,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" oprettet"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" flyttet"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } oprettet"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } element flyttet",
+        "${ numberOfItems } elementer flyttet"
       ],
       "${ reason } has been disabled": [
         "${ reason } er blevet deaktiveret"
@@ -13250,6 +13279,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Møde-ID kopieret til udklipsholder"
+      ],
+      "Move ${ n } file": [
+        "Flyt ${ n } fil",
+        "Flyt ${ n } filer"
+      ],
+      "Move ${ n } folder": [
+        "Flyt ${ n } mappe",
+        "Flyt ${ n } mapper"
+      ],
+      "Move ${ n } item": [
+        "Flyt ${ n } element",
+        "Flyt ${ n } elementer"
       ],
       "Passcode copied to clipboard": [
         "Adgangskode kopieret til udklipsholder"
@@ -14392,6 +14433,9 @@
       ],
       "Enter a name": [
         "Indtast et navn"
+      ],
+      "Enter a new folder name": [
+        "Indtast et nyt mappenavn"
       ],
       "Filter folders": [
         "Filtrér mapper"
@@ -16865,6 +16909,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Skriv bedre e-mails med ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Opret en ny mappe"
       ],
       "Create contact": [
         "Opret kontakt"

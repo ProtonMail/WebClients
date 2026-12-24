@@ -40,6 +40,9 @@
       "Activate recovery": [
         "激活恢复"
       ],
+      "Add": [
+        "添加"
+      ],
       "Add a payment method": [
         "添加支付方式"
       ],
@@ -90,6 +93,9 @@
       ],
       "Chat with us": [
         "与我们实时对话"
+      ],
+      "Clear": [
+        "清除"
       ],
       "Close": [
         "关闭"
@@ -319,6 +325,9 @@
       "More info: ${ safeTitle }": [
         "更多信息：${ safeTitle }"
       ],
+      "More options": [
+        "更多选项"
+      ],
       "More options for accounts": [
         "更多账户选项"
       ],
@@ -342,6 +351,9 @@
       ],
       "Next month": [
         "下个月"
+      ],
+      "Next page": [
+        "下一页"
       ],
       "No, it wasn't me": [
         "不是我本人"
@@ -382,6 +394,9 @@
       "Previous month": [
         "上个月"
       ],
+      "Previous page": [
+        "上一页"
+      ],
       "Print": [
         "打印"
       ],
@@ -399,6 +414,9 @@
       ],
       "Remove": [
         "移除"
+      ],
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
       ],
       "Remove access": [
         "移除访问权"
@@ -462,6 +480,9 @@
       ],
       "Save changes": [
         "保存更改"
+      ],
+      "Save here": [
+        "保存到此处"
       ],
       "Save preferences": [
         "保存偏好"
@@ -612,6 +633,9 @@
       ],
       "Upgrade now": [
         "立即升级账户"
+      ],
+      "Upload": [
+        "已上传"
       ],
       "Upload and share files": [
         "上传并分享文件"
@@ -1043,11 +1067,11 @@
       "Limited favorites": [
         "收藏数量有限"
       ],
+      "More daily chats": [
+        "每日更多聊天次数"
+      ],
       "Strict no-logs policy": [
         "严格的无日志政策"
-      ],
-      "Unlimited daily chats": [
-        "无限聊天次数"
       ],
       "Unlimited favorites for quick access": [
         "无限收藏，快速访问"
@@ -2151,6 +2175,14 @@
         "下载 Windows 版"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 个文件夹"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 个项目"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "在 ${ DRIVE_SHORT_APP_NAME } 中打开"
@@ -2374,6 +2406,9 @@
       "Failed to load recent documents": [
         "加载最近使用的文档失败"
       ],
+      "Failed to open folder": [
+        "无法打开文件夹"
+      ],
       "Failed to remove older revisions": [
         "删除旧版本失败"
       ],
@@ -2420,7 +2455,7 @@
         "无效优惠券"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Invalid verification code": [
         "验证码无效"
@@ -2460,6 +2495,9 @@
       ],
       "No file data was received. Please try again.": [
         "未收到任何文件数据，请重试！"
+      ],
+      "No file to upload": [
+        "没有要上传的文件"
       ],
       "Not a valid number": [
         "无效号码"
@@ -2551,6 +2589,9 @@
       "Something went wrong": [
         "出了些问题"
       ],
+      "Something went wrong, please try again later": [
+        "发生错误，请稍后重试"
+      ],
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
       ],
@@ -2629,6 +2670,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "无法加载 VPN 控制面板！请检查您的网络连接，然后重试。"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "未知冲突策略：${ strategy }"
+      ],
       "Unknown error": [
         "未知错误"
       ],
@@ -2637,6 +2681,9 @@
       ],
       "Update Too Large": [
         "更新过大"
+      ],
+      "Upload failed": [
+        "上传失败"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "请使用小写字母、数字和连字符。"
@@ -2667,6 +2714,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "我们无法通过此类方式发送验证码。"
+      ],
+      "We were not able to load some items": [
+        "我们无法加载部分项目"
       ],
       "Wrong billing address": [
         "错误的账单地址"
@@ -2940,6 +2990,9 @@
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
       ],
+      "${ selectedCount } selected": [
+        "已选择 ${ selectedCount }"
+      ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
       ],
@@ -3077,6 +3130,9 @@
       ],
       "Copy your referral link": [
         "复制您的推荐链接"
+      ],
+      "Could not check folder permissions": [
+        "无法检查文件夹权限"
       ],
       "Country code": [
         "国家/地区代码"
@@ -3339,6 +3395,12 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "链接中未提供文档，请返回 ${ DRIVE_APP_NAME } 并选择一个文档。"
       ],
+      "No folders here": [
+        "此处没有文件夹"
+      ],
+      "No other folders here": [
+        "此处没有其他文件夹"
+      ],
       "No recent documents match your search.": [
         "未找到符合您搜索条件的近期文档。"
       ],
@@ -3362,6 +3424,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "糟糕！此电子表格无法保存您最近的编辑，因此我们已暂停编辑以防止您丢失工作。"
+      ],
+      "Open a folder first": [
+        "请先打开文件夹"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "打开指南并查看推荐操作和实用链接。"
@@ -3525,6 +3590,12 @@
       "The Beginning": [
         "开始"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下载次数是在线预览和实际下载的总次数。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
       ],
@@ -3554,6 +3625,12 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "该文档可能不存在，或者您可能没有权限查看该文档。您可以尝试重新加载页面，看看问题是否仍然存在，或者联系所有者以获得访问权限。"
+      ],
+      "This folder is empty": [
+        "此文件夹为空"
+      ],
+      "This folder is view only": [
+        "此文件夹仅可查看"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "这是用户将看到的组织名称或昵称，您可以随时更改。"
@@ -3611,6 +3688,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "升级以保留您的 ${ planTitle } 权益！"
+      ],
+      "Uploaded": [
+        "已上传"
       ],
       "Uppercase and lowercase letters": [
         "大写字母和小写字母"
@@ -3989,6 +4069,9 @@
       "Integrated 2FA authenticator": [
         "内置 2FA 验证器"
       ],
+      "Item #${ position }": [
+        "项目 #${ position }"
+      ],
       "Let our AI help with this request": [
         "让我们的 AI 协助处理此请求"
       ],
@@ -4004,11 +4087,17 @@
       "Mark as verified": [
         "标记为已验证"
       ],
+      "Modified": [
+        "修改时间"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "必须至少有 ${ MIN_PASSWORD_LENGTH } 个字符"
       ],
       "My files": [
         "我的文件"
+      ],
+      "Name": [
+        "名称"
       ],
       "Navigation": [
         "导航栏"
@@ -4021,6 +4110,9 @@
       ],
       "Not selected": [
         "未选中"
+      ],
+      "Open ${ row.name }": [
+        "打开 ${ row.name }"
       ],
       "Operating system": [
         "操作系统"
@@ -4049,6 +4141,9 @@
       "Reveal password": [
         "显示密码"
       ],
+      "Scrollable content": [
+        "可滚动内容"
+      ],
       "Selected": [
         "已选中"
       ],
@@ -4057,6 +4152,9 @@
       ],
       "Shared with me": [
         "与我共享"
+      ],
+      "Size": [
+        "大小"
       ],
       "Skip feedback": [
         "跳过反馈"
@@ -5770,6 +5868,9 @@
       "Message": [
         "邮件"
       ],
+      "New folder": [
+        "新建文件夹"
+      ],
       "Organization name": [
         "组织名称"
       ],
@@ -6184,6 +6285,12 @@
       ],
       "New spreadsheet": [
         "新建电子表格"
+      ],
+      "Open in ${ appName }": [
+        "在 ${ appName } 中打开"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "在 ${ appName } (Beta) 中打开"
       ],
       "Tab Separated Values (.tsv)": [
         "制表符分隔值 (.tsv)"
@@ -6979,6 +7086,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "稍后保存在 ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "保存到文件夹"
+      ],
       "Security center": [
         "安全中心"
       ],
@@ -7032,6 +7142,9 @@
       ],
       "Something went wrong": [
         "出了些问题"
+      ],
+      "Sort files/folders": [
+        "文件/文件夹排序"
       ],
       "Stop sharing?": [
         "要停止共享吗？"

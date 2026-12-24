@@ -166,6 +166,9 @@
       "Collapse": [
         "收起"
       ],
+      "Collapse Pass Monitor alerts": [
+        "折叠 Pass Monitor 警报"
+      ],
       "Configure": [
         "配置"
       ],
@@ -235,6 +238,9 @@
       "Create a ${ BRAND_NAME } account": [
         "创建 ${ BRAND_NAME } 账户"
       ],
+      "Create a login": [
+        "创建登录信息"
+      ],
       "Create a new vault": [
         "创建新保险库"
       ],
@@ -290,7 +296,7 @@
         "删除全部"
       ],
       "Delete it, I will never need it": [
-        "删除它，我不在需要这个了"
+        "删除它，我不再需要它了"
       ],
       "Delete mailbox": [
         "删除邮箱"
@@ -329,7 +335,7 @@
         "不再显示"
       ],
       "Do not show again when I press": [
-        "当我按下时不再显示"
+        "以后按下此快捷键时不再显示"
       ],
       "Do not show on this website": [
         "请勿在本网站上显示"
@@ -367,11 +373,14 @@
       "Expand": [
         "展开"
       ],
+      "Expand Pass Monitor alerts": [
+        "展开 Pass Monitor 警报"
+      ],
       "Export": [
         "导出"
       ],
       "Fill in": [
-        "填写"
+        "填充"
       ],
       "Fill password": [
         "填写密码"
@@ -409,11 +418,14 @@
       "Hide": [
         "隐藏"
       ],
+      "Hide passwords": [
+        "隐藏密码"
+      ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "如何从${ PROVIDER_INFO_MAP[form.values.provider].title }导出我的数据？"
       ],
       "How to use ${ PASS_APP_NAME }": [
-        "如何使用${ PASS_APP_NAME }"
+        "如何使用 ${ PASS_APP_NAME }"
       ],
       "Ignore": [
         "忽略"
@@ -476,7 +488,7 @@
         "成为编辑者"
       ],
       "Make manager": [
-        "设为管理员"
+        "设为管理者"
       ],
       "Make viewer": [
         "成为查看者"
@@ -495,6 +507,9 @@
       ],
       "Maximum views": [
         "最大访问次数"
+      ],
+      "More details about how to export": [
+        "有关如何导出的更多详情"
       ],
       "More info": [
         "更多信息"
@@ -540,6 +555,9 @@
       ],
       "OK": [
         "确定"
+      ],
+      "Open item": [
+        "打开项目"
       ],
       "Open navigation": [
         "打开导航栏"
@@ -601,6 +619,9 @@
       "Remove member": [
         "移除成员"
       ],
+      "Remove passkey": [
+        "移除通行密钥"
+      ],
       "Rename": [
         "重命名"
       ],
@@ -646,6 +667,9 @@
       "Save": [
         "保存"
       ],
+      "Save as new": [
+        "另存为新项目"
+      ],
       "Save passkey": [
         "保存通行密钥"
       ],
@@ -682,6 +706,9 @@
       "Set extra password": [
         "设置额外密码"
       ],
+      "Set up offline access": [
+        "设置离线访问"
+      ],
       "Setup 2FA": [
         "设置 2FA"
       ],
@@ -701,7 +728,7 @@
         "显示"
       ],
       "Show advanced options": [
-        "显示进阶选项"
+        "显示高级选项"
       ],
       "Show Less": [
         "收起"
@@ -720,6 +747,9 @@
       ],
       "Sign out": [
         "登出"
+      ],
+      "Skip for now": [
+        "暂时跳过"
       ],
       "Start from scratch": [
         "从零开始"
@@ -741,6 +771,9 @@
       ],
       "To mailbox": [
         "转到邮箱"
+      ],
+      "Toggle section": [
+        "切换分区"
       ],
       "Transfer aliases": [
         "转移别名"
@@ -782,7 +815,7 @@
         "更新登录信息"
       ],
       "Updating": [
-        "正在获取新邮件"
+        "正在更新"
       ],
       "Upgrade": [
         "升级账户"
@@ -882,8 +915,11 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "还有 ${ count } 个"
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } 通过付费计划提供。升级后可立即访问。"
+        "${ DARK_WEB_MONITORING_NAME } 仅在付费套餐中提供。升级即可立即使用。"
       ],
       "${ total } other login uses the same password": [
         "其他 ${ total } 个登录项目使用相同密码"
@@ -911,6 +947,9 @@
       ],
       "Change your passwords": [
         "更改密码"
+      ],
+      "Check if you're reusing passwords": [
+        "检查您是否重复使用密码"
       ],
       "Check if your passwords have been exposed": [
         "检查您的密码是否已泄漏"
@@ -943,7 +982,7 @@
         "使用这些指南和技巧，让您的信息更安全、更私密。"
       ],
       "List of domains where certain auto functions in ${ PASS_SHORT_APP_NAME } (Autofill, Autosuggest, Autosave) should not be run.${ infoText }": [
-        "${ PASS_SHORT_APP_NAME } 中某些自动功能（自动填写、自动建议、自动保存）不应运行的域列表。${ infoText }"
+        "${ PASS_SHORT_APP_NAME } 中某些自动功能（自动填充、自动建议、自动保存）不应运行的域名列表。${ infoText }"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
         "我们的顶尖安全体系，由人工智能技术驱动，专为寻求高标准安全防护的用户而生。${ learnMoreLink }"
@@ -978,6 +1017,9 @@
       "This login password appears in a data breach. Please visit the service and change the password.": [
         "此登录密码出现在数据泄露事件中，请访问该服务并更改密码。"
       ],
+      "This login uses the same password as another item.": [
+        "此登录信息与其他项目使用相同的密码。"
+      ],
       "This service offers 2FA. Enable it for added account security.": [
         "该服务提供 2FA。启用它可提高账户安全性。"
       ],
@@ -1003,8 +1045,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } 未及时响应。"
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } 未响应。"
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "无法解析 ${ provider } 文件。${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "生物识别解锁检查正在进行中。"
       ],
       "A desktop unlock check is already in progress.": [
         "桌面解锁检查正在进行中。"
@@ -1016,7 +1067,7 @@
         "暂时无法更新别名。请稍后再试"
       ],
       "Alias options could not be resolved": [
-        "无法解决别名选项问题"
+        "无法解析别名选项"
       ],
       "An error occured during the import process": [
         "导入过程中出现错误"
@@ -1070,7 +1121,7 @@
         "无法离开项目。"
       ],
       "Could not leave vault.": [
-        "无法离开保险库。"
+        "无法退出保险库。"
       ],
       "Could not load recommendations at the moment.": [
         "目前无法加载建议。"
@@ -1079,7 +1130,7 @@
         "无法打开创建的保险库"
       ],
       "Could not open invited vault": [
-        "无法打开受邀保险库"
+        "无法打开受邀的保险库"
       ],
       "Could not open updated vault": [
         "无法打开已更新的保险库"
@@ -1139,13 +1190,10 @@
         "请输入您的用户名（不含 @example.com 域名）"
       ],
       "Error reporting problem": [
-        "错误报告"
+        "上报问题时出错"
       ],
       "Expiration must be between 1 hour and 1 year": [
         "过期时间必须在 1 小时至 1 年之间"
-      ],
-      "Failed loading group members": [
-        "加载群组成员失败"
       ],
       "Failed removing the invite.": [
         "移除邀请失败。"
@@ -1193,7 +1241,7 @@
         "删除文件夹失败"
       ],
       "Failed to delete selected items": [
-        "删除失败"
+        "删除所选项目失败"
       ],
       "Failed to delete the contact": [
         "无法删除联系人"
@@ -1297,6 +1345,9 @@
       "Failed updating monitoring status for this email address": [
         "更新此邮箱地址的监测状态失败"
       ],
+      "Failed updating monitoring status for this item": [
+        "更新此项目的监测状态失败"
+      ],
       "File could not be parsed": [
         "文件无法解析"
       ],
@@ -1331,13 +1382,13 @@
         "密码管理器无效"
       ],
       "Invalid URL": [
-        "链接无效"
+        "网址无效"
       ],
       "Invitation could not be accepted": [
-        "邀请无法被接受"
+        "无法接受邀请"
       ],
       "Invitation could not be rejected": [
-        "邀请无法拒绝"
+        "无法拒绝邀请"
       ],
       "Item content cannot exceed 40KB": [
         "项目内容不能超过 40KB"
@@ -1352,7 +1403,7 @@
         "如果您的任何项目字段包含意外的逗号、引号或多行，LastPass 将导出损坏的 CSV 文件"
       ],
       "Missing passkey": [
-        "缺少密钥"
+        "缺少通行密钥"
       ],
       "Moving item failed": [
         "移动项目失败"
@@ -1370,16 +1421,16 @@
         "无效号码"
       ],
       "Passphrase is incorrect": [
-        "密码不正确"
+        "密码短语不正确"
       ],
       "Passwords do not match": [
         "密码不匹配"
       ],
       "Permission denied for ${ domainsJSX } website access.": [
-        "权限被拒绝，无法访问 ${ domainsJSX } 网站"
+        "权限被拒绝，无法访问 ${ domainsJSX } 网站。"
       ],
       "Permission denied for website access.": [
-        "访问网站的权限被拒绝"
+        "访问网站的权限被拒绝。"
       ],
       "PIN codes do not match": [
         "两次输入的 PIN 码不一致"
@@ -1403,7 +1454,7 @@
         "恢复项目失败"
       ],
       "Restoring trashed items failed": [
-        "恢复已销毁项目失败"
+        "恢复回收站中的项目失败"
       ],
       "Secure link could not be created.": [
         "无法创建安全链接。"
@@ -1427,7 +1478,7 @@
         "出了些问题"
       ],
       "Something went wrong. Please reload the ${ PASS_APP_NAME } extension. This issue has been logged": [
-        "出错了。请重新加载 ${ PASS_APP_NAME } 扩展。此问题已被记录"
+        "出错了。请重新加载 ${ PASS_APP_NAME } 扩展。此问题已记录"
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "${ PASS_APP_NAME } 电脑版未及时响应！"
@@ -1478,7 +1529,7 @@
         "失败次数过多，请重新登录。"
       ],
       "Trashing item failed": [
-        "丢弃项目失败"
+        "将项目移至回收站失败"
       ],
       "Try using only letters, numerals, and _.-": [
         "请使用英文字母、阿拉伯数字或 _ . - 符号"
@@ -1499,7 +1550,7 @@
         "未知项目"
       ],
       "Unknown passkey": [
-        "未知密钥"
+        "未知通行密钥"
       ],
       "Unlock failure": [
         "解锁失败"
@@ -1529,7 +1580,7 @@
         "保险库 “${ payload.content.name }” 创建失败"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "保险库 “${ vaultData.name }” 无法创建"
+        "无法创建保险库 “${ vaultData.name }”"
       ],
       "Vault name does not match": [
         "保险库名称不匹配"
@@ -1547,7 +1598,7 @@
         "密码错误"
       ],
       "Wrong PIN code. Try again.": [
-        "解锁密码错误，请重试。"
+        "PIN 码错误，请重试。"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "恢复短语错误，请重试或使用其他恢复方法。"
@@ -1644,20 +1695,179 @@
       ]
     },
     "Import Tutorial": {
+      "${ name } saves your passwords in the ${ passwords } app. Open it and go to ${ file } → ${ exportAll }.": [
+        "${ name } 会将您的密码保存在 ${ passwords } 应用中。打开该应用并前往 ${ file } → ${ exportAll }。"
+      ],
+      "Account & Data": [
+        "账户与数据"
+      ],
+      "Advanced Options": [
+        "高级选项"
+      ],
+      "As a security measure, LastPass will email you to confirm the request. Open the email and click ${ continueExport }.": [
+        "作为安全措施，LastPass 会通过电子邮件请您确认此请求。打开邮件并点击 ${ continueExport }。"
+      ],
+      "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
+        "在确认界面，请重新登录您的 ${ name } 保险库，并再次前往 ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }。"
+      ],
+      "Autofill and passwords": [
+        "自动填充和密码"
+      ],
+      "Choose ${ formatJson } as the file format, click ${ exportLabel } and confirm with your master password.": [
+        "选择 ${ formatJson } 作为文件格式，点击 ${ exportLabel } 并使用您的主密码确认。"
+      ],
+      "Choose JSON downloads": [
+        "选择 JSON 下载"
+      ],
+      "Choose the file format → Select ${ exportLabel }.": [
+        "选择文件格式 → 选择 ${ exportLabel }。"
+      ],
+      "Click ${ exportLabel }.": [
+        "点击 ${ exportLabel }。"
+      ],
+      "Continue export": [
+        "继续导出"
+      ],
+      "CSV...": [
+        "CSV..."
+      ],
+      "Download file": [
+        "下载文件"
+      ],
+      "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
+        "输入您的 1Password 主密码，确保已选择 ${ format1pux }，然后点击 ${ exportData }。"
+      ],
       "Export": [
         "导出"
       ],
+      "Export All Passwords to File": [
+        "将所有密码导出到文件"
+      ],
+      "Export Data": [
+        "导出数据"
+      ],
+      "Export data": [
+        "导出数据"
+      ],
+      "Export file format: 1PUX": [
+        "导出文件格式：1PUX"
+      ],
+      "Export items": [
+        "导出项目"
+      ],
+      "Export passwords": [
+        "导出密码"
+      ],
+      "Export to CSV": [
+        "导出为 CSV"
+      ],
+      "Export to TXT": [
+        "导出为 TXT"
+      ],
+      "File": [
+        "文件"
+      ],
+      "Go to ${ exportPasswords } and select ${ downloadFile }.": [
+        "前往 ${ exportPasswords } 并选择 ${ downloadFile }。"
+      ],
+      "Go to ${ passwords }.": [
+        "前往 ${ passwords }。"
+      ],
+      "Go to the settings to locate the export action.": [
+        "前往设置找到导出操作。"
+      ],
+      "Go to ☰ → ⚙ ${ settings } → Click ${ downloadFile }.": [
+        "前往 ☰ → ⚙ ${ settings } → 点击 ${ downloadFile }。"
+      ],
+      "Google Password Manager": [
+        "Google 密码管理工具"
+      ],
+      "Identify your password manager.": [
+        "确认您使用的密码管理器。"
+      ],
+      "Manage your vault": [
+        "管理您的保险库"
+      ],
+      "Microsoft password manager": [
+        "Microsoft 密码管理器"
+      ],
+      "More actions": [
+        "更多操作"
+      ],
+      "Navigate to ${ settings } tab.": [
+        "前往 ${ settings } 标签页。"
+      ],
+      "Open ${ name } and go to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }.": [
+        "打开 ${ name } 并前往 ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }。"
+      ],
+      "Open ${ name } and go to ${ file } → ${ exportLabel } → your 1Password username.": [
+        "打开 ${ name } 并前往 ${ file } → ${ exportLabel } → 您的 1Password 用户名。"
+      ],
+      "Open ${ name } and go to ${ menu } → ${ option }.": [
+        "打开 ${ name } 并前往 ${ menu } → ${ option }。"
+      ],
       "Open ${ name } and go to ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }.": [
-        "打开${ name }并前往 ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }."
+        "打开 ${ name } 并前往 ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }。"
+      ],
+      "Open ${ name } and go to ☰ → ${ settings } → ${ autoFill }.": [
+        "打开 ${ name } 并前往 ☰ → ${ settings } → ${ autoFill }。"
+      ],
+      "Open ${ name } and select ${ file } → ${ exportLabel } → ${ csv }.": [
+        "打开 ${ name } 并选择 ${ file } → ${ exportLabel } → ${ csv }。"
+      ],
+      "Open ${ name } and select ${ menu } → ${ option }.": [
+        "打开 ${ name } 并选择 ${ menu } → ${ option }。"
       ],
       "Open ${ name } and select ${ settings }.": [
-        "打开${ name }并选择${ settings }."
+        "打开 ${ name } 并选择 ${ settings }。"
+      ],
+      "Open ${ name } and select ⋯.": [
+        "打开 ${ name } 并选择 ⋯。"
+      ],
+      "Open ${ name } and select ☰ → ${ passwords }.": [
+        "打开 ${ name } 并选择 ☰ → ${ passwords }。"
+      ],
+      "Passwords": [
+        "密码"
+      ],
+      "Passwords and Autofill": [
+        "密码和自动填充"
+      ],
+      "Passwords and autofill": [
+        "密码和自动填充"
+      ],
+      "Select ${ exportLabel } → ${ chooseJson } → ${ exportAgain }.": [
+        "选择 ${ exportLabel } → ${ chooseJson } → ${ exportAgain }。"
+      ],
+      "Select ${ menu } → ${ option }.": [
+        "选择 ${ menu } → ${ option }。"
+      ],
+      "Select ${ option }.": [
+        "选择 ${ option }。"
+      ],
+      "Select the export format CSV.": [
+        "选择导出格式 CSV。"
+      ],
+      "Select ⋯ → ${ exportPasswords }.": [
+        "选择 ⋯ → ${ exportPasswords }。"
+      ],
+      "Settings": [
+        "设置"
+      ],
+      "Submit": [
+        "提交"
+      ],
+      "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
+        "此时，您需要再次确认您的 ${ name } 用户名和密码。请点击 ${ submit }。"
       ],
       "Vault": [
         "保险库"
       ],
       "Vault options": [
         "保险库选项"
+      ],
+      "your username": [
+        "您的用户名"
       ]
     },
     "Info": {
@@ -1682,6 +1892,12 @@
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount } 已转发"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } 项已选"
+      ],
+      "${ imported } of ${ total } (${ percentage }%)": [
+        "${ imported } / ${ total } (${ percentage }%)"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } 希望与您管理的群组共享一个项目"
       ],
@@ -1696,6 +1912,9 @@
       ],
       "${ n } item": [
         "${ n } 项"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } 想要解锁浏览器扩展"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } 将始终可以访问"
@@ -1719,19 +1938,19 @@
         "${ PASS_APP_NAME } 将提示您保存或更新凭据。"
       ],
       "${ PASS_APP_NAME } will suggest authenticating using saved passkeys": [
-        "${ PASS_APP_NAME } 将建议使用已保存的密钥进行身份验证"
+        "${ PASS_APP_NAME } 将建议使用已保存的通行密钥进行身份验证"
       ],
       "${ PASS_APP_NAME } will suggest creating an email alias on sign-up forms.": [
         "${ PASS_APP_NAME } 将建议在注册表单上创建一个邮箱别名。"
       ],
       "${ PASS_APP_NAME } will suggest creating strong passwords on sign-up forms.": [
-        "${ PASS_APP_NAME } 将建议在注册表单上创建强大的密码。"
+        "${ PASS_APP_NAME } 将建议在注册表单上创建高强度密码。"
       ],
       "${ PASS_APP_NAME } will suggest saving passkeys.": [
-        "${ PASS_APP_NAME } 将建议保存密钥。"
+        "${ PASS_APP_NAME } 将建议保存通行密钥。"
       ],
       "${ PASS_SHORT_APP_NAME } is currently offline. Open the extension to unlock.": [
-        "${ PASS_SHORT_APP_NAME } 当前处于离线状态，请打开扩展程序以解锁。"
+        "${ PASS_SHORT_APP_NAME } 当前处于离线状态，请打开扩展以解锁。"
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
         "${ PASS_SHORT_APP_NAME } 离线模式已启用"
@@ -1773,13 +1992,13 @@
         "新版本 ${ PASS_APP_NAME } 可用，更新后即可享受最新功能和错误修复。"
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
-        "\"${ username }\" 的密钥将被保存并可在安装了 ${ PASS_APP_NAME } 的设备上使用。"
+        "\"${ username }\" 的通行密钥将被保存并可在安装了 ${ PASS_APP_NAME } 的设备上使用。"
       ],
       "Access successfully confirmed": [
         "访问已成功确认"
       ],
       "access to ${ domains }.": [
-        "访问 ${ domains }"
+        "访问 ${ domains }。"
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
         "访问 ${ PASS_APP_NAME } 将始终需要您的 ${ BRAND_NAME } 密码。"
@@ -1808,6 +2027,9 @@
       "Access your passwords on the go with our mobile apps.": [
         "使用我们的移动应用访问您的密码。"
       ],
+      "Add ${ domain }?": [
+        "添加 ${ domain }？"
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "添加支付方式，以便在试用结束后您的订阅能够继续使用。"
       ],
@@ -1818,13 +2040,16 @@
         "管理员"
       ],
       "After autofilling a login, its 2FA code is copied to the clipboard.": [
-        "自动填充登录信息后，其 2FA 代码会复制到剪贴板"
+        "自动填充登录信息后，其 2FA 代码会复制到剪贴板。"
       ],
       "After confirming, you will need to accept a permission prompt for ${ PASS_APP_NAME }.": [
         "确认后，您需要为 ${ PASS_APP_NAME } 接受一个权限提示"
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "成功导入数据后，为安全起见，您可以删除包含密码的 CSV 文件。"
+      ],
+      "Alert restored": [
+        "警报已恢复"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "别名已成功禁用。您将不再收到发送至 ${ item.aliasEmail } 的邮件。"
@@ -1863,7 +2088,7 @@
         "所有项目已成功移动"
       ],
       "All trashed items permanently deleted": [
-        "所有项目均已永久删除"
+        "回收站中的所有项目已永久删除"
       ],
       "All trashed items successfully restored": [
         "所有回收站中的项目已成功恢复"
@@ -1893,7 +2118,7 @@
         "自动将生成的密码复制到剪贴板"
       ],
       "Automatically fill in your saved payment information.": [
-        "自动填充您保存的付款信息"
+        "自动填充您保存的付款信息。"
       ],
       "Autosaved on ${ url }": [
         "已在 ${ url } 上自动保存"
@@ -1949,23 +2174,35 @@
       "Can view this item.": [
         "可以查看此项目。"
       ],
+      "Canceled by user": [
+        "已被用户取消"
+      ],
+      "Check ignored": [
+        "已忽略检查"
+      ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "正在检查 ${ compromised.progress.completed } / ${ compromised.progress.total } 个密码"
       ],
       "Choose a saved passkey to sign-in to ${ domain }": [
-        "请选择一个保存的密钥以登录到 ${ domain }"
+        "请选择一个已保存的通行密钥以登录到 ${ domain }"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "为“${ token.Name }”选择保险库并为每个保险库设置查看者或编辑者。管理者访问权限（如有）以只读方式显示。"
       ],
       "Close this window in order to use a security key or another passkey.": [
         "关闭此窗口，以便使用安全密钥或其他通行密钥。"
       ],
       "Close this window in order to use another passkey manager.": [
-        "关闭此窗口以便使用另一个密码管理器。"
+        "关闭此窗口以便使用另一个通行密钥管理器。"
       ],
       "Confirm your extra password to proceed with its removal.": [
         "确认您的额外密码以继续删除。"
       ],
       "Congratulations, your access has been confirmed": [
         "恭喜，您的访问权限已确认"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "请联系您的管理员创建访问令牌并通过编程方式使用 ${ PASS_APP_NAME }。"
       ],
       "Copied to clipboard": [
         "已复制到剪贴板"
@@ -1998,7 +2235,7 @@
         "已创建项目"
       ],
       "Creating alias...": [
-        "正在生成别名..."
+        "正在创建别名..."
       ],
       "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
         "CSV 提供了一种便捷的数据查看格式。但由于其格式简单，部分数据将不会被包含（自定义字段、文件夹结构等）。如需完整导出，我们建议使用其他格式。"
@@ -2031,13 +2268,16 @@
         "禁用自动锁定失败"
       ],
       "Discover ${ PASS_APP_NAME } video": [
-        "探索 ${ PASS_APP_NAME } 视频"
+        "观看 ${ PASS_APP_NAME } 视频"
       ],
       "DNS changes could take up to 24 hours to update.": [
         "DNS更改可能需要长达24小时才能更新。"
       ],
       "Domain: ${ domainPath } or @": [
         "域名：${ domainPath } 或 @"
+      ],
+      "Don’t close this tab": [
+        "请勿关闭此标签页"
       ],
       "Download pass-cli from ${ passCliLink }.": [
         "从 ${ passCliLink } 下载 pass-cli"
@@ -2049,7 +2289,7 @@
         "拖至此处即可导入"
       ],
       "Easily import your existing passwords into ${ PASS_APP_NAME }.": [
-        "轻松将您现有的密码导入到 ${ PASS_APP_NAME } 。"
+        "轻松将您现有的密码导入到 ${ PASS_APP_NAME }。"
       ],
       "Editor": [
         "编辑者"
@@ -2144,6 +2384,9 @@
       "Failed updating your vault organization": [
         "更新您的保险库组织失败"
       ],
+      "Field hidden. You can still autofill it.": [
+        "字段已隐藏。您仍可自动填充。"
+      ],
       "Fill in the CSV with your data": [
         "在 CSV 中填入您的数据"
       ],
@@ -2220,7 +2463,7 @@
         "已发出邀请"
       ],
       "Invite successfully removed": [
-        "邀请已成功删除"
+        "邀请已成功移除"
       ],
       "Invite successfully resent": [
         "已重新发送邀请"
@@ -2235,7 +2478,7 @@
         "iOS 和 Android 应用"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "您似乎已登录到 ${ PASS_APP_NAME } 。如果您正在尝试使用不同的账户登录，请先从扩展中登出。"
+        "您似乎已登录到 ${ PASS_APP_NAME }。如果您正在尝试使用不同的账户登录，请先从扩展中登出。"
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
         "项目 “${ payload.item.data.metadata.name }” 已创建"
@@ -2253,7 +2496,7 @@
         "项目已永久删除"
       ],
       "Item restored": [
-        "个项目已恢复"
+        "项目已恢复"
       ],
       "Item sharing: ${ itemAccessCount } user": [
         "项目共享： ${ itemAccessCount } 位用户"
@@ -2273,6 +2516,9 @@
       "Item successfully unpinned": [
         "项目成功取消固定"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "即使离线或无法连接 ${ BRAND_NAME } 服务器也能访问您的 ${ PASS_SHORT_APP_NAME } 数据。"
+      ],
       "Latest breach on ${ formattedDate }": [
         "最近一次泄露的时间 ${ formattedDate }"
       ],
@@ -2283,7 +2529,7 @@
         "正在离开项目..."
       ],
       "Leaving vault...": [
-        "离开保险库..."
+        "正在退出保险库..."
       ],
       "Let's get you started by creating your first item": [
         "让我们从创建第一个项目开始吧"
@@ -2307,7 +2553,7 @@
         "较低优先顺序"
       ],
       "Manager": [
-        "管理员"
+        "管理者"
       ],
       "me": [
         "我"
@@ -2328,13 +2574,13 @@
         "已将项目移至回收站"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "正在从 \"${ payload.content.name }\" 移动所有项目"
+        "正在从 “${ payload.content.name }” 移动所有项目"
       ],
       "Moving items": [
-        "正在移动"
+        "正在移动项目"
       ],
       "Moving items to trash": [
-        "将项目移动至回收站"
+        "正在将项目移至回收站"
       ],
       "Navigate to your browser's extension settings and enable site permissions for ${ PASS_SHORT_APP_NAME }.": [
         "导航至您浏览器的扩展设置，并为 ${ PASS_SHORT_APP_NAME } 启用网站权限。"
@@ -2363,8 +2609,14 @@
       "No login found": [
         "未找到登录信息"
       ],
+      "No matching service. Try a different name.": [
+        "未找到匹配的服务。请尝试其他名称。"
+      ],
       "No network connection": [
         "无网络连接"
+      ],
+      "No vault access": [
+        "无保险库访问权限"
       ],
       "No vaults available.": [
         "没有可用的保险库"
@@ -2408,8 +2660,17 @@
       "Open the ${ PASS_APP_NAME } popup": [
         "打开 ${ PASS_APP_NAME } 弹窗"
       ],
+      "Open the extension here.": [
+        "在此处打开扩展。"
+      ],
+      "Open the extension to unlock it": [
+        "打开扩展以解锁"
+      ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
-        "打开 Safari 设置，找到 ${ PASS_APP_NAME }，进入“权限”并启用网站权限"
+        "打开 Safari 设置，找到 ${ PASS_APP_NAME }，进入“权限”并启用网站权限。"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "可选。选择保险库并为每个保险库设置角色：查看者只有只读权限；编辑者可以创建、编辑和删除项目但不能共享保险库或管理成员。之后您可以随时更改。"
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "我们的警报以安全为先。若您不认识任何被泄露的信息，则可以安全地忽略这份报告。"
@@ -2424,7 +2685,10 @@
         "Pass Plus 试用"
       ],
       "Passkey sign-in": [
-        "密钥登录"
+        "通行密钥登录"
+      ],
+      "Password hidden. You can still autofill it.": [
+        "密码已隐藏。您仍可自动填充。"
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "密码锁已成功注册，该密码可用于解锁 ${ PASS_APP_NAME }"
@@ -2439,7 +2703,7 @@
         "等待访问共享数据"
       ],
       "Permanently deleting selected items": [
-        "永久删除选定项目"
+        "正在永久删除所选项目"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "PIN 码设置成功，该密码可用于解锁 ${ PASS_APP_NAME }"
@@ -2553,22 +2817,22 @@
         "请先输入当前 PIN 码"
       ],
       "Please enter your extra password to start using ${ PASS_SHORT_APP_NAME }.": [
-        "请输入您的额外密码以开始使用 ${ PASS_SHORT_APP_NAME } 。"
+        "请输入您的额外密码以开始使用 ${ PASS_SHORT_APP_NAME }。"
       ],
       "Please follow the steps below to set up your domain.": [
         "请按照下面的步骤设置您的域。"
       ],
       "Please keep ${ PASS_APP_NAME } open so the clipboard can be automatically cleared.": [
-        "请保持 ${ PASS_APP_NAME } 开启，以便自动清除剪贴板"
+        "请保持 ${ PASS_APP_NAME } 开启，以便自动清除剪贴板。"
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
         "在导入数据时，请不要关闭此窗口。这个过程可能需要几分钟。"
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "请保持浏览器开启，以便自动清除剪贴板"
+        "请保持浏览器开启，以便自动清除剪贴板。"
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "请确保之前活跃的窗口是您想要执行自动输入的位置，并且您的光标已聚焦在登录字段上"
+        "请确保之前活跃的窗口是您想要执行自动输入的位置，并且您的光标已聚焦在登录字段上。"
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "请注意别名一旦删除就无法恢复。也许您想禁用别名？"
@@ -2619,7 +2883,7 @@
         "正在注册额外密码..."
       ],
       "Registering PIN lock failed": [
-        "注册PIN码锁定失败"
+        "注册 PIN 码锁定失败"
       ],
       "Removing all inactive secure links...": [
         "正在删除所有不活动的安全链接..."
@@ -2673,7 +2937,7 @@
         "选定项目均已永久删除"
       ],
       "Selected items successfully moved to trash": [
-        "选中的项目成功移动至回收站"
+        "所选项目成功移动至回收站"
       ],
       "Selected items successfully restored from trash": [
         "所选项目成功从回收站还原"
@@ -2714,6 +2978,18 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "下次需要别名时，只需使用 ${ emailBold } 即可：它将在第一次收到电子邮件时创建 ${ automaticallyBold }。要进行更精细的控制，还可以定义 ${ rulesHyperLink }。"
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "离线启动 ${ PASS_APP_NAME } 需要输入您的 ${ BRAND_NAME } 密码。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "离线启动 ${ PASS_APP_NAME } 需要输入您的备用密码。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "离线启动 ${ PASS_APP_NAME } 需要输入您的额外密码。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "离线启动 ${ PASS_APP_NAME } 需要输入您的二级密码。"
+      ],
       "Successfully exported all your items": [
         "成功导出所有项目"
       ],
@@ -2721,7 +2997,7 @@
         "已成功离开项目"
       ],
       "Successfully left the vault": [
-        "已成功离开保险库"
+        "已成功退出保险库"
       ],
       "Successfully synced all vaults": [
         "所有保险库已同步成功"
@@ -2792,6 +3068,9 @@
       "This feature is not supported in your plan. Contact your admin to gain access.": [
         "您的套餐不支持此功能，请联系管理员以获取访问权限。"
       ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "您的套餐不支持此功能。升级即可为您的组织解锁。"
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "此功能要求在设置过程中安装并运行 ${ PASS_APP_NAME } 桌面应用。"
       ],
@@ -2858,6 +3137,9 @@
       "Unconfigured": [
         "尚未配置"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "无限别名、2FA、暗网监测"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "无限制 Hide-my-email 别名和高级别名管理"
       ],
@@ -2883,7 +3165,10 @@
         "使用您的二级密码解锁 ${ PASS_SHORT_APP_NAME }"
       ],
       "Unlock it with your PIN to access the settings": [
-        "输入 PIN 码查看设置"
+        "输入 PIN 码解锁以访问设置"
+      ],
+      "unlock the browser extension": [
+        "解锁浏览器扩展"
       ],
       "Unpinning item...": [
         "正在取消固定项目..."
@@ -2901,7 +3186,7 @@
         "正在更新保险库组织..."
       ],
       "Upgrade ${ PASS_APP_NAME }": [
-        "更新 ${ PASS_APP_NAME }"
+        "升级 ${ PASS_APP_NAME }"
       ],
       "Upgrade Now to Unlock Premium Features": [
         "立即升级以解锁高级功能"
@@ -2911,6 +3196,12 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "升级到付费计划以创建多个保险库。"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "升级您的套餐即可创建访问令牌并通过编程方式使用 ${ PASS_APP_NAME }。"
+      ],
+      "Use biometrics to unlock": [
+        "使用生物识别解锁"
       ],
       "User's access removed": [
         "用户权限已被撤销"
@@ -2940,7 +3231,7 @@
         "保险库共享： ${ vaultMembersCount } 位成员"
       ],
       "Verification code": [
-        "验证码验证码"
+        "验证码"
       ],
       "Verification code sent.": [
         "验证码已发送。"
@@ -2986,6 +3277,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "您现在可以使用您的二级密码来离线访问 ${ PASS_SHORT_APP_NAME }"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "您可以随时在 ${ PASS_APP_NAME } 设置中设置离线访问"
       ],
       "You cannot change the mailboxes for this alias.": [
         "您不能更改此别名的邮箱。"
@@ -3060,13 +3354,13 @@
         "${ PASS_APP_NAME } 一段时间无操作后将自动锁定，您需要使用此密码解锁。"
       ],
       "You're about to create": [
-        "你即将创建"
+        "您即将创建"
       ],
       "You're invited to a vault.": [
         "您被邀请到保险库。"
       ],
       "Your ${ PASS_APP_NAME } session is locked": [
-        "你的 ${ PASS_APP_NAME } 会话已被锁定"
+        "您的 ${ PASS_APP_NAME } 会话已被锁定"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "您的账户受限，因为您的组织已强制执行双因素身份验证。请在账户设置中启用双因素身份验证，或联系您的管理员。"
@@ -3261,6 +3555,9 @@
       "All items": [
         "所有项目"
       ],
+      "Allow viewers to see passwords": [
+        "允许查看者查看密码"
+      ],
       "Alphabetical": [
         "按字母顺序"
       ],
@@ -3277,7 +3574,7 @@
         "应用程序日志"
       ],
       "Authenticate with passkeys": [
-        "使用密钥验证"
+        "使用通行密钥验证"
       ],
       "Auto-copy 2FA code": [
         "自动复制 2FA 代码"
@@ -3295,7 +3592,7 @@
         "自动保存"
       ],
       "Autosuggest": [
-        "自动提示"
+        "自动建议"
       ],
       "Backup password": [
         "备用密码"
@@ -3490,10 +3787,13 @@
         "邮箱地址"
       ],
       "Email aliases": [
-        "个邮箱别名"
+        "邮箱别名"
       ],
       "Email or username": [
         "邮箱或账户名"
+      ],
+      "Email suggestions": [
+        "邮箱建议"
       ],
       "Empty trash": [
         "清空回收站"
@@ -3523,7 +3823,7 @@
         "有效期至"
       ],
       "Expiry Date": [
-        "截止日期"
+        "到期日期"
       ],
       "Export": [
         "导出"
@@ -3635,6 +3935,9 @@
       ],
       "Imported on : ": [
         "导入时间： "
+      ],
+      "In the past week": [
+        "最近一周"
       ],
       "Include numbers": [
         "包含数字"
@@ -3781,7 +4084,7 @@
         "修改时间"
       ],
       "More than a month": [
-        "一个多月"
+        "超过一个月"
       ],
       "Most recent": [
         "最近"
@@ -3904,7 +4207,7 @@
         "权限"
       ],
       "Personal": [
-        "私人"
+        "个人"
       ],
       "Personal details": [
         "个人资料"
@@ -3949,7 +4252,7 @@
         "产品"
       ],
       "Program Name": [
-        "程序名称"
+        "计划名称"
       ],
       "Prompt for auto-save": [
         "提示自动保存"
@@ -4005,6 +4308,9 @@
       "Save passkeys": [
         "保存通行密钥"
       ],
+      "Scrollable content": [
+        "可滚动内容"
+      ],
       "Second password": [
         "二级密码"
       ],
@@ -4046,6 +4352,9 @@
       ],
       "Server": [
         "服务器"
+      ],
+      "Service": [
+        "服务"
       ],
       "Settings": [
         "设置"
@@ -4556,6 +4865,9 @@
       "E.g., ": [
         "例如："
       ],
+      "E.g.: Google": [
+        "例如：Google"
+      ],
       "Email address": [
         "邮箱地址"
       ],
@@ -4858,6 +5170,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access tokens are not included in your plan": [
+        "您的套餐不包含访问令牌"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "访问令牌需要 ${ PASS_APP_NAME } Plus 套餐"
       ],
@@ -4878,6 +5193,9 @@
       ],
       "Add mailbox": [
         "添加邮箱"
+      ],
+      "Add one account": [
+        "添加一个账户"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "调整自动填充行为以更改登录信息的建议位置。"
@@ -4914,6 +5232,9 @@
       ],
       "Browser permission required": [
         "需要浏览器权限"
+      ],
+      "Browsers": [
+        "浏览器"
       ],
       "Cancel changing your email?": [
         "取消更改您的邮箱？"
@@ -4962,6 +5283,9 @@
       ],
       "Create subfolder in \"${ folderName }\"": [
         "在“${ folderName }”中创建子文件夹"
+      ],
+      "Create your first login": [
+        "创建您的第一个登录信息"
       ],
       "Created": [
         "创建时间"
@@ -5059,17 +5383,26 @@
       "Export": [
         "导出"
       ],
+      "Export from ${ provider.title }": [
+        "从 ${ provider.title } 导出"
+      ],
       "Fill & copy password": [
-        "填写并复制密码"
+        "填充并复制密码"
+      ],
+      "Fill in your details": [
+        "填写您的详细信息"
       ],
       "Fill password": [
-        "填写密码"
+        "填充密码"
       ],
       "First login created": [
-        "已创建首个登录项"
+        "已创建首个登录信息"
       ],
       "Folder options": [
         "文件夹选项"
+      ],
+      "For security purposes, delete your exported file.": [
+        "为了安全起见，请删除导出的文件。"
       ],
       "Get mobile and desktop apps": [
         "获取移动和桌面应用"
@@ -5107,8 +5440,23 @@
       "Import failed": [
         "导入失败"
       ],
+      "Import successful": [
+        "导入成功"
+      ],
       "Import to vault(s)": [
         "导入到保险库"
+      ],
+      "Import your passwords in less than a minute": [
+        "不到一分钟即可导入您的密码"
+      ],
+      "Important: Once your data has been imported, delete the exported file.": [
+        "重要提示：数据导入完成后，请删除导出的文件。"
+      ],
+      "Imported from:": [
+        "导入来源："
+      ],
+      "Imported items:": [
+        "已导入的项目："
       ],
       "Importing your data": [
         "正在导入您的数据"
@@ -5144,7 +5492,7 @@
         "正在加载泄露信息..."
       ],
       "Log in as...": [
-        "登录为..."
+        "登录到..."
       ],
       "Low disk space": [
         "磁盘空间不足"
@@ -5167,6 +5515,9 @@
       "Minicalendar": [
         "迷你日历"
       ],
+      "Missing 2FA": [
+        "缺少 2FA"
+      ],
       "Modified": [
         "修改时间"
       ],
@@ -5176,8 +5527,14 @@
       "Move ${ trashedItemsCount } item to trash?": [
         "将 ${ trashedItemsCount } 项移动到回收站？"
       ],
+      "Move all items to \"${ target }\"?": [
+        "要将所有项目移至“${ target }”吗？"
+      ],
       "Move all items?": [
         "移动所有项目？"
+      ],
+      "Move everything at once": [
+        "一次性迁移所有内容"
       ],
       "Move item to \"${ target }\"": [
         "将项目移至“${ target }”"
@@ -5215,6 +5572,12 @@
       "No shared secure links": [
         "没有共享的安全链接"
       ],
+      "None of your items could be imported. See the details below.": [
+        "您的项目均无法导入。请查看下方详情。"
+      ],
+      "Not included in your plan": [
+        "您的套餐不包含此功能"
+      ],
       "Open pagination": [
         "选择页码"
       ],
@@ -5224,6 +5587,9 @@
       "Our welcome gift to you": [
         "我们送给您的欢迎礼物"
       ],
+      "Pass Monitor": [
+        "Pass Monitor"
+      ],
       "Passkey": [
         "通行密钥"
       ],
@@ -5232,6 +5598,9 @@
       ],
       "Password Health": [
         "密码安全"
+      ],
+      "Password managers": [
+        "密码管理器"
       ],
       "Pause monitoring?": [
         "暂停监测？"
@@ -5293,6 +5662,9 @@
       "Reused ${ count } time": [
         "重复使用 ${ count } 次"
       ],
+      "Reused password": [
+        "重复使用的密码"
+      ],
       "Reused passwords": [
         "重复使用的密码"
       ],
@@ -5305,6 +5677,9 @@
       "Select the default domain for aliases": [
         "为别名选择默认域"
       ],
+      "Select your password manager": [
+        "选择您的密码管理器"
+      ],
       "Set extra password": [
         "设置额外密码"
       ],
@@ -5313,6 +5688,9 @@
       ],
       "Set up 2FA for more security": [
         "设置 2FA 以获得更多安全"
+      ],
+      "Set up offline access": [
+        "设置离线访问"
       ],
       "Settings": [
         "设置"
@@ -5326,8 +5704,14 @@
       "Shared via": [
         "共享方式"
       ],
+      "Some of your items could not be imported. See the details below.": [
+        "您的部分项目无法导入。请查看下方详情。"
+      ],
       "SPF (Optional)": [
         "SPF (可选)"
+      ],
+      "Starting the extension": [
+        "开始使用扩展"
       ],
       "Status": [
         "状态"
@@ -5365,6 +5749,9 @@
       "Unlock ${ brandNameJSX }": [
         "解锁 ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "解锁 Pass Plus"
+      ],
       "Unverified": [
         "未验证"
       ],
@@ -5373,6 +5760,21 @@
       ],
       "Upgrade to check for compromised passwords": [
         "升级以检查是否存在泄露的密码"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "升级以检查未启用的 2FA"
+      ],
+      "Upgrade to check for reused passwords": [
+        "升级以检查重复使用的密码"
+      ],
+      "Upgrade your plan": [
+        "升级您的套餐"
+      ],
+      "Upload": [
+        "上传"
+      ],
+      "Upload your data": [
+        "上传您的数据"
       ],
       "URL matching": [
         "URL 匹配"
@@ -5395,6 +5797,9 @@
       "Want to learn more?": [
         "想详细了解？"
       ],
+      "We'll guide you through the process. First choose where you currently store your passwords.": [
+        "我们将引导您完成整个过程。首先选择您当前存储密码的位置。"
+      ],
       "Weak password": [
         "弱密码"
       ],
@@ -5412,6 +5817,12 @@
       ],
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
         "${ PASS_SHORT_APP_NAME } 笔记和 SimpleLogin 笔记之间有什么区别？"
+      ],
+      "Which service do you want to create the login for?": [
+        "您要为哪个服务创建登录信息？"
+      ],
+      "You are ready to get the most out of ${ PASS_APP_NAME }.": [
+        "现在您可以充分利用 ${ PASS_APP_NAME } 了。"
       ],
       "You don't have any vaults": [
         "您还没有任何保险库"
@@ -5433,6 +5844,9 @@
       ],
       "Your welcome gift": [
         "您的新人礼包"
+      ],
+      "You’re a step away from autofill magic!": [
+        "只差一步即可体验自动填充的魔力！"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "您将永久删除 ${ aliasCount } 个别名。"
@@ -5494,6 +5908,9 @@
       ]
     },
     "Warning": {
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "${ BRAND_NAME } 不建议您仅将 ${ BRAND_NAME } 密码保存在 ${ PASS_APP_NAME } 中。如果忘记该密码，您将无法登录 ${ PASS_APP_NAME }。"
+      ],
       "${ BRAND_NAME } password is required": [
         "需要 ${ BRAND_NAME } 密码"
       ],
@@ -5520,6 +5937,9 @@
       ],
       "A description of the problem is required": [
         "需要提供问题的描述"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "访问令牌已创建，但部分保险库权限无法应用。请使用“管理保险库访问”重试。"
       ],
       "Addresses already invited.": [
         "地址已被邀请。"
@@ -5618,7 +6038,7 @@
         "文件夹名称为必填项"
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
-        "授予剪贴板访问权限以启用自动清除已复制的密码和数据"
+        "授予剪贴板访问权限以启用自动清除已复制的密码和数据。"
       ],
       "Identity could not be confirmed": [
         "无法确认身份"
@@ -5711,7 +6131,7 @@
         "启用${ PASS_APP_NAME }时发生了错误。请尝试刷新或重载该插件。"
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "别名前缀不可超过40个字符"
+        "别名前缀不可超过 40 个字符"
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
         "此别名 \"${ aliasEmail }\" 目前用于登录 \"${ relatedLoginName }\"。"
@@ -5741,7 +6161,7 @@
         "保存失败"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "无法登录至 ${ PASS_APP_NAME }. ${ additionalMessage }"
+        "无法登录到 ${ PASS_APP_NAME }。${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
         "保险库“${ name }”及其所有项目将被永久删除，此操作无法撤销！"
@@ -5798,16 +6218,16 @@
         "您的组织不允许共享单个项目"
       ],
       "Your plan does not allow you to create more aliases": [
-        "您的订阅不允许您创建更多的别名"
+        "您的套餐不允许您创建更多别名"
       ],
       "Your plan only allows you to autofill from your first two vaults": [
-        "您的订阅仅允许您使用前两个保险库进行自动填充"
+        "您的套餐仅允许您使用前两个保险库进行自动填充"
       ],
       "Your session could not be authorized.": [
-        "您的会话无法被授权。"
+        "无法授权您的会话。"
       ],
       "Your session could not be resumed.": [
-        "你的会话无法被恢复。"
+        "无法恢复您的会话。"
       ],
       "Your session is inactive.": [
         "您的会话已处于非活动状态。"

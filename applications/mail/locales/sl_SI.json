@@ -2640,9 +2640,6 @@
       "Strict no-logs policy": [
         "Strogo brez hrambe dnevniških zapisov"
       ],
-      "Unlimited daily chats": [
-        "Neomejeni dnevni klepeti"
-      ],
       "Web search access": [
         "Dostop do spletnega iskanja"
       ]
@@ -4513,6 +4510,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } se ne more povezati z vašim zunanjim računom"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } je posodobljena. Osvežite stran."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } za naslov <${ email }>. Težavo lahko rešite tako, da dodate drug ključ ali onemogočite šifriranje za ta stik."
       ],
@@ -4590,6 +4590,9 @@
       ],
       "Cannot export this contact": [
         "Tega stika ni mogoče izvoziti"
+      ],
+      "Cannot find move target": [
+        "Ciljna lokacija za premikanje ni najdena"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Predmeta ni mogoče premakniti brez veljavnega imena. Najprej preimenujte predmet"
@@ -4747,9 +4750,6 @@
       "Expiration date cannot be in the past": [
         "Datum poteka ne more biti v preteklosti"
       ],
-      "Failed loading group members": [
-        "Napaka pri nalaganju članov skupine"
-      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Ključa zaznamka ni bilo mogoče dešifrirati: ${ message }"
       ],
@@ -4767,6 +4767,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Neuspešno šifriranje priponke. Prosimo, poskusite znova."
+      ],
+      "Failed to expand folder": [
+        "Ni uspelo razširiti mape"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Nalaganje podatkov o naročnini ni uspelo. Poizkusite znova kasneje."
@@ -4896,9 +4899,6 @@
       ],
       "Name must not be empty": [
         "Ime ne sme biti prazno"
-      ],
-      "Network error": [
-        "Omrežna napaka"
       ],
       "Network error: Please check your connection and try again.": [
         "Napaka v omrežju: Preverite povezavo in poskusite znova."
@@ -7070,6 +7070,9 @@
         "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
         "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Že v tej mapi"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logotip"
       ],
@@ -7219,6 +7222,9 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Ne najdete iskanega? ${ displayAllMailButton }"
+      ],
+      "Can't write into folder": [
+        "Ne morete pisati v mapo"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Se ne spomnite gesla? Lahko vam pomagamo izbrisati šifrirane podatke vseh stikov, šifriranih s tem ključem, in s tem odpraviti opozorilo."
@@ -8317,6 +8323,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Videti je, da ste zaenkrat na tekočem."
+      ],
+      "Select a destination folder": [
+        "Izberite ciljno mapo"
+      ],
+      "Select a folder to move to.": [
+        "Izberite mapo, v katero se želite premakniti."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Izberite vse ${ elementsCount } v ${ location }",
@@ -12285,6 +12297,24 @@
       "Meeting ID copied to clipboard": [
         "ID sestanka kopiran v odložišče"
       ],
+      "Move ${ n } file": [
+        "Premakni datoteko ${ n }",
+        "Premakni datoteki ${ n }",
+        "Premakni datoteke ${ n }",
+        "Premakni datoteke ${ n }"
+      ],
+      "Move ${ n } folder": [
+        "Premakni mapo ${ n }",
+        "Premakni mapi ${ n }",
+        "Premakni mape ${ n }",
+        "Premakni mape ${ n }"
+      ],
+      "Move ${ n } item": [
+        "Premakni ${ n } predmet",
+        "Premakni ${ n } predmeta",
+        "Premakni ${ n } predmete",
+        "Premakni ${ n } predmete"
+      ],
       "Passcode copied to clipboard": [
         "Koda za dostop je bila kopirana v odložišče"
       ],
@@ -13204,6 +13234,9 @@
       ],
       "Enter a name": [
         "Vnesi ime"
+      ],
+      "Enter a new folder name": [
+        "Vpišite ime nove mape"
       ],
       "Filter folders": [
         "Filtriraj mape"
@@ -15626,6 +15659,9 @@
       ],
       "Craft better emails": [
         "Ustvarite boljšo e-pošto"
+      ],
+      "Create a new folder": [
+        "Ustvarite novo mapo"
       ],
       "Create contact": [
         "Ustvari stik"

@@ -40,6 +40,15 @@
       "Activate recovery": [
         "Aktivovať obnovu"
       ],
+      "Add": [
+        "Pridať"
+      ],
+      "Add ${ count } file": [
+        "Pridať ${ count } súbor",
+        "Pridať ${ count } súbory",
+        "Pridať ${ count } súborov",
+        "Pridať ${ count } súborov"
+      ],
       "Add a payment method": [
         "Pridať spôsob platby"
       ],
@@ -90,6 +99,12 @@
       ],
       "Chat with us": [
         "Komunikácia s nami"
+      ],
+      "Clear": [
+        "Vyčistiť"
+      ],
+      "Clear all": [
+        "Vyčistiť všetko"
       ],
       "Close": [
         "Zatvoriť"
@@ -238,6 +253,9 @@
       "Forgot password?": [
         "Zabudli ste heslo?"
       ],
+      "Forward": [
+        "Dopredu"
+      ],
       "Generate password": [
         "Vygenerovať heslo"
       ],
@@ -286,6 +304,9 @@
       "Hide more benefits": [
         "Skryť viac výhod"
       ],
+      "Hide selected files": [
+        "Skryť vybrané súbory"
+      ],
       "Import": [
         "Importovať"
       ],
@@ -297,6 +318,9 @@
       ],
       "Keep my subscription": [
         "Ponechať moje predplatné"
+      ],
+      "Keep uploading": [
+        "Pokračovať v nahrávaní"
       ],
       "Later": [
         "Neskôr"
@@ -334,6 +358,9 @@
       "More info: ${ safeTitle }": [
         "Viac informácií: ${ safeTitle }"
       ],
+      "More options": [
+        "Ďalšie možnosti"
+      ],
       "More options for accounts": [
         "Ďalšie možnosti pre účty"
       ],
@@ -357,6 +384,9 @@
       ],
       "Next month": [
         "Budúci mesiac"
+      ],
+      "Next page": [
+        "Ďalšia strana"
       ],
       "No, it wasn't me": [
         "Nie, nie som to ja"
@@ -400,6 +430,9 @@
       "Previous month": [
         "Predchádzajúci mesiac"
       ],
+      "Previous page": [
+        "Predchádzajúca strana"
+      ],
       "Print": [
         "Tlačiť"
       ],
@@ -417,6 +450,9 @@
       ],
       "Remove": [
         "Vymazať"
+      ],
+      "Remove ${ file.name }": [
+        "Odstrániť ${ file.name }"
       ],
       "Remove access": [
         "Odstrániť prístup"
@@ -571,8 +607,14 @@
       "Sort by": [
         "Zoradiť podľa"
       ],
+      "Sort by ${ sortLabel }": [
+        "Zoradiť podľa: ${ sortLabel }"
+      ],
       "Stop sharing": [
         "Zastaviť zdieľanie"
+      ],
+      "Stop uploading": [
+        "Zastaviť nahrávanie"
       ],
       "Submit": [
         "Potvrdiť"
@@ -633,6 +675,9 @@
       ],
       "Upgrade now": [
         "Aktualizovať teraz"
+      ],
+      "Upload": [
+        "Nahrať"
       ],
       "Upload and share files": [
         "Nahrávanie a zdieľanie súborov"
@@ -1114,9 +1159,6 @@
       ],
       "Strict no-logs policy": [
         "Prísna zásada neuchovávania záznamov"
-      ],
-      "Unlimited daily chats": [
-        "Neobmedzené denné chaty"
       ],
       "Unlimited favorites for quick access": [
         "Neobmedzené obľúbené položky pre rýchly prístup"
@@ -2290,6 +2332,12 @@
         "${ failureItems.length } položiek sa nepodarilo presunúť",
         "${ failureItems.length } položiek sa nepodarilo presunúť"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Súbor ${ name } je prázdny, preto sa nenahral"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Súbor ${ name } sa nahral, ale nepodarilo sa ho pridať do zoznamu"
+      ],
       "A message is required when reporting copyright infringement or stolen data": [
         "Pri nahlásení porušenia autorských práv alebo odcudzenia údajov je potrebné zanechať správu"
       ],
@@ -2368,6 +2416,12 @@
       "Could not unlock this item": [
         "Túto položku sa nepodarilo odomknúť"
       ],
+      "Couldn't load this folder.": [
+        "Tento priečinok sa nepodarilo načítať."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Vytváranie dokumentov mimo zložiek nie je povolené"
       ],
@@ -2394,6 +2448,9 @@
       ],
       "External invitations are temporarily disabled.": [
         "Externé pozvánky sú dočasne zablokované."
+      ],
+      "Failed to add the files. Try again.": [
+        "Súbory sa nepodarilo pridať. Skúste to znova."
       ],
       "Failed to change permissions settings": [
         "Zmena nastavení oprávnení zlyhala"
@@ -2446,6 +2503,9 @@
       "Failed to load 'My files' folder": [
         "Nepodarilo sa načítať priečinok „Moje súbory“"
       ],
+      "Failed to load files": [
+        "Súbory sa nepodarilo načítať"
+      ],
       "Failed to load recent documents": [
         "Nepodarilo sa načítať nedávne dokumenty"
       ],
@@ -2475,6 +2535,12 @@
       ],
       "Failed to update public share node": [
         "Nepodarilo sa aktualizovať uzol verejného zdieľania"
+      ],
+      "Failed to upload ${ name }": [
+        "Nepodarilo sa nahrať súbor ${ name }"
+      ],
+      "Failed to upload files": [
+        "Súbory sa nepodarilo nahrať"
       ],
       "Failed to verify invitation": [
         "Overenie pozvánky zlyhalo"
@@ -2547,6 +2613,9 @@
       ],
       "No file data was received. Please try again.": [
         "Neboli prijaté žiadne údaje zo súboru. Skúste to znova, prosím."
+      ],
+      "No file to upload": [
+        "Žiaden súbor na nahranie"
       ],
       "Not a valid number": [
         "Neplatné číslo"
@@ -2649,6 +2718,9 @@
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
+      ],
+      "Something went wrong, please try again later": [
+        "Niečo sa pokazilo, skúste to znova neskôr, prosím"
       ],
       "Something went wrong. Please try again.": [
         "Niečo sa pokazilo. Skúste to znova, prosím."
@@ -2773,6 +2845,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Nie je možné načítať nástenku VPN. Skontrolujte pripojenie a skúste to znova, prosím."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznáma stratégia riešenia konfliktu: ${ strategy }"
+      ],
       "Unknown error": [
         "Neznáma chyba"
       ],
@@ -2781,6 +2856,9 @@
       ],
       "Update Too Large": [
         "Aktualizácia je príliš veľká"
+      ],
+      "Upload failed": [
+        "Nahrávanie zlyhalo"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Použite malé písmená, číslice a spojovníky."
@@ -2814,6 +2892,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Touto metódou sa nám nepodarilo odoslať overovací kód."
+      ],
+      "We were not able to load some items": [
+        "Niektoré položky sa nám nepodarilo načítať."
       ],
       "Wrong billing address": [
         "Nesprávna fakturačná adresa"
@@ -3150,11 +3231,11 @@
         "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
         "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "Vybrané: ${ selection.selectedIds.length }",
-        "Vybrané: ${ selection.selectedIds.length }",
-        "Vybrané: ${ selection.selectedIds.length }",
-        "Vybrané: ${ selection.selectedIds.length }"
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybraný",
+        "${ selectedCount } vybrané",
+        "${ selectedCount } vybraných",
+        "${ selectedCount } vybraných"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
@@ -3290,6 +3371,9 @@
       ],
       "characters without spaces": [
         "znakov bez medzier"
+      ],
+      "Checking if you can upload into this folder": [
+        "Overuje sa, či môžete nahrávať do tohto priečinka"
       ],
       "Checking invitations…": [
         "Kontrolujú sa pozvánky…"
@@ -3452,6 +3536,9 @@
       ],
       "Failing signatures will be re-signed by you": [
         "Podpisy, ktoré sa nepodarilo overiť, znova podpíšete vy"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Nahrávanie nedokončených súborov sa zruší."
       ],
       "Forgot password?": [
         "Zabudli ste heslo?"
@@ -3624,6 +3711,9 @@
       "Not connected": [
         "Nepripojené"
       ],
+      "Not supported": [
+        "Nepodporované"
+      ],
       "Numbers": [
         "Čísla"
       ],
@@ -3635,6 +3725,12 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ups! Táto tabuľka nedokáže uložiť vaše posledné úpravy, preto sme pozastavili úpravy, aby ste o svoju prácu neprišli."
+      ],
+      "Open a folder of this device to upload into it": [
+        "Otvorte priečinok tohto zariadenia, ak doň chcete nahrávať"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorte priečinok, ak doň chcete nahrávať"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "Otvorené komentáre a návrhy sa skopírujú pod vaším menom. Pri každom bude uvedené pôvodné autorstvo, ktoré nie je možné overiť."
@@ -3747,6 +3843,12 @@
       "Select a folder to move to.": [
         "Vyberte priečinok na presun."
       ],
+      "Select up to ${ maxItems } file": [
+        "Vyberte najviac ${ maxItems } súbor",
+        "Vyberte najviac ${ maxItems } súbory",
+        "Vyberte najviac ${ maxItems } súborov",
+        "Vyberte najviac ${ maxItems } súborov"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Servery sú nedostupné. Skúste to prosím o pár minút"
       ],
@@ -3849,8 +3951,14 @@
       "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
         "Dokument je dočasne nedostupný, preto ho nie je možné upravovať. Skúste to znova o niekoľko minút, prosím."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stiahnutí zahŕňa skutočné stiahnutia aj prípady, keď sú súbory zobrazené v náhľade."
+      ],
       "The editor could not be loaded.": [
         "Editor sa nepodarilo načítať."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Informácie, ktoré boli zverejnené, unikli zo služby tretej strany. Vaše informácie o účte ${ BRAND_NAME } zostávajú zabezpečené a zašifrované. ${ learnMoreLink }"
@@ -3899,6 +4007,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Tento dokument nemusí existovať alebo nemáte povolenie na jeho zobrazenie. Môžete skúsiť znovu načítať stránku, aby ste zistili, či problém pretrváva, alebo sa obráťte na vlastníka, aby vám poskytol prístup."
+      ],
+      "This folder is empty": [
+        "Tento priečinok je prázdny"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Toto je názov alebo prezývka vašej organizácie, ktorú uvidia vaši používatelia. Môžete ho kedykoľvek zmeniť."
@@ -3951,6 +4062,15 @@
       "Unknown app": [
         "Neznáma aplikácia"
       ],
+      "Up to ${ maxItems }": [
+        "Najviac ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviac ${ maxItems } súbor",
+        "Najviac ${ maxItems } súbory",
+        "Najviac ${ maxItems } súborov",
+        "Najviac ${ maxItems } súborov"
+      ],
       "Update recent documents": [
         "Aktualizovať nedávne dokumenty"
       ],
@@ -3959,6 +4079,12 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Zvýšte si úroveň, aby ste si zachovali svoje ${ planTitle } výhody."
+      ],
+      "Uploaded": [
+        "Nahrané"
+      ],
+      "Uploading ${ progress }%": [
+        "Nahrávanie: ${ progress } %"
       ],
       "Uppercase and lowercase letters": [
         "Veľké a malé písmená"
@@ -4064,6 +4190,9 @@
       ],
       "You can now return to the application to continue": [
         "Teraz sa môžete vrátiť do aplikácie a pokračovať"
+      ],
+      "You can't upload into this folder": [
+        "Do tohto priečinka nemôžete nahrávať"
       ],
       "You cannot undo this action.": [
         "Túto akciu nie je možné vrátiť späť."
@@ -4247,6 +4376,9 @@
       "Beta Access": [
         "Beta prístup"
       ],
+      "Breadcrumb": [
+        "Navigačná cesta"
+      ],
       "Browser": [
         "Prehliadač"
       ],
@@ -4334,6 +4466,9 @@
       "File": [
         "Súbor"
       ],
+      "Folder ${ row.name }": [
+        "Priečinok ${ row.name }"
+      ],
       "Folder name": [
         "Názov priečinku"
       ],
@@ -4358,6 +4493,9 @@
       "Integrated 2FA authenticator": [
         "Integrovaný 2FA autentifikátor"
       ],
+      "Item #${ position }": [
+        "Položka #${ position }"
+      ],
       "Let our AI help with this request": [
         "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
@@ -4379,11 +4517,17 @@
       "Mark as verified": [
         "Označiť ako overené"
       ],
+      "Modified": [
+        "Upravené"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov"
       ],
       "My files": [
         "Moje súbory"
+      ],
+      "Name": [
+        "Meno"
       ],
       "Navigation": [
         "Navigácia"
@@ -4441,6 +4585,9 @@
       ],
       "Shared with me": [
         "Zdieľané so mnou"
+      ],
+      "Size": [
+        "Veľkosť"
       ],
       "Skip feedback": [
         "Preskočiť spätnú väzbu"
@@ -6788,6 +6935,12 @@
       "New spreadsheet": [
         "Nová tabuľka"
       ],
+      "Open in ${ appName }": [
+        "Otvoriť v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otvoriť v ${ appName } (Beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddelené tabulátorom (.tsv)"
       ]
@@ -7404,6 +7557,9 @@
       "Account temporarily locked": [
         "Účet dočasne zablokovaný"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Pridať súbory z ${ DRIVE_APP_NAME }"
+      ],
       "Add user": [
         "Pridať používateľa"
       ],
@@ -7710,14 +7866,26 @@
       "Something went wrong": [
         "Niečo sa pokazilo"
       ],
+      "Sort files/folders": [
+        "Zoradiť súbory/priečinky"
+      ],
       "Stop sharing?": [
         "Ukončiť zdieľanie?"
+      ],
+      "Stop uploading?": [
+        "Zastaviť nahrávanie?"
       ],
       "Subscription canceled": [
         "Predplatné bolo zrušené"
       ],
       "This document is password protected": [
         "Tento dokument je chránený heslom"
+      ],
+      "This file has a missing or invalid signature": [
+        "Tento súbor nemá podpis alebo má neplatný podpis"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Tento priečinok nemá podpis alebo má neplatný podpis"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Zapnúť ${ DARK_WEB_MONITORING_NAME }"

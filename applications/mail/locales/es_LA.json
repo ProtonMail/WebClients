@@ -236,6 +236,9 @@
       "Chat with us": [
         "Chatee con nosotros"
       ],
+      "Check email": [
+        "Comprobar correo"
+      ],
       "Check import progress": [
         "Verificar progreso de importación"
       ],
@@ -1055,8 +1058,14 @@
       "move emails to": [
         "mover correos a"
       ],
+      "Move here": [
+        "Mover aquí"
+      ],
       "Move to": [
         "Mover a"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Mover a una carpeta en ${ DRIVE_APP_NAME }"
       ],
       "Move to archive": [
         "Mover al archivo"
@@ -1154,14 +1163,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Abrir ${ name } en ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Abrir ${ row.name }"
-      ],
       "Open debug menu": [
         "Abrir menú de depuración"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Abrir en ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Abrir listas de correos"
@@ -1369,6 +1372,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Guardar ${ name } en ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Guardar todo en ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Guardar aquí"
@@ -1676,6 +1682,9 @@
       "Toggle settings": [
         "Alternar ajustes"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Expandir o contraer las subcarpetas de ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Activar o desactivar el panel de control de VPN"
       ],
@@ -1936,6 +1945,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Renombrar ${ label } a…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Abrir"
+      ],
+      "Open file": [
+        "Abrir archivo"
       ]
     },
     "Action: Sheets": {
@@ -2899,11 +2916,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Más chats diarios"
+      ],
       "Strict no-logs policy": [
         "Política estricta de cero registros"
-      ],
-      "Unlimited daily chats": [
-        "Chats diarios ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acceso rápido"
@@ -2933,6 +2950,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Chats de gran velocidad y funciones de IA avanzadas."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA que prioriza la privacidad"
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
@@ -4894,11 +4914,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Los subdominios de ${ BRAND_NAME } no están disponibles actualmente. Intente de nuevo más tarde o conecte un dominio de su propiedad."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "Se actualizó ${ DRIVE_APP_NAME }. Vuelva a cargar la página."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } para <${ email }>. Puede agregar otra clave o desactivar el cifrado para este contacto para resolver el problema."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. También puede comprobar nuestra ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } elemento no se pudo mover",
+        "${ failureItems.length } elementos no se pudieron mover"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } está vacío y no fue cargado"
@@ -4986,6 +5013,9 @@
       ],
       "Cannot export this contact": [
         "No se puede exportar este contacto"
+      ],
+      "Cannot find move target": [
+        "No se puede encontrar el destino"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "No se puede mover un elemento si un nombre válido, renombre el elemento primero"
@@ -5078,6 +5108,16 @@
       "Could not unlock this item": [
         "No se pudo desbloquear este elemento"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "No se pudo adjuntar ${ fileCount } archivo de ${ DRIVE_APP_NAME }: ${ names }",
+        "No se pudieron adjuntar ${ fileCount } archivos de ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "No se pudo adjuntar ${ shownFileName } de ${ DRIVE_APP_NAME }. Los adjuntos se limitan a ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "No se pudo adjuntar ${ shownFileName } de ${ DRIVE_APP_NAME }. Intente de nuevo."
+      ],
       "Couldn't load this folder.": [
         "No se pudo cargar esta carpeta."
       ],
@@ -5167,9 +5207,6 @@
       "Expiration date cannot be in the past": [
         "La fecha de expiración no puede ser pasada"
       ],
-      "Failed loading group members": [
-        "Error al cargar los miembros del grupo"
-      ],
       "Failed to add the files. Try again.": [
         "Error al añadir archivos. Intente de nuevo."
       ],
@@ -5199,6 +5236,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Error al cifrar el adjunto. Intente nuevamente."
+      ],
+      "Failed to expand folder": [
+        "Error al expandir carpeta"
       ],
       "Failed to get invitee keys": [
         "Error al obtener las claves de los invitados"
@@ -5373,9 +5413,6 @@
       "Name must not be empty": [
         "El nombre no debe estar vacío"
       ],
-      "Network error": [
-        "Error de red"
-      ],
       "Network error: Please check your connection and try again.": [
         "Error de red: compruebe la conexión e inténtelo de nuevo."
       ],
@@ -5408,6 +5445,12 @@
       ],
       "Not a valid number": [
         "Número no válido"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "No hay almacenamiento suficiente en ${ DRIVE_SHORT_APP_NAME } para guardar estos archivos adjuntos. Libere espacio en ${ DRIVE_SHORT_APP_NAME } e intente de nuevo."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "No hay almacenamiento suficiente en ${ DRIVE_SHORT_APP_NAME } para guardar estos archivos adjuntos. Libere espacio en ${ DRIVE_SHORT_APP_NAME } o contacte con su administrador para obtener más espacio."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "No hay almacenamiento suficiente en ${ DRIVE_SHORT_APP_NAME } para guardar este archivo adjunto. Libere espacio en ${ DRIVE_SHORT_APP_NAME } e intente de nuevo."
@@ -7478,6 +7521,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, **alias hide-my-email** ilimitados y **alertas de la dark web** si sus datos han sido vulnerados."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, con alias hide-my-email ilimitados y alertas de la dark web si sus datos han sido vulnerados."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } miembro)",
         "(${ memberCount } miembro)"
@@ -7655,6 +7701,9 @@
         "Se importarán todos sus contactos, hasta un máximo de ${ maxContact }",
         "Se importarán todos sus contactos, hasta un máximo de ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Ya está en esta carpeta"
+      ],
       "American Express SafeKey logo": [
         "Logo de American Express SafeKey"
       ],
@@ -7816,6 +7865,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "¿No encuentra lo que busca? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "No puede mover una carpeta dentro de sí misma"
+      ],
+      "Can't move to another location": [
+        "No se puede mover a otra ubicación"
+      ],
+      "Can't write into folder": [
+        "No se puede escribir en la carpeta"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "¿No recuerda la contraseña? Podemos ayudarle a limpiar los datos cifrados de todos los contactos cifrados con esta clave y en el proceso descartar la alerta."
@@ -8051,8 +8109,11 @@
       "Do you want to re-sign the contact details?": [
         "¿Desea volver a firmar los datos del contacto?"
       ],
+      "Do you want to save these attachments anyway?": [
+        "¿Desea guardar estos archivos adjuntos de todos modos?"
+      ],
       "Do you want to save this attachment anyway?": [
-        "¿Desea guradar este archivo adjunto de todos modos?"
+        "¿Desea guardar este archivo adjunto de todos modos?"
       ],
       "Document in foundation-search index": [
         "Documento en el índice de búsqueda de la fundación"
@@ -8380,6 +8441,9 @@
       ],
       "Hide original message": [
         "Ocultar mensaje original"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias de hide-my-email y alertas de la dark web"
       ],
       "High Priority": [
         "Prioridad alta"
@@ -9256,6 +9320,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Parece que ya está al día por ahora."
+      ],
+      "Select a destination folder": [
+        "Seleccione una carpeta de destino"
+      ],
+      "Select a folder to move to.": [
+        "Seleccione una carpeta para mover."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Seleccionar ${ elementsCount } elemento en ${ location }",
@@ -11485,6 +11555,9 @@
       "One-time codes": [
         "Códigos de un solo uso"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operativo"
       ],
@@ -11493,6 +11566,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
       ],
       "or": [
         "o"
@@ -12306,6 +12382,95 @@
         "Activar ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Advertencias de ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Nombres de los adjuntos"
+      ],
+      "Be careful": [
+        "Tenga cuidado"
+      ],
+      "Be careful with this email": [
+        "Tenga cuidado con este correo"
+      ],
+      "Busy": [
+        "Ocupado"
+      ],
+      "Busy right now": [
+        "Ocupado ahora mismo"
+      ],
+      "Checking this email": [
+        "Comprobando este correo"
+      ],
+      "Checks": [
+        "Comprobaciones"
+      ],
+      "Couldn't check": [
+        "No se pudo comprobar"
+      ],
+      "Couldn't check this email": [
+        "No se pudo comprobar este correo"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Puede ser erróneo. Si no se encuentra nada, el correo electrónico aún podría ser inseguro."
+      ],
+      "Likely phishing": [
+        "Posible suplantación"
+      ],
+      "Likely scam": [
+        "Posible estafa"
+      ],
+      "No clear signs": [
+        "Sin señales claras"
+      ],
+      "No clear signs of a scam": [
+        "Sin señales de una estafa"
+      ],
+      "Not sure": [
+        "No tengo seguridad"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "¿No tiene seguridad de este correo? Permita que ${ LUMO_SHORT_APP_NAME } eche un vistazo."
+      ],
+      "Not sure about this one": [
+        "No estoy seguro de este"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Solicitudes de dinero, contraseñas o acciones rápidas"
+      ],
+      "Sent encrypted.": [
+        "Enviado cifrado."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Algo salió mal. Intente de nuevo en un momento."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Esta comprobación puede ser errónea. Nunca la tome como prueba de que un correo es seguro."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Este correo electrónico contiene instrucciones ocultas dirigidas a herramientas de IA. Se trata de una táctica común de suplantación."
+      ],
+      "This looks like a scam": [
+        "Esto parece una estafa"
+      ],
+      "This looks like phishing": [
+        "Esto parece suplantación"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Esto usualmente toma unos segundos. Cerrar esta ventana detendrá la comprobación."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Demasiadas comprobaciones por el momento o alcanzó su límite por ahora. Intente de nuevo más tarde."
+      ],
+      "Where the links go": [
+        "A dónde dirigen los enlaces"
+      ],
+      "Who sent it": [
+        "Quién lo envió"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -12508,6 +12673,9 @@
       "${ seats } seat included": [
         "${ seats } licencia incluida",
         "${ seats } licencias incluidas"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puede tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."
@@ -13656,8 +13824,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "«${ ellipsedName }» creado con éxito"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "«${ ellipsedName }» movido"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } creado"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } elemento movido",
+        "${ numberOfItems } elementos movidos"
       ],
       "${ reason } has been disabled": [
         "Se ha desactivado ${ reason }."
@@ -13682,6 +13857,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Se copió el ID de la reunión al portapapeles."
+      ],
+      "Move ${ n } file": [
+        "Mover ${ n } archivo",
+        "Mover ${ n } archivos"
+      ],
+      "Move ${ n } folder": [
+        "Mover ${ n } carpeta",
+        "Mover ${ n } carpetas"
+      ],
+      "Move ${ n } item": [
+        "Mover ${ n } elemento",
+        "Mover ${ n } elementos"
       ],
       "Passcode copied to clipboard": [
         "Código de acceso copiado al portapapeles"
@@ -14881,6 +15068,9 @@
       ],
       "Enter a name": [
         "Ingrese un nombre"
+      ],
+      "Enter a new folder name": [
+        "Ingrese un nombre nuevo para la carpeta"
       ],
       "Filter folders": [
         "Filtrar carpetas"
@@ -16742,6 +16932,10 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "Asistente IA ${ LUMO_SHORT_APP_NAME } activado"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } archivo guardado con seguridad en ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } archivos guardados con seguridad en ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Dirección copiada al portapapeles"
       ],
@@ -17196,6 +17390,9 @@
       "${ feature } is now active": [
         "La función ${ feature } ya está activada"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Comprobación de Seguridad de ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistente de escritura de ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -17411,6 +17608,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Redacte mejores correos electrónicos con ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Crear una carpeta nueva"
       ],
       "Create contact": [
         "Crear contacto"
@@ -17809,6 +18009,10 @@
       ],
       "More selections": [
         "Más selecciones"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } elemento",
+        "Mover ${ count } elementos"
       ],
       "Move all conversations": [
         "Mover todas las conversaciones"
@@ -18874,6 +19078,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Error en la verificación de la firma de los datos del contacto."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Error en la verificación de las firmas de estos archivos adjuntos. Aún puede guardarlos en ${ DRIVE_APP_NAME }, pero pueden haber sido manipulados."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Esta acción es irreversible. Ingrese la palabra ${ boldDanger } en el campo para continuar."

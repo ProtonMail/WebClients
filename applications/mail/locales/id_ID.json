@@ -2611,9 +2611,6 @@
       "Strict no-logs policy": [
         "Kebijakan tanpa log yang ketat"
       ],
-      "Unlimited daily chats": [
-        "Obrolan harian tanpa batas"
-      ],
       "Unlimited favorites for quick access": [
         "Tanpa batasan jumlah favorit untuk akses yang cepat"
       ],
@@ -4489,11 +4486,17 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } tidak dapat terhubung ke akun eksternal Anda"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } telah diperbarui. Silakan muat ulang halaman."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } untuk <${ email }>. Anda dapat menambahkan kunci lainnya atau menonaktifkan enkripsi pada kontak untuk menyelesaikan masalah ini."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Anda juga dapat mengunjungi ${ statusPageLink } kami"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } item gagal dipindahkan"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } merupakan nama pengguna Anda. Untuk membuat ${ emailAddress }, silakan tuju Pengaturan > Identitas dan alamat > Domain pendek (pm.me)"
@@ -4560,6 +4563,9 @@
       ],
       "Cannot export this contact": [
         "Kontak tidak dapat diekspor"
+      ],
+      "Cannot find move target": [
+        "Tidak dapat menemukan target pemindahan"
       ],
       "Cannot set expiration longer than retention policy allows.": [
         "Masa kedaluwarsa tidak boleh melebihi ketentuan kebijakan retensi."
@@ -4663,14 +4669,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Terjadi kesalahan pada saat mengunggah lampiran. Pesan tidak terkirim."
       ],
-      "Failed loading group members": [
-        "Gagal memuat anggota grup"
-      ],
       "Failed to create folder": [
         "Folder gagal dibuat"
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Lampiran gagal dienkripsi. Silakan coba lagi."
+      ],
+      "Failed to expand folder": [
+        "Folder gagal diperluas"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Gagal memuat data langganan. Silakan coba lagi nanti."
@@ -4773,9 +4779,6 @@
       ],
       "Name is required": [
         "Nama wajib diisi"
-      ],
-      "Network error": [
-        "Kesalahan jaringan"
       ],
       "Network error: Please check your connection and try again.": [
         "Kesalahan jaringan: Silakan periksa koneksi internet Anda dan coba lagi."
@@ -6695,6 +6698,9 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "Semua kontak Anda akan diimpor, hingga batas ${ maxContact } kontak"
       ],
+      "Already in this folder": [
+        "Sudah ada di folder ini"
+      ],
       "American Express SafeKey logo": [
         "Logo American Express Safekey"
       ],
@@ -6838,6 +6844,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Tidak menemukan apa yang Anda cari? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Tidak dapat memindahkan folder ke dalam dirinya sendiri"
+      ],
+      "Can't write into folder": [
+        "Tidak dapat menulis ke dalam folder"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Tidak dapat mengingat kata sandi Anda? Kami dapat membantu Anda membersihkan data terenkripsi dari semua kontak yang dienkripsi dengan kunci ini dan sekaligus menutup peringatan tersebut."
@@ -7852,6 +7864,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Anda sepertinya telah membaca seluruh pesan"
+      ],
+      "Select a destination folder": [
+        "Pilih folder tujuan"
+      ],
+      "Select a folder to move to.": [
+        "Pilih folder tujuan."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Pilih semuanya ${ elementsCount } di ${ location }"
@@ -11681,8 +11699,14 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" berhasil dibuat"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" dipindahkan"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } dibuat"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } item dipindahkan"
       ],
       "${ reason } has been disabled": [
         "${ reason } telah dinonaktifkan"
@@ -11707,6 +11731,15 @@
       ],
       "Meeting ID copied to clipboard": [
         "ID rapat disalin ke papan klip"
+      ],
+      "Move ${ n } file": [
+        "Pindahkan ${ n } file"
+      ],
+      "Move ${ n } folder": [
+        "Pindahkan ${ n } folder"
+      ],
+      "Move ${ n } item": [
+        "Pindahkan ${ n } item"
       ],
       "Passcode copied to clipboard": [
         "Kode sandi disalin ke papan klip"
@@ -12659,6 +12692,9 @@
       ],
       "Enter a name": [
         "Masukkan nama"
+      ],
+      "Enter a new folder name": [
+        "Masukkan nama folder baru"
       ],
       "Filter folders": [
         "Filter folder"
@@ -14969,6 +15005,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Tulis email yang lebih baik dengan ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Buat folder baru"
       ],
       "Create contact": [
         "Buat kontak"

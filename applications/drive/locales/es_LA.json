@@ -51,6 +51,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Agregar ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Añadir ${ count } archivo",
+        "Añadir ${ count } archivos"
+      ],
       "Add ${ name }": [
         "Añadir ${ name }"
       ],
@@ -201,6 +205,9 @@
       "Clear": [
         "Borrar"
       ],
+      "Clear all": [
+        "Borrar todo"
+      ],
       "Clear browser data": [
         "Borrar datos del navegador"
       ],
@@ -287,6 +294,9 @@
       ],
       "Copy email to clipboard": [
         "Copiar correo al portapapeles"
+      ],
+      "Copy here": [
+        "Copiar aquí"
       ],
       "Copy invite link": [
         "Copiar enlace de invitación"
@@ -512,6 +522,9 @@
       "Forgot password?": [
         "¿Olvidó su contraseña?"
       ],
+      "Forward": [
+        "Reenviar"
+      ],
       "Forward as attachment": [
         "Reenviar como adjunto"
       ],
@@ -596,6 +609,9 @@
       "Hide more benefits": [
         "Ocultar más ventajas"
       ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
       "Image could not be loaded with tracker protection.": [
         "No se pudo cargar la imagen con la protección de rastreo."
       ],
@@ -640,6 +656,9 @@
       ],
       "Keep my subscription": [
         "Mantener mi suscripción"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
       ],
       "Later": [
         "Más tarde"
@@ -736,6 +755,9 @@
       ],
       "Move": [
         "Mover"
+      ],
+      "Move here": [
+        "Mover aquí"
       ],
       "Move to folder": [
         "Mover a la carpeta"
@@ -884,6 +906,9 @@
       "Remove": [
         "Eliminar"
       ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
       "Remove access": [
         "Eliminar el acceso"
       ],
@@ -991,6 +1016,9 @@
       ],
       "Save changes": [
         "Guardar los cambios"
+      ],
+      "Save here": [
+        "Guardar aquí"
       ],
       "Save photo to your gallery": [
         "Guardar foto en su galería"
@@ -1145,6 +1173,9 @@
       "Skip verification": [
         "Omitir verificación"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
       "Special Offer": [
         "Oferta especial"
       ],
@@ -1168,6 +1199,9 @@
       ],
       "Stop transfers": [
         "Detener transferencias"
+      ],
+      "Stop uploading": [
+        "Detener la carga"
       ],
       "Submit": [
         "Enviar"
@@ -1258,6 +1292,9 @@
       ],
       "Upgrade now": [
         "Actualizar ahora"
+      ],
+      "Upload": [
+        "Cargar"
       ],
       "Upload and share files": [
         "Cargar y compartir archivos"
@@ -1927,11 +1964,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Más chats diarios"
+      ],
       "Strict no-logs policy": [
         "Política estricta de cero registros"
-      ],
-      "Unlimited daily chats": [
-        "Chats diarios ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acceso rápido"
@@ -1961,6 +1998,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Chats de gran velocidad y funciones de IA avanzadas."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA que prioriza la privacidad"
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
@@ -3238,6 +3278,16 @@
         "Descargar para Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Abrir en ${ DRIVE_SHORT_APP_NAME }"
@@ -3399,6 +3449,12 @@
         "${ failureItems.length } elemento no se pudo mover",
         "${ failureItems.length } elementos no se pudieron mover"
       ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no fue cargado"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Se cargó ${ name } pero no se pudo añadir a la lista"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } es su nombre de usuario. Para crear ${ emailAddress }, vaya a Ajustes > Identidad y direcciones > Dominio corto (pm.me)"
       ],
@@ -3519,6 +3575,9 @@
       "Could not unlock this item": [
         "No se pudo desbloquear este elemento"
       ],
+      "Couldn't load this folder.": [
+        "No se pudo cargar esta carpeta."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "No se pudo leer este archivo desde su dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Vuelva a arrastrarlo o cárguelo con el botón «Cargar»."
       ],
@@ -3590,6 +3649,9 @@
       "External invitations are temporarily disabled.": [
         "Las invitaciones externas están desactivadas temporalmente."
       ],
+      "Failed to add the files. Try again.": [
+        "Error al añadir archivos. Intente de nuevo."
+      ],
       "Failed to change permissions settings": [
         "Error al cambiar los ajustes de permisos"
       ],
@@ -3638,6 +3700,9 @@
       "Failed to get inviter keys": [
         "Error al obtener las claves de quien invita"
       ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
       "Failed to load signature details, please try again later": [
         "Error al obtener los detalles de firma, intente más tarde"
       ],
@@ -3653,6 +3718,9 @@
       "Failed to load the STL preview": [
         "Error al cargar la vista previa de STL"
       ],
+      "Failed to open folder": [
+        "Error al abrir la carpeta"
+      ],
       "Failed to open to contact": [
         "Error al abrir el contacto"
       ],
@@ -3667,6 +3735,12 @@
       ],
       "Failed to update public share node": [
         "Error al actualizar el nodo compartido público"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Error al cargar los archivos"
       ],
       "Failed to verify invitation": [
         "Error al verificar la invitación"
@@ -5309,6 +5383,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, **alias hide-my-email** ilimitados y **alertas de la dark web** si sus datos han sido vulnerados."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta su tráfico. ${ PASS_SHORT_APP_NAME } oculta su identidad, con alias hide-my-email ilimitados y alertas de la dark web si sus datos han sido vulnerados."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } miembro)",
         "(${ memberCount } miembro)"
@@ -5535,6 +5612,9 @@
       "Can't move a folder into itself": [
         "No puede mover una carpeta dentro de sí misma"
       ],
+      "Can't move to another location": [
+        "No se puede mover a otra ubicación"
+      ],
       "Can't read this file": [
         "No se puede leer este archivo"
       ],
@@ -5555,6 +5635,9 @@
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Verificando contacto ${ progress } de ${ max }..."
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puede cargar en esta carpeta"
       ],
       "Choose a plan that works best for you.": [
         "Elija un plan que funcione mejor para usted."
@@ -5600,6 +5683,9 @@
       ],
       "Copy your referral link": [
         "Copiar el enlace de referencia"
+      ],
+      "Could not check folder permissions": [
+        "Error al comprobar los permisos de la carpeta"
       ],
       "Could not scan file for malware": [
         "No se pudo escanear el archivo por malware"
@@ -5818,6 +5904,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) hasta 100 GB en total, 100 000 archivos y 50 GB por archivo"
       ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que aún se cargan se cancelarán."
+      ],
       "Find your files": [
         "Encuentre sus archivos"
       ],
@@ -5865,6 +5954,9 @@
       ],
       "here": [
         "aquí"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias de hide-my-email y alertas de la dark web"
       ],
       "High Priority": [
         "Prioridad alta"
@@ -6177,11 +6269,17 @@
       "No email address": [
         "No hay dirección de correo"
       ],
+      "No folders here": [
+        "No hay carpetas aquí"
+      ],
       "No group found": [
         "Ningún grupo encontrado"
       ],
       "No issue found": [
         "Ningún problema encontrado"
+      ],
+      "No other folders here": [
+        "No hay otras carpetas aquí"
       ],
       "No payment is required at this time.": [
         "No se requiere ningún pago en este momento."
@@ -6212,6 +6310,9 @@
       ],
       "Not in My files": [
         "No en Mis archivos"
+      ],
+      "Not supported": [
+        "No soportado"
       ],
       "Note: data may still be available locally on devices where you have installed ${ DRIVE_APP_NAME }.": [
         "Nota: Los datos pueden seguir estando disponibles localmente en los dispositivos en los que haya instalado ${ DRIVE_APP_NAME }."
@@ -6245,6 +6346,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Una o más de las claves de confianza fueron marcadas como \"comprometidas\" por su propietario. Le recomendamos que \"desconfíe\" de estas claves."
+      ],
+      "Open a folder first": [
+        "Abra una carpeta primero"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abra una carpeta de este dispositivo para cargar en ella"
+      ],
+      "Open a folder to upload into it": [
+        "Abra una carpeta para cargarlo en ella"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Abra la guía para ver las acciones recomendadas y los enlaces útiles."
@@ -6539,6 +6649,10 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Seleccione el formato de correo que quiere usar por defecto al enviar un correo a esta dirección."
       ],
+      "Select up to ${ maxItems } file": [
+        "Seleccione hasta ${ maxItems } archivo",
+        "Seleccione hasta ${ maxItems } archivos"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Seleccione los calendarios que quiere importar. Se creará un calendario nuevo para cada calendario importado de acuerdo con el número de calendarios disponibles en el plan."
       ],
@@ -6721,6 +6835,9 @@
       "This folder is empty": [
         "Esta carpeta está vacía."
       ],
+      "This folder is view only": [
+        "Esta carpeta es de solo lectura"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Este es un nombre o un apodo para su organización que verán sus usuarios. Puede cambiarlo en cualquier momento."
       ],
@@ -6881,6 +6998,13 @@
       "Unsupported file type for Photos": [
         "Tipo de archivo no compatible para Fotos"
       ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
       "Update required": [
         "Actualización requerida"
       ],
@@ -6914,6 +7038,9 @@
       "Uploading": [
         "Cargando"
       ],
+      "Uploading ${ progress }%": [
+        "Cargando ${ progress }%"
+      ],
       "Uppercase and lowercase letters": [
         "Letras mayúsculas y minúsculas"
       ],
@@ -6940,6 +7067,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "El número de versión fue copiado en el portapapeles."
+      ],
+      "View only": [
+        "Solo lectura"
       ],
       "View request": [
         "Ver la solicitud"
@@ -7131,6 +7261,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puede activar las notificaciones para recibir alertas cuando lleguen mensajes nuevos a esta carpeta."
+      ],
+      "You can't upload into this folder": [
+        "No puede cargar en esta carpeta"
       ],
       "You cannot undo this action.": [
         "No puede deshacer esta acción."
@@ -7548,6 +7681,9 @@
       "Billing cycle": [
         "Ciclo de facturación"
       ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
       "Browser": [
         "Navegador"
       ],
@@ -7783,6 +7919,9 @@
       "Folder": [
         "Carpeta"
       ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
       "Folder location": [
         "Ubicación de la carpeta"
       ],
@@ -7903,6 +8042,9 @@
       "My Albums": [
         "Mis álbumes"
       ],
+      "My files": [
+        "Mis archivos"
+      ],
       "Name": [
         "Nombre"
       ],
@@ -7930,6 +8072,9 @@
       "Notification": [
         "Notificación"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operativo"
       ],
@@ -7938,6 +8083,9 @@
       ],
       "Optional": [
         "Opcional"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
       ],
       "Other": [
         "Otro"
@@ -8635,6 +8783,9 @@
       "${ seats } seat included": [
         "${ seats } licencia incluida",
         "${ seats } licencias incluidas"
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puede tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."
@@ -11010,6 +11161,9 @@
       "Name or email address": [
         "Nombre o dirección de correo"
       ],
+      "New folder": [
+        "Carpeta nueva"
+      ],
       "New name": [
         "Nombre nuevo"
       ],
@@ -12572,6 +12726,9 @@
       "Add credit/debit card": [
         "Agregar tarjeta de crédito/débito"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
       "Add to ${ groupCount } group": [
         "Agregar a ${ groupCount } grupo",
         "Agregar a ${ groupCount } grupos"
@@ -12717,6 +12874,10 @@
       ],
       "Continue with partial import?": [
         "¿Continuar con una importación parcial?"
+      ],
+      "Copy ${ count } item": [
+        "Copiar ${ count } elemento",
+        "Copiar ${ count } elementos"
       ],
       "Coupon": [
         "Cupón"
@@ -13068,6 +13229,10 @@
       "More storage needed to finish your import": [
         "Se necesita más almacenamiento para finalizar la importación"
       ],
+      "Move ${ count } item": [
+        "Mover ${ count } elemento",
+        "Mover ${ count } elementos"
+      ],
       "My files": [
         "Mis archivos"
       ],
@@ -13264,6 +13429,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Guardarlo para después en ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Guardar en la carpeta"
+      ],
       "Search": [
         "Búsqueda"
       ],
@@ -13375,6 +13543,9 @@
       "Stop transfers?": [
         "¿Detener transferencias?"
       ],
+      "Stop uploading?": [
+        "¿Detener la carga?"
+      ],
       "Subscribe to ${ planTitle }": [
         "Suscribirse a ${ planTitle }"
       ],
@@ -13384,8 +13555,14 @@
       "Summary": [
         "Resumen"
       ],
+      "This file has a missing or invalid signature": [
+        "Este archivo tiene una firma faltante o inválida"
+      ],
       "This file has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Falta la clave del achivo o la firma no es válida. Vaya a Menú (⋮) → Detalles para más información."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o inválida"
       ],
       "This folder has a missing or invalid signature. Go to Menu (⋮) → Details for info.": [
         "Falta la clave de la carpeta o la firma no es válida. Vaya a Menú (⋮) → Detalles para más información."
