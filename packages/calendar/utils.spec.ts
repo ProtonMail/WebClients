@@ -10,8 +10,10 @@ describe('getQueryParamsStatus', () => {
             isCreateMode: true,
             isEditMode: false,
             isCreateBookingMode: false,
+            isEditBookingMode: false,
             calendarIdFromQueryParams: null,
             eventId: null,
+            bookingPageId: null,
         });
     });
 
@@ -22,8 +24,10 @@ describe('getQueryParamsStatus', () => {
             isCreateMode: false,
             isEditMode: true,
             isCreateBookingMode: false,
+            isEditBookingMode: false,
             calendarIdFromQueryParams: '123',
             eventId: '456',
+            bookingPageId: null,
         });
     });
 
@@ -34,8 +38,10 @@ describe('getQueryParamsStatus', () => {
             isCreateMode: false,
             isEditMode: false,
             isCreateBookingMode: false,
+            isEditBookingMode: false,
             calendarIdFromQueryParams: null,
             eventId: null,
+            bookingPageId: null,
         });
     });
 
@@ -46,8 +52,10 @@ describe('getQueryParamsStatus', () => {
             isCreateMode: false,
             isEditMode: false,
             isCreateBookingMode: true,
+            isEditBookingMode: false,
             calendarIdFromQueryParams: null,
             eventId: null,
+            bookingPageId: null,
         });
     });
 
@@ -58,8 +66,10 @@ describe('getQueryParamsStatus', () => {
             isCreateMode: false,
             isEditMode: true,
             isCreateBookingMode: false,
+            isEditBookingMode: false,
             calendarIdFromQueryParams: '123',
             eventId: null,
+            bookingPageId: null,
         });
     });
 });

@@ -114,13 +114,9 @@ export const getBookingPageCalendar = ({
     writeableCalendars: VisualCalendar[];
     bookingPage: InternalBookingPage;
 }): VisualCalendar | undefined => {
-    const bookingCalendar = writeableCalendars.find((calendar) => calendar.ID === bookingPage.calendarID);
-    const isCalendarDisabled = !bookingCalendar || getIsCalendarDisabled(bookingCalendar);
-    const selectedCalendar = isCalendarDisabled
-        ? writeableCalendars.find((calendar) => !getIsCalendarDisabled(calendar))
-        : bookingCalendar;
-
-    return selectedCalendar;
+    return writeableCalendars.find(
+        (calendar) => calendar.ID === bookingPage.calendarID && !getIsCalendarDisabled(calendar)
+    );
 };
 
 const getEditBookingPageTimezone = ({

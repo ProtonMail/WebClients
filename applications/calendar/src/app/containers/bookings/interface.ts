@@ -1,5 +1,5 @@
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
-import type { BookingLocation, BookingPageEditData } from '@proton/calendar/bookings/types';
+import type { BookingLocation } from '@proton/calendar/bookings/types';
 import type { MinimumNoticeMode } from '@proton/calendar/interfaces/Bookings';
 
 import type { LayoutEvent } from '../../components/calendar/layout';
@@ -19,7 +19,7 @@ export interface BookingsContextValue {
     isBookingActive: boolean;
     canCreateBooking: boolean;
     openBookingSidebarCreation: (date: Date) => void;
-    openBookingSidebarEdition: (bookingPage: InternalBookingPage, editData: BookingPageEditData) => void;
+    openBookingSidebarEdition: (bookingPage: InternalBookingPage) => Promise<void>;
     closeBookingSidebar: () => void;
     formData: BookingFormData;
     updateFormData: (field: keyof InternalBookingForm, value: any, date?: Date) => void;

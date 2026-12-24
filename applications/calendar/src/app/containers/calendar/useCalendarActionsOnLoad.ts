@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { changeCalendarVisiblity } from '@proton/calendar/calendars/actions';
 import { calendarUrlQueryParams } from '@proton/calendar/constants';
 import { getQueryParamsStatus } from '@proton/calendar/utils';
@@ -9,12 +10,14 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { CalendarBootstrap, VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import { useCalendarDispatch } from '../../store/hooks';
+import { BookingErrorMessages } from '../bookings/utils/bookingCopy';
 import type { CalendarEventsCache } from './eventStore/interface';
 
 export interface UseCalendarActionsOnLoadParameters {
     create: () => void;
     update: (eventId: string, calendarId: string) => Promise<void>;
     openBookingCreationSidebar: () => void;
+    openBookingEditionSidebar: (bookingPage: InternalBookingPage) => Promise<void>;
     dependencies: {
         cachedCalendars: {
             [key: string]: CalendarEventsCache | undefined;
@@ -25,6 +28,7 @@ export interface UseCalendarActionsOnLoadParameters {
         activeAddresses: Address[];
         hasInteractiveData: boolean;
         canCreateBooking: boolean;
+        bookingPages?: InternalBookingPage[];
         isWelcomeFlowDone: boolean;
     };
 }
@@ -33,6 +37,7 @@ export const useCalendarActionsOnLoad = ({
     create,
     update,
     openBookingCreationSidebar,
+    openBookingEditionSidebar,
     dependencies: {
         cachedCalendars,
         isEventCreationDisabled,
@@ -40,6 +45,7 @@ export const useCalendarActionsOnLoad = ({
         createEventCalendarBootstrap,
         activeAddresses,
         canCreateBooking,
+        bookingPages,
         isWelcomeFlowDone,
     },
 }: UseCalendarActionsOnLoadParameters) => {
@@ -59,8 +65,15 @@ export const useCalendarActionsOnLoad = ({
     const handleActions = useCallback(async () => {
         const searchParams = new URLSearchParams(location.search);
 
-        const { isCreateMode, isEditMode, isCreateBookingMode, calendarIdFromQueryParams, eventId } =
-            getQueryParamsStatus(location.search);
+        const {
+            isCreateMode,
+            isEditMode,
+            isCreateBookingMode,
+            isEditBookingMode,
+            calendarIdFromQueryParams,
+            eventId,
+            bookingPageId,
+        } = getQueryParamsStatus(location.search);
 
         const calendarID = calendarIdFromQueryParams ?? (createEventCalendar?.ID as string);
 
@@ -141,12 +154,32 @@ export const useCalendarActionsOnLoad = ({
                 search: searchParams.toString() ? `?${searchParams.toString()}` : '',
             });
         }
+
+        if (isEditBookingMode && bookingPages && isWelcomeFlowDone && !bookingSidebarOpened.current) {
+            bookingSidebarOpened.current = true;
+
+            const bookingPage = bookingPages.find(({ id }) => id === bookingPageId);
+            if (bookingPage) {
+                void openBookingEditionSidebar(bookingPage);
+            } else {
+                notifications.createNotification({ type: 'error', text: BookingErrorMessages.BOOKING_PAGE_NOT_FOUND });
+            }
+
+            searchParams.delete(calendarUrlQueryParams.action);
+            searchParams.delete(calendarUrlQueryParams.bookingPageId);
+
+            history.replace({
+                ...location,
+                search: searchParams.toString() ? `?${searchParams.toString()}` : '',
+            });
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-D3D194
     }, [
         createEventCalendar,
         createEventCalendarBootstrap,
         activeAddresses.length,
         canCreateBooking,
+        bookingPages,
         isWelcomeFlowDone,
         history,
         location,

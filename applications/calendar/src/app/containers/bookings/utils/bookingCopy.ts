@@ -18,8 +18,11 @@ export const BookingErrorMessages = {
     get RANGE_TOO_SHORT() {
         return c('Info').t`Range is too short.`;
     },
-    get NO_CALENDAR_AVAILABLE() {
-        return c('Info').t`No calendar available; please delete the booking page.`;
+    get CALENDAR_DISABLED() {
+        return c('Info').t`This booking page cannot be edited, the associated calendar is disabled`;
+    },
+    get BOOKING_PAGE_NOT_FOUND() {
+        return c('Info').t`This booking page no longer exists.`;
     },
     maxSlotsReached(numberOfSlots: number) {
         return c('Info').t`You’ve reached the limit of booking slots (${numberOfSlots}/${MAX_BOOKING_SLOTS})`;

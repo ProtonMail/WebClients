@@ -39,10 +39,15 @@ describe('useCalendarActionsOnLoad', () => {
         create,
         update,
         openBookingCreationSidebar = vi.fn(),
+        openBookingEditionSidebar = vi.fn(),
         dependencies,
         searchParams,
-    }: Omit<UseCalendarActionsOnLoadParameters, 'dependencies' | 'openBookingCreationSidebar'> & {
+    }: Omit<
+        UseCalendarActionsOnLoadParameters,
+        'dependencies' | 'openBookingCreationSidebar' | 'openBookingEditionSidebar'
+    > & {
         openBookingCreationSidebar?: () => void;
+        openBookingEditionSidebar?: UseCalendarActionsOnLoadParameters['openBookingEditionSidebar'];
         dependencies?: Partial<UseCalendarActionsOnLoadParameters['dependencies']>;
         searchParams: string;
     }) => {
@@ -60,6 +65,7 @@ describe('useCalendarActionsOnLoad', () => {
                     create,
                     update,
                     openBookingCreationSidebar,
+                    openBookingEditionSidebar,
                     // @ts-expect-error - dependencies is optional
                     dependencies: { ...defaultDependencies, ...dependencies },
                 }),
