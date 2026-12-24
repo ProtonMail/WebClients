@@ -33,7 +33,7 @@ const SW_READY_TIMEOUT = 15 * 1000; // 15 seconds for SW to register
 const MSE_HEAD_BYTES = 256 * 1024;
 
 type StreamingMode = 'detecting' | 'sw' | 'mse' | 'sandbox';
-type MountPlayer = (mount: HTMLElement) => () => void;
+type MountPlayer = (mount: HTMLElement, onReady: () => void) => () => void;
 
 // The stored type comes from the extension. Check the file signature before loading the sandbox.
 function matchesContainer(
@@ -434,12 +434,13 @@ export function useVideoStreaming({
                             const playOriginal = failure.code === 'unsupported_aac_layout';
                             setMountPlayer(
                                 playOriginal
-                                    ? () => (mount: HTMLElement) =>
+                                    ? () => (mount: HTMLElement, onReady: () => void) =>
                                           mountNativeVideoPlayer(
                                               mount,
                                               `/sw/stream/${streamId}`,
                                               handleBrokenVideo,
-                                              mediaDuration
+                                              mediaDuration,
+                                              onReady
                                           )
                                     : undefined
                             );
@@ -449,11 +450,12 @@ export function useVideoStreaming({
                             reportStreamFallback(failure, container, mimeType);
                         }
                     };
-                    setMountPlayer(() => (mount: HTMLElement) => {
+                    setMountPlayer(() => (mount: HTMLElement, onReady: () => void) => {
                         try {
                             const uid = revision;
                             return mountVideoPlayer(mount, size, openStream, onFailure, {
                                 duration: mediaDuration,
+                                onReady,
                                 initialBytes,
                                 openReader: uid
                                     ? async (readerSignal) => {
@@ -547,6 +549,7 @@ export function useVideoStreaming({
     return {
         url: undefined,
         onVideoPlaybackError: handleBrokenVideo,
+        showDriveSplash: Boolean(container),
         isLoading: true,
     };
 }

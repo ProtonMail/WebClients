@@ -10,7 +10,8 @@ it('plays and seeks the original MP4 with Proton Stream controls and releases it
     const onError = vi.fn();
     const driver = createVitestBrowserPageDriver();
     const player = new VideoPlayer(driver);
-    const dispose = mountNativeVideoPlayer(mount, url, onError, 95);
+    const onReady = vi.fn();
+    const dispose = mountNativeVideoPlayer(mount, url, onError, 95, onReady);
     const video = mount.querySelector('video');
     try {
         assert(video);
@@ -28,6 +29,7 @@ it('plays and seeks the original MP4 with Proton Stream controls and releases it
         await player.changeSpeed(1.5);
         expect(video.playbackRate).toBe(1.5);
         expect(video.currentSrc).toBe(url);
+        expect(onReady).toHaveBeenCalledOnce();
     } finally {
         dispose();
         mount.remove();

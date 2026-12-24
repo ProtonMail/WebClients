@@ -227,7 +227,11 @@ it('keeps a playable audio track when another MKV track uses unsupported DTS', a
     const media = await mountTestVideo();
     try {
         await new VideoPlayer(createVitestBrowserPageDriver()).waitForPaused();
-        expect(media.video.parentElement?.querySelectorAll('select[aria-label="Audio track"] option')).toHaveLength(1);
+        const driver = createVitestBrowserPageDriver();
+        const player = new VideoPlayer(driver);
+        await player.button('Playback settings').click();
+        await driver.expect.visible(player.speed);
+        await driver.expect.hidden(player.audio);
         expect(media.video.parentElement?.textContent).not.toContain(getVideoLabels().dtsUnavailable);
         expect(media.video.parentElement?.querySelector('input[aria-label="Volume"]')).not.toBeNull();
         expect(media.failures).toEqual([]);

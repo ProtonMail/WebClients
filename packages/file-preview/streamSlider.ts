@@ -34,6 +34,18 @@ export function createStreamSlider(label: string, formatTime?: (value: number) =
         borderRadius: 'inherit',
         background: formatTime ? 'linear-gradient(90deg, #8061ff, #bfadff)' : '#fff',
     });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        rail.style.transition = 'height 160ms ease';
+        thumb.style.transition = 'scale 160ms ease';
+    }
+    element.onpointerenter = () => {
+        rail.style.height = formatTime ? '7px' : '5px';
+        thumb.style.scale = '1.15';
+    };
+    element.onpointerleave = () => {
+        rail.style.height = formatTime ? '4px' : '3px';
+        thumb.style.scale = '1';
+    };
     const size = formatTime ? '12px' : '9px';
     Object.assign(thumb.style, {
         position: 'absolute',

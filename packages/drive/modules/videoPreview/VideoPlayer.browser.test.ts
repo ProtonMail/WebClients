@@ -38,6 +38,16 @@ it('plays, pauses, resumes from the overlay and pauses by clicking the picture',
     expect(media.video.paused).toBe(true);
 });
 
+it('keeps playback stable when the space bar repeats after resuming', async () => {
+    await player.resume.click();
+    await player.waitForPlaying();
+    expect(document.activeElement).toBe(media.video);
+    media.video.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', repeat: true }));
+    expect(media.video.paused).toBe(false);
+    await driver.actions.press(player.video, 'Space');
+    await player.waitForPaused();
+});
+
 it('unmutes with the volume slider and restores the level after muting', async () => {
     await driver.actions.press(player.volume, 'ArrowRight');
     await driver.expect.visible(player.button('Mute'));
@@ -103,6 +113,7 @@ it('previews a timestamp on hover without seeking, then seeks with the timeline'
 });
 
 it('keeps mute and audio choices available when the small layout hides the volume slider', async () => {
+    await player.button('Unmute').hover();
     await driver.expect.visible(player.volume);
     media.resize(350);
     await driver.expect.hidden(player.volume);
@@ -110,6 +121,7 @@ it('keeps mute and audio choices available when the small layout hides the volum
     await driver.expect.visible(player.button('Mute'));
     await player.verifyAudioTrackCount(2);
     media.resize(640);
+    await player.button('Mute').hover();
     await driver.expect.visible(player.volume);
 });
 

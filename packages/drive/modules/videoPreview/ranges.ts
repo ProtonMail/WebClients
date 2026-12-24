@@ -4,7 +4,7 @@ import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
 import { subtitleFailureCodes, type SubtitleFailureCode } from './subtitleSource';
 
-const playbackEvent = z.strictObject({ event: z.enum(['playing', 'pause', 'seeking', 'ended']) });
+const playbackEvent = z.strictObject({ event: z.enum(['playing', 'pause', 'seeking', 'ended', 'canplay']) });
 const playbackFailure = z.strictObject({ error: z.enum(playbackErrorCodes), phase: z.enum(['playback', 'seek']) });
 const subtitleDiagnostic = z.strictObject({ subtitleFailure: z.enum(subtitleFailureCodes) });
 const readRequest = z.strictObject({

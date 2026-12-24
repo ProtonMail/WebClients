@@ -185,8 +185,10 @@ describe('useVideoStreaming', () => {
         );
 
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
-        result.current?.mountPlayer?.(document.createElement('div'));
+        const onReady = vi.fn();
+        result.current?.mountPlayer?.(document.createElement('div'), onReady);
         const mountCall = vi.mocked(mountVideoPlayer).mock.lastCall;
+        expect(mountCall?.[4]?.onReady).toBe(onReady);
         expect(mountCall?.[4]?.initialBytes).toEqual(ebml);
         expect(mountCall?.[2]()).toBe(stream);
         expect(getSeekableStream).toHaveBeenCalledOnce();
@@ -214,7 +216,7 @@ describe('useVideoStreaming', () => {
             })
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
-        result.current?.mountPlayer?.(document.createElement('div'));
+        result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         const openReader = vi.mocked(mountVideoPlayer).mock.lastCall?.[4]?.openReader;
         const signal = new AbortController().signal;
         await openReader?.(signal);
@@ -266,7 +268,7 @@ describe('useVideoStreaming', () => {
             useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/mp4' })
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
-        result.current?.mountPlayer?.(document.createElement('div'));
+        result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'delayed_start', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, 'blob:fallback');
         expect(traceError).toHaveBeenCalledWith(expect.any(Error), {
@@ -283,7 +285,7 @@ describe('useVideoStreaming', () => {
             useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/x-matroska' })
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
-        result.current?.mountPlayer?.(document.createElement('div'));
+        result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'unsupported_audio', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
         expect(result.current?.mountPlayer).toBeUndefined();
@@ -299,7 +301,7 @@ describe('useVideoStreaming', () => {
         );
 
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
-        result.current?.mountPlayer?.(document.createElement('div'));
+        result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         act(() =>
             vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'unsupported_aac_layout', phase: 'playback' })
         );
@@ -312,12 +314,14 @@ describe('useVideoStreaming', () => {
         const mount = document.createElement('div');
         const dispose = vi.fn();
         vi.mocked(mountNativeVideoPlayer).mockReturnValueOnce(dispose);
-        expect(result.current?.mountPlayer?.(mount)).toBe(dispose);
+        const onReady = vi.fn();
+        expect(result.current?.mountPlayer?.(mount, onReady)).toBe(dispose);
         expect(mountNativeVideoPlayer).toHaveBeenCalledWith(
             mount,
             '/sw/stream/stream-id-for-node-1',
             result.current?.onVideoPlaybackError,
-            undefined
+            undefined,
+            onReady
         );
         act(() => vi.mocked(mountNativeVideoPlayer).mock.lastCall?.[2](new Event('error')));
         expect(result.current).toBeUndefined();
@@ -338,7 +342,7 @@ describe('useVideoStreaming', () => {
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         act(() => {
-            result.current?.mountPlayer?.(document.createElement('div'));
+            result.current?.mountPlayer?.(document.createElement('div'), vi.fn());
         });
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-private-node');
         expect(traceError).toHaveBeenCalledOnce();

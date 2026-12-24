@@ -6,7 +6,12 @@ const paths = {
     muted: 'M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15',
     expand: 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',
     collapse: 'M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4',
-    tracks: 'M4 4H20Q22 4 22 6V16Q22 18 20 18H12L7 21V18H4Q2 18 2 16V6Q2 4 4 4ZM6 10H13M16 10H18M6 14H8M11 14H18',
+    settings: 'M3 7H8M12 7H21M3 17H13M17 17H21M8 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
+    next: 'M9 6L15 12 9 18',
+    back: 'M15 6L9 12 15 18',
+    check: 'M4 12L10 18 20 6',
+    speed: 'M3 18A10 10 0 1 1 21 18ZM12 14L17 8',
+    captions: 'M2 5H22V19H2ZM10 10H6V14H10M18 10H14V14H18',
 };
 
 export function setIcon(control: HTMLElement, icon: keyof typeof paths, label: string, size = 20) {
