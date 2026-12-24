@@ -27,6 +27,7 @@ import {
 import { fetchPaginatedAttendeesInfo } from '@proton/calendar/attendeeInfos';
 import { NO_CANONICAL_EMAIL_ERROR, toApiPartstat } from '@proton/calendar/attendees';
 import { getAuthorPublicKeysMap } from '@proton/calendar/author';
+import { useInternalBooking } from '@proton/calendar/bookings/store/hooks';
 import {
     getIsCalendarDisabled,
     getIsCalendarProbablyActive,
@@ -469,7 +470,9 @@ const InteractiveCalendarView = ({
         updateBookingRange,
         canCreateBooking,
         openBookingSidebarCreation,
+        openBookingSidebarEdition,
     } = useBookings();
+    const [internalBookings] = useInternalBooking();
     const isWelcomeFlowDone = useWelcomeFlags().welcomeFlags.isDone;
 
     // Handle events coming from outside if calendar app is open in the drawer
@@ -2400,6 +2403,7 @@ const InteractiveCalendarView = ({
         openBookingCreationSidebar: () => {
             openBookingSidebarCreation(new Date());
         },
+        openBookingEditionSidebar: openBookingSidebarEdition,
         dependencies: {
             activeAddresses,
             cachedCalendars: calendarsEventsCacheRef.current.calendars,
@@ -2408,6 +2412,7 @@ const InteractiveCalendarView = ({
             createEventCalendarBootstrap,
             hasInteractiveData: !!interactiveData,
             canCreateBooking,
+            bookingPages: internalBookings?.bookingPages,
             isWelcomeFlowDone,
         },
     });

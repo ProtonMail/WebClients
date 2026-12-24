@@ -12,16 +12,21 @@ export const getQueryParamsStatus = (search: string) => {
     const isEditMode = searchParams.get(calendarUrlQueryParams.action) === calendarUrlQueryParamsActions.edit;
     const isCreateBookingMode =
         searchParams.get(calendarUrlQueryParams.action) === calendarUrlQueryParamsActions.createBooking;
+    const isEditBookingMode =
+        searchParams.get(calendarUrlQueryParams.action) === calendarUrlQueryParamsActions.editBooking;
     const calendarIdFromQueryParams = searchParams.get(calendarUrlQueryParams.calendarId);
 
     const eventId = searchParams.get(calendarUrlQueryParams.eventId);
+    const bookingPageId = searchParams.get(calendarUrlQueryParams.bookingPageId);
 
     return {
         isCreateMode,
         isEditMode,
         isCreateBookingMode,
+        isEditBookingMode,
         calendarIdFromQueryParams,
         eventId,
+        bookingPageId,
     };
 };
 

@@ -8,7 +8,7 @@ import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeet
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { BookingsLimitReached } from '@proton/calendar-settings/BookingsLimitReached';
-import { createNewBookingPage, editBookingPage } from '@proton/calendar/bookings/store/actions';
+import { createNewBookingPage, editBookingPage, loadBookingPage } from '@proton/calendar/bookings/store/actions';
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { BookingCreateAction, useBookingUpsell } from '@proton/calendar/bookings/store/useBookingUpsell';
 import type { BookingPageEditData } from '@proton/calendar/bookings/types';
@@ -336,12 +336,16 @@ export const BookingsProvider = ({ children }: { children: ReactNode }) => {
         setBookingsState(BookingState.CREATE_NEW);
     };
 
-    const openBookingSidebarEdition = (bookingPage: InternalBookingPage, editData: BookingPageEditData) => {
+    const openBookingSidebarEdition = async (bookingPage: InternalBookingPage) => {
         const bookingPageCalendar = getBookingPageCalendar({ writeableCalendars, bookingPage });
         if (!bookingPageCalendar) {
-            createNotification({ text: BookingErrorMessages.NO_CALENDAR_AVAILABLE });
+            createNotification({ type: 'error', text: BookingErrorMessages.CALENDAR_DISABLED });
             return;
         }
+
+        const { payload: editData } = (await dispatch(loadBookingPage(bookingPage.id))) as {
+            payload: BookingPageEditData;
+        };
 
         const form = computeEditFormData({
             bookingPageCalendar,

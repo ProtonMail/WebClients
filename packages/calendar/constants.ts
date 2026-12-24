@@ -7,10 +7,12 @@ export const calendarUrlQueryParams = {
     title: 'title',
     location: 'location',
     description: 'description',
+    bookingPageId: 'bookingPageId',
 };
 
 export const calendarUrlQueryParamsActions = {
     create: 'create',
     edit: 'edit',
     createBooking: 'create-booking',
+    editBooking: 'edit-booking',
 };

@@ -6,9 +6,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { loadBookingPage } from '@proton/calendar/bookings/store/actions';
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
-import type { BookingPageEditData } from '@proton/calendar/bookings/types';
 import { getIsCalendarDisabled } from '@proton/calendar/calendar';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
@@ -28,12 +26,12 @@ import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import clsx from '@proton/utils/clsx';
 
-import { useCalendarDispatch } from '../../../store/hooks';
 import { useBookings } from '../../bookings/bookingsProvider/BookingsProvider';
 import {
     BookingPageLocationSpotlightContent,
     useBookingPageLocationSpotlight,
 } from '../../bookings/spotlight/BookingPageLocationSpotlight';
+import { BookingErrorMessages } from '../../bookings/utils/bookingCopy';
 import { DeleteBookingModal } from './DeleteBookingModal';
 
 interface Props {
@@ -44,7 +42,6 @@ interface Props {
 
 export const BookingItem = ({ canShowSpotlight, page, calendars }: Props) => {
     const { createNotification } = useNotifications();
-    const dispatch = useCalendarDispatch();
 
     const { openBookingSidebarEdition } = useBookings();
     const spotlight = useBookingPageLocationSpotlight();
@@ -67,8 +64,7 @@ export const BookingItem = ({ canShowSpotlight, page, calendars }: Props) => {
             return;
         }
 
-        const { payload } = (await dispatch(loadBookingPage(page.id))) as { payload: BookingPageEditData };
-        openBookingSidebarEdition(page, payload);
+        await openBookingSidebarEdition(page);
     };
 
     const handleDeleteClick = () => {
@@ -133,8 +129,7 @@ export const BookingItem = ({ canShowSpotlight, page, calendars }: Props) => {
                                                     <Info
                                                         fakeDisabled
                                                         className="mr-2 shrink-0"
-                                                        title={c('Info')
-                                                            .t`This booking page cannot be edited, the associated calendar is disabled`}
+                                                        title={BookingErrorMessages.CALENDAR_DISABLED}
                                                     />
                                                 )}
                                                 {c('Action').t`Edit booking page`}
