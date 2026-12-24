@@ -112,6 +112,40 @@ describe('OneTimeCodeDetector', () => {
             const body = '<html><body><p>Sent 20260529. Your code is 845213</p></body></html>';
             expect(extract({ subject: 'Verification', body, timestamp })).toBe('845213');
         });
+
+        it('ignores a company number in the footer of a magic-link sign-in email', () => {
+            const body =
+                '<html><body><p>Click the button below to sign in.</p><a href="#">Sign in</a>' +
+                '<p style="font-size:12px">Company no.: 30276582</p></body></html>';
+            expect(extract({ subject: 'Sign in to Trustpilot Business', body })).toBeNull();
+        });
+
+        it('drops a company number, leaving the real code to win', () => {
+            const body = '<html><body><p>Your code is 845213</p><p>Company no.: 30276582</p></body></html>';
+            expect(extract({ subject: 'Verification', body })).toBe('845213');
+        });
+
+        it('keeps a code in the block after a heading that ends with an identifier label', () => {
+            const body = '<html><body><h1>Confirm your order number</h1><p>845213</p></body></html>';
+            expect(extract({ subject: 'Verification', body })).toBe('845213');
+        });
+
+        it('keeps a code at the start of the body after a subject that ends with an identifier label', () => {
+            const body = '<html><body><p>845213 is your verification code</p></body></html>';
+            expect(extract({ subject: 'Confirm your order number', body })).toBe('845213');
+        });
+
+        it('ignores a hyphenated pair of words in a review invitation', () => {
+            const body =
+                '<html><body><p>Trustpilot will handle this data under its ' +
+                '<a href="#">End-User Privacy Policy</a>.</p></body></html>';
+            expect(extract({ subject: 'Share your Proton Mail experience on Trustpilot', body })).toBeNull();
+        });
+
+        it('ignores a hyphenated acronym and word in a forwarded email', () => {
+            const body = '<html><body><p>Due to recent AI-related developments, we suggest a review.</p></body></html>';
+            expect(extract({ subject: 'Fw: Security considerations', body })).toBeNull();
+        });
     });
 
     describe('links', () => {
