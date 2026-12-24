@@ -39,15 +39,41 @@ export const isOwnerRole = (role: RoleIdentity): boolean => getPredefinedRoleNam
 export const hasUserSourcedOwnerRole = (roles: RoleAssignment[]): boolean =>
     roles.some(({ Role, Source }) => Source === ROLE_SOURCE.USER && isOwnerRole(Role));
 
-export const canManageOwnerRole = ({
-    currentUserRoles,
-    isEditingSelf,
-    hasOrgKeyAccess,
-}: {
+export enum OwnerRoleLockReason {
+    /** Nobody can change their own roles */
+    EditingSelf = 'editingSelf',
+    /** The current user doesn't hold the owner role */
+    NotOwner = 'notOwner',
+    /** The organization key isn't available in this session, e.g. an admin signed in as a member */
+    NoOrgKey = 'noOrgKey',
+}
+
+interface OwnerRoleLockParams {
     currentUserRoles: OrganizationRole[] | undefined;
     isEditingSelf: boolean;
     hasOrgKeyAccess: boolean;
-}): boolean => (currentUserRoles?.some(isOwnerRole) ?? false) && !isEditingSelf && hasOrgKeyAccess;
+}
+
+/** Why the current user can't grant or revoke the owner role, or `undefined` if they can. */
+export const getOwnerRoleLockReason = ({
+    currentUserRoles,
+    isEditingSelf,
+    hasOrgKeyAccess,
+}: OwnerRoleLockParams): OwnerRoleLockReason | undefined => {
+    if (isEditingSelf) {
+        return OwnerRoleLockReason.EditingSelf;
+    }
+    if (!(currentUserRoles?.some(isOwnerRole) ?? false)) {
+        return OwnerRoleLockReason.NotOwner;
+    }
+    if (!hasOrgKeyAccess) {
+        return OwnerRoleLockReason.NoOrgKey;
+    }
+    return undefined;
+};
+
+export const canManageOwnerRole = (params: OwnerRoleLockParams): boolean =>
+    getOwnerRoleLockReason(params) === undefined;
 
 /**
  * Syncing the owner role with the legacy `member.Role` is the default behaviour. `SyncOwnerRoleClientKillSwitch`

@@ -16,8 +16,9 @@ import {
     getRolesTabBanner,
 } from '@proton/account/organizationKey/actions';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
-import { isOwnerRole } from '@proton/account/organizationRoles/helpers';
+import { getOwnerRoleLockReason, isOwnerRole } from '@proton/account/organizationRoles/helpers';
 import { useOrganizationRoles, useRolesRequireOrgKey } from '@proton/account/organizationRoles/hooks';
+import { useUser } from '@proton/account/user/hooks';
 import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
@@ -178,7 +179,7 @@ const SubUserEditModal = ({
 
     const [editedRoles, setEditedRoles] = useState<Set<string> | null>(null);
     const [adminRolesUIState, loadingAdminRolesUI] = useAdminRolesUI();
-    const [{ permissions }] = useUserPermissions();
+    const [{ permissions, Roles: currentUserRoles }] = useUserPermissions();
     const restrictAssignments = adminRolesUIState === AdminRolesUIState.Disabled;
     const assignedRoles = new Set(member.UserOrganizationRoles?.map(({ Role }) => Role.OrganizationRoleID));
     const ownerRoleId = organizationRoles?.find(isOwnerRole)?.OrganizationRoleID;
@@ -214,12 +215,18 @@ const SubUserEditModal = ({
         (selectedRolesRequireOrgKey || unprivatization.makeAdmin);
 
     const isSelf = Boolean(member.Self);
+    const [user] = useUser();
     const canEditRoles =
         !isSelf &&
         !isPendingMagicLinkInvite &&
         !loadingAdminRolesUI &&
         adminRolesUIState !== AdminRolesUIState.Hidden &&
         !!permissions?.['account.user.update'];
+    const ownerRoleLockReason = getOwnerRoleLockReason({
+        currentUserRoles,
+        isEditingSelf: isSelf,
+        hasOrgKeyAccess: Boolean(organizationKey?.privateKey),
+    });
     const submitsEditedRoles = canEditRoles && editedRoles !== null;
 
     const canTogglePrivate =
@@ -698,7 +705,8 @@ const SubUserEditModal = ({
                                               banner={getRolesTabBanner({
                                                   showUpgrade: false,
                                                   pendingInvitation: isPendingMagicLinkInvite,
-                                                  isEditingSelf: isSelf,
+                                                  ownerRoleLockReason,
+                                                  isSignedInAsUser: !user.isSelf,
                                                   requiresSignInForAdmin,
                                               })}
                                           />
