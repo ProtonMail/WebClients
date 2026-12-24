@@ -213,7 +213,7 @@ describe('drawer helpers', () => {
         it('should force the old gen calendar', () => {
             const src = 'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID';
 
-            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src)).toEqual(
+            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src, APPS.PROTONMAIL, false)).toEqual(
                 'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID&gen=old'
             );
         });
@@ -221,13 +221,13 @@ describe('drawer helpers', () => {
         it('should not duplicate the old gen parameter', () => {
             const src = 'https://calendar.proton.pink/u/0/mail?gen=old';
 
-            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src)).toEqual(src);
+            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src, APPS.PROTONMAIL, false)).toEqual(src);
         });
 
         it('should not change the src of other apps', () => {
             const src = 'https://mail.proton.pink/u/0/inbox';
 
-            expect(getDrawerIframeSrc(APPS.PROTONMAIL, src)).toEqual(src);
+            expect(getDrawerIframeSrc(APPS.PROTONMAIL, src, APPS.PROTONMAIL, false)).toEqual(src);
         });
     });
 

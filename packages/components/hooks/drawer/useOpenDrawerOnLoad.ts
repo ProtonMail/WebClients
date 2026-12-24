@@ -10,11 +10,13 @@ import {
     addParentAppToUrl,
     getDisplayDrawerApp,
     getIsDrawerApp,
+    getIsDrawerPathFromCurrentGen,
     getIsIframedDrawerApp,
     getLocalStorageUserDrawerKey,
 } from '@proton/shared/lib/drawer/helpers';
 import type { DrawerLocalStorageValue } from '@proton/shared/lib/drawer/interfaces';
 import { getItem } from '@proton/shared/lib/helpers/storage';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import useApiStatus from '../useApiStatus';
 import useAuthentication from '../useAuthentication';
@@ -28,6 +30,7 @@ const useOpenDrawerOnLoad = () => {
     const onlineStatus = useOnline();
     const authentication = useAuthentication();
     const { setIframeSrcMap, setIframeURLMap, setAppInView } = useDrawer();
+    const isNGCWebDrawer = useFlag('NGCWebDrawer');
 
     const isAppReachable = !offline && onlineStatus;
 
@@ -51,7 +54,7 @@ const useOpenDrawerOnLoad = () => {
                     }
 
                     if (getIsIframedDrawerApp(app)) {
-                        if (path && url) {
+                        if (path && url && getIsDrawerPathFromCurrentGen(path, APP_NAME, isNGCWebDrawer)) {
                             setIframeSrcMap((map) => ({
                                 ...map,
                                 [app]: url,
@@ -70,6 +73,8 @@ const useOpenDrawerOnLoad = () => {
                              * However, if we try to open an iframed app without url,
                              * it will result as a blank space in the drawer on which the user has no control.
                              * To avoid that, we will use en the default child app url.
+                             *
+                             * The same goes for a path stored by the other calendar generation, after a NGCWebDrawer flag change.
                              */
                             // If no url is set, load the iframe on the default child app url
                             const localID = getLocalIDFromPathname(window.location.pathname);
