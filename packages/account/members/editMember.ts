@@ -21,7 +21,8 @@ import {
 } from '../organizationKey/actions';
 import { classifyRoleChange, getIsMemberAdminOrPendingAdmin } from '../organizationKey/classifyRoleChange';
 import { type OrganizationRolesState, organizationRolesThunk } from '../organizationRoles';
-import { hasUserSourcedOwnerRole, isOrgKeyRequired, isOwnerRole } from '../organizationRoles/helpers';
+import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
+import { hasUserSourcedOwnerRole, isOwnerRole } from '../organizationRoles/helpers';
 import { assignMemberRoles, privatizeMember, resetSelfVpnConnectionsHelper, setRole } from './actions';
 import type { CreateMemberPayload } from './createMember';
 import { getMember } from './getMember';
@@ -43,7 +44,7 @@ export const editMember = ({
     api: Api;
 }): ThunkAction<
     Promise<{ diff: boolean; member: Member | null }>,
-    KtState & MemberState & MembersState & OrganizationKeyState & OrganizationRolesState,
+    KtState & MemberState & MembersState & OrganizationKeyState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -167,7 +168,7 @@ export const setMemberOwnerRole = ({
     confirm: (action: MemberEditPayload) => Promise<boolean>;
 }): ThunkAction<
     Promise<{ confirmed: false } | { confirmed: true; changed: boolean; desiredRoleIds: Set<string> }>,
-    KtState & MemberState & MembersState & OrganizationKeyState & OrganizationRolesState,
+    KtState & MemberState & MembersState & OrganizationKeyState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -180,7 +181,8 @@ export const setMemberOwnerRole = ({
 
         const currentRoles = member.UserOrganizationRoles ?? [];
         const hasOwnerRole = hasUserSourcedOwnerRole(currentRoles);
-        const hasOtherOrgKeyRole = currentRoles.some(({ Role }) => !isOwnerRole(Role) && isOrgKeyRequired(Role));
+        const otherRoles = currentRoles.map(({ Role }) => Role).filter((role) => !isOwnerRole(role));
+        const hasOtherOrgKeyRole = await dispatch(getRolesRequireOrgKey(otherRoles));
         const unprivatization = getMemberUnprivatizationMode(member);
 
         let payload: PromoteGlobalSSOPayload | MemberKeyPayload | null = null;

@@ -1,6 +1,5 @@
 import { c } from 'ttag';
 
-import { isOrgKeyRequired } from '@proton/account/organizationRoles/helpers';
 import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/selectors';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
@@ -63,6 +62,8 @@ interface Props {
     groupMember: GroupMember;
     member?: EnhancedMember;
     group: Group; // needs to be removed once GroupMemberItemDropdown does not need it
+    /** External members can't get the organization key that the group's roles need */
+    groupHasOrgKeyRole: boolean;
     canChangeVisibility: boolean;
     showMailFeatures: boolean;
 }
@@ -72,10 +73,11 @@ export const GroupMemberItem = ({
     groupMember: { Email, State },
     member,
     group,
+    groupHasOrgKeyRole,
     canChangeVisibility,
     showMailFeatures,
 }: Props) => {
-    const { restrictedBy, groupRolesMap } = useGroupsManagement();
+    const { restrictedBy } = useGroupsManagement();
     const isKeylessSsoOrganizationPlan = useSelector(selectIsKeylessSsoOrganizationPlan);
     const isFrozen =
         restrictedBy.reason === GROUPS_RESTRICTION_REASON.PLAN_UNSUPPORTED ||
@@ -91,9 +93,7 @@ export const GroupMemberItem = ({
             ? undefined
             : getInvitationBadgeMap({ isPendingUserActivation })[State];
 
-    const showCannotPromoteWarning =
-        groupMember.Type === GROUP_MEMBER_TYPE.EXTERNAL &&
-        (groupRolesMap[group.ID] ?? []).some(({ Role }) => isOrgKeyRequired(Role));
+    const showCannotPromoteWarning = groupMember.Type === GROUP_MEMBER_TYPE.EXTERNAL && groupHasOrgKeyRole;
 
     const isGroupOwner = hasBit(groupMember.Permissions, GROUP_MEMBER_PERMISSIONS.OWNER);
     const isGroupOwnerEnabled = useFlag('UserGroupsGroupOwner');

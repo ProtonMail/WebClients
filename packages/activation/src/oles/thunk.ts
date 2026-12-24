@@ -15,6 +15,7 @@ import { decryptTemporaryPassword, encryptTemporaryPassword } from '@proton/acco
 import { organizationThunk } from '@proton/account/organization';
 import { type OrganizationKeyState, organizationKeyThunk } from '@proton/account/organizationKey';
 import type { OrganizationRolesState } from '@proton/account/organizationRoles';
+import type { OrgKeyRolesState } from '@proton/account/organizationRoles/actions';
 import type { ProtonDomainsState } from '@proton/account/protonDomains';
 import type { UserInvitationsState } from '@proton/account/userInvitations';
 import type { UserSettingsState } from '@proton/account/userSettings';
@@ -69,7 +70,8 @@ type RequiredState = KtState &
     AddressKeysState &
     MembersState &
     MemberState &
-    OrganizationRolesState;
+    OrganizationRolesState &
+    OrgKeyRolesState;
 
 type ThunkApi<T> = { state: T; extra: ProtonThunkArguments };
 

@@ -41,7 +41,8 @@ import { organizationThunk } from '../organization';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import { getMemberKeyPayload, getPrivateAdminError } from '../organizationKey/actions';
 import { type OrganizationRolesState, organizationRolesThunk } from '../organizationRoles';
-import { isOrgKeyRequired, isOwnerRoleSyncEnabled } from '../organizationRoles/helpers';
+import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
+import { isOwnerRoleSyncEnabled } from '../organizationRoles/helpers';
 import { userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';
 import { assignMemberRoles, resetSelfVpnConnectionsHelper, setRole } from './actions';
@@ -93,7 +94,7 @@ const createAddressesForMember = async ({
 
 type MemberCreationThunk<T> = ThunkAction<
     Promise<T>,
-    KtState & OrganizationKeyState & MembersState & OrganizationRolesState,
+    KtState & OrganizationKeyState & MembersState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 >;
@@ -402,8 +403,8 @@ export const createMember = ({
             dispatch(membersThunk()),
         ]);
         const organizationRoles = roleIds?.size ? await dispatch(organizationRolesThunk()) : [];
-        const getsOrgKeyRole = organizationRoles.some(
-            (role) => roleIds?.has(role.OrganizationRoleID) && isOrgKeyRequired(role)
+        const getsOrgKeyRole = await dispatch(
+            getRolesRequireOrgKey(organizationRoles.filter((role) => roleIds?.has(role.OrganizationRoleID)))
         );
         const model = {
             ...originalModel,

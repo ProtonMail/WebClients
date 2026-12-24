@@ -14,6 +14,7 @@ interface Props {
     groupMembers: GroupMember[];
     loading: boolean;
     group: Group | undefined; // needs to be removed once GroupMemberItem doesn't need it
+    groupHasOrgKeyRole: boolean;
     edit?: boolean;
     canChangeVisibility: boolean;
     showMailFeatures: boolean;
@@ -31,6 +32,7 @@ const GroupMemberList = ({
     groupMembers,
     loading,
     group,
+    groupHasOrgKeyRole,
     edit = false,
     canChangeVisibility,
     showMailFeatures,
@@ -65,6 +67,7 @@ const GroupMemberList = ({
                         <GroupMemberItem
                             key={memberData.ID}
                             group={group}
+                            groupHasOrgKeyRole={groupHasOrgKeyRole}
                             groupMember={memberData}
                             member={member}
                             canChangeVisibility={canChangeVisibility}

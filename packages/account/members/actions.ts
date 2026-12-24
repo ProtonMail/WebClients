@@ -39,7 +39,7 @@ import {
 } from '../organizationKey/actions';
 import { classifyRoleChange, getIsMemberAdminOrPendingAdmin } from '../organizationKey/classifyRoleChange';
 import { type OrganizationRolesState, organizationRolesThunk } from '../organizationRoles';
-import { isOrgKeyRequired } from '../organizationRoles/helpers';
+import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
 import { userThunk } from '../user';
 import MemberCreationValidationError from './errors/MemberCreationValidationError';
 import { getMember } from './getMember';
@@ -108,7 +108,7 @@ export const setRole = ({
     syncOwner?: boolean;
 }): ThunkAction<
     Promise<void>,
-    MembersState & OrganizationKeyState & OrganizationRolesState,
+    MembersState & OrganizationKeyState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -186,20 +186,19 @@ export const assignMemberRoles = ({
     api: Api;
 }): ThunkAction<
     Promise<RoleAssignmentsResult>,
-    KtState & OrganizationKeyState & MembersState & OrganizationRolesState,
+    KtState & OrganizationKeyState & MembersState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
     return async (dispatch) => {
         const organizationRoles = await dispatch(organizationRolesThunk());
-
-        const desiredRolesRequireOrgKey = organizationRoles.some(
-            (role) => desiredRoleIds.has(role.OrganizationRoleID) && isOrgKeyRequired(role)
-        );
-        const currentRolesRequireOrgKey = currentRoles.some(({ Role }) => isOrgKeyRequired(Role));
-        const groupRolesRequireOrgKey = currentRoles.some(
-            ({ Role, Source }) => Source === ROLE_SOURCE.GROUP && isOrgKeyRequired(Role)
-        );
+        const desiredRoles = organizationRoles.filter((role) => desiredRoleIds.has(role.OrganizationRoleID));
+        const groupRoles = currentRoles.filter(({ Source }) => Source === ROLE_SOURCE.GROUP);
+        const [desiredRolesRequireOrgKey, currentRolesRequireOrgKey, groupRolesRequireOrgKey] = await Promise.all([
+            dispatch(getRolesRequireOrgKey(desiredRoles)),
+            dispatch(getRolesRequireOrgKey(currentRoles.map(({ Role }) => Role))),
+            dispatch(getRolesRequireOrgKey(groupRoles.map(({ Role }) => Role))),
+        ]);
         const removesLastOrgKeyRole =
             currentRolesRequireOrgKey && !desiredRolesRequireOrgKey && !groupRolesRequireOrgKey;
 
@@ -244,7 +243,7 @@ export const provideOrgKeyAccessToMember = ({
     api: Api;
 }): ThunkAction<
     Promise<void>,
-    KtState & OrganizationKeyState & MembersState & OrganizationRolesState,
+    KtState & OrganizationKeyState & MembersState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -279,7 +278,7 @@ export const resumeMemberRoleAssignment = ({
     api: Api;
 }): ThunkAction<
     Promise<void>,
-    KtState & OrganizationKeyState & MembersState & OrganizationRolesState,
+    KtState & OrganizationKeyState & MembersState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -319,7 +318,7 @@ export const provideOrgKeyAccessToGroupMembers = ({
     isCancelRequested?: () => boolean;
 }): ThunkAction<
     Promise<{ cancelled: boolean; errors: unknown[] }>,
-    KtState & OrganizationKeyState & MembersState & OrganizationRolesState,
+    KtState & OrganizationKeyState & MembersState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
@@ -394,7 +393,7 @@ export const deleteMember = ({
     api: Api;
 }): ThunkAction<
     Promise<void>,
-    MembersState & OrganizationState & OrganizationKeyState & OrganizationRolesState,
+    MembersState & OrganizationState & OrganizationKeyState & OrganizationRolesState & OrgKeyRolesState,
     ProtonThunkArguments,
     UnknownAction
 > => {

@@ -5,6 +5,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import { type OrganizationRolesState, organizationRolesThunk } from '../organizationRoles';
+import type { OrgKeyRolesState } from '../organizationRoles/actions';
 import { isOwnerRole, isOwnerRoleSyncEnabled } from '../organizationRoles/helpers';
 import { type MembersState, updateMemberRoleByIds } from './index';
 
@@ -35,7 +36,12 @@ export const updateOwnerRole = ({
     member: Member;
     makeAdmin: boolean;
     api: Api;
-}): ThunkAction<Promise<boolean>, MembersState & OrganizationRolesState, ProtonThunkArguments, UnknownAction> => {
+}): ThunkAction<
+    Promise<boolean>,
+    MembersState & OrganizationRolesState & OrgKeyRolesState,
+    ProtonThunkArguments,
+    UnknownAction
+> => {
     return async (dispatch, _getState, extra) => {
         if (!isOwnerRoleSyncEnabled(extra.unleashClient)) {
             return false;

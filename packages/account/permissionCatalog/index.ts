@@ -23,10 +23,10 @@ export const selectPermissionCatalog = (state: PermissionCatalogState) => state[
 
 const modelThunk = createAsyncModelThunk<Model, PermissionCatalogState, ProtonThunkArguments>(`${name}/fetch`, {
     miss: async ({ extraArgument }) => {
-        // Some environments don't serve the catalog yet: fail silently, an empty catalog means "unknown"
-        return getSilentApi(extraArgument.api)<{ Catalog: PermissionCatalogEntry[] }>(getPermissionCatalog())
-            .then(({ Catalog }) => Catalog)
-            .catch(() => []);
+        const { Catalog } = await getSilentApi(extraArgument.api)<{ Catalog: PermissionCatalogEntry[] }>(
+            getPermissionCatalog()
+        );
+        return Catalog;
     },
     previous: previousSelector(selectPermissionCatalog),
 });

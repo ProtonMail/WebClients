@@ -39,7 +39,9 @@ let mockState: AdminRolesUIState;
 let mockCanUpdate: boolean;
 const mockEditGroup = vi.fn(() => () => mockGroup);
 const mockApi = vi.fn(async () => ({ RoleAssignments: [], RequiresOrgKeyPromotion: false }));
-const mockDispatch = (action: unknown) => (typeof action === 'function' ? action(mockDispatch) : action);
+// No unleashClient in the thunk arguments: CustomAdminRoles is off
+const mockDispatch = (action: unknown) =>
+    typeof action === 'function' ? action(mockDispatch, () => ({}), {}) : action;
 
 vi.mock('@proton/atoms/Portal/Portal', () => import('@proton/atoms/testing/Portal'));
 vi.mock('@proton/account/userPermissions/hooks', async () => ({
@@ -49,6 +51,7 @@ vi.mock('@proton/account/userPermissions/hooks', async () => ({
 }));
 vi.mock('@proton/account/organizationRoles/hooks', () => ({
     useOrganizationRoles: () => [roles, false],
+    useAssignableRoleIDs: () => ({ assignableRoleIDs: undefined, isLoading: false }),
     useGetOrganizationRoles: () => async () => roles,
 }));
 vi.mock('@proton/account/groups/hooks', () => ({ useGroups: () => [[mockGroup], false] }));

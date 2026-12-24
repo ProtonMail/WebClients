@@ -43,7 +43,7 @@ import {
 import { provideOrgKeyAccessToMember } from '../members/actions';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import type { OrganizationRolesState } from '../organizationRoles';
-import { isOrgKeyRequired } from '../organizationRoles/helpers';
+import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
 import type { UserKeysState } from '../userKeys';
 
 type RequiredState = AddressesState &
@@ -53,7 +53,8 @@ type RequiredState = AddressesState &
     GroupMembersState &
     GroupsState &
     MembersState &
-    OrganizationRolesState;
+    OrganizationRolesState &
+    OrgKeyRolesState;
 
 const signMemberEmail = async (memberEmail: string, groupKey: PrivateKeyReference) => {
     // we must always sign using the canonical email, canonicalize even if it's already canonical
@@ -299,8 +300,8 @@ export const addGroupMembersThunk = ({
         const groupRoles = (await canFetchMembers(dispatch))
             ? await dispatch(getGroupRoles({ group: { ID: groupId } }))
             : [];
-        const shouldPromote = groupRoles.some(({ Role }) => isOrgKeyRequired(Role));
         const hasGroupRoles = groupRoles.length > 0;
+        const shouldPromote = await dispatch(getRolesRequireOrgKey(groupRoles.map(({ Role }) => Role)));
         const members = hasGroupRoles ? await dispatch(membersThunk()) : [];
 
         // Add each member, passing pre-computed values

@@ -8,7 +8,12 @@ import { GROUP_MEMBER_TYPE, type GroupMember } from '@proton/shared/lib/interfac
 import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_ORG_KEY_STATE, MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
 import type { OrganizationRole, RoleAssignment } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { PREDEFINED_ROLE_NAME, ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import {
+    PERMISSION_FLAGS,
+    PREDEFINED_ROLE_NAME,
+    ROLE_SOURCE,
+    ROLE_TYPE,
+} from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import type { PromoteGlobalSSOPayload } from '../organizationKey/actions';
 import {
@@ -51,6 +56,16 @@ vi.mock('./updateOwnerRole', async () => ({
 vi.mock('../organizationRoles', async () => ({
     ...(await vi.importActual('../organizationRoles')),
     organizationRolesThunk: vi.fn(() => 'organizationRolesThunk'),
+}));
+
+vi.mock('../organizationRoleDetails', async () => ({
+    ...(await vi.importActual('../organizationRoleDetails')),
+    organizationRoleDetailsThunk: vi.fn(() => 'organizationRoleDetailsThunk'),
+}));
+
+vi.mock('../permissionCatalog', async () => ({
+    ...(await vi.importActual('../permissionCatalog')),
+    permissionCatalogThunk: vi.fn(() => 'permissionCatalogThunk'),
 }));
 
 vi.mock('../organizationKey', async () => ({
@@ -121,7 +136,7 @@ describe('member role actions with a pending admin invitation', () => {
         })(dispatch as any, getState, extra);
 
         expect(result).toEqual({ changed: true });
-        expect(dispatch).toHaveBeenCalledTimes(2);
+        expect(dispatch).toHaveBeenCalledWith('updateMemberRoles');
         expect(dispatch).not.toHaveBeenCalledWith('organizationKeyThunk');
     });
 
@@ -297,6 +312,62 @@ describe('removing roles from a member with a pending admin request', () => {
         await runAssignMemberRoles(pendingAdminMember, [], [securityAdminRole]);
 
         expect(deleteRequestUnprivatization).not.toHaveBeenCalled();
+    });
+
+    describe('with CustomAdminRoles on', () => {
+        const helpdeskRole = {
+            OrganizationRoleID: 'helpdesk-role-id',
+            Type: ROLE_TYPE.CUSTOM,
+            Name: 'Helpdesk',
+        } as OrganizationRole;
+        const viewerRole = {
+            OrganizationRoleID: 'viewer-role-id',
+            Type: ROLE_TYPE.CUSTOM,
+            Name: 'Viewer',
+        } as OrganizationRole;
+        const flagExtra = {
+            unleashClient: { isEnabled: (flag: string) => flag === 'CustomAdminRoles' },
+        } as unknown as ProtonThunkArguments;
+
+        const flagDispatch: Mock = vi.fn(async (action: unknown) => {
+            if (typeof action === 'function') {
+                return action(flagDispatch, getState, flagExtra);
+            }
+            if (action === 'organizationRoleDetailsThunk') {
+                return [
+                    { Role: helpdeskRole, Permissions: ['account.user.update'] },
+                    { Role: viewerRole, Permissions: ['account.user.read'] },
+                ];
+            }
+            if (action === 'permissionCatalogThunk') {
+                return [
+                    { Permission: 'account.user.update', PermissionFlags: PERMISSION_FLAGS.REQUIRES_ORG_KEY },
+                    { Permission: 'account.user.read', PermissionFlags: 0 },
+                ];
+            }
+            return roleDispatch(action);
+        });
+
+        const runRemoval = (role: OrganizationRole) =>
+            assignMemberRoles({
+                member: pendingAdminMember,
+                currentRoles: [getRoleAssignment(role)],
+                desiredRoleIds: new Set(),
+                payload: null,
+                api,
+            })(flagDispatch as any, getState, flagExtra);
+
+        it('deletes the pending admin request before removing the last custom role requiring the org key', async () => {
+            await runRemoval(helpdeskRole);
+
+            expect(deleteRequestUnprivatization).toHaveBeenCalledWith({ member: pendingAdminMember, api });
+        });
+
+        it('keeps the pending admin request when the removed custom role does not require the org key', async () => {
+            await runRemoval(viewerRole);
+
+            expect(deleteRequestUnprivatization).not.toHaveBeenCalled();
+        });
     });
 
     it('deletes the pending admin request once when the owner toggle removes the only role requiring the org key', async () => {

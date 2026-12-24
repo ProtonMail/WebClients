@@ -3,7 +3,6 @@ import type { Mock } from 'vitest';
 import {
     type OrganizationRoleDetail,
     PERMISSION_FLAGS,
-    PREDEFINED_ROLE_NAME,
     ROLE_SOURCE,
     ROLE_TYPE,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
@@ -300,10 +299,6 @@ describe('provideOrgKeyToRoleHolders', () => {
 describe('saveOrganizationRole', () => {
     const custom = buildDetail('Helpdesk', ['account.user.read']);
     const support = buildDetail('Support');
-    const owner = {
-        Role: { OrganizationRoleID: 'owner', Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.OWNER },
-        Permissions: ['account.user.update'],
-    } as OrganizationRoleDetail;
     const roleCatalog = [
         { Permission: 'account.user.read', PermissionFlags: 0 as PERMISSION_FLAGS },
         { Permission: 'account.user.update', PermissionFlags: PERMISSION_FLAGS.REQUIRES_ORG_KEY },
@@ -319,16 +314,24 @@ describe('saveOrganizationRole', () => {
     const run = ({
         failStep,
         saveError,
+        failCatalog = false,
         ...args
-    }: Partial<Parameters<typeof saveOrganizationRole>[0]> & { failStep?: string; saveError?: unknown }) => {
+    }: Partial<Parameters<typeof saveOrganizationRole>[0]> & {
+        failStep?: string;
+        saveError?: unknown;
+        failCatalog?: boolean;
+    }) => {
         const steps: string[] = [];
         const step = (name: string) => {
             steps.push(name);
             return name === failStep ? Promise.reject(new Error('Failed')) : Promise.resolve([]);
         };
-        const api = vi.fn(({ method, data }: any) => {
+        const api = vi.fn(({ method, url, data }: any) => {
+            if (url.endsWith('/catalog')) {
+                return failCatalog ? Promise.reject(new Error('Offline')) : Promise.resolve({ Catalog: roleCatalog });
+            }
             if (method === 'get') {
-                return Promise.resolve({ RoleDetails: [custom, support, owner], Total: 3 });
+                return Promise.resolve({ RoleDetails: [custom, support], Total: 2 });
             }
             steps.push(method === 'post' ? 'create' : 'update');
             const { Name, Description, Permissions } = data;
@@ -338,7 +341,11 @@ describe('saveOrganizationRole', () => {
                       RoleDetail: { Role: { ...custom.Role, Name, Description }, Permissions },
                   });
         });
-        const state = { organizationRoleDetails: { value: undefined, meta: {} }, groupMembers: {} };
+        const state = {
+            organizationRoleDetails: { value: undefined, meta: {} },
+            permissionCatalog: { value: undefined, meta: {} },
+            groupMembers: {},
+        };
         const dispatch: any = (action: any) => {
             if (typeof action === 'function') {
                 return action(dispatch, () => state, { api });
@@ -371,11 +378,10 @@ describe('saveOrganizationRole', () => {
                 fields: getFields(current ?? custom),
                 groups: noChanges,
                 users: noChanges,
-                catalog: roleCatalog,
                 ...args,
             })
         );
-        const getListLoads = () => api.mock.calls.filter(([{ method }]) => method === 'get').length;
+        const getListLoads = () => api.mock.calls.filter(([{ url }]) => url.endsWith('/details')).length;
         return { promise, steps, getListLoads };
     };
 
@@ -398,15 +404,7 @@ describe('saveOrganizationRole', () => {
         });
 
         expect(await promise).toEqual({ status: 'saved', failedIDs: [], errors: [] });
-        expect(steps).toEqual([
-            'remove pass',
-            'remove aaron',
-            'update',
-            'add it',
-            'add bella',
-            'group key',
-            'key bella',
-        ]);
+        expect(steps).toEqual(['remove pass', 'remove aaron', 'update', 'add it', 'add bella', 'group key']);
     });
 
     it('gives the organization key to those who keep the role when it starts to need it', async () => {
@@ -417,7 +415,7 @@ describe('saveOrganizationRole', () => {
         });
 
         expect(await promise).toEqual({ status: 'saved', failedIDs: [], errors: [] });
-        expect(steps).toEqual(['update', 'add bella', 'group key', 'key bella', 'key aaron']);
+        expect(steps).toEqual(['update', 'add bella', 'group key', 'key aaron']);
     });
 
     it('gives those who keep the role no key when it already needed it', async () => {
@@ -480,26 +478,23 @@ describe('saveOrganizationRole', () => {
         expect(steps).toEqual(['remove pass', 'remove aaron']);
     });
 
-    it('reports who could not get the role, and gives them no key', async () => {
+    it('reports who could not get the role, and gives those groups no key', async () => {
         const sensitive = buildDetail('Helpdesk', ['account.user.update']);
         const { promise, steps } = run({
             current: sensitive,
-            users: { add: ['aaron', 'bella'], remove: [], keep: [] },
-            failStep: 'add aaron',
+            groups: { add: ['it'], remove: [], keep: [] },
+            users: { add: ['bella'], remove: [], keep: [] },
+            failStep: 'add it',
         });
 
-        expect(await promise).toEqual({ status: 'saved', failedIDs: ['aaron'], errors: [new Error('Failed')] });
-        expect(steps).toEqual(['add aaron', 'add bella', 'key bella']);
+        expect(await promise).toEqual({ status: 'saved', failedIDs: ['it'], errors: [new Error('Failed')] });
+        expect(steps).toEqual(['add it', 'add bella']);
     });
 
-    it('gives no separate key for Organization Admin, whose assignment promotes the member', async () => {
-        const { promise, steps } = run({
-            current: owner,
-            canEdit: false,
-            users: { add: ['bella'], remove: [], keep: [] },
-        });
+    it('changes nothing when the catalog could not be loaded, since it tells who needs the key', async () => {
+        const { promise, steps } = run({ groups: { add: ['it'], remove: ['pass'], keep: [] }, failCatalog: true });
 
-        await promise;
-        expect(steps).toEqual(['add bella']);
+        expect(await promise).toEqual({ status: 'failed', removed: false, error: new Error('Offline') });
+        expect(steps).toEqual([]);
     });
 });
