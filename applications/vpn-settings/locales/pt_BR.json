@@ -78,6 +78,9 @@
       "Automatic renewal": [
         "Renovação automática"
       ],
+      "Automatic top-up": [
+        "Recarga automática"
+      ],
       "Automatically delete data": [
         "Exluir os dados automaticamente"
       ],
@@ -385,6 +388,9 @@
       "Add address or domain": [
         "Adicionar endereço ou domínio"
       ],
+      "Add admin role": [
+        "Adicionar função de administrador"
+      ],
       "Add and verify": [
         "Adicionar e verificar"
       ],
@@ -438,6 +444,9 @@
       ],
       "Apply": [
         "Aplicar"
+      ],
+      "Apply code": [
+        "Aplicar código"
       ],
       "Approve": [
         "Aprovar"
@@ -493,8 +502,17 @@
       "Change": [
         "Alterar"
       ],
+      "Change billing address": [
+        "Alterar endereço de faturamento"
+      ],
+      "Change billing period": [
+        "Alterar período de faturamento"
+      ],
       "Change configuration": [
         "Alterar configuração"
+      ],
+      "Change currency": [
+        "Alterar moeda"
       ],
       "Change email": [
         "Alterar e-mail"
@@ -504,6 +522,9 @@
       ],
       "Change password": [
         "Alterar senha"
+      ],
+      "Change payment method": [
+        "Alterar método de pagamento"
       ],
       "Change plan": [
         "Alterar plano"
@@ -2750,11 +2771,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Mais bate-papos diários"
+      ],
       "Strict no-logs policy": [
         "Política rigorosa de inexistência de registros"
-      ],
-      "Unlimited daily chats": [
-        "Bate-papos diários ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -11430,6 +11451,9 @@
       "Optional": [
         "Opcional"
       ],
+      "Optional add-ons": [
+        "Complementos opcionais"
+      ],
       "Organization name": [
         "Nome da organização"
       ],
@@ -11567,6 +11591,9 @@
       ],
       "Reward": [
         "Recompensa"
+      ],
+      "Role name": [
+        "Nome da função"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -15296,6 +15323,14 @@
         "atualizar"
       ]
     },
+    "Permission description": {
+      "Manage groups of your organization": [
+        "Gerencie grupos da sua organização"
+      ],
+      "Manage users of your organization": [
+        "Gerencie usuários da sua organização"
+      ]
+    },
     "Permission section": {
       "Mail": [
         "Mail"
@@ -18588,6 +18623,9 @@
       "Role deleted": [
         "Funcção excluída"
       ],
+      "Role updated": [
+        "Função atualizada"
+      ],
       "Service account deleted": [
         "Conta de serviço excluída"
       ],
@@ -19183,6 +19221,12 @@
       "Catch-all address": [
         "Endereço catch-all"
       ],
+      "Change billing period?": [
+        "Alterar período de faturamento?"
+      ],
+      "Change currency?": [
+        "Alterar moeda?"
+      ],
       "Change login password": [
         "Alterar a senha de login"
       ],
@@ -19194,6 +19238,12 @@
       ],
       "Change password": [
         "Alterar senha"
+      ],
+      "Change payment method?": [
+        "Alterar método de pagamento?"
+      ],
+      "Change plan?": [
+        "Alterar plano?"
       ],
       "Change role": [
         "Alterar cargo"
@@ -19279,6 +19329,9 @@
       ],
       "Create a new gateway": [
         "Criar um gateway"
+      ],
+      "Create admin role": [
+        "Criar função de administrador"
       ],
       "Create Gateway": [
         "Criar gateway"
@@ -19499,6 +19552,9 @@
       ],
       "Downloads": [
         "Baixar"
+      ],
+      "Edit admin role": [
+        "Edição função de administrador"
       ],
       "Edit billing address": [
         "Editar o endereço de cobrança"

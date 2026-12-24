@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Adres ya da etki alanı ekle"
       ],
+      "Add admin role": [
+        "Yönetici rolü ekle"
+      ],
       "Add and verify": [
         "Ekle ve doğrula"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Uygula"
+      ],
+      "Apply code": [
+        "Kodu uygula"
       ],
       "Approve": [
         "Onayla"
@@ -496,8 +502,17 @@
       "Change": [
         "Değiştir"
       ],
+      "Change billing address": [
+        "Fatura adresini değiştir"
+      ],
+      "Change billing period": [
+        "Fatura dönemini değiştir"
+      ],
       "Change configuration": [
         "Yapılandırmayı değiştir"
+      ],
+      "Change currency": [
+        "Para birimini değiştir"
       ],
       "Change email": [
         "E-posta adresini değiştir"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Parolayı değiştir"
+      ],
+      "Change payment method": [
+        "Ödeme yöntemini değiştir"
       ],
       "Change plan": [
         "Tarifeyi değiştir"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Düğmeyi kaldır"
+      ],
+      "Remove code": [
+        "Kodu kaldır"
       ],
       "Remove domain": [
         "Etki alanını kaldır"
@@ -2756,11 +2777,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -2790,6 +2811,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Yüksek hızlı sohbetler ve gelişmiş yapay zeka özellikleri."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
@@ -5553,6 +5577,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Kullanıcının rolleri yüklenemediği için rol değişiklikleri kaydedilmedi."
       ],
+      "Role name already taken": [
+        "Bu rol adı zaten alınmış"
+      ],
       "Select a user from your organization.": [
         "Kuruluşunuzdan bir kullanıcı seçin."
       ],
@@ -5688,6 +5715,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Bu kurtarma dosyası hesabınızın güncel kurtarma verileriyle eşleşmiyor. Dosya güncel olmayabilir veya başka bir hesaba ait olabilir. Bunun yerine başka bir kurtarma yöntemi deneyin."
       ],
+      "This role no longer exists": [
+        "Bu rol artık mevcut değil"
+      ],
       "This service account no longer exists.": [
         "Bu hizmet hesabı artık yok."
       ],
@@ -5738,6 +5768,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Küçük harf, rakam ve tire kullanın."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Kelimeler arasında yalnızca harfleri, rakamları ve tek boşlukları kullanın"
       ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
@@ -6749,6 +6782,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Bir gruba devredilen roller ekleyerek üyelerine yalnızca gerek duydukları izinleri verin. Böylece tam yönetici yetkilerini ayrı tutun ve ortamınızın güvenliğini sağlayın."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Mevcut grup rolleri kaldırılana kadar aktif kalır. Gruplara yeni roller atamak için tarifenizi yükseltin."
+      ],
       "General": [
         "Genel"
       ],
@@ -7546,6 +7582,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "Ülke düzeyinde bağlantı için ${ vpnPlus } tarifesi gereklidir."
@@ -8432,6 +8471,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Yönetici yetkilerini geri yüklemek için kuruluş parolasını yazın. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Rol adını ve açıklamasını yazın."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "${ destinationText } alıcısına gönderilen doğrulama kodunu yazın."
       ],
@@ -8585,6 +8627,9 @@
       "here": [
         "buraya"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
+      ],
       "High Priority": [
         "Yüksek öncelik"
       ],
@@ -8653,6 +8698,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Yakın zamanda parolanızı sıfırladıysanız, verilerinize erişmek için ${ recoveryMethodLink }. Bu durum, eski bir parola sıfırlamasından kaynaklanıyorsa, iletinin yeniden görünmesini engelleyebilirsiniz."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Ödemeyi zaten yaptıysanız işlemi iptal edin ve onaylanana kadar burada bekleyin."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Hesabınız bir kuruluş tarafından yönetiliyorsa parolanızı sıfırlamak için yöneticinizle iletişime geçin."
@@ -9635,6 +9683,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Bu işlemin tamamlanması biraz zaman alabilir. Bu sırada lütfen bu sayfayı kapatmayın veya internet bağlantınızı kesmeyin."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Bu işlem yeni bir Bitcoin adresi ve tutarı oluşturur. Bitcoin’i yalnızca bu yeni adrese gönderin."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Bu veri kurtarma yöntemi için bir parola sıfırlama seçeneği (e-posta veya SMS) gereklidir"
       ],
@@ -10057,6 +10108,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Ödemenizi bankanızla doğrulamamız gerekiyor."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Bitcoin seçili olduğu sürece yalnızca Bitcoin ödemenizi kontrol ediyoruz. Daha sonra tekrar Bitcoin’e dönerseniz adres aynı kalır."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Yedekliliği en üst düzeye çıkarmak için farklı konumlardaki (her ilde bir tane) sunucuları eklemenizi öneririz."
@@ -11476,6 +11530,9 @@
       "Optional": [
         "İsteğe bağlı"
       ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
+      ],
       "Organization name": [
         "Kuruluş adı"
       ],
@@ -11613,6 +11670,12 @@
       ],
       "Reward": [
         "Ödül"
+      ],
+      "Role description": [
+        "Rol açıklaması"
+      ],
+      "Role name": [
+        "Rol adı"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -12559,6 +12622,9 @@
       "${ seats } seat included": [
         "${ seats } koltuk ile",
         "${ seats } koltuk ile"
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
@@ -18708,6 +18774,9 @@
       "Role deleted": [
         "Rol silindi"
       ],
+      "Role updated": [
+        "Rol güncellendi"
+      ],
       "Service account deleted": [
         "Hizmet hesabı silindi"
       ],
@@ -19228,6 +19297,9 @@
       "Application access": [
         "Uygulama erişimi"
       ],
+      "Apply code?": [
+        "Kod uygulansın mı?"
+      ],
       "Apply gift code": [
         "Hediye kodunu uygula"
       ],
@@ -19303,6 +19375,15 @@
       "Catch-all address": [
         "Tümünü toplama adresi"
       ],
+      "Change billing address?": [
+        "Fatura adresi değiştirilsin mi?"
+      ],
+      "Change billing period?": [
+        "Fatura dönemi değiştirilsin mi?"
+      ],
+      "Change currency?": [
+        "Para birimi değiştirilsin mi?"
+      ],
       "Change login password": [
         "Oturum açma parolasını değiştir"
       ],
@@ -19314,6 +19395,12 @@
       ],
       "Change password": [
         "Parolayı değiştir"
+      ],
+      "Change payment method?": [
+        "Ödeme yöntemi değiştirilsin mi?"
+      ],
+      "Change plan?": [
+        "Tarife değiştirilsin mi?"
       ],
       "Change role": [
         "Rolü değiştir"
@@ -19399,6 +19486,9 @@
       ],
       "Create a new gateway": [
         "Yeni ağ geçidi ekle"
+      ],
+      "Create admin role": [
+        "Yönetici rolü oluştur"
       ],
       "Create Gateway": [
         "Ağ geçidi ekle"
@@ -19619,6 +19709,9 @@
       ],
       "Downloads": [
         "İndirmeler"
+      ],
+      "Edit admin role": [
+        "Yönetici rolünü düzenle"
       ],
       "Edit billing address": [
         "Fatura adresini düzenle"
@@ -20060,6 +20153,9 @@
       "Remove Always-on VPN device profile": [
         "Her zaman açık VPN aygıt profilini kaldır"
       ],
+      "Remove code?": [
+        "Kod kaldırılsın mı?"
+      ],
       "Remove device?": [
         "Aygıt kaldırılsın mı?"
       ],
@@ -20134,6 +20230,9 @@
       ],
       "Revoke certificate?": [
         "Sertifika geçersiz kılınsın mı?"
+      ],
+      "Role details": [
+        "Rol ayrıntıları"
       ],
       "SAML authentication": [
         "SAML kimlik doğrulaması"
@@ -21227,6 +21326,9 @@
       ],
       "Email": [
         "E-posta adresi"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Mevcut roller kaldırılana kadar etkin kalır. Tarifeniz yalnızca Kuruluş Yöneticisi rolünü atamanıza izin veriyor."
       ],
       "General": [
         "Genel"

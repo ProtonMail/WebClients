@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Προσθήκη διεύθυνσης ή τομέα"
       ],
+      "Add admin role": [
+        "Προσθήκη ρόλου διαχειριστή"
+      ],
       "Add and verify": [
         "Προσθήκη και επαλήθευση"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Εφαρμογή"
+      ],
+      "Apply code": [
+        "Εφαρμογή κωδικού"
       ],
       "Approve": [
         "Έγκριση"
@@ -496,8 +502,17 @@
       "Change": [
         "Αλλαγή"
       ],
+      "Change billing address": [
+        "Αλλαγή διεύθυνσης χρέωσης"
+      ],
+      "Change billing period": [
+        "Αλλαγή περιόδου χρέωσης"
+      ],
       "Change configuration": [
         "Αλλαγή διαμόρφωσης"
+      ],
+      "Change currency": [
+        "Αλλαγή νομίσματος"
       ],
       "Change email": [
         "Αλλαγή διεύθυνσης ηλεκτρονικού ταχυδρομείου"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Αλλαγή κωδικού πρόσβασης"
+      ],
+      "Change payment method": [
+        "Αλλαγή τρόπου πληρωμής"
       ],
       "Change plan": [
         "Αλλαγή πλάνου"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Κουμπί αναίρεσης"
+      ],
+      "Remove code": [
+        "Κατάργηση κωδικού"
       ],
       "Remove domain": [
         "Αφαίρεση τομέα"
@@ -2756,11 +2777,11 @@
       "Limited favorites": [
         "Περιορισμένα αγαπημένα"
       ],
+      "More daily chats": [
+        "Περισσότερες καθημερινές συνομιλίες"
+      ],
       "Strict no-logs policy": [
         "Αυστηρή πολιτική μη διατήρησης αρχείων καταγραφής"
-      ],
-      "Unlimited daily chats": [
-        "Απεριόριστες καθημερινές συνομιλίες"
       ],
       "Unlimited favorites for quick access": [
         "Απεριόριστα αγαπημένα για γρήγορη πρόσβαση"
@@ -2790,6 +2811,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Υψηλής ταχύτητας συνομιλίες και προηγμένα χαρακτηριστικά AI."
+      ],
+      "Privacy-first AI assistant": [
+        "Βοηθός Τεχνητής Νοημοσύνης με προτεραιότητα την προστασία της ιδιωτικής ζωής"
       ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
@@ -5553,6 +5577,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Οι αλλαγές ρόλων δεν αποθηκεύτηκαν επειδή δεν ήταν δυνατή η φόρτωση των ρόλων του χρήστη."
       ],
+      "Role name already taken": [
+        "Το όνομα ρόλου χρησιμοποιείται ήδη"
+      ],
       "Select a user from your organization.": [
         "Επιλέξτε έναν χρήστη από τον οργανισμό σας."
       ],
@@ -5688,6 +5715,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Αυτό το αρχείο ανάκτησης δεν ταιριάζει με τα τρέχοντα δεδομένα ανάκτησης του λογαριασμού σας. Μπορεί να είναι παλιό ή να ανήκει σε διαφορετικό λογαριασμό. Δοκιμάστε άλλη μέθοδο ανάκτησης."
       ],
+      "This role no longer exists": [
+        "Ο ρόλος αυτός δεν υπάρχει πια"
+      ],
       "This service account no longer exists.": [
         "Αυτός ο λογαριασμός υπηρεσίας δεν υπάρχει πλέον."
       ],
@@ -5738,6 +5768,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Χρησιμοποιήστε μόνο γράμματα, ψηφία και μεμονωμένα κενά μεταξύ των λέξεων"
       ],
       "Username must begin with a letter or digit": [
         "Το όνομα χρήστη πρέπει να ξεκινά με ένα γράμμα ή ένα ψηφίο"
@@ -6749,6 +6782,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Προσθέστε ανατεθειμένους ρόλους σε μια ομάδα για να εκχωρήσετε στα μέλη της μόνο τις συγκεκριμένες άδειες που χρειάζονται, διατηρώντας την εξουσία πλήρους διαχειριστή ξεχωριστή και το περιβάλλον σας ασφαλές."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Οι υπάρχοντες ρόλοι ομάδας παραμένουν ενεργοί μέχρι να καταργηθούν. Αναβαθμίστε το σχέδιό σας για να αντιστοιχίσετε νέους ρόλους σε ομάδες."
+      ],
       "General": [
         "Γενικά"
       ],
@@ -7546,6 +7582,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας\n— απεριόριστα **hide-my-email ψευδώνυμα** και **ειδοποιήσεις dark-web** εάν τα δεδομένα σας διαρρεύσουν ποτέ."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας, με απεριόριστα hide-my-email ψευδώνυμα και ειδοποιήσεις dark-web σε περίπτωση διαρροής των δεδομένων σας."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } απαιτείται για σύνδεση επιπέδου Χώρας."
@@ -8432,6 +8471,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Καταχωρίστε τον κωδικό οργανισμού για να επαναφέρετε τα προνόμια διαχειριστή. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Εισάγετε το όνομα και την περιγραφή του ρόλου."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Εισάγετε τον κωδικό επαλήθευσης που εστάλη στο ${ destinationText }."
       ],
@@ -8585,6 +8627,9 @@
       "here": [
         "εδώ"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email ψευδωνύμα και ειδοποιήσεις dark-web"
+      ],
       "High Priority": [
         "Υψηλή προτεραιότητα"
       ],
@@ -8653,6 +8698,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Εάν επαναφέρατε πρόσφατα τον κωδικό πρόσβασής σας, μπορείτε να χρησιμοποιήσετε το ${ recoveryMethodLink } για να ξεκλειδώσετε τα δεδομένα σας. Εάν αυτό οφείλεται σε επαναφορά παλιού κωδικού πρόσβασης, μπορείτε να διακόψετε την εμφάνιση του μηνύματος."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Εάν έχετε ήδη στείλει μία πληρωμή, ακυρώστε και περιμένετε εδώ μέχρι να επιβεβαιωθεί."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Εάν η διαχείριση του λογαριασμού σας γίνεται από κάποιον οργανισμό, επικοινωνήστε με τον διαχειριστή σας για να επαναφέρετε τον κωδικό πρόσβασής σας."
@@ -9635,6 +9683,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "Αυτό μπορεί να διαρκέσει αρκετό χρόνο. Μην κλείνετε αυτή τη σελίδα και μην αποσυνδέεστε από το διαδίκτυο."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Αυτό δημιουργεί μία νέα διεύθυνση και ποσό Bitcoin. Στείλτε Bitcoin μόνο στη νέα διεύθυνση."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Αυτή η μέθοδος ανάκτησης δεδομένων απαιτεί επιλογή επαναφοράς κωδικού (email ή SMS)"
       ],
@@ -10057,6 +10108,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Πρέπει να επαληθεύσουμε την πληρωμή σας με την τράπεζά σας."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Ελέγχουμε μόνο την πληρωμή σας με Bitcoin ενώ έχετε επιλεγμένο το Bitcoin. Αν επιστρέψετε στο Bitcoin αργότερα, η διεύθυνση παραμένει ίδια."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Συνιστούμε την προσθήκη διακομιστών σε διαφορετικές τοποθεσίες (έναν ανά πόλη) για μεγιστοποίηση της εφεδρείας."
@@ -11476,6 +11530,9 @@
       "Optional": [
         "Προαιρετικό"
       ],
+      "Optional add-ons": [
+        "Προαιρετικά πρόσθετα"
+      ],
       "Organization name": [
         "Όνομα οργανισμού"
       ],
@@ -11613,6 +11670,12 @@
       ],
       "Reward": [
         "Ανταμοιβή"
+      ],
+      "Role description": [
+        "Περιγραφή ρόλου"
+      ],
+      "Role name": [
+        "Όνομα ρόλου"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Γενεύη"
@@ -12559,6 +12622,9 @@
       "${ seats } seat included": [
         "${ seats } θέση περιλαμβάνεται",
         "${ seats } θέσεις περιλαμβάνονται"
+      ],
+      "End-to-end encrypted video calls": [
+        "Διατερματικά κρυπτογραφημένες βιντεοκλήσεις"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Μπορείτε να έχετε έως και ${ TRIAL_MAX_MEET_SEATS } θέσεις ${ MEET_SHORT_APP_NAME } κατά τη διάρκεια της δοκιμαστικής περιόδου."
@@ -15258,6 +15324,9 @@
       "No permission": [
         "Χωρίς δικαίωμα"
       ],
+      "Organization filters": [
+        "Φίλτρα οργανισμού"
+      ],
       "Organization key": [
         "Κλειδί οργανισμού"
       ],
@@ -15337,17 +15406,80 @@
       ]
     },
     "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Προσθέστε και επαληθεύστε τομείς, ορίστε μια διεύθυνση catch-all"
+      ],
+      "Choose which apps and features can be used": [
+        "Επιλέξτε ποιες εφαρμογές και δυνατότητες μπορούν να χρησιμοποιηθούν"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Ελέγξτε για πόσο χρονικό διάστημα διατηρούνται τα μηνύματα ηλεκτρονικού ταχυδρομείου του οργανισμού σας"
+      ],
+      "Create, edit and assign admin roles": [
+        "Δημιουργήστε, επεξεργαστείτε και αναθέστε ρόλους διαχειριστή"
+      ],
+      "Manage groups of your organization": [
+        "Διαχειριστείτε ομάδες του οργανισμού σας"
+      ],
+      "Manage service accounts and their access": [
+        "Διαχειριστείτε τους λογαριασμούς υπηρεσίας και την πρόσβασή τους"
+      ],
       "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
         "Διαχειριστείτε τους κοινόχρηστους διακομιστές ${ VPN_SHORT_APP_NAME } και το ποιος μπορεί να τους χρησιμοποιήσει"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Διαχείριση τοποθεσιών όπου η αυτόματη συμπλήρωση του ${ PASS_SHORT_APP_NAME } είναι σε παύση"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Διαχείριση ανεπιθύμητων μηνυμάτων, λιστών αποκλεισμού και αποδοχής για όλα τα μέλη"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Διαχειριστείτε το κλειδί που προστατεύει τα δεδομένα του οργανισμού σας"
       ],
       "Manage users of your organization": [
         "Διαχειριστείτε τους χρήστες του οργανισμού σας"
       ],
+      "Manage who owns your organization's vaults": [
+        "Διαχειριστείτε το ποιος κατέχει τις κρύπτες του οργανισμού σας"
+      ],
+      "See and remove the devices users sign in with": [
+        "Δείτε και καταργήστε τις συσκευές με τις οποίες συνδέονται οι χρήστες"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Δείτε τις συνδέσεις και τις αλλαγές στις πύλες ${ VPN_SHORT_APP_NAME } σας"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Δείτε πώς η ομάδα σας χρησιμοποιεί το ${ PASS_SHORT_APP_NAME }"
+      ],
       "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
         "Δείτε την κατάσταση των κωδικών πρόσβασης και τη χρήση του ${ PASS_SHORT_APP_NAME }"
       ],
+      "See who signed in to your accounts and when": [
+        "Δείτε ποιος συνδέθηκε στους λογαριασμούς σας και πότε"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Ορίστε κανόνες κωδικών πρόσβασης και απαιτήσεις ταυτοποίησης δύο παραγόντων"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Ορίστε κανόνες για τη δημιουργία, το κλείδωμα και την κοινή χρήση κρυπτών"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Ορίστε τους κανόνες για τους κωδικούς πρόσβασης που δημιουργούν τα μέλη"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Ρυθμίστε πύλες ${ VPN_SHORT_APP_NAME }, προσθέστε διακομιστές και αντιστοιχίστε χρήστες"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Ρυθμίστε την ενιαία σύνδεση με τον πάροχο ταυτότητάς σας"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Ορίστε το όνομα, το λογότυπο και την επωνυμία του οργανισμού σας"
+      ],
       "Sync users from your identity provider automatically": [
         "Συγχρονίστε αυτόματα τους χρήστες από τον πάροχο ταυτότητάς σας"
+      ],
+      "Update the encryption keys of users": [
+        "Ενημερώστε τα κλειδιά κρυπτογράφησης των χρηστών"
       ]
     },
     "Permission section": {
@@ -18642,6 +18774,9 @@
       "Role deleted": [
         "Ο ρόλος διαγράφηκε"
       ],
+      "Role updated": [
+        "Ο ρόλος ενημερώθηκε"
+      ],
       "Service account deleted": [
         "Ο λογαριασμός υπηρεσίας διαγράφηκε"
       ],
@@ -19162,6 +19297,9 @@
       "Application access": [
         "Πρόσβαση στην εφαρμογή"
       ],
+      "Apply code?": [
+        "Εφαρμογή κωδικού;"
+      ],
       "Apply gift code": [
         "Εφαρμογή κωδικού δώρου"
       ],
@@ -19237,6 +19375,15 @@
       "Catch-all address": [
         "Διευθύνσεις Catch all"
       ],
+      "Change billing address?": [
+        "Αλλαγή διεύθυνσης χρέωσης;"
+      ],
+      "Change billing period?": [
+        "Αλλαγή περιόδου χρέωσης;"
+      ],
+      "Change currency?": [
+        "Αλλαγή νομίσματος;"
+      ],
       "Change login password": [
         "Αλλαγή κωδικού σύνδεσης"
       ],
@@ -19248,6 +19395,12 @@
       ],
       "Change password": [
         "Αλλαγή κωδικού πρόσβασης"
+      ],
+      "Change payment method?": [
+        "Αλλαγή τρόπου πληρωμής;"
+      ],
+      "Change plan?": [
+        "Αλλαγή προγράμματος;"
       ],
       "Change role": [
         "Αλλαγή ρόλου"
@@ -19333,6 +19486,9 @@
       ],
       "Create a new gateway": [
         "Δημιουργία νέας πύλης"
+      ],
+      "Create admin role": [
+        "Δημιουργία ρόλου διαχειριστή"
       ],
       "Create Gateway": [
         "Δημιουργία Πύλης"
@@ -19553,6 +19709,9 @@
       ],
       "Downloads": [
         "Λήψεις"
+      ],
+      "Edit admin role": [
+        "Επεξεργασία ρόλου διαχειριστή"
       ],
       "Edit billing address": [
         "Επεξεργασία διεύθυνσης χρέωσης"
@@ -19994,6 +20153,9 @@
       "Remove Always-on VPN device profile": [
         "Αφαίρεση Always-on VPN προφίλ συσκευής"
       ],
+      "Remove code?": [
+        "Κατάργηση κωδικού;"
+      ],
       "Remove device?": [
         "Διαγραφή συσκευής;"
       ],
@@ -20068,6 +20230,9 @@
       ],
       "Revoke certificate?": [
         "Ανάκληση πιστοποιητικού;"
+      ],
+      "Role details": [
+        "Λεπτομέρειες ρόλου"
       ],
       "SAML authentication": [
         "Ταυτοποίηση SAML"
@@ -21161,6 +21326,9 @@
       ],
       "Email": [
         "Ηλεκτρονικό ταχυδρομείο"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Οι υπάρχοντες ρόλοι παραμένουν ενεργοί μέχρι να αφαιρεθούν. Το πρόγραμμά σας, σας επιτρέπει να εκχωρήσετε μόνο τον ρόλο του Διαχειριστή Οργανισμού."
       ],
       "General": [
         "Γενικά"

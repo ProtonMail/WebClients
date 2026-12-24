@@ -388,6 +388,9 @@
       "Add address or domain": [
         "Dodaj adresu ili domenu"
       ],
+      "Add admin role": [
+        "Dodaj administratorsku ulogu"
+      ],
       "Add and verify": [
         "Dodaj i potvrdi"
       ],
@@ -441,6 +444,9 @@
       ],
       "Apply": [
         "Primijeni"
+      ],
+      "Apply code": [
+        "Primijeni kôd"
       ],
       "Approve": [
         "Odobri"
@@ -496,8 +502,17 @@
       "Change": [
         "Promijeni"
       ],
+      "Change billing address": [
+        "Promijeni adresu za naplatu"
+      ],
+      "Change billing period": [
+        "Promijeni razdoblje naplate"
+      ],
       "Change configuration": [
         "Promijeni konfiguraciju"
+      ],
+      "Change currency": [
+        "Promijeni valutu"
       ],
       "Change email": [
         "Promijeni adresu e-pošte"
@@ -507,6 +522,9 @@
       ],
       "Change password": [
         "Promjena lozinke"
+      ],
+      "Change payment method": [
+        "Promijeni način plaćanja"
       ],
       "Change plan": [
         "Promijeni paket"
@@ -1266,6 +1284,9 @@
       ],
       "Remove button": [
         "Gumb za uklanjanje"
+      ],
+      "Remove code": [
+        "Ukloni kôd"
       ],
       "Remove domain": [
         "Ukloni domenu"
@@ -2781,11 +2802,11 @@
       "Limited favorites": [
         "Ograničen broj omiljenih stavki"
       ],
+      "More daily chats": [
+        "Više razgovora dnevno"
+      ],
       "Strict no-logs policy": [
         "Stroga politika bez zapisivanja"
-      ],
-      "Unlimited daily chats": [
-        "Neograničen broj razgovora dnevno"
       ],
       "Unlimited favorites for quick access": [
         "Neograničen broj omiljenih stavki za brzi pristup"
@@ -2815,6 +2836,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Brzi razgovori i napredne značajke umjetne inteligencije."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
@@ -5596,6 +5620,9 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Izmjene uloga nisu spremljene jer nije bilo moguće učitati korisnikove uloge."
       ],
+      "Role name already taken": [
+        "Naziv uloge već je zauzet"
+      ],
       "Select a user from your organization.": [
         "Odaberite korisnika iz svoje organizacije."
       ],
@@ -5731,6 +5758,9 @@
       "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
         "Ova datoteka za oporavak ne odgovara trenutačnim podacima za oporavak Vašeg računa. Možda je zastarjela ili pripada drugom računu. Pokušajte s drugim načinom oporavka."
       ],
+      "This role no longer exists": [
+        "Ova uloga više ne postoji"
+      ],
       "This service account no longer exists.": [
         "Ovaj servisni račun više ne postoji."
       ],
@@ -5781,6 +5811,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Koristite mala slova, brojeve i spojnice."
+      ],
+      "Use only letters, digits and single spaces between words": [
+        "Upotrebljavajte samo slova i znamenke, a riječi odvojite jednim razmakom."
       ],
       "Username must begin with a letter or digit": [
         "Korisničko ime mora započinjati slovom ili brojkom"
@@ -6809,6 +6842,9 @@
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
         "Dodajte delegirane uloge u grupu kako biste njezinim članovima dodijelili samo određene dozvole koje su im potrebne, držeći punu administratorsku ovlast odvojenom, a Vaše okruženje sigurnim."
       ],
+      "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
+        "Postojeće uloge grupa ostaju aktivne dok ih ne uklonite. Nadogradite plan da biste grupama mogli dodijeliti nove uloge."
+      ],
       "General": [
         "Općenito"
       ],
@@ -7653,6 +7689,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skriva Vaš promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet\nuz neograničen broj **pseudonima za skrivanje adrese e-pošte (hide-my-email)** i **upozorenja s mračnog weba** u slučaju curenja Vaših podataka."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } je potreban za povezivanje na razini države."
@@ -8554,6 +8593,9 @@
       "Enter the Organization Password to restore administrator privileges. ${ learnMore }": [
         "Unesite lozinku organizacije za vraćanje privilegija administratora. ${ learnMore }"
       ],
+      "Enter the role name and description.": [
+        "Unesite naziv i opis uloge."
+      ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Unesite potvrdni kôd koji je poslan na ${ destinationText }."
       ],
@@ -8707,6 +8749,9 @@
       "here": [
         "ovdje"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
+      ],
       "High Priority": [
         "Visoki prioritet"
       ],
@@ -8775,6 +8820,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Ako ste nedavno ponovno postavili lozinku, možete ${ recoveryMethodLink } kako biste otključali podatke. Ako se poruka odnosi na ranije ponovno postavljanje lozinke, možete isključiti njezin daljnji prikaz."
+      ],
+      "If you've already sent a payment, cancel and wait here until it's confirmed.": [
+        "Ako ste već poslali uplatu, poništite promjenu i ovdje pričekajte potvrdu uplate."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Ako vašim računom upravlja organizacija, obratite se administratoru radi ponovnog postavljanja lozinke."
@@ -9769,6 +9817,9 @@
       "This could take some time. Please do not close this page or disconnect from the internet.": [
         "To bi moglo potrajati. Nemojte zatvarati ovu stranicu ni prekidati vezu s internetom."
       ],
+      "This creates a new Bitcoin address and amount. Only send Bitcoin to the new address.": [
+        "Ovom se promjenom generiraju nova adresa za Bitcoin i novi iznos. Bitcoin šaljite samo na novu adresu."
+      ],
       "This data recovery method requires a password reset option (email or SMS)": [
         "Za ovaj način oporavka podataka potrebna je mogućnost ponovnog postavljanja lozinke e-poštom ili SMS-om"
       ],
@@ -10191,6 +10242,9 @@
       ],
       "We need to authenticate your payment with your bank.": [
         "Moramo potvrditi Vašu uplatu s Vašom bankom."
+      ],
+      "We only check for your Bitcoin payment while Bitcoin is selected. If you switch back to Bitcoin later, the address stays the same.": [
+        "Primitak uplate provjeravamo samo dok je kao način plaćanja odabran Bitcoin. Ako poslije ponovno odaberete Bitcoin, adresa ostaje ista."
       ],
       "We recommend adding servers in different locations (one per city) to maximize redundancy.": [
         "Preporučujemo dodavanje poslužitelja na različitim lokacijama (jedan po gradu) kako bi se maksimizirala redundancija."
@@ -11631,6 +11685,9 @@
       "Optional": [
         "Neobavezno"
       ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
+      ],
       "Organization name": [
         "Naziv organizacije"
       ],
@@ -11768,6 +11825,12 @@
       ],
       "Reward": [
         "Nagrada"
+      ],
+      "Role description": [
+        "Opis uloge"
+      ],
+      "Role name": [
+        "Naziv uloge"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ženeva"
@@ -12730,6 +12793,9 @@
         "Uključena ${ seats } licenca",
         "Uključene ${ seats } licence",
         "Uključeno ${ seats } licenci"
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
@@ -19003,6 +19069,9 @@
       "Role deleted": [
         "Uloga je izbrisana"
       ],
+      "Role updated": [
+        "Uloga je ažurirana"
+      ],
       "Service account deleted": [
         "Servisni račun je izbrisan"
       ],
@@ -19530,6 +19599,9 @@
       "Application access": [
         "Pristup aplikaciji"
       ],
+      "Apply code?": [
+        "Primijeniti kôd?"
+      ],
       "Apply gift code": [
         "Primijeni darovni kôd"
       ],
@@ -19605,6 +19677,15 @@
       "Catch-all address": [
         "Adresa za prihvat sve pošte"
       ],
+      "Change billing address?": [
+        "Promijeniti adresu za naplatu?"
+      ],
+      "Change billing period?": [
+        "Promijeniti razdoblje naplate?"
+      ],
+      "Change currency?": [
+        "Promijeniti valutu?"
+      ],
       "Change login password": [
         "Promijeni lozinku za prijavu"
       ],
@@ -19616,6 +19697,12 @@
       ],
       "Change password": [
         "Promjena lozinke"
+      ],
+      "Change payment method?": [
+        "Promijeniti način plaćanja?"
+      ],
+      "Change plan?": [
+        "Promijeniti plan?"
       ],
       "Change role": [
         "Promjeni ulogu"
@@ -19702,6 +19789,9 @@
       ],
       "Create a new gateway": [
         "Stvori novi pristupnik"
+      ],
+      "Create admin role": [
+        "Stvori administratorsku ulogu"
       ],
       "Create Gateway": [
         "Stvori pristupnik"
@@ -19923,6 +20013,9 @@
       ],
       "Downloads": [
         "Preuzimanja"
+      ],
+      "Edit admin role": [
+        "Uredi administratorsku ulogu"
       ],
       "Edit billing address": [
         "Uređivanje adrese za naplatu"
@@ -20366,6 +20459,9 @@
       "Remove Always-on VPN device profile": [
         "Uklonite profil uređaja za uvijek uključen VPN"
       ],
+      "Remove code?": [
+        "Ukloniti kôd?"
+      ],
       "Remove device?": [
         "Ukloniti uređaj?"
       ],
@@ -20440,6 +20536,9 @@
       ],
       "Revoke certificate?": [
         "Opozvati certifikat?"
+      ],
+      "Role details": [
+        "Pojedinosti o ulozi"
       ],
       "SAML authentication": [
         "Autentifikacija putem SAML-a"
@@ -21538,6 +21637,9 @@
       ],
       "Email": [
         "E-pošta"
+      ],
+      "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
+        "Postojeće uloge ostaju aktivne dok ih ne uklonite. Vaš plan dopušta dodjelu samo uloge administratora organizacije."
       ],
       "General": [
         "Općenito"
