@@ -44,6 +44,9 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 상점"
       ],
+      "About ${ name }": [
+        "${ name }에 관하여"
+      ],
       "Activate recovery": [
         "복구 활성화"
       ],
@@ -52,6 +55,9 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } 추가"
+      ],
+      "Add ${ name }": [
+        "${ name } 추가"
       ],
       "Add a date": [
         "날짜 추가"
@@ -352,6 +358,9 @@
       ],
       "Done": [
         "완료"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] }(으)로 다운그레이드"
       ],
       "Download": [
         "다운로드"
@@ -1143,6 +1152,9 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ LUMO_APP_NAME } 시트 ${ seats }개"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats }개 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미 사용 권한"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ MEET_APP_NAME } 라이선스 ${ seats }개"
       ],
@@ -1401,6 +1413,11 @@
       ],
       "Yearly": [
         "연간"
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
       ]
     },
     "Bug category": {
@@ -1821,9 +1838,6 @@
       ],
       "Strict no-logs policy": [
         "엄격한 무로그 정책"
-      ],
-      "Unlimited daily chats": [
-        "무제한 일일 채팅"
       ],
       "Unlimited favorites for quick access": [
         "빠른 접근을 위한 무제한 즐겨찾기"
@@ -2893,6 +2907,9 @@
       ],
       "/user per month": [
         "/월 사용자 당"
+      ],
+      "for the first month": [
+        "첫 한달간"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3150,6 +3167,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "사용자의 ${ MAIL_APP_NAME } 무료 계정은 저장공간이 제한되어 있으므로 가장 최근의 Gmail 이메일만 불러옵니다."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "팀 이메일 주소는 you@yourdomain.com 형식으로 사용됩니다."
       ],
       "You’ll get a secure email with the details shortly.": [
         "곧 세부사항이 담긴 보안 이메일이 발송됩니다."
@@ -3872,6 +3892,9 @@
       "Tab closed": [
         "탭 닫힘"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "이미 사용 중인 하위 도메인입니다. 다른 도메인을 선택하세요."
+      ],
       "The address might be misspelled": [
         "주소가 철자가 틀렸을 수 있습니다"
       ],
@@ -3946,6 +3969,9 @@
       ],
       "Unknown payment token status": [
         "알 수 없는 결제 토큰 상태"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "소문자, 숫자, 하이픈(-)을 사용하십시오."
       ],
       "Username must begin with a letter or digit": [
         "사용자명은 문자로 시작해야 합니다"
@@ -4931,6 +4957,9 @@
       "${ contactsLength } contact": [
         "연락처 ${ contactsLength }개"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining }일"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } 와(과) ${ lastItem }"
       ],
@@ -4982,6 +5011,9 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "Gmail에서 ${ providerFoldersNumLocalized }개 라벨 찾음"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정으로 새로운 로그인 시도가 ${ requestCount }건 있어 승인이 필요합니다."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal }개 중 ${ providerCalendars.length }개 캘린더"
       ],
@@ -5014,6 +5046,9 @@
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME }는 귀하의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 귀하의 신원을 숨깁니다.\n— 데이터가 유출될 경우 무제한 **hide-my-email 별칭** 및 **다크웹 알림**을 제공합니다."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다. 또한 무제한 hide-my-email 별칭 및 데이터 유출 시 다크 웹 알림을 제공합니다."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } 회원)"
@@ -5155,6 +5190,9 @@
       ],
       "Are you sure you want to discard your import?": [
         "정말로 불러오기를 취소하시겠어요?"
+      ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "관리자에게 플랜을 업그레이드하거나 ${ CALENDAR_APP_NAME }의 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar.": [
         "관리자에게 플랜을 업그레이드하거나 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
@@ -5467,6 +5505,9 @@
       ],
       "here": [
         "여기"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 별칭 및 다크웹 알림"
       ],
       "High Priority": [
         "중요도 높음"
@@ -5798,6 +5839,9 @@
       "Please try again using a different payment method, or contact your bank.": [
         "다른 결제 수단을 사용하거나, 은행에 연락하세요."
       ],
+      "Please update ${ MAIL_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "앱을 계속 사용하려면 ${ MAIL_APP_NAME }을(를) 업데이트하세요. ${ downloadUpdate }"
+      ],
       "Please wait while we look for contacts that can be re-signed with the primary encryption key.": [
         "기본 암호화 키로 다시 서명할 수 있는 연락처를 찾는 동안 기다려 주세요."
       ],
@@ -6027,7 +6071,7 @@
         "즉 ISP와 방문한 웹사이트가 사용자의 개인 정보를 온라인 활동과 연관지을 수 없다는 것이죠."
       ],
       "This name can't be changed later.": [
-        "이 이름은 나중에 변경할 수 있습니다."
+        "이 이름은 나중에 변경할 수 없습니다."
       ],
       "This sign-in request is no longer pending": [
         "로그인 요청이 더 이상 대기 중이지 않습니다."
@@ -6106,6 +6150,9 @@
       ],
       "Uppercase and lowercase letters": [
         "대소문자"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "영문, 숫자, 하이픈(-)만 사용할 수 있습니다."
       ],
       "Users": [
         "사용자"
@@ -6293,11 +6340,17 @@
       "You have an open invoice ${ payInvoiceLink }": [
         "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
       ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "${ dueDate }까지 미납된 청구서가 있습니다. ${ payInvoiceLink }"
+      ],
       "You have reactivated your keys and events linked to the following calendars can now be decrypted.": [
         "키를 다시 활성화했으므로 이제 다음 달력들에 연결된 이벤트를 복호화할 수 있습니다."
       ],
       "You may be redirected to your bank’s website.": [
         "은행 웹사이트로 리다이렉트 됩니다."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "소유권을 확인하려면 이 도메인의 DNS 설정을 제어해야 합니다."
       ],
       "You previously rejected this invitation. Ask the owner for a re-invite": [
         "이 초대에 거부되었습니다. 관리자에게 재초대를 요청하십시오"
@@ -6349,6 +6402,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 구독이 ${ PASS_SHORT_APP_NAME } 평생 플랜으로 대체됩니다. 구독의 잔여분이 사용자의 계정에 추가됩니다. ${ PASS_SHORT_APP_NAME } 평생 혜택은 갱신가격이 존재하지 않으며, ${ PASS_SHORT_APP_NAME }에 평생 접근할 수 있는 일회성 결제입니다."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "접근 권한이 곧 제한됩니다. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }의 혜택을 유지하려면 ${ subscribeLink }하거나 ${ downgradeLink }하세요."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "계정에 기한이 지난 청구서가 하나 이상 있습니다. 회원님의 계정 접근이 곧 제한됩니다. ${ payInvoiceLink }"
@@ -7021,6 +7077,9 @@
       "Optional": [
         "선택 사항"
       ],
+      "Optional add-ons": [
+        "선택 애드온"
+      ],
       "Organizer": [
         "주최자"
       ],
@@ -7089,6 +7148,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "서울 종로구 청와대로 1"
+      ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
       ],
       "Secondary": [
         "2순위"
@@ -7477,6 +7539,32 @@
         "${ reason } 활성화"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2배 기본 사용량"
+      ],
+      "Everything in Free, and:": [
+        "Free에서의 모든 기능 포함:"
+      ],
+      "Extended image generation": [
+        "확장된 이미지 생성"
+      ],
+      "Limited image generation": [
+        "제한된 이미지 생성"
+      ],
+      "Limited messages and chat history": [
+        "제한된 메시지 및 채팅 기록"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "제한된 스킬, 프로젝트 및 예약 작업"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "더 많은 스킬, 프로젝트 및 예약 작업"
+      ]
+    },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "${ itemsToImportCount }개의 폴더에서 모든 메시지를 불러오며 해당 메시지에 다음 이름으로 라벨이 지정됩니다:"
@@ -7859,6 +7947,9 @@
       ],
       "${ n } custom email domain": [
         "사용자 지정 이메일 도메인 ${ n }개"
+      ],
+      "${ n } device": [
+        "${ n }개 기기"
       ],
       "${ n } email address": [
         "이메일 주소 ${ n }개"
@@ -9166,9 +9257,23 @@
         "${ upsellPlanTitle } 플랜"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "다운그레이드 확인"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n }개 사용자 계정"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "사용자 당 ${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }개 사용 권한 제한"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "사용자 당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
         "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
@@ -9188,8 +9293,17 @@
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 없음"
       ],
+      "No policy management": [
+        "정책 관리 없음"
+      ],
       "Team policies": [
         "팀 정책"
+      ],
+      "Unlimited seats": [
+        "무제한 사용 권한"
+      ],
+      "Unlimited vaults": [
+        "무제한 금고"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9304,6 +9418,9 @@
       ],
       "Edit billing address": [
         "청구 주소 수정"
+      ],
+      "Expiry": [
+        "만료"
       ],
       "Got it": [
         "확인"
@@ -9738,6 +9855,9 @@
         "홍"
       ],
       "Your organization name": [
+        "조직 이름"
+      ],
+      "your-organization": [
         "조직 이름"
       ],
       "yourdomain.com": [
@@ -10586,6 +10706,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play용: 사용자의 Play Store 계정에 로그인하고 ${ subscriptions }을 누르세요."
+      ],
       "Got it": [
         "확인하였습니다."
       ],
@@ -10606,6 +10729,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "iOS 앱에서 플랜을 구매하여 사용하고 있습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면, Apple App Store에서 변경이 필요합니다."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "플랜이 Android 및 iOS 앱을 통해 구매되었습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면 구매한 스토어에서 변경이 필요합니다."
       ]
     },
     "subscription downgrading info": {
@@ -11456,6 +11582,9 @@
       "Create public link": [
         "공개 링크 생성"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 하위 도메인 만들기"
+      ],
       "Currency": [
         "통화"
       ],
@@ -11866,6 +11995,9 @@
       ],
       "Set up email forwarding": [
         "이메일 가져오기 설정"
+      ],
+      "Set up your email domain": [
+        "이메일 도메인 설정"
       ],
       "Set up your organization": [
         "내 조직 설정하기"
@@ -12278,6 +12410,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "해당 사용자는 다음 번에 로그인할 때 관리자 권한을 곧바로 얻습니다."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "관리자 규칙을 사용하려면 지원하는 플랜으로 업그레이드하세요."
       ],
@@ -12313,8 +12448,44 @@
       ]
     },
     "Visionary upsell": {
+      "${ storage } shared": [
+        "${ storage } 공유됨"
+      ],
+      "10 years": [
+        "10년"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "${ VPN_APP_NAME } 서버의 고성능·고용량 등급으로, 서버당 공유 인원이 훨씬 적고 ${ BRAND_NAME } 소유 IP 주소를 사용합니다. 지원되는 곳에서는 빠른 연결이 자동 선택합니다."
+      ],
+      "Calendars": [
+        "캘린더"
+      ],
+      "Email addresses": [
+        "이메일 주소"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "2014년에 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }을 가능하게 해준 크라우드펀딩 후원자들의 이름을 따서 지어진 특별 플랜. 모든 유료 ${ BRAND_NAME } 서비스를 하나의 플랜인 Visionary에서 누려보세요."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "추가 금액 없이 신규 ${ BRAND_NAME } 서비스 경험"
+      ],
       "Password vaults": [
         "비밀번호 금고"
+      ],
+      "Previous versions": [
+        "기존 버전"
+      ],
+      "Subscribers only": [
+        "구독자 특전"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "최대 ${ limit }"
+      ],
+      "VPN devices at once": [
+        "한 번에 연결 가능한 VPN 기기"
       ]
     },
     "VPN B2B cancellation reason": {

@@ -1909,11 +1909,11 @@
       "Limited favorites": [
         "Ograničen broj omiljenih stavki"
       ],
+      "More daily chats": [
+        "Više razgovora dnevno"
+      ],
       "Strict no-logs policy": [
         "Stroga politika bez zapisivanja"
-      ],
-      "Unlimited daily chats": [
-        "Neograničen broj razgovora dnevno"
       ],
       "Unlimited favorites for quick access": [
         "Neograničen broj omiljenih stavki za brzi pristup"
@@ -1943,6 +1943,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Brzi razgovori i napredne značajke umjetne inteligencije."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
@@ -5246,6 +5249,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skriva tvoj promet. ${ PASS_SHORT_APP_NAME } skriva tvoj identitet\n— neograničeni **hide-my-email pseudonimi** i **upozorenja o mračnom webu** ako tvoji podaci ikada procure."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } član)",
         "(${ memberCount } člana)",
@@ -5720,6 +5726,9 @@
       ],
       "here": [
         "ovdje"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
       ],
       "High Priority": [
         "Visoki prioritet"
@@ -7341,6 +7350,9 @@
       "Optional": [
         "Neobavezno"
       ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
+      ],
       "Organizer": [
         "Organizator"
       ],
@@ -8009,6 +8021,9 @@
         "Uključena ${ seats } licenca",
         "Uključene ${ seats } licence",
         "Uključeno ${ seats } licenci"
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možeš imati do ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
