@@ -144,6 +144,8 @@ export const ConversationListPanel = ({
     }, [isSelectionMode]);
 
     const selectedCount = selectedIds.size;
+    const [firstSelectedId] = selectedIds;
+    const selectedConversation = selectedCount === 1 ? conversationsMap[firstSelectedId] : undefined;
     const allSelected = conversations.length > 0 && selectedCount === conversations.length;
     const someSelected = selectedCount > 0 && !allSelected;
     const toggleSelectAll = useCallback(() => {
@@ -397,6 +399,7 @@ export const ConversationListPanel = ({
                     {...confirmDeleteModal.modalProps}
                     handleDelete={handleConfirmBulkDelete}
                     count={selectedCount}
+                    conversationTitle={selectedConversation?.title}
                     loading={isDeleting}
                 />
             )}

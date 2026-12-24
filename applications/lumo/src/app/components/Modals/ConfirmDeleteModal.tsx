@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -12,10 +14,18 @@ interface Props extends ModalStateProps {
     deleteAll?: boolean;
     /** Number of conversations being deleted. Used for plural messaging on bulk delete. Defaults to 1. */
     count?: number;
+    conversationTitle?: string;
     loading?: boolean;
 }
 
-const ConfirmDeleteModal = ({ handleDelete, deleteAll = false, count = 1, loading, ...modalProps }: Props) => {
+const ConfirmDeleteModal = ({
+    handleDelete,
+    deleteAll = false,
+    count = 1,
+    conversationTitle,
+    loading,
+    ...modalProps
+}: Props) => {
     // "Delete all" and any multi-selection share the plural copy; a single conversation uses the singular copy.
     const isPlural = deleteAll || count > 1;
 
@@ -29,7 +39,7 @@ const ConfirmDeleteModal = ({ handleDelete, deleteAll = false, count = 1, loadin
         title = c('Action').t`Delete conversation?`;
     }
 
-    let message: string;
+    let message: ReactNode;
     if (deleteAll) {
         message = c('Action').t`Are you sure you want to delete all conversations?`;
     } else if (isPlural) {
@@ -39,6 +49,14 @@ const ConfirmDeleteModal = ({ handleDelete, deleteAll = false, count = 1, loadin
             `Are you sure you want to delete these ${count} conversations?`,
             count
         );
+    } else if (conversationTitle !== undefined) {
+        const conversationName = (
+            <strong key="conversation-name" className="text-break">
+                <bdi>{conversationTitle.trim() || c('collider_2025:Button').t`Untitled chat`}</bdi>
+            </strong>
+        );
+        // translator: ${conversationName} is the title of the chat being deleted.
+        message = c('Action').jt`Are you sure you want to delete "${conversationName}"?`;
     } else {
         message = c('Action').t`Are you sure you want to delete this conversation?`;
     }
