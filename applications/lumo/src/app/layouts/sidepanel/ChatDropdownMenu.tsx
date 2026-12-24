@@ -49,7 +49,13 @@ const ChatDropdownMenu = ({ conversation, onOpenChange, additionalOptions = [] }
     return (
         <>
             <DropdownMenu options={options} onToggle={toggleDropdown} />
-            {showConfirmDeleteModal && <ConfirmDeleteModal handleDelete={handleDelete} {...confirmDeleteModalProps} />}
+            {showConfirmDeleteModal && (
+                <ConfirmDeleteModal
+                    handleDelete={handleDelete}
+                    conversationTitle={conversation.title}
+                    {...confirmDeleteModalProps}
+                />
+            )}
             {showFavoritesUpsellModal && <FavoritesUpsellPrompt {...favoritesUpsellModalProps} />}
         </>
     );

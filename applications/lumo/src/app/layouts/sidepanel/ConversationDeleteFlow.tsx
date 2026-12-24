@@ -35,6 +35,7 @@ export const ConversationDeleteFlow = ({ conversation, onClose, navigateAfterDel
     return (
         <ConfirmDeleteModal
             handleDelete={handleDelete}
+            conversationTitle={conversation.title}
             {...confirmDeleteModalProps}
             onClose={() => {
                 confirmDeleteModalProps.onClose();
