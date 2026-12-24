@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
 import { createVideoControls } from '@proton/file-preview/createVideoControls';
-import { traceError } from '@proton/shared/lib/helpers/sentry';
 
 import type { SeekableReadableStream } from '../../sdk';
 import { sandboxedLibraryOptions } from '../sandbox/createSandboxedLibrary';
 import { createSandbox } from '../sandbox/host';
 import { ffmpegAssetUrl } from './ffmpeg/asset';
+import type { MediaProfile } from './mediaProfile';
 import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
-import { serveFileRanges } from './ranges';
+import { type PlaybackEvent, type PlaybackSample, serveFileRanges } from './ranges';
 import { getVideoLabels } from './videoLabels';
 import type { PlayerApi } from './videoPlayer.sandboxed';
 
@@ -26,6 +26,20 @@ const DEFAULT_PREFETCH_PAGES = 2;
 const MAX_PREFETCH_PAGES = 3;
 const READER_IDLE_MS = 5000;
 
+export type { MediaProfile, PlaybackSample };
+export type VideoPreviewEvent =
+    | PlaybackEvent
+    | 'dolby'
+    | 'read'
+    | 'page_hit'
+    | 'header_hit'
+    | 'prefetch_hit'
+    | 'inflight_hit'
+    | 'page_miss'
+    | 'eviction'
+    | 'prefetch_failed'
+    | 'subtitle_discovery'
+    | 'subtitle_scan';
 export type VideoPreviewFailure = {
     code: PlaybackErrorCode | 'protocol' | 'sandbox';
     phase: 'startup' | 'range' | 'playback' | 'seek';
@@ -119,11 +133,21 @@ export function mountVideoPlayer(
     {
         duration,
         onReady,
+        onDiagnostic,
+        onProfile,
+        onSample,
+        subscribePerformance,
+        onPageRead,
         initialBytes,
         openReader,
     }: {
         duration?: number;
         onReady?: () => void;
+        onPageRead?: (bytes: number, started: number, speculative: boolean) => void;
+        subscribePerformance?: (notify: (enabled: boolean) => void) => () => void;
+        onSample?: (sample: PlaybackSample) => void;
+        onProfile?: (profile: MediaProfile) => void;
+        onDiagnostic?: (event: VideoPreviewEvent) => void;
         initialBytes?: Uint8Array<ArrayBuffer>;
         openReader?: (signal: AbortSignal) => Promise<SeekableReadableStream>;
     } = {}
@@ -155,6 +179,9 @@ export function mountVideoPlayer(
             csp: { ...options.csp, allowBlobMedia: true },
         });
         const channel = new MessageChannel();
+        // Keep monitoring commands separate from the serialized binary file replies.
+        const monitor = subscribePerformance && new MessageChannel();
+        const unsubscribe = subscribePerformance?.((enabled) => monitor?.port1.postMessage(enabled));
         let active = true;
         function fail(code: VideoPreviewFailure['code'], phase: VideoPreviewFailure['phase']) {
             if (disposed || !active) {
@@ -164,6 +191,7 @@ export function mountVideoPlayer(
                 close();
                 closeFrame = undefined;
                 try {
+                    onDiagnostic?.('dolby');
                     mountFrame(true);
                 } catch {
                     dispose();
@@ -225,6 +253,7 @@ export function mountVideoPlayer(
                 .catch(() => {
                     if (readers.has(reader)) {
                         release(reader);
+                        onDiagnostic?.('prefetch_failed');
                         retryAfter = performance.now() + READER_IDLE_MS;
                     }
                 });
@@ -237,6 +266,7 @@ export function mountVideoPlayer(
                 const oldest = pages.keys().next();
                 if (!oldest.done) {
                     pages.delete(oldest.value);
+                    onDiagnostic?.('eviction');
                 }
             }
             pages.set(pageStart, page);
@@ -256,6 +286,7 @@ export function mountVideoPlayer(
             const end = Math.min(size, pageStart + CACHE_PAGE_SIZE);
             const prefix = pageStart === 0 ? header : undefined;
             const start = pageStart + (prefix?.size ?? 0);
+            const started = performance.now();
             const chunks: BlobPart[] = prefix ? [prefix] : [];
             if (start < end) {
                 if (!reader.stream && reader !== primary) {
@@ -284,6 +315,9 @@ export function mountVideoPlayer(
                 throw new Error('Incomplete video range');
             }
             const speculative = reader !== primary || !!primary.busy;
+            if (end > start) {
+                onPageRead?.(end - start, started, speculative);
+            }
             if (speculative) {
                 ahead.set(pageStart, page);
             } else {
@@ -340,6 +374,7 @@ export function mountVideoPlayer(
                 .catch(() => {
                     reader.stream = undefined;
                     if (active && !reader.controller?.signal.aborted) {
+                        onDiagnostic?.('prefetch_failed');
                         retryAfter = performance.now() + READER_IDLE_MS;
                     }
                     return undefined;
@@ -361,8 +396,10 @@ export function mountVideoPlayer(
             channel.port1,
             size,
             async (offset, length) => {
+                onDiagnostic?.('read');
                 const cached = header && offset < header.size ? header.slice(offset, offset + length) : undefined;
                 if (cached?.size === length) {
+                    onDiagnostic?.('header_hit');
                     return cached;
                 }
                 // Start decrypting the next pages alongside the first media page, even if the
@@ -378,7 +415,13 @@ export function mountVideoPlayer(
                     if (!inFlight && primary.busy && !pages.has(pageStart)) {
                         await Promise.all(pending.values());
                     }
-                    const ready = ahead.get(pageStart) ?? (inFlight && (await inFlight));
+                    const prefetched = ahead.get(pageStart);
+                    const ready = prefetched ?? (inFlight && (await inFlight));
+                    if (ready) {
+                        onDiagnostic?.(prefetched ? 'prefetch_hit' : 'inflight_hit');
+                    } else {
+                        onDiagnostic?.(pages.has(pageStart) ? 'page_hit' : 'page_miss');
+                    }
                     if (ready) {
                         ahead.delete(pageStart);
                         remember(pageStart, ready);
@@ -410,28 +453,31 @@ export function mountVideoPlayer(
                 return new Blob(chunks);
             },
             fail,
-            (code) => {
-                traceError(new Error('Proton Stream subtitles unavailable'), {
-                    level: 'debug',
-                    tags: { component: 'drive-proton-stream', phase: 'subtitles', errorType: code },
-                });
-            },
+            (code) => onDiagnostic?.(code),
             ({ event }) => {
+                onDiagnostic?.(event);
                 if (event === 'canplay') {
                     onReady?.();
                     return;
                 }
-                if (event !== 'seeking') {
+                if (event === 'playing' || event === 'pause' || event === 'ended') {
                     paused = event !== 'playing';
+                } else if (event !== 'seeking') {
+                    return;
                 }
                 if (paused || event === 'seeking') {
                     releaseReaders();
                     previousEnd = -1;
                 }
-            }
+            },
+            onProfile,
+            onSample
         );
         function close() {
             active = false;
+            unsubscribe?.();
+            monitor?.port1.close();
+            monitor?.port2.close();
             closePort();
             pages.clear();
             ahead.clear();
@@ -443,7 +489,7 @@ export function mountVideoPlayer(
         }
         closeFrame = close;
         void frame
-            .mountPlayer(channel.port2, size, duration, autoplay, muted, labels)
+            .mountPlayer(channel.port2, size, duration, autoplay, muted, labels, monitor?.port2)
             .then((result) => {
                 const parsed = startupResult.safeParse(result);
                 if (!parsed.success) {

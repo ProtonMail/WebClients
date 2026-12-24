@@ -174,7 +174,12 @@ it('reuses downloaded bytes when seeking between distant blocks and evicts the l
     }));
     const createStream = () => Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), { seek, read });
     const fail = vi.fn();
-    const dispose = mountVideoPlayer(document.createElement('div'), 12 * pageSize + 2, createStream, fail);
+    const onDiagnostic = vi.fn();
+    const onPageRead = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 12 * pageSize + 2, createStream, fail, {
+        onDiagnostic,
+        onPageRead,
+    });
 
     try {
         const port = frame.mountPlayer.mock.calls[0][0];
@@ -190,6 +195,10 @@ it('reuses downloaded bytes when seeking between distant blocks and evicts the l
         }
         expect(seek.mock.calls).toEqual([[0], [11 * pageSize]]);
         expect(read).toHaveBeenCalledTimes(2);
+
+        expect(onPageRead).toHaveBeenCalledTimes(2);
+        expect(onDiagnostic.mock.calls.filter(([event]) => event === 'page_hit')).toHaveLength(3);
+        expect(onDiagnostic.mock.calls.filter(([event]) => event === 'page_miss')).toHaveLength(2);
 
         const spanning = await requestRange(port, 12 * pageSize - 1, 3);
         expect(new Uint8Array(await spanning.arrayBuffer())).toEqual(Uint8Array.of(11, 12, 12));
@@ -533,6 +542,42 @@ it('overlaps the first media page with prefetch and advances past interleaved re
         expect(started).toHaveLength(6);
     } finally {
         first.resolve();
+        dispose();
+    }
+});
+
+it('ignores resize and abort noise and keeps the frame alive after an uncaught exception', async () => {
+    const fail = vi.fn();
+    const onProfile = vi.fn();
+    const onDiagnostic = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail, { onDiagnostic, onProfile });
+    try {
+        await frame.mountPlayer.mock.results[0].value;
+        const port = frame.mountPlayer.mock.calls[0][0];
+        port.postMessage({ event: 'seeking' });
+        port.postMessage({ event: 'restart' });
+        port.postMessage({ profile: { video: 'avc', audio: 'aac', converted: false } });
+        window.dispatchEvent(
+            new ErrorEvent('error', { message: 'ResizeObserver loop completed with undelivered notifications.' })
+        );
+        window.dispatchEvent(
+            Object.assign(new Event('unhandledrejection'), { reason: new DOMException('cancelled', 'AbortError') })
+        );
+        port.postMessage({ event: 'restart_ready' });
+        window.dispatchEvent(new ErrorEvent('error', { message: 'private.mov' }));
+        port.postMessage({ event: 'playing' });
+        await vi.waitFor(() => expect(onDiagnostic).toHaveBeenCalledWith('playing'));
+        expect(fail).not.toHaveBeenCalled();
+        expect(frame.destroy).not.toHaveBeenCalled();
+        expect(onProfile).toHaveBeenCalledExactlyOnceWith({ video: 'avc', audio: 'aac', converted: false });
+        expect(onDiagnostic.mock.calls).toEqual([
+            ['seeking'],
+            ['restart'],
+            ['restart_ready'],
+            ['sandbox_uncaught'],
+            ['playing'],
+        ]);
+    } finally {
         dispose();
     }
 });

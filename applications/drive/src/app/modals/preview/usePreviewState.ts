@@ -10,6 +10,7 @@ import { AbortError, MemberRole, ProtonDriveError } from '@proton/drive/sdk';
 import useLoading from '@proton/hooks/useLoading';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { getStreamContainer } from '../../utils/isPreviewOrFallbackAvailable';
 import { ContentPreviewMethod, downloadContent, getContentPreviewMethod } from './content';
 import type { Drive } from './interface';
 import { getNavigation } from './navigation';
@@ -17,6 +18,8 @@ import { getNodeActiveRevisionUid, getNodeMediaDuration, getNodeMimeType } from 
 import { getEffectivePreviewMethod, resolvePreviewOutput } from './resolvePreviewOutput';
 import { useVideoStreaming } from './streaming';
 import usePreviewActions from './usePreviewActions';
+import { useVideoDiagnosticsListeners } from './useVideoDiagnosticsListeners';
+import { createVideoDiagnostics, type VideoDiagnostics } from './videoDiagnostics';
 
 export function usePreviewState({
     drive,
@@ -40,7 +43,14 @@ export function usePreviewState({
     const nodeUidRef = useRef<string>(nodeUid);
     nodeUidRef.current = nodeUid;
 
-    const [node, setNode] = useState<NodeEntity | undefined>(undefined);
+    const [metadata, setMetadata] = useState<{
+        node: NodeEntity;
+        mimeType?: string;
+        mediaDuration?: number;
+        diagnostics?: VideoDiagnostics;
+    }>();
+    const { node, mimeType, mediaDuration, diagnostics } = metadata ?? {};
+    const rootRef = useVideoDiagnosticsListeners(diagnostics);
     const [isLoading, withIsLoading] = useLoading(true);
     const [isContentLoading, withIsContentLoading] = useLoading(false);
     const [nodeData, setNodeData] = useState<
@@ -54,9 +64,8 @@ export function usePreviewState({
     const thumbnailData = useThumbnail(activeRevisionUid);
 
     const previewMethod = node ? getContentPreviewMethod(node) : undefined;
-    const mimeType = node ? getNodeMimeType(node) : undefined;
-    const mediaDuration = node ? getNodeMediaDuration(node) : undefined;
     const videoStreaming = useVideoStreaming({
+        diagnostics,
         drive,
         nodeUid,
         mimeType,
@@ -65,21 +74,46 @@ export function usePreviewState({
     });
     const effectivePreviewMethod = getEffectivePreviewMethod(previewMethod, node, videoStreaming);
 
+    useEffect(() => {
+        if (!diagnostics) {
+            return;
+        }
+        if (effectivePreviewMethod === ContentPreviewMethod.Buffer) {
+            diagnostics.changeRoute('buffer');
+        } else if (effectivePreviewMethod === ContentPreviewMethod.Download) {
+            diagnostics.changeRoute('download');
+        }
+    }, [diagnostics, effectivePreviewMethod]);
+
+    // Route changes replace their own timers. Dispose the journal only when the preview changes.
+    useEffect(() => diagnostics?.stopTimer, [diagnostics]);
+
     const shouldIgnoreError = (nodeUid: string, error: unknown) => {
         return nodeUid !== nodeUidRef.current || error instanceof AbortError;
     };
 
     const loadMetadata = useCallback(() => {
-        setNode(undefined);
+        setMetadata(undefined);
         setNodeData(undefined);
         setErrorMessage(undefined);
         void withIsLoading(
             drive
                 .getNode(nodeUid)
                 .then(async (node) => {
-                    setNode(node);
+                    if (nodeUidRef.current !== nodeUid) {
+                        return;
+                    }
+                    const mimeType = getNodeMimeType(node);
+                    const mediaDuration = getNodeMediaDuration(node);
+                    const journal =
+                        enableStreamPlayer && !revisionUid && mimeType && getStreamContainer(mimeType)
+                            ? createVideoDiagnostics(mimeType, node.activeRevision?.claimedSize, mediaDuration)
+                            : undefined;
+                    setMetadata({ node, mimeType, mediaDuration, diagnostics: journal });
                     const effectiveRole = await getNodeEffectiveRole(node, drive);
-                    setRole(effectiveRole);
+                    if (nodeUidRef.current === nodeUid) {
+                        setRole(effectiveRole);
+                    }
                 })
                 .catch((error) => {
                     if (shouldIgnoreError(nodeUid, error)) {
@@ -91,7 +125,7 @@ export function usePreviewState({
                     setErrorMessage(errorMessage);
                 })
         );
-    }, [drive, nodeUid, withIsLoading]);
+    }, [drive, nodeUid, withIsLoading, enableStreamPlayer, revisionUid]);
 
     // Only count the node as accessed once the user stayed on its preview for a while.
     useEffect(() => {
@@ -129,13 +163,17 @@ export function usePreviewState({
                             return;
                         }
 
+                        if (!abortSignal.aborted) {
+                            diagnostics?.stopTimer();
+                            diagnostics?.issue('buffer', 'file_read');
+                        }
                         const errorMessage =
                             error instanceof ProtonDriveError ? error.message : c('Error').t`Unknown error`;
                         setErrorMessage(errorMessage);
                     })
             );
         },
-        [drive, node, nodeUid, effectivePreviewMethod, revisionUid, withIsContentLoading]
+        [drive, node, nodeUid, effectivePreviewMethod, revisionUid, withIsContentLoading, diagnostics]
     );
 
     // Metadata load is triggered by the node UID change.
@@ -157,7 +195,7 @@ export function usePreviewState({
     const navigation = getNavigation(nodeUid, previewableNodeUids, (newNodeUid) => {
         setEnableStreamPlayer(streamPlayerAvailable);
         setNodeUid(newNodeUid);
-        setNode(undefined);
+        setMetadata(undefined);
         setNodeData(undefined);
         setErrorMessage(undefined);
         onNodeChange?.(newNodeUid);
@@ -183,6 +221,8 @@ export function usePreviewState({
     });
 
     return {
+        rootRef,
+        diagnostics,
         node: {
             nodeUid,
             activeRevisionUid,

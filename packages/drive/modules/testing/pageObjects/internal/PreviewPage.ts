@@ -53,6 +53,33 @@ export class PreviewPage extends BasePage {
         await this.dismissSpotlight();
     }
 
+    async openVideoDiagnostics() {
+        await this.driver.root.getByRole('button', { name: 'Video diagnostics' }).click();
+    }
+
+    async expandVideoPerformance() {
+        await this.driver.root.getByRole('button', { name: 'Performance' }).click();
+        await this.driver.expect.visible(this.driver.root.getByText('System CPU pressure'));
+    }
+
+    async closeVideoDiagnostics() {
+        await this.driver.actions.pressKey('Escape');
+        await this.driver.expect.hidden(this.driver.root.getByRole('button', { name: 'Download logs' }));
+        await this.driver.expect.visible(this.filePreview);
+    }
+
+    async verifyVideoDiagnosticsHidden() {
+        await this.driver.expect.hidden(this.driver.root.getByRole('button', { name: 'Video diagnostics' }));
+    }
+
+    async verifyVideoLogExportAvailable() {
+        await this.driver.expect.visible(this.driver.root.getByRole('button', { name: 'Download logs' }));
+    }
+
+    async downloadVideoLogs() {
+        await this.driver.root.getByRole('button', { name: 'Download logs' }).click();
+    }
+
     async close() {
         await this.closeButton.click();
         await this.driver.expect.hidden(this.closeButton, {

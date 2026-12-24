@@ -144,6 +144,8 @@ export const renderDriveApp = async ({
         appName: 'drive',
         disableRefresh: true,
         disableMetrics: true,
+        // With an empty bootstrap Unleash otherwise restores flags from the preceding browser test.
+        storageProvider: { get: async () => undefined, save: async () => {} },
         bootstrap: featureFlags.map((name) => ({
             name,
             enabled: true,

@@ -68,6 +68,18 @@ describe('the preview file port', () => {
     });
 
     it.each([
+        { profile: { video: 'avc', audio: 'aac', converted: false, title: 'private.mov' } },
+        { profile: { video: 'private.mov', audio: 'aac', converted: false } },
+        { sample: { bufferMs: -1, private: 'file.mov' } },
+        {
+            profile: {
+                video: 'avc',
+                audio: 'aac',
+                converted: false,
+                details: { format: 'mp4', audioTracks: 2, name: 'private.mov' },
+            },
+        },
+        { event: 'waiting', detail: 'private.mov' },
         { subtitleFailure: 'subtitle_scan', detail: 'private-file.mkv' },
         { error: 'private-file.mov', phase: 'playback' },
         { error: 'driver', phase: 'seek', message: 'private-file.mov' },

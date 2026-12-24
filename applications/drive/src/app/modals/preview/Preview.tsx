@@ -1,4 +1,4 @@
-import { lazy, useRef } from 'react';
+import { lazy } from 'react';
 
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
 import { useFlagsDriveLumo, useFlagsDriveSheet } from '@proton/drive/modules/flags';
@@ -9,6 +9,7 @@ import { loadPreviewThumbnail } from '../../lumo/loadPreviewThumbnail';
 import type { OpenFile } from '../../lumo/toolModule';
 import { useLumoDriveConfig } from '../../lumo/useLumoDriveConfig';
 import { useDetailsModal } from '../../modals/DetailsModal';
+import { VideoDiagnosticsButton } from './VideoDiagnosticsButton';
 import type { Drive } from './interface';
 import { isDriveWithSharing } from './interface';
 import { SignatureInformation, SignatureStatus } from './signatures';
@@ -87,8 +88,6 @@ export function Preview({
 
     const { sharingModal, showSharingModal } = useSharingModal();
 
-    const rootRef = useRef<HTMLDivElement>(null);
-
     const onDetails = () => {
         showDetailsModal({ nodeUid: preview.node.nodeUid, drive });
     };
@@ -114,7 +113,12 @@ export function Preview({
     return (
         <>
             <FilePreview
-                ref={rootRef}
+                ref={preview.rootRef}
+                videoDiagnostics={
+                    preview.diagnostics && (
+                        <VideoDiagnosticsButton key={preview.node.nodeUid} diagnostics={preview.diagnostics} />
+                    )
+                }
                 isMetaLoading={preview.isLoading}
                 isLoading={preview.isContentLoading}
                 error={preview.errorMessage}
@@ -136,7 +140,7 @@ export function Preview({
                         <NavigationControl
                             current={preview.navigation.currentPosition}
                             total={preview.navigation.totalCount}
-                            rootRef={rootRef}
+                            rootRef={preview.rootRef}
                             onPrev={preview.navigation.loadPrevious}
                             onNext={preview.navigation.loadNext}
                         />

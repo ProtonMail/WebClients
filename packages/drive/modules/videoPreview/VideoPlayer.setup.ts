@@ -1,7 +1,9 @@
 import { createAudioTranscoder } from './dolbyAudio';
+import type { MediaProfile } from './mediaProfile';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback, type VideoPlaybackDriver } from './mountPlayback';
 import { openEmbeddedSubtitles } from './openSubtitles';
+import type { PlaybackEvent, PlaybackSample } from './ranges';
 import type { SubtitleFailureCode } from './subtitleSource';
 import { getVideoLabels } from './videoLabels';
 
@@ -39,8 +41,12 @@ export async function mountTestVideo({
     );
     let latest: Parameters<VideoPlaybackDriver['play']>[0];
     const failures: string[] = [];
+    const events: PlaybackEvent[] = [];
+    let profile: MediaProfile | undefined;
+    let sample: PlaybackSample | undefined;
     const subtitleFailures: SubtitleFailureCode[] = [];
     // Observe the requests reaching the real driver, including the selected track after a seek.
+    const monitor = new MessageChannel();
     const dispose = mountPlayback(
         container,
         {
@@ -64,9 +70,30 @@ export async function mountTestVideo({
                       return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer());
                   }, file.size)
             : undefined,
-        (code) => subtitleFailures.push(code)
+        (code) => subtitleFailures.push(code),
+        (event) => events.push(event),
+        (value) => {
+            profile = value;
+        },
+        (value) => {
+            sample = value;
+        },
+        monitor.port2
     );
     return {
+        events,
+        get profile() {
+            return profile;
+        },
+        async monitorPerformance(enabled: boolean) {
+            const received = Promise.withResolvers<void>();
+            monitor.port2.addEventListener('message', () => received.resolve(), { once: true });
+            monitor.port1.postMessage(enabled);
+            await received.promise;
+        },
+        get sample() {
+            return sample;
+        },
         get video() {
             return latest.video;
         },
@@ -86,6 +113,7 @@ export async function mountTestVideo({
         },
         close() {
             gate.resolve();
+            monitor.port1.close();
             dispose();
             container.remove();
         },

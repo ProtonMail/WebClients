@@ -22,9 +22,9 @@ import playCircleFilledIcon from '@proton/styles/assets/img/drive/play-circle-fi
 import clsx from '@proton/utils/clsx';
 
 import { SignatureIcon } from '../../../legacy/components/SignatureIcon';
+import { formatVideoDuration } from '../../../utils/formatVideoDuration';
 import { stopPropagation } from '../../../utils/stopPropagation';
 import { usePhotosStore } from '../../usePhotos.store';
-import { formatVideoDuration } from './formatVideoDuration';
 
 import './PhotosCard.scss';
 

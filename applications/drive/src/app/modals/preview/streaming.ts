@@ -8,12 +8,12 @@ import type { ProtonDriveClient, SeekableReadableStream } from '@proton/drive/sd
 import { useHandler } from '@proton/hooks/useHandler';
 import metrics from '@proton/metrics/metricsInstance';
 import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
-import { traceError } from '@proton/shared/lib/helpers/sentry';
 
 import { initDownloadSW } from '../../modules/fileSaver/download';
 import { getStreamContainer } from '../../utils/isPreviewOrFallbackAvailable';
 import type { MseStreamHandle } from './mseStreaming';
 import { isFragmentedMp4, startMseStream } from './mseStreaming';
+import { mediaState, type VideoDiagnostics } from './videoDiagnostics';
 
 const logger = logging.getLogger('preview-streaming');
 
@@ -24,6 +24,7 @@ type UseVideoStreamingProps = {
     mimeType?: string;
     mediaDuration?: number;
     enableStreamPlayer?: boolean;
+    diagnostics?: VideoDiagnostics;
 };
 
 const SW_READY_TIMEOUT = 15 * 1000; // 15 seconds for SW to register
@@ -46,21 +47,6 @@ function matchesContainer(
     const box = String.fromCharCode(...head.subarray(4, 8));
     // Older QuickTime files can start directly with movie, media or padding data.
     return box === 'ftyp' || (container === 'quicktime' && ['moov', 'mdat', 'wide'].includes(box));
-}
-
-function reportStreamFallback(
-    { code, phase }: VideoPreviewFailure,
-    container: NonNullable<ReturnType<typeof getStreamContainer>>,
-    mimeType?: string
-) {
-    // The format is a closed set. Never attach raw MIME parameters, file details or the original error.
-    const ebmlFormat = sanitizeMimeType(mimeType) === 'video/webm' ? 'webm' : 'mkv';
-    const format = container === 'ebml' ? ebmlFormat : container;
-    traceError(new Error('Proton Stream fell back to native playback'), {
-        level: code.startsWith('unsupported_') || code === 'delayed_start' ? 'debug' : 'warning',
-        fingerprint: ['proton-stream', phase, code],
-        tags: { component: 'drive-proton-stream', errorType: code, phase, format },
-    });
 }
 
 class ServiceWorkerTimeoutError extends Error {}
@@ -89,6 +75,7 @@ export function useVideoStreaming({
     mimeType,
     mediaDuration,
     enableStreamPlayer = false,
+    diagnostics,
 }: UseVideoStreamingProps) {
     const container = enableStreamPlayer ? getStreamContainer(mimeType) : undefined;
     const getActiveRevision = useHandler(async (uid: string) =>
@@ -113,10 +100,16 @@ export function useVideoStreaming({
     // Mirror of `streamingMode` for reads inside stable callbacks (e.g.
     // `handleBrokenVideo`), where the state value would be a stale closure.
     const streamingModeRef = useRef<StreamingMode>('detecting');
-    const setMode = useCallback((mode: StreamingMode) => {
-        streamingModeRef.current = mode;
-        setStreamingMode(mode);
-    }, []);
+    const setMode = useCallback(
+        (mode: StreamingMode) => {
+            if (mode !== 'detecting') {
+                diagnostics?.changeRoute(mode);
+            }
+            streamingModeRef.current = mode;
+            setStreamingMode(mode);
+        },
+        [diagnostics]
+    );
     const [mountPlayer, setMountPlayer] = useState<MountPlayer>();
     const [mseUrl, setMseUrl] = useState<string | undefined>(undefined);
     const mseHandleRef = useRef<MseStreamHandle | undefined>(undefined);
@@ -156,6 +149,16 @@ export function useVideoStreaming({
 
     const handleBrokenVideo = useCallback(
         (error?: SyntheticEvent<HTMLVideoElement, Event> | Error | unknown) => {
+            const target =
+                error && typeof error === 'object' && 'target' in error
+                    ? (error.target as HTMLVideoElement | null)
+                    : null;
+            const mode = streamingModeRef.current;
+            if (diagnostics) {
+                const nativeError = target ? 'media' : 'stream';
+                const reason = error instanceof ServiceWorkerTimeoutError ? 'sw_timeout' : nativeError;
+                diagnostics.issue('native', reason, target ?? videoElementRef.current ?? undefined);
+            }
             // A failure while MSE is the active mechanism degrades to the Service
             // Worker path rather than abandoning streaming. Only if the Service
             // Worker also fails do we give up and let the preview fall back to a
@@ -170,31 +173,24 @@ export function useVideoStreaming({
                 return;
             }
 
-            const target =
-                error && typeof error === 'object' && 'target' in error
-                    ? (error.target as HTMLVideoElement | null)
-                    : null;
             const mediaErrorCode = target?.error?.code;
-            const mode = streamingModeRef.current;
             const format = getStreamContainer(mimeType) ?? 'other';
-            const state = (value: number | undefined, max: number) =>
-                typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max ? value : undefined;
             if (error instanceof ServiceWorkerTimeoutError) {
                 metrics.drive_warnings_total.increment({ warning: 'cannot_init_sw' });
             } else if (!canHtmlVideoPlay(mimeType)) {
                 // The browser can't decode this container (real AVI/MKV/WMV), so degrading to Buffer
                 // mode is expected and not reported to Sentry.
                 logger.debug(`Video streaming unavailable for undecodable format ${format}`);
-            } else {
+            } else if (!diagnostics) {
                 sendErrorReport(new Error('Video streaming preview failed'), {
                     tags: {
                         component: 'drive-video-preview',
                         mode,
                         format,
                         errorType: error instanceof Error ? 'stream' : 'media',
-                        mediaErrorCode: state(mediaErrorCode, 4),
-                        readyState: state(target?.readyState, 4),
-                        networkState: state(target?.networkState, 3),
+                        mediaErrorCode: mediaState(mediaErrorCode, 4),
+                        readyState: mediaState(target?.readyState, 4),
+                        networkState: mediaState(target?.networkState, 3),
                     },
                 });
             }
@@ -202,7 +198,7 @@ export function useVideoStreaming({
             clearSerwiceWorkerTimeout();
             markPlaybackFailed();
         },
-        [mimeType, markPlaybackFailed]
+        [mimeType, markPlaybackFailed, diagnostics]
     );
 
     useEffect(() => {
@@ -210,6 +206,7 @@ export function useVideoStreaming({
             return;
         }
 
+        diagnostics?.changeRoute('detecting');
         const abortController = new AbortController();
         const { signal } = abortController;
 
@@ -292,6 +289,7 @@ export function useVideoStreaming({
                 const result = await stream.read(numberOfBytes);
                 signal.throwIfAborted();
 
+                diagnostics?.observe('read');
                 // When the stream reach the end, the stream is closed.
                 // The playback might check the end of the stream anytime
                 // but we want to continue to read the stream. Thus we need
@@ -322,6 +320,7 @@ export function useVideoStreaming({
 
         const startServiceWorkerStreaming = () => {
             if (!navigator.serviceWorker) {
+                diagnostics?.issue('native', 'sw_unavailable');
                 markPlaybackFailed();
                 return;
             }
@@ -364,6 +363,7 @@ export function useVideoStreaming({
                 if (signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
                     return;
                 }
+                diagnostics?.issue('header', 'header_read');
                 logger.warn('Could not read the preview header');
             }
 
@@ -395,6 +395,7 @@ export function useVideoStreaming({
                         setMode('mse');
                         return;
                     } catch {
+                        diagnostics?.issue('native', 'mse_setup');
                         logger.warn(`MSE setup failed, falling back to Service Worker`);
                     }
                 }
@@ -429,6 +430,7 @@ export function useVideoStreaming({
                     };
                     const initialBytes = head;
                     const size = claimedTotalSize;
+                    diagnostics?.setSize(size);
                     const onFailure = (failure: VideoPreviewFailure) => {
                         if (!signal.aborted && streamingModeRef.current === 'sandbox') {
                             const playOriginal = failure.code === 'unsupported_aac_layout';
@@ -446,8 +448,8 @@ export function useVideoStreaming({
                             );
                             // TODO(telemetry): Record each fallback reason and its final outcome
                             // (native playback, buffered preview or download) independently of Sentry.
+                            diagnostics?.issue(failure.phase, failure.code);
                             startNativeVideo(!playOriginal);
-                            reportStreamFallback(failure, container, mimeType);
                         }
                     };
                     setMountPlayer(() => (mount: HTMLElement, onReady: () => void) => {
@@ -457,6 +459,11 @@ export function useVideoStreaming({
                                 duration: mediaDuration,
                                 onReady,
                                 initialBytes,
+                                onDiagnostic: diagnostics?.observe,
+                                onProfile: diagnostics?.setProfile,
+                                onSample: diagnostics?.sample,
+                                subscribePerformance: diagnostics?.subscribePerformance,
+                                onPageRead: diagnostics?.pageRead,
                                 openReader: uid
                                     ? async (readerSignal) => {
                                           const reader = await getRevisionDownloader(uid, readerSignal);
@@ -484,8 +491,10 @@ export function useVideoStreaming({
                     if (signal.aborted) {
                         return;
                     }
-                    reportStreamFallback({ code: 'sandbox', phase: 'startup' }, container, mimeType);
+                    diagnostics?.issue('startup', 'sandbox');
                 }
+            } else if (container && head) {
+                diagnostics?.issue('header', matchesContainer(container, head) ? 'invalid_size' : 'signature_mismatch');
             }
 
             startNativeVideo();
@@ -502,11 +511,13 @@ export function useVideoStreaming({
             setMountPlayer(undefined);
             setMseUrl(undefined);
             setMode('detecting');
+            diagnostics?.stopTimer();
             abortController.abort();
         };
     }, [
         nodeUid,
         isStreamableVideo,
+        diagnostics,
         getFileDownloader,
         getRevisionDownloader,
         getActiveRevision,

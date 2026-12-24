@@ -1,10 +1,45 @@
 import { z } from 'zod';
 
+import { mediaProfileSchema, type MediaProfile } from './mediaProfile';
 import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
 import { subtitleFailureCodes, type SubtitleFailureCode } from './subtitleSource';
 
-const playbackEvent = z.strictObject({ event: z.enum(['playing', 'pause', 'seeking', 'ended', 'canplay']) });
+const playbackEvent = z.strictObject({
+    event: z.enum([
+        'sandbox_uncaught',
+        'playing',
+        'pause',
+        'seeking',
+        'ended',
+        'canplay',
+        'waiting',
+        'seeked',
+        'restart',
+        'audio_change',
+        'seek_request',
+        'buffered_seek',
+        'superseded',
+        'restart_ready',
+        'audio_retry',
+        'audio_unavailable',
+    ]),
+});
+export type PlaybackEvent = z.infer<typeof playbackEvent>['event'];
+const profileMessage = z.strictObject({ profile: mediaProfileSchema });
+const sampleMessage = z.strictObject({
+    sample: z.strictObject({
+        bufferMs: z.int().nonnegative(),
+        totalFrames: z.int().nonnegative().optional(),
+        droppedFrames: z.int().nonnegative().optional(),
+        decodeMs: z.number().nonnegative().optional(),
+        width: z.int().nonnegative(),
+        height: z.int().nonnegative(),
+        readyState: z.int().min(0).max(4),
+        networkState: z.int().min(0).max(3),
+    }),
+});
+export type PlaybackSample = z.infer<typeof sampleMessage>['sample'];
 const playbackFailure = z.strictObject({ error: z.enum(playbackErrorCodes), phase: z.enum(['playback', 'seek']) });
 const subtitleDiagnostic = z.strictObject({ subtitleFailure: z.enum(subtitleFailureCodes) });
 const readRequest = z.strictObject({
@@ -19,7 +54,9 @@ export function serveFileRanges(
     read: (start: number, length: number) => Promise<Blob>,
     onFailure: (code: PlaybackErrorCode | 'protocol', phase: 'playback' | 'seek' | 'range') => void,
     onSubtitleFailure?: (code: SubtitleFailureCode) => void,
-    onPlaybackEvent?: (data: z.infer<typeof playbackEvent>) => void
+    onPlaybackEvent?: (data: z.infer<typeof playbackEvent>) => void,
+    onProfile?: (profile: MediaProfile) => void,
+    onSample?: (sample: PlaybackSample) => void
 ) {
     let closed = false;
     let busy = false;
@@ -44,6 +81,16 @@ export function serveFileRanges(
             const event = playbackEvent.safeParse(data);
             if (event.success) {
                 onPlaybackEvent?.(event.data);
+                return;
+            }
+            const profile = profileMessage.safeParse(data);
+            if (profile.success) {
+                onProfile?.(profile.data.profile);
+                return;
+            }
+            const sample = sampleMessage.safeParse(data);
+            if (sample.success) {
+                onSample?.(sample.data.sample);
                 return;
             }
             const diagnostic = subtitleDiagnostic.safeParse(data);

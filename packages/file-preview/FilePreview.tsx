@@ -120,6 +120,7 @@ interface FilePreviewProps {
     navigationControls?: ReactNode;
     signatureStatus?: ReactNode;
     signatureConfirmation?: ReactNode;
+    videoDiagnostics?: ReactNode;
     additionalAction?: ReactNode;
 
     /**
@@ -401,6 +402,7 @@ const FilePreview = (
         onFavorite,
         isFavorite,
         date,
+        videoDiagnostics,
         additionalAction,
         lumoAssistant,
     }: FilePreviewProps,
@@ -506,6 +508,7 @@ const FilePreview = (
                 onFavorite={onFavorite}
                 isFavorite={isFavorite}
                 date={date}
+                videoDiagnostics={videoDiagnostics}
                 additionalAction={additionalAction}
                 assistantButton={
                     lumoAssistant ? (

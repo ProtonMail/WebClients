@@ -4,6 +4,7 @@ import { useFlagsDriveSheet } from '@proton/drive/modules/flags';
 import { FilePreviewContent } from '@proton/file-preview/FilePreview';
 import clsx from '@proton/utils/clsx';
 
+import { VideoDiagnosticsButton } from './VideoDiagnosticsButton';
 import type { ContentPreviewMethod } from './content';
 import type { Drive } from './interface';
 import { SignatureInformation } from './signatures';
@@ -48,7 +49,19 @@ export function PartialPreview({
     }, [preview.content.data, onContentLoaded, preview.content.previewMethod]);
 
     return (
-        <div className={clsx('flex flex-column flex-nowrap overflow-hidden', className)}>
+        <div
+            ref={preview.rootRef}
+            className={clsx(
+                'flex flex-column flex-nowrap overflow-hidden',
+                preview.diagnostics && 'relative',
+                className
+            )}
+        >
+            {preview.diagnostics && (
+                <div className="absolute top-0 right-0 z-up">
+                    <VideoDiagnosticsButton key={preview.node.nodeUid} diagnostics={preview.diagnostics} />
+                </div>
+            )}
             <FilePreviewContent
                 isPublic={true}
                 isMetaLoading={preview.isLoading}

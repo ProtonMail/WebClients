@@ -19,9 +19,11 @@ export function createPlayerApi(
         duration: number | undefined,
         autoplay: boolean,
         muted: boolean,
-        labels: VideoControlLabels
+        labels: VideoControlLabels,
+        monitor?: MessagePort
     ): Promise<Result<true, PlaybackErrorCode>> {
         if (started) {
+            monitor?.close();
             port.close();
             return { ok: false, error: 'duplicate_mount' };
         }
@@ -46,11 +48,30 @@ export function createPlayerApi(
                         return openSubtitles(subtitleRead, size);
                     }),
                 (subtitleFailure) => port.postMessage({ subtitleFailure }),
-                (event) => port.postMessage({ event })
+                (event) => port.postMessage({ event }),
+                (profile) => port.postMessage({ profile }),
+                (sample) => port.postMessage({ sample }),
+                monitor
             );
+            // Window errors do not establish that playback failed. Only the driver can signal
+            // a fatal playback error. Never send exception details across the frame boundary.
+            const report = (event: ErrorEvent | PromiseRejectionEvent) => {
+                if (event.type === 'error' && 'message' in event && event.message.startsWith('ResizeObserver loop')) {
+                    return;
+                }
+                const error: unknown = 'reason' in event ? event.reason : event.error;
+                if ((error instanceof DOMException || error instanceof Error) && error.name === 'AbortError') {
+                    return;
+                }
+                port.postMessage({ event: 'sandbox_uncaught' });
+            };
+            window.addEventListener('error', report);
+            window.addEventListener('unhandledrejection', report);
             window.addEventListener(
                 'pagehide',
                 () => {
+                    window.removeEventListener('error', report);
+                    window.removeEventListener('unhandledrejection', report);
                     dispose();
                     port.close();
                 },
@@ -58,6 +79,7 @@ export function createPlayerApi(
             );
             return { ok: true, value: true };
         } catch (error) {
+            monitor?.close();
             port.close();
             return { ok: false, error: classifyPlaybackError(error, 'startup') };
         }
