@@ -5,6 +5,10 @@ import { UnsubscribeFromEventsSourceError } from '@protontech/drive-sdk/dist/int
 
 import metrics from '@proton/metrics/metricsInstance';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import {
+    getVisibilityStateSingleton,
+    isVisible as isDocumentVisible,
+} from '@proton/shared/lib/eventManager/VisibilityState';
 
 import {
     AbortError,
@@ -56,11 +60,31 @@ async function* batchDeletions(events: AsyncIterable<DriveEvent>): AsyncGenerato
     }
 }
 
+/** Whether the user is on the page. Polling pauses while it isn't. */
+export type PageVisibility = {
+    isVisible: () => boolean;
+    onChange: (listener: () => void) => () => void;
+};
+
+const documentVisibility: PageVisibility = {
+    isVisible: () => typeof document === 'undefined' || isDocumentVisible(),
+    onChange: (listener) =>
+        typeof document === 'undefined' ? () => {} : getVisibilityStateSingleton().subscribe(() => listener()),
+};
+
+/**
+ * How long the page stays hidden before polling pauses. Quick tab switches
+ * neither remove nor add back scopes, so they don't poll right away.
+ */
+export const PAUSE_WHEN_HIDDEN_AFTER_MS = 30 * 1000;
+
 type Options = {
     client: ScopeEventsClient;
     getOwnTreeEventScopeId: () => Promise<string>;
     onEvent: (event: ScopeEvent) => Promise<void>;
     syncErrorShareType: SyncErrorShareType;
+    visibility?: PageVisibility;
+    pauseWhenHiddenAfterMs?: number;
 };
 
 // Key of the client's own scope (My files, or the photos one) before its ID is known.
@@ -69,7 +93,8 @@ const OWN_SCOPE = Symbol('own scope');
 type ScopeKey = string | typeof OWN_SCOPE;
 
 /**
- * Polls the event scopes of one SDK client while contexts need them.
+ * Polls the event scopes of one SDK client while contexts need them and the
+ * page is visible.
  *
  * - The own scope (My files, or the photos one) is polled at the SDK's
  *   foreground rate, every 30s.
@@ -77,6 +102,10 @@ type ScopeKey = string | typeof OWN_SCOPE;
  *   too, so it's polled every 30s while it's open.
  *   The SDK keeps only one shared scope in the foreground per client:
  *   putting one there sends the others to the background (every 10 min).
+ * - Once the page has stayed hidden for PAUSE_WHEN_HIDDEN_AFTER_MS, no scope
+ *   is polled. A scope subscribed then without a cursor is polled once,
+ *   outside the scheduler, to get its starting cursor. Showing the page again
+ *   polls every needed scope right away, from its cursor.
  *
  * The SDK scheduler decides when to poll and the SDK API layer retries
  * failed requests, so a failed poll is only reported and the next one retries.
@@ -92,6 +121,17 @@ export class ScopeEvents {
     private readonly onEvent: (event: ScopeEvent) => Promise<void>;
 
     private readonly syncErrorShareType: SyncErrorShareType;
+
+    private readonly visibility: PageVisibility;
+
+    private readonly stopListeningToVisibility: () => void;
+
+    private readonly pauseWhenHiddenAfterMs: number;
+
+    // Polling is paused: the page has stayed hidden long enough.
+    private isPaused = false;
+
+    private pauseTimeout: ReturnType<typeof setTimeout> | undefined;
 
     private contexts = new Map<ScopeKey, Set<string>>();
 
@@ -125,11 +165,23 @@ export class ScopeEvents {
 
     private stopped = false;
 
-    constructor({ client, getOwnTreeEventScopeId, onEvent, syncErrorShareType }: Options) {
+    constructor({
+        client,
+        getOwnTreeEventScopeId,
+        onEvent,
+        syncErrorShareType,
+        visibility = documentVisibility,
+        pauseWhenHiddenAfterMs = PAUSE_WHEN_HIDDEN_AFTER_MS,
+    }: Options) {
         this.client = client;
         this.getOwnTreeEventScopeIdFromClient = getOwnTreeEventScopeId;
         this.onEvent = onEvent;
         this.syncErrorShareType = syncErrorShareType;
+        this.visibility = visibility;
+        this.pauseWhenHiddenAfterMs = pauseWhenHiddenAfterMs;
+        this.stopListeningToVisibility = visibility.onChange(() => this.onVisibilityChange());
+        // A page opened hidden (e.g. in a background tab) is paused right away.
+        this.isPaused = !visibility.isVisible();
     }
 
     /**
@@ -161,7 +213,7 @@ export class ScopeEvents {
 
     /**
      * Polls the own scope right away, e.g. on user request. Does nothing if
-     * no context needs it.
+     * no context needs it or polling is paused.
      */
     async pollNow(): Promise<void> {
         if (this.stopped || !this.contexts.has(OWN_SCOPE)) {
@@ -198,7 +250,34 @@ export class ScopeEvents {
         this.stopped = true;
         this.contexts.clear();
         this.abortController.abort();
+        this.stopListeningToVisibility();
+        clearTimeout(this.pauseTimeout);
         void this.sync();
+    }
+
+    // Pauses polling once the page has stayed hidden for a while, resumes it
+    // as soon as the page is visible.
+    private onVisibilityChange() {
+        if (this.stopped) {
+            return;
+        }
+        if (this.visibility.isVisible()) {
+            clearTimeout(this.pauseTimeout);
+            this.pauseTimeout = undefined;
+            if (this.isPaused) {
+                this.isPaused = false;
+                void this.sync();
+            }
+            return;
+        }
+        if (this.isPaused || this.pauseTimeout) {
+            return;
+        }
+        this.pauseTimeout = setTimeout(() => {
+            this.pauseTimeout = undefined;
+            this.isPaused = true;
+            void this.sync();
+        }, this.pauseWhenHiddenAfterMs);
     }
 
     private getSetup() {
@@ -220,7 +299,7 @@ export class ScopeEvents {
         return this.setup;
     }
 
-    // Brings the scheduler in line with the contexts.
+    // Brings the scheduler in line with the contexts and the pause.
     // One sync at a time; a change meanwhile syncs once more after it.
     private sync(): Promise<void> {
         if (this.syncing) {
@@ -262,9 +341,10 @@ export class ScopeEvents {
             }
         }
 
-        const toPoll = this.stopped
-            ? new Set<string>()
-            : new Set([...subscribed].filter((treeEventScopeId) => !this.accessLost.has(treeEventScopeId)));
+        const toPoll =
+            this.stopped || this.isPaused
+                ? new Set<string>()
+                : new Set([...subscribed].filter((treeEventScopeId) => !this.accessLost.has(treeEventScopeId)));
 
         for (const treeEventScopeId of [...this.polled]) {
             if (!toPoll.has(treeEventScopeId)) {
@@ -287,6 +367,21 @@ export class ScopeEvents {
                 this.addedToForeground.add(treeEventScopeId);
                 scheduler.setForeground(treeEventScopeId);
                 this.addedToForeground.delete(treeEventScopeId);
+            }
+        }
+
+        if (!this.stopped && this.isPaused) {
+            // A scope subscribed while the page is hidden still gets its
+            // starting cursor, without the scheduler, so that the changes
+            // made until the page is shown are delivered then.
+            for (const treeEventScopeId of subscribed) {
+                if (
+                    !this.accessLost.has(treeEventScopeId) &&
+                    !this.cursors.has(treeEventScopeId) &&
+                    !this.polls.has(treeEventScopeId)
+                ) {
+                    void this.poll(treeEventScopeId);
+                }
             }
         }
     }

@@ -218,7 +218,7 @@ class BusDriver {
 
     /**
      * Subscribe to the events of My files.
-     * They're polled while at least one context is subscribed.
+     * They're polled while at least one context is subscribed and polling is not paused.
      * @param context - A unique context identifier (e.g., 'trashContainer', 'folderView')
      */
     async subscribeSdkEventsMyUpdates(context: string): Promise<void> {
@@ -262,7 +262,7 @@ class BusDriver {
 
     /**
      * Subscribe to the events of a scope of the drive client, e.g. an open shared folder.
-     * It's polled every 30s while at least one context is subscribed.
+     * It's polled every 30s while at least one context is subscribed and polling is not paused.
      * @param context - A unique context identifier
      */
     subscribeSdkEventsScope(treeEventScopeId: string, context: string) {
@@ -299,7 +299,7 @@ class BusDriver {
 
     /**
      * Polls the events of My files right away. Does nothing if nothing is
-     * subscribed to them.
+     * subscribed to them or polling is paused (page hidden for a while).
      */
     async pollSdkEventsMyUpdatesNow(): Promise<void> {
         await this.myFilesEvents?.pollNow();
