@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 
 import { useNativeComposerPromptApi } from '../components/Composer/hooks/useNativeComposerPromptApi';
+import * as attachmentContext from '../llm/attachments';
 import { generationRegistry, OPERATION_IN_PROGRESS_MESSAGE } from '../services/generation/generationRegistry';
 import type { Message, Space } from '../types';
 import { LUMO_API_ERRORS, Role, SpaceType } from '../types';
@@ -9,7 +10,7 @@ import { useLumoActions } from './useLumoActions';
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification: vi.fn() }) }));
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
 vi.mock('../components/Conversation/helper', () => ({}));
-vi.mock('../util/telemetry', () => ({ sendMessageSendEvent: vi.fn() }));
+vi.mock('../util/telemetry', () => ({ sendMessageSendEvent: vi.fn(), sendNewMessageDataEvent: vi.fn() }));
 vi.mock('../providers/GhostChatProvider', () => ({ useGhostChat: () => ({}) }));
 vi.mock('../providers/IsGuestProvider', () => ({ useIsGuest: () => false }));
 vi.mock('../providers/ModelTierProvider', () => ({ useModelTier: () => ({}) }));
@@ -67,6 +68,102 @@ const state = {
 };
 
 afterEach(() => vi.restoreAllMocks());
+
+it('does not accept a draft while its send is waiting for the generation lock or if the lock is denied', async () => {
+    const lock = Promise.withResolvers<AbortController>();
+    vi.spyOn(generationRegistry, 'startExclusive').mockReturnValueOnce(lock.promise);
+    state.attachments = { file: { ...file, spaceId: space.id, markdown: 'Restored text' } };
+    state.attachmentLoadingState = {};
+    const { result } = renderHook(() =>
+        useLumoActions({
+            user: undefined,
+            conversationId: 'chat',
+            space,
+            messageMap: messages,
+            provisionalAttachments: [],
+            navigateCallback: vi.fn(),
+        })
+    );
+    const accepted = vi.fn();
+    const send = result.current.handleSendMessage('Keep this draft', false, undefined, undefined, undefined, accepted);
+    expect(generationRegistry.startExclusive).toHaveBeenCalledWith('chat');
+    expect(accepted).not.toHaveBeenCalled();
+
+    await act(async () => {
+        lock.reject(new Error(OPERATION_IN_PROGRESS_MESSAGE));
+        await send;
+    });
+    expect(accepted).not.toHaveBeenCalled();
+});
+
+it('retains the draft when send preparation fails after acquiring the lock', async () => {
+    const controller = new AbortController();
+    const lock = vi.spyOn(generationRegistry, 'startExclusive').mockResolvedValueOnce(controller);
+    const prepare = vi.spyOn(attachmentContext, 'addContextToMessages').mockRejectedValueOnce(new Error('Load failed'));
+    const { result } = renderHook(() =>
+        useLumoActions({
+            user: undefined,
+            conversationId: 'chat',
+            space,
+            messageMap: {},
+            provisionalAttachments: [],
+            navigateCallback: vi.fn(),
+        })
+    );
+    const accepted = vi.fn();
+    await act(async () => {
+        await result.current.handleSendMessage('Keep this draft', false, undefined, undefined, undefined, accepted);
+    });
+    expect(lock).toHaveBeenCalledWith('chat');
+    expect(prepare).toHaveBeenCalledOnce();
+    expect(accepted).not.toHaveBeenCalled();
+});
+
+it('keeps a queued send pending if history needs restoration when the lock is granted', async () => {
+    const grant = Promise.withResolvers<AbortController>();
+    const start = vi
+        .spyOn(generationRegistry, 'startExclusive')
+        .mockReturnValueOnce(grant.promise)
+        .mockResolvedValueOnce(new AbortController());
+    const prepare = vi.spyOn(attachmentContext, 'addContextToMessages').mockRejectedValueOnce(new Error('Load failed'));
+    const restoredFile = { ...file, spaceId: space.id, markdown: 'Restored text' };
+    state.idmap.local2remote.attachment = { file: 'remote' };
+    state.attachments = { file: restoredFile };
+    state.attachmentLoadingState = {};
+    const { result, rerender } = renderHook(() =>
+        useLumoActions({
+            user: undefined,
+            conversationId: 'chat',
+            space,
+            messageMap: messages,
+            provisionalAttachments: [],
+            navigateCallback: vi.fn(),
+        })
+    );
+    const accepted = vi.fn();
+    const settled = vi.fn();
+    const { signal } = new AbortController();
+    const send = result.current
+        .handleSendMessage('Keep this draft', false, undefined, undefined, undefined, accepted, signal)
+        .then(settled);
+    expect(start).toHaveBeenCalledExactlyOnceWith('chat', { waitForLock: signal });
+
+    state.attachments = {};
+    state.attachmentLoadingState = { file: { loading: true } };
+    rerender();
+    await act(async () => grant.resolve(new AbortController()));
+    expect(prepare).not.toHaveBeenCalled();
+    expect(settled).not.toHaveBeenCalled();
+    expect(accepted).not.toHaveBeenCalled();
+
+    state.attachments = { file: restoredFile };
+    state.attachmentLoadingState = {};
+    rerender();
+    await send;
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(prepare).toHaveBeenCalledOnce();
+    expect(accepted).not.toHaveBeenCalled();
+});
 
 it.each(['regenerate', 'retry'])('prevents %s from starting a generation with incomplete context', async (action) => {
     const start = vi

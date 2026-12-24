@@ -5,7 +5,7 @@ import type { ConversationId } from '../types';
 
 export const useGenerationInProgress = (conversationId: ConversationId | undefined) => {
     const getSnapshot = () => {
-        return conversationId !== undefined && generationRegistry.isInProgress(conversationId);
+        return conversationId !== undefined && generationRegistry.isGenerating(conversationId);
     };
     return useSyncExternalStore(generationRegistry.subscribe, getSnapshot, getSnapshot);
 };

@@ -32,7 +32,6 @@ import { useWebSearch } from '../../providers/WebSearchProvider';
 import { useLumoDispatch, useLumoSelector } from '../../redux/hooks';
 import { selectProvisionalAttachments, selectSpaceById } from '../../redux/selectors';
 import { upsertAttachment } from '../../redux/slices/core/attachments';
-import { generationRegistry } from '../../services/generation/generationRegistry';
 import type { Attachment, Message } from '../../types';
 import { ComposerMode, SpaceType } from '../../types';
 import type { DictationLanguage } from '../../util/dictationLanguages';
@@ -286,10 +285,9 @@ const ComposerComponentInner = ({
     );
 
     const canSendMessage = useCallback(
-        (value: string) => {
+        (value: string, waitingForLock = false) => {
             if (
-                isGenerating ||
-                (conversationId !== undefined && generationRegistry.isInProgress(conversationId)) ||
+                (isGenerating && !waitingForLock) ||
                 (!value.trim() && !hasAttachments) ||
                 isConversationClosed ||
                 isFileAnalysisBlocked
@@ -302,30 +300,28 @@ const ComposerComponentInner = ({
             }
             return true;
         },
-        [
-            conversationId,
-            ensureTierError,
-            hasAttachments,
-            isChatLimitBlocked,
-            isConversationClosed,
-            isFileAnalysisBlocked,
-            isGenerating,
-        ]
+        [ensureTierError, hasAttachments, isChatLimitBlocked, isConversationClosed, isFileAnalysisBlocked, isGenerating]
     );
 
-    const sendComposerMessage = useCallback<HandleSendMessage>(
-        async (value, webSearchEnabled, imageOptions) => {
-            if (composerInput.textareaRef.current?.value === value) composerInput.clear();
-            await handleSendMessage(value, webSearchEnabled, imageOptions);
-        },
-        [handleSendMessage]
+    const sendScope = getSendScope(
+        conversationId,
+        webDraftKey,
+        showWebComposer,
+        messageChain.at(-1)?.id,
+        provisionalAttachments
     );
-
-    const { submit, isWaitingToSend } = useQueuedComposerSend(
-        getSendScope(conversationId, webDraftKey, showWebComposer, messageChain.at(-1)?.id, provisionalAttachments),
+    const { submit, isWaitingToSend, onCancelQueuedSend } = useQueuedComposerSend(
+        sendScope,
         isProcessingAttachment,
         canSendMessage,
-        sendComposerMessage
+        handleSendMessage,
+        {
+            conversationId,
+            draftScope: getSendScope(conversationId, webDraftKey, showWebComposer, undefined, provisionalAttachments),
+            onAccepted: (value) => {
+                if (composerInput.textareaRef.current?.value === value) composerInput.clear();
+            },
+        }
     );
 
     useEffect(() => {
@@ -350,7 +346,7 @@ const ComposerComponentInner = ({
         canSubmitWithoutText: hasAttachments,
     });
 
-    const { isEmpty, clear, textareaRef, setValue, handleSubmit } = composerInput;
+    const { isEmpty, textareaRef, setValue, handleSubmit } = composerInput;
     useNativeComposerSkillsApi({
         accountId: driveContext?.userId,
         context: JSON.stringify([composerMode, conversationId, spaceId]),
@@ -453,17 +449,16 @@ const ComposerComponentInner = ({
     }, [isEmpty, setIsEditorEmpty]);
 
     // Populate textarea with query once per unique value
-    const handleInitialQueryReady = useCallback(async () => {
+    const handleInitialQueryReady = useCallback(() => {
         const currentValue = textareaRef.current?.value ?? '';
         if (!currentValue.trim()) return;
         if (isChatLimitBlocked) {
             ensureTierError();
             return;
         }
-        clear();
         // ?q= auto-send: 4th arg enables SECBTY-2015 external-tool restriction (see helper.ts).
-        await handleSendMessage(currentValue, isWebSearchButtonToggled, undefined, true);
-    }, [textareaRef, clear, handleSendMessage, isWebSearchButtonToggled, isChatLimitBlocked, ensureTierError]);
+        submit(currentValue, isWebSearchButtonToggled, undefined, true);
+    }, [textareaRef, submit, isWebSearchButtonToggled, isChatLimitBlocked, ensureTierError]);
 
     useEditorQuery(initialQuery, textareaRef, setValue, isProcessingAttachment, handleInitialQueryReady, editorScope);
     useEditorQuery(prefillQuery, textareaRef, setValue, isProcessingAttachment);
@@ -637,6 +632,8 @@ const ComposerComponentInner = ({
                                         isDictating={isDictating}
                                         isGenerating={isGenerating ?? false}
                                         isWaitingToSend={isWaitingToSend}
+                                        onCancelQueuedSend={onCancelQueuedSend}
+                                        isProcessingAttachment={isProcessingAttachment}
                                         onAbort={onAbort}
                                         onSubmit={handleSubmit}
                                         spaceId={spaceId}

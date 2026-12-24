@@ -55,6 +55,23 @@ it('allows only one tab to execute a conversation and retains ownership through 
     secondTab.finish('conversation', second);
 });
 
+it('holds the same cross-tab lock while inspecting and resuming a reply', async () => {
+    const firstTab = new GenerationRegistry();
+    const secondTab = new GenerationRegistry();
+    const controller = await firstTab.startExclusive('conversation', { active: false });
+    try {
+        expect(firstTab.isGenerating('conversation')).toBe(false);
+        await expect(secondTab.startExclusive('conversation')).rejects.toThrow(OPERATION_IN_PROGRESS_MESSAGE);
+        expect(firstTab.activate('conversation', controller)).toBe(true);
+        expect(firstTab.isGenerating('conversation')).toBe(true);
+        await expect(secondTab.startExclusive('conversation')).rejects.toThrow(OPERATION_IN_PROGRESS_MESSAGE);
+    } finally {
+        firstTab.finish('conversation', controller);
+    }
+    expect(firstTab.isGenerating('conversation')).toBe(false);
+    await waitFor(() => expect(held.size).toBe(0));
+});
+
 it('keeps ownership during logout until uninterruptible client tools settle', async () => {
     const firstTab = new GenerationRegistry();
     const secondTab = new GenerationRegistry();
@@ -78,6 +95,23 @@ it('releases local registration if the browser rejects a lock request', async ()
     const controller = await registry.startExclusive('conversation');
     expect(controller.signal.aborted).toBe(false);
     registry.finish('conversation', controller);
+});
+
+it('cancels a queued lock request without publishing active generation', async () => {
+    const registry = new GenerationRegistry();
+    vi.spyOn(navigator.locks, 'request').mockImplementationOnce((_name, options) => {
+        const { promise, reject } = Promise.withResolvers<never>();
+        options.signal?.addEventListener('abort', () => reject(options.signal?.reason), { once: true });
+        return promise;
+    });
+    const waiting = new AbortController();
+    const acquisition = registry.startExclusive('conversation', { waitForLock: waiting.signal });
+    const rejection = expect(acquisition).rejects.toMatchObject({ name: 'AbortError' });
+    expect(registry.isGenerating('conversation')).toBe(false);
+    expect(registry.isBusy('conversation')).toBe(true);
+    waiting.abort();
+    await rejection;
+    expect(registry.isBusy('conversation')).toBe(false);
 });
 
 it('falls back to ordinary generation without enabling recovery when locks are unavailable', async () => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { c } from 'ttag';
 
@@ -109,7 +109,9 @@ export type HandleSendMessage = (
     isWebSearchButtonToggled: boolean,
     imageOptions?: ImageGenerationOptions,
     isFromQueryParam?: boolean,
-    artifactRevisionTargetId?: string
+    artifactRevisionTargetId?: string,
+    onAccepted?: () => void,
+    waitForLock?: AbortSignal
 ) => Promise<void>;
 export type HandleSendCreateScheduleToolResponse = (
     createScheduleToolResponse: CreateScheduleToolResponse,
@@ -198,13 +200,25 @@ export const useLumoActions = ({
 
     const spaceId = space?.id;
     const attachmentRestore = useRestoreConversationAttachments(messageChain, spaceId, contextFilters, messageMap);
-    const sendScope = JSON.stringify([
-        conversationId,
-        spaceId,
-        messageChain.at(-1)?.id,
-        provisionalAttachments.map(({ id }) => id),
-    ]);
-    const deferredSend = useRef<{ scope: string; params: ActionParams } | undefined>(undefined);
+    const draftScope = JSON.stringify([conversationId, spaceId, provisionalAttachments.map(({ id }) => id)]);
+    const sendScope = JSON.stringify([draftScope, messageChain.at(-1)?.id]);
+    const deferredSend = useRef<
+        | {
+              scope: string;
+              params: ActionParams;
+              onAccepted?: () => void;
+              waitForLock?: AbortSignal;
+              settle?: (result?: Promise<void>) => void;
+          }
+        | undefined
+    >(undefined);
+
+    const cancelDeferredSend = useCallback(() => {
+        const queued = deferredSend.current;
+        deferredSend.current = undefined;
+        queued?.settle?.();
+    }, []);
+    useEffect(() => cancelDeferredSend, [cancelDeferredSend]);
 
     /**
      * Fill shallow provisional attachments from the search index at send time.
@@ -276,7 +290,8 @@ export const useLumoActions = ({
         conversationId: ConversationId,
         spaceId: SpaceId,
         spaceDek: AesGcmCryptoKey | undefined,
-        signal: AbortSignal
+        signal: AbortSignal,
+        onUserMessageAdded?: () => void
     ) => {
         const {
             newMessageContent,
@@ -371,6 +386,7 @@ export const useLumoActions = ({
                     enableAnswerNow: ffAnswerNow,
                     modelTier,
                     navigateCallback,
+                    onUserMessageAdded,
                     enableSmoothing,
                     isGhostMode,
                     imageAspectRatio: imageOptions?.aspectRatio,
@@ -694,7 +710,40 @@ export const useLumoActions = ({
         return true;
     };
 
-    const handleMessageAction = async (actionParams: ActionParams, onAccepted?: () => void) => {
+    const deferSend = (actionParams: ActionParams, onAccepted?: () => void, waitForLock?: AbortSignal) => {
+        const scope = waitForLock ? draftScope : sendScope;
+        if (deferredSend.current?.scope === scope && !deferredSend.current.waitForLock?.aborted) return;
+        cancelDeferredSend();
+        if (waitForLock) {
+            return new Promise<void>((resolve) => {
+                const settle = (result?: Promise<void>) => {
+                    waitForLock.removeEventListener('abort', cancelDeferredSend);
+                    resolve(result);
+                };
+                deferredSend.current = { scope, params: actionParams, onAccepted, waitForLock, settle };
+                waitForLock.addEventListener('abort', cancelDeferredSend, { once: true });
+            });
+        }
+        deferredSend.current = { scope, params: actionParams, onAccepted };
+    };
+    const getCurrentSendState = useHandler(() => ({
+        draftScope,
+        handleSendAction,
+        deferSend,
+        attachmentRestore,
+        canSend: (params: ActionParams) => {
+            if (!validateActionParams(params) || isMessageLimitReached) return false;
+            if (isChatLimitBlocked) ensureTierError();
+            return !isChatLimitBlocked;
+        },
+    }));
+
+    const handleMessageAction = async (
+        actionParams: ActionParams,
+        onAccepted?: () => void,
+        waitForLock?: AbortSignal
+    ) => {
+        if (waitForLock?.aborted) return;
         const { actionType, originalMessage, retryStrategy = 'simple', customRetryInstructions } = actionParams;
         const isWebSearchButtonToggled = actionParams.isWebSearchButtonToggled;
 
@@ -714,10 +763,7 @@ export const useLumoActions = ({
         }
 
         if (actionType === 'send' && attachmentRestore.blocked) {
-            if (deferredSend.current?.scope !== sendScope) {
-                deferredSend.current = { scope: sendScope, params: actionParams };
-            }
-            return;
+            return deferSend(actionParams, onAccepted, waitForLock);
         }
 
         if (hasConversationErrors) {
@@ -729,7 +775,7 @@ export const useLumoActions = ({
             return;
         }
 
-        onAccepted?.();
+        if (actionType === 'edit') onAccepted?.();
         const { conversationId: finalConversationId, spaceId: finalSpaceId } = ensuredConversation;
 
         // Register the generation in the app-level registry, keyed by the final conversation id.
@@ -737,7 +783,9 @@ export const useLumoActions = ({
         // resolve to the right conversation, and so the generation outlives this component.
         let abortController: AbortController;
         try {
-            abortController = await generationRegistry.startExclusive(finalConversationId);
+            abortController = waitForLock
+                ? await generationRegistry.startExclusive(finalConversationId, { waitForLock })
+                : await generationRegistry.startExclusive(finalConversationId);
         } catch (error: any) {
             if (error?.message === OPERATION_IN_PROGRESS_MESSAGE || isAbortError(error)) {
                 return;
@@ -745,8 +793,6 @@ export const useLumoActions = ({
             throw error;
         }
         const { signal } = abortController;
-        clearFileAnalysisLimitNotice(finalConversationId);
-
         // Create error context with guaranteed conversationId
         const errorContext: ErrorContext = {
             actionType,
@@ -754,20 +800,38 @@ export const useLumoActions = ({
             actionParams,
         };
 
-        // Send telemetry for user prompt actions
-        sendNewMessageDataEvent(
-            actionType,
-            !conversationId, // isNewConversation when conversationId is undefined
-            isWebSearchButtonToggled,
-            provisionalAttachments.length > 0,
-            isGhostMode
-        );
-
         try {
+            let sendAction = handleSendAction;
+            if (waitForLock) {
+                const current = getCurrentSendState();
+                if (
+                    signal.aborted ||
+                    waitForLock.aborted ||
+                    current.draftScope !== draftScope ||
+                    !current.canSend(actionParams)
+                ) {
+                    return;
+                }
+                if (current.attachmentRestore.blocked) {
+                    const deferred = current.deferSend(actionParams, onAccepted, waitForLock);
+                    generationRegistry.finish(finalConversationId, abortController);
+                    return await deferred;
+                }
+                sendAction = current.handleSendAction;
+            }
+            clearFileAnalysisLimitNotice(finalConversationId);
+            // Send telemetry for user prompt actions
+            sendNewMessageDataEvent(
+                actionType,
+                !conversationId, // isNewConversation when conversationId is undefined
+                isWebSearchButtonToggled,
+                provisionalAttachments.length > 0,
+                isGhostMode
+            );
             const spaceDek = space && (await getSpaceDek(space));
 
             if (actionType === 'send') {
-                await handleSendAction(actionParams, finalConversationId, finalSpaceId, spaceDek, signal);
+                await sendAction(actionParams, finalConversationId, finalSpaceId, spaceDek, signal, onAccepted);
             }
             if (actionType === 'edit') {
                 await handleEditAction(
@@ -817,35 +881,46 @@ export const useLumoActions = ({
         }
     };
 
+    const getBusy = () => !!conversationId && generationRegistry.isBusy(conversationId);
+    const generationBusy = useSyncExternalStore(generationRegistry.subscribe, getBusy, getBusy);
     const resumeSend = useHandler(handleMessageAction);
     useEffect(() => {
         const queued = deferredSend.current;
         if (!queued) return;
-        if (queued.scope !== sendScope) {
+        const scope = queued.waitForLock ? draftScope : sendScope;
+        if (queued.scope !== scope || queued.waitForLock?.aborted) {
+            cancelDeferredSend();
+        } else if (!attachmentRestore.blocked && !(queued.waitForLock && generationBusy)) {
             deferredSend.current = undefined;
-        } else if (!attachmentRestore.blocked) {
-            deferredSend.current = undefined;
-            void resumeSend(queued.params);
+            const result = resumeSend(queued.params, queued.onAccepted, queued.waitForLock);
+            queued.settle?.(result);
         }
-    }, [attachmentRestore.blocked, resumeSend, sendScope]);
+    }, [attachmentRestore.blocked, cancelDeferredSend, draftScope, generationBusy, resumeSend, sendScope]);
 
     const handleSendMessage: HandleSendMessage = async (
         messageContent: string,
         isWebSearchButtonToggled: boolean,
         imageOptions?: ImageGenerationOptions,
         isFromQueryParam?: boolean,
-        artifactRevisionTargetId?: string
+        artifactRevisionTargetId?: string,
+        onAccepted?: () => void,
+        waitForLock?: AbortSignal
     ) => {
+        if (waitForLock?.aborted) return;
         sendMessageSendEvent();
 
-        return handleMessageAction({
-            actionType: 'send',
-            newMessageContent: messageContent,
-            isWebSearchButtonToggled,
-            imageOptions,
-            isFromQueryParam,
-            artifactRevisionTargetId,
-        });
+        return handleMessageAction(
+            {
+                actionType: 'send',
+                newMessageContent: messageContent,
+                isWebSearchButtonToggled,
+                imageOptions,
+                isFromQueryParam,
+                artifactRevisionTargetId,
+            },
+            onAccepted,
+            waitForLock
+        );
     };
 
     const handleSendCreateScheduleToolResponse: HandleSendCreateScheduleToolResponse = async (
@@ -984,7 +1059,7 @@ export const useLumoActions = ({
     };
 
     const handleAbort = () => {
-        deferredSend.current = undefined;
+        cancelDeferredSend();
         if (!conversationId) {
             return;
         }
