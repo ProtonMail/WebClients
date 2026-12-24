@@ -41,9 +41,6 @@ import { useLumoFlags } from './useLumoFlags';
 type RecoveryStore = ReturnType<typeof useLumoStore>;
 
 function finishAbandonedGeneration(store: RecoveryStore, id: string): void {
-    if (generationRegistry.isInProgress(id)) {
-        return;
-    }
     const state = store.getState();
     const spaceId = state.conversations[id]?.spaceId;
     if (!spaceId) {
@@ -249,12 +246,12 @@ async function observeCheckpoint(attempt: RecoveryAttempt): Promise<void> {
 
 async function recoverCheckpoint(attempt: RecoveryAttempt): Promise<void> {
     const { api, store, id, conversationId, userId, isActive, paused, saveCompletion, confirmToolRetry } = attempt;
-    if (generationRegistry.isInProgress(id)) {
+    if (generationRegistry.isBusy(id)) {
         return;
     }
     let controller: AbortController;
     try {
-        controller = await generationRegistry.startExclusive(id);
+        controller = await generationRegistry.startExclusive(id, { active: false });
     } catch (error) {
         if (error instanceof Error && error.message === OPERATION_IN_PROGRESS_MESSAGE) {
             if (id === conversationId) {
@@ -288,7 +285,7 @@ async function recoverCheckpoint(attempt: RecoveryAttempt): Promise<void> {
             await saveCompletion(record);
             return;
         }
-        if (id !== conversationId || paused.has(id)) {
+        if (id !== conversationId || paused.has(id) || !generationRegistry.activate(id, controller)) {
             return;
         }
         resuming = true;
@@ -338,7 +335,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             if (!active || document.visibilityState === 'hidden') {
                 return;
             }
-            if (conversationId && generationRegistry.isInProgress(conversationId)) {
+            if (conversationId && generationRegistry.isBusy(conversationId)) {
                 return;
             }
             if (checking.current) {
@@ -349,7 +346,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
                 const storage = generationRecoveryStore();
                 if (!online && conversationId) {
                     const record = await storage.get<RecoveryRecord>(conversationId);
-                    if (!active || generationRegistry.isInProgress(conversationId)) {
+                    if (!active || generationRegistry.isBusy(conversationId)) {
                         return;
                     }
                     checkedOffline = true;
@@ -359,7 +356,9 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
                     return;
                 }
                 for (const id of await storage.expiredIds()) {
-                    finishAbandonedGeneration(store, id);
+                    if (!generationRegistry.isBusy(id)) {
+                        finishAbandonedGeneration(store, id);
+                    }
                 }
                 for (const id of await storage.ids()) {
                     try {
@@ -432,11 +431,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
         let active = true;
         let reconciling = false;
         const reconcile = async () => {
-            if (
-                reconciling ||
-                document.visibilityState === 'hidden' ||
-                generationRegistry.isInProgress(conversationId)
-            ) {
+            if (reconciling || document.visibilityState === 'hidden' || generationRegistry.isBusy(conversationId)) {
                 return;
             }
             reconciling = true;
@@ -448,11 +443,11 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
                 if (!canReconcile(await storage.get<RecoveryRecord>(conversationId)) || !active) {
                     return;
                 }
-                await generationRegistry.withIdleLock(conversationId, async () => {
+                await generationRegistry.withIdleLock(conversationId, async (signal) => {
+                    const canRestore = () => active && !signal.aborted;
                     const record = await storage.get<RecoveryRecord>(conversationId);
                     if (
-                        !active ||
-                        generationRegistry.isInProgress(conversationId) ||
+                        !canRestore() ||
                         store.getState().conversations[conversationId]?.status !== ConversationStatus.GENERATING ||
                         !canReconcile(record)
                     ) {
@@ -460,7 +455,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
                     }
                     if (!record) {
                         finishAbandonedGeneration(store, conversationId);
-                    } else if ((await restoreCheckpoint(store, record, () => active)) && active) {
+                    } else if ((await restoreCheckpoint(store, record, canRestore)) && canRestore()) {
                         await saveRecoveredCompletion(api, store, record);
                     }
                 });

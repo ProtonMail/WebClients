@@ -1,5 +1,76 @@
+import { configureStore } from '@reduxjs/toolkit';
+
+import conversations from '../../redux/slices/core/conversations';
+import messages from '../../redux/slices/core/messages';
+import type { LumoDispatch } from '../../redux/store';
+import { SearchService } from '../../services/search/searchService';
 import type { Attachment } from '../../types';
-import { buildQueryParamExternalToolsConfig, mergeConversationAttachmentsForTurns } from './helper';
+import { Role } from '../../types';
+import { buildQueryParamExternalToolsConfig, mergeConversationAttachmentsForTurns, sendMessage } from './helper';
+
+describe('sendMessage draft acceptance', () => {
+    const makeStore = (userId?: string) =>
+        configureStore({ reducer: { conversations, messages, user: () => ({ value: { ID: userId } }) } });
+    function send(onUserMessageAdded: () => void, navigateCallback: () => void, signal = new AbortController().signal) {
+        return sendMessage({
+            applicationContext: { api: vi.fn(), signal },
+            newMessageData: { content: 'My draft', attachments: [] },
+            conversationContext: {
+                spaceId: 'space',
+                conversationId: 'chat',
+                allConversationAttachments: [],
+                messageChain: [],
+                contextFilters: [],
+            },
+            uiContext: { enableExternalTools: false, enableImageTools: false, onUserMessageAdded, navigateCallback },
+            settingsContext: {},
+        });
+    }
+
+    it('keeps the draft when preparing the search index fails before insertion', async () => {
+        const store = makeStore('user');
+        const onAdded = vi.fn();
+        const navigate = vi.fn();
+        const index = vi.spyOn(SearchService, 'get').mockImplementationOnce(() => {
+            throw new Error('Index unavailable');
+        });
+        try {
+            await expect(send(onAdded, navigate)(store.dispatch as LumoDispatch)).rejects.toThrow('Index unavailable');
+            expect(store.getState().messages).toEqual({});
+            expect(onAdded).not.toHaveBeenCalled();
+            expect(navigate).not.toHaveBeenCalled();
+        } finally {
+            index.mockRestore();
+        }
+    });
+
+    it('keeps the draft if the generation has been stopped before insertion', async () => {
+        const store = makeStore();
+        const onAdded = vi.fn();
+        const navigate = vi.fn();
+        await expect(
+            send(onAdded, navigate, AbortSignal.abort())(store.dispatch as LumoDispatch)
+        ).rejects.toMatchObject({
+            name: 'AbortError',
+        });
+        expect(store.getState().messages).toEqual({});
+        expect(onAdded).not.toHaveBeenCalled();
+        expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it('accepts the draft after inserting the user message and before navigating', async () => {
+        const store = makeStore();
+        const onAdded = vi.fn(() => {
+            expect(Object.values(store.getState().messages)).toMatchObject([{ role: Role.User, content: 'My draft' }]);
+        });
+        const navigate = vi.fn(() => {
+            expect(onAdded).toHaveBeenCalledOnce();
+            throw new Error('Navigation failed');
+        });
+        await expect(send(onAdded, navigate)(store.dispatch as LumoDispatch)).rejects.toThrow('Navigation failed');
+        expect(navigate).toHaveBeenCalledOnce();
+    });
+});
 
 describe('buildQueryParamExternalToolsConfig', () => {
     it('replaces external tools with the safe allowlist on a ?q= first inference when external tools are enabled', () => {

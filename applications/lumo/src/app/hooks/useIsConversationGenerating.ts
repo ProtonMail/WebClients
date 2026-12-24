@@ -5,6 +5,6 @@ import type { ConversationId } from '../types';
 
 /** Whether a reply is being generated for this conversation, including when it is not the open one. */
 export function useIsConversationGenerating(conversationId: ConversationId | undefined): boolean {
-    const read = () => !!conversationId && generationRegistry.isInProgress(conversationId);
+    const read = () => !!conversationId && generationRegistry.isGenerating(conversationId);
     return useSyncExternalStore(generationRegistry.subscribe, read, () => false);
 }

@@ -30,7 +30,9 @@ export interface ComposerEditorAreaProps {
     isDictating?: boolean;
     isGenerating: boolean;
     isWaitingToSend: boolean;
+    isProcessingAttachment: boolean;
     onAbort?: () => void;
+    onCancelQueuedSend?: () => boolean;
     onSubmit: () => void;
     spaceId?: SpaceId;
     messageChain?: Message[];
@@ -49,7 +51,9 @@ export const ComposerEditorArea = ({
     isDictating = false,
     isGenerating,
     isWaitingToSend,
+    isProcessingAttachment,
     onAbort,
+    onCancelQueuedSend,
     onSubmit,
     spaceId,
     messageChain = [],
@@ -67,9 +71,17 @@ export const ComposerEditorArea = ({
         handleKeyDown,
         handlePaste,
         updateCursorPosition,
+        focus,
         onFocus,
         onBlur,
     } = composerInput;
+    const restoreDraftFocus = useRef(false);
+    useEffect(() => {
+        if (!isWaitingToSend && restoreDraftFocus.current) {
+            restoreDraftFocus.current = false;
+            focus('end');
+        }
+    }, [focus, isWaitingToSend]);
 
     const driveSDK: DriveSDKFunctions | undefined = useMemo(() => {
         if (browseFolderChildren && downloadFile) {
@@ -209,10 +221,17 @@ export const ComposerEditorArea = ({
     useMobilePromptHandler(setValue, textareaRef);
 
     const showSpinner = isWaitingToSend && !isGenerating;
+    // translator: Status shown when a chat message is queued and will be sent automatically.
+    const queuedSendTitle = c('collider_2025: Info').t`Waiting to send`;
+    // translator: Button to cancel a queued chat message and keep the draft.
+    const cancelSendTitle = c('collider_2025: Action').t`Cancel send`;
+    const waitingTitle = isProcessingAttachment
+        ? c('collider_2025: Info').t`Please wait for files to finish processing`
+        : queuedSendTitle;
     const sendTitle = isGenerating
         ? c('collider_2025: Action').t`Stop generating`
         : showSpinner
-          ? c('collider_2025: Info').t`Please wait for files to finish processing`
+          ? waitingTitle
           : c('collider_2025: Action').t`Send message`;
 
     return (
@@ -260,6 +279,19 @@ export const ComposerEditorArea = ({
 
             {canShowSendButton && (
                 <div className="composer-submit-button flex flex-row shrink-0 items-end self-end gap-1 h-full">
+                    {onCancelQueuedSend && (
+                        <Button
+                            size="small"
+                            shape="ghost"
+                            color="weak"
+                            className="shrink-0"
+                            onClick={() => {
+                                restoreDraftFocus.current = onCancelQueuedSend();
+                            }}
+                        >
+                            {cancelSendTitle}
+                        </Button>
+                    )}
                     <Tooltip title={sendTitle}>
                         <span className="flex shrink-0">
                             <Button

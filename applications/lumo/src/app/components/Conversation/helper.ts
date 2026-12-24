@@ -444,6 +444,7 @@ export type UiContext = {
     generateTitle?: boolean;
     enableSmoothing?: boolean; // todo remove optional
     enableGenerationRecovery?: boolean;
+    onUserMessageAdded?: () => void;
     navigateCallback?: (conversationId: ConversationId) => void; // todo remove optional
     isGhostMode?: boolean; // todo remove optional
     imageAspectRatio?: ImageAspectRatio;
@@ -984,7 +985,9 @@ export function executeConversationTurn({
         }
 
         // Save the user message to Redux and request push to persistence HTTP API
+        throwIfAborted(a.signal);
         dispatch(addMessage(userMessage));
+        ui.onUserMessageAdded?.();
         dispatch(
             finishMessage({
                 messageId: userMessage.id,

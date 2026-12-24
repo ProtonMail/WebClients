@@ -21,6 +21,7 @@ import {
 } from '../services/generation/recovery';
 import * as recoveryAttachments from '../services/generation/recoveryAttachments';
 import { ConversationStatus, Role, SpaceType } from '../types';
+import { useGenerationInProgress } from './useGenerationInProgress';
 import { useGenerationRecovery } from './useGenerationRecovery';
 import { useLumoFlags } from './useLumoFlags';
 
@@ -271,6 +272,53 @@ describe('returning to a running generation', () => {
         });
 
         afterEach(() => vi.useRealTimers());
+
+        it('keeps the composer idle while repeatedly checking a retained completed checkpoint under the lock', async () => {
+            record.checkpoint.phase = 'completed';
+            const reads = [Promise.withResolvers<typeof record>(), Promise.withResolvers<typeof record>()];
+            const get = vi.fn().mockReturnValueOnce(reads[0].promise).mockReturnValueOnce(reads[1].promise);
+            vi.mocked(generationRecoveryStore).mockReturnValue({
+                get,
+                ids,
+                expiredIds: async () => [],
+            } as unknown as ReturnType<typeof generationRecoveryStore>);
+            vi.spyOn(recoveryAttachments, 'restoreRecoveryAttachment').mockResolvedValue(attachment);
+            const request = vi.fn((name: string, _options: LockOptions, callback: LockGrantedCallback<unknown>) =>
+                callback({ name, mode: 'exclusive' })
+            );
+            vi.stubGlobal('navigator', { onLine: true, locks: { request } });
+
+            try {
+                const { result } = renderHook(() => {
+                    useGenerationRecovery('chat', true);
+                    return useGenerationInProgress('chat');
+                });
+                for (const [index, read] of reads.entries()) {
+                    await act(async () => vi.advanceTimersByTimeAsync(index === 0 ? 0 : 5_000));
+                    expect(get).toHaveBeenCalledTimes(index + 1);
+                    expect(request).toHaveBeenNthCalledWith(
+                        index + 1,
+                        'lumo-generation:chat',
+                        { ifAvailable: true },
+                        expect.any(Function)
+                    );
+                    expect(result.current).toBe(false);
+                    await act(async () => read.resolve(record));
+                    expect(result.current).toBe(false);
+                }
+                expect(dispatch).toHaveBeenCalledWith(
+                    updateConversationStatus({ id: 'chat', status: ConversationStatus.COMPLETED })
+                );
+                expect(sendMessageWithRedux).not.toHaveBeenCalled();
+            } finally {
+                await act(async () => {
+                    for (const read of reads) {
+                        read.resolve(record);
+                    }
+                });
+                vi.unstubAllGlobals();
+            }
+        });
 
         it('skips file restoration while a tool retry is paused and still recovers a completed reply', async () => {
             const restoreFile = vi

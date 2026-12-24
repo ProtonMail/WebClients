@@ -142,7 +142,16 @@ const ProjectDetailViewInner = () => {
     }, [driveBrowserModal]);
 
     const handleSendInProject = useCallback<HandleSendMessage>(
-        async (content, webSearchEnabled, imageOptions) => {
+        async (
+            content,
+            webSearchEnabled,
+            imageOptions,
+            _isFromQueryParam,
+            _artifactRevisionTargetId,
+            onAccepted,
+            waitForLock
+        ) => {
+            if (waitForLock?.aborted) return;
             if (!content.trim() && provisionalAttachments.length === 0) {
                 return;
             }
@@ -150,12 +159,18 @@ const ProjectDetailViewInner = () => {
             if (!conversationId) {
                 return;
             }
-            const controller = await generationRegistry.startExclusive(conversationId);
+            const projectLocation = history.location;
+            let controller: AbortController;
+            try {
+                controller = waitForLock
+                    ? await generationRegistry.startExclusive(conversationId, { waitForLock })
+                    : await generationRegistry.startExclusive(conversationId);
+            } catch (error) {
+                if (waitForLock?.aborted) return;
+                throw error;
+            }
 
             try {
-                // Navigate to the conversation first
-                history.push(`/c/${conversationId}`);
-
                 // Send the message using the helper function
                 // sendMessage returns a thunk, so we need to dispatch it
                 console.log('Sending message...');
@@ -186,9 +201,11 @@ const ProjectDetailViewInner = () => {
                             contextFilters: [],
                         },
                         uiContext: {
+                            onUserMessageAdded: onAccepted,
                             navigateCallback: (newConvId: string) => {
-                                console.log('Navigate callback:', newConvId);
-                                history.push(`/c/${newConvId}`);
+                                if (history.location === projectLocation) {
+                                    history.push(`/c/${newConvId}`);
+                                }
                             },
                             enableExternalTools: webSearchEnabled && ffExternalTools,
                             enableImageTools: ffImageTools,

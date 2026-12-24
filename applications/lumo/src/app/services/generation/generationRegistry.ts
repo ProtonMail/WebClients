@@ -19,7 +19,7 @@ const getLockName = (conversationId: ConversationId) => `lumo-generation:${conve
  * generate concurrently.
  */
 export class GenerationRegistry {
-    private controllers = new Map<ConversationId, AbortController>();
+    private entries = new Map<ConversationId, { controller: AbortController; active: boolean }>();
     private listeners = new Set<() => void>();
     private ownership = new Map<ConversationId, { controller: AbortController; release: () => void }>();
 
@@ -27,21 +27,36 @@ export class GenerationRegistry {
         return navigator.locks !== undefined;
     }
 
-    async startExclusive(conversationId: ConversationId): Promise<AbortController> {
-        const controller = this.start(conversationId);
-        if (navigator.locks === undefined) {
+    async startExclusive(
+        conversationId: ConversationId,
+        { active = true, waitForLock }: { active?: boolean; waitForLock?: AbortSignal } = {}
+    ): Promise<AbortController> {
+        waitForLock?.throwIfAborted();
+        const locks = navigator.locks;
+        const controller = this.start(conversationId, { active: active && (!locks || !waitForLock) });
+        if (!locks) {
             return controller;
         }
         const acquired = Promise.withResolvers<void>();
         const released = Promise.withResolvers<void>();
+        const forgetOwnership = () => {
+            if (this.ownership.get(conversationId)?.controller === controller) {
+                this.ownership.delete(conversationId);
+                this.notifyListeners();
+            }
+        };
+        const abortWait = () => controller.abort(waitForLock?.reason);
+        waitForLock?.addEventListener('abort', abortWait, { once: true });
+        if (waitForLock?.aborted) abortWait();
         try {
-            void navigator.locks
-                .request(getLockName(conversationId), { ifAvailable: true }, async (lock) => {
+            const options = waitForLock ? { signal: controller.signal } : { ifAvailable: true };
+            void locks
+                .request(getLockName(conversationId), options, async (lock) => {
                     if (lock === null) {
                         acquired.reject(new Error(OPERATION_IN_PROGRESS_MESSAGE));
                         return;
                     }
-                    if (controller.signal.aborted || this.controllers.get(conversationId) !== controller) {
+                    if (controller.signal.aborted || this.entries.get(conversationId)?.controller !== controller) {
                         acquired.reject(new DOMException('Generation stopped', 'AbortError'));
                         return;
                     }
@@ -49,29 +64,45 @@ export class GenerationRegistry {
                     acquired.resolve();
                     await released.promise;
                 })
-                .catch(acquired.reject);
+                .then(forgetOwnership, (error) => {
+                    forgetOwnership();
+                    acquired.reject(error);
+                });
             await acquired.promise;
+            if (waitForLock) {
+                controller.signal.throwIfAborted();
+                if (active && !this.activate(conversationId, controller)) {
+                    throw new DOMException('Generation stopped', 'AbortError');
+                }
+            }
             return controller;
         } catch (error) {
             this.finish(conversationId, controller);
             throw error;
+        } finally {
+            waitForLock?.removeEventListener('abort', abortWait);
         }
     }
 
-    /** Inspect idle state without registering a generation or taking over another tab's work. */
-    async withIdleLock(conversationId: ConversationId, inspect: () => Promise<void>): Promise<void> {
-        if (this.isInProgress(conversationId)) {
+    /** Inspect idle state without publishing active generation or taking over another tab's work. */
+    async withIdleLock(conversationId: ConversationId, inspect: (signal: AbortSignal) => Promise<void>): Promise<void> {
+        if (this.isBusy(conversationId)) {
             return;
         }
-        if (!navigator.locks) {
-            await inspect();
-            return;
-        }
-        await navigator.locks.request(getLockName(conversationId), { ifAvailable: true }, async (lock) => {
-            if (lock && !this.isInProgress(conversationId)) {
-                await inspect();
+        let controller: AbortController;
+        try {
+            controller = await this.startExclusive(conversationId, { active: false });
+        } catch (error) {
+            if (error instanceof Error && error.message === OPERATION_IN_PROGRESS_MESSAGE) {
+                return;
             }
-        });
+            throw error;
+        }
+        try {
+            await inspect(controller.signal);
+        } finally {
+            this.finish(conversationId, controller);
+        }
     }
 
     subscribe = (listener: () => void): (() => void) => {
@@ -89,14 +120,24 @@ export class GenerationRegistry {
      * Register and return a fresh AbortController for the given conversation.
      * Throws if a generation is already in progress for that conversation.
      */
-    start(conversationId: ConversationId): AbortController {
-        if (this.controllers.has(conversationId) || this.ownership.has(conversationId)) {
+    start(conversationId: ConversationId, { active = true } = {}): AbortController {
+        if (this.isBusy(conversationId)) {
             throw new Error(OPERATION_IN_PROGRESS_MESSAGE);
         }
         const controller = new AbortController();
-        this.controllers.set(conversationId, controller);
+        this.entries.set(conversationId, { controller, active });
         this.notifyListeners();
         return controller;
+    }
+
+    activate(conversationId: ConversationId, controller: AbortController): boolean {
+        const entry = this.entries.get(conversationId);
+        if (!entry || entry.controller !== controller || controller.signal.aborted) {
+            return false;
+        }
+        entry.active = true;
+        this.notifyListeners();
+        return true;
     }
 
     /** Remove the controller for a conversation once its generation settles. */
@@ -104,17 +145,17 @@ export class GenerationRegistry {
         const ownership = this.ownership.get(conversationId);
         if (controller === undefined || ownership?.controller === controller) {
             ownership?.release();
-            this.ownership.delete(conversationId);
         }
-        if (controller === undefined || this.controllers.get(conversationId) === controller) {
-            this.controllers.delete(conversationId);
+        const entry = this.entries.get(conversationId);
+        if (entry && (controller === undefined || entry.controller === controller)) {
+            this.entries.delete(conversationId);
+            this.notifyListeners();
         }
-        this.notifyListeners();
     }
 
     /** Keep aborted generations registered until finishing, so recovery cannot restart them. */
     abort(conversationId: ConversationId): void {
-        const controller = this.controllers.get(conversationId);
+        const controller = this.entries.get(conversationId)?.controller;
         if (controller) {
             controller.abort(USER_STOP_ABORT_REASON);
         }
@@ -122,15 +163,23 @@ export class GenerationRegistry {
 
     /** Abort every in-flight generation (e.g. on logout / app teardown). */
     abortAll(): void {
-        for (const controller of this.controllers.values()) {
+        for (const { controller } of this.entries.values()) {
             controller.abort();
         }
-        this.controllers.clear();
+        this.entries.clear();
         this.notifyListeners();
     }
 
+    isGenerating(conversationId: ConversationId): boolean {
+        return this.entries.get(conversationId)?.active === true;
+    }
+
     isInProgress(conversationId: ConversationId): boolean {
-        return this.controllers.has(conversationId);
+        return this.entries.has(conversationId);
+    }
+
+    isBusy(conversationId: ConversationId): boolean {
+        return this.isInProgress(conversationId) || this.ownership.has(conversationId);
     }
 }
 
