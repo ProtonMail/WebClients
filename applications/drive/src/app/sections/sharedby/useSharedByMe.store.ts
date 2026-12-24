@@ -6,6 +6,7 @@ import { SortField, sortItems } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import shallowEqual from '@proton/utils/shallowEqual';
 
+import { endLoadingState, startLoadingState } from '../../utils/loadingState';
 import { defaultSharedByMeSortConfig, getSharedByMeSortValue } from './sharedByMe.sorting';
 import type { SharedByMeItem } from './sharedByMe.types';
 import { subscribeToSharedByMeEvents } from './subscribeToSharedByMeEvents';
@@ -22,27 +23,35 @@ interface SharedByMeStore {
     direction: SORT_DIRECTION;
     sortConfig: SortConfig;
 
+    // Loads shown with a loading state, in progress. A background reload is not counted.
+    pendingLoads: number;
     isLoading: boolean;
     hasEverLoaded: boolean;
+    // The load in progress: a new load aborts it.
+    loadAbortController: AbortController | null;
 
     eventSubscription: (() => void) | null;
     activeContexts: Set<string>;
 
-    setLoading: (loading: boolean) => void;
-    setHasEverLoaded: () => void;
-    checkAndSetHasEverLoaded: () => void;
+    startLoading: () => void;
+    endLoading: () => void;
+    // Aborts the load in progress and returns the controller of a new one.
+    startLoad: () => AbortController;
 
     setSharedByMeItem: (item: SharedByMeItem) => void;
     applyChanges: (changes: SharedByMeChange[]) => void;
-    removeSharedByMeItem: (uid: string) => void;
+    removeSharedByMeItems: (uids: readonly string[]) => void;
     clearAll: () => void;
-    cleanupStaleItems: (loadedUids: Set<string>) => void;
 
     getSharedByMeItem: (uid: string) => SharedByMeItem | undefined;
 
     setSorting: (params: { sortField: SortField; direction: SORT_DIRECTION; sortConfig: SortConfig }) => void;
 
-    subscribeToEvents: (context: string) => Promise<void>;
+    // reload: reloads the items in the background after missed events.
+    subscribeToEvents: (
+        context: string,
+        options?: { reload?: (signal: AbortSignal) => Promise<void> }
+    ) => Promise<void>;
     unsubscribeToEvents: (context: string) => Promise<void>;
 }
 
@@ -76,8 +85,10 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
 
         ...initialSorting,
 
+        pendingLoads: 0,
         isLoading: false,
         hasEverLoaded: false,
+        loadAbortController: null,
 
         eventSubscription: null,
         eventPhotosSubscription: null,
@@ -106,48 +117,26 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
             });
         },
 
-        removeSharedByMeItem: (uid: string) => {
+        removeSharedByMeItems: (uids: readonly string[]) => {
             set((state) => {
-                const newSharedByMeItems = new Map(state.sharedByMeItems);
-                newSharedByMeItems.delete(uid);
-                const newSortedItemUids = new Set<string>();
-                for (const id of state.sortedItemUids) {
-                    if (id !== uid) {
-                        newSortedItemUids.add(id);
-                    }
+                const removed = new Set(uids.filter((uid) => state.sharedByMeItems.has(uid)));
+                if (removed.size === 0) {
+                    return state;
                 }
-                return {
-                    sharedByMeItems: newSharedByMeItems,
-                    sortedItemUids: newSortedItemUids,
-                };
+                const sharedByMeItems = new Map(state.sharedByMeItems);
+                removed.forEach((uid) => sharedByMeItems.delete(uid));
+                const sortedItemUids = new Set([...state.sortedItemUids].filter((uid) => !removed.has(uid)));
+                return { sharedByMeItems, sortedItemUids };
             });
         },
 
         clearAll: () => {
+            get().loadAbortController?.abort();
             set({
+                loadAbortController: null,
                 sharedByMeItems: new Map(),
                 sortedItemUids: new Set(),
                 ...initialSorting,
-            });
-        },
-
-        cleanupStaleItems: (loadedUids: Set<string>) => {
-            set((state) => {
-                const newSharedByMeItems = new Map(state.sharedByMeItems);
-                const newSortedItemUids = new Set<string>(state.sortedItemUids);
-
-                for (const [uid, item] of state.sharedByMeItems) {
-                    const shouldCleanup = !loadedUids.has(item.nodeUid);
-                    if (shouldCleanup) {
-                        newSharedByMeItems.delete(uid);
-                        newSortedItemUids.delete(uid);
-                    }
-                }
-
-                return {
-                    sharedByMeItems: newSharedByMeItems,
-                    sortedItemUids: newSortedItemUids,
-                };
             });
         },
 
@@ -165,20 +154,18 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
             set({ sortField, direction, sortConfig, sortedItemUids: new Set(sortedUids) });
         },
 
-        setLoading: (loading: boolean) => {
-            set({ isLoading: loading });
-            get().checkAndSetHasEverLoaded();
+        startLoading: () => set(startLoadingState),
+
+        endLoading: () => set(endLoadingState),
+
+        startLoad: () => {
+            get().loadAbortController?.abort();
+            const loadAbortController = new AbortController();
+            set({ loadAbortController });
+            return loadAbortController;
         },
 
-        setHasEverLoaded: () => set({ hasEverLoaded: true }),
-        checkAndSetHasEverLoaded: () => {
-            const state = get();
-            if (!state.isLoading && !state.hasEverLoaded) {
-                state.setHasEverLoaded();
-            }
-        },
-
-        subscribeToEvents: async (context: string) => {
+        subscribeToEvents: async (context: string, options) => {
             const { activeContexts, eventSubscription } = get();
 
             const newActiveContexts = new Set(activeContexts);
@@ -186,7 +173,7 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
             set({ activeContexts: newActiveContexts });
 
             if (!eventSubscription) {
-                set({ eventSubscription: subscribeToSharedByMeEvents(get) });
+                set({ eventSubscription: subscribeToSharedByMeEvents(get, options) });
             }
 
             await getBusDriver().subscribePhotosEventsMyUpdates(context);

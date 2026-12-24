@@ -2,7 +2,7 @@ import { type BusDriverClient, BusDriverEventName, getBusDriver } from '@proton/
 import { createMockNodeEntity } from '@proton/drive/modules/testing';
 
 import { subscribeToFolderEvents } from './subscribeToFolderEvents';
-import { useFolderStore } from './useFolder.store';
+import { type FolderViewData, useFolderStore } from './useFolder.store';
 
 const { getNode, getNodeHierarchy } = vi.hoisted(() => ({ getNode: vi.fn(), getNodeHierarchy: vi.fn() }));
 vi.mock('@proton/drive/sdk', async () => ({
@@ -46,7 +46,7 @@ describe('subscribeToFolderEvents', () => {
         vi.spyOn(getBusDriver(), 'unsubscribeSdkEventsScope').mockImplementation(async () => {});
         useFolderStore.getState().reset();
         openFolder(FOLDER_UID);
-        unsubscribe = subscribeToFolderEvents('scope');
+        unsubscribe = subscribeToFolderEvents('scope', { onRefreshTree: vi.fn(async () => {}) });
     });
 
     afterEach(() => {
@@ -112,5 +112,59 @@ describe('subscribeToFolderEvents', () => {
         vi.runAllTimers();
 
         expect(itemUids()).toEqual([]);
+    });
+});
+
+const folder: FolderViewData = {
+    uid: 'folder-uid',
+    name: 'Folder',
+    parentUid: 'parent-uid',
+    isRoot: false,
+    shareId: 'share-id',
+};
+
+const emitRefreshTree = (treeEventScopeId: string) =>
+    getBusDriver().emit({ type: BusDriverEventName.REFRESH_TREE, treeEventScopeId }, client);
+
+describe('subscribeToFolderEvents missed events', () => {
+    const onRefreshTree = vi.fn<(...args: [FolderViewData, AbortSignal]) => Promise<void>>(async () => {});
+    let unsubscribe: () => void;
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.spyOn(getBusDriver(), 'subscribeSdkEventsScope').mockReturnValue();
+        vi.spyOn(getBusDriver(), 'unsubscribeSdkEventsScope').mockResolvedValue();
+        useFolderStore.getState().setFolder(folder, 'scope');
+        unsubscribe = subscribeToFolderEvents('scope', { onRefreshTree });
+    });
+
+    afterEach(() => {
+        unsubscribe();
+    });
+
+    it('reloads the folder when events of its scope were missed', async () => {
+        await emitRefreshTree('scope');
+
+        expect(onRefreshTree).toHaveBeenCalledWith(folder, expect.any(AbortSignal));
+    });
+
+    it('ignores missed events of other scopes', async () => {
+        await emitRefreshTree('other-scope');
+
+        expect(onRefreshTree).not.toHaveBeenCalled();
+    });
+
+    it('aborts the previous reload when a new one starts, and on unsubscribe', async () => {
+        // Reloads still running.
+        onRefreshTree.mockReturnValue(new Promise(() => {}));
+        await emitRefreshTree('scope');
+        await emitRefreshTree('scope');
+
+        const [firstSignal, secondSignal] = onRefreshTree.mock.calls.map(([, signal]) => signal);
+        expect(firstSignal.aborted).toBe(true);
+        expect(secondSignal.aborted).toBe(false);
+
+        unsubscribe();
+        expect(secondSignal.aborted).toBe(true);
     });
 });

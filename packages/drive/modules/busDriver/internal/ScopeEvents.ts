@@ -105,6 +105,10 @@ export class ScopeEvents {
     // Scopes added to the scheduler, which polls them.
     private polled = new Set<string>();
 
+    // Scopes put in the foreground right after being added, while the
+    // scheduler calls back synchronously.
+    private addedToForeground = new Set<string>();
+
     // Scopes the user lost access to: not polled again until every context
     // left them.
     private accessLost = new Set<string>();
@@ -277,9 +281,12 @@ export class ScopeEvents {
             // Polls right away.
             scheduler.addScope(treeEventScopeId);
             if (treeEventScopeId !== ownTreeEventScopeId) {
-                // Other scopes start in the background (every 10 min). It
-                // polls again, which runs once after the first poll.
+                // Other scopes start in the background (every 10 min). In the
+                // foreground, the SDK polls again right away: that poll is
+                // skipped, addScope's has just started.
+                this.addedToForeground.add(treeEventScopeId);
                 scheduler.setForeground(treeEventScopeId);
+                this.addedToForeground.delete(treeEventScopeId);
             }
         }
     }
@@ -288,6 +295,10 @@ export class ScopeEvents {
     private onScheduled(treeEventScopeId: string): Promise<void> {
         if (this.stopped || !this.polled.has(treeEventScopeId)) {
             return Promise.resolve();
+        }
+        if (this.addedToForeground.has(treeEventScopeId)) {
+            // The SDK plans the next poll once this one ends.
+            return this.polls.get(treeEventScopeId)?.running ?? Promise.resolve();
         }
         return this.poll(treeEventScopeId);
     }

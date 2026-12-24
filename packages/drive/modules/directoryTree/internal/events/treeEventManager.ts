@@ -2,7 +2,13 @@ import { getNodeEntity } from '../../../../legacy/sdkUtils/getNodeEntity';
 import { BusDriverEventName, getBusDriver } from '../../../../modules/busDriver';
 import { NodeType, getDrive } from '../../../../sdk';
 import { getDeviceName, getNodeName } from '../../../nodes';
-import { DEVICES_ROOT_ID, SHARED_WITH_ME_ROOT_ID, getNodeUidFromTreeItemId, makeTreeItemId } from '../helpers';
+import {
+    DEVICES_ROOT_ID,
+    SHARED_WITH_ME_ROOT_ID,
+    getDeviceTreeEventScopeId,
+    getNodeUidFromTreeItemId,
+    makeTreeItemId,
+} from '../helpers';
 import { DirectoryTreeRootType } from '../types';
 import type { DirectoryTreeStore, TreeStoreItem } from '../types';
 import { iterateSharedWithMeNodes } from './iterateSharedWithMeNodes';
@@ -111,9 +117,11 @@ export class TreeEventManager {
             if (device.rootFolderUid !== rootUid) {
                 continue;
             }
+            const treeEventScopeId = await getDeviceTreeEventScopeId(drive, rootUid);
             addItem({
                 nodeUid: rootUid,
                 treeItemId: makeTreeItemId(DEVICES_ROOT_ID, rootUid),
+                treeEventScopeId,
                 parentUid: DEVICES_ROOT_ID,
                 name: getDeviceName(device),
                 type: DirectoryTreeRootType.Device,
@@ -171,6 +179,7 @@ export class TreeEventManager {
                                     nodeUid: node.uid,
                                     treeItemId: makeTreeItemId(node.parentUid ?? null, node.uid),
                                     parentUid: node.parentUid ?? null,
+                                    treeEventScopeId: node.treeEventScopeId,
                                     name: node.name,
                                     type: NodeType.Folder,
                                     expandable: true,
@@ -216,6 +225,7 @@ export class TreeEventManager {
                                 nodeUid: node.uid,
                                 treeItemId: makeTreeItemId(node.parentUid || null, node.uid),
                                 parentUid: node.parentUid || null,
+                                treeEventScopeId: node.treeEventScopeId,
                                 name: node.name,
                                 type: NodeType.Folder,
                                 expandable: true,

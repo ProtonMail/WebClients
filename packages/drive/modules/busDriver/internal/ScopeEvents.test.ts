@@ -229,6 +229,27 @@ describe('ScopeEvents', () => {
             expect(scheduler.removeScope).toHaveBeenCalledWith(SHARED);
         });
 
+        it('polls a shared scope once when it is subscribed, also again later', async () => {
+            const { events, scheduler, tick, cursorsUsed } = setup();
+            // Like the SDK: adding a scope and putting it in the foreground both poll right away.
+            const pollNow = (treeEventScopeId: string) => {
+                tick(treeEventScopeId).catch(() => {});
+            };
+            scheduler.addScope.mockImplementation(pollNow);
+            scheduler.setForeground.mockImplementation(pollNow);
+
+            events.subscribe('folders', SHARED);
+            await flush();
+            expect(cursorsUsed(SHARED)).toHaveLength(1);
+
+            // The guest leaves the shared folder and opens it again.
+            events.unsubscribe('folders', SHARED);
+            await flush();
+            events.subscribe('folders', SHARED);
+            await flush();
+            expect(cursorsUsed(SHARED)).toHaveLength(2);
+        });
+
         it('treats the own scope given by its ID as the own scope', async () => {
             const { events, scheduler } = setup();
 

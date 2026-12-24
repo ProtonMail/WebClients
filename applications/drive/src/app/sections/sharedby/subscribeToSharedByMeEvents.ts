@@ -1,50 +1,31 @@
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
-import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
-import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { BusDriverEventName, getBusDriver, reloadOnMissedEvents } from '@proton/drive/modules/busDriver';
 import { getFormattedNodeLocation } from '@proton/drive/modules/nodes';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 
-import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import type { GetSharedByMeStoreState, SharedByMeItem } from './sharedByMe.types';
-import { getOldestShareCreationTime } from './utils/getOldestShareCreationTime';
+import { getSharingDetails, mapNodeToSharedByMeItem } from './utils/mapNodeToSharedByMeItem';
 
 type Drive = Pick<ProtonDriveClient, 'getNode' | 'getSharingInfo'>;
 const createSharedByMeItemFromNode = async (nodeUid: string, drive: Drive): Promise<SharedByMeItem | null> => {
     try {
         const sharedByMeMaybeNode = await drive.getNode(nodeUid);
-        const signatureResult = getSignatureIssues(sharedByMeMaybeNode);
-        const { node } = getNodeEntity(sharedByMeMaybeNode);
-
         const location = await getFormattedNodeLocation(drive, sharedByMeMaybeNode);
-        const shareResult = await drive.getSharingInfo(node.uid);
-        const oldestCreationTime = shareResult ? getOldestShareCreationTime(shareResult) : undefined;
-
-        return {
-            nodeUid: node.uid,
-            name: node.name,
-            type: node.type,
-            mediaType: node.mediaType,
-            size: node.activeRevision?.storageSize || node.totalStorageSize,
-            parentUid: node.parentUid,
-            activeRevisionUid: node.activeRevision?.uid,
+        const shareResult = await drive.getSharingInfo(sharedByMeMaybeNode.uid);
+        return mapNodeToSharedByMeItem(sharedByMeMaybeNode, {
             location,
-            creationTime: oldestCreationTime,
-            publicLink: shareResult?.urlAccess
-                ? {
-                      numberOfInitializedDownloads: shareResult.urlAccess.numberOfInitializedDownloads,
-                      url: shareResult.urlAccess.url,
-                      expirationTime: shareResult.urlAccess.expirationTime,
-                  }
-                : undefined,
-            haveSignatureIssues: !signatureResult.ok,
-        };
+            ...(shareResult ? getSharingDetails(shareResult) : {}),
+        });
     } catch (error) {
         handleSdkError(error, { showNotification: false });
         return null;
     }
 };
 
-export const subscribeToSharedByMeEvents = (getSharedByMeStoreState: GetSharedByMeStoreState) => {
+export const subscribeToSharedByMeEvents = (
+    getSharedByMeStoreState: GetSharedByMeStoreState,
+    { reload }: { reload?: (signal: AbortSignal) => Promise<void> } = {}
+) => {
     const eventManager = getBusDriver();
 
     const createSubscription = eventManager.subscribe(BusDriverEventName.CREATED_NODES, async (event, driveClient) => {
@@ -67,7 +48,7 @@ export const subscribeToSharedByMeEvents = (getSharedByMeStoreState: GetSharedBy
         for (const item of event.items) {
             const storeItem = store.getSharedByMeItem(item.uid);
             if (item.isShared === false && storeItem) {
-                store.removeSharedByMeItem(item.uid);
+                store.removeSharedByMeItems([item.uid]);
             } else if (item.isShared && 'getSharingInfo' in driveClient) {
                 const sharedByMeItem = await createSharedByMeItemFromNode(item.uid, driveClient);
                 if (sharedByMeItem) {
@@ -78,18 +59,24 @@ export const subscribeToSharedByMeEvents = (getSharedByMeStoreState: GetSharedBy
     });
 
     const deleteSubscription = eventManager.subscribe(BusDriverEventName.DELETED_NODES, async (event) => {
-        const store = getSharedByMeStoreState();
-
-        for (const uid of event.uids) {
-            if (store.getSharedByMeItem(uid)) {
-                store.removeSharedByMeItem(uid);
-            }
-        }
+        getSharedByMeStoreState().removeSharedByMeItems(event.uids);
     });
+
+    // Events were missed. Loading removes the items not listed anymore, so a
+    // reload is a full reconcile. Only My files and the photos are listed, and
+    // both reload whatever the scope.
+    const refreshTreeSubscription = reload
+        ? reloadOnMissedEvents(eventManager, {
+              isShownScope: (treeEventScopeId) => eventManager.isMyFilesOrPhotosScope(treeEventScopeId),
+              reload: (_, abortSignal) => reload(abortSignal),
+              abortPrevious: 'anyScope',
+          })
+        : () => {};
 
     return () => {
         createSubscription();
         updateSubscription();
         deleteSubscription();
+        refreshTreeSubscription();
     };
 };

@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom-v5-compat';
 import { useShallow } from 'zustand/react/shallow';
 
 import { SharedByMeView } from '../sections/sharedby/SharedByMeView';
+import { loadSharedByMeNodes } from '../sections/sharedby/loaders/loadSharedByMeNodes';
 import { useSharedByMeStore } from '../sections/sharedby/useSharedByMe.store';
 
 const SharedLinksContainer = () => {
@@ -16,7 +17,9 @@ const SharedLinksContainer = () => {
 
     useEffect(() => {
         const abortController = new AbortController();
-        void subscribeToEvents('sharedLinksContainer');
+        void subscribeToEvents('sharedLinksContainer', {
+            reload: (signal) => loadSharedByMeNodes(signal, { background: true }),
+        });
 
         return () => {
             abortController.abort();
