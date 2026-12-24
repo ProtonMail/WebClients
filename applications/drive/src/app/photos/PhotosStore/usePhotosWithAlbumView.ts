@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom-v5-compat';
 
 import { useShallow } from 'zustand/react/shallow';
 
+import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { NodeType, ValidationError, getDriveForPhotos } from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { PhotoTag } from '@proton/shared/lib/interfaces/drive/file';
@@ -54,7 +55,7 @@ export const usePhotosWithAlbumsView = () => {
         const abortController = new AbortController();
 
         if (!albumShareId && !albumLinkId && currentPageType && AlbumsPageTypes.ALBUMS === currentPageType) {
-            void loadAllAlbums(abortController.signal);
+            void loadAllAlbums(abortController.signal).catch(handleSdkError);
         } else if (
             albumShareId &&
             albumLinkId &&
@@ -63,7 +64,9 @@ export const usePhotosWithAlbumsView = () => {
             void getDriveForPhotos()
                 .getNodeUid(albumShareId, albumLinkId)
                 .then(async (currentAlbumNodeUid) => {
-                    await loadCurrentAlbum(currentAlbumNodeUid, usePhotosStore.getState, abortController.signal);
+                    await loadCurrentAlbum(currentAlbumNodeUid, usePhotosStore.getState, abortController.signal).catch(
+                        handleSdkError
+                    );
                     if (!abortController.signal.aborted && !useAlbumsStore.getState().getCurrentAlbum()) {
                         navigateToNoAccess();
                     }
@@ -87,10 +90,10 @@ export const usePhotosWithAlbumsView = () => {
                     }
                 });
             if (AlbumsPageTypes.ALBUMSADDPHOTOS === currentPageType) {
-                void loadTimelinePhotos(abortController.signal);
+                void loadTimelinePhotos(usePhotosStore.getState, abortController.signal).catch(handleSdkError);
             }
         } else if (AlbumsPageTypes.GALLERY === currentPageType) {
-            void loadTimelinePhotos(abortController.signal);
+            void loadTimelinePhotos(usePhotosStore.getState, abortController.signal).catch(handleSdkError);
         }
 
         return () => {

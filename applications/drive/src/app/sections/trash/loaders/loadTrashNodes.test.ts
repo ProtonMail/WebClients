@@ -1,4 +1,3 @@
-import { act, renderHook } from '@testing-library/react';
 import type { Mock, MockedFunction } from 'vitest';
 
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
@@ -6,8 +5,8 @@ import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import { getFormattedNodeLocation, getFormattedNodeLocationFromHierarchy } from '@proton/drive/modules/nodes';
 import { type NodeEntity, getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
-import { useTrashStore } from './useTrash.store';
-import { useTrashNodes } from './useTrashNodes';
+import { useTrashStore } from '../useTrash.store';
+import { loadTrashNodes, loadTrashPhotoNodes } from './loadTrashNodes';
 
 vi.mock('@proton/drive/sdk', () => ({
     getDrive: vi.fn(),
@@ -26,11 +25,11 @@ vi.mock('@proton/drive/legacy/sdkUtils/getNodeEntity', () => ({
     getNodeEntity: vi.fn(),
 }));
 
-vi.mock('../../utils/sdk/getSignatureIssues', () => ({
+vi.mock('../../../utils/sdk/getSignatureIssues', () => ({
     getSignatureIssues: vi.fn(() => ({ ok: true })),
 }));
 
-vi.mock('./useTrash.store', () => {
+vi.mock('../useTrash.store', () => {
     const hook = vi.fn() as Mock & { getState: Mock };
     hook.getState = vi.fn();
     return {
@@ -71,9 +70,10 @@ const mockTrashListing = (listUids: Mock, loadNodes: Mock, nodes: { uid: string 
     );
 };
 
-describe('useTrashNodes', () => {
+describe('loadTrashNodes', () => {
     const setItems = vi.fn();
-    const setLoading = vi.fn();
+    const startLoading = vi.fn();
+    const endLoading = vi.fn();
     const setSorting = vi.fn();
     const iterateTrashedNodeUids = vi.fn();
     const iterateNodes = vi.fn();
@@ -90,7 +90,8 @@ describe('useTrashNodes', () => {
             selector({ setItems, items: new Map(), isLoading: false })
         );
         mockUseTrashStore.getState.mockReturnValue({
-            setLoading,
+            startLoading,
+            endLoading,
             isLoading: false,
             setItems,
             setSorting,
@@ -116,6 +117,36 @@ describe('useTrashNodes', () => {
         }));
     });
 
+    describe('loading state', () => {
+        const blockedIterable = (blocked: Promise<void>) =>
+            (async function* () {
+                await blocked;
+                yield* [];
+            })();
+
+        it.each([
+            ['drive', loadTrashNodes, iterateTrashedNodeUids],
+            ['photos', loadTrashPhotoNodes, iterateTrashedPhotoNodeUids],
+        ] as const)(
+            'counts each %s load in the store loading state, also when it fails',
+            async (_source, load, iterate) => {
+                iterate.mockReturnValueOnce(blockedIterable(Promise.resolve()));
+                await load(new AbortController().signal);
+
+                iterate.mockReturnValueOnce(
+                    (async function* () {
+                        yield* [];
+                        throw new Error('Offline');
+                    })()
+                );
+                await expect(load(new AbortController().signal)).rejects.toThrow('Offline');
+
+                expect(startLoading).toHaveBeenCalledTimes(2);
+                expect(endLoading).toHaveBeenCalledTimes(2);
+            }
+        );
+    });
+
     describe('loadTrashNodes', () => {
         it('loads trashed drive nodes and updates the store', async () => {
             const rootNode = createNode('root', 'Root');
@@ -132,16 +163,13 @@ describe('useTrashNodes', () => {
                 .mockResolvedValueOnce('/Trash/Drive 1')
                 .mockResolvedValueOnce('/Trash/Drive 2');
 
-            const { result } = renderHook(() => useTrashNodes());
             const abortController = new AbortController();
 
-            await act(async () => {
-                await result.current.loadTrashNodes(abortController.signal);
-            });
+            await loadTrashNodes(abortController.signal);
 
             expect(iterateTrashedNodeUids).toHaveBeenCalledWith(abortController.signal);
-            expect(setLoading).toHaveBeenNthCalledWith(1, 'drive', true);
-            expect(setLoading).toHaveBeenLastCalledWith('drive', false);
+            expect(startLoading).toHaveBeenCalledTimes(1);
+            expect(endLoading).toHaveBeenCalledTimes(1);
             expect(setItems).toHaveBeenCalledTimes(1);
             expect(setItems).toHaveBeenCalledWith([
                 expect.objectContaining({
@@ -170,11 +198,7 @@ describe('useTrashNodes', () => {
             getNodeHierarchy.mockResolvedValue([rootNode, trashNodes[0]]);
             mockGetFormattedNodeLocationFromHierarchy.mockResolvedValue('/Trash/Drive 1');
 
-            const { result } = renderHook(() => useTrashNodes());
-
-            await act(async () => {
-                await result.current.loadTrashNodes(new AbortController().signal);
-            });
+            await loadTrashNodes(new AbortController().signal);
 
             expect(setItems).toHaveBeenCalledTimes(1);
             expect(setItems).toHaveBeenCalledWith([expect.objectContaining({ uid: 'drive-1' })]);
@@ -192,16 +216,13 @@ describe('useTrashNodes', () => {
                 .mockResolvedValueOnce('/Trash/Photo 1')
                 .mockResolvedValueOnce('/Trash/Photo 2');
 
-            const { result } = renderHook(() => useTrashNodes());
             const abortController = new AbortController();
 
-            await act(async () => {
-                await result.current.loadTrashPhotoNodes(abortController.signal);
-            });
+            await loadTrashPhotoNodes(abortController.signal);
 
             expect(iterateTrashedPhotoNodeUids).toHaveBeenCalledWith(abortController.signal);
-            expect(setLoading).toHaveBeenNthCalledWith(1, 'photos', true);
-            expect(setLoading).toHaveBeenLastCalledWith('photos', false);
+            expect(startLoading).toHaveBeenCalledTimes(1);
+            expect(endLoading).toHaveBeenCalledTimes(1);
             expect(setItems).toHaveBeenCalledTimes(1);
             expect(setItems).toHaveBeenCalledWith([
                 expect.objectContaining({ uid: 'photo-1', name: 'Photo 1', location: '/Trash/Photo 1' }),

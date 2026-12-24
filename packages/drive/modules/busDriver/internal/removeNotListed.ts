@@ -20,3 +20,23 @@ export const removeNotListed = ({ before, listed, remove, shouldRemove }: Remove
         remove(notListed);
     }
 };
+
+type ReloadAndRemoveNotListedOptions = {
+    // What the view shows. Read before the listing starts.
+    shown: () => Iterable<string>;
+    // Lists the items and returns their UIDs. Throws if the listing fails.
+    load: () => Promise<ReadonlySet<string>>;
+    // Called once with what is not listed anymore, if anything.
+    remove: (uids: string[]) => void;
+};
+
+/**
+ * Reloads a view and removes what it showed before the listing started and is
+ * not listed anymore. Items added meanwhile are kept, and so is everything if
+ * the listing fails (it throws).
+ */
+export const reloadAndRemoveNotListed = async ({ shown, load, remove }: ReloadAndRemoveNotListedOptions) => {
+    const before = shown();
+    const listed = await load();
+    removeNotListed({ before, listed, remove });
+};

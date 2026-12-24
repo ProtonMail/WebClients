@@ -8,7 +8,7 @@ import { AddAlbumPhotosModal } from './AddAlbumPhotosModal';
 vi.mock('@proton/drive/sdk', () => ({ getDriveForPhotos: vi.fn() }));
 vi.mock('@proton/drive/modules/thumbnails', () => ({ useThumbnail: () => undefined, loadThumbnail: vi.fn() }));
 vi.mock('../PhotosWithAlbums/loaders/loadAdditionalInfo', () => ({ enqueueAdditionalInfo: vi.fn() }));
-vi.mock('../loaders/loadAlbums', () => ({ loadAllAlbums: vi.fn() }));
+vi.mock('../loaders/loadAlbums', () => ({ loadAllAlbums: vi.fn(async () => {}) }));
 
 const album = (nodeUid: string, name: string, isShared: boolean) =>
     ({ nodeUid, name, isShared, photoCount: 3, coverNodeUid: undefined }) as unknown as AlbumItem;

@@ -6,6 +6,7 @@ import { SortField, sortItems } from '@proton/drive/modules/sorting';
 import type { NodeEntity, NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
+import { endLoadingState, startLoadingState } from '../../utils/loadingState';
 import { getNodeStorageSize } from '../../utils/sdk/getNodeStorageSize';
 import { defaultTrashSortConfig, getTrashSortValue } from './trash.sorting';
 
@@ -55,6 +56,8 @@ interface TrashStore {
     direction: SORT_DIRECTION;
     sortConfig: SortConfig;
 
+    // Loads in progress (drive and photos listings, restores).
+    pendingLoads: number;
     isLoading: boolean;
     hasEverLoaded: boolean;
 
@@ -65,14 +68,13 @@ interface TrashStore {
 
     getItem: (uid: string) => TrashItem | undefined;
 
-    setLoading: (source: string, loading: boolean) => void;
+    startLoading: () => void;
+    endLoading: () => void;
 
     setSorting: (params: { sortField: SortField; direction: SORT_DIRECTION; sortConfig: SortConfig }) => void;
 }
 
 export const useTrashStore = create<TrashStore>((set, get) => {
-    const loadingSources = new Set<string>();
-
     return {
         items: new Map(),
         sortedItemUids: new Set(),
@@ -81,6 +83,7 @@ export const useTrashStore = create<TrashStore>((set, get) => {
         direction: SORT_DIRECTION.ASC,
         sortConfig: defaultTrashSortConfig,
 
+        pendingLoads: 0,
         isLoading: false,
         hasEverLoaded: false,
 
@@ -127,18 +130,9 @@ export const useTrashStore = create<TrashStore>((set, get) => {
                 return { items, sortedItemUids };
             }),
 
-        setLoading: (source: string, loading: boolean) => {
-            if (loading) {
-                loadingSources.add(source);
-            } else {
-                loadingSources.delete(source);
-            }
-            const isLoading = loadingSources.size > 0;
-            set((state) => ({
-                isLoading,
-                hasEverLoaded: state.hasEverLoaded || !isLoading,
-            }));
-        },
+        startLoading: () => set(startLoadingState),
+
+        endLoading: () => set(endLoadingState),
 
         setSorting: ({ sortField, direction, sortConfig }) => {
             const allItems = Array.from(get().items.values());

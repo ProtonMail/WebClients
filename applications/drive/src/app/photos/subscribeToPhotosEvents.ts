@@ -1,45 +1,29 @@
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import type { BusDriverClient } from '@proton/drive/modules/busDriver';
-import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import {
+    BusDriverEventName,
+    getBusDriver,
+    reloadAndRemoveNotListed,
+    reloadOnMissedEvents,
+} from '@proton/drive/modules/busDriver';
 import { logging } from '@proton/drive/modules/logging';
 import type { NodeEntity, PhotoNode } from '@proton/drive/sdk';
 import { NodeType, getDriveForPhotos } from '@proton/drive/sdk';
 
-import { getSignatureIssues } from '../utils/sdk/getSignatureIssues';
 import { mapNodeToPhotoItem } from './PhotosWithAlbums/loaders/mapNodeToAdditionalInfo';
+import { AlbumsPageTypes, usePhotoLayoutStore } from './layout.store';
 import { loadCurrentAlbum } from './loaders/loadAlbum';
+import { loadAllAlbums } from './loaders/loadAlbums';
+import { loadTimelinePhotos } from './loaders/loadPhotos';
 import type { GetPhotosStoreState } from './photos.types';
-import type { AlbumItem } from './useAlbums.store';
 import { useAlbumsStore } from './useAlbums.store';
+import { toAlbumItem } from './utils/toAlbumItem';
 
 const logger = logging.getLogger('subscribe-to-photos-events');
 
 const isPhotoNode = (node: NodeEntity): node is PhotoNode => {
     return [NodeType.Photo, NodeType.Album].includes(node.type);
-};
-
-const nodeToAlbumItem = (nodeEntity: NodeEntity, item: { isShared?: boolean }): AlbumItem => {
-    const { node, albumAttributes } = getNodeEntity(nodeEntity);
-    if (!albumAttributes) {
-        throw new Error('nodeToAlbumItem called on non-album node');
-    }
-    return {
-        nodeUid: node.uid,
-        parentNodeUid: node.parentUid,
-        coverNodeUid: albumAttributes.coverPhotoNodeUid,
-        photoCount: albumAttributes.photoCount,
-        lastActivityTime: albumAttributes.lastActivityTime,
-        name: node.name,
-        createTime: node.creationTime,
-        isShared: Boolean(item.isShared),
-        directRole: node.directRole,
-        isOwner: !Boolean(node.membership),
-        hasSignatureIssues: !getSignatureIssues(nodeEntity).ok,
-        ownedBy: node.ownedBy.email,
-        treeEventScopeId: node.treeEventScopeId,
-        deprecatedShareId: node.deprecatedShareId,
-    };
 };
 
 const onCreatedOrRestoredNodes =
@@ -89,7 +73,7 @@ const onCreatedOrRestoredNodes =
                         }
                     }
                 } else if (node.type === NodeType.Album && albumAttributes) {
-                    useAlbumsStore.getState().upsertAlbum(nodeToAlbumItem(node, item));
+                    useAlbumsStore.getState().upsertAlbum(toAlbumItem(node, node.deprecatedShareId));
                 }
             } catch (e) {
                 handleSdkError(e);
@@ -162,7 +146,7 @@ const onUpdatedNodes =
                         }
                     }
                 } else if (node.type === NodeType.Album && albumAttributes) {
-                    useAlbumsStore.getState().upsertAlbum(nodeToAlbumItem(node, item));
+                    useAlbumsStore.getState().upsertAlbum(toAlbumItem(node, node.deprecatedShareId));
                     if (!isMyPhotos || isCurrentAlbum) {
                         await loadCurrentAlbum(item.uid, getPhotosStoreState);
                     }
@@ -184,11 +168,46 @@ const onInvitationAccepted = async (event: { uids: string[] }, driveClient: BusD
             const node = await driveClient.getNode(uid);
             const { albumAttributes } = getNodeEntity(node);
             if (node.type === NodeType.Album && albumAttributes) {
-                useAlbumsStore.getState().upsertAlbum(nodeToAlbumItem(node, { isShared: true }));
+                useAlbumsStore.getState().upsertAlbum(toAlbumItem(node, node.deprecatedShareId));
             }
         } catch (e) {
             handleSdkError(e);
         }
+    }
+};
+
+const reloadTimeline = (getPhotosStoreState: GetPhotosStoreState, abortSignal: AbortSignal) =>
+    reloadAndRemoveNotListed({
+        shown: () => getPhotosStoreState().photoTimelineUids,
+        load: () => loadTimelinePhotos(getPhotosStoreState, abortSignal),
+        remove: (uids) => getPhotosStoreState().removePhotoItems(uids),
+    });
+
+const reloadCurrentAlbum = (albumNodeUid: string, getPhotosStoreState: GetPhotosStoreState, abortSignal: AbortSignal) =>
+    reloadAndRemoveNotListed({
+        shown: () => useAlbumsStore.getState().albums.get(albumNodeUid)?.photoNodeUids ?? [],
+        load: () => loadCurrentAlbum(albumNodeUid, getPhotosStoreState, abortSignal),
+        remove: (uids) => useAlbumsStore.getState().removePhotoNodeUids(albumNodeUid, uids),
+    });
+
+// Reloads what the current photos page shows, as its view does when opened.
+const reloadCurrentPage = async (getPhotosStoreState: GetPhotosStoreState, abortSignal: AbortSignal) => {
+    const { currentPageType } = usePhotoLayoutStore.getState();
+    const { currentAlbumNodeUid } = useAlbumsStore.getState();
+    switch (currentPageType) {
+        case AlbumsPageTypes.ALBUMS:
+            await loadAllAlbums(abortSignal);
+            break;
+        case AlbumsPageTypes.ALBUMSGALLERY:
+        case AlbumsPageTypes.ALBUMSADDPHOTOS:
+            await Promise.all([
+                currentAlbumNodeUid && reloadCurrentAlbum(currentAlbumNodeUid, getPhotosStoreState, abortSignal),
+                currentPageType === AlbumsPageTypes.ALBUMSADDPHOTOS && reloadTimeline(getPhotosStoreState, abortSignal),
+            ]);
+            break;
+        case AlbumsPageTypes.GALLERY:
+            await reloadTimeline(getPhotosStoreState, abortSignal);
+            break;
     }
 };
 
@@ -207,6 +226,16 @@ export const subscribeToPhotosEvents = async (getPhotosStoreState: GetPhotosStor
     const unsubDeleted = getBusDriver().subscribe(BusDriverEventName.DELETED_NODES, deletedOrTrashedHandler);
     const unsubTrashed = getBusDriver().subscribe(BusDriverEventName.TRASHED_NODES, deletedOrTrashedHandler);
     const unsubInvitation = getBusDriver().subscribe(BusDriverEventName.ACCEPT_INVITATIONS, onInvitationAccepted);
+    // Events of the photos, or of the open album shared with the user, were
+    // missed: photos removed meanwhile are unknown. The current page reloads
+    // whatever the scope.
+    const unsubRefreshTree = reloadOnMissedEvents(getBusDriver(), {
+        isShownScope: (treeEventScopeId) =>
+            treeEventScopeId === rootFolder.treeEventScopeId ||
+            treeEventScopeId === useAlbumsStore.getState().getCurrentAlbum()?.treeEventScopeId,
+        reload: (_, abortSignal) => reloadCurrentPage(getPhotosStoreState, abortSignal),
+        abortPrevious: 'anyScope',
+    });
 
     return () => {
         unsubCreated();
@@ -215,5 +244,6 @@ export const subscribeToPhotosEvents = async (getPhotosStoreState: GetPhotosStor
         unsubDeleted();
         unsubTrashed();
         unsubInvitation();
+        unsubRefreshTree();
     };
 };

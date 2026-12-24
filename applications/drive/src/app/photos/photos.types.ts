@@ -29,11 +29,15 @@ export interface PhotoItem {
  * would close a dependency cycle back through the store.
  */
 type PhotosStoreState = {
+    photoTimelineUids: Set<string>;
     setPhotoItem: (photo: PhotoItem) => void;
     getPhotoItem: (uid: string) => PhotoItem | undefined;
     removePhotoItems: (uids: readonly string[]) => void;
     addRelatedPhotoNodeUid: (mainPhotoNodeUid: string, relatedPhotoNodeUid: string) => void;
     setPhotoItemsWithoutTimeline: (photos: PhotoItem[]) => void;
+    setPhotoItems: (photos: PhotoItem[]) => void;
+    startLoading: () => void;
+    endLoading: () => void;
 };
 
 export type GetPhotosStoreState = () => PhotosStoreState;

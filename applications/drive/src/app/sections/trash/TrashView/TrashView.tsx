@@ -3,14 +3,15 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import useAppTitle from '@proton/components/hooks/useAppTitle';
+import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 
 import { useActiveShare } from '../../../legacy/hooks/drive/useActiveShare';
 import { ToolbarRow } from '../../../statelessComponents/ToolbarRow/ToolbarRow';
+import { loadTrashNodes, loadTrashPhotoNodes } from '../loaders/loadTrashNodes';
 import { TrashToolbar } from '../menus/TrashToolbar';
 import { EmptyTrashBar } from '../statelessComponents/EmptyTrashBar';
 import { useTrashStore } from '../useTrash.store';
 import { useTrashActions } from '../useTrashActions';
-import { useTrashNodes } from '../useTrashNodes';
 import { Trash } from './Trash';
 
 export const TrashView = () => {
@@ -18,7 +19,6 @@ export const TrashView = () => {
     const { setDefaultRoot } = useActiveShare();
     useEffect(setDefaultRoot, [setDefaultRoot]);
 
-    const { loadTrashNodes, loadTrashPhotoNodes } = useTrashNodes();
     const hasItems = useTrashStore((state) => state.items.size > 0);
 
     const {
@@ -33,12 +33,12 @@ export const TrashView = () => {
 
     useEffect(() => {
         const abortController = new AbortController();
-        void loadTrashNodes(abortController.signal);
-        void loadTrashPhotoNodes(abortController.signal);
+        void loadTrashNodes(abortController.signal).catch(handleSdkError);
+        void loadTrashPhotoNodes(abortController.signal).catch(handleSdkError);
         return () => {
             abortController.abort();
         };
-    }, [loadTrashNodes, loadTrashPhotoNodes]);
+    }, []);
 
     return (
         <>

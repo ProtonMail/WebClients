@@ -63,20 +63,50 @@ describe('useDevicesStore', () => {
         useDevicesStore.getState().setItem(makeDevice('1', 'Alpha'));
         useDevicesStore.getState().setItem(makeDevice('2', 'Beta'));
 
-        useDevicesStore.getState().removeItem('1');
+        useDevicesStore.getState().removeItems(['1']);
 
         expect(useDevicesStore.getState().sortedItemUids).toEqual(['2']);
         expect(useDevicesStore.getState().items.has('1')).toBe(false);
     });
 
     it('tracks loading state and hasEverLoaded', () => {
-        useDevicesStore.getState().setLoading(true);
+        useDevicesStore.getState().startLoading();
         expect(useDevicesStore.getState().isLoading).toBe(true);
         expect(useDevicesStore.getState().hasEverLoaded).toBe(false); // never unloaded yet
 
-        useDevicesStore.getState().setLoading(false);
+        useDevicesStore.getState().endLoading();
         expect(useDevicesStore.getState().isLoading).toBe(false);
         expect(useDevicesStore.getState().hasEverLoaded).toBe(true);
+    });
+
+    it('stays loading until the last of overlapping loads ends', () => {
+        useDevicesStore.getState().startLoading();
+        useDevicesStore.getState().startLoading();
+
+        useDevicesStore.getState().endLoading();
+        expect(useDevicesStore.getState().isLoading).toBe(true);
+
+        useDevicesStore.getState().endLoading();
+        expect(useDevicesStore.getState().isLoading).toBe(false);
+    });
+
+    it('removes several devices at once', () => {
+        useDevicesStore.getState().setItem(makeDevice('1', 'Alpha'));
+        useDevicesStore.getState().setItem(makeDevice('2', 'Beta'));
+        useDevicesStore.getState().setItem(makeDevice('3', 'Gamma'));
+
+        useDevicesStore.getState().removeItems(['1', '3']);
+
+        expect(useDevicesStore.getState().sortedItemUids).toEqual(['2']);
+    });
+
+    it('keeps the state when none of the devices to remove is listed', () => {
+        useDevicesStore.getState().setItem(makeDevice('1', 'Alpha'));
+        const before = useDevicesStore.getState();
+
+        useDevicesStore.getState().removeItems(['missing']);
+
+        expect(useDevicesStore.getState()).toBe(before);
     });
 
     it('clears all items', () => {

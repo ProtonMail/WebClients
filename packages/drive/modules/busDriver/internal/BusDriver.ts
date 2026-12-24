@@ -320,6 +320,14 @@ class BusDriver {
     }
 
     /**
+     * Whether the scope is the user's My files or photos. Devices (computers)
+     * are included: they belong to the My files scope.
+     */
+    isMyFilesOrPhotosScope(treeEventScopeId: string): boolean {
+        return this.isMyFilesScope(treeEventScopeId) || this.isMyPhotosScope(treeEventScopeId);
+    }
+
+    /**
      * Stops polling events and forgets the cursors.
      * Must be called when the session ends.
      */

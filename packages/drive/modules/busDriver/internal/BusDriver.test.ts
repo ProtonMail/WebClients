@@ -680,6 +680,9 @@ describe('BusDriver', () => {
             expect(eventBus.isMyPhotosScope('own-photos-scope')).toBe(true);
             expect(eventBus.isMyFilesScope('own-photos-scope')).toBe(false);
             expect(eventBus.isMyPhotosScope('own-scope')).toBe(false);
+            expect(eventBus.isMyFilesOrPhotosScope('own-scope')).toBe(true);
+            expect(eventBus.isMyFilesOrPhotosScope('own-photos-scope')).toBe(true);
+            expect(eventBus.isMyFilesOrPhotosScope('shared-scope')).toBe(false);
         });
     });
 });

@@ -6,8 +6,8 @@ import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { createMockNodeEntity } from '@proton/drive/modules/testing';
 import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
-import { useTrashStore } from './useTrash.store';
-import { useTrashNodes } from './useTrashNodes';
+import { useTrashStore } from '../useTrash.store';
+import { loadTrashNodes, loadTrashPhotoNodes } from './loadTrashNodes';
 
 vi.mock('@proton/drive/sdk', async () => ({
     ...(await vi.importActual('@proton/drive/sdk')),
@@ -34,18 +34,15 @@ const cachedClient = {
     getNode: async () => root,
 };
 
-let load: ReturnType<typeof useTrashNodes>;
-
 // State set in an effect on every change: past 50 chained renders, React 19 throws error #185.
 const TrashCount = () => {
-    load = useTrashNodes();
     const items = useTrashStore((state) => state.items);
     const [count, setCount] = useState(0);
     useEffect(() => setCount(items.size), [items]);
     return <span>{`${count} items`}</span>;
 };
 
-describe('useTrashNodes with many cached items', () => {
+describe('trash loaders with many cached items', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         useTrashStore.getState().clearAll();
@@ -59,10 +56,13 @@ describe('useTrashNodes with many cached items', () => {
         vi.unstubAllGlobals();
     });
 
-    it.each(['loadTrashNodes', 'loadTrashPhotoNodes'] as const)('%s shows them all without an error', async (name) => {
+    it.each([
+        ['loadTrashNodes', loadTrashNodes],
+        ['loadTrashPhotoNodes', loadTrashPhotoNodes],
+    ] as const)('%s shows them all without an error', async (_name, load) => {
         render(<TrashCount />);
 
-        await load[name](new AbortController().signal);
+        await load(new AbortController().signal);
 
         expect(await screen.findByText(`${COUNT} items`)).toBeDefined();
         expect(handleSdkError).not.toHaveBeenCalled();
