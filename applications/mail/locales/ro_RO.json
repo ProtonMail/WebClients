@@ -238,6 +238,9 @@
       "Chat with us": [
         "Conversați cu noi"
       ],
+      "Check email": [
+        "Verificare e-mail"
+      ],
       "Check import progress": [
         "Verificare progres importare"
       ],
@@ -1060,8 +1063,14 @@
       "move emails to": [
         "mutare mesaje în"
       ],
+      "Move here": [
+        "Mutare aici"
+      ],
       "Move to": [
         "Mutare în"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Mutare ​​într-un folder din ${ DRIVE_APP_NAME }"
       ],
       "Move to archive": [
         "Mutare în „Arhivă”"
@@ -1159,14 +1168,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Deschidere ${ name } în ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Deschidere ${ row.name }"
-      ],
       "Open debug menu": [
         "Deschidere meniu de depanare"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Deschidere în ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Deschidere liste de corespondență"
@@ -1374,6 +1377,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Salvare ${ name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Salvare toate în ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Salvare aici"
@@ -1681,6 +1687,9 @@
       "Toggle settings": [
         "Comutare setări"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Comutare subfoldere din ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Comutare panou de control VPN"
       ],
@@ -1944,6 +1953,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Redenumește ${ label } cu…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Deschidere"
+      ],
+      "Open file": [
+        "Deschidere fișier"
       ]
     },
     "Action: Sheets": {
@@ -2926,11 +2943,11 @@
       "Limited favorites": [
         "Favorite limitate"
       ],
+      "More daily chats": [
+        "Mai multe conversații zilnice"
+      ],
       "Strict no-logs policy": [
         "Politică strictă fără înregistrări"
-      ],
-      "Unlimited daily chats": [
-        "Conversații zilnice nelimitate"
       ],
       "Unlimited favorites for quick access": [
         "Favorite nelimitate pentru o accesare rapidă"
@@ -2960,6 +2977,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Conversații rapide și funcții avansate de inteligență artificială."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent de IA orientat spre confidențialitate"
       ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
@@ -4938,11 +4958,19 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } s-a actualizat. Împrospătați pagina."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } pentru <${ email }>. Puteți adăuga o altă cheie sau dezactiva criptarea pentru acest contact pentru a rezolva problema."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage } Puteți verifica situația și pe ${ statusPageLink }."
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Articole care nu s-au putut muta: ${ failureItems.length }",
+        "Articole care nu s-au putut muta: ${ failureItems.length }",
+        "Articole care nu s-au putut muta: ${ failureItems.length }"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } este gol și nu a fost încărcat."
@@ -5030,6 +5058,9 @@
       ],
       "Cannot export this contact": [
         "Acest contact nu se poate exporta."
+      ],
+      "Cannot find move target": [
+        "Nu s-a putut găsi ținta mutării"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Nu se poate muta articolul fără un nume valid. Redenumiți-l mai întâi."
@@ -5123,6 +5154,17 @@
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "Nu s-a putut atașa ${ fileCount } fișier din ${ DRIVE_APP_NAME }: ${ names }",
+        "Nu s-au putut atașa ${ fileCount } fișiere din ${ DRIVE_APP_NAME }: ${ names }",
+        "Nu s-au putut atașa ${ fileCount } de fișiere din ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "Nu s-a putut atașa ${ shownFileName } din ${ DRIVE_APP_NAME }. Atașamentele sunt limitate la ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "Nu s-a putut atașa ${ shownFileName } din ${ DRIVE_APP_NAME }. Reîncercați."
+      ],
       "Couldn't load this folder.": [
         "Acest folder nu s-a putut încărca."
       ],
@@ -5214,9 +5256,6 @@
       "Expiration date cannot be in the past": [
         "Data de expirare nu poate fi în trecut."
       ],
-      "Failed loading group members": [
-        "Eroare la încărcarea membrilor grupului."
-      ],
       "Failed to add the files. Try again.": [
         "Adăugarea fișierelor a eșuat. Reîncercați."
       ],
@@ -5246,6 +5285,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Eșuare criptare atașament. Reîncercați."
+      ],
+      "Failed to expand folder": [
+        "Extinderea folderului a eșuat"
       ],
       "Failed to get invitee keys": [
         "Nu s-au putut obține cheile persoanei invitate."
@@ -5422,9 +5464,6 @@
       "Name must not be empty": [
         "Numele nu poate fi gol."
       ],
-      "Network error": [
-        "Eroare de rețea."
-      ],
       "Network error: Please check your connection and try again.": [
         "Eroare rețea: verificați conexiunea și reîncercați."
       ],
@@ -5457,6 +5496,12 @@
       ],
       "Not a valid number": [
         "Nu este un număr valid"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Pentru a salva aceste atașamente nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME }. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } și reîncercați."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME } pentru a salva aceste atașamente. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } sau contactați administratorul pentru a obține mai mult spațiu de stocare."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "Nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME } pentru a salva acest atașament. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } și reîncercați."
@@ -7606,6 +7651,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — **aliasuri de tip „hide-my-email”** nelimitate și **alerte de pe internetul ascuns** în cazul în care datele vă sunt vreodată divulgate."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — cu aliasuri de tip „hide-my-email” nelimitate și alerte de pe dark web în cazul în care datele vă sunt vreodată divulgate."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } membru)",
         "(${ memberCount } membri)",
@@ -7789,6 +7837,9 @@
         "Vor fi importate toate contactele, până la limita de ${ maxContact }.",
         "Vor fi importate toate contactele, până la limita de ${ maxContact }."
       ],
+      "Already in this folder": [
+        "Deja în acest folder"
+      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7953,6 +8004,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Nu găsiți ceea ce căutați? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Nu se poate muta un folder în el însuși."
+      ],
+      "Can't move to another location": [
+        "Nu se poate muta în altă parte."
+      ],
+      "Can't write into folder": [
+        "Nu se poate scrie în folder."
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Nu vă puteți aminti parola? Vă putem ajuta să ștergeți datele criptate ale tuturor contactelor criptate cu această cheie și pe parcursul procesului să eliminați alerta."
@@ -8190,6 +8250,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Doriți să reînregistrați datele contactului?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Doriți totuși să salvați aceste atașamente?"
       ],
       "Do you want to save this attachment anyway?": [
         "Doriți totuși să salvați acest atașament?"
@@ -8529,6 +8592,9 @@
       ],
       "Hide original message": [
         "Ascundere mesaj original"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Aliasuri hide-my-email și alerte de pe dark web"
       ],
       "High Priority": [
         "Prioritate înaltă"
@@ -9414,6 +9480,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Se pare că au fost preluate toate."
+      ],
+      "Select a destination folder": [
+        "Selectați un folder de destinație"
+      ],
+      "Select a folder to move to.": [
+        "Selectați folderul sursă."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Selectare toate din ${ location }: ${ elementsCount }",
@@ -11685,6 +11757,9 @@
       "One-time codes": [
         "Cod de unică folosință"
       ],
+      "Open ${ row.name }": [
+        "Deschidere ${ row.name }"
+      ],
       "Operating system": [
         "Sistem de operare"
       ],
@@ -11693,6 +11768,9 @@
       ],
       "Optional": [
         "Opțional"
+      ],
+      "Optional add-ons": [
+        "Module opționale"
       ],
       "or": [
         "SAU"
@@ -12507,6 +12585,95 @@
         "Activare ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Avertizările lui ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Numele atașamentelor"
+      ],
+      "Be careful": [
+        "Aveți grijă"
+      ],
+      "Be careful with this email": [
+        "Aveți grijă cu acest e-mail."
+      ],
+      "Busy": [
+        "Ocupat"
+      ],
+      "Busy right now": [
+        "Momentan indisponibil"
+      ],
+      "Checking this email": [
+        "Verific acest e-mail"
+      ],
+      "Checks": [
+        "Verificări"
+      ],
+      "Couldn't check": [
+        "Nu s-a putut verifica."
+      ],
+      "Couldn't check this email": [
+        "Acest e-mail nu s-a putut verifica."
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Poate fi incorect. Dacă nu se găsește nimic, e-mailul ar putea fi totuși nesigur."
+      ],
+      "Likely phishing": [
+        "Probabil înșelăciune"
+      ],
+      "Likely scam": [
+        "Posibil înșelătorie"
+      ],
+      "No clear signs": [
+        "Fără semne clare de înșelăciune"
+      ],
+      "No clear signs of a scam": [
+        "Nu sunt semne clare de înșelăciune."
+      ],
+      "Not sure": [
+        "Nu sunt sigur."
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Considerați acest e-mail nesigur? Lăsați-l pe ${ LUMO_SHORT_APP_NAME } să arunce o privire."
+      ],
+      "Not sure about this one": [
+        "Nu sunt sigur de acesta"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Solicitări de bani, parole sau acțiuni rapide"
+      ],
+      "Sent encrypted.": [
+        "Trimis criptat."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Ceva nu a funcționat bine. Reîncercați peste câteva momente."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Această verificare poate fi eronată. Nu o considerați niciodată o dovadă că un e-mail este sigur."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Acest e-mail conține instrucțiuni ascunse, destinate instrumentelor de inteligență artificială. Acesta este un truc frecvent utilizat în atacurile de tip înșelăciune."
+      ],
+      "This looks like a scam": [
+        "Acesta pare a fi o înșelătorie."
+      ],
+      "This looks like phishing": [
+        "Acesta pare să fie o înșelăciune."
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Acest lucru durează, de obicei, câteva secunde. Închiderea acestei ferestre oprește verificarea."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Prea multe verificări în acest moment sau ați atins limita pentru moment. Reîncercați mai târziu."
+      ],
+      "Where the links go": [
+        "Unde duc legăturile web"
+      ],
+      "Who sent it": [
+        "Cine l-a trimis"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -12723,6 +12890,9 @@
         "Licențe incluse: ${ seats }",
         "Licențe incluse: ${ seats }",
         "Licențe incluse: ${ seats }"
+      ],
+      "End-to-end encrypted video calls": [
+        "Apeluri video criptate bilateral"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puteți avea până la ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } licențe în perioada de evaluare."
@@ -13906,8 +14076,16 @@
       "\"${ ellipsedName }\" created successfully": [
         "„${ ellipsedName }” a fost creat."
       ],
+      "\"${ ellipsedName }\" moved": [
+        "„${ ellipsedName }” s-a mutat."
+      ],
       "${ Filter.Name } created": [
         "S-a creat filtrul ${ Filter.Name }."
+      ],
+      "${ numberOfItems } item moved": [
+        "Articole mutate: ${ numberOfItems }",
+        "Articole mutate: ${ numberOfItems }",
+        "Articole mutate: ${ numberOfItems }"
       ],
       "${ reason } has been disabled": [
         "${ reason } a fost dezactivat"
@@ -13932,6 +14110,21 @@
       ],
       "Meeting ID copied to clipboard": [
         "ID-ul conferinței a fost copiat în memorie."
+      ],
+      "Move ${ n } file": [
+        "Mutare ${ n } fișier.",
+        "Mutare ${ n } fișiere.",
+        "Mutare ${ n } de fișiere."
+      ],
+      "Move ${ n } folder": [
+        "Mutare ${ n } folder",
+        "Mutare ${ n } foldere",
+        "Mutare ${ n } de foldere"
+      ],
+      "Move ${ n } item": [
+        "Mutare ${ n } element.",
+        "Mutare ${ n } articole.",
+        "Mutare ${ n } de articole."
       ],
       "Passcode copied to clipboard": [
         "Codul de acces s-a copiat în memorie."
@@ -15141,6 +15334,9 @@
       ],
       "Enter a name": [
         "Introduceți un nume"
+      ],
+      "Enter a new folder name": [
+        "Introducere nume folder nou"
       ],
       "Filter folders": [
         "Filtrare foldere"
@@ -17069,6 +17265,11 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "Asistentul ${ LUMO_SHORT_APP_NAME } AI este activat"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } fișier s-a salvat în siguranță în ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } fișiere s-au salvat în siguranță în ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } de fișiere s-au salvat în siguranță în ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Adresa a fost copiată în memorie"
       ],
@@ -17538,6 +17739,9 @@
       "${ feature } is now active": [
         "${ feature } este acum activă"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Verificare siguranță cu ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent de scriere ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -17756,6 +17960,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Creați e-mailuri mai bune cu ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Creare folder"
       ],
       "Create contact": [
         "Creare contact"
@@ -18162,6 +18369,11 @@
       ],
       "More selections": [
         "Mai multe selecții"
+      ],
+      "Move ${ count } item": [
+        "Mutare ${ count } articol",
+        "Mutare ${ count } articole",
+        "Mutare ${ count } de articole"
       ],
       "Move all conversations": [
         "Mutare toate conversațiile"
@@ -19245,6 +19457,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Verificarea semnăturii detaliilor acestui contact a eșuat."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Semnăturile acestor atașamente nu au trecut de verificare. Le puteți salva în continuare în ${ DRIVE_APP_NAME }, dar este posibil ca acestea să fi fost modificate."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Această acțiune este ireversibilă. Introduceți cuvântul ${ boldDanger } pentru a continua."

@@ -233,6 +233,9 @@
       "Chat with us": [
         "Chat met ons"
       ],
+      "Check email": [
+        "Controleer email"
+      ],
       "Check import progress": [
         "Import-voortgang checken"
       ],
@@ -1145,14 +1148,8 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Open ${ CALENDAR_APP_NAME }-instellingen"
       ],
-      "Open ${ row.name }": [
-        "${ row.name } openen"
-      ],
       "Open debug menu": [
         "Open het foutopsporingsmenu"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Openen in ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Open Mailinglijsten"
@@ -1660,6 +1657,9 @@
       ],
       "Toggle settings": [
         "Instellingen openen/sluiten"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Submappen van ${ itemName } in- of uitklappen"
       ],
       "Toggle VPN dashboard": [
         "VPN-dashboard in-/uitschakelen"
@@ -2876,9 +2876,6 @@
       ],
       "Strict no-logs policy": [
         "Strikt geen-logsbeleid"
-      ],
-      "Unlimited daily chats": [
-        "Onbeperkt aantal dagelijkse gesprekken"
       ],
       "Unlimited favorites for quick access": [
         "Onbeperkt favorieten voor snelle toegang"
@@ -4838,11 +4835,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } is bijgewerkt. Vernieuw de pagina."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } voor <${ email }>. U kunt een andere sleutel toevoegen of de versleuteling voor dit contact uitschakelen om het probleem op te lossen."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. U kunt ook onze ${ statusPageLink } bekijken"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } item kon niet verplaatst worden",
+        "${ failureItems.length } items konden niet verplaatst worden"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } is leeg en is niet geüpload"
@@ -4930,6 +4934,9 @@
       ],
       "Cannot export this contact": [
         "Kan dit contact niet exporteren"
+      ],
+      "Cannot find move target": [
+        "Kan geen doel voor verplaatsings vinden"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan het item niet verplaatsen zonder een geldige naam. Hernoem het item eerst"
@@ -5108,9 +5115,6 @@
       "Expiration date cannot be in the past": [
         "De vervaldatum mag niet in het verleden liggen"
       ],
-      "Failed loading group members": [
-        "Kon geen groepslid toevoegen."
-      ],
       "Failed to add the files. Try again.": [
         "Bestanden toevoegen is mislukt. Probeer het opnieuw."
       ],
@@ -5140,6 +5144,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Fout tijdens het versleutelen van de bijlage. Probeer opnieuw."
+      ],
+      "Failed to expand folder": [
+        "Map uitvouwen mislukt"
       ],
       "Failed to get invitee keys": [
         "Kan de sleutels van de genodigden niet ophalen"
@@ -5313,9 +5320,6 @@
       ],
       "Name must not be empty": [
         "Naam mag niet leeg zijn"
-      ],
-      "Network error": [
-        "Netwerkfout"
       ],
       "Network error: Please check your connection and try again.": [
         "Netwerkfout. Controleer uw verbinding en probeer het opnieuw."
@@ -7580,6 +7584,9 @@
         "Al uw contacten worden geïmporteerd, met een limiet van ${ maxContact }",
         "Al uw contacten worden geïmporteerd, met een maximum van ${ maxContact }."
       ],
+      "Already in this folder": [
+        "Bestaat al in deze map"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -7741,6 +7748,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Vindt u niet wat u zoekt? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Een map kan niet naar zichzelf worden verplaatst"
+      ],
+      "Can't write into folder": [
+        "Kan niet naar map schrijven"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Weet u uw wachtwoord niet? We kunnen u helpen de versleutelde gegevens van alle contactpersonen te wissen die versleuteld zijn met deze sleutel en in het proces kunt u de melding negeren."
@@ -9166,6 +9179,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Het lijkt erop dat u helemaal bij bent voor nu"
+      ],
+      "Select a destination folder": [
+        "Selecteer een doelmap"
+      ],
+      "Select a folder to move to.": [
+        "Kies een map om naartoe te verplaatsen"
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Selecteer alle ${ elementsCount } in ${ location }",
@@ -12204,6 +12223,95 @@
         "${ reason } inschakelen"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } waarschuwingen"
+      ],
+      "Attachment names": [
+        "Namen bijlagen"
+      ],
+      "Be careful": [
+        "Wees voorzichtig"
+      ],
+      "Be careful with this email": [
+        "Wees voorzichtig met deze e-mail"
+      ],
+      "Busy": [
+        "Bezig"
+      ],
+      "Busy right now": [
+        "Bezig op dit moment"
+      ],
+      "Checking this email": [
+        "Deze e-mail controleren"
+      ],
+      "Checks": [
+        "Controles"
+      ],
+      "Couldn't check": [
+        "Kon het niet controleren"
+      ],
+      "Couldn't check this email": [
+        "Ik heb dit e-mailbericht niet kunnen controleren"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Dat hoeft niet zo te zijn. Als er niets wordt gevonden, kan de e-mail toch onveilig zijn."
+      ],
+      "Likely phishing": [
+        "Waarschijnlijk phishing"
+      ],
+      "Likely scam": [
+        "Waarschijnlijk oplichting"
+      ],
+      "No clear signs": [
+        "Geen duidelijke indicaties"
+      ],
+      "No clear signs of a scam": [
+        "Geen duidelijke aanwijzingen voor oplichting"
+      ],
+      "Not sure": [
+        "Niet zeker"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Twijfelt u over deze e-mail? Laat ${ LUMO_SHORT_APP_NAME } er eens naar kijken."
+      ],
+      "Not sure about this one": [
+        "Ik weet het niet zo zeker"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Verzoeken om geld, wachtwoorden of snelle actie"
+      ],
+      "Sent encrypted.": [
+        "Versleuteld verzonden."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Er ging iets fouts. Wacht even en probeer opnieuw."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Deze controle kan onjuist zijn. Beschouw deze nooit als bewijs dat een e-mail veilig is."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Deze e-mail bevat verborgen instructies die bedoeld zijn voor AI-tools. Dat is een veelgebruikte phishingtruc."
+      ],
+      "This looks like a scam": [
+        "Dit lijkt wel een oplichterij"
+      ],
+      "This looks like phishing": [
+        "Dit lijkt op phishing"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Dit duurt meestal een paar seconden. Als u dit venster sluit, wordt de controle gestopt."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Er zijn op dit moment te veel controles, of u hebt uw limiet voorlopig bereikt. Probeer het later nog eens."
+      ],
+      "Where the links go": [
+        "Waar de links naartoe leiden"
+      ],
+      "Who sent it": [
+        "Wie heeft het gestuurd"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -13554,8 +13662,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" succesvol aangemaakt"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" verplaatst"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } aangemaakt"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } item verplaatst",
+        "${ numberOfItems } items verplaatst"
       ],
       "${ reason } has been disabled": [
         "${ reason } is uitgezet"
@@ -13580,6 +13695,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Vergadering ID gekopieerd naar klembord"
+      ],
+      "Move ${ n } file": [
+        "Verplaats ${ n } bestand",
+        "Verplaats ${ n } bestanden"
+      ],
+      "Move ${ n } folder": [
+        "Verplaats ${ n } map",
+        "Verplaats ${ n } mappen"
+      ],
+      "Move ${ n } item": [
+        "Verplaats ${ n } item",
+        "Verplaats ${ n } items"
       ],
       "Passcode copied to clipboard": [
         "Passcode gekopieerd naar klembord"
@@ -14779,6 +14906,9 @@
       ],
       "Enter a name": [
         "Voer een naam in"
+      ],
+      "Enter a new folder name": [
+        "Voer een nieuwe naam in"
       ],
       "Filter folders": [
         "Filter mappen"
@@ -17035,6 +17165,9 @@
       "${ feature } is now active": [
         "${ feature } is nu actief"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } Veiligheidscontrole"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-schrijfassistent"
       ],
@@ -17250,6 +17383,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Schrijf betere e-mails met ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Nieuwe map aanmaken"
       ],
       "Create contact": [
         "Contact aanmaken"

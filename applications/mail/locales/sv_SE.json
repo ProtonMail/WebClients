@@ -1059,7 +1059,7 @@
         "Flytta till"
       ],
       "Move to archive": [
-        "Flytta till arkiv"
+        "Flytta till Arkiv"
       ],
       "Move to Archive": [
         "Flytta till Arkiv"
@@ -1154,14 +1154,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Öppna ${ name } i ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Öppna ${ row.name }"
-      ],
       "Open debug menu": [
         "Öppna felsökningsmeny"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Öppna i ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Öppna e-postlistor"
@@ -1675,6 +1669,9 @@
       ],
       "Toggle settings": [
         "Öppna/stäng inställningar"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Växla undermappar till ${ itemName }"
       ],
       "Toggle VPN dashboard": [
         "Slå på/av VPN-adminpanel"
@@ -2901,9 +2898,6 @@
       ],
       "Strict no-logs policy": [
         "Strikt policy att inte logga"
-      ],
-      "Unlimited daily chats": [
-        "Obegränsat antal dagliga chattar"
       ],
       "Unlimited favorites for quick access": [
         "Obegränsade favoriter för snabb åtkomst"
@@ -4894,11 +4888,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Underdomäner för ${ BRAND_NAME } är inte tillgängliga just nu. Försök igen senare eller anslut en domän du äger."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } har uppdaterats. Uppdatera sidan."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } för <${ email }>. Du kan lägga till en annan nyckel eller inaktivera kryptering för denna kontakt för att lösa problemet."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kan också kontrollera vår ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } objekt misslyckades att flyttas",
+        "${ failureItems.length } objekt misslyckades att flyttas"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } är tomt och laddades inte upp"
@@ -4986,6 +4987,9 @@
       ],
       "Cannot export this contact": [
         "Kan inte exportera denna kontakt"
+      ],
+      "Cannot find move target": [
+        "Kan inte hitta mål för flytt"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
@@ -5167,9 +5171,6 @@
       "Expiration date cannot be in the past": [
         "Utgångsdatum kan inte vara i det förflutna"
       ],
-      "Failed loading group members": [
-        "Misslyckades med att ladda gruppmedlemmar"
-      ],
       "Failed to add the files. Try again.": [
         "Misslyckades med att lägga till filerna. Försök igen."
       ],
@@ -5199,6 +5200,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Misslyckades att kryptera bilaga. Försök igen."
+      ],
+      "Failed to expand folder": [
+        "Misslyckades att expandera mapp"
       ],
       "Failed to get invitee keys": [
         "Misslyckades med att hämta nycklar för den inbjudne"
@@ -5372,9 +5376,6 @@
       ],
       "Name must not be empty": [
         "Namn får inte vara tomt"
-      ],
-      "Network error": [
-        "Nätverksfel"
       ],
       "Network error: Please check your connection and try again.": [
         "Nätverksfel: Kontrollera din anslutning och försök igen."
@@ -6584,7 +6585,7 @@
         "Starta gratis provperiod"
       ],
       "Try the new desktop app": [
-        "Prova den nya appen för stationär dator"
+        "Prova den nya skrivbordsappen"
       ],
       "Upgrade now": [
         "Uppgradera nu"
@@ -7655,6 +7656,9 @@
         "Alla dina kontakter kommer att importeras, upp till en gräns på ${ maxContact }",
         "Alla dina kontakter kommer att importeras, upp till en gräns på ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Redan i denna mapp"
+      ],
       "American Express SafeKey logo": [
         "Logga för American Express SafeKey"
       ],
@@ -7764,7 +7768,7 @@
         "Rensa automatiskt bort e-post som flyttats till Papperskorg och Skräppost för mer än 30 dagar sedan."
       ],
       "Automatically delete messages that have been in trash and spam for more than 30 days.": [
-        "Ta bort meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar automatiskt."
+        "Ta bort meddelanden som har legat i Papperskorg och Skräppost i mer än 30 dagar automatiskt."
       ],
       "Automatically sort incoming emails into categories": [
         "Sorterar inkommande e-post automatiskt i kategorier"
@@ -7816,6 +7820,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Kan du inte hitta det du letar efter? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Kan inte flytta en mapp in i sig själv"
+      ],
+      "Can't write into folder": [
+        "Kan inte skriva till mapp"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Kommer du inte ihåg ditt lösenord? Vi kan hjälpa dig att rensa krypterad data från alla kontakter krypterade med denna nyckel och samtidigt avfärda varningen."
@@ -8050,6 +8060,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Vill du signera kontaktdetaljerna igen?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Vill du spara dessa bilagor ändå?"
       ],
       "Do you want to save this attachment anyway?": [
         "Vill du spara denna bilaga ändå?"
@@ -8310,7 +8323,7 @@
         "För fler sökresultat, prova att söka efter detta nyckelord i innehållet i dina e-postmeddelanden."
       ],
       "Forgot password?": [
-        "Gömt lösenord?"
+        "Glömt lösenord?"
       ],
       "forward": [
         "framåt"
@@ -9257,6 +9270,12 @@
       "Seems like you are all caught up for now": [
         "Ser ut som att du är ikapp just nu"
       ],
+      "Select a destination folder": [
+        "Välj en målmapp"
+      ],
+      "Select a folder to move to.": [
+        "Välj en mapp att flytta till."
+      ],
       "Select all ${ elementsCount } in ${ location }": [
         "Välj alla ${ elementsCount } i ${ location }",
         "Välj alla ${ elementsCount } i ${ location }"
@@ -9854,7 +9873,7 @@
         "Uppgradera för att lägga till fler adresser till ditt konto."
       ],
       "Upgrade to automatically delete messages that have been in Trash or Spam for more than 30 days.": [
-        "Uppgradera för att ta bort meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar automatiskt."
+        "Uppgradera för att ta bort meddelanden som har legat i Papperskorg och Skräppost i mer än 30 dagar automatiskt."
       ],
       "Upgrade to create more folders, filters, and addresses.": [
         "Uppgradera för att skapa fler mappar, filter och adresser."
@@ -11255,7 +11274,7 @@
         "Gå till transaktioner"
       ],
       "Go to Updates": [
-        "Gå till uppdateringar"
+        "Gå till Uppdateringar"
       ],
       "Grouped conversations": [
         "Grupperade konversationer"
@@ -11426,7 +11445,7 @@
         "Flyttad till Arkiv"
       ],
       "Moved to Trash": [
-        "Flyttad till papperskorg"
+        "Flyttad till Papperskorg"
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Måste ha minst ${ MIN_PASSWORD_LENGTH } tecken"
@@ -12306,6 +12325,35 @@
         "Aktivera ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME }s varningar"
+      ],
+      "Busy": [
+        "Upptagen"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Det kan vara fel. Om ingenting hittas kan e-postmeddelandet fortfarande vara osäkert."
+      ],
+      "Likely phishing": [
+        "Troligen nätfiske"
+      ],
+      "No clear signs": [
+        "Inga tydliga tecken"
+      ],
+      "Not sure": [
+        "Inte säker"
+      ],
+      "Sent encrypted.": [
+        "Skickat krypterad."
+      ],
+      "This looks like phishing": [
+        "Detta ser ut som nätfiske"
+      ],
+      "Where the links go": [
+        "Dit länkarna leder"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Kod"
@@ -12560,7 +12608,7 @@
         "Schemalagd sändning ångrad"
       ],
       "Scheduling canceled. Message has been moved to Drafts.": [
-        "Schemaläggning avbruten. Meddelande har flyttats till utkast."
+        "Schemaläggning avbruten. Meddelande har flyttats till Utkast."
       ],
       "Sending undone": [
         "Sändning ogjord"
@@ -13656,8 +13704,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "”${ ellipsedName }” skapades utan problem"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "”${ ellipsedName }” flyttad"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } skapat"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } objekt flyttat",
+        "${ numberOfItems } objekt flyttade"
       ],
       "${ reason } has been disabled": [
         "${ reason } har inaktiverats"
@@ -13682,6 +13737,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Mötes-ID kopierat till urklipp"
+      ],
+      "Move ${ n } file": [
+        "Flytta ${ n } fil",
+        "Flytta ${ n } filer"
+      ],
+      "Move ${ n } folder": [
+        "Flytta ${ n } mapp",
+        "Flytta ${ n } mappar"
+      ],
+      "Move ${ n } item": [
+        "Flytta ${ n } objekt",
+        "Flytta ${ n } objekt"
       ],
       "Passcode copied to clipboard": [
         "Lösenkod kopierat till urklipp"
@@ -14138,7 +14205,7 @@
         " besök vårt ${ helpCenterLink } eller ${ contactSupportLink }."
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
-        "**Lägg till en betalningsmetod** för kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "**Lägg till en betalningsmetod** för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Avbryt när som helst innan dess.** Du kommer att kunna använda ${ planTitle } tills provperioden är slut, gratis."
@@ -14887,6 +14954,9 @@
       ],
       "Enter a name": [
         "Ange ett namn"
+      ],
+      "Enter a new folder name": [
+        "Ange ett nytt mappnamn"
       ],
       "Filter folders": [
         "Filtrera mappar"
@@ -17418,6 +17488,9 @@
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Skapa bättre e-post med ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Create a new folder": [
+        "Skapa en ny mapp"
+      ],
       "Create contact": [
         "Skapa kontakt"
       ],
@@ -17841,7 +17914,7 @@
         "Flytta till skräppost"
       ],
       "Move to trash": [
-        "Flytta till papperskorg"
+        "Flytta till Papperskorg"
       ],
       "Moving a scheduled message": [
         "Flyttar ett schemalagt meddelande"

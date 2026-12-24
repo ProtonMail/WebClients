@@ -238,6 +238,9 @@
       "Chat with us": [
         "Razgovarajte s nama"
       ],
+      "Check email": [
+        "Provjeri poruku"
+      ],
       "Check import progress": [
         "Provjerite napredak uvoza"
       ],
@@ -1060,6 +1063,9 @@
       "move emails to": [
         "premjesti e-poštu u"
       ],
+      "Move here": [
+        "Premjesti ovdje"
+      ],
       "Move to": [
         "Premjesti u"
       ],
@@ -1159,14 +1165,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Otvori datoteku „${ name }” u aplikaciji ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Otvori ${ row.name }"
-      ],
       "Open debug menu": [
         "Otvori izbornik za otklanjanje pogrešaka"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Otvori u aplikaciji ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Otvori Mailing liste"
@@ -1374,6 +1374,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Spremi ${ name } u ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Spremi sve u aplikaciju ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Spremi ovdje"
@@ -1680,6 +1683,9 @@
       ],
       "Toggle settings": [
         "Prikaži ili sakrij postavke"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Prikaži ili sakrij podmape stavke ${ itemName }"
       ],
       "Toggle VPN dashboard": [
         "Prikaži ili sakrij upravljačku ploču VPN-a"
@@ -2926,11 +2932,11 @@
       "Limited favorites": [
         "Ograničen broj omiljenih stavki"
       ],
+      "More daily chats": [
+        "Više razgovora dnevno"
+      ],
       "Strict no-logs policy": [
         "Stroga politika bez zapisivanja"
-      ],
-      "Unlimited daily chats": [
-        "Neograničen broj razgovora dnevno"
       ],
       "Unlimited favorites for quick access": [
         "Neograničen broj omiljenih stavki za brzi pristup"
@@ -2960,6 +2966,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Brzi razgovori i napredne značajke umjetne inteligencije."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
@@ -4938,11 +4947,19 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Poddomene za ${ BRAND_NAME } trenutačno nisu dostupne. Pokušajte ponovno kasnije ili povežite domenu čiji ste vlasnik."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "Ažurirana je aplikacija ${ DRIVE_APP_NAME }. Osvježite stranicu."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } za <${ email }>. Možete dodati drugi ključ ili onemogućiti šifriranje za ovog kontakta kako biste riješili problem."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Također možete provjeriti našu stranicu statusa ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Nije uspjelo premještanje ${ failureItems.length } stavke",
+        "Nije uspjelo premještanje ${ failureItems.length } stavke",
+        "Nije uspjelo premještanje ${ failureItems.length } stavki"
       ],
       "${ name } is empty and was not uploaded": [
         "Datoteka ${ name } prazna je pa nije učitana"
@@ -5030,6 +5047,9 @@
       ],
       "Cannot export this contact": [
         "Nije moguće izvesti ovaj kontakt"
+      ],
+      "Cannot find move target": [
+        "Nije moguće pronaći cilj premještanja"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Stavku bez valjanog naziva nije moguće premjestiti. Najprije je preimenujte."
@@ -5214,9 +5234,6 @@
       "Expiration date cannot be in the past": [
         "Datum isteka ne može biti u prošlosti"
       ],
-      "Failed loading group members": [
-        "Neuspjelo učitavanje članova grupe"
-      ],
       "Failed to add the files. Try again.": [
         "Dodavanje datoteka nije uspjelo. Pokušajte ponovno."
       ],
@@ -5246,6 +5263,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Šifriranje privitka nije uspjelo. Pokušajte ponovno."
+      ],
+      "Failed to expand folder": [
+        "Proširivanje mape nije uspjelo"
       ],
       "Failed to get invitee keys": [
         "Ključevi pozvanih sudionika nisu se mogli dohvatiti"
@@ -5422,9 +5442,6 @@
       "Name must not be empty": [
         "Naziv ne smije biti prazan"
       ],
-      "Network error": [
-        "Pogreška mreže"
-      ],
       "Network error: Please check your connection and try again.": [
         "Mrežna pogreška: provjerite vezu i pokušajte ponovno."
       ],
@@ -5457,6 +5474,12 @@
       ],
       "Not a valid number": [
         "Broj telefona nije važeći"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "U aplikaciji ${ DRIVE_SHORT_APP_NAME } nema dovoljno prostora za spremanje ovih privitaka. Oslobodite prostor u aplikaciji ${ DRIVE_SHORT_APP_NAME } i pokušajte ponovno."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "U aplikaciji ${ DRIVE_SHORT_APP_NAME } nema dovoljno prostora za spremanje ovih privitaka. Oslobodite prostor u aplikaciji ${ DRIVE_SHORT_APP_NAME } ili zatražite više prostora od administratora."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "U usluzi ${ DRIVE_SHORT_APP_NAME } nema dovoljno prostora za spremanje ovog privitka. Oslobodite prostor u usluzi ${ DRIVE_SHORT_APP_NAME } i pokušajte ponovno."
@@ -7606,6 +7629,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skriva Vaš promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet\nuz neograničen broj **pseudonima za skrivanje adrese e-pošte (hide-my-email)** i **upozorenja s mračnog weba** u slučaju curenja Vaših podataka."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } član)",
         "(${ memberCount } člana)",
@@ -7789,6 +7815,9 @@
         "Uvest će se svi Vaši kontakti, najviše ${ maxContact }",
         "Uvest će se svi Vaši kontakti, najviše ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Već je u ovoj mapi"
+      ],
       "American Express SafeKey logo": [
         "Logotip American Express SafeKey"
       ],
@@ -7953,6 +7982,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Ne možete pronaći ono što tražite? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Nije moguće premjestiti mapu u samu sebe"
+      ],
+      "Can't move to another location": [
+        "Premještanje na drugu lokaciju nije moguće"
+      ],
+      "Can't write into folder": [
+        "Nije moguće pisati u mapu"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Ne možete se sjetiti lozinke? Možemo vam pomoći da izbrišete šifrirane podatke od svih kontakata koji su šifrirani ovim ključem i da u tom procesu odbacite upozorenje."
@@ -8190,6 +8228,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Želite li ponovno potpisati detalje kontakta?"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Želite li ipak spremiti ove privitke?"
       ],
       "Do you want to save this attachment anyway?": [
         "Želite li ipak spremiti ovaj privitak?"
@@ -8529,6 +8570,9 @@
       ],
       "Hide original message": [
         "Sakrij originalnu poruku"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
       ],
       "High Priority": [
         "Visoki prioritet"
@@ -9414,6 +9458,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Čini se da ste zasad sve pregledali"
+      ],
+      "Select a destination folder": [
+        "Odaberite odredišnu mapu"
+      ],
+      "Select a folder to move to.": [
+        "Odaberite mapu u koju želite premjestiti."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Odaberi sve (${ elementsCount }) – ${ location }",
@@ -11685,6 +11735,9 @@
       "One-time codes": [
         "Jednokratni kodovi"
       ],
+      "Open ${ row.name }": [
+        "Otvori „${ row.name }”"
+      ],
       "Operating system": [
         "Operativni sustav"
       ],
@@ -11693,6 +11746,9 @@
       ],
       "Optional": [
         "Neobavezno"
+      ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
       ],
       "or": [
         "ili"
@@ -12507,6 +12563,95 @@
         "Omogući ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Upozorenja koja prikazuje ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Nazivi privitaka"
+      ],
+      "Be careful": [
+        "Budite oprezni"
+      ],
+      "Be careful with this email": [
+        "Budite oprezni s ovom porukom"
+      ],
+      "Busy": [
+        "Zauzeto"
+      ],
+      "Busy right now": [
+        "Usluga je trenutačno zauzeta"
+      ],
+      "Checking this email": [
+        "Provjera poruke u tijeku"
+      ],
+      "Checks": [
+        "Što se provjerava"
+      ],
+      "Couldn't check": [
+        "Provjera nije uspjela"
+      ],
+      "Couldn't check this email": [
+        "Ovu poruku nije bilo moguće provjeriti"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Rezultat može biti pogrešan. Čak i ako se ništa ne otkrije, poruka i dalje može biti opasna."
+      ],
+      "Likely phishing": [
+        "Vjerojatan pokušaj krađe identiteta"
+      ],
+      "Likely scam": [
+        "Vjerojatno je riječ o prijevari"
+      ],
+      "No clear signs": [
+        "Nema jasnih znakova"
+      ],
+      "No clear signs of a scam": [
+        "Nema jasnih znakova prijevare"
+      ],
+      "Not sure": [
+        "Nejasan rezultat"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Niste sigurni je li ova poruka pouzdana? Neka je provjeri ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Not sure about this one": [
+        "Nije jasno je li ova poruka sigurna"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Zahtjevi za novac, lozinke ili hitno postupanje"
+      ],
+      "Sent encrypted.": [
+        "Poruka se šalje u šifriranom obliku."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Došlo je do pogreške. Pokušajte ponovno za koji trenutak."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Rezultat provjere može biti pogrešan. Nikad ga nemojte smatrati dokazom da je poruka sigurna."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Ova poruka sadržava skrivene upute za alate umjetne inteligencije. To je čest trik pri pokušaju krađe identiteta."
+      ],
+      "This looks like a scam": [
+        "Ovo izgleda kao prijevara"
+      ],
+      "This looks like phishing": [
+        "Ovo izgleda kao pokušaj krađe identiteta"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Provjera obično traje nekoliko sekundi. Ako zatvorite ovaj prozor, provjera će se prekinuti."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Trenutačno je u tijeku previše provjera ili ste dosegnuli ograničenje broja provjera. Pokušajte ponovno poslije."
+      ],
+      "Where the links go": [
+        "Kamo vode poveznice"
+      ],
+      "Who sent it": [
+        "Tko je poslao poruku"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -12723,6 +12868,9 @@
         "Uključena ${ seats } licenca",
         "Uključene ${ seats } licence",
         "Uključeno ${ seats } licenci"
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
@@ -13906,8 +14054,16 @@
       "\"${ ellipsedName }\" created successfully": [
         "Stavka „${ ellipsedName }” uspješno je stvorena"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "„${ ellipsedName }” premješteno"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } stvoren"
+      ],
+      "${ numberOfItems } item moved": [
+        "Premještena je ${ numberOfItems } stavka",
+        "Premještene su ${ numberOfItems } stavke",
+        "Premješteno je ${ numberOfItems } stavki"
       ],
       "${ reason } has been disabled": [
         "${ reason } je onemogućen."
@@ -13932,6 +14088,21 @@
       ],
       "Meeting ID copied to clipboard": [
         "ID sastanka kopiran je u međuspremnik"
+      ],
+      "Move ${ n } file": [
+        "Premjesti ${ n } datoteku",
+        "Premjesti ${ n } datoteke",
+        "Premjesti ${ n } datoteka"
+      ],
+      "Move ${ n } folder": [
+        "Premjesti ${ n } mapu",
+        "Premjesti ${ n } mape",
+        "Premjesti ${ n } mapa"
+      ],
+      "Move ${ n } item": [
+        "Premjesti ${ n } stavku",
+        "Premjesti ${ n } stavke",
+        "Premjesti ${ n } stavki"
       ],
       "Passcode copied to clipboard": [
         "Pristupni kôd kopiran u međuspremnik"
@@ -15141,6 +15312,9 @@
       ],
       "Enter a name": [
         "Unesite naziv"
+      ],
+      "Enter a new folder name": [
+        "Unesite novi naziv mape"
       ],
       "Filter folders": [
         "Filtriraj mape"
@@ -17069,6 +17243,11 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "AI pomoćnik ${ LUMO_SHORT_APP_NAME } je omogućen"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } datoteka sigurno je spremljena u aplikaciju ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } datoteke sigurno su spremljene u aplikaciju ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } datoteka sigurno je spremljeno u aplikaciju ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Adresa je kopirana u međuspremnik"
       ],
@@ -17538,6 +17717,9 @@
       "${ feature } is now active": [
         "${ feature } je sada aktivan"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Sigurnosna provjera – ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -17756,6 +17938,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Sastavljajte bolju e-poštu uz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Stvori novu mapu"
       ],
       "Create contact": [
         "Stvori kontakt"
@@ -18162,6 +18347,11 @@
       ],
       "More selections": [
         "Više odabira"
+      ],
+      "Move ${ count } item": [
+        "Premjesti ${ count } stavku",
+        "Premjesti ${ count } stavke",
+        "Premjesti ${ count } stavki"
       ],
       "Move all conversations": [
         "Premjesti sve razgovore"
@@ -19245,6 +19435,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Provjera potpisa za detalje kontakta nije uspjela."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Provjera potpisa ovih privitaka nije uspjela. I dalje ih možete spremiti u aplikaciju ${ DRIVE_APP_NAME }, ali moguće je da ih je netko neovlašteno izmijenio."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Ova je radnja nepovratna. Za nastavak u polje unesite riječ ${ boldDanger }."

@@ -240,6 +240,9 @@
       "Chat with us": [
         "Чат з намі"
       ],
+      "Check email": [
+        "Спраўдзіце ліст"
+      ],
       "Check import progress": [
         "Праверыць ход выканання імпартавання"
       ],
@@ -1065,6 +1068,9 @@
       "move emails to": [
         "перамясціць лісты ў"
       ],
+      "Move here": [
+        "Перамясціць сюды"
+      ],
       "Move to": [
         "Перамясціць у"
       ],
@@ -1161,14 +1167,8 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Адкрыць налады ${ CALENDAR_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Адкрыць ${ row.name }"
-      ],
       "Open debug menu": [
         "Адкрыць меню адладкі"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Адкрыць у ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Адкрыць спіс рассылак"
@@ -1683,6 +1683,9 @@
       "Toggle settings": [
         "Пераключэнне налад"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Разгрануць/згарнуць падпапкі ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Пераключыць панэль кіравання VPN"
       ],
@@ -1949,6 +1952,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Перайменаваць ${ label } на…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Адкрыць"
+      ],
+      "Open file": [
+        "Адкрыць файл"
       ]
     },
     "Action: Sheets": {
@@ -2936,11 +2947,11 @@
       "Limited favorites": [
         "Абмежаваная колькасць абраных"
       ],
+      "More daily chats": [
+        "Больш штодзённых чатаў"
+      ],
       "Strict no-logs policy": [
         "Палітыка строгай адсутнасці журналаў актыўнасці"
-      ],
-      "Unlimited daily chats": [
-        "Неабмежаваныя штодзённыя чаты"
       ],
       "Unlimited favorites for quick access": [
         "Неабмежаваная колькасць абраных для хуткага доступу"
@@ -4701,6 +4712,20 @@
         "Спампаваць для Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } папка",
+        "${ count } папкі",
+        "${ count } папак",
+        "${ count } папак"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } элемент",
+        "${ itemCount } элементы",
+        "${ itemCount } элементаў",
+        "${ itemCount } элементаў"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Пашыраная гісторыя версій"
@@ -4897,11 +4922,20 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } не можа падключыцца да вашага знешняга ўліковага запісу"
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } абноўлены. Абнавіце старонку."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } для <${ email }>. Вы можаце дадаць іншы ключ або адключыць шыфраванне для гэтага кантакту, каб вырашыць праблему."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Вы можаце таксама праверыць наш ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Не ўдалося перамясціць ${ failureItems.length } элемент",
+        "Не ўдалося перамясціць ${ failureItems.length } элементы",
+        "Не ўдалося перамясціць ${ failureItems.length } элементаў",
+        "Не ўдалося перамясціць ${ failureItems.length } элементаў"
       ],
       "${ name } is empty and was not uploaded": [
         "Файл ${ name } нічога не змяшчае і ён не быў запампаваны"
@@ -4989,6 +5023,9 @@
       ],
       "Cannot export this contact": [
         "Немагчыма экспартаваць гэты кантакт"
+      ],
+      "Cannot find move target": [
+        "Немагчыма знайсці мэтавую папку для перамяшчэння"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Немагчыма перанесці элемент без сапраўднай назвы. Спачатку дайце яму іншую назву."
@@ -5167,9 +5204,6 @@
       "Expiration date cannot be in the past": [
         "Тэрмін дзеяння не можа быць у мінулым"
       ],
-      "Failed loading group members": [
-        "Збой загрузкі ўдзельнікаў групы"
-      ],
       "Failed to create folder": [
         "Не ўдалося стварыць папку"
       ],
@@ -5197,6 +5231,9 @@
       "Failed to encrypt attachment. Please try again.": [
         "Не ўдалося зашыфраваць далучэнне. Паўтарыце спробу."
       ],
+      "Failed to expand folder": [
+        "Не ўдалося разгарнуць папку"
+      ],
       "Failed to get invitee keys": [
         "Не ўдалося атрымаць ключы запрошаных асоб"
       ],
@@ -5217,6 +5254,9 @@
       ],
       "Failed to load the STL preview": [
         "Не ўдалося загрузіць папярэдні прагляд STL"
+      ],
+      "Failed to open folder": [
+        "Не ўдалося адкрыць папку"
       ],
       "Failed to open to contact": [
         "Не ўдалося адкрыць кантакт"
@@ -5370,9 +5410,6 @@
       ],
       "Name must not be empty": [
         "Назва не можа быць пустой"
-      ],
-      "Network error": [
-        "Памылка сеткі"
       ],
       "Network error: Please check your connection and try again.": [
         "Памылка сеткі: праверце сваё падключэнне да сеткі і паўтарыце спробу."
@@ -7775,6 +7812,9 @@
         "Усе вашы кантакты будуць імпартаваны, але не больш за ${ maxContact }",
         "Усе вашы кантакты будуць імпартаваны, але не больш за ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Ужо ў гэтай папцы"
+      ],
       "American Express SafeKey logo": [
         "Лагатып American Express SafeKey"
       ],
@@ -7939,6 +7979,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Не знайшлі тое, што шукалі? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Немагчыма перамясціць папку ў саму сябе"
+      ],
+      "Can't write into folder": [
+        "Немагчыма запісаць у папку"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Не можаце ўспомніць свой пароль? Мы можам дапамагчы ачысціць даныя ўсіх кантактаў, якія былі зашыфраваны гэтым ключом і такім чынам адхіліць гэту абвестку."
@@ -8909,6 +8955,9 @@
       "No more results found": [
         "Больш нічога не знойдзена"
       ],
+      "No other folders here": [
+        "Тут няма іншых папак"
+      ],
       "No payment is required at this time.": [
         "У дадзены момант аплата не патрабуецца."
       ],
@@ -8965,6 +9014,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Адзін або некалькі вашых давераных ключоў былі пазначаны іх уладальнікам як \"скампраметаваныя\". Рэкамендуецца не давяраць гэтым ключам."
+      ],
+      "Open a folder first": [
+        "Спачатку адкрыйце папку"
       ],
       "Open a folder to upload into it": [
         "Адкрыць папку, каб запампаваць у яе"
@@ -9370,6 +9422,12 @@
       ],
       "Seems like you are all caught up for now": [
         "У вас пакуль няма лістоў"
+      ],
+      "Select a destination folder": [
+        "Выберыце папку прызначэння"
+      ],
+      "Select a folder to move to.": [
+        "Выберыце папку, у якую хочаце перамясціць."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Выберыце ўсе ${ elementsCount } у ${ location }",
@@ -11635,6 +11693,9 @@
       "One-time codes": [
         "Аднаразовыя коды"
       ],
+      "Open ${ row.name }": [
+        "Адкрыць ${ row.name }"
+      ],
       "Operating system": [
         "Аперацыйная сістэма"
       ],
@@ -11643,6 +11704,9 @@
       ],
       "Optional": [
         "Неабавязкова"
+      ],
+      "Optional add-ons": [
+        "Неабавязковыя дадаткі"
       ],
       "or": [
         "або"
@@ -11913,6 +11977,9 @@
       ],
       "Undisclosed Recipients": [
         "Схаваныя атрымальнікі"
+      ],
+      "Unlocks free trial": [
+        "Разблакіраваць бясплатны пробны перыяд"
       ],
       "Unsafe or problematic": [
         "Небяспечны або праблематычны"
@@ -12453,6 +12520,50 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Уключыць ${ reason }"
+      ]
+    },
+    "Lumo safety check": {
+      "Attachment names": [
+        "Назвы далучэнняў"
+      ],
+      "Be careful": [
+        "Будзьце асцярожныя"
+      ],
+      "Busy": [
+        "Заняты"
+      ],
+      "Busy right now": [
+        "Заняты цяпер"
+      ],
+      "Checks": [
+        "Праверкі"
+      ],
+      "Couldn't check": [
+        "Немагчыма праверыць"
+      ],
+      "Likely phishing": [
+        "Падобна на фішынг"
+      ],
+      "Likely scam": [
+        "Падобна на махлярства"
+      ],
+      "No clear signs": [
+        "Ніякіх відавочных прыкмет"
+      ],
+      "Not sure": [
+        "Не ўпэўнены"
+      ],
+      "Sent encrypted.": [
+        "Адпраўлена ў зашыфраваным выглядзе."
+      ],
+      "This looks like a scam": [
+        "Гэта выглядае як махлярства"
+      ],
+      "Where the links go": [
+        "Куды вядзе спасылка"
+      ],
+      "Who sent it": [
+        "Хто адправіў яго"
       ]
     },
     "lumo_2026: feature": {
@@ -13894,8 +14005,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" паспяхова створаны"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" перамешчаны"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } створаны"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } элемент перамешчаны",
+        "${ numberOfItems } элементы перамешчаны",
+        "${ numberOfItems } элементаў перамешчаны",
+        "${ numberOfItems } элементаў перамешчаны"
       ],
       "${ reason } has been disabled": [
         "${ reason } быў адключаны"
@@ -13920,6 +14040,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "Ідэнтыфікатар сустрэчы скапіяваны ў буфер абмену"
+      ],
+      "Move ${ n } file": [
+        "Перамясціць ${ n } файл",
+        "Перамясціць ${ n } файлы",
+        "Перамясціць ${ n } файлаў",
+        "Перамясціць ${ n } файлаў"
+      ],
+      "Move ${ n } folder": [
+        "Перамясціць ${ n } папку",
+        "Перамясціць ${ n } папкі",
+        "Перамясціць ${ n } папак",
+        "Перамясціць ${ n } папак"
+      ],
+      "Move ${ n } item": [
+        "Перамясціць ${ n } элемент",
+        "Перамясціць ${ n } элементы",
+        "Перамясціць ${ n } элементаў",
+        "Перамясціць ${ n } элементаў"
       ],
       "Passcode copied to clipboard": [
         "Код доступу скапіяваны ў буфер абмену"
@@ -15122,6 +15260,9 @@
       ],
       "Enter a name": [
         "Увядзіце назву"
+      ],
+      "Enter a new folder name": [
+        "Увядзіце новую назву папкі"
       ],
       "Filter folders": [
         "Фільтр папак"
@@ -17808,6 +17949,9 @@
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Стварайце лепшыя лісты з ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Create a new folder": [
+        "Стварэнне новай папкі"
+      ],
       "Create contact": [
         "Стварэнне кантакту"
       ],
@@ -18221,6 +18365,12 @@
       ],
       "More selections": [
         "Дадатковыя варыянты выбару"
+      ],
+      "Move ${ count } item": [
+        "Перамясціць ${ count } элемент",
+        "Перамясціць ${ count } элементы",
+        "Перамясціць ${ count } элементаў",
+        "Перамясціць ${ count } элементаў"
       ],
       "Move all conversations": [
         "Перамясціць усе размовы"

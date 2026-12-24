@@ -236,6 +236,9 @@
       "Chat with us": [
         "Επικοινωνήστε μαζί μας"
       ],
+      "Check email": [
+        "΄Ελεγχος email"
+      ],
       "Check import progress": [
         "Προβολή προόδου εισαγωγής"
       ],
@@ -1055,8 +1058,14 @@
       "move emails to": [
         "μεταφέρετε τα email στο"
       ],
+      "Move here": [
+        "Μετακίνηση εδώ"
+      ],
       "Move to": [
         "Μεταφορά σε"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Μετακίνηση σε φάκελο στο ${ DRIVE_APP_NAME }"
       ],
       "Move to archive": [
         "Μετακίνηση στα αρχειοθετημένα"
@@ -1154,14 +1163,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Άνοιγμα του ${ name } στο ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Άνοιγμα ${ row.name }"
-      ],
       "Open debug menu": [
         "Άνοιγμα μενού εντοπισμού σφαλμάτων"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Άνοιγμα σε ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Ανοίξτε τις Λίστες αλληλογραφίας"
@@ -1369,6 +1372,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Αποθήκευση ${ name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Αποθήκευση όλων στο ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Αποθήκευση εδώ"
@@ -1676,6 +1682,9 @@
       "Toggle settings": [
         "Εναλλαγή ρυθμίσεων"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Εναλλαγή υποφακέλων του ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Εναλλαγή πίνακα ελέγχου VPN"
       ],
@@ -1936,6 +1945,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Μετονομάστε ${ label } σε…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Άνοιγμα"
+      ],
+      "Open file": [
+        "Άνοιγμα αρχείου"
       ]
     },
     "Action: Sheets": {
@@ -2899,11 +2916,11 @@
       "Limited favorites": [
         "Περιορισμένα αγαπημένα"
       ],
+      "More daily chats": [
+        "Περισσότερες καθημερινές συνομιλίες"
+      ],
       "Strict no-logs policy": [
         "Αυστηρή πολιτική μη διατήρησης αρχείων καταγραφής"
-      ],
-      "Unlimited daily chats": [
-        "Απεριόριστες καθημερινές συνομιλίες"
       ],
       "Unlimited favorites for quick access": [
         "Απεριόριστα αγαπημένα για γρήγορη πρόσβαση"
@@ -2933,6 +2950,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Υψηλής ταχύτητας συνομιλίες και προηγμένα χαρακτηριστικά AI."
+      ],
+      "Privacy-first AI assistant": [
+        "Βοηθός Τεχνητής Νοημοσύνης με προτεραιότητα την προστασία της ιδιωτικής ζωής"
       ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
@@ -4894,11 +4914,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "Το ${ DRIVE_APP_NAME } έχει ενημερωθεί. Παρακαλούμε ανανεώστε τη σελίδα."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } για <${ email }>. Μπορείτε να προσθέσετε ένα άλλο κλειδί ή να απενεργοποιήσετε την κρυπτογράφηση για αυτήν την επαφή για να επιλύσετε το ζήτημα."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Μπορείτε επίσης να ελέγξετε την ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείου",
+        "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείων"
       ],
       "${ name } is empty and was not uploaded": [
         "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
@@ -4986,6 +5013,9 @@
       ],
       "Cannot export this contact": [
         "Δεν είναι δυνατή η εξαγωγή αυτής της επαφής"
+      ],
+      "Cannot find move target": [
+        "Δεν είναι δυνατή η εύρεση προορισμού μετακίνησης"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Δεν είναι δυνατή η μετακίνηση στοιχείου χωρίς έγκυρο όνομα. Παρακαλούμε μετονομάστε το στοιχείο πρώτα."
@@ -5078,6 +5108,16 @@
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "Δεν ήταν δυνατή η επισύναψη ${ fileCount } αρχείου από το ${ DRIVE_APP_NAME }: ${ names }",
+        "Δεν ήταν δυνατή η επισύναψη ${ fileCount } αρχείων από το ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "Δεν ήταν δυνατή η σύναψη του ${ shownFileName } από το ${ DRIVE_APP_NAME }. Τα συνημμένα περιορίζονται σε ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "Δεν ήταν δυνατή η επισύναψη του ${ shownFileName } από το ${ DRIVE_APP_NAME }. Δοκιμάστε ξανά."
+      ],
       "Couldn't load this folder.": [
         "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
       ],
@@ -5167,9 +5207,6 @@
       "Expiration date cannot be in the past": [
         "Η ημερομηνία λήξης δεν μπορεί να είναι στο παρελθόν"
       ],
-      "Failed loading group members": [
-        "Αποτυχία φόρτωσης μελών ομάδας"
-      ],
       "Failed to add the files. Try again.": [
         "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
       ],
@@ -5199,6 +5236,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Αποτυχία κρυπτογράφησης του συννημένου. Παρακαλούμε δοκιμάστε ξανά."
+      ],
+      "Failed to expand folder": [
+        "Αποτυχία ανάπτυξης φακέλου"
       ],
       "Failed to get invitee keys": [
         "Αποτυχία λήψης των κλειδιών του προσκεκλημένου"
@@ -5373,9 +5413,6 @@
       "Name must not be empty": [
         "Το όνομα δεν πρέπει να είναι κενό"
       ],
-      "Network error": [
-        "Σφάλμα δικτύου"
-      ],
       "Network error: Please check your connection and try again.": [
         "Σφάλμα δικτύου. Παρακαλούμε ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
       ],
@@ -5408,6 +5445,12 @@
       ],
       "Not a valid number": [
         "Μη έγκυρος αριθμός"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στο ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτών των συνημμένων. Ελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } και δοκιμάστε ξανά."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτών των συνημμένων. Απελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } ή επικοινωνήστε με τον διαχειριστή σας για να αποκτήσετε περισσότερο αποθηκευτικό χώρο."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στο ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτού του συνημμένου. Ελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } και δοκιμάστε ξανά."
@@ -7478,6 +7521,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας\n— απεριόριστα **hide-my-email ψευδώνυμα** και **ειδοποιήσεις dark-web** εάν τα δεδομένα σας διαρρεύσουν ποτέ."
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας, με απεριόριστα hide-my-email ψευδώνυμα και ειδοποιήσεις dark-web σε περίπτωση διαρροής των δεδομένων σας."
+      ],
       "(${ memberCount } member)": [
         "(${ memberCount } μέλος)",
         "(${ memberCount } μέλη)"
@@ -7655,6 +7701,9 @@
         "Όλες οι επαφές σας θα εισαχθούν, μέχρι το όριο των ${ maxContact }",
         "Όλες οι επαφές σας θα εισαχθούν, μέχρι το όριο των ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Ήδη σε αυτόν το φάκελο"
+      ],
       "American Express SafeKey logo": [
         "λογότυπο American Express SafeKey"
       ],
@@ -7816,6 +7865,15 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Δεν βρίσκετε αυτό που ψάχνετε; ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Δεν είναι δυνατή η μετακίνηση ενός φακέλου μέσα στον ίδιο τον φάκελο"
+      ],
+      "Can't move to another location": [
+        "Δεν είναι δυνατή η μετακίνηση σε άλλη τοποθεσία"
+      ],
+      "Can't write into folder": [
+        "Δεν είναι δυνατή η εγγραφή στον φάκελο"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Δεν μπορείτε να θυμηθείτε τον κωδικό σας; Μπορούμε να σας βοηθήσουμε να διαγράψετε τα κρυπτογραφημένα δεδομένα όλων των επαφών που κρυπτογραφούνται με αυτό το κλειδί και κατά τη διάρκεια της διαδικασίας να απορρίψετε την ειδοποίηση."
@@ -8050,6 +8108,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Θέλετε να υπογράψετε ξανά τα στοιχεία της επαφής;"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Θέλετε να αποθηκεύσετε αυτά τα συνημμένα ούτως ή άλλως;"
       ],
       "Do you want to save this attachment anyway?": [
         "Θέλετε να αποθηκεύσετε αυτό το συνημμένο ούτως ή άλλως;"
@@ -8380,6 +8441,9 @@
       ],
       "Hide original message": [
         "Απόκρυψη αρχικού μηνύματος"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email ψευδωνύμα και ειδοποιήσεις dark-web"
       ],
       "High Priority": [
         "Υψηλή προτεραιότητα"
@@ -9256,6 +9320,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Φαίνεται ότι είστε πλήρως ενημερωμένοι για τώρα"
+      ],
+      "Select a destination folder": [
+        "Επιλέξτε φάκελο προορισμού"
+      ],
+      "Select a folder to move to.": [
+        "Επιλέξτε έναν φάκελο στον οποίο θέλετε να μετακινήσετε τα δεδομένα."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Επιλογή όλων ${ elementsCount } σε ${ location }",
@@ -11485,6 +11555,9 @@
       "One-time codes": [
         "Κωδικοί μίας χρήσης"
       ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
+      ],
       "Operating system": [
         "Λειτουργικό σύστημα (OS)"
       ],
@@ -11493,6 +11566,9 @@
       ],
       "Optional": [
         "Προαιρετικό"
+      ],
+      "Optional add-ons": [
+        "Προαιρετικά πρόσθετα"
       ],
       "or": [
         "ή"
@@ -12306,6 +12382,95 @@
         "Ενεργοποίηση ${ reason }"
       ]
     },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "${ BRAND_NAME } προειδοποιήσεις"
+      ],
+      "Attachment names": [
+        "Ονόματα συνημμένων"
+      ],
+      "Be careful": [
+        "Προσέξτε"
+      ],
+      "Be careful with this email": [
+        "Να είστε προσεκτικοί με αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Busy": [
+        "Απασχολημένο"
+      ],
+      "Busy right now": [
+        "Απασχολημένο αυτή τη στιγμή"
+      ],
+      "Checking this email": [
+        "Έλεγχος αυτού του μηνύματος ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Checks": [
+        "Έλεγχοι"
+      ],
+      "Couldn't check": [
+        "Ο έλεγχος δεν ήταν δυνατός"
+      ],
+      "Couldn't check this email": [
+        "Δεν ήταν δυνατός ο έλεγχος αυτού του μηνύματος ηλεκτρονικού ταχυδρομείου"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Μπορεί να είναι λάθος. Εάν δε βρεθεί τίποτα, το μήνυμα ηλεκτρονικού ταχυδρομείου ενδέχεται να μην είναι ασφαλές."
+      ],
+      "Likely phishing": [
+        "Πιθανό ηλεκτρονικό ψάρεμα"
+      ],
+      "Likely scam": [
+        "Πιθανότατα απάτη"
+      ],
+      "No clear signs": [
+        "Δεν υπάρχουν σαφή σημάδια"
+      ],
+      "No clear signs of a scam": [
+        "Δεν υπάρχουν σαφή σημάδια απάτης"
+      ],
+      "Not sure": [
+        "Δεν είναι σίγουρο"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Δεν είστε σίγουροι για αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου; Ας το ρίξει μια ματιά το ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Not sure about this one": [
+        "Δεν είμαι σίγουρος για αυτό"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Αιτήματα για χρήματα, κωδικούς πρόσβασης ή γρήγορη ενέργεια"
+      ],
+      "Sent encrypted.": [
+        "Αποστέλλεται κρυπτογραφημένο."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Κάτι πήγε στραβά. Προσπάθησε ξανά σε λίγο."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Αυτός ο έλεγχος μπορεί να είναι λανθασμένος. Μην το εκλάβετε ποτέ ως απόδειξη ότι ένα μήνυμα ηλεκτρονικού ταχυδρομείου είναι ασφαλές."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου περιέχει κρυφές οδηγίες που απευθύνονται σε εργαλεία Τεχνητής Νοημοσύνης. Πρόκειται για ένα συνηθισμένο κόλπο ηλεκτρονικού ψαρέματος."
+      ],
+      "This looks like a scam": [
+        "Αυτό μοιάζει με απάτη"
+      ],
+      "This looks like phishing": [
+        "Αυτό μοιάζει με ηλεκτρονικό ψάρεμα"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Αυτό συνήθως διαρκεί μερικά δευτερόλεπτα. Το κλείσιμο αυτού του παραθύρου διακόπτει τον έλεγχο."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Υπάρχουν πάρα πολλοί έλεγχοι αυτήν τη στιγμή ή έχετε φτάσει το όριό σας προς το παρόν. Δοκιμάστε ξανά αργότερα."
+      ],
+      "Where the links go": [
+        "Πού πηγαίνουν οι σύνδεσμοι"
+      ],
+      "Who sent it": [
+        "Ποιος το έστειλε"
+      ]
+    },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
@@ -12508,6 +12673,9 @@
       "${ seats } seat included": [
         "${ seats } θέση περιλαμβάνεται",
         "${ seats } θέσεις περιλαμβάνονται"
+      ],
+      "End-to-end encrypted video calls": [
+        "Διατερματικά κρυπτογραφημένες βιντεοκλήσεις"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Μπορείτε να έχετε έως και ${ TRIAL_MAX_MEET_SEATS } θέσεις ${ MEET_SHORT_APP_NAME } κατά τη διάρκεια της δοκιμαστικής περιόδου."
@@ -13656,8 +13824,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "Το \"${ ellipsedName }\" δημιουργήθηκε επιτυχώς"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "Το \"${ ellipsedName }\" μετακινήθηκε"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } δημιουργήθηκε"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } στοιχείο μετακινήθηκε",
+        "${ numberOfItems } στοιχεία μετακινήθηκαν"
       ],
       "${ reason } has been disabled": [
         "${ reason } έχει απενεργοποιηθεί"
@@ -13682,6 +13857,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "Το αναγνωριστικό σύσκεψης αντιγράφηκε στο πρόχειρο"
+      ],
+      "Move ${ n } file": [
+        "Μετακίνηση ${ n } αρχείου",
+        "Μετακίνηση ${ n } αρχείων"
+      ],
+      "Move ${ n } folder": [
+        "Μετακίνηση ${ n } φακέλου",
+        "Μετακίνηση ${ n } φακέλων"
+      ],
+      "Move ${ n } item": [
+        "Μετακίνηση ${ n } στοιχείου",
+        "Μετακίνηση ${ n } στοιχείων"
       ],
       "Passcode copied to clipboard": [
         "Ο κωδικός πρόσβασης αντιγράφηκε στο πρόχειρο"
@@ -14881,6 +15068,9 @@
       ],
       "Enter a name": [
         "Πληκτρολογήστε ένα όνομα"
+      ],
+      "Enter a new folder name": [
+        "Παρακαλούμε εισάγετε ένα νέο όνομα φακέλου"
       ],
       "Filter folders": [
         "Φιλτράρισμα φακέλων"
@@ -16742,6 +16932,10 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "Ο βοηθός ΤΝ ${ LUMO_SHORT_APP_NAME } είναι ενεργοποιημένος"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } αρχείο αποθηκεύτηκε με ασφάλεια στο ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } αρχεία αποθηκεύτηκαν με ασφάλεια στο ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Η διεύθυνση αντιγράφηκε στο πρόχειρο"
       ],
@@ -17196,6 +17390,9 @@
       "${ feature } is now active": [
         "Το ${ feature } είναι πλέον ενεργό"
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Έλεγχος Ασφαλείας ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } βοηθός γραφής"
       ],
@@ -17411,6 +17608,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Δημιουργήστε καλύτερα email με το ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Δημιουργία νέου φακέλου"
       ],
       "Create contact": [
         "Δημιουργία επαφής"
@@ -17809,6 +18009,10 @@
       ],
       "More selections": [
         "Περισσότερες επιλογές"
+      ],
+      "Move ${ count } item": [
+        "Μετακίνηση ${ count } στοιχείου",
+        "Μετακίνηση ${ count } στοιχείων"
       ],
       "Move all conversations": [
         "Μετακίνηση όλων των συνομιλιών"
@@ -18874,6 +19078,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Η επαλήθευση της υπογραφής των στοιχείων επαφής απέτυχε."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Η επαλήθευση των υπογραφών αυτών των συνημμένων απέτυχε. Μπορείτε ακόμη να τα αποθηκεύσετε στο ${ DRIVE_APP_NAME }, αλλά μπορεί να είχαν παραβιαστεί."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Αυτή η ενέργεια είναι μη αναστρέψιμη. Παρακαλώ εισάγετε τη λέξη ${ boldDanger } στο πεδίο για να συνεχίσετε."

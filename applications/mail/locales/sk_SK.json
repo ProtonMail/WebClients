@@ -1161,14 +1161,8 @@
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otvoriť nastavenia ${ CALENDAR_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Otvoriť položku ${ row.name }"
-      ],
       "Open debug menu": [
         "Otvoriť ladiace menu"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Otvoriť v ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Otvoriť Distribučné zoznamy"
@@ -1679,6 +1673,9 @@
       ],
       "Toggle settings": [
         "Prepnúť nastavenia"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Zobraziť/skryť podpriečinky položky ${ itemName }"
       ],
       "Toggle VPN dashboard": [
         "Prepnúť VPN nástenku"
@@ -2949,9 +2946,6 @@
       ],
       "Strict no-logs policy": [
         "Prísna zásada neuchovávania záznamov"
-      ],
-      "Unlimited daily chats": [
-        "Neobmedzené denné chaty"
       ],
       "Unlimited favorites for quick access": [
         "Neobmedzené obľúbené položky pre rýchly prístup"
@@ -4938,11 +4932,20 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } bol aktualizovaný. Obnovte stránku, prosím."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } pre <${ email }>. Problém môžete vyriešiť pridaním iného kľúča alebo vypnutím šifrovania pre tento kontakt."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Môžete tiež pozrieť, čo hovorí naša ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "${ failureItems.length } položku sa nepodarilo presunúť",
+        "${ failureItems.length } položky sa nepodarilo presunúť",
+        "${ failureItems.length } položiek sa nepodarilo presunúť",
+        "${ failureItems.length } položiek sa nepodarilo presunúť"
       ],
       "${ name } is empty and was not uploaded": [
         "Súbor ${ name } je prázdny, preto sa nenahral"
@@ -5030,6 +5033,9 @@
       ],
       "Cannot export this contact": [
         "Nie je možné exportovať tento kontakt"
+      ],
+      "Cannot find move target": [
+        "Cieľ presunu nebol nájdený"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Položku bez platného názvu nie je možné presunúť, najskôr ju premenujte, prosím"
@@ -5217,9 +5223,6 @@
       "Expiration date cannot be in the past": [
         "Dátum ukončenia platnosti nemôže byť v minulosti"
       ],
-      "Failed loading group members": [
-        "Chyba pri načítavaní členov skupiny"
-      ],
       "Failed to add the files. Try again.": [
         "Súbory sa nepodarilo pridať. Skúste to znova."
       ],
@@ -5249,6 +5252,9 @@
       ],
       "Failed to encrypt attachment. Please try again.": [
         "Zlyhalo rozšifrovanie správy, skúste to znova."
+      ],
+      "Failed to expand folder": [
+        "Nepodarilo sa rozbaliť priečinok"
       ],
       "Failed to get invitee keys": [
         "Nepodarilo sa získať kľúče pozvaných osôb"
@@ -5423,9 +5429,6 @@
       ],
       "Name must not be empty": [
         "Názov nesmie byť prázdny"
-      ],
-      "Network error": [
-        "Chyba siete"
       ],
       "Network error: Please check your connection and try again.": [
         "Chyba siete, skontrolujte pripojenie a skúste to znova."
@@ -7870,6 +7873,9 @@
         "Všetky vaše kontakty budú importované až do limitu ${ maxContact }",
         "Všetky vaše kontakty budú importované až do limitu ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Už sa nachádza v tomto priečinku"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -8037,6 +8043,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Nenašli ste, čo ste hľadali? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Priečinok nie je možné presunúť sám do seba"
+      ],
+      "Can't write into folder": [
+        "Do priečinka nie je možné zapisovať"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Nepamätáte si heslo? Môžeme vám pomôcť vymazať zašifrované údaje všetkých kontaktov zašifrovaných týmto kľúčom a počas toho zrušiť upozornenie."
@@ -9492,6 +9504,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Zdá sa, že všetko je nateraz aktuálne"
+      ],
+      "Select a destination folder": [
+        "Vyberte cieľový priečinok"
+      ],
+      "Select a folder to move to.": [
+        "Vyberte priečinok na presun."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Vybrať ${ elementsCount } v ${ location }",
@@ -14064,8 +14082,17 @@
       "\"${ ellipsedName }\" created successfully": [
         "„${ ellipsedName }“ úspešne vytvorené"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "Položka „${ ellipsedName }“ bola presunutá"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } bol vytvorený"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } položka presunutá",
+        "${ numberOfItems } položky presunuté",
+        "${ numberOfItems } položiek presunutých",
+        "${ numberOfItems } položiek presunutých"
       ],
       "${ reason } has been disabled": [
         "${ reason } bol zakázaný"
@@ -14090,6 +14117,24 @@
       ],
       "Meeting ID copied to clipboard": [
         "ID schôdzky skopírované do schránky"
+      ],
+      "Move ${ n } file": [
+        "Presunúť ${ n } súbor",
+        "Presunúť ${ n } súbory",
+        "Presunúť ${ n } súborov",
+        "Presunúť ${ n } súborov"
+      ],
+      "Move ${ n } folder": [
+        "Presunúť ${ n } priečinok",
+        "Presunúť ${ n } priečinky",
+        "Presunúť ${ n } priečinkov",
+        "Presunúť ${ n } priečinkov"
+      ],
+      "Move ${ n } item": [
+        "Presunúť ${ n } položku",
+        "Presunúť ${ n } položky",
+        "Presunúť ${ n } položiek",
+        "Presunúť ${ n } položiek"
       ],
       "Passcode copied to clipboard": [
         "Prístupový kód skopírovaný do schránky"
@@ -15309,6 +15354,9 @@
       ],
       "Enter a name": [
         "Zadajte meno"
+      ],
+      "Enter a new folder name": [
+        "Zadajte nový názov priečinka"
       ],
       "Filter folders": [
         "Filtrovať priečinky"
@@ -18006,6 +18054,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Vytvárajte lepšie emaily s ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Vytvoriť nový priečinok"
       ],
       "Create contact": [
         "Vytvoriť kontakt"

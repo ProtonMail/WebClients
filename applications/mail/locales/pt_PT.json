@@ -236,6 +236,9 @@
       "Chat with us": [
         "Converse connosco"
       ],
+      "Check email": [
+        "Verifique a mensagem"
+      ],
       "Check import progress": [
         "Verifique o progresso da importação"
       ],
@@ -1052,6 +1055,9 @@
       "Move to": [
         "Mover para"
       ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Mover para uma pasta no ${ DRIVE_APP_NAME }"
+      ],
       "Move to archive": [
         "Mover para o arquivo"
       ],
@@ -1148,14 +1154,8 @@
       "Open ${ name } in ${ DRIVE_APP_NAME }": [
         "Abrir ${ name } no ${ DRIVE_APP_NAME }"
       ],
-      "Open ${ row.name }": [
-        "Abrir ${ row.name }"
-      ],
       "Open debug menu": [
         "Abrir menu de depuração"
-      ],
-      "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Abrir no ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Abrir Listas de Correio"
@@ -1360,6 +1360,9 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Guardar ${ name } em ${ DRIVE_APP_NAME }"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Guardar tudo no ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Guardar aqui"
@@ -1667,6 +1670,9 @@
       "Toggle settings": [
         "Alternar definições"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Alternar subpastas de ${ itemName }"
+      ],
       "Toggle VPN dashboard": [
         "Ativar/desativar o painel de controlo VPN"
       ],
@@ -1924,6 +1930,14 @@
     "Action: rename label": {
       "Rename ${ label } to…": [
         "Renomear ${ label } para…"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Abrir"
+      ],
+      "Open file": [
+        "Abrir ficheiro"
       ]
     },
     "Action: Sheets": {
@@ -2886,9 +2900,6 @@
       ],
       "Strict no-logs policy": [
         "Política rigorosa de não registo de atividade"
-      ],
-      "Unlimited daily chats": [
-        "Conversas diárias ilimitadas"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -4879,11 +4890,18 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
       ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } foi atualizado. Atualize a página."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } para <${ email }>. Pode adicionar outra chave ou desativar a encriptação para este contacto para resolver o problema."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Também pode consultar a nossa ${ statusPageLink }"
+      ],
+      "${ failureItems.length } item failed to be moved": [
+        "Não foi possível mover ${ failureItems.length } item",
+        "Não foi possível mover ${ failureItems.length } itens"
       ],
       "${ name } is empty and was not uploaded": [
         "${ name } está em branco e não foi enviado"
@@ -4962,6 +4980,9 @@
       ],
       "Cannot export this contact": [
         "Não é possível exportar este contacto"
+      ],
+      "Cannot find move target": [
+        "Não é possível encontrar o destino do movimento"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Não pode mover um item sem um nome válido, por favor, renomeie primeiro o item"
@@ -5054,6 +5075,16 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "Não foi possível anexar ${ fileCount } ficheiro do ${ DRIVE_APP_NAME }: ${ names }",
+        "Não foi possível anexar ${ fileCount } ficheiros do ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "Não foi possível anexar ${ shownFileName } do ${ DRIVE_APP_NAME }. Os anexos estão limitados a ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "Não foi possível anexar ${ shownFileName } do ${ DRIVE_APP_NAME }. Tente novamente."
+      ],
       "Couldn't load this folder.": [
         "Não foi possível carregar esta pasta."
       ],
@@ -5134,9 +5165,6 @@
       "Expiration date cannot be in the past": [
         "A data de expiração não pode estar no passado"
       ],
-      "Failed loading group members": [
-        "Falha ao carregar membros do grupo"
-      ],
       "Failed to add the files. Try again.": [
         "Não foi possível enviar os ficheiros. Tente novamente."
       ],
@@ -5152,8 +5180,14 @@
       "Failed to decrypt content key: ${ message }": [
         "Não foi possível desencriptar a chave do conteúdo: ${ message }"
       ],
+      "Failed to decrypt revision metadata": [
+        "Não foi possível desencriptar os metadados da revisão"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "Erro ao encriptar o anexo. Tente novamente."
+      ],
+      "Failed to expand folder": [
+        "Falha ao expandir a pasta"
       ],
       "Failed to load files": [
         "Não foi possível carregar os ficheiros"
@@ -5304,9 +5338,6 @@
       "Name must not be empty": [
         "O nome não deve estar em branco"
       ],
-      "Network error": [
-        "Erro de rede"
-      ],
       "Network error: Please check your connection and try again.": [
         "Erro de rede: verifique a sua ligação e tente novamente."
       ],
@@ -5339,6 +5370,12 @@
       ],
       "Not a valid number": [
         "O número não é válido."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar estes anexos. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } e tente novamente."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar estes anexos. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } ou contacte o seu administrador para obter mais armazenamento."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar este anexo. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } e tente novamente."
@@ -5484,6 +5521,9 @@
       "Removed duplicate recipient: ${ recipents }": [
         "Destinatário duplicado removido: ${ recipents }",
         "Destinatários duplicados removidos: ${ recipents }"
+      ],
+      "Request aborted": [
+        "Pedido abortado"
       ],
       "Request timed out": [
         "O pedido expirou"
@@ -7535,6 +7575,9 @@
         "Todos os seus contactos serão importados, até ao limite de ${ maxContact }",
         "Todos os seus contactos serão importados, até ao limite de ${ maxContact }"
       ],
+      "Already in this folder": [
+        "Já se encontra nesta pasta"
+      ],
       "American Express SafeKey logo": [
         "Logotipo do American Express SafeKey"
       ],
@@ -7696,6 +7739,12 @@
       ],
       "Can't find what you're looking for? ${ displayAllMailButton }": [
         "Não encontra o que procura? ${ displayAllMailButton }"
+      ],
+      "Can't move a folder into itself": [
+        "Não é possível mover uma pasta para dentro de si própria"
+      ],
+      "Can't write into folder": [
+        "Não é possível escrever na pasta"
       ],
       "Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.": [
         "Não se lembra da palavra-passe? Podemos ajudá-lo a limpar os dados encriptados de todos os contactos encriptados com esta chave e no processo descartar o alerta."
@@ -7931,11 +7980,17 @@
       "Do you want to re-sign the contact details?": [
         "Deseja assinar novamente os detalhes do contacto?"
       ],
+      "Do you want to save these attachments anyway?": [
+        "Mesmo assim, deseja guardar estes anexos?"
+      ],
       "Do you want to save this attachment anyway?": [
         "Mesmo assim, deseja guardar este anexo?"
       ],
       "Document in foundation-search index": [
         "Documento no índice de pesquisa da fundação"
+      ],
+      "Document lookup failed": [
+        "A pesquisa do documento falhou"
       ],
       "Don't forget to share the password with the recipient": [
         "Não se esqueça de partilhar a palavra-passe com o destinatário."
@@ -8242,6 +8297,9 @@
       ],
       "Here's what happens when you continue:": [
         "Eis o que acontece quando continuar:"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Olá, ${ LUMO_SHORT_APP_NAME }, dê uma vista de olhos ao que eu mais recebo na minha caixa de entrada, e às pastas e filtros que eu já tenho, depois sugira como manter organizado: o que alterar naquelas que eu tenho e qualquer coisa nova que valha a pena adicionar. Fale-me primeiro sobre o plano e não mova nada até eu dizer que sim."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Olá, ${ LUMO_SHORT_APP_NAME }, eu vou estar ausente e quero configurar uma resposta de ausência temporária. Pergunte-me as datas e o que deve dizer e depois mostre-me a mensagem antes de a ativar."
@@ -8963,6 +9021,12 @@
       "Read your signature": [
         "Leia a sua assinatura"
       ],
+      "Readdressed": [
+        "Reendereçar"
+      ],
+      "Readdressed the draft": [
+        "Reendereçou o esboço"
+      ],
       "Recipient: ": [
         "Destinatário: "
       ],
@@ -9112,6 +9176,12 @@
       ],
       "Seems like you are all caught up for now": [
         "Parece que já está tudo em dia por agora."
+      ],
+      "Select a destination folder": [
+        "Selecione uma pasta de destino"
+      ],
+      "Select a folder to move to.": [
+        "Selecione a pasta de destino para mover"
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "Selecionar todos os ${ elementsCount } em ${ location }",
@@ -9521,6 +9591,9 @@
       ],
       "This sender's public key has not been trusted yet.": [
         "A chave pública deste remetente ainda não foi considerada de confiança."
+      ],
+      "This sign-in request is no longer pending": [
+        "Este pedido de autenticação já não está pendente"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único pode ser utilizado por sítios web e fornecedores de serviços de internet (ISP) para ligar a sua localização e histórico de navegação ao seu dispositivo."
@@ -11302,6 +11375,9 @@
       "One-time codes": [
         "Códigos de utilização única"
       ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
       "Operating system": [
         "Sistema operativo"
       ],
@@ -12115,6 +12191,89 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Ativar ${ reason }"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Avisos do ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Nomes de anexo"
+      ],
+      "Be careful": [
+        "Tenha cuidado"
+      ],
+      "Be careful with this email": [
+        "Tenha cuidado com esta mensagem"
+      ],
+      "Busy": [
+        "Ocupado"
+      ],
+      "Busy right now": [
+        "De momento, ocupado"
+      ],
+      "Checking this email": [
+        "A verificar esta mensagem"
+      ],
+      "Checks": [
+        "Verificações"
+      ],
+      "Couldn't check": [
+        "Não foi possível verificar"
+      ],
+      "Couldn't check this email": [
+        "Não foi possível verificar esta mensagem"
+      ],
+      "Likely phishing": [
+        "Provável ''phishing''"
+      ],
+      "Likely scam": [
+        "Provável fraude"
+      ],
+      "No clear signs": [
+        "Sem sinais claros"
+      ],
+      "No clear signs of a scam": [
+        "Sem sinais claros de uma fraude"
+      ],
+      "Not sure": [
+        "Não tenho a certeza"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Não tem a certeza sobre esta mensagem? Deixe que o ${ LUMO_SHORT_APP_NAME } dê uma vista de olhos."
+      ],
+      "Not sure about this one": [
+        "Não tem a certeza sobre esta"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Pedidos para dinheiro, palavras-passe ou ação rápida"
+      ],
+      "Sent encrypted.": [
+        "Enviado encriptado."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Algo correu mal. Tente novamente dentro de instantes."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Esta verificação pode estar errada. Nunca a encare como prova de que uma mensagem é segura."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Esta mensagem contém instruções ocultas dirigidas a ferramentas de IA. Trata-se de um truque de ''phishing'' comum."
+      ],
+      "This looks like a scam": [
+        "Isto parece-se com uma fraude"
+      ],
+      "This looks like phishing": [
+        "Isto parece ''phishing''"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Isto normalmente demora uns segundos. Se fechar esta janela para a verificação."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Demasiadas verificações de momento, ou atingiu o seu limite por agora. Tente novamente mais tarde."
+      ],
+      "Who sent it": [
+        "Quem a enviou"
       ]
     },
     "lumo_2026: feature": {
@@ -13461,8 +13620,15 @@
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" criado com sucesso"
       ],
+      "\"${ ellipsedName }\" moved": [
+        "\"${ ellipsedName }\" movido"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } criado"
+      ],
+      "${ numberOfItems } item moved": [
+        "${ numberOfItems } item movido",
+        "${ numberOfItems } itens movidos"
       ],
       "${ reason } has been disabled": [
         "${ reason } foi desativado"
@@ -13487,6 +13653,18 @@
       ],
       "Meeting ID copied to clipboard": [
         "O ID da reunião foi copiado para a área de transferência."
+      ],
+      "Move ${ n } file": [
+        "Mover ${ n } ficheiro",
+        "Mover ${ n } ficheiros"
+      ],
+      "Move ${ n } folder": [
+        "Mover ${ n } pasta",
+        "Mover ${ n } pastas"
+      ],
+      "Move ${ n } item": [
+        "Mover ${ n } item",
+        "Mover ${ n } itens"
       ],
       "Passcode copied to clipboard": [
         "O código de acesso foi copiado para a área de transferência."
@@ -14686,6 +14864,9 @@
       ],
       "Enter a name": [
         "Introduzir um nome"
+      ],
+      "Enter a new folder name": [
+        "Introduza um nome para a pasta"
       ],
       "Filter folders": [
         "Filtrar pastas"
@@ -16544,6 +16725,10 @@
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
         "Assistente de IA ${ LUMO_SHORT_APP_NAME } ativado"
       ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } ficheiro guardado com segurança no ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } ficheiros guardados com segurança no ${ DRIVE_APP_NAME }"
+      ],
       "Address copied to clipboard": [
         "Endereço copiado para a área de transferência"
       ],
@@ -16998,6 +17183,9 @@
       "${ feature } is now active": [
         "A funcionalidade ${ feature } agora está ativa."
       ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Verificação de Segurança do ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -17213,6 +17401,9 @@
       ],
       "Craft better emails with ${ LUMO_SHORT_APP_NAME }": [
         "Crie e-mails melhores com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a new folder": [
+        "Criar uma pasta"
       ],
       "Create contact": [
         "Criar contacto"
@@ -18670,6 +18861,9 @@
       ],
       "The verification of the contact details' signature failed.": [
         "Erro ao verificar a assinatura dos detalhes do contacto."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Estes anexos falharam a verificação da assinatura. Ainda pode guardá-los no ${ DRIVE_APP_NAME }, mas eles podem ter sido adulterados."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Esta acção é irreversível. Introduza a palavra ${ boldDanger } no campo para continuar."
