@@ -4,6 +4,7 @@ import { WEIGHTS } from './config';
 import { dateBlacklist } from './dateBlacklist';
 import type { Extractor } from './extraction/extractors';
 import { EXTRACTORS } from './extraction/models';
+import { identifierBlacklist } from './identifierBlacklist';
 import type { NormalizedEmail, OneTimeCodeInput } from './normalize';
 import { normalize } from './normalize';
 import { prepareBody } from './preprocessing';
@@ -59,17 +60,21 @@ function getSource(extractors: Extractor[], perExtractor: Record<string, string[
  *
  * A date-derived blacklist drops candidates that match permutations of the
  * email's own send date (YYYYMMDD, DDMMYY, MMDDYYYY, etc.) — those frequently
- * appear in mail headers and would otherwise win on weight.
+ * appear in mail headers and would otherwise win on weight. An identifier
+ * blacklist likewise drops values written after labels such as "Company no.:".
  *
  * Detection runs entirely on-device.
  */
 function run(extractors: Extractor[], { subject, body, kind, timestamp }: NormalizedEmail): OneTimeCodeResult {
-    const blacklist = dateBlacklist(timestamp);
-
     // Parse and derive the body's shared text artifacts once, then hand them to
     // every extractor — rather than each extractor re-parsing the same HTML.
     const prepared = prepareBody(kind, body);
     const input = { subject, body, kind, ...prepared };
+
+    const blacklist = new Set([
+        ...dateBlacklist(timestamp),
+        ...identifierBlacklist([subject, ...prepared.segments].join('\n')),
+    ]);
 
     const perExtractor: Record<string, string[]> = {};
     for (const extractor of extractors) {

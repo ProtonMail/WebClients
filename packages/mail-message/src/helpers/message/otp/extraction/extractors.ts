@@ -100,6 +100,9 @@ const CODE_TOKEN_RE = /^[A-Za-z0-9]{4,10}$/;
 function splitMatches(text: string): string[] {
     const matches: string[] = [];
     for (const m of matchAll(TOKEN_DASH_SPLIT_RE, text)) {
+        if (!/[0-9]/.test(m) && m.split('-').some(isWordlike)) {
+            continue;
+        }
         matches.push(m.replace(/-/g, ''));
     }
     matches.push(...oneSeparatorOnly(matchAll(SPACE_SPLIT_DIGITS_RE, text)));
