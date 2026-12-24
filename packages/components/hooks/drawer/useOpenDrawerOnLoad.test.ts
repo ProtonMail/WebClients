@@ -11,6 +11,7 @@ import { APPS_CONFIGURATION } from '@proton/shared/lib/constants';
 import {
     getDisplayDrawerApp,
     getIsDrawerApp,
+    getIsDrawerPathFromCurrentGen,
     getIsIframedDrawerApp,
     getLocalStorageUserDrawerKey,
 } from '@proton/shared/lib/drawer/helpers';
@@ -41,6 +42,7 @@ vi.mock('@proton/shared/lib/drawer/helpers');
 const mockGetLocalStorageUserDrawerKey = getLocalStorageUserDrawerKey as Mock;
 const mockGetIsDrawerApp = getIsDrawerApp as unknown as Mock;
 const mockGetDisplayDrawerApp = getDisplayDrawerApp as Mock;
+const mockGetIsDrawerPathFromCurrentGen = getIsDrawerPathFromCurrentGen as Mock;
 const mockGetLocalIDFromPathname = getLocalIDFromPathname as Mock;
 const mockGetIsIframedDrawerApp = getIsIframedDrawerApp as unknown as Mock;
 vi.mock('@proton/shared/lib/apps/helper');
@@ -74,6 +76,7 @@ describe('useOpenDrawerOnLoad', () => {
         mockGetLocalStorageUserDrawerKey.mockReturnValue('user-drawer-key');
         mockGetIsDrawerApp.mockReturnValue(true);
         mockGetDisplayDrawerApp.mockReturnValue(true);
+        mockGetIsDrawerPathFromCurrentGen.mockReturnValue(true);
         mockGetLocalIDFromPathname.mockImplementation(() => mockLocalID);
     });
 

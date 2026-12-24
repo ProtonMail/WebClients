@@ -143,19 +143,49 @@ export const addParentAppToUrl = (url: string, currentApp: APP_NAMES, replacePat
     return targetUrl.href;
 };
 
+const removeParentAppFromPathname = (pathname: string, parentAppSubdomain: string) => {
+    const splitPathname = pathname.split('/').filter((el) => el !== '');
+
+    // splitPathname[0] & splitPathname[1] corresponds to the user local id /u/localID
+    if (splitPathname[2] === parentAppSubdomain) {
+        splitPathname.splice(2, 1);
+    }
+
+    return splitPathname.join('/');
+};
+
 /**
- * NGC web replaces the old gen calendar on the calendar domain, but the drawer only supports the old gen.
- * The `gen=old` URL parameter makes the infra serve the old gen calendar.
+ * NGC web replaces the old gen calendar on the calendar domain.
+ * The `gen` URL parameter makes the infra serve the old or the new gen calendar.
+ * Old gen reads its parent app from the path, NGC from the `embedded` URL parameter.
  */
-export const getDrawerIframeSrc = (app: string, src: string) => {
+export const getDrawerIframeSrc = (app: string, src: string, parentApp: APP_NAMES, isNGCWebDrawer: boolean) => {
     if (app !== APPS.PROTONCALENDAR) {
         return src;
     }
 
     const url = new URL(src);
-    url.searchParams.set('gen', 'old');
+
+    if (isNGCWebDrawer) {
+        const parentAppSubdomain = APPS_CONFIGURATION[parentApp].subdomain;
+        url.pathname = removeParentAppFromPathname(url.pathname, parentAppSubdomain);
+        url.searchParams.set('gen', 'new');
+        url.searchParams.set('embedded', parentAppSubdomain);
+    } else {
+        url.searchParams.set('gen', 'old');
+    }
 
     return url.href;
+};
+
+/**
+ * Old gen calendar paths start with the parent app (e.g. `/mail/2026/12/25`), NGC paths don't (e.g. `/week/2026/12/25`).
+ */
+export const getIsDrawerPathFromCurrentGen = (path: string, parentApp: APP_NAMES, isNGCWebDrawer: boolean) => {
+    const [firstPathSegment] = path.split('/').filter((el) => el !== '');
+    const isOldGenPath = firstPathSegment === APPS_CONFIGURATION[parentApp].subdomain;
+
+    return isNGCWebDrawer ? !isOldGenPath : isOldGenPath;
 };
 
 export const getDisplayContactsInDrawer = (app: APP_NAMES) => {
