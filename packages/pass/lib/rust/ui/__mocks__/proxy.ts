@@ -11,6 +11,7 @@ const wasm = new WebAssembly.Instance(wasmModule, {
 });
 
 __wbg_set_wasm(wasm.exports);
+(wasm.exports.__wbindgen_start as () => void)();
 
 export const preloadRustUI = async () => undefined;
 

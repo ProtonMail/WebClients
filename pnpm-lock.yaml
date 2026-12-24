@@ -325,8 +325,8 @@ catalogs:
       specifier: ~v1.1.4
       version: 1.1.4
     '@protontech/pass-rust-core':
-      specifier: 2.3.4
-      version: 2.3.4
+      specifier: 2.4.2
+      version: 2.4.2
     '@protontech/proton-apps':
       specifier: ^1.1.0
       version: 1.1.0
@@ -4790,7 +4790,7 @@ importers:
         version: link:../../packages/vitest-config
       '@protontech/pass-rust-core':
         specifier: 'catalog:'
-        version: 2.3.4
+        version: 2.4.2
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.2
@@ -7515,7 +7515,7 @@ importers:
         version: 1.1.0(@protontech/crypto@2.2.0(@types/node@26.6.12)(@typescript/typescript6@6.0.2))
       '@protontech/pass-rust-core':
         specifier: 'catalog:'
-        version: 2.3.4
+        version: 2.4.2
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@18.3.33)(react-redux@9.3.1(@types/react@18.3.33)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -11112,7 +11112,7 @@ importers:
         version: 2.2.0(@types/node@26.6.12)(@typescript/typescript6@6.0.2)
       '@protontech/pass-rust-core':
         specifier: 'catalog:'
-        version: 2.3.4
+        version: 2.4.2
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@18.3.33)(react-redux@9.3.1(@types/react@18.3.33)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -19316,8 +19316,8 @@ packages:
       '@openpgp/web-stream-tools':
         optional: true
 
-  '@protontech/pass-rust-core@2.3.4':
-    resolution: {integrity: sha512-mUWDTvBgds88n+jX/sVWdHABrFkzoGFjAEeaoOaJyhBaP3fo7S0FQ0ZqIzrfZxzJiyYkdPeiHF9sttypeaPDig==}
+  '@protontech/pass-rust-core@2.4.2':
+    resolution: {integrity: sha512-oFt+SA6px6YMnQkZvYHY1X9W81yLXz239dnAgH4v8T20V2rpwdfMcj1scmT0QmVmPf5zXOhrD/Dt158joEtJrg==}
 
   '@protontech/proton-apps@1.1.0':
     resolution: {integrity: sha256-Gf/YBNpgNqfgA+rv3zG0rPLfah/oUEQOKmQgmlE1m20=}
@@ -36963,7 +36963,7 @@ snapshots:
     optionalDependencies:
       '@openpgp/web-stream-tools': 0.3.1(@types/node@26.6.12)(@typescript/typescript6@6.0.2)
 
-  '@protontech/pass-rust-core@2.3.4': {}
+  '@protontech/pass-rust-core@2.4.2': {}
 
   '@protontech/proton-apps@1.1.0': {}
 
