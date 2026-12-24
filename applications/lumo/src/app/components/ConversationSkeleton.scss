@@ -94,6 +94,7 @@
 
 	&__loader {
 		color: var(--lumo-control-brand-fill);
+		clip-path: inset(var(--lumo-space-2) 0 round var(--lumo-radius-4));
 	}
 }
 

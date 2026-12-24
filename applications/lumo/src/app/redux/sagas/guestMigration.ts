@@ -3,7 +3,7 @@ import type { SagaIterator } from 'redux-saga';
 import { put, takeEvery } from 'redux-saga/effects';
 
 import type { GuestMigrationData } from '../../hooks/useGuestMigration';
-import { addAttachment } from '../slices/core/attachments';
+import { addAttachment, pushAttachmentRequest } from '../slices/core/attachments';
 import { addConversation, pushConversationRequest } from '../slices/core/conversations';
 import { addMessage, pushMessageRequest } from '../slices/core/messages';
 import { addSpace, pushSpaceRequest } from '../slices/core/spaces';
@@ -50,7 +50,7 @@ function* importGuestDataSaga({ payload }: PayloadAction<GuestMigrationData>): S
             for (const attachment of Object.values(attachments)) {
                 console.log('Importing attachment:', attachment.id);
                 yield put(addAttachment(attachment));
-                // Attachments will be handled by their parent messages
+                yield put(pushAttachmentRequest({ id: attachment.id }));
             }
         }
 
