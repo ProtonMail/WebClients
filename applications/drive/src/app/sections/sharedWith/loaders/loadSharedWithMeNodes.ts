@@ -2,12 +2,12 @@ import { c } from 'ttag';
 
 import { EnrichedError, handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { driveMetrics } from '@proton/drive/modules/metrics';
 import { iterateNodesFromUidsGenerator } from '@proton/drive/modules/nodes';
 import { getNotificationsManager } from '@proton/drive/modules/notifications';
 import { getDrive, getDriveForPhotos, splitNodeUid } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
 import { getSignatureIssues } from '../../../utils/sdk/getSignatureIssues';
 import { ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
 

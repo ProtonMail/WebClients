@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getNotificationsManager } from '@proton/drive/modules/notifications';
 import { type ProtonInvitationWithNode, getDrive, getDriveForPhotos, splitInvitationUid } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
 import { type InvitationItem, ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
 
 const toInvitationItem = ({ uid, node, addedByEmail }: ProtonInvitationWithNode): InvitationItem => ({

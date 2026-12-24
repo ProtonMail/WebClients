@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
+import { createIntervalBuffer } from '@proton/drive/modules/intervalBuffer';
 import { getDrive } from '@proton/drive/sdk';
 
-import { createIntervalBuffer } from '../../../utils/createIntervalBuffer';
 import { getBookmark } from '../../../utils/sdk/getBookmark';
 import { ItemType, type SharedWithMeItem, useSharedWithMeStore } from '../useSharedWithMe.store';
 

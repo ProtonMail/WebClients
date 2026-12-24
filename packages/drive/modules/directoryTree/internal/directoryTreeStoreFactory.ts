@@ -6,6 +6,7 @@ interface DirectoryTreeState {
     items: Map<string, TreeStoreItem>;
     expandedTreeIds: Map<string, boolean>;
     addItem: (newItem: TreeStoreItem) => void;
+    addItems: (newItems: readonly TreeStoreItem[]) => void;
     removeItems: (nodeUids: readonly string[]) => void;
     updateItem: (
         nodeUid: string,
@@ -25,6 +26,15 @@ export const directoryTreeStoreFactory = () => {
             set((state) => ({
                 items: new Map(state.items).set(newItem.nodeUid, newItem),
             })),
+
+        addItems: (newItems) =>
+            set((state) => {
+                const items = new Map(state.items);
+                for (const newItem of newItems) {
+                    items.set(newItem.nodeUid, newItem);
+                }
+                return { items };
+            }),
 
         removeItems: (nodeUids) =>
             set((state) => {
