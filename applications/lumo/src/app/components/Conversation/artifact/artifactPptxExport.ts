@@ -4,10 +4,10 @@ import { downloadHtmlSlidesAsPptx, ensurePptxFileName } from '../../../util/pptx
 import { isDeckArtifact } from '../../../util/slides/deckContent';
 import { triggerFileDownload } from '../../../util/triggerFileDownload';
 import { buildDeckPptxBytes } from './artifactDeckPptx';
+import { buildArtifactFileName } from './artifactExportText';
 import {
     PRESENTATION_PPTX_EXPORT_OPTIONS,
     artifactSupportsPptxExport,
-    buildArtifactFileName,
     buildPresentationSlideExportDocuments,
 } from './artifactHtmlDocument';
 import type { ParsedArtifact } from './parseArtifacts';

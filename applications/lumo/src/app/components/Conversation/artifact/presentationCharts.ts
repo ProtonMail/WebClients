@@ -1,7 +1,6 @@
 import { c } from 'ttag';
 
 import { looksLikeVegaSpec } from '../../LumoMarkdown/vega/detectVegaSpec';
-import { renderVegaSpecToSvg } from '../../LumoMarkdown/vega/renderVegaSpecToSvg';
 import { isVegaLanguage } from '../../LumoMarkdown/vega/vegaLanguages';
 import { CHART_PLACEHOLDER_SELECTOR, CHART_PLACEHOLDER_TYPE } from './artifactCharts';
 import { cardsToSlideFragment, parseArtifactCardFence } from './artifactVizCards';
@@ -134,11 +133,17 @@ function rewriteTextNodeFences(doc: Document): boolean {
 
 async function replacePlaceholdersWithSvg(doc: Document): Promise<void> {
     const placeholders = Array.from(doc.body.querySelectorAll(CHART_PLACEHOLDER_SELECTOR));
+    if (!placeholders.length) {
+        return;
+    }
+
+    const renderer = import('../../LumoMarkdown/vega/renderVegaSpecToSvg');
 
     await Promise.all(
         placeholders.map(async (node) => {
             const wrapper = doc.createElement('div');
             try {
+                const { renderVegaSpecToSvg } = await renderer;
                 wrapper.className = 'lumo-chart';
                 appendRenderedSvg(doc, wrapper, await renderVegaSpecToSvg(node.textContent ?? ''));
             } catch {

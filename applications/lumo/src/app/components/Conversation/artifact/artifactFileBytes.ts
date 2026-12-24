@@ -2,28 +2,11 @@ import { c } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
-import { DOCX_MIME_TYPE, markdownToDocxBlob } from '../../../util/docx/markdownToDocx';
 import { yieldToMainThread } from '../../../util/export/exportUiHelpers';
-import { ensurePdfFileName } from '../../../util/pdf/downloadHtmlAsPdf';
-import { htmlDocumentToPdfBytes, htmlSlideDocumentsToPdfBytes } from '../../../util/pdf/htmlDocumentToPdfBytes';
-import { ensurePptxFileName } from '../../../util/pptx/downloadHtmlAsPptx';
-import { htmlSlidesToPptxBytes } from '../../../util/pptx/htmlSlidesToPptxBytes';
 import { isDeckArtifact } from '../../../util/slides/deckContent';
-import { buildDeckPdfBytes } from './artifactDeckPdf';
-import { buildDeckPptxBytes } from './artifactDeckPptx';
-import { prepareDocxCharts } from './artifactDocxCharts';
-import {
-    PRESENTATION_PDF_EXPORT_OPTIONS,
-    PRESENTATION_PPTX_EXPORT_OPTIONS,
-    buildArtifactFileName,
-    buildArtifactHtmlDocument,
-    buildPresentationSlideExportDocuments,
-    getArtifactPdfExportOptions,
-} from './artifactHtmlDocument';
-import { markdownToPlainText } from './artifactMarkdownPlainText';
+import { buildArtifactFileName } from './artifactExportText';
 import type { ArtifactSaveFormat } from './artifactSaveFormats';
 import { isArtifactSaveFormatSupported } from './artifactSaveFormats';
-import { normalizeDocumentCardFences } from './artifactVizCards';
 import type { ParsedArtifact } from './parseArtifacts';
 
 export type ArtifactFileBytesProgressCallback = (current: number, total: number) => void;
@@ -34,18 +17,12 @@ export interface ArtifactPreparedFile {
     mimeType: string;
 }
 
-const SAVE_FORMAT_MIME_TYPES: Record<ArtifactSaveFormat, string> = {
-    docx: DOCX_MIME_TYPE,
+const SAVE_FORMAT_MIME_TYPES: Record<Exclude<ArtifactSaveFormat, 'docx'>, string> = {
     md: 'text/markdown',
     txt: 'text/plain',
     pdf: 'application/pdf',
     pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
-
-async function buildDocumentDocxBlob(artifact: ParsedArtifact): Promise<Blob> {
-    const { markdown, localImages } = await prepareDocxCharts(normalizeDocumentCardFences(artifact.content));
-    return markdownToDocxBlob(markdown, { title: artifact.title, creator: LUMO_SHORT_APP_NAME, localImages });
-}
 
 export async function buildArtifactFileForSave(
     artifact: ParsedArtifact,
@@ -64,33 +41,45 @@ export async function buildArtifactFileForSave(
         );
     }
 
-    const mimeType = SAVE_FORMAT_MIME_TYPES[format];
     const { onProgress } = options;
 
     if (format === 'md') {
         return {
             data: artifact.content,
             fileName: buildArtifactFileName(artifact, format),
-            mimeType,
+            mimeType: SAVE_FORMAT_MIME_TYPES[format],
         };
     }
 
     if (format === 'txt') {
+        const { markdownToPlainText } = await import('./artifactMarkdownPlainText');
         const plainText = artifact.type === 'document' ? markdownToPlainText(artifact.content) : artifact.content;
 
         return {
             data: plainText,
             fileName: buildArtifactFileName(artifact, format),
-            mimeType,
+            mimeType: SAVE_FORMAT_MIME_TYPES[format],
         };
     }
 
     if (format === 'docx') {
+        const [{ DOCX_MIME_TYPE, markdownToDocxBlob }, { prepareDocxCharts }, { normalizeDocumentCardFences }] =
+            await Promise.all([
+                import('../../../util/docx/markdownToDocx'),
+                import('./artifactDocxCharts'),
+                import('./artifactVizCards'),
+            ]);
+        // Word gets charts as images and leaked chat cards as table / quote (D12).
+        const { markdown, localImages } = await prepareDocxCharts(normalizeDocumentCardFences(artifact.content));
+
         return {
-            // Word gets charts as images and leaked chat cards as table / quote (D12).
-            data: await buildDocumentDocxBlob(artifact),
+            data: await markdownToDocxBlob(markdown, {
+                title: artifact.title,
+                creator: LUMO_SHORT_APP_NAME,
+                localImages,
+            }),
             fileName: buildArtifactFileName(artifact, format),
-            mimeType,
+            mimeType: DOCX_MIME_TYPE,
         };
     }
 
@@ -110,13 +99,18 @@ async function buildArtifactPdfFile(
         await yieldToMainThread();
 
         if (isDeckArtifact(artifact)) {
+            const { buildDeckPdfBytes } = await import('./artifactDeckPdf');
             return {
                 data: await buildDeckPdfBytes(artifact, onProgress),
-                fileName: ensurePdfFileName(buildArtifactFileName(artifact, 'pdf')),
+                fileName: buildArtifactFileName(artifact, 'pdf'),
                 mimeType: SAVE_FORMAT_MIME_TYPES.pdf,
             };
         }
 
+        const [
+            { PRESENTATION_PDF_EXPORT_OPTIONS, buildPresentationSlideExportDocuments },
+            { htmlSlideDocumentsToPdfBytes },
+        ] = await Promise.all([import('./artifactHtmlDocument'), import('../../../util/pdf/htmlDocumentToPdfBytes')]);
         const slideDocuments = await buildPresentationSlideExportDocuments(artifact, {
             onPrepareProgress: onProgress,
         });
@@ -135,7 +129,7 @@ async function buildArtifactPdfFile(
 
         return {
             data: bytes,
-            fileName: ensurePdfFileName(buildArtifactFileName(artifact, 'pdf')),
+            fileName: buildArtifactFileName(artifact, 'pdf'),
             mimeType: SAVE_FORMAT_MIME_TYPES.pdf,
         };
     }
@@ -145,6 +139,10 @@ async function buildArtifactPdfFile(
         throw new Error(c('collider_2025:Error').t`PDF export is only supported for documents and presentations.`);
     }
 
+    const [{ buildArtifactHtmlDocument, getArtifactPdfExportOptions }, { htmlDocumentToPdfBytes }] = await Promise.all([
+        import('./artifactHtmlDocument'),
+        import('../../../util/pdf/htmlDocumentToPdfBytes'),
+    ]);
     const html = await buildArtifactHtmlDocument(artifact);
     if (!html) {
         // translator: Technical export error. HTML and PDF are file formats.
@@ -158,7 +156,7 @@ async function buildArtifactPdfFile(
 
     return {
         data: bytes,
-        fileName: ensurePdfFileName(buildArtifactFileName(artifact, 'pdf')),
+        fileName: buildArtifactFileName(artifact, 'pdf'),
         mimeType: SAVE_FORMAT_MIME_TYPES.pdf,
     };
 }
@@ -173,6 +171,7 @@ async function buildArtifactPptxFile(
     }
 
     if (isDeckArtifact(artifact)) {
+        const { buildDeckPptxBytes } = await import('./artifactDeckPptx');
         return {
             data: await buildDeckPptxBytes(artifact),
             fileName: buildArtifactFileName(artifact, 'pptx'),
@@ -183,6 +182,8 @@ async function buildArtifactPptxFile(
     onProgress?.(0, 1);
     await yieldToMainThread();
 
+    const [{ PRESENTATION_PPTX_EXPORT_OPTIONS, buildPresentationSlideExportDocuments }, { htmlSlidesToPptxBytes }] =
+        await Promise.all([import('./artifactHtmlDocument'), import('../../../util/pptx/htmlSlidesToPptxBytes')]);
     const slideDocuments = await buildPresentationSlideExportDocuments(artifact, {
         onPrepareProgress: onProgress,
     });
@@ -201,7 +202,7 @@ async function buildArtifactPptxFile(
 
     return {
         data: bytes,
-        fileName: ensurePptxFileName(buildArtifactFileName(artifact, 'pptx')),
+        fileName: buildArtifactFileName(artifact, 'pptx'),
         mimeType: SAVE_FORMAT_MIME_TYPES.pptx,
     };
 }

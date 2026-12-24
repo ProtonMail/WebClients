@@ -15,6 +15,7 @@ interface ComposerInputProps {
     isGenerating?: boolean;
     isProcessingAttachment?: boolean;
     isAutocompleteActiveRef?: React.MutableRefObject<boolean>;
+    onUserEdit?: () => void;
     onFocus?: () => void;
     onBlur?: () => void;
     onPasteLargeContent?: (content: string) => void;
@@ -28,6 +29,7 @@ const useComposerInput = ({
     isGenerating,
     isProcessingAttachment,
     isAutocompleteActiveRef,
+    onUserEdit,
     onFocus,
     onBlur,
     onPasteLargeContent,
@@ -83,10 +85,11 @@ const useComposerInput = ({
 
     const handleChange = useCallback(
         (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+            onUserEdit?.();
             setValue(e.target.value);
             cursorPositionRef.current = e.target.selectionStart ?? 0;
         },
-        [setValue]
+        [onUserEdit, setValue]
     );
 
     const handleKeyDown = useCallback(
@@ -138,10 +141,11 @@ const useComposerInput = ({
             const pastedText = e.clipboardData?.getData('text/plain');
             if (pastedText && shouldConvertPasteToAttachment(pastedText)) {
                 e.preventDefault();
+                onUserEdit?.();
                 onPasteLargeContent(pastedText);
             }
         },
-        [onPasteLargeContent]
+        [onPasteLargeContent, onUserEdit]
     );
 
     const handleSubmit = useCallback(() => {

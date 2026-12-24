@@ -4,6 +4,7 @@ export interface LumoLocationState {
     expandedScheduleRuns?: string;
     /** Saved drawer visibility. If absent, the page default applies. */
     rightPanelOpen?: boolean;
+    showSubmittedPrompt?: boolean;
 }
 
 export const LUMO_ROUTES = {

@@ -12,7 +12,9 @@ import lumoProjects from '@proton/styles/assets/img/lumo/lumo-projects.svg';
 
 import { ComposerComponent } from '../../components/Composer/ComposerComponent';
 import { sendMessage } from '../../components/Conversation/helper';
+import { preloadConversationComponent } from '../../components/Conversation/loadConversationComponent';
 import { FilesManagementView } from '../../components/Files';
+import type { LumoLocationState } from '../../entrypoint/lumoRoutes';
 import { usePersonalization } from '../../hooks';
 import { useIsChatHistoryHydrating } from '../../hooks/useIsChatHistoryHydrating';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
@@ -61,7 +63,7 @@ interface RouteParams {
 // TODO: clean up unused css
 const ProjectDetailViewInner = () => {
     const { projectId } = useParams<RouteParams>();
-    const history = useHistory();
+    const history = useHistory<LumoLocationState>();
     const isDataHydrating = useIsChatHistoryHydrating();
     const dispatch = useLumoDispatch();
     const store = useLumoStore();
@@ -155,6 +157,7 @@ const ProjectDetailViewInner = () => {
             if (!content.trim() && provisionalAttachments.length === 0) {
                 return;
             }
+            preloadConversationComponent();
             const conversationId = createConversationInProject(projectId);
             if (!conversationId) {
                 return;
@@ -204,7 +207,7 @@ const ProjectDetailViewInner = () => {
                             onUserMessageAdded: onAccepted,
                             navigateCallback: (newConvId: string) => {
                                 if (history.location === projectLocation) {
-                                    history.push(`/c/${newConvId}`);
+                                    history.push(`/c/${newConvId}`, { showSubmittedPrompt: true });
                                 }
                             },
                             enableExternalTools: webSearchEnabled && ffExternalTools,
@@ -396,6 +399,7 @@ const ProjectDetailViewInner = () => {
                                 <ComposerComponent
                                     key={projectId}
                                     handleSendMessage={handleSendInProject}
+                                    onUserEdit={preloadConversationComponent}
                                     isProcessingAttachment={false}
                                     className="w-full"
                                     composerMode={ComposerMode.PROJECT}

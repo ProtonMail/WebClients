@@ -1,4 +1,4 @@
-import { escapeHtml } from './artifactHtmlDocument';
+import { escapeHtml } from './artifactExportText';
 import type { ParsedArtifact } from './parseArtifacts';
 import { renderChartsInSlideContent } from './presentationCharts';
 import { buildRevealTemplate, injectSlides } from './revealTemplate';

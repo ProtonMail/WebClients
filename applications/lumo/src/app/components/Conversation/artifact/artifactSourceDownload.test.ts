@@ -1,6 +1,6 @@
 import { buildArtifactSourceDownloadFile } from './artifactSourceDownload';
 
-vi.mock('./artifactHtmlDocument', () => {
+vi.mock('./artifactExportText', () => {
     return {
         buildArtifactFileName: (_artifact: { title: string }, extension: string) => {
             return `file.${extension}`;

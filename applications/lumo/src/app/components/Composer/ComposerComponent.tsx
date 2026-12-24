@@ -90,6 +90,7 @@ export type ComposerComponentProps = {
     composerMode: ComposerMode;
     draftKey?: ComposerDraftKey;
     handleSendMessage: HandleSendMessage;
+    onUserEdit?: () => void;
     onAbort?: () => void;
     isGenerating?: boolean;
     isProcessingAttachment: boolean;
@@ -124,6 +125,7 @@ const ComposerComponentInner = ({
     composerMode,
     draftKey,
     handleSendMessage,
+    onUserEdit,
     onAbort,
     isGenerating,
     isProcessingAttachment,
@@ -342,6 +344,7 @@ const ComposerComponentInner = ({
         isAutocompleteActiveRef,
         onFocus: handleFocus,
         onBlur: handleBlur,
+        onUserEdit,
         onPasteLargeContent: handlePasteLargeContent,
         canSubmitWithoutText: hasAttachments,
     });
