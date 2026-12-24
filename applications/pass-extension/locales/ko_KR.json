@@ -121,6 +121,9 @@
       "Cancel": [
         "취소"
       ],
+      "Cancel bulk selection": [
+        "일괄 선택 취소"
+      ],
       "Cancel email change": [
         "이메일 변경 취소"
       ],
@@ -162,6 +165,9 @@
       ],
       "Collapse": [
         "접기"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "Pass Monitor 경고 접기"
       ],
       "Configure": [
         "구성"
@@ -231,6 +237,9 @@
       ],
       "Create a ${ BRAND_NAME } account": [
         "${ BRAND_NAME } 계정 생성하기"
+      ],
+      "Create a login": [
+        "로그인 생성"
       ],
       "Create a new vault": [
         "새 금고 생성"
@@ -367,6 +376,9 @@
       "Expand": [
         "펼치기"
       ],
+      "Expand Pass Monitor alerts": [
+        "Pass Monitor 경고 확장"
+      ],
       "Export": [
         "내보내기"
       ],
@@ -499,6 +511,9 @@
       "Maximum views": [
         "최대 보기 횟수"
       ],
+      "More details about how to export": [
+        "내보내기 세부사항"
+      ],
       "More info": [
         "상세 정보"
       ],
@@ -546,6 +561,9 @@
       ],
       "OK": [
         "확인"
+      ],
+      "Open item": [
+        "항목 열기"
       ],
       "Open navigation": [
         "탐색 열기"
@@ -604,11 +622,17 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "모든 만료된 링크 지우기 (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "만료일 제거"
+      ],
       "Remove link": [
         "링크 삭제"
       ],
       "Remove member": [
         "구성원 추방"
+      ],
+      "Remove passkey": [
+        "패스키 삭제"
       ],
       "Rename": [
         "이름 바꾸기"
@@ -655,6 +679,9 @@
       "Save": [
         "저장"
       ],
+      "Save as new": [
+        "새로 저장"
+      ],
       "Save passkey": [
         "패스키 저장"
       ],
@@ -688,11 +715,17 @@
       "Set access level": [
         "접근 수준 설정"
       ],
+      "Set expiration": [
+        "만료 설정"
+      ],
       "Set expiration time": [
         "만료 시간 설정"
       ],
       "Set extra password": [
         "추가 비밀번호 설정"
+      ],
+      "Set up offline access": [
+        "오프라인 접근 설정"
       ],
       "Setup 2FA": [
         "2단계 인증 설정"
@@ -724,6 +757,9 @@
       "Show more": [
         "더보기"
       ],
+      "Show passwords": [
+        "비밀번호 보기"
+      ],
       "Sign back in": [
         "다시 로그인하기"
       ],
@@ -735,6 +771,9 @@
       ],
       "Sign out": [
         "로그아웃"
+      ],
+      "Skip for now": [
+        "일단 건너뛰기"
       ],
       "Start from scratch": [
         "처음부터 시작하기"
@@ -756,6 +795,9 @@
       ],
       "To mailbox": [
         "대상 메일함"
+      ],
+      "Toggle section": [
+        "섹션 토글"
       ],
       "Transfer aliases": [
         "별칭 이동"
@@ -873,6 +915,16 @@
         "${ hiddenResultsCount }개의 추가 항목이 표시되지 않습니다"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "항목을 다른 금고로 이동하면 보안 링크가 삭제됩니다."
+      ]
+    },
     "Button": {
       "More info": [
         "상세 정보"
@@ -892,6 +944,9 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "${ count }개 더"
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME }은 ${ unlimited } 플랜으로 이용할 수 있습니다. 업그레이드하는 즉시 접근할 수 있습니다."
       ],
@@ -1022,8 +1077,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME }의 응답 시간이 초과되었습니다."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME }의 응답이 없습니다."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "${ provider } 파일을 분석할 수 없습니다. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "생체 인증 잠금 해제가 이미 진행 중입니다."
       ],
       "A desktop unlock check is already in progress.": [
         "데스크톱 잠금 해제 확인이 이미 진행 중입니다."
@@ -1057,6 +1121,9 @@
       ],
       "Authentication failure: ${ message }": [
         "인증 실패: ${ message }"
+      ],
+      "Biometric authentication cancelled.": [
+        "생체 인증이 취소되었습니다."
       ],
       "Biometric authentication failed.": [
         "생체 인증에 실패했습니다."
@@ -1165,9 +1232,6 @@
       ],
       "Expiration must be between 1 hour and 1 year": [
         "만료일은 1시간에서 1년 사이여야 합니다."
-      ],
-      "Failed loading group members": [
-        "그룹 구성원을 로드하는 데 실패했습니다"
       ],
       "Failed removing the invite.": [
         "초대 삭제 실패."
@@ -1301,6 +1365,9 @@
       "Failed to update folder": [
         "폴더를 업데이트하지 못했습니다"
       ],
+      "Failed to update members' access expiration.": [
+        "구성원 접근 권한 만료일을 업데이트하지 못했습니다."
+      ],
       "Failed to update monitoring settings": [
         "모니터링 설정을 업데이트하지 못했습니다"
       ],
@@ -1321,6 +1388,9 @@
       ],
       "Failed updating monitoring status for this email address": [
         "이 이메일 주소에 대한 모니터링 상태를 업데이트하지 못했습니다"
+      ],
+      "Failed updating monitoring status for this item": [
+        "이 항목의 모니터링 상태를 업데이트하지 못했습니다."
       ],
       "File could not be parsed": [
         "파일을 분석할 수 없음."
@@ -1672,20 +1742,74 @@
       "${ name } saves your passwords in the ${ passwords } app. Open it and go to ${ file } → ${ exportAll }.": [
         "${ name }이(가) ${ passwords } 앱 내의 비밀번호를 저장합니다. 이를 연 다음 ${ file }(으)로 이동 → ${ exportAll }."
       ],
+      "Account & Data": [
+        "계정 및 데이터"
+      ],
+      "Advanced Options": [
+        "고급 옵션"
+      ],
+      "As a security measure, LastPass will email you to confirm the request. Open the email and click ${ continueExport }.": [
+        "보안 조치로 LastPass에서 요청 확인 이메일을 발송합니다. 이메일을 열고 ${ continueExport }을(를) 클릭하세요."
+      ],
+      "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
+        "확인 화면에서 ${ name } 금고에 다시 로그인한 다음, ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }(으)로 다시 이동하세요."
+      ],
       "Autofill and passwords": [
         "자동 완성 및 비밀번호"
       ],
       "Choose ${ formatJson } as the file format, click ${ exportLabel } and confirm with your master password.": [
         "파일 포맷으로 ${ formatJson }을(를) 선택하고 ${ exportLabel }을(를) 클릭한 다음 마스터 비밀번호로 확인하세요."
       ],
+      "Choose JSON downloads": [
+        "JSON 다운로드 선택"
+      ],
+      "Choose the file format → Select ${ exportLabel }.": [
+        "파일 형식 선택 → ${ exportLabel } 선택"
+      ],
+      "Click ${ exportLabel }.": [
+        "${ exportLabel }을(를) 클릭하세요."
+      ],
+      "Continue export": [
+        "내보내기 계속"
+      ],
+      "CSV...": [
+        "CSV..."
+      ],
+      "Download file": [
+        "파일 다운로드"
+      ],
       "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
         "1Password의 마스터 비밀번호를 확인하세요. ${ format1pux }이(가) 선택되어 있어야 합니다. 그 다음 ${ exportData }을(를) 클릭하세요."
+      ],
+      "Export": [
+        "내보내기"
       ],
       "Export All Passwords to File": [
         "모든 비밀번호를 파일로 내보내기"
       ],
+      "Export Data": [
+        "데이터 내보내기"
+      ],
+      "Export data": [
+        "데이터 내보내기"
+      ],
+      "Export file format: 1PUX": [
+        "내보내기 파일 형식: 1PUX"
+      ],
+      "Export items": [
+        "항목 내보내기"
+      ],
       "Export passwords": [
         "비밀번호 내보내기"
+      ],
+      "Export to CSV": [
+        "CSV로 내보내기"
+      ],
+      "Export to TXT": [
+        "TXT로 내보내기"
+      ],
+      "File": [
+        "파일"
       ],
       "Go to ${ exportPasswords } and select ${ downloadFile }.": [
         "${ exportPasswords }(으)로 이동한 다음 ${ downloadFile } 선택."
@@ -1693,20 +1817,56 @@
       "Go to ${ passwords }.": [
         "${ passwords }에 이동."
       ],
+      "Go to the settings to locate the export action.": [
+        "내보내기 작업을 찾으려면 설정으로 이동하세요."
+      ],
+      "Go to ☰ → ⚙ ${ settings } → Click ${ downloadFile }.": [
+        "☰ → ⚙ ${ settings }(으)로 이동한 다음 ${ downloadFile }을(를) 클릭합니다."
+      ],
       "Google Password Manager": [
         "Google Password Manager"
       ],
       "Identify your password manager.": [
         "비밀번호 관리자를 확인하세요."
       ],
+      "Manage your vault": [
+        "금고 관리"
+      ],
       "Microsoft password manager": [
         "Microsoft password manager"
+      ],
+      "More actions": [
+        "기타 작업"
+      ],
+      "Navigate to ${ settings } tab.": [
+        "${ settings } 탭으로 이동하세요."
+      ],
+      "Open ${ name } and go to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }.": [
+        "${ name }을(를) 열고 ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }(으)로 이동하십시오."
       ],
       "Open ${ name } and go to ${ file } → ${ exportLabel } → your 1Password username.": [
         "${ name } 열고 ${ file }(으)로 이동 → ${ exportLabel } → 나의 1Password 사용자 이름."
       ],
+      "Open ${ name } and go to ${ menu } → ${ option }.": [
+        "${ name }을(를) 열고 ${ menu } → ${ option }(으)로 이동하세요."
+      ],
       "Open ${ name } and go to ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }.": [
         "${ name } 실행 후 ⋮ (메뉴 막대) 로 이동 → ${ passwordsAndAutofill } → ${ googlePasswordManager }."
+      ],
+      "Open ${ name } and go to ☰ → ${ settings } → ${ autoFill }.": [
+        "${ name }을(를) 열고 ☰ → ${ settings } → ${ autoFill }(으)로 이동하세요."
+      ],
+      "Open ${ name } and select ${ file } → ${ exportLabel } → ${ csv }.": [
+        "${ name }을(를) 열고 ${ file } → ${ exportLabel } → ${ csv }을(를) 선택하세요."
+      ],
+      "Open ${ name } and select ${ menu } → ${ option }.": [
+        "${ name }을(를) 열고 ${ menu } → ${ option }을(를) 선택하십시오."
+      ],
+      "Open ${ name } and select ${ settings }.": [
+        "${ name }을(를) 열고 ${ settings }을(를) 선택하세요."
+      ],
+      "Open ${ name } and select ⋯.": [
+        "${ name }을(를) 열고 ⋯을(를) 선택하세요."
       ],
       "Open ${ name } and select ☰ → ${ passwords }.": [
         "${ name }(을)를 연 후 ☰ 선택 → ${ passwords }."
@@ -1720,11 +1880,38 @@
       "Passwords and autofill": [
         "비밀번호 및 자동 완성"
       ],
+      "Select ${ exportLabel } → ${ chooseJson } → ${ exportAgain }.": [
+        "${ exportLabel } → ${ chooseJson } → ${ exportAgain }을(를) 선택합니다."
+      ],
+      "Select ${ menu } → ${ option }.": [
+        "${ menu } → ${ option }을(를) 선택하세요."
+      ],
+      "Select ${ option }.": [
+        "${ option }을(를) 선택하세요."
+      ],
+      "Select the export format CSV.": [
+        "내보내기 형식으로 CSV를 선택합니다."
+      ],
       "Select ⋯ → ${ exportPasswords }.": [
         "⋯ 선택 → ${ exportPasswords }."
       ],
+      "Settings": [
+        "설정"
+      ],
+      "Submit": [
+        "제출"
+      ],
       "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
         "이번에는 ${ name } 사용자 이름 및 비밀번호를 다시 확인하도록 요청 받습니다. ${ submit }을(를) 클릭하세요."
+      ],
+      "Vault": [
+        "보관함"
+      ],
+      "Vault options": [
+        "금고 옵션"
+      ],
+      "your username": [
+        "사용자 이름"
       ]
     },
     "Info": {
@@ -1749,6 +1936,12 @@
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount }건 전달됨"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size }개 선택됨"
+      ],
+      "${ imported } of ${ total } (${ percentage }%)": [
+        "${ total }개 중 ${ imported }개 (${ percentage }%)"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail }님이 사용자가 관리하는 그룹과 항목을 공유하려고 합니다."
       ],
@@ -1763,6 +1956,9 @@
       ],
       "${ n } item": [
         "${ n }개 항목"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME }에서 브라우저 확장 프로그램의 잠금을 해제하려고 합니다."
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME }에 항상 접근할 수 있습니다."
@@ -1845,6 +2041,12 @@
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
         "패스키 \"${ username }\" 이(가) 저장되며 ${ PASS_APP_NAME }가 설치된 모든 기기에서 사용 가능합니다."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "기술 사용자가 기기에서 여전히 추출할 수 있으므로 접근 권한을 제거할 때 비밀번호를 변경하십시오."
+      ],
+      "Access expires in ${ remaining }": [
+        "${ remaining } 후 접근 만료"
+      ],
       "Access successfully confirmed": [
         "접근을 성공적으로 수락했습니다."
       ],
@@ -1878,6 +2080,9 @@
       "Access your passwords on the go with our mobile apps.": [
         "이동 중에 모바일 앱에서도 비밀번호에 쉽게 접근하세요."
       ],
+      "Add ${ domain }?": [
+        "${ domain }을(를) 추가하시겠습니까?"
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "무료 체험 종료 후에도 구독을 유지하려면 결제 방법을 추가하세요."
       ],
@@ -1895,6 +2100,9 @@
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "데이터를 성공적으로 불러오면, 보안을 위해 비밀번호를 포함하는 CSV 파일을 지울 수 있습니다."
+      ],
+      "Alert restored": [
+        "알림 복원됨"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "별칭이 성공적으로 비활성화됨. ${ item.aliasEmail }(으)로 전송된 이메일을 더 이상 수취할 수 없게 됩니다."
@@ -2019,11 +2227,20 @@
       "Can view this item.": [
         "이 항목을 볼 수 있습니다."
       ],
+      "Canceled by user": [
+        "사용자에 의해 취소됨"
+      ],
+      "Check ignored": [
+        "무시된 확인"
+      ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "비밀번호 ${ compromised.progress.total }개 중 ${ compromised.progress.completed }개 확인 중"
       ],
       "Choose a saved passkey to sign-in to ${ domain }": [
         "${ domain }에 로그인할 저장된 패스키를 선택하세요."
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "\"${ token.Name }\"에 대한 금고를 선택하고 각각 뷰어 또는 편집자 권한을 설정하세요. 관리자 접근 권한(있는 경우)은 읽기 전용으로 표시됩니다."
       ],
       "Close this window in order to use a security key or another passkey.": [
         "다른 보안 키 및 패스키를 사용하려면 이 창을 닫으십시오."
@@ -2036,6 +2253,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "축하합니다! 접근이 수락되었습니다."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "관리자에게 문의하여 액세스 토큰을 생성하고 ${ PASS_APP_NAME }을(를) 프로그래밍 방식으로 사용하세요."
       ],
       "Copied to clipboard": [
         "클립보드로 복사함"
@@ -2094,6 +2314,9 @@
       "Didn't receive the code?": [
         "코드를 받지 못하셨나요?"
       ],
+      "Disabled by your organization": [
+        "조직에서 비활성화됨"
+      ],
       "Disabling auto-lock": [
         "자동 잠금 비활성화"
       ],
@@ -2108,6 +2331,9 @@
       ],
       "Domain: ${ domainPath } or @": [
         "도메인: ${ domainPath } 또는 @"
+      ],
+      "Don’t close this tab": [
+        "이 탭을 닫지 마세요"
       ],
       "Download pass-cli from ${ passCliLink }.": [
         "${ passCliLink }(에)서 pass-cli를 다운로드하세요."
@@ -2199,6 +2425,9 @@
       "Expires in": [
         "만료:"
       ],
+      "Expires in ${ remaining }": [
+        "${ remaining } 후 만료"
+      ],
       "Expires on ${ formattedDate }": [
         "${ formattedDate }에 만료"
       ],
@@ -2213,6 +2442,9 @@
       ],
       "Failed updating your vault organization": [
         "볼트 조직 업데이트 실패"
+      ],
+      "Field hidden. You can still autofill it.": [
+        "필드가 숨겨졌습니다. 계속해서 자동 완성할 수 있습니다."
       ],
       "Fill in the CSV with your data": [
         "사용자의 데이터인 CSV를 채워 넣으십시오"
@@ -2349,6 +2581,9 @@
       "Item successfully unpinned": [
         "항목을 성공적으로 고정 해제했습니다."
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "오프라인 상태이거나 ${ BRAND_NAME } 서버에 연결할 수 없는 경우에도 ${ PASS_SHORT_APP_NAME } 데이터에 대한 접근을 유지하세요."
+      ],
       "Latest breach on ${ formattedDate }": [
         "${ formattedDate }에 마지막으로 유출됨"
       ],
@@ -2391,6 +2626,12 @@
       "Medium Priority": [
         "중요도 보통"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "구성은 ${ expirationDate }에 접근 권한을 잃게 됩니다."
+      ],
+      "Members' access expiration updated": [
+        "구성원 접근 권한 만료일이 업데이트되었습니다."
+      ],
       "Monitoring settings successfully updated": [
         "모니터링 설정이 업데이트되었습니다"
       ],
@@ -2405,6 +2646,9 @@
       ],
       "Moving all items from \"${ payload.content.name }\"": [
         "\"${ payload.content.name }\" 에서 모든 항목 이동 중"
+      ],
+      "Moving an item to another vault will erase its secure links.": [
+        "항목을 다른 금고로 이동하면 보안 링크가 삭제됩니다."
       ],
       "Moving items": [
         "항목 이동 중"
@@ -2442,8 +2686,14 @@
       "No login found": [
         "발견된 로그인 없음"
       ],
+      "No matching service. Try a different name.": [
+        "일치하는 서비스가 없습니다. 다른 이름을 입력하십시오."
+      ],
       "No network connection": [
         "네트워크가 연결되어 있지 않습니다."
+      ],
+      "No vault access": [
+        "금고 접근 권한 없음"
       ],
       "No vaults available.": [
         "사용 가능한 보관함이 없습니다."
@@ -2478,6 +2728,9 @@
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "${ count }개 항목만 이동합니다. 폴더 내 항목은 이동되지 않습니다."
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "비관리자 구성원에게만 적용됩니다. 관리자는 접근 권한을 무기한 유지합니다."
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "지난 30일 동안 만료된 토큰만 표시됩니다. 이전 토큰은 자동으로 삭제됩니다."
       ],
@@ -2487,8 +2740,17 @@
       "Open the ${ PASS_APP_NAME } popup": [
         "${ PASS_APP_NAME } 팝업 열기"
       ],
+      "Open the extension here.": [
+        "여기서 확장 프로그램을 여세요."
+      ],
+      "Open the extension to unlock it": [
+        "확장 프로그램을 열어 잠금 해제"
+      ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Safari 설정을 열고, ${ PASS_APP_NAME }를 찾아서, \"권한\"으로 이동한 다음, 사이트 권한을 활성화하세요."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "선택 사항입니다. 금고를 선택하고 각각의 역할을 설정하세요. 뷰어는 읽기 전용이며, 에디터는 항목을 생성, 편집, 삭제할 수 있지만 금고를 공유하거나 구성원을 관리할 수 없습니다. 나중에 변경할 수 있습니다."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "당사의 알림은 안전을 최우선으로 합니다. 만약 유출된 정보에 대해 아는 것이 없다면, 이 보고서를 무시할 수 있습니다."
@@ -2510,6 +2772,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "비밀번호 잠금이 성공적으로 추가되었습니다. ${ PASS_APP_NAME }를 잠금해제 할 때 사용하세요."
+      ],
+      "Passwords hidden": [
+        "비밀번호 숨김"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS }주보다 오래된 비밀번호는 기록에서 자동 삭제됩니다."
@@ -2799,6 +3064,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "다음에 별칭이 필요할 때 ${ emailBold }을(를) 사용하기만 하면 됩니다: 이메일을 처음 수신받을 때 ${ automaticallyBold }이(가) 생성됩니다. 보다 세밀한 제어를 위해 ${ rulesHyperLink }을(를) 사용자화할 수도 있습니다."
       ],
+      "Some members have an access expiration": [
+        "일부 구성원의 접근 권한 유효기간이 설정되어 있습니다"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME } 오프라인으로 시작하면 ${ BRAND_NAME } 비밀번호가 필요합니다."
       ],
@@ -2889,6 +3157,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "이 기능은 현재 Linux에서 실험 중입니다. 시스템이 최신 상태인지 확인해 주세요."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "현재 플랜에서 이 기능이 지원되지 않습니다. 접근 권한을 얻으려면 관리자에게 문의하세요."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "현재 플랜에서 지원하지 않는 기능입니다. 조직 관리자에게 플랜을 업그레이드하여 기능의 잠금을 해제하도록 요청하십시오."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "이 기능은 설정 중에 ${ PASS_APP_NAME } 데스크톱 앱이 설치되어 실행 중이어야 합니다."
       ],
@@ -2897,6 +3171,9 @@
       ],
       "This mailbox will use your previous email.": [
         "이 메일함이 사용자의 기존 이메일을 사용하게 됩니다."
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "이 설정은 뷰어에게만 적용되며, 편집자와 관리자는 항상 비밀번호를 볼 수 있습니다."
       ],
       "This operation is irreversible.": [
         "이 작업은 되돌릴 수 없습니다."
@@ -2940,6 +3217,9 @@
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "불러온 데이터를 검토하려면 브라우저 툴바의 ${ PASS_APP_NAME } 아이콘을 클릭하세요."
       ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "생체 인식 잠금 해제를 설정하려면 ${ PASS_APP_NAME }에 새 브라우저 권한이 필요합니다."
+      ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "생체 인식 잠금 해제를 설정하려면 ${ PASS_APP_NAME }에 새로운 브라우저 권한이 필요합니다. 이를 수락하면 확장이 다시 로드됩니다. 그 후에 이 페이지를 다시 열어주세요."
       ],
@@ -2951,6 +3231,9 @@
       ],
       "Unconfigured": [
         "구성되지 않음"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "무제한 별칭, 2단계 인증, 다크웹 모니터링"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "무제한 hide-my-email 별칭 및 향상된 별칭 관리"
@@ -2979,6 +3262,9 @@
       "Unlock it with your PIN to access the settings": [
         "설정에 접근하기 위해 PIN으로 잠금 해제 하세요."
       ],
+      "unlock the browser extension": [
+        "브라우저 확장 프로그램을 잠금 해제하십시오"
+      ],
       "Unpinning item...": [
         "항목 고정 해제 중..."
       ],
@@ -2987,6 +3273,9 @@
       ],
       "Update login": [
         "로그인 업데이트"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ payload.targetCount }명 중 ${ updated }명 업데이트됨"
       ],
       "Updated item": [
         "업데이트된 항목"
@@ -3005,6 +3294,12 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "유료 플랜으로 업그레이드하여 여러개의 금고를 생성하세요."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        " 플랜을 업그레이드하여 액세스 토큰을 생성하고 프로그래밍 방식으로 ${ PASS_APP_NAME }을 사용하세요."
+      ],
+      "Use biometrics to unlock": [
+        "생체 인식으로 잠금 해제"
       ],
       "User's access removed": [
         "사용자 접근 삭제됨"
@@ -3042,6 +3337,9 @@
       "Viewer": [
         "보기"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "뷰어는 자동완성을 계속 사용할 수 있습니다. 하지만 비밀번호를 보거나 복사할 수는 없습니다."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "사용자의 로컬 스토리지로 데이터를 동기화 하는데 문제가 있습니다. ${ PASS_SHORT_APP_NAME }가 원활히 동기화할 수 있도록 저장 공간이 여유 있는지 확인하세요."
       ],
@@ -3066,6 +3364,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "이 별칭에서 이메일을 전송하면, 이메일 전송자가 ${ emailSender }(으)로 표시됩니다."
       ],
+      "When should members lose access?": [
+        "구성원의 접근 권한을 언제 해제하시겠습니까?"
+      ],
       "You are about to create:": [
         "생성하려고 하는 주소:"
       ],
@@ -3083,6 +3384,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "이제 추가 비밀번호를 사용하여 ${ PASS_SHORT_APP_NAME }를 오프라인으로 이용해 보세요"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "${ PASS_APP_NAME } 설정에서 언제든지 오프라인 접근을 설정할 수 있습니다"
       ],
       "You cannot change the mailboxes for this alias.": [
         "이 별명의 메일함을 변경할 수 없습니다."
@@ -3165,6 +3469,9 @@
       "Your ${ PASS_APP_NAME } session is locked": [
         "${ PASS_APP_NAME } 세션이 잠겼습니다."
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "${ expirationDate }에 접근 권한이 제거됩니다."
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "사용자의 조직이 2단계 인증을 활성화하여 계정이 제한됩니다. 계정 설정에서 2단계 인증을 활성화 하거나 사용자의 관리자에게 문의하십시오."
       ],
@@ -3176,6 +3483,12 @@
       ],
       "Your information was found on ${ displayedDate }": [
         "${ displayedDate }에 사용자의 정보가 발견되었습니다."
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "조직에서 ${ PASS_APP_NAME }에 저장된 2단계 인증 코드를 사용하는 것을 허용하지 않습니다."
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "조직에서 ${ PASS_APP_NAME }에 저장된 패스키를 사용하는 것을 허용하지 않습니다."
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "조직에서 ${ PASS_APP_NAME }에 대한 액세스 권한을 보호해야 합니다"
@@ -3306,6 +3619,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "접근 만료"
+      ],
+      "Access settings": [
+        "접근 설정"
       ],
       "Access tokens": [
         "액세스 토큰"
@@ -3529,6 +3848,9 @@
       "Custom": [
         "사용자 지정"
       ],
+      "Custom date…": [
+        "사용자 지정 날짜..."
+      ],
       "Custom expiration (minutes)": [
         "사용자 지정 만료 (분)"
       ],
@@ -3597,6 +3919,9 @@
       ],
       "Email or username": [
         "이메일 또는 사용자 이름"
+      ],
+      "Email suggestions": [
+        "이메일 추천"
       ],
       "Empty trash": [
         "휴지통 비우기"
@@ -3738,6 +4063,18 @@
       ],
       "Imported on : ": [
         "불러온 위치 : "
+      ],
+      "In 1 day": [
+        "1일 후"
+      ],
+      "In 1 month": [
+        "1개월"
+      ],
+      "In 1 week": [
+        "1주일 후"
+      ],
+      "In the past week": [
+        "지난주"
       ],
       "Include numbers": [
         "숫자 포함"
@@ -3885,6 +4222,9 @@
       ],
       "Middle name": [
         "중간 이름"
+      ],
+      "Mixed": [
+        "혼합"
       ],
       "Modified": [
         "수정됨"
@@ -4114,6 +4454,9 @@
       "Save passkeys": [
         "패스키 저장"
       ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
+      ],
       "Second password": [
         "2차 비밀번호"
       ],
@@ -4135,6 +4478,9 @@
       "Seed Phrase": [
         "시드 구문"
       ],
+      "Select a date": [
+        "날짜 선택"
+      ],
       "Select a domain": [
         "도메인 선택"
       ],
@@ -4155,6 +4501,9 @@
       ],
       "Server": [
         "서버"
+      ],
+      "Service": [
+        "서비스"
       ],
       "Settings": [
         "설정"
@@ -4700,6 +5049,9 @@
       "E.g., ": [
         "예, "
       ],
+      "E.g.: Google": [
+        "예: Google"
+      ],
       "Email address": [
         "이메일 주소"
       ],
@@ -5002,6 +5354,12 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "접근 만료"
+      ],
+      "Access tokens are not included in your plan": [
+        "현재 플랜에는 액세스 토큰이 포함되어 있지 않습니다"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "액세스 토큰을 사용하려면 ${ PASS_APP_NAME } Plus가 필요합니다"
       ],
@@ -5022,6 +5380,9 @@
       ],
       "Add mailbox": [
         "메일함 추가"
+      ],
+      "Add one account": [
+        "계정 1개 추가"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "로그인이 추천되는 위치를 변경하려면 자동완성 동작을 조정하세요."
@@ -5058,6 +5419,9 @@
       ],
       "Browser permission required": [
         "브라우저 권한 필요"
+      ],
+      "Browsers": [
+        "브라우저"
       ],
       "Cancel changing your email?": [
         "이메일 변경을 취소할까요?"
@@ -5106,6 +5470,9 @@
       ],
       "Create subfolder in \"${ folderName }\"": [
         "\"${ folderName }\"내에서 하위 폴더 생성"
+      ],
+      "Create your first login": [
+        "첫 번째 로그인 항목 만들기"
       ],
       "Created": [
         "생성함"
@@ -5203,6 +5570,9 @@
       "Export": [
         "내보내기"
       ],
+      "Export from ${ provider.title }": [
+        "${ provider.title }에서 내보내기"
+      ],
       "Fill & copy password": [
         "비밀번호 복사 및 채우기"
       ],
@@ -5212,8 +5582,14 @@
       "Fill password": [
         "비밀번호 채우기"
       ],
+      "First login created": [
+        "첫 로그인 생성됨"
+      ],
       "Folder options": [
         "폴더 옵션"
+      ],
+      "For security purposes, delete your exported file.": [
+        "보안을 위해 내보낸 파일을 삭제하세요."
       ],
       "Get mobile and desktop apps": [
         "모바일 및 데스크톱 앱 다운로드"
@@ -5248,14 +5624,29 @@
       "Import - ${ date }": [
         "불러오기 - ${ date }"
       ],
+      "Import completed with warnings": [
+        "경고와 함께 불러오기 완료"
+      ],
       "Import failed": [
         "불러오기 실패함"
+      ],
+      "Import successful": [
+        "불러오기 완료"
       ],
       "Import to vault(s)": [
         "금고로 가져오기"
       ],
       "Import your passwords in less than a minute": [
         "1분만에 내 모든 비밀번호 불러오기"
+      ],
+      "Important: Once your data has been imported, delete the exported file.": [
+        "중요: 데이터를 가져온 후에는 내보낸 파일을 삭제하십시오."
+      ],
+      "Imported from:": [
+        "가져온 곳:"
+      ],
+      "Imported items:": [
+        "불러온 항목:"
       ],
       "Importing your data": [
         "데이터를 불러오는 중"
@@ -5314,6 +5705,9 @@
       "Minicalendar": [
         "간편 캘린더"
       ],
+      "Missing 2FA": [
+        "2단계 인증 누락"
+      ],
       "Modified": [
         "수정됨"
       ],
@@ -5326,8 +5720,14 @@
       "Move ${ trashedItemsCount } item to trash?": [
         "${ trashedItemsCount }개의 항목을 휴지통으로 이동시키시겠습니까?"
       ],
+      "Move all items to \"${ target }\"?": [
+        "모든 항목을 \"${ target }\"(으)로 이동하시겠습니까?"
+      ],
       "Move all items?": [
         "모든 항목 이동을 이동하시겠습니까?"
+      ],
+      "Move everything at once": [
+        "한번에 모두 이동"
       ],
       "Move item to \"${ target }\"": [
         "\"${ target }\"(으)로 항목 이동"
@@ -5365,6 +5765,12 @@
       "No shared secure links": [
         "안전한 링크로 공유된 항목이 없습니다."
       ],
+      "None of your items could be imported. See the details below.": [
+        "항목을 가져오지 못했습니다. 아래 세부 정보를 확인하십시오."
+      ],
+      "Not included in your plan": [
+        "현재 플랜에 포함되지 않음"
+      ],
       "Open pagination": [
         "페이지 번호 열기"
       ],
@@ -5373,6 +5779,9 @@
       ],
       "Our welcome gift to you": [
         "당신께 드리는 웰컴 기프트"
+      ],
+      "Pass Monitor": [
+        "Pass 모니터"
       ],
       "Passkey": [
         "패스키"
@@ -5464,6 +5873,9 @@
       "Select your password manager": [
         "비밀번호 관리자를 선택하세요"
       ],
+      "Set expiration time": [
+        "만료 시간 설정"
+      ],
       "Set extra password": [
         "추가 비밀번호 설정"
       ],
@@ -5472,6 +5884,9 @@
       ],
       "Set up 2FA for more security": [
         "더 나은 보안을 위해 2단계 인증 설정"
+      ],
+      "Set up offline access": [
+        "오프라인 접근 설정"
       ],
       "Settings": [
         "설정"
@@ -5485,8 +5900,14 @@
       "Shared via": [
         "다음으로 공유됨:"
       ],
+      "Some of your items could not be imported. See the details below.": [
+        "일부 항목을 불러오지 못했습니다. 아래에서 자세한 내용을 확인하세요."
+      ],
       "SPF (Optional)": [
         "SPF (선택 사항)"
+      ],
+      "Starting the extension": [
+        "확장 프로그램 시작하기"
       ],
       "Status": [
         "상태"
@@ -5524,6 +5945,9 @@
       "Unlock ${ brandNameJSX }": [
         "${ brandNameJSX } 잠금 해제"
       ],
+      "Unlock Pass Plus": [
+        "Pass Plus 잠금 해제"
+      ],
       "Unverified": [
         "확인되지 않음"
       ],
@@ -5533,8 +5957,20 @@
       "Upgrade to check for compromised passwords": [
         "유출된 비밀번호를 점검하려면 업그레이드하세요."
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "비활성화된 2FA를 확인하려면 업그레이드하십시오."
+      ],
       "Upgrade to check for reused passwords": [
         "재사용된 비밀번호를 점검하려면 업그레이드하세요."
+      ],
+      "Upgrade your plan": [
+        "플랜 업그레이드"
+      ],
+      "Upload": [
+        "업로드"
+      ],
+      "Upload your data": [
+        "데이터 업로드"
       ],
       "URL matching": [
         "URL 일치"
@@ -5578,6 +6014,12 @@
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
         "${ PASS_SHORT_APP_NAME } 메모와 SimpleLogin 메모와의 차이점이 무엇인가요?"
       ],
+      "Which service do you want to create the login for?": [
+        "어떤 서비스의 로그인을 만드시겠습니까?"
+      ],
+      "You are ready to get the most out of ${ PASS_APP_NAME }.": [
+        "이제 ${ PASS_APP_NAME }의 모든 기능을 활용할 준비가 되었습니다."
+      ],
       "You don't have any vaults": [
         "금고가 아무 것도 없네요"
       ],
@@ -5598,6 +6040,9 @@
       ],
       "Your welcome gift": [
         "무료 체험을 즐겨보세요"
+      ],
+      "You’re a step away from autofill magic!": [
+        "자동완성 마법을 사용할 준비가 거의 다 되었습니다!"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "별칭 ${ aliasCount }개를 영구적으로 삭제하게 됩니다."
@@ -5665,6 +6110,18 @@
       "${ BRAND_NAME } password is required": [
         "${ BRAND_NAME } 비밀번호가 필요합니다"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "최대 중첩 수준에 도달하여 폴더 ${ count }개가 상위 폴더로 병합되었습니다."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "상위 폴더가 하위 폴더 최대 개수에 도달하여 ${ count }개의 폴더를 가져오지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "금고의 폴더 제한에 도달하여 ${ count }개의 폴더를 가져오지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "${ failed } 폴더를 생성하지 못했습니다. 항목이 사용 가능한 가장 가까운 폴더로 가져오기되었습니다."
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong }은 강력한 제어 기능을 제공하지만, 단 하나의 오류로도 사기 또는 피싱 웹사이트에서 자동완성이 일치하여 데이터가 입력될 수 있습니다."
       ],
@@ -5676,6 +6133,9 @@
       ],
       "A description of the problem is required": [
         "문제의 셜명이 필요합니다."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "액세스 토큰을 생성했지만 일부 금고 권한을 적용하지 못했습니다. 금고 접근 관리를 사용하여 다시 시도하십시오."
       ],
       "Addresses already invited.": [
         "주소를 성공적으로 초대했습니다."
@@ -5946,6 +6406,9 @@
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "이 금고에 대한 접근 권한이 더 이상 없습니다. 다시 확인하려면, 새 초대가 필요합니다."
+      ],
+      "You've reached the maximum folder nesting level": [
+        "폴더 중첩 수준이 최대에 도달했습니다"
       ],
       "You've reached the maximum number of folders at this level": [
         "현재 단계에서 저장 가능한 최대 폴더 개수를 초과했습니다."
