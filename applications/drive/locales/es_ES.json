@@ -1498,6 +1498,12 @@
       ],
       "Stop uploading": [
         "Parar la subida"
+      ],
+      "Copy here": [
+        "Copiar aquí"
+      ],
+      "Move here": [
+        "Mover aquí"
       ]
     },
     "Action: Docs": {
@@ -2197,6 +2203,9 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ],
+      "More daily chats": [
+        "Más conversaciones diarias"
       ]
     },
     "collider_2025: Info": {
@@ -2214,6 +2223,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistente de IA para Privacy-first"
       ]
     },
     "color": {
@@ -8371,6 +8383,15 @@
       ],
       "You can't upload into this folder": [
         "No puedes subir archivos a esta carpeta."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta el tráfico. Si alguna vez su información se filtra ${ PASS_SHORT_APP_NAME } oculta su identidad con alias ilimitados hide-my-email y alertas de la dark-web."
+      ],
+      "Can't move to another location": [
+        "No se puede mover a otra ubicación"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email alias y alertas de la dark-web"
       ]
     },
     "info": {
@@ -9347,6 +9368,12 @@
       ],
       "My files": [
         "Mis archivos"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Complementos opcionales"
       ]
     },
     "Label for contact group color": {
@@ -15457,6 +15484,14 @@
       ],
       "This folder has a missing or invalid signature": [
         "Esta carpeta tiene una firma faltante o no válida."
+      ],
+      "Copy ${ count } item": [
+        "Copiar ${ count } elemento",
+        "Copiar ${ count } elementos"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } elemento",
+        "Mover ${ count } elementos"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15843,6 +15878,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puedes tener hasta ${ TRIAL_MAX_MEET_SEATS } licencias de ${ MEET_SHORT_APP_NAME } durante el período de prueba."
+      ],
+      "End-to-end encrypted video calls": [
+        "Videollamadas cifradas de extremo a extremo"
       ]
     },
     "Provider option": {

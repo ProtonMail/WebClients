@@ -1439,6 +1439,57 @@
       ],
       "Remove ${ file.name }": [
         "${ file.name } 삭제"
+      ],
+      "About ${ name }": [
+        "${ name }에 관하여"
+      ],
+      "Add ${ count } file": [
+        "파일 ${ count }개 추가"
+      ],
+      "Add ${ name }": [
+        "${ name } 추가"
+      ],
+      "Clear all": [
+        "모두 지우기"
+      ],
+      "Copy here": [
+        "여기에 복사"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] }(으)로 다운그레이드"
+      ],
+      "Exit full screen": [
+        "전체 화면 종료"
+      ],
+      "Forward": [
+        "전달"
+      ],
+      "Full screen": [
+        "전체 화면"
+      ],
+      "Move here": [
+        "여기로 이동"
+      ],
+      "Mute": [
+        "음소거"
+      ],
+      "Play": [
+        "재생"
+      ],
+      "Resume playback": [
+        "재생 재개"
+      ],
+      "Save here": [
+        "여기에 저장"
+      ],
+      "Stop uploading": [
+        "업로드 중지"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "${ itemName } 하위 폴더 전환"
+      ],
+      "Unmute": [
+        "음소거 해제"
       ]
     },
     "Action: Docs": {
@@ -1551,6 +1602,9 @@
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
         "Managed Service Provider 애드온이 있는 조직은 자회사 조직을 만들고 관리할 수 있습니다."
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats }개 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미 사용 권한"
       ]
     },
     "Alert": {
@@ -1838,6 +1892,9 @@
     "Browser": {
       "${ MAIL_APP_NAME } Desktop application": [
         "${ MAIL_APP_NAME } 데스크탑 어플리케이션"
+      ],
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
       ]
     },
     "Bug category": {
@@ -3140,6 +3197,9 @@
       ],
       "/user per month": [
         "/월 사용자 당"
+      ],
+      "for the first month": [
+        "첫 한달간"
       ]
     },
     "Default display name vcard": {
@@ -3333,6 +3393,9 @@
       ],
       "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
         "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "팀 이메일 주소는 you@yourdomain.com 형식으로 사용됩니다."
       ]
     },
     "description": {
@@ -4597,6 +4660,24 @@
       ],
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
+      ],
+      "Couldn't load this folder.": [
+        "이 폴더를 불러올 수 없어요."
+      ],
+      "Failed to add the files. Try again.": [
+        "파일을 추가하지 못했어요. 다시 시도해 주세요."
+      ],
+      "Failed to load files": [
+        "파일을 불러오지 못했어요"
+      ],
+      "Failed to open folder": [
+        "폴더를 열지 못했습니다."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "이미 사용 중인 하위 도메인입니다. 다른 도메인을 선택하세요."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "소문자, 숫자, 하이픈(-)을 사용하십시오."
       ]
     },
     "error": {
@@ -7194,7 +7275,7 @@
         "${ planTitle } 플랜의 혜택을 놓치지 않기 위해 업그레이드하세요."
       ],
       "upgrade your storage": [
-        "일 남았습니다"
+        "저장 공간 업그레이드"
       ],
       "Upload Failed": [
         "업로드 실패"
@@ -8191,6 +8272,63 @@
       ],
       "View only": [
         "보기 전용"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining }일"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정으로 새로운 로그인 시도가 ${ requestCount }건 있어 승인이 필요합니다."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME }은 당신의 트래픽을 숨깁니다. ${ PASS_SHORT_APP_NAME }는 당신의 신원을 숨깁니다. 또한 무제한 hide-my-email 별칭 및 데이터 유출 시 다크 웹 알림을 제공합니다."
+      ],
+      "Can't move to another location": [
+        "다른 위치로 이동할 수 없습니다"
+      ],
+      "Could not check folder permissions": [
+        "폴더 권한을 확인할 수 없습니다"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 별칭 및 다크웹 알림"
+      ],
+      "Loading video…": [
+        "비디오 불러오는 중…"
+      ],
+      "No folders here": [
+        "여기에 폴더가 없습니다"
+      ],
+      "No other folders here": [
+        "여기에 다른 폴더가 없습니다"
+      ],
+      "Open a folder first": [
+        "먼저 폴더를 열어 주세요"
+      ],
+      "Select up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일 선택"
+      ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "이 미리보기에서는 DTS 오디오를 재생할 수 없습니다. 호환되는 플레이어에서 소리와 함께 시청하려면 동영상을 다운로드하세요."
+      ],
+      "Up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일"
+      ],
+      "Uploading ${ progress }%": [
+        "${ progress }% 업로드 중"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "영문, 숫자, 하이픈(-)만 사용할 수 있습니다."
+      ],
+      "You can't upload into this folder": [
+        "이 폴더에는 업로드할 수 없어요"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "${ dueDate }까지 미납된 청구서가 있습니다. ${ payInvoiceLink }"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "소유권을 확인하려면 이 도메인의 DNS 설정을 제어해야 합니다."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "접근 권한이 곧 제한됩니다. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }의 혜택을 유지하려면 ${ subscribeLink }하거나 ${ downgradeLink }하세요."
       ]
     },
     "info": {
@@ -9131,6 +9269,33 @@
       ],
       "My files": [
         "내 파일"
+      ],
+      "Audio & subtitles": [
+        "오디오 및 자막"
+      ],
+      "Audio track": [
+        "오디오 트랙"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } 열기"
+      ],
+      "Optional add-ons": [
+        "선택 애드온"
+      ],
+      "Playback position": [
+        "재생 위치"
+      ],
+      "Playback speed": [
+        "재생 속도"
+      ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
+      ],
+      "Subtitles": [
+        "자막"
+      ],
+      "Volume": [
+        "볼륨"
       ]
     },
     "Label for contact group color": {
@@ -10227,6 +10392,9 @@
       ],
       "Unlimited items": [
         "무제한 항목"
+      ],
+      "${ n } device": [
+        "${ n }개 기기"
       ]
     },
     "new_plans: feature highlight": {
@@ -11503,6 +11671,24 @@
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 없음"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "사용자 당 ${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }개 사용 권한 제한"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "사용자 당 ${ PASS_BASIC_VAULTS }개 금고"
+      ],
+      "No policy management": [
+        "정책 관리 없음"
+      ],
+      "Unlimited seats": [
+        "무제한 사용 권한"
+      ],
+      "Unlimited vaults": [
+        "무제한 금고"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11786,6 +11972,9 @@
       ],
       "This subscription can’t be completed right now. Please try again.": [
         "이 구독은 현재 완료할 수 없습니다. 다시 시도하세요."
+      ],
+      "Expiry": [
+        "만료"
       ]
     },
     "Payments.Error": {
@@ -12109,6 +12298,12 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "New folder": [
+        "새 폴더"
+      ],
+      "your-organization": [
+        "조직 이름"
       ]
     },
     "Placeholder for contact group name": {
@@ -13078,6 +13273,12 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "iOS 앱에서 플랜을 구매하여 사용하고 있습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면, Apple App Store에서 변경이 필요합니다."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play용: 사용자의 Play Store 계정에 로그인하고 ${ subscriptions }을 누르세요."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "플랜이 Android 및 iOS 앱을 통해 구매되었습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면 구매한 스토어에서 변경이 필요합니다."
       ]
     },
     "subscription downgrading info": {
@@ -14986,6 +15187,18 @@
       ],
       "Save to folder": [
         "폴더에 저장"
+      ],
+      "Copy ${ count } item": [
+        "${ count }개 항목 복사"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 하위 도메인 만들기"
+      ],
+      "Move ${ count } item": [
+        "항목 ${ count }개 이동"
+      ],
+      "Set up your email domain": [
+        "이메일 도메인 설정"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15609,6 +15822,9 @@
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "나 자신의 규칙은 변경할 수 없습니다. 다른 관리자에게 변경을 문의하십시오."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "해당 사용자는 다음 번에 로그인할 때 관리자 권한을 곧바로 얻습니다."
       ]
     },
     "Role": {
@@ -15965,6 +16181,36 @@
       ],
       "Subscribers only": [
         "구독자 특전"
+      ],
+      "${ storage } shared": [
+        "${ storage } 공유됨"
+      ],
+      "10 years": [
+        "10년"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "${ VPN_APP_NAME } 서버의 고성능·고용량 등급으로, 서버당 공유 인원이 훨씬 적고 ${ BRAND_NAME } 소유 IP 주소를 사용합니다. 지원되는 곳에서는 빠른 연결이 자동 선택합니다."
+      ],
+      "Calendars": [
+        "캘린더"
+      ],
+      "Email addresses": [
+        "이메일 주소"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "추가 금액 없이 신규 ${ BRAND_NAME } 서비스 경험"
+      ],
+      "Previous versions": [
+        "기존 버전"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "최대 ${ limit }"
+      ],
+      "VPN devices at once": [
+        "한 번에 연결 가능한 VPN 기기"
       ]
     },
     "Admin role name": {
@@ -15975,6 +16221,45 @@
     "Drive picker": {
       "${ count } folder": [
         "${ count }개 폴더"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount }개 항목"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "끔"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2배 기본 사용량"
+      ],
+      "Everything in Free, and:": [
+        "Free에서의 모든 기능 포함:"
+      ],
+      "Extended image generation": [
+        "확장된 이미지 생성"
+      ],
+      "Limited image generation": [
+        "제한된 이미지 생성"
+      ],
+      "Limited messages and chat history": [
+        "제한된 메시지 및 채팅 기록"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "제한된 스킬, 프로젝트 및 예약 작업"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "더 많은 스킬, 프로젝트 및 예약 작업"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "다운그레이드 확인"
       ]
     }
   }

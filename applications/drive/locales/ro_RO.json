@@ -1527,6 +1527,12 @@
       ],
       "Stop uploading": [
         "Oprire încărcare"
+      ],
+      "Copy here": [
+        "Copiere aici"
+      ],
+      "Move here": [
+        "Mutare aici"
       ]
     },
     "Action: Docs": {
@@ -2256,6 +2262,9 @@
       ],
       "Zero-access encryption": [
         "Criptare cu acces zero"
+      ],
+      "More daily chats": [
+        "Mai multe conversații zilnice"
       ]
     },
     "collider_2025: Info": {
@@ -2273,6 +2282,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent de IA orientat spre confidențialitate"
       ]
     },
     "color": {
@@ -8709,6 +8721,15 @@
       ],
       "You can't upload into this folder": [
         "Nu puteți încărca în acest folder."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — cu aliasuri de tip „hide-my-email” nelimitate și alerte de pe dark web în cazul în care datele vă sunt vreodată divulgate."
+      ],
+      "Can't move to another location": [
+        "Nu se poate muta în altă parte."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Aliasuri hide-my-email și alerte de pe dark web"
       ]
     },
     "info": {
@@ -9691,6 +9712,9 @@
       ],
       "Open ${ row.name }": [
         "Deschidere ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Module opționale"
       ]
     },
     "Label for contact group color": {
@@ -15960,6 +15984,16 @@
       ],
       "This folder has a missing or invalid signature": [
         "Acest folder are o semnătură lipsă sau nevalidă."
+      ],
+      "Copy ${ count } item": [
+        "Copiere ${ count } articol.",
+        "Copiere ${ count } articole.",
+        "Copiere ${ count } de articole."
+      ],
+      "Move ${ count } item": [
+        "Mutare ${ count } articol",
+        "Mutare ${ count } articole",
+        "Mutare ${ count } de articole"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16393,6 +16427,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Puteți avea până la ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } licențe în perioada de evaluare."
+      ],
+      "End-to-end encrypted video calls": [
+        "Apeluri video criptate bilateral"
       ]
     },
     "Notitication": {

@@ -351,7 +351,7 @@
         "Mostrar a barra de navegação"
       ],
       "Display next": [
-        "Mostrar próximo"
+        "Exibir seguinte"
       ],
       "Display previous": [
         "Exibir anterior"
@@ -408,7 +408,7 @@
         "ativar as notificações"
       ],
       "Enable drive search": [
-        "Ativar a pesquisa na unidade"
+        "Ativar procura da unidade"
       ],
       "Expand folder": [
         "Expandir pasta"
@@ -855,7 +855,7 @@
         "Guardar as alterações"
       ],
       "Save photos and remove": [
-        "Guardar as fotos e remover"
+        "Guardar as fotografias e remover"
       ],
       "Scan & Download": [
         "Analisar e transferir"
@@ -1474,6 +1474,9 @@
       ],
       "Stop uploading": [
         "Parar envio"
+      ],
+      "Copy here": [
+        "Copiar para aqui"
       ]
     },
     "Actions": {
@@ -4075,7 +4078,7 @@
         "Falha na verificação de integridade dos dados"
       ],
       "Diagnostics failed": [
-        "Falha nos diagnósticos"
+        "Diagnóstico falhou"
       ],
       "Downloads of desktop apps are currently unavailable": [
         "A transferência de aplicações para computador estão atualmente indisponíveis"
@@ -4398,6 +4401,12 @@
       ],
       "Failed to upload files": [
         "Não foi possível enviar os ficheiros"
+      ],
+      "Failed to decrypt revision metadata": [
+        "Não foi possível desencriptar os metadados da revisão"
+      ],
+      "Request aborted": [
+        "Pedido abortado"
       ]
     },
     "Error importing calendar": {
@@ -5554,7 +5563,7 @@
         "Todas as suas alterações serão perdidas."
       ],
       "Also try looking in Trash.": [
-        "Tente também procurar no Lixo."
+        "Tente ver no 'Lixo'."
       ],
       "American Express SafeKey logo": [
         "Logotipo do American Express SafeKey"
@@ -5578,7 +5587,7 @@
         "e"
       ],
       "And access it from anywhere": [
-        "E acedê-lo a partir de qualquer lugar"
+        "E acedê-lo em qualquer lugar"
       ],
       "Anonymous": [
         "Anónimo"
@@ -6467,7 +6476,7 @@
         "A pesquisa não pode ser ativada neste navegador."
       ],
       "Search Enabled": [
-        "A pesquisa foi ativada."
+        "Procura Ativada"
       ],
       "Select a folder to move to.": [
         "Selecione a pasta de destino para mover"
@@ -6947,7 +6956,7 @@
         "Deseja guardá-los antes de os eliminar?"
       ],
       "Would you like to save them before removing?": [
-        "Deseja guardá-los antes de os eliminar?"
+        "Deseja guardá-las antes de as remover?"
       ],
       "Writing assistant": [
         "Assistente de escrita"
@@ -7009,8 +7018,8 @@
         "Será notificado se a sua palavra-passe ou outros dados foram vazados de um serviço de terceiros."
       ],
       "You have ${ expiresInDays } day left to claim your 3 GB welcome bonus and ": [
-        "Resta-lhe ${ expiresInDays } dia para reclamar o seu bónus de boas-vindas de 3 MB e ",
-        "Restam-lhe ${ expiresInDays } dias para reclamar o seu bónus de boas-vindas de 3 MB e "
+        "Resta ${ expiresInDays } dia para reclamar o seu bónus de boas-vindas de 3 MB e ",
+        "Restam ${ expiresInDays } dias para reclamar o seu bónus de boas-vindas de 3 MB e "
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
         "Tem uma subscrição de avaliação ao ${ planTitle }. Se gostaria de continuar com a sua subscrição após o período de avaliação, adicione um método de pagamento."
@@ -7508,7 +7517,7 @@
         "Erro de procura"
       ],
       "Search is in an invalid state": [
-        "A pesquisa encontra-se num estado inválido"
+        "A procura está num estado inválido"
       ],
       "Search is ready. Your files have been indexed.": [
         "A procura está pronta. Os seus ficheiros foram indexados."
@@ -7520,7 +7529,7 @@
         "Selecione uma pasta de destino"
       ],
       "Select a folder to make the copy in": [
-        "Selecione uma pasta para fazer a cópia"
+        "Selecione uma pasta onde criar a cópia"
       ],
       "Some items failed": [
         "Falha em alguns itens"
@@ -7870,6 +7879,21 @@
       ],
       "You can't upload into this folder": [
         "Não pode enviar para esta pasta"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Já atualizou? ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "Encontrar os seus ficheiros"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Eles irão estar numa nova pasta em 'Meus Ficheiros'."
+      ],
+      "This sign-in request is no longer pending": [
+        "Este pedido de autenticação já não está pendente"
+      ],
+      "Your files have been successfully imported and encrypted from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Os seus ficheiros foram importados com sucesso e encriptados do Google Drive para ${ DRIVE_APP_NAME }."
       ]
     },
     "info": {
@@ -8500,7 +8524,7 @@
         "Desbloquear unidade"
       ],
       "Unlock drive (recommended)": [
-        "Desbloquear a unidade (recomendado)"
+        "Desbloquear unidade (recomendado)"
       ],
       "Unlock later": [
         "Desbloquear mais tarde"
@@ -8828,6 +8852,9 @@
       ],
       "My files": [
         "Os meus ficheiros"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
       ]
     },
     "Label for contact group color": {
@@ -14395,7 +14422,7 @@
         "Último carregamento por"
       ],
       "Make a copy": [
-        "Fazer uma cópia"
+        "Criar uma cópia"
       ],
       "Media type": [
         "Tipo de média"
@@ -14591,6 +14618,10 @@
       ],
       "This folder has a missing or invalid signature": [
         "Esta pasta tem uma assinatura em falta ou inválida"
+      ],
+      "Copy ${ count } item": [
+        "Copiar ${ count } item",
+        "Copiar ${ count } itens"
       ]
     },
     "Today icon tooltip in mini calendar": {

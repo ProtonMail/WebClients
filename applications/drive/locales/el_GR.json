@@ -1522,6 +1522,9 @@
       ],
       "Stop uploading": [
         "Διακοπή μεταφόρτωσης"
+      ],
+      "Copy here": [
+        "Αντιγραφή εδώ"
       ]
     },
     "Action: Docs": {
@@ -2228,6 +2231,9 @@
       ],
       "Zero-access encryption": [
         "Κρυπτογράφηση μηδενικής πρόσβασης"
+      ],
+      "More daily chats": [
+        "Περισσότερες καθημερινές συνομιλίες"
       ]
     },
     "collider_2025: Info": {
@@ -2245,6 +2251,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
+      ],
+      "Privacy-first AI assistant": [
+        "Βοηθός Τεχνητής Νοημοσύνης με προτεραιότητα την προστασία της ιδιωτικής ζωής"
       ]
     },
     "color": {
@@ -8582,6 +8591,15 @@
       ],
       "You can't upload into this folder": [
         "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας, με απεριόριστα hide-my-email ψευδώνυμα και ειδοποιήσεις dark-web σε περίπτωση διαρροής των δεδομένων σας."
+      ],
+      "Can't move to another location": [
+        "Δεν είναι δυνατή η μετακίνηση σε άλλη τοποθεσία"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email ψευδωνύμα και ειδοποιήσεις dark-web"
       ]
     },
     "info": {
@@ -9558,6 +9576,9 @@
       ],
       "Open ${ row.name }": [
         "Άνοιγμα ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Προαιρετικά πρόσθετα"
       ]
     },
     "Label for contact group color": {
@@ -15590,6 +15611,14 @@
       ],
       "This folder has a missing or invalid signature": [
         "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "Copy ${ count } item": [
+        "Αντιγραφή ${ count } στοιχείου",
+        "Αντιγραφή ${ count } στοιχείων"
+      ],
+      "Move ${ count } item": [
+        "Μετακίνηση ${ count } στοιχείου",
+        "Μετακίνηση ${ count } στοιχείων"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16005,6 +16034,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Μπορείτε να έχετε έως και ${ TRIAL_MAX_MEET_SEATS } θέσεις ${ MEET_SHORT_APP_NAME } κατά τη διάρκεια της δοκιμαστικής περιόδου."
+      ],
+      "End-to-end encrypted video calls": [
+        "Διατερματικά κρυπτογραφημένες βιντεοκλήσεις"
       ]
     },
     "Notitication": {

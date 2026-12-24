@@ -745,7 +745,7 @@
         "Новы абагулены альбом"
       ],
       "New spreadsheet": [
-        "Новая эл. табліца"
+        "Новая электронная табліца"
       ],
       "Next": [
         "Далей"
@@ -1535,6 +1535,12 @@
       ],
       "Stop uploading": [
         "Спыніць запампоўванне"
+      ],
+      "Copy here": [
+        "Капіяваць сюды"
+      ],
+      "Move here": [
+        "Перамясціць сюды"
       ]
     },
     "Action: Docs": {
@@ -2278,6 +2284,9 @@
       ],
       "Zero-access encryption": [
         "Шыфраванне з нулявым доступам"
+      ],
+      "More daily chats": [
+        "Больш штодзённых чатаў"
       ]
     },
     "collider_2025: Info": {
@@ -4822,6 +4831,9 @@
       ],
       "Failed to upload files": [
         "Не ўдалося запампаваць файлы"
+      ],
+      "Failed to open folder": [
+        "Не ўдалося адкрыць папку"
       ]
     },
     "error": {
@@ -8668,6 +8680,12 @@
       ],
       "You can't upload into this folder": [
         "Вы не можаце запампоўваць у гэту папку"
+      ],
+      "No other folders here": [
+        "Тут няма іншых папак"
+      ],
+      "Open a folder first": [
+        "Спачатку адкрыйце папку"
       ]
     },
     "info": {
@@ -9653,6 +9671,12 @@
       ],
       "My files": [
         "Мае файлы"
+      ],
+      "Open ${ row.name }": [
+        "Адкрыць ${ row.name }"
+      ],
+      "Optional add-ons": [
+        "Неабавязковыя дадаткі"
       ]
     },
     "Label for contact group color": {
@@ -13505,7 +13529,7 @@
     },
     "sheets_2025:Action": {
       "New spreadsheet": [
-        "Новая эл. табліца"
+        "Новая электронная табліца"
       ],
       "Open in ${ appName }": [
         "Адкрыць у ${ appName }"
@@ -15973,6 +15997,18 @@
       ],
       "Stop uploading?": [
         "Спыніць запампоўванне?"
+      ],
+      "Copy ${ count } item": [
+        "Скапіяваць ${ count } элемент",
+        "Скапіяваць ${ count } элементы",
+        "Скапіяваць ${ count } элементаў",
+        "Скапіяваць ${ count } элементаў"
+      ],
+      "Move ${ count } item": [
+        "Перамясціць ${ count } элемент",
+        "Перамясціць ${ count } элементы",
+        "Перамясціць ${ count } элементаў",
+        "Перамясціць ${ count } элементаў"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -17144,6 +17180,20 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Копія ${ translatedName }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } папка",
+        "${ count } папкі",
+        "${ count } папак",
+        "${ count } папак"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } элемент",
+        "${ itemCount } элементы",
+        "${ itemCount } элементаў",
+        "${ itemCount } элементаў"
       ]
     }
   }
