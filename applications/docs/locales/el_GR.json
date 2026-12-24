@@ -40,6 +40,13 @@
       "Activate recovery": [
         "Ενεργοποίηση ανάκτησης"
       ],
+      "Add": [
+        "Προσθήκη"
+      ],
+      "Add ${ count } file": [
+        "Προσθήκη ${ count } αρχείου",
+        "Προσθήκη ${ count } αρχείων"
+      ],
       "Add a payment method": [
         "Προσθέστε μία μέθοδο πληρωμής"
       ],
@@ -90,6 +97,12 @@
       ],
       "Chat with us": [
         "Επικοινωνήστε μαζί μας"
+      ],
+      "Clear": [
+        "Καθαρισμός"
+      ],
+      "Clear all": [
+        "Εκκαθάριση όλων"
       ],
       "Close": [
         "Κλείσιμο"
@@ -238,6 +251,9 @@
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
       ],
+      "Forward": [
+        "Προώθηση"
+      ],
       "Generate password": [
         "Παραγωγή τυχαίου κωδικού πρόσβασης"
       ],
@@ -286,6 +302,9 @@
       "Hide more benefits": [
         "Απόκρυψη περισσότερων οφελών"
       ],
+      "Hide selected files": [
+        "Απόκρυψη επιλεγμένων αρχείων"
+      ],
       "Import": [
         "Εισαγωγή"
       ],
@@ -297,6 +316,9 @@
       ],
       "Keep my subscription": [
         "Διατηρήστε την συνδρομή μου"
+      ],
+      "Keep uploading": [
+        "Συνέχιση μεταφόρτωσης"
       ],
       "Later": [
         "Αργότερα"
@@ -334,11 +356,17 @@
       "More info: ${ safeTitle }": [
         "Περισσότερες πληροφορίες: ${ safeTitle }"
       ],
+      "More options": [
+        "Περισσότερες επιλογές"
+      ],
       "More options for accounts": [
         "Περισσότερες επιλογές για λογαριασμούς"
       ],
       "Move": [
         "Μετακίνηση"
+      ],
+      "Move here": [
+        "Μετακίνηση εδώ"
       ],
       "Move to folder": [
         "Μετακίνηση σε φάκελο"
@@ -357,6 +385,9 @@
       ],
       "Next month": [
         "Επόμενος μήνας"
+      ],
+      "Next page": [
+        "Επόμενη σελίδα"
       ],
       "No, it wasn't me": [
         "Όχι, δεν ήμουν εγώ"
@@ -400,6 +431,9 @@
       "Previous month": [
         "Προηγούμενος μήνας"
       ],
+      "Previous page": [
+        "Προηγούμενη σελίδα"
+      ],
       "Print": [
         "Εκτύπωση"
       ],
@@ -417,6 +451,9 @@
       ],
       "Remove": [
         "Αφαίρεση"
+      ],
+      "Remove ${ file.name }": [
+        "Αφαίρεση ${ file.name }"
       ],
       "Remove access": [
         "Αφαίρεση πρόσβασης"
@@ -480,6 +517,9 @@
       ],
       "Save changes": [
         "Αποθήκευση αλλαγών"
+      ],
+      "Save here": [
+        "Αποθήκευση εδώ"
       ],
       "Save preferences": [
         "Αποθήκευση προτιμήσεων"
@@ -571,8 +611,14 @@
       "Sort by": [
         "Ταξινόμηση κατά"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ταξινόμηση κατά ${ sortLabel }"
+      ],
       "Stop sharing": [
         "Διακοπή κοινής χρήσης"
+      ],
+      "Stop uploading": [
+        "Διακοπή μεταφόρτωσης"
       ],
       "Submit": [
         "Υποβολή"
@@ -633,6 +679,9 @@
       ],
       "Upgrade now": [
         "Αναβάθμιση τώρα"
+      ],
+      "Upload": [
+        "Ανέβασμα"
       ],
       "Upload and share files": [
         "Μεταφορτώστε και μοιραστείτε αρχεία"
@@ -1080,11 +1129,11 @@
       "Limited favorites": [
         "Περιορισμένα αγαπημένα"
       ],
+      "More daily chats": [
+        "Περισσότερες καθημερινές συνομιλίες"
+      ],
       "Strict no-logs policy": [
         "Αυστηρή πολιτική μη διατήρησης αρχείων καταγραφής"
-      ],
-      "Unlimited daily chats": [
-        "Απεριόριστες καθημερινές συνομιλίες"
       ],
       "Unlimited favorites for quick access": [
         "Απεριόριστα αγαπημένα για γρήγορη πρόσβαση"
@@ -2188,6 +2237,16 @@
         "Λήψη για Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Άνοιγμα σε ${ DRIVE_SHORT_APP_NAME }"
@@ -2255,6 +2314,12 @@
       "${ failureItems.length } item failed to be moved": [
         "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείου",
         "Αποτυχία μετακίνησης ${ failureItems.length } στοιχείων"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Το ${ name } ανέβηκε, αλλά δεν ήταν δυνατό να προστεθεί στη λίστα"
       ],
       "A message is required when reporting copyright infringement or stolen data": [
         "Απαιτείται μήνυμα κατά την αναφορά παραβίασης πνευματικών δικαιωμάτων ή κλοπής δεδομένων"
@@ -2334,6 +2399,12 @@
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
       ],
+      "Couldn't load this folder.": [
+        "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου από τη συσκευή σας. Μπορεί να έχει μετακινηθεί, διαγραφεί ή το πρόγραμμα περιήγησης να έχασε πρόσβαση σε αυτό. Μεταφέρετε το ξανά ή ανεβάστε το με το κουμπί «Μεταφόρτωση»."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Η δημιουργία εγγράφων σε μη φακέλους δεν επιτρέπεται"
       ],
@@ -2360,6 +2431,9 @@
       ],
       "External invitations are temporarily disabled.": [
         "Οι εξωτερικές προσκλήσεις είναι προσωρινά απενεργοποιημένες"
+      ],
+      "Failed to add the files. Try again.": [
+        "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
       ],
       "Failed to change permissions settings": [
         "Αποτυχία αλλαγής ρυθμίσεων δικαιωμάτων"
@@ -2412,6 +2486,9 @@
       "Failed to load 'My files' folder": [
         "Αποτυχία φόρτωσης του φακέλου \"Τα αρχεία μου\""
       ],
+      "Failed to load files": [
+        "Αποτυχία φόρτωσης αρχείων"
+      ],
       "Failed to load recent documents": [
         "Αποτυχία φόρτωσης πρόσφατων εγγράφων"
       ],
@@ -2420,6 +2497,9 @@
       ],
       "Failed to load the membership data": [
         "Αποτυχία φόρτωσης των δεδομένων συνδρομών"
+      ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
       ],
       "Failed to remove older revisions": [
         "Αποτυχία κατάργησης παλαιότερων αναθεωρήσεων"
@@ -2441,6 +2521,12 @@
       ],
       "Failed to update public share node": [
         "Αποτυχία ενημέρωσης δημόσιου κόμβου κοινοποίησης"
+      ],
+      "Failed to upload ${ name }": [
+        "Αποτυχία μεταφόρτωσης του ${ name }"
+      ],
+      "Failed to upload files": [
+        "Αποτυχία μεταφόρτωσης αρχείων"
       ],
       "Failed to verify invitation": [
         "Αποτυχία επαλήθευσης πρόσκλησης"
@@ -2511,6 +2597,9 @@
       ],
       "No file data was received. Please try again.": [
         "Δεν ελήφθησαν δεδομένα αρχείου. Δοκιμάστε ξανά."
+      ],
+      "No file to upload": [
+        "Δεν υπάρχει αρχείο για μεταφόρτωση"
       ],
       "Not a valid number": [
         "Μη έγκυρος αριθμός"
@@ -2611,6 +2700,9 @@
       ],
       "Something went wrong": [
         "Κάτι πήγε στραβά"
+      ],
+      "Something went wrong, please try again later": [
+        "Κάτι πήγε στραβά, παρακαλούμε δοκιμάστε ξανά αργότερα"
       ],
       "Something went wrong. Please try again.": [
         "Κάτι πήγε στραβά. Παρακαλούμε δοκιμάστε ξανά."
@@ -2735,6 +2827,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Δεν είναι δυνατή η φόρτωση του πίνακα ελέγχου VPN. Παρακαλούμε ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Άγνωστη στρατηγική διένεξης: ${ strategy }"
+      ],
       "Unknown error": [
         "Άγνωστο σφάλμα"
       ],
@@ -2743,6 +2838,9 @@
       ],
       "Update Too Large": [
         "Η ενημέρωση είναι πολύ μεγάλη"
+      ],
+      "Upload failed": [
+        "Αποτυχία μεταφόρτωσης"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
@@ -2776,6 +2874,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Δεν μπορέσαμε να αποστείλουμε κωδικό επιβεβαίωσης με αυτήν τη μέθοδο."
+      ],
+      "We were not able to load some items": [
+        "Δεν μπορέσαμε να φορτώσουμε ορισμένα στοιχεία"
       ],
       "Wrong billing address": [
         "Λανθασμένη διεύθυνσης χρέωσης"
@@ -3090,9 +3191,9 @@
         "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
         "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } επιλεγμένο",
-        "${ selection.selectedIds.length } επιλεγμένα"
+      "${ selectedCount } selected": [
+        "${ selectedCount } επιλεγμένο",
+        "${ selectedCount } επιλεγμένα"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
@@ -3218,6 +3319,9 @@
       "Can't move a folder into itself": [
         "Δεν είναι δυνατή η μετακίνηση ενός φακέλου μέσα στον ίδιο τον φάκελο"
       ],
+      "Can't move to another location": [
+        "Δεν είναι δυνατή η μετακίνηση σε άλλη τοποθεσία"
+      ],
       "Can't write into folder": [
         "Δεν είναι δυνατή η εγγραφή στον φάκελο"
       ],
@@ -3226,6 +3330,9 @@
       ],
       "characters without spaces": [
         "χαρακτήρες χωρίς κενά"
+      ],
+      "Checking if you can upload into this folder": [
+        "Έλεγχος αν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ],
       "Checking invitations…": [
         "Έλεγχος προσκλήσεων…"
@@ -3256,6 +3363,9 @@
       ],
       "Copy “${ version }” to clipboard": [
         "Αντιγραφή του \"${ version }\" στο πρόχειρο"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
       ],
       "Country code": [
         "Κωδικός χώρας"
@@ -3386,6 +3496,9 @@
       ],
       "Failing signatures will be re-signed by you": [
         "Οι υπογραφές που δε λείπουν θα υπογράφονται εκ νέου από εσάς"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Τα αρχεία που εξακολουθούν να μεταφορτώνονται θα ακυρωθούν."
       ],
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
@@ -3544,6 +3657,12 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Δεν παρέχεται έγγραφο στη διεύθυνση URL. Επιστρέψτε στο ${ DRIVE_APP_NAME } και επιλέξτε ένα έγγραφο."
       ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
+      ],
       "No recent documents match your search.": [
         "Κανένα πρόσφατο έγγραφο δεν ταιριάζει με την αναζήτησή σας."
       ],
@@ -3556,6 +3675,9 @@
       "Not connected": [
         "Μη συνδεδεμένο"
       ],
+      "Not supported": [
+        "Δεν υποστηρίζεται"
+      ],
       "Numbers": [
         "Αριθμοί"
       ],
@@ -3567,6 +3689,15 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ωχ! Αυτό το υπολογιστικό φύλλο δεν μπορεί να αποθηκεύσει τις πιο πρόσφατες επεξεργασίες σας, επομένως έχουμε διακόψει την επεξεργασία για να αποτρέψουμε την απώλεια της εργασίας σας."
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ανοίξτε έναν φάκελο αυτής της συσκευής για να ανεβάσετε αρχεία σε αυτόν"
+      ],
+      "Open a folder to upload into it": [
+        "Ανοίξτε έναν φάκελο για μεταφόρτωση σε αυτόν"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "Τα ανοιχτά σχόλια και προτάσεις αντιγράφονται στο όνομά σας, δείχνοντας για το καθένα τον αρχικό του συγγραφέα, ο οποίος δεν μπορεί να επαληθευτεί."
@@ -3679,6 +3810,10 @@
       "Select a folder to move to.": [
         "Επιλέξτε έναν φάκελο στον οποίο θέλετε να μετακινήσετε τα δεδομένα."
       ],
+      "Select up to ${ maxItems } file": [
+        "Επιλέξτε έως ${ maxItems } αρχείο",
+        "Επιλέξτε έως ${ maxItems } αρχεία"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Οι διακομιστές είναι απρόσιτοι. Παρακαλούμε δοκιμάστε ξανά σε λίγα λεπτά"
       ],
@@ -3779,8 +3914,14 @@
       "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
         "Το έγγραφο δεν είναι προσωρινά διαθέσιμο, επομένως δεν είναι δυνατή η επεξεργασία του. Παρακαλούμε δοκιμάστε ξανά σε λίγα λεπτά."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Ο αριθμός λήψεων περιλαμβάνει τόσο τις πραγματικές λήψεις όσο και τις εμφανίσεις κατά την προεπισκόπηση αρχείων."
+      ],
       "The editor could not be loaded.": [
         "Δεν ήταν δυνατή η φόρτωση του προγράμματος επεξεργασίας."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Τα κρυπτογραφημένα δεδομένα είναι ελαφρώς μεγαλύτερα σε μέγεθος λόγω της επιβάρυνσης της κρυπτογράφησης και των υπογραφών, που διασφαλίζουν την προστασία των δεδομένων σας."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Οι εκτεθειμένες πληροφορίες διέρρευσαν από μια υπηρεσία τρίτου μέρους. Οι πληροφορίες του λογαριασμού σας ${ BRAND_NAME } παραμένουν ασφαλείς και κρυπτογραφημένες. ${ learnMoreLink }"
@@ -3829,6 +3970,12 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Αυτό το έγγραφο ενδέχεται να μην υπάρχει ή να μην έχετε δικαίωμα προβολής του. Μπορείτε να δοκιμάσετε να φορτώσετε ξανά τη σελίδα για να δείτε εάν το πρόβλημα παραμένει ή να επικοινωνήσετε με τον κάτοχο για πρόσβαση."
+      ],
+      "This folder is empty": [
+        "Αυτός ο φάκελος είναι κενός"
+      ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Αυτό είναι ένα όνομα ή παρατσούκλι για τον οργανισμό σας, το οποίο θα βλέπουν οι χρήστες σας. Μπορείτε να το αλλάξετε ανά πάσα στιγμή."
@@ -3881,6 +4028,13 @@
       "Unknown app": [
         "Άγνωστη εφαρμογή"
       ],
+      "Up to ${ maxItems }": [
+        "Έως και ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Έως ${ maxItems } αρχείο",
+        "Έως ${ maxItems } αρχεία"
+      ],
       "Update recent documents": [
         "Ενημέρωση πρόσφατων εγγράφων"
       ],
@@ -3889,6 +4043,12 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Αναβαθμίστε για να διατηρήσετε τα ${ planTitle } προνόμιά σας."
+      ],
+      "Uploaded": [
+        "Ανέβηκε"
+      ],
+      "Uploading ${ progress }%": [
+        "Μεταφόρτωση ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "Κεφαλαία και πεζά γράμματα"
@@ -3994,6 +4154,9 @@
       ],
       "You can now return to the application to continue": [
         "Τώρα μπορείτε να επιστρέψετε στην εφαρμογή για να συνεχίσετε"
+      ],
+      "You can't upload into this folder": [
+        "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
       ],
       "You cannot undo this action.": [
         "Δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια."
@@ -4173,6 +4336,9 @@
       "Beta Access": [
         "Πρόσβαση Beta"
       ],
+      "Breadcrumb": [
+        "Ίχνος πλοήγησης"
+      ],
       "Browser": [
         "Πρόγραμμα περιήγησης"
       ],
@@ -4260,6 +4426,9 @@
       "File": [
         "Αρχείο"
       ],
+      "Folder ${ row.name }": [
+        "Φάκελος ${ row.name }"
+      ],
       "Folder name": [
         "Όνομα φακέλου"
       ],
@@ -4284,6 +4453,9 @@
       "Integrated 2FA authenticator": [
         "Ενσωματωμένος ελεγκτής 2FA"
       ],
+      "Item #${ position }": [
+        "Στοιχείο #${ position }"
+      ],
       "Let our AI help with this request": [
         "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ],
@@ -4305,11 +4477,17 @@
       "Mark as verified": [
         "Επισήμανση ως επαληθευμένης"
       ],
+      "Modified": [
+        "Τροποποιήθηκε"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Πρέπει να περιέχει τουλάχιστον ${ MIN_PASSWORD_LENGTH } χαρακτήρες"
       ],
       "My files": [
         "Τα Αρχεία μου"
+      ],
+      "Name": [
+        "Όνομα"
       ],
       "Navigation": [
         "Πλοήγηση"
@@ -4322,6 +4500,9 @@
       ],
       "Not selected": [
         "Δεν είναι επιλεγμένο"
+      ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
       ],
       "Operating system": [
         "Λειτουργικό σύστημα (OS)"
@@ -4367,6 +4548,9 @@
       ],
       "Shared with me": [
         "Σε κοινή χρήση με εμένα"
+      ],
+      "Size": [
+        "Μέγεθος"
       ],
       "Skip feedback": [
         "Παράλειψη σχολίων"
@@ -6149,6 +6333,9 @@
       "Message": [
         "Μήνυμα"
       ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
       "Organization name": [
         "Όνομα οργανισμού"
       ],
@@ -6577,6 +6764,12 @@
       ],
       "New spreadsheet": [
         "Νέο υπολογιστικό φύλλο"
+      ],
+      "Open in ${ appName }": [
+        "Άνοιγμα σε ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Άνοιγμα σε ${ appName }) (Beta)"
       ],
       "Tab Separated Values (.tsv)": [
         "Tab Separated Values (.tsv)"
@@ -7160,6 +7353,9 @@
       "Account temporarily locked": [
         "Ο λογαριασμός έχει κλειδωθεί προσωρινά"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Προσθήκη αρχείων από ${ DRIVE_APP_NAME }"
+      ],
       "Add user": [
         "Προσθήκη χρήστη"
       ],
@@ -7343,6 +7539,10 @@
       "Mobile": [
         "Κινητό"
       ],
+      "Move ${ count } item": [
+        "Μετακίνηση ${ count } στοιχείου",
+        "Μετακίνηση ${ count } στοιχείων"
+      ],
       "My files": [
         "Τα αρχεία μου"
       ],
@@ -7412,6 +7612,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Αποθηκεύστε το για αργότερα στο ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
       "Security center": [
         "Κέντρο ασφαλείας"
       ],
@@ -7466,14 +7669,26 @@
       "Something went wrong": [
         "Κάτι πήγε στραβά"
       ],
+      "Sort files/folders": [
+        "Ταξινόμηση αρχείων/φάκελων"
+      ],
       "Stop sharing?": [
         "Διακοπή κοινής χρήσης;"
+      ],
+      "Stop uploading?": [
+        "Διακοπή μεταφόρτωσης;"
       ],
       "Subscription canceled": [
         "Η συνδρομή ακυρώθηκε"
       ],
       "This document is password protected": [
         "Αυτό το έγγραφο προστατεύεται με κωδικό πρόσβασης"
+      ],
+      "This file has a missing or invalid signature": [
+        "Αυτός το αρχείο έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ενεργοποίηση ${ DARK_WEB_MONITORING_NAME }"

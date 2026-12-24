@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Helyreállítás aktiválása"
       ],
+      "Add": [
+        "Hozzáadás"
+      ],
       "Add account": [
         "Fiók hozzáadása"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "Beszélgetés indítása"
+      ],
+      "Clear": [
+        "Törlés"
       ],
       "Close": [
         "Bezárás"
@@ -277,6 +283,9 @@
       "More info: ${ safeTitle }": [
         "További információk: ${ safeTitle }"
       ],
+      "More options": [
+        "További lehetőségek"
+      ],
       "More options for accounts": [
         "További lehetőségek a fiókokhoz"
       ],
@@ -300,6 +309,9 @@
       ],
       "Next month": [
         "Következő hónap"
+      ],
+      "Next page": [
+        "Következő oldal"
       ],
       "No, it wasn't me": [
         "Nem, nem én voltam"
@@ -337,6 +349,9 @@
       "Previous month": [
         "Előző hónap"
       ],
+      "Previous page": [
+        "Előző oldal"
+      ],
       "Print": [
         "Nyomtatás"
       ],
@@ -351,6 +366,9 @@
       ],
       "Remove": [
         "Eltávolítás"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
       ],
       "Remove access": [
         "Hozzáférés eltávolítása"
@@ -525,6 +543,9 @@
       ],
       "Upgrade now": [
         "Váltás nagyobb csomagra"
+      ],
+      "Upload": [
+        "Feltöltés"
       ],
       "Upload and share files": [
         "Fájlok feltöltése és megosztása"
@@ -707,7 +728,7 @@
         "Probléma az alkalmazással"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -879,9 +900,6 @@
       ],
       "Strict no-logs policy": [
         "Szigorú naplózásmentes irányelv"
-      ],
-      "Unlimited daily chats": [
-        "Korlátlan napi csevegés"
       ],
       "Unlimited favorites for quick access": [
         "Korlátlan számú kedvenc, a gyors eléréshez"
@@ -2442,6 +2460,10 @@
         "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
         "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } kijelölve",
+        "${ selectedCount } kijelölve"
+      ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "A ${ VPN_APP_NAME } maszkolja az IP-címet, így a weboldalak nem tudják azonosítani."
       ],
@@ -2899,8 +2921,14 @@
       "The Beginning": [
         "A Kezdet"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A letöltések száma tartalmazza a tényleges letöltéseket és az előnézet megtekintéseit is."
+      ],
       "The editor could not be loaded.": [
         "A szerkesztő nem tölthető be"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "A titkosított adatok egy kicsit több helyet foglalnak a titkosítás és az aláírások miatt, amelyek az adatai biztonságát szolgálják."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "A kiszivárgott információ egy harmadik féltől származó szolgáltatás volt. Az ön ${ BRAND_NAME } fiókja biztonságban van. ${ learnMoreLink }"
@@ -2919,6 +2947,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Lehet, hogy ez a dokumentum nem létezik, vagy nincs engedélye a megtekintésére. Megpróbálhatja újratölteni az oldalt, hogy megnézze megmarad-e a probléma, vagy keresse meg a tulajdonost és kérjen tőle hozzáférési jogot."
+      ],
+      "This folder is empty": [
+        "Ez a mappa üres"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Ez egy név vagy becenév a szervezet számára, amelyet a felhasználók látni fognak. Bármikor megváltoztathatja."
@@ -2961,6 +2992,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Váltson nagyobb csomagra, hogy megőrizze ${ planTitle } előnyeit."
+      ],
+      "Uploaded": [
+        "Feltöltve"
       ],
       "Uppercase and lowercase letters": [
         "Kis- és nagybetűk"
@@ -3227,11 +3261,17 @@
       "Mark as verified": [
         "Megjelölés ellenőrzöttként"
       ],
+      "Modified": [
+        "Módosítva"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Legalább ${ MIN_PASSWORD_LENGTH } karakterrel kell rendelkeznie."
       ],
       "My files": [
         "Saját fájlok"
+      ],
+      "Name": [
+        "Név"
       ],
       "Navigation": [
         "Navigáció"
@@ -3277,6 +3317,9 @@
       ],
       "Shared with me": [
         "Velem megosztva"
+      ],
+      "Size": [
+        "Méret"
       ],
       "Skip feedback": [
         "Visszajelzés kihagyása"
@@ -5066,6 +5109,9 @@
       "New spreadsheet": [
         "Új táblázat"
       ],
+      "Open in ${ appName }": [
+        "Megnyitás ebben: ${ appName }"
+      ],
       "Tab Separated Values (.tsv)": [
         "Tabulátorral elválasztott értékek (.tsv)"
       ]
@@ -5838,6 +5884,9 @@
       ],
       "Something went wrong": [
         "Hiba történt"
+      ],
+      "Sort files/folders": [
+        "Fájlok és mappák rendezése"
       ],
       "Stop sharing?": [
         "Megosztás megszüntetése?"

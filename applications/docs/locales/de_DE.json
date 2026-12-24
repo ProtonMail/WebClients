@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Wiederherstellung aktivieren"
       ],
+      "Add": [
+        "Hinzufügen"
+      ],
       "Add a payment method": [
         "Zahlungsmethode hinzufügen"
       ],
@@ -90,6 +93,9 @@
       ],
       "Chat with us": [
         "Chatte mit uns"
+      ],
+      "Clear": [
+        "Löschen"
       ],
       "Close": [
         "Schließen"
@@ -331,11 +337,17 @@
       "More info: ${ safeTitle }": [
         "Weitere Informationen: ${ safeTitle }"
       ],
+      "More options": [
+        "Weitere Optionen"
+      ],
       "More options for accounts": [
         "Mehr Optionen für Konten"
       ],
       "Move": [
         "Verschieben"
+      ],
+      "Move here": [
+        "Hierhin verschieben"
       ],
       "Move to folder": [
         "In Ordner verschieben"
@@ -354,6 +366,9 @@
       ],
       "Next month": [
         "Nächster Monat"
+      ],
+      "Next page": [
+        "Nächste Seite"
       ],
       "No, it wasn't me": [
         "Nein, das war ich nicht"
@@ -397,6 +412,9 @@
       "Previous month": [
         "Vorheriger Monat"
       ],
+      "Previous page": [
+        "Vorherige Seite"
+      ],
       "Print": [
         "Drucken"
       ],
@@ -414,6 +432,9 @@
       ],
       "Remove": [
         "Entfernen"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
       ],
       "Remove access": [
         "Zugriff entfernen"
@@ -477,6 +498,9 @@
       ],
       "Save changes": [
         "Änderungen speichern"
+      ],
+      "Save here": [
+        "Hier speichern"
       ],
       "Save preferences": [
         "Einstellungen speichern"
@@ -630,6 +654,9 @@
       ],
       "Upgrade now": [
         "Jetzt upgraden"
+      ],
+      "Upload": [
+        "Hochladen"
       ],
       "Upload and share files": [
         "Dateien hochladen und teilen"
@@ -1077,11 +1104,11 @@
       "Limited favorites": [
         "Begrenzte Favoriten"
       ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
+      ],
       "Strict no-logs policy": [
         "Strenge \"No Logs\"-Richtlinie"
-      ],
-      "Unlimited daily chats": [
-        "Unbegrenzte tägliche Chats"
       ],
       "Unlimited favorites for quick access": [
         "Unbegrenzte Favoriten für schnellen Zugriff"
@@ -2179,6 +2206,16 @@
         "Für Windows herunterladen"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "In ${ DRIVE_SHORT_APP_NAME } öffnen"
@@ -2325,6 +2362,9 @@
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
       ],
@@ -2411,6 +2451,9 @@
       ],
       "Failed to load the membership data": [
         "Daten der Mitgliedschaft konnten nicht geladen werden"
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
       ],
       "Failed to remove older revisions": [
         "Fehler beim Entfernen älterer Versionen"
@@ -2502,6 +2545,9 @@
       ],
       "No file data was received. Please try again.": [
         "Es wurden keine Dateidaten empfangen. Bitte versuche es erneut."
+      ],
+      "No file to upload": [
+        "Keine Datei zum Hochladen"
       ],
       "Not a valid number": [
         "Keine gültige Zahl"
@@ -2603,6 +2649,9 @@
       "Something went wrong": [
         "Etwas ist schief gelaufen."
       ],
+      "Something went wrong, please try again later": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+      ],
       "Something went wrong. Please try again.": [
         "Etwas ist schief gelaufen. Bitte versuche es später erneut."
       ],
@@ -2687,6 +2736,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Das VPN-Dashboard kann nicht geladen werden. Bitte überprüfe deine Verbindung und versuche es erneut."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Unbekannte Konfliktstrategie: ${ strategy }"
+      ],
       "Unknown error": [
         "Unbekannter Fehler"
       ],
@@ -2695,6 +2747,9 @@
       ],
       "Update Too Large": [
         "Aktualisierung zu groß"
+      ],
+      "Upload failed": [
+        "Hochladen fehlgeschlagen"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
@@ -2728,6 +2783,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Wir konnten mit dieser Methode keinen Bestätigungscode senden."
+      ],
+      "We were not able to load some items": [
+        "Wir konnten einige Einträge nicht laden."
       ],
       "Wrong billing address": [
         "Ungültige Rechnungsadresse"
@@ -3024,9 +3082,9 @@
         "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
         "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } ausgewählt",
-        "${ selection.selectedIds.length } ausgewählt"
+      "${ selectedCount } selected": [
+        "${ selectedCount } ausgewählt",
+        "${ selectedCount } ausgewählt"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
@@ -3140,6 +3198,9 @@
       "Can't move a folder into itself": [
         "Ein Ordner kann nicht in sich selbst verschoben werden."
       ],
+      "Can't move to another location": [
+        "Konnte nicht an einen anderen Speicherort verschoben werden"
+      ],
       "Can't write into folder": [
         "Darf nicht in Ordner schreiben"
       ],
@@ -3169,6 +3230,9 @@
       ],
       "Copy your referral link": [
         "Einladungslink kopieren"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
       ],
       "Country code": [
         "Ländercode"
@@ -3439,6 +3503,12 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Kein Dokument in der URL angegeben. Zu ${ DRIVE_APP_NAME } zurückkehren und ein Dokument auswählen."
       ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
+      ],
       "No recent documents match your search.": [
         "Keine aktuellen Dokumente entsprechen deiner Suche."
       ],
@@ -3462,6 +3532,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Hoppla! Diese Tabelle kann deine letzten Änderungen nicht speichern. Deshalb haben wir die Bearbeitung pausiert, damit deine Arbeit nicht verloren geht."
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "Offene Kommentare und Vorschläge werden in deinem Namen kopiert. Dabei wird jeweils der ursprüngliche Verfasser angezeigt, dessen Identität jedoch nicht verifiziert werden kann."
@@ -3650,8 +3723,14 @@
       "The document could not be loaded.": [
         "Das Dokument konnte nicht geladen werden."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Die Anzahl der Downloads umfasst sowohl die tatsächlichen Downloads als auch die Fälle, in denen Dateien in der Vorschau angezeigt werden."
+      ],
       "The editor could not be loaded.": [
         "Der Editor konnte nicht geladen werden."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Die verschlüsselten Daten sind aufgrund des Overheads der Verschlüsselung und der Signaturen, die die Sicherheit deiner Daten gewährleisten, etwas größer."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Die offengelegten Informationen wurden von einem Service eines Drittanbieters preisgegeben. Deine ${ BRAND_NAME } Kontoinformationen bleiben sicher und verschlüsselt. ${ learnMoreLink }"
@@ -3694,6 +3773,12 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Möglicherweise existiert dieses Dokument nicht, oder du hast keine Berechtigung, es anzuzeigen. Du kannst versuchen, die Seite neu zu laden, um zu sehen, ob das Problem weiterhin besteht, oder dich an den Besitzer wenden, um Zugang zu erhalten."
+      ],
+      "This folder is empty": [
+        "Dieser Ordner ist leer."
+      ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Dies ist ein Name oder ein Spitzname für deine Organisation, der deinen Benutzern angezeigt wird. Du kannst ihn jederzeit ändern."
@@ -3754,6 +3839,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Upgrade, um deine ${ planTitle }-Vorteile zu behalten."
+      ],
+      "Uploaded": [
+        "Hochgeladen"
       ],
       "Uppercase and lowercase letters": [
         "Groß- und Kleinbuchstaben."
@@ -4140,6 +4228,9 @@
       "Integrated 2FA authenticator": [
         "Integrierter 2FA-Authentifikator"
       ],
+      "Item #${ position }": [
+        "Eintragsnummer ${ position }"
+      ],
       "Let our AI help with this request": [
         "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
@@ -4158,11 +4249,17 @@
       "Mark as verified": [
         "Als verifiziert markieren"
       ],
+      "Modified": [
+        "Geändert"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten"
       ],
       "My files": [
         "Meine Dateien"
+      ],
+      "Name": [
+        "Name"
       ],
       "Navigation": [
         "Navigation"
@@ -4175,6 +4272,9 @@
       ],
       "Not selected": [
         "Nicht ausgewählt"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } öffnen"
       ],
       "Operating system": [
         "Betriebssystem"
@@ -4220,6 +4320,9 @@
       ],
       "Shared with me": [
         "Mit mir geteilt"
+      ],
+      "Size": [
+        "Größe"
       ],
       "Skip feedback": [
         "Rückmeldung überspringen"
@@ -6002,6 +6105,9 @@
       "Message": [
         "Nachricht"
       ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
       "Organization name": [
         "Name der Organisation"
       ],
@@ -6427,6 +6533,12 @@
       ],
       "New spreadsheet": [
         "Neue Tabellenkalkulation"
+      ],
+      "Open in ${ appName }": [
+        "In ${ appName } öffnen"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "In ${ appName } (Beta) öffnen"
       ],
       "Tab Separated Values (.tsv)": [
         "Tab-getrennte Werte (.tsv)"
@@ -7181,6 +7293,10 @@
       "Mobile": [
         "Mobilgerät"
       ],
+      "Move ${ count } item": [
+        "${ count } Eintrag verschieben",
+        "${ count } Einträge verschieben"
+      ],
       "My files": [
         "Meine Dateien"
       ],
@@ -7250,6 +7366,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Für später speichern in ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "In Ordner speichern"
+      ],
       "Security center": [
         "Sicherheitszentrum"
       ],
@@ -7303,6 +7422,9 @@
       ],
       "Something went wrong": [
         "Etwas ist schiefgelaufen"
+      ],
+      "Sort files/folders": [
+        "Dateien/Ordner sortieren"
       ],
       "Stop sharing?": [
         "Teilen beenden?"

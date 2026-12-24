@@ -40,6 +40,12 @@
       "Activate recovery": [
         "복구 활성화"
       ],
+      "Add": [
+        "추가"
+      ],
+      "Add ${ count } file": [
+        "파일 ${ count }개 추가"
+      ],
       "Add a payment method": [
         "결제 방법 추가하기"
       ],
@@ -91,6 +97,12 @@
       "Chat with us": [
         "채팅으로 문의하기"
       ],
+      "Clear": [
+        "비우기"
+      ],
+      "Clear all": [
+        "모두 지우기"
+      ],
       "Close": [
         "닫기"
       ],
@@ -108,6 +120,9 @@
       ],
       "Collapse list of pending invitations": [
         "보류 중인 초대 목록 축소"
+      ],
+      "Comments": [
+        "댓글"
       ],
       "Confirm": [
         "확인"
@@ -175,6 +190,9 @@
       "Dismiss": [
         "무시"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] }(으)로 다운그레이드"
+      ],
       "Download": [
         "다운로드"
       ],
@@ -217,6 +235,9 @@
       "Export this version (as docx)": [
         "이 버전 내보내기(docx 형식)"
       ],
+      "Export this version (as odt)": [
+        "이 버전 내보내기(odt 형식)"
+      ],
       "Export this version (as xlsx)": [
         "이 버전을 xlsx로 내보내기"
       ],
@@ -225,6 +246,9 @@
       ],
       "Forgot password?": [
         "비밀번호를 잊어버리셨나요?"
+      ],
+      "Forward": [
+        "전달"
       ],
       "Generate password": [
         "비밀번호 생성"
@@ -246,6 +270,9 @@
       ],
       "Go back": [
         "뒤로 가기"
+      ],
+      "Go to ${ DOCS_SHORT_APP_NAME } home": [
+        "${ DOCS_SHORT_APP_NAME } 홈으로 이동"
       ],
       "Go to ${ planOrAppName }": [
         "${ planOrAppName }(으)로 이동"
@@ -316,11 +343,17 @@
       "More info: ${ safeTitle }": [
         "추가 정보: ${ safeTitle }"
       ],
+      "More options": [
+        "더 많은 옵션"
+      ],
       "More options for accounts": [
         "계정 추가 옵션"
       ],
       "Move": [
         "이동"
+      ],
+      "Move here": [
+        "여기로 이동"
       ],
       "Move to folder": [
         "폴더로 이동"
@@ -339,6 +372,9 @@
       ],
       "Next month": [
         "다음 달"
+      ],
+      "Next page": [
+        "다음 페이지"
       ],
       "No, it wasn't me": [
         "아뇨, 제가 아니였어요."
@@ -367,6 +403,9 @@
       "Open navigation": [
         "탐색 열기"
       ],
+      "OpenDocument Text (.odt)": [
+        "OpenDocument Text (.odt)"
+      ],
       "PDF (.pdf)": [
         "PDF (.pdf)"
       ],
@@ -378,6 +417,9 @@
       ],
       "Previous month": [
         "지난 달"
+      ],
+      "Previous page": [
+        "이전 페이지"
       ],
       "Print": [
         "인쇄"
@@ -396,6 +438,9 @@
       ],
       "Remove": [
         "삭제"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } 삭제"
       ],
       "Remove access": [
         "접근 제거"
@@ -459,6 +504,9 @@
       ],
       "Save changes": [
         "변경 사항 저장"
+      ],
+      "Save here": [
+        "여기에 저장"
       ],
       "Save preferences": [
         "환경 설정 저장"
@@ -553,6 +601,9 @@
       "Stop sharing": [
         "공유 중지"
       ],
+      "Stop uploading": [
+        "업로드 중지"
+      ],
       "Submit": [
         "제출"
       ],
@@ -573,6 +624,9 @@
       ],
       "Toggle debug mode": [
         "디버깅 모드 전환"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "${ itemName } 하위 폴더 전환"
       ],
       "Trashing...": [
         "휴지통으로 이동 중..."
@@ -609,6 +663,9 @@
       ],
       "Upgrade now": [
         "지금 업그레이드"
+      ],
+      "Upload": [
+        "업로드"
       ],
       "Upload and share files": [
         "파일 업로드 및 공유하기"
@@ -707,6 +764,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ LUMO_APP_NAME } 시트 ${ seats }개"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats }개 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미 사용 권한"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ MEET_APP_NAME } 라이선스 ${ seats }개"
@@ -836,6 +896,11 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "스토리지 공간은 모든 ${ BRAND_NAME } 서비스에 공유됩니다."
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 데스크톱 애플리케이션"
       ]
     },
     "Bug category": {
@@ -1028,9 +1093,6 @@
       ],
       "Strict no-logs policy": [
         "엄격한 무로그 정책"
-      ],
-      "Unlimited daily chats": [
-        "무제한 일일 채팅"
       ],
       "Unlimited favorites for quick access": [
         "빠른 접근을 위한 무제한 즐겨찾기"
@@ -2058,6 +2120,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "사용자의 계정과 데이터 복구 방법이 설정된 상태입니다."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "팀 이메일 주소는 you@yourdomain.com 형식으로 사용됩니다."
       ]
     },
     "Downgrade account reason": {
@@ -2129,6 +2194,14 @@
       ],
       "Download for Windows": [
         "Windows용 다운로드"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count }개 폴더"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount }개 항목"
       ]
     },
     "drive:action": {
@@ -2276,6 +2349,12 @@
       "Could not unlock this item": [
         "이 항목을 잠금 해제할 수 없음"
       ],
+      "Couldn't load this folder.": [
+        "이 폴더를 불러올 수 없어요."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
       "Creating documents in non-folders is not allowed": [
         "폴더가 없는 곳에 문서를 생성하는 것이 허용되지 않습니다."
       ],
@@ -2302,6 +2381,9 @@
       ],
       "External invitations are temporarily disabled.": [
         "외부 초대가 일시적으로 비활성화 되었습니다."
+      ],
+      "Failed to add the files. Try again.": [
+        "파일을 추가하지 못했어요. 다시 시도해 주세요."
       ],
       "Failed to change permissions settings": [
         "권한 설정을 변경할 수 없습니다."
@@ -2345,11 +2427,20 @@
       "Failed to get inviter keys": [
         "초대한 사람의 키를 받을 수 없음"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "지원되지 않는 파일 형식으로 인해 문서를 불러오지 못했습니다."
+      ],
       "Failed to load 'My files' folder": [
         "'내 파일' 폴더를 불러오지 못했습니다"
       ],
+      "Failed to load files": [
+        "파일을 불러오지 못했어요"
+      ],
       "Failed to load recent documents": [
         "최근 문서를 불러오지 못했습니다"
+      ],
+      "Failed to open folder": [
+        "폴더를 열지 못했습니다."
       ],
       "Failed to remove older revisions": [
         "오래된 버전을 제거하는 데 실패했습니다."
@@ -2438,6 +2529,9 @@
       "No file data was received. Please try again.": [
         "수신된 데이터가 없습니다. 다시 시도하세요."
       ],
+      "No file to upload": [
+        "업로드할 파일 없음"
+      ],
       "Not a valid number": [
         "유효하지 않은 번호"
       ],
@@ -2522,6 +2616,9 @@
       "Some items could not be loaded": [
         "일부 항목을 불러올 수 없습니다."
       ],
+      "Some of the document could not be read, so your changes can't be saved.": [
+        "문서의 일부를 읽을 수 없어 변경 사항을 저장할 수 없습니다."
+      ],
       "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
         "최근 일부 변경 사항은 저장되지 않았습니다. 편집이 비활성화되었습니다. 필요한 작업을 복사한 다음 다시 불러옵니다."
       ],
@@ -2530,6 +2627,9 @@
       ],
       "Something went wrong": [
         "문제가 발생했습니다"
+      ],
+      "Something went wrong, please try again later": [
+        "오류가 발생했습니다. 다시 시도하십시오"
       ],
       "Something went wrong. Please try again.": [
         "문제가 발생했습니다. 다시 시도해주세요."
@@ -2540,8 +2640,29 @@
       "Stopping the sharing of this item has failed": [
         "이 항목에 대한 공유 중단 작업을 수행할 수 없습니다."
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "이미 사용 중인 하위 도메인입니다. 다른 도메인을 선택하세요."
+      ],
       "The address might be misspelled": [
         "주소가 철자가 틀렸을 수 있습니다"
+      ],
+      "The comment thread wasn't deleted.": [
+        "댓글 스레드가 삭제되지 않았습니다."
+      ],
+      "The comment thread wasn't reopened.": [
+        "댓글 스레드를 다시 열지 못했습니다."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "댓글 스레드를 다시 열지 못했습니다. 삭제되었기 때문입니다."
+      ],
+      "The comment thread wasn't resolved.": [
+        "댓글 스레드를 해결하지 못했습니다."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "댓글 스레드가 해결되지 않았습니다. 삭제되었습니다."
+      ],
+      "The comment wasn't deleted.": [
+        "댓글이 삭제되지 않았습니다."
       ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "변환하려는 문서가 너무 큽니다. 문서에 많은 수의 이미지나 다른 매체가 있는 경우 발생할 수 있습니다. 더 작은 문서로 다시 시도하십시오."
@@ -2555,11 +2676,35 @@
       "The link to your item failed to be deleted": [
         "항목 링크를 삭제하는 데 실패했습니다."
       ],
+      "The suggestion wasn't accepted.": [
+        "제안이 수락되지 않았습니다."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "제안이 수락되지 않았습니다. 해당 스레드가 삭제되었습니다."
+      ],
+      "The suggestion wasn't rejected.": [
+        "제안이 거부되지 않았습니다."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "제안이 거부되지 않았습니다. 해당 스레드가 삭제되었습니다."
+      ],
+      "The suggestion wasn't restored.": [
+        "제안을 복원하지 못했습니다."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "제안을 복원하지 못했습니다. 해당 스레드가 삭제되었습니다."
+      ],
       "The uploaded file does not match the original. Please try again.": [
         "업로드된 파일과 원본 파일이 일치하지 않습니다. 다시 시도해 주세요."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "문서 업데이트 처리 중 오류가 발생했습니다. 페이지 새로고침 후 다시 시도해 주세요."
+      ],
+      "This document is too large to copy. Download it to keep a copy of your work.": [
+        "문서가 너무 커서 복사할 수 없습니다. 작업 내용을 보관하려면 다운로드하십시오."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "문서에 문제가 발생하여 최신 변경 사항이 저장되지 않았을 수 있습니다. 계속 편집하려면 페이지를 새로고침하십시오."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "이 필드가 최대 ${ maximumLength } 글자를 초과합니다."
@@ -2591,6 +2736,9 @@
       "This item is not shared": [
         "더 이상 공유되지 않는 항목입니다."
       ],
+      "This version could not be loaded. Close the history and try again.": [
+        "이 버전을 불러오지 못했습니다. 기록을 닫고 다시 시도하십시오."
+      ],
       "Too many server errors, please try again later": [
         "서버 오류가 너무 많습니다. 나중에 다시 시도하십시오."
       ],
@@ -2606,6 +2754,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "VPN 대시보드를 불러오지 못했습니다. 연결 상태 확인 후 다시 시도해 주세요."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "알 수 없는 충돌 전략: ${ strategy }"
+      ],
       "Unknown error": [
         "알 수 없는 오류"
       ],
@@ -2614,6 +2765,12 @@
       ],
       "Update Too Large": [
         "업데이트 너무 큼"
+      ],
+      "Upload failed": [
+        "업로드 실패"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "소문자, 숫자, 하이픈(-)을 사용하십시오."
       ],
       "Username must begin with a letter or digit": [
         "사용자명은 문자로 시작해야 합니다"
@@ -2636,11 +2793,17 @@
       "We are having trouble syncing your document. Please refresh the page.": [
         "문서를 동기화하는데 오류가 발생했습니다. 페이지를 새로고침하세요."
       ],
+      "We couldn't check whether you can take it out of trash.": [
+        "휴지통에서 꺼낼 수 있는지 확인할 수 없습니다."
+      ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "해당 파일을 ${ SHEETS_APP_NAME }로 불러오지 못했습니다. 이 파일의 내용물을 복사 및 붙여놓기하여 ${ SHEETS_APP_NAME }에 추가 가능합니다."
       ],
       "We couldn’t send a verification code using this method.": [
         "해당 방법으로 인증 코드를 전송할 수 없습니다."
+      ],
+      "We were not able to load some items": [
+        "일부 항목을 불러올 수 없습니다"
       ],
       "Wrong billing address": [
         "청구 주소가 잘못되었습니다"
@@ -2665,6 +2828,27 @@
       ],
       "You do not have access to this shared item": [
         "해당 항목에 대한 접근 권한이 없습니다."
+      ],
+      "Your comment wasn't saved.": [
+        "댓글이 저장되지 않았습니다."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "댓글 수정 사항이 저장되지 않았습니다."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "댓글 또는 해당 스레드가 삭제되어 수정 사항이 저장되지 않았습니다."
+      ],
+      "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
+        "마지막 변경 사항이 너무 커서 저장할 수 없으므로 편집이 비활성화되었습니다. 필요한 작업을 복사한 후 다시 불러오십시오."
+      ],
+      "Your reply wasn't saved.": [
+        "답변이 저장되지 않았습니다."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "댓글 스레드가 삭제되어 회신이 저장되지 않았습니다."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "제안이 저장되지 않아 아무도 수락하거나 거절할 수 없습니다."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ 복호화할 수 없는 기기"
@@ -2887,6 +3071,12 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }의 암호화 기술은 당사를 포함한 그 누구도 회원님의 비밀번호에 접근할 수 없음을 뜻합니다."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "댓글 또는 제안 ${ count }개를 복사하지 못하여 제외되었습니다."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining }일"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME }가 완전한 프라이버시 보호를 위해 종단간 암호화를 통하여 실시간 협동할 수 있도록 도와드립니다. 편집을 시작하려면 복사본을 생성하거나 문서 소유자에게 편집 접근 권한을 요청하세요."
       ],
@@ -2907,6 +3097,12 @@
       ],
       "${ planName } expires today.": [
         "${ planName }이(가) 오늘 만료됩니다."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정으로 새로운 로그인 시도가 ${ requestCount }건 있어 승인이 필요합니다."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }개 선택됨"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
@@ -2941,6 +3137,12 @@
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ BRAND_NAME } 계정에 대한 신규 로그인 시 회원님의 승인이 필요합니다."
       ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "${ DOCS_APP_NAME }의 새 버전을 사용할 수 있습니다."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "${ DOCS_APP_NAME }의 새로운 버전이 있습니다. 문서를 열려면 페이지를 새로고침하세요."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "전화번호는 오직 하나의 ${ BRAND_NAME } 계정의 인증에만 사용할 수 있습니다"
       ],
@@ -2964,6 +3166,9 @@
       ],
       "Accept/decline": [
         "수락/거절"
+      ],
+      "Accepting invitation…": [
+        "초대 수락 중…"
       ],
       "Ad targeting": [
         "광고 트래킹"
@@ -3016,8 +3221,14 @@
       "Can view only": [
         "보기만 가능"
       ],
+      "Can't connect": [
+        "연결할 수 없음"
+      ],
       "Can't move a folder into itself": [
         "폴더를 자기자신 안으로 옮길 수 없습니다."
+      ],
+      "Can't move to another location": [
+        "다른 위치로 이동할 수 없습니다"
       ],
       "Can't write into folder": [
         "폴더에 쓸 수 없습니다."
@@ -3027,6 +3238,9 @@
       ],
       "characters without spaces": [
         "자 (공백 제외)"
+      ],
+      "Checking invitations…": [
+        "초대 확인 중…"
       ],
       "Choose a plan that works best for you.": [
         "당신에게 가장 적합한 플랜을 선택하세요."
@@ -3043,11 +3257,20 @@
       "Converting document...": [
         "문서를 변환하는 중..."
       ],
+      "Converting document…": [
+        "문서 변환 중..."
+      ],
       "Copied to clipboard": [
         "클립보드로 복사함"
       ],
       "Copy your referral link": [
         "나의 추천인 링크를 공유하세요"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "“${ version }” 클립보드에 복사"
+      ],
+      "Could not check folder permissions": [
+        "폴더 권한을 확인할 수 없습니다"
       ],
       "Country code": [
         "국가 코드"
@@ -3061,8 +3284,14 @@
       "Create end-to-end encrypted documents and spreadsheets.": [
         "종단간 암호화된 문서 및 스프레드시트를 생성하세요."
       ],
+      "Create the copy you asked for.": [
+        "요청한 복사본 만들기"
+      ],
       "Creating new document...": [
         "새로운 문서를 생성하는 중..."
+      ],
+      "Creating new document…": [
+        "새 문서 생성 중..."
       ],
       "Current plan": [
         "현재 플랜"
@@ -3072,6 +3301,9 @@
       ],
       "Custom email domains": [
         "사용자 지정 이메일 도메인"
+      ],
+      "Decrypting document…": [
+        "문서 복호화 중…"
       ],
       "Decrypting your document": [
         "문서를 복호화하는 중"
@@ -3109,6 +3341,9 @@
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
         "이메일 호스팅은 이미 개인이 소유한 도메인만 가능합니다. 도메인 등록은 현재 ${ BRAND_NAME }에서 사용하실 수 없습니다. 도메인 호스팅 업체에 등록된 도메인에 대한 이메일을 호스트할 수 있습니다."
       ],
+      "Encrypted": [
+        "암호화됨"
+      ],
       "End-to-end encrypted": [
         "종단간 암호화됨"
       ],
@@ -3141,6 +3376,9 @@
       ],
       "Error loading document: ${ errorDetail }": [
         "문서 불러오기 오류: ${ errorDetail }"
+      ],
+      "Error syncing": [
+        "동기화 오류"
       ],
       "Error Syncing": [
         "동기화 오류"
@@ -3319,6 +3557,12 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "URL에 제공된 문서가 없습니다. ${ DRIVE_APP_NAME }로 돌아가서 문서를 선택하세요."
       ],
+      "No folders here": [
+        "여기에 폴더가 없습니다"
+      ],
+      "No other folders here": [
+        "여기에 다른 폴더가 없습니다"
+      ],
       "No recent documents match your search.": [
         "검색한 내용과 일치하는 최근 문서가 존재하지 않습니다."
       ],
@@ -3343,10 +3587,22 @@
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "이런! 이 스프레드시트에 사용자의 최신 편집 내용을 저장할 수 없어, 작업 내용을 잃지 않도록 편집을 일시정지했습니다."
       ],
+      "Open a folder first": [
+        "먼저 폴더를 열어 주세요"
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "공개 댓글과 제안은 본인 이름으로 복사되며, 각각 확인할 수 없는 원래 작성자가 표시됩니다."
+      ],
       "Open the guide for recommended actions and helpful links.": [
         "권장 조치 및 유용한 링크들이 포함된 가이드를 열어보세요."
       ],
+      "Opening document…": [
+        "문서 여는 중…"
+      ],
       "Opening...": [
+        "여는 중..."
+      ],
+      "Opening…": [
         "여는 중..."
       ],
       "Organization size": [
@@ -3382,6 +3638,9 @@
       "Please try again in a few moments": [
         "잠시 후 다시 시도하십시오"
       ],
+      "Preparing editor…": [
+        "편집기 준비 중…"
+      ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
         "비공개 브라우징 모드(일명 \"시크릿\" 모드)는 기기에서의 온라인 활동을 숨기는 것에 한해 유용합니다. 이 모드로 브라우저가 기록과 쿠키를 저장하는 것을 방지할 수 있지만, 사용자의 온라인 상 노출을 방지할 수는 없습니다. ISP, 네트워크 관리자 및 방문하는 웹 사이트는 여전히 사용자가 온라인에서 수행하는 작업을 확인할 수 있습니다."
       ],
@@ -3397,14 +3656,23 @@
       "Recents": [
         "최근"
       ],
+      "Reconnecting…": [
+        "재연결 중…"
+      ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "복구 정보는 삭제하도록 설정하지 않는 한 이 기기에 유지됩니다."
+      ],
+      "Redirecting…": [
+        "리디렉션 중…"
       ],
       "Referral link copied to your clipboard": [
         "클립보드에 추천인 코드가 복사되었습니다"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "페이지를 새로고침하거나 ${ link } 대부분의 문제가 자동으로 해결됩니다."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "이전 버전을 삭제해도 이 문서가 편집할 수 있을 만큼 작아지지 않습니다. 유지해야 할 작업 내용을 복사해 두세요."
       ],
       "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
         "이전 버전을 삭제해도 이 문서를 편집할 수 있을 만큼 크기가 줄지 않습니다. 작업을 보관하려면 사본을 다운로드하세요"
@@ -3421,6 +3689,9 @@
       "Saving...": [
         "저장 중..."
       ],
+      "Saving…": [
+        "저장 중..."
+      ],
       "Scan the QR code with your mobile device": [
         "모바일 기기로 QR 코드를 스캔해보세요"
       ],
@@ -3429,6 +3700,9 @@
       ],
       "Select a folder to move to.": [
         "이동할 폴더 선택"
+      ],
+      "Select up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일 선택"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "서버에 연결할 수 없음. 몇 분 뒤에 다시 시도하세요"
@@ -3466,6 +3740,12 @@
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "일부 정부는 특정 웹사이트에 대한 접근을 차단하거나 제한합니다. VPN이 사용자의 활동과 신원을 비공개로 유지하면서 검열을 우회하는 데 도움을 드립니다."
       ],
+      "Some of the document could not be read, so it can't be edited.": [
+        "문서의 일부를 읽을 수 없어 편집할 수 없습니다."
+      ],
+      "Some of the document's content could not be read.": [
+        "문서 콘텐츠의 일부를 읽을 수 없습니다."
+      ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "일부 웹사이트와 스트리밍 서비스는 지역별로 콘텐츠를 차단합니다. VPN을 사용하면 이러한 제한을 우회하고 인터넷에 자유롭게 접속할 수 있습니다."
       ],
@@ -3502,14 +3782,41 @@
       "Symbols (#$&)": [
         "기호 (#$&)"
       ],
+      "Syncing latest changes…": [
+        "최신 변경 사항 동기화 중..."
+      ],
       "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
         "문서의 편집자를 확인할 수 없습니다. 이 문서를 확인된 것으로 표시하시겠습니까? 나중에 결정하기 위해 무시하도록 선택할 수 있습니다."
       ],
       "The Beginning": [
         "시작"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "현재 문서를 편집할 수 없습니다. 페이지를 새로고침하십시오."
+      ],
+      "The document could not be created.": [
+        "문서를 생성하지 못했습니다."
+      ],
+      "The document could not be loaded.": [
+        "문서를 불러오지 못했습니다."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "문서를 일시적으로 사용할 수 없어 편집할 수 없습니다. 잠시 후 다시 시도해 주세요."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "다운로드 횟수에는 실제 다운로드와 파일을 미리보는 경우도 포함됩니다."
+      ],
+      "The editor could not be loaded.": [
+        "편집기를 불러오지 못했습니다."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "암호화된 데이터가 데이터의 보안을 보장하는 암호화 및 서명의 오버헤드로 인해 약간 더 큽니다."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "노출된 정보가 서드 파티 서비스에서 유출되었습니다. 사용자의 ${ BRAND_NAME } 계정 정보는 안전하고 암호화 상태로 유지됩니다. ${ learnMoreLink }"
+      ],
+      "The file could not be loaded.": [
+        "파일을 불러오지 못했습니다."
       ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "입력하신 URL이 Slack에서 잘못 복사된 것 같습니다. Slack에서 긴 링크를 복사할 때는 링크를 마우스 오른쪽 버튼으로 클릭하고 잘린 URL 텍스트를 직접 복사하는 대신 \"링크 복사\"를 선택하세요."
@@ -3520,8 +3827,17 @@
       "This action will delete the link and revoke access for all users.": [
         "이 작업은 링크를 삭제하고 모든 사용자의 접근을 취소합니다."
       ],
+      "This document can't be edited right now.": [
+        "현재 이 문서를 편집할 수 없습니다."
+      ],
+      "This document does not exist, or it was deleted.": [
+        "문서가 존재하지 않거나 삭제되었습니다."
+      ],
       "This document has grown too large to edit. You can remove older revisions to continue editing.": [
         "이 문서는 편집하기에 너무 커졌습니다. 편집을 지속하기 위해 이전 수정본 삭제가 가능합니다."
+      ],
+      "This document has grown too large, and your latest changes couldn’t be saved. Copy any work you need to keep it.": [
+        "문서 용량이 너무 커서 최신 변경 사항을 저장하지 못했습니다. 보관해야 할 작업 내용을 복사하십시오."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Download a copy to keep your work.": [
         "이 문서가 너무 커서 최근 변경 사항을 저장할 수 없습니다. 작업물을 보존하기 위해 사본을 다운로드하십시오."
@@ -3535,14 +3851,26 @@
       "This document has no older revisions to remove.": [
         "이 문서에는 삭제할 이전 버전이 없습니다"
       ],
+      "This document has reached its maximum size, so it can't be edited.": [
+        "이 문서는 최대 크기에 도달하여 편집할 수 없습니다."
+      ],
       "This document may not exist, or we are having issues loading it. Please reload the page and try again.": [
         "이 문서는 존재하지 않거나 로드하는 데 문제가 발생했을 수 있습니다. 페이지를 새로 고침하고 다시 시도해 주십시오."
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "문서가 존재하지 않거나 볼 권한이 없을수도 있습니다. 페이지를 새로고침하여 문제가 지속되는지 확인하거나 소유자에게 연락해 접근 권한 부탁하세요."
       ],
+      "This folder is empty": [
+        "이 폴더는 비어 있어요"
+      ],
+      "This folder is view only": [
+        "이 폴더는 보기 전용입니다"
+      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "사용자가 볼 수 있는 조직의 이름 또는 닉네임입니다. 언제든지 변경할 수 있습니다."
+      ],
+      "This link is not supported on this page.": [
+        "이 페이지에서는 지원되지 않는 링크입니다."
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "즉 ISP와 방문한 웹사이트가 사용자의 개인 정보를 온라인 활동과 연관지을 수 없다는 것이죠."
@@ -3551,7 +3879,7 @@
         "이 메시지가 나중에 다시 표시됩니다."
       ],
       "This name can't be changed later.": [
-        "이 이름은 나중에 변경할 수 있습니다."
+        "이 이름은 나중에 변경할 수 없습니다."
       ],
       "This sign-in request is no longer pending": [
         "로그인 요청이 더 이상 대기 중이지 않습니다."
@@ -3589,6 +3917,9 @@
       "Unknown app": [
         "알 수 없는 앱"
       ],
+      "Up to ${ maxItems } file": [
+        "최대 ${ maxItems }개의 파일"
+      ],
       "Update recent documents": [
         "최근 문서 업데이트"
       ],
@@ -3598,8 +3929,17 @@
       "Upgrade to keep your ${ planTitle } benefits.": [
         "${ planTitle } 플랜의 혜택을 놓치지 않기 위해 업그레이드하세요."
       ],
+      "Uploaded": [
+        "업로드 완료"
+      ],
+      "Uploading ${ progress }%": [
+        "${ progress }% 업로드 중"
+      ],
       "Uppercase and lowercase letters": [
         "대소문자"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "영문, 숫자, 하이픈(-)만 사용할 수 있습니다."
       ],
       "Users": [
         "사용자"
@@ -3619,6 +3959,9 @@
       "Warning": [
         "경고"
       ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "현재 서버에 연결할 수 없어 문서를 편집할 수 없습니다. 이 페이지로 돌아오면 다시 연결을 시도합니다."
+      ],
       "We'll get back to you shortly.": [
         "곧 돌아오겠습니다."
       ],
@@ -3636,6 +3979,9 @@
       ],
       "What do you want to do?": [
         "어떤 작업을 수행하시겠습니까?"
+      ],
+      "What you wrote:": [
+        "작성한 내용:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "대화창이 열리면, \"경로\" 를 \"PDF로 저장\"으로 변경하신 후 저장을 누르세요."
@@ -3691,6 +4037,9 @@
       "You can now return to the application to continue": [
         "계속하기 위해 다시 애플리케이션으로 돌아갈 수 있습니다."
       ],
+      "You can't upload into this folder": [
+        "이 폴더에는 업로드할 수 없어요"
+      ],
       "You cannot undo this action.": [
         "이 동작은 실행취소할 수 없습니다."
       ],
@@ -3700,8 +4049,14 @@
       "You have an open invoice ${ payInvoiceLink }": [
         "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
       ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "${ dueDate }까지 미납된 청구서가 있습니다. ${ payInvoiceLink }"
+      ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "현재 선택된 계정으로 이 항목을 확인하기 위해 필요한 권한이 없습니다. 다른 계정을 사용해 보거나 소유자에게 접근 권한에 대해 문의하세요."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "소유권을 확인하려면 이 도메인의 DNS 설정을 제어해야 합니다."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "해당 날짜부터 ${ planTitle }용 기능에 접근할 수 없게 됩니다."
@@ -3729,6 +4084,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 구독이 ${ PASS_SHORT_APP_NAME } 평생 플랜으로 대체됩니다. 구독의 잔여분이 사용자의 계정에 추가됩니다. ${ PASS_SHORT_APP_NAME } 평생 혜택은 갱신가격이 존재하지 않으며, ${ PASS_SHORT_APP_NAME }에 평생 접근할 수 있는 일회성 결제입니다."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "접근 권한이 곧 제한됩니다. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }의 혜택을 유지하려면 ${ subscribeLink }하거나 ${ downgradeLink }하세요."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "계정에 기한이 지난 청구서가 하나 이상 있습니다. 회원님의 계정 접근이 곧 제한됩니다. ${ payInvoiceLink }"
@@ -3891,6 +4249,9 @@
       "Continue cancelling": [
         "취소 계속하기"
       ],
+      "Copy comments and suggestions": [
+        "댓글 및 제안 복사"
+      ],
       "Could you please let us know which provider?": [
         "어느 제공자인지 말해주실 수 있나요?"
       ],
@@ -3899,6 +4260,9 @@
       ],
       "Could you please specify?": [
         "구체적으로 말씀해 주시겠어요?"
+      ],
+      "Created by ${ displayName }": [
+        "${ displayName }님이 만듦"
       ],
       "Delete": [
         "삭제"
@@ -3911,6 +4275,9 @@
       ],
       "Disable this link on a specific date": [
         "특정 날짜에 이 링크 비활성화"
+      ],
+      "Document": [
+        "문서"
       ],
       "Domain name": [
         "도메인 이름"
@@ -3957,8 +4324,17 @@
       "Integrated 2FA authenticator": [
         "2단계 인증기 내장"
       ],
+      "Item #${ position }": [
+        "항목 #${ position }"
+      ],
       "Let our AI help with this request": [
         "이 요청에 대해 Lumo AI에게 물어보세요"
+      ],
+      "Loading": [
+        "불러오는 중"
+      ],
+      "Location ${ locationLabel }": [
+        "위치 ${ locationLabel }"
       ],
       "Log in or sign up ": [
         "로그인하거나 회원 가입하세요 "
@@ -3972,11 +4348,17 @@
       "Mark as verified": [
         "확인됨으로 표시"
       ],
+      "Modified": [
+        "수정됨"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "최소한 ${ MIN_PASSWORD_LENGTH }글자여야 합니다."
       ],
       "My files": [
         "내 파일"
+      ],
+      "Name": [
+        "이름"
       ],
       "Navigation": [
         "내비게이션"
@@ -3989,6 +4371,9 @@
       ],
       "Not selected": [
         "선택되지 않음"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } 열기"
       ],
       "Operating system": [
         "운영체제"
@@ -4017,6 +4402,15 @@
       "Reveal password": [
         "비밀번호 표시"
       ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
+      ],
+      "Select ${ document.name }": [
+        "${ document.name } 선택"
+      ],
+      "Select all": [
+        "모두 선택"
+      ],
       "Selected": [
         "선택됨"
       ],
@@ -4026,8 +4420,14 @@
       "Shared with me": [
         "나와 공유됨"
       ],
+      "Size": [
+        "크기"
+      ],
       "Skip feedback": [
         "피드백 건너뛰기"
+      ],
+      "Spreadsheet": [
+        "스프레드시트"
       ],
       "Stop sharing": [
         "공유 중지"
@@ -4221,6 +4621,32 @@
         "${ reason } 활성화"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2배 기본 사용량"
+      ],
+      "Everything in Free, and:": [
+        "Free에서의 모든 기능 포함:"
+      ],
+      "Extended image generation": [
+        "확장된 이미지 생성"
+      ],
+      "Limited image generation": [
+        "제한된 이미지 생성"
+      ],
+      "Limited messages and chat history": [
+        "제한된 메시지 및 채팅 기록"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "제한된 스킬, 프로젝트 및 예약 작업"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "더 많은 스킬, 프로젝트 및 예약 작업"
+      ]
+    },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe 글쓰기 도우미"
@@ -4365,6 +4791,9 @@
       ],
       "${ n } custom email domain": [
         "사용자 지정 이메일 도메인 ${ n }개"
+      ],
+      "${ n } device": [
+        "${ n }개 기기"
       ],
       "${ n } email address": [
         "이메일 주소 ${ n }개"
@@ -5166,6 +5595,9 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\"의 이름을 성공적으로 변경하였습니다"
       ],
+      "${ count } item could not be moved to trash": [
+        "항목 ${ count }개를 휴지통으로 이동하지 못했습니다."
+      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems }개 항목 이동"
       ],
@@ -5190,14 +5622,23 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "현재 문서가 공유된 폴더에 있으므로 폴더의 소유자만 복원할 수 있습니다."
       ],
+      "Document deleted permanently": [
+        "문서가 영구적으로 삭제되었습니다."
+      ],
       "Document moved to trash": [
         "문서가 휴지통으로 이동되었습니다"
       ],
       "Document restored from trash": [
         "문서가 휴지통에서 복원되었습니다"
       ],
+      "Failed to apply file. Check the file and try again.": [
+        "파일을 적용하지 못했습니다. 파일을 확인하고 다시 시도하십시오."
+      ],
       "Failed to delete document": [
         "문서 삭제에 실패하였습니다."
+      ],
+      "Failed to load saved items": [
+        "저장된 항목을 불러오지 못했습니다"
       ],
       "Failed to load sharing details": [
         "공유 상세 정보를 불러올 수 없음"
@@ -5210,6 +5651,9 @@
       ],
       "Failed to restore document": [
         "문서 복구에 실패했습니다"
+      ],
+      "Failed to save for later": [
+        "나중에 저장하지 못했습니다."
       ],
       "Failed to submit report": [
         "신고 전송에 실패했습니다"
@@ -5469,9 +5913,23 @@
         "안전한 금고, 항목 및 링크 공유"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "다운그레이드 확인"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n }개 사용자 계정"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "사용자 당 ${ PASS_BASIC_DEVICES }개 기기"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }개 사용 권한 제한"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "사용자 당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
         "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
@@ -5491,8 +5949,17 @@
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 없음"
       ],
+      "No policy management": [
+        "정책 관리 없음"
+      ],
       "Team policies": [
         "팀 정책"
+      ],
+      "Unlimited seats": [
+        "무제한 사용 권한"
+      ],
+      "Unlimited vaults": [
+        "무제한 금고"
       ]
     },
     "PassFamilyPlan2024": {
@@ -5613,6 +6080,9 @@
       "Message": [
         "메시지"
       ],
+      "New folder": [
+        "새 폴더"
+      ],
       "Organization name": [
         "조직 이름"
       ],
@@ -5635,6 +6105,9 @@
         "사유 선택"
       ],
       "Your organization name": [
+        "조직 이름"
+      ],
+      "your-organization": [
         "조직 이름"
       ],
       "yourdomain.com": [
@@ -6025,6 +6498,12 @@
       "New spreadsheet": [
         "새로운 스트레드시트"
       ],
+      "Open in ${ appName }": [
+        "${ appName }에서 열기"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (베타)(에)서 열기"
+      ],
       "Tab Separated Values (.tsv)": [
         "Tab Separated Values (.tsv)"
       ]
@@ -6404,6 +6883,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play용: 사용자의 Play Store 계정에 로그인하고 ${ subscriptions }을 누르세요."
+      ],
       "Got it": [
         "확인하였습니다."
       ],
@@ -6424,6 +6906,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "iOS 앱에서 플랜을 구매하여 사용하고 있습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면, Apple App Store에서 변경이 필요합니다."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "플랜이 Android 및 iOS 앱을 통해 구매되었습니다. 플랜을 변경하거나 결제 수단 세부사항을 변경하려면 구매한 스토어에서 변경이 필요합니다."
       ]
     },
     "subscription downgrading info": {
@@ -6531,6 +7016,20 @@
         "버전 기록, 암호화 파일 공유 등을 포함한 암호화된 클라우드 저장공간으로 파일을 보호하세요."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "다크"
+      ],
+      "Light": [
+        "라이트"
+      ],
+      "Sync with system": [
+        "시스템과 동기화"
+      ],
+      "System": [
+        "시스템"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays }일"
@@ -6576,6 +7075,9 @@
       "Are you trying to sign in?": [
         "로그인을 시도하고 계신가요?"
       ],
+      "Can't connect": [
+        "연결할 수 없음"
+      ],
       "Cancel subscription?": [
         "구독을 취소하시겠어요?"
       ],
@@ -6608,6 +7110,9 @@
       ],
       "Create a new folder": [
         "새 폴더 만들기"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 하위 도메인 만들기"
       ],
       "Currency": [
         "통화"
@@ -6675,6 +7180,9 @@
       "Enhance security with 2FA": [
         "2단계 인증으로 보안 강화시키기"
       ],
+      "Error syncing": [
+        "동기화 오류"
+      ],
       "Error Syncing": [
         "동기화 오류"
       ],
@@ -6734,6 +7242,9 @@
       ],
       "Mobile": [
         "모바일"
+      ],
+      "Move ${ count } item": [
+        "항목 ${ count }개 이동"
       ],
       "My files": [
         "내 파일"
@@ -6804,6 +7315,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "나중에 ${ DRIVE_APP_NAME }에 저장하기"
       ],
+      "Save to folder": [
+        "폴더에 저장"
+      ],
       "Security center": [
         "보안 센터"
       ],
@@ -6818,6 +7332,9 @@
       ],
       "Set up email forwarding": [
         "이메일 가져오기 설정"
+      ],
+      "Set up your email domain": [
+        "이메일 도메인 설정"
       ],
       "Set up your organization": [
         "내 조직 설정하기"
@@ -6854,6 +7371,9 @@
       ],
       "Something went wrong": [
         "문제가 발생했습니다"
+      ],
+      "Sort files/folders": [
+        "파일/폴더 분류"
       ],
       "Stop sharing?": [
         "공유를 중단합니까?"
@@ -7050,6 +7570,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "해당 사용자는 다음 번에 로그인할 때 관리자 권한을 곧바로 얻습니다."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "관리자 규칙을 사용하려면 지원하는 플랜으로 업그레이드하세요."
       ],
@@ -7163,8 +7686,14 @@
       ]
     },
     "Warning": {
+      "A change from another editor could not be read and is missing from this page.": [
+        "다른 편집기의 변경 사항을 읽을 수 없어 이 페이지에서 누락되었습니다."
+      ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "보고서는 종단간 암호화되지 않음으로 민감한 정보를 보내지 마십시오."
+      ],
+      "Some of the document could not be read, so editing is disabled.": [
+        "문서의 일부를 읽을 수 없어 편집할 수 없습니다."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "날짜 및 시간 설정은 기기 동기화 범위에 벗어납니다. ${ learnMore }"

@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Активувати відновлення"
       ],
+      "Add": [
+        "Додати"
+      ],
       "Add account": [
         "Додати обліковий запис"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "Чат з нами"
+      ],
+      "Clear": [
+        "Очистити"
       ],
       "Close": [
         "Закрити"
@@ -304,6 +310,9 @@
       "More info: ${ safeTitle }": [
         "Докладніше: ${ safeTitle }"
       ],
+      "More options": [
+        "Додаткові параметри"
+      ],
       "More options for accounts": [
         "Більше варіантів для облікових записів"
       ],
@@ -327,6 +336,9 @@
       ],
       "Next month": [
         "Наступний місяць"
+      ],
+      "Next page": [
+        "Наступна сторінка"
       ],
       "No, thanks": [
         "Ні, дякую"
@@ -360,6 +372,9 @@
       ],
       "Previous month": [
         "Минулий місяць"
+      ],
+      "Previous page": [
+        "Попередня сторінка"
       ],
       "Print": [
         "Друкувати"
@@ -588,6 +603,9 @@
       ],
       "Upgrade now": [
         "Покращити"
+      ],
+      "Upload": [
+        "Вивантажити"
       ],
       "Upload and share files": [
         "Вивантажуйте та діліться файлами"
@@ -1032,9 +1050,6 @@
       ],
       "Strict no-logs policy": [
         "Суворе дотримання політики без журналювання"
-      ],
-      "Unlimited daily chats": [
-        "Необмежена кількість щоденних чатів"
       ],
       "Unlimited favorites for quick access": [
         "Необмежена кількість вибраного для швидкого доступу"
@@ -2421,6 +2436,9 @@
       "No file data was received. Please try again.": [
         "Дані файлу не отримано. Будь ласка, спробуйте ще раз."
       ],
+      "No file to upload": [
+        "Немає файлу для вивантаження"
+      ],
       "Not a valid number": [
         "Номер недійсний"
       ],
@@ -2502,6 +2520,9 @@
       "Something went wrong": [
         "Щось пішло не так"
       ],
+      "Something went wrong, please try again later": [
+        "Сталася помилка. Будь ласка, спробуйте ще раз пізніше"
+      ],
       "Something went wrong. Please try again.": [
         "Сталася помилка. Повторіть спробу пізніше."
       ],
@@ -2580,6 +2601,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Не вдалося завантажити панель керування VPN. Перевірте з'єднання та спробуйте знову."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невідома стратегія вирішення конфліктів: ${ strategy }"
+      ],
       "Unknown error": [
         "Невідома помилка"
       ],
@@ -2588,6 +2612,9 @@
       ],
       "Update Too Large": [
         "Оновлення занадто велике"
+      ],
+      "Upload failed": [
+        "Не вдалося вивантажити"
       ],
       "Username must begin with a letter or digit": [
         "Ім'я користувача повинно починатися з літери або цифри"
@@ -2618,6 +2645,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Не вдалося надіслати код підтвердження за допомогою цього способу."
+      ],
+      "We were not able to load some items": [
+        "Нам не вдалося завантажити деякі елементи"
       ],
       "Wrong billing address": [
         "Неправильна платіжна адреса"
@@ -2899,6 +2929,12 @@
       ],
       "${ planName } expires today.": [
         "Термін дії ${ planName } закінчується сьогодні."
+      ],
+      "${ selectedCount } selected": [
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } маскує вашу IP-адресу, тому вебсайти не можуть ідентифікувати вас."
@@ -3449,6 +3485,12 @@
       "The document could not be created.": [
         "Не вдалося створити документ."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Кількість завантажень включає як фактичні завантаження, так і випадки попереднього перегляду файлів."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Зашифровані дані трохи більші через витрату додаткових ресурсів на шифрування та підписи, які забезпечують безпеку ваших даних."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "На сторонньому сервісі стався витік даних. Інформація вашого облікового запису ${ BRAND_NAME } у безпеці та зашифрована. ${ learnMoreLink }"
       ],
@@ -3475,6 +3517,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Цей документ може не існувати або ви не маєте дозволу на його перегляд. Ви можете спробувати перезавантажити сторінку, щоб перевірити, чи проблема не зникла, або звернутися до власника для отримання доступу."
+      ],
+      "This folder is empty": [
+        "Ця тека порожня"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Це назва або псевдонім вашої організації, які бачитимуть ваші користувачі. Ви можете змінити її будь-коли."
@@ -3520,6 +3565,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Покращте тарифний план, щоб зберегти переваги ${ planTitle }."
+      ],
+      "Uploaded": [
+        "Вивантажено"
       ],
       "Uppercase and lowercase letters": [
         "Великі та малі літери"
@@ -3847,6 +3895,9 @@
       "Integrated 2FA authenticator": [
         "Інтегрований автентифікатор 2FA"
       ],
+      "Item #${ position }": [
+        "Елемент №${ position }"
+      ],
       "Log in or sign up ": [
         "Увійти або зареєструватися "
       ],
@@ -3859,11 +3910,17 @@
       "Mark as verified": [
         "Позначити як перевірене"
       ],
+      "Modified": [
+        "Змінено"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Має містити принаймні ${ MIN_PASSWORD_LENGTH } символів"
       ],
       "My files": [
         "Мої файли"
+      ],
+      "Name": [
+        "Назва"
       ],
       "Navigation": [
         "Навігація"
@@ -3912,6 +3969,9 @@
       ],
       "Shared with me": [
         "Поширено для мене"
+      ],
+      "Size": [
+        "Розмір"
       ],
       "Skip feedback": [
         "Пропустити відгук"
@@ -6088,6 +6148,12 @@
       "New spreadsheet": [
         "Нова електронна таблиця"
       ],
+      "Open in ${ appName }": [
+        "Відкрити в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Відкрити в ${ appName } (бета)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Значення, розділені табуляцією (.tsv)"
       ]
@@ -6944,6 +7010,9 @@
       ],
       "Something went wrong": [
         "Виникла проблема"
+      ],
+      "Sort files/folders": [
+        "Сортувати файли/теки"
       ],
       "Stop sharing?": [
         "Припинити спільний доступ?"

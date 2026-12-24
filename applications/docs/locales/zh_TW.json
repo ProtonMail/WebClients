@@ -40,6 +40,9 @@
       "Activate recovery": [
         "啟動還原"
       ],
+      "Add": [
+        "加入"
+      ],
       "Add account": [
         "加入帳號"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "與我們往來對話"
+      ],
+      "Clear": [
+        "清除"
       ],
       "Close": [
         "關閉"
@@ -298,11 +304,17 @@
       "More info: ${ safeTitle }": [
         "更多資訊：${ safeTitle }"
       ],
+      "More options": [
+        "更多選項"
+      ],
       "More options for accounts": [
         "更多帳號選項"
       ],
       "Move": [
         "移動"
+      ],
+      "Move here": [
+        "移動到這裡"
       ],
       "Move to folder": [
         "移至資料夾"
@@ -321,6 +333,9 @@
       ],
       "Next month": [
         "下個月"
+      ],
+      "Next page": [
+        "下一頁"
       ],
       "No, thanks": [
         "不用了，謝謝"
@@ -354,6 +369,9 @@
       ],
       "Previous month": [
         "上個月"
+      ],
+      "Previous page": [
+        "上一頁"
       ],
       "Print": [
         "列印"
@@ -579,6 +597,9 @@
       ],
       "Upgrade now": [
         "立即升級"
+      ],
+      "Upload": [
+        "上傳"
       ],
       "Upload and share files": [
         "上傳並共享檔案"
@@ -976,9 +997,6 @@
       ],
       "Strict no-logs policy": [
         "嚴格的無紀錄日誌政策"
-      ],
-      "Unlimited daily chats": [
-        "無限每日聊天"
       ],
       "Unlimited favorites for quick access": [
         "快速存取至無限最愛"
@@ -2308,6 +2326,9 @@
       "Name must not be empty": [
         "名稱不得留空"
       ],
+      "No file to upload": [
+        "無可上傳的檔案"
+      ],
       "Not a valid number": [
         "號碼無效"
       ],
@@ -2455,6 +2476,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "無法載入 VPN 儀表板。請檢查您的連線，然後重試。"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "未知的衝突策略：${ strategy }"
+      ],
       "Unknown error": [
         "未知錯誤"
       ],
@@ -2463,6 +2487,9 @@
       ],
       "Update Too Large": [
         "更新內容超過大小限制"
+      ],
+      "Upload failed": [
+        "上傳失敗"
       ],
       "Username must begin with a letter or digit": [
         "使用者名稱的開頭必須為字母或數字"
@@ -2487,6 +2514,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "我們無法使用此方法傳送驗證碼。"
+      ],
+      "We were not able to load some items": [
+        "我們無法載入部分的結果"
       ],
       "Wrong billing address": [
         "錯誤帳單地址"
@@ -2732,6 +2762,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } 今日過期。"
+      ],
+      "${ selectedCount } selected": [
+        "已選取 ${ selectedCount } 個"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } 將遮蔽您的 IP 位址，所以網站無法識別您。"
@@ -3258,6 +3291,12 @@
       "The Beginning": [
         "序章"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下載數量包含實際下載與預覽檔案時的實體。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "因為加密與簽章的開銷，加密後的資料會較大，保證了您資料的安全。"
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "您被曝露的資料來自第三方服務。您 ${ BRAND_NAME } 帳號資料保持安全及加密。 ${ learnMoreLink }"
       ],
@@ -3284,6 +3323,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "此文件可能不存在，或者您可能沒有檢視的權限。您可以嘗試重新載入網頁以確認問題是否仍然存在，或聯絡擁有者以取得存取權限。"
+      ],
+      "This folder is empty": [
+        "此資料夾為空"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "此是貴組織使用者可看見的名稱或暱稱。您可隨時時修正它。"
@@ -3329,6 +3371,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "升級以保留您的 ${ planTitle } 權益。"
+      ],
+      "Uploaded": [
+        "已上載"
       ],
       "Uppercase and lowercase letters": [
         "大寫及小寫字母"
@@ -3644,6 +3689,9 @@
       "Integrated 2FA authenticator": [
         "整合雙重驗證"
       ],
+      "Item #${ position }": [
+        "項目 #${ position }"
+      ],
       "Log in or sign up ": [
         "登入或註冊 "
       ],
@@ -3656,11 +3704,17 @@
       "Mark as verified": [
         "標示為已驗證"
       ],
+      "Modified": [
+        "已修改"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "必須具有至少 ${ MIN_PASSWORD_LENGTH } 個字元"
       ],
       "My files": [
         "我的檔案"
+      ],
+      "Name": [
+        "名稱"
       ],
       "Navigation": [
         "巡覽"
@@ -3673,6 +3727,9 @@
       ],
       "Not selected": [
         "未選定"
+      ],
+      "Open ${ row.name }": [
+        "開啟 ${ row.name }"
       ],
       "Operating system": [
         "作業系統"
@@ -3709,6 +3766,9 @@
       ],
       "Shared with me": [
         "與我共享"
+      ],
+      "Size": [
+        "大小"
       ],
       "Skip feedback": [
         "略過意見回饋"
@@ -5229,6 +5289,9 @@
       "Message": [
         "郵件"
       ],
+      "New folder": [
+        "新資料夾"
+      ],
       "Organization name": [
         "組織名稱"
       ],
@@ -5637,6 +5700,12 @@
       ],
       "New spreadsheet": [
         "新增工作表"
+      ],
+      "Open in ${ appName }": [
+        "於 ${ appName } 開啟"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "於 ${ appName } (測驗)"
       ],
       "Tab Separated Values (.tsv)": [
         "定位字元分隔值 (.tsv)"
@@ -6393,6 +6462,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "稍後儲存於${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "儲存至資料夾"
+      ],
       "Security center": [
         "安全中心"
       ],
@@ -6443,6 +6515,9 @@
       ],
       "Something went wrong": [
         "發生錯誤"
+      ],
+      "Sort files/folders": [
+        "排序檔案/資料夾"
       ],
       "Stop sharing?": [
         "停止共用?"

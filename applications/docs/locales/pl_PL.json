@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Aktywuj odzyskiwanie"
       ],
+      "Add": [
+        "Dodaj"
+      ],
       "Add account": [
         "Dodaj konto"
       ],
@@ -81,6 +84,9 @@
       ],
       "Chat with us": [
         "Czat z nami"
+      ],
+      "Clear": [
+        "Wyczyść"
       ],
       "Close": [
         "Zamknij"
@@ -301,6 +307,9 @@
       "More info: ${ safeTitle }": [
         "Więcej informacji: ${ safeTitle }"
       ],
+      "More options": [
+        "Więcej opcji"
+      ],
       "More options for accounts": [
         "Więcej opcji dla kont"
       ],
@@ -324,6 +333,9 @@
       ],
       "Next month": [
         "Następny miesiąc"
+      ],
+      "Next page": [
+        "Następna strona"
       ],
       "No, thanks": [
         "Nie, dziękuję"
@@ -357,6 +369,9 @@
       ],
       "Previous month": [
         "Poprzedni miesiąc"
+      ],
+      "Previous page": [
+        "Poprzednia strona"
       ],
       "Print": [
         "Drukuj"
@@ -585,6 +600,9 @@
       ],
       "Upgrade now": [
         "Ulepsz teraz"
+      ],
+      "Upload": [
+        "Prześlij"
       ],
       "Upload and share files": [
         "Prześlij i udostępnij pliki"
@@ -1029,9 +1047,6 @@
       ],
       "Strict no-logs policy": [
         "Polityka braku przechowywania logów"
-      ],
-      "Unlimited daily chats": [
-        "Nieograniczone codzienne czaty"
       ],
       "Unlimited favorites for quick access": [
         "Nieograniczona liczba ulubionych zapewniająca szybki dostęp"
@@ -2304,6 +2319,9 @@
       "Missing signature": [
         "Brak podpisu"
       ],
+      "No file to upload": [
+        "Brak plików do przesłania"
+      ],
       "Not a valid number": [
         "Numer telefonu nie jest prawidłowy"
       ],
@@ -2351,6 +2369,9 @@
       ],
       "Something went wrong": [
         "Coś poszło nie tak"
+      ],
+      "Something went wrong, please try again later": [
+        "Coś poszło nie tak. Spróbuj ponownie później"
       ],
       "Something went wrong. Please try again.": [
         "Coś poszło nie tak. Spróbuj ponownie."
@@ -2403,6 +2424,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Nie można załadować pulpitu VPN. Sprawdź połączenie i spróbuj ponownie."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Nieznana strategia rozwiązywania konfliktów: ${ strategy }"
+      ],
       "Unknown error": [
         "Wystąpił nieznany błąd"
       ],
@@ -2411,6 +2435,9 @@
       ],
       "Update Too Large": [
         "Aktualziacja jest zbyt duża"
+      ],
+      "Upload failed": [
+        "Przesyłanie nie powiodło się"
       ],
       "Username must begin with a letter or digit": [
         "Nazwa użytkownika musi zaczynać się literą lub cyfrą"
@@ -2432,6 +2459,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Nie udało się wysłać kodu weryfikacyjnego tą metodą."
+      ],
+      "We were not able to load some items": [
+        "Nie udało się załadować niektórych elementów"
       ],
       "Wrong billing address": [
         "Nieprawidłowy adres rozliczeniowy"
@@ -2692,6 +2722,12 @@
       ],
       "${ planName } expires today.": [
         "Plan ${ planName } wygaśnie dzisiaj."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
         "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
@@ -3239,6 +3275,12 @@
       "The Beginning": [
         "Początek"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Liczba pobrań obejmuje rzeczywiste pobrania i podgląd plików."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Zaszyfrowane dane zajmują więcej miejsca ze względu na proces szyfrowania oraz podpisy zapewniające bezpieczeństwo danych."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Twoje informacje zostały ujawnione przez usługi stron trzecich. Informacje konta ${ BRAND_NAME } pozostają bezpieczne i zaszyfrowane. ${ learnMoreLink }"
       ],
@@ -3265,6 +3307,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Dokument nie istnieje lub możesz nie mieć do niego uprawnień. Odśwież stronę, aby sprawdzić, czy problem nadal występuje lub skontaktuj się z właścicielem pliku."
+      ],
+      "This folder is empty": [
+        "Folder jest pusty"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "To jest nazwa organizacji, którą będą widzieć użytkownicy. Możesz ją zmienić w dowolnym momencie."
@@ -3307,6 +3352,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Ulepsz, aby zachować korzyści z planu ${ planTitle }."
+      ],
+      "Uploaded": [
+        "Przesłano"
       ],
       "Uppercase and lowercase letters": [
         "Wielkie i małe litery"
@@ -3634,6 +3682,9 @@
       "Integrated 2FA authenticator": [
         "Zintegrowana aplikacja uwierzytelniająca 2FA"
       ],
+      "Item #${ position }": [
+        "Element nr ${ position }"
+      ],
       "Let our AI help with this request": [
         "Niech nasze AI pomoże w tej sprawie"
       ],
@@ -3649,11 +3700,17 @@
       "Mark as verified": [
         "Oznacz jako zweryfikowany"
       ],
+      "Modified": [
+        "Zmodyfikowano"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Minimum ${ MIN_PASSWORD_LENGTH } znaków"
       ],
       "My files": [
         "Moje pliki"
+      ],
+      "Name": [
+        "Nazwa"
       ],
       "Navigation": [
         "Nawigacja"
@@ -3702,6 +3759,9 @@
       ],
       "Shared with me": [
         "Udostępnione dla mnie"
+      ],
+      "Size": [
+        "Rozmiar"
       ],
       "Skip feedback": [
         "Pomiń opinię"
@@ -5809,6 +5869,12 @@
       "New spreadsheet": [
         "Nowy arkusz kalkulacyjny"
       ],
+      "Open in ${ appName }": [
+        "Otwórz w ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otwórz w ${ appName } (beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Wartości rozdzielone tabulatorami (.tsv)"
       ]
@@ -6668,6 +6734,9 @@
       ],
       "Something went wrong": [
         "Coś poszło nie tak"
+      ],
+      "Sort files/folders": [
+        "Sortuj pliki / foldery"
       ],
       "Stop sharing?": [
         "Zatrzymać udostępnianie?"

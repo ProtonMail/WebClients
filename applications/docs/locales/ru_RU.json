@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Активировать восстановление"
       ],
+      "Add": [
+        "Добавить"
+      ],
       "Add account": [
         "Добавить аккаунт"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "Поговорите с нами"
+      ],
+      "Clear": [
+        "Очистить"
       ],
       "Close": [
         "Закрыть"
@@ -298,6 +304,9 @@
       "More info: ${ safeTitle }": [
         "Больше информации: ${ safeTitle }"
       ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
       "More options for accounts": [
         "Больше настроек для аккаунтов"
       ],
@@ -321,6 +330,9 @@
       ],
       "Next month": [
         "Следующий месяц"
+      ],
+      "Next page": [
+        "Следующая страница"
       ],
       "No, thanks": [
         "Нет, спасибо"
@@ -354,6 +366,9 @@
       ],
       "Previous month": [
         "Предыдущий месяц"
+      ],
+      "Previous page": [
+        "Предыдущая страница"
       ],
       "Print": [
         "Печать"
@@ -579,6 +594,9 @@
       ],
       "Upgrade now": [
         "Улучшить сейчас"
+      ],
+      "Upload": [
+        "Загрузить"
       ],
       "Upload and share files": [
         "Загружайте и делитесь файлами"
@@ -1014,9 +1032,6 @@
       ],
       "Strict no-logs policy": [
         "Строгая политика отсутствия журналов активности"
-      ],
-      "Unlimited daily chats": [
-        "Неограниченное количество ежедневных чатов"
       ],
       "Unlimited favorites for quick access": [
         "Неограниченное количество избранного для быстрого получения доступа"
@@ -2280,6 +2295,9 @@
       "Missing signature": [
         "Подпись отсутствует"
       ],
+      "No file to upload": [
+        "Нет файлов для загрузки"
+      ],
       "Not a valid number": [
         "Номер недействителен"
       ],
@@ -2373,6 +2391,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Не удалось загрузить панель управления VPN. Проверьте ваше подключение и попробуйте снова."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Неизвестная стратегия разрешения конфликтов: ${ strategy }"
+      ],
       "Unknown error": [
         "Неизвестная ошибка"
       ],
@@ -2381,6 +2402,9 @@
       ],
       "Update Too Large": [
         "Обновление слишком большое"
+      ],
+      "Upload failed": [
+        "Не удалось загрузить"
       ],
       "Username must begin with a letter or digit": [
         "Имя пользователя должно начинаться с буквы или цифры"
@@ -2402,6 +2426,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Нам не удалось отправить код подтверждения этим способом."
+      ],
+      "We were not able to load some items": [
+        "Нам не удалось загрузить некоторые элементы"
       ],
       "Wrong billing address": [
         "Неверный адрес для выставления счетов"
@@ -2656,6 +2683,12 @@
       ],
       "${ planName } expires today.": [
         "Срок действия ${ planName } истекает сегодня."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } скрывает ваш IP-адрес, поэтому веб-сайты не могут вас идентифицировать."
@@ -3194,6 +3227,12 @@
       "The Beginning": [
         "Начало"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Утечка информации произошла из сторонней службы. Информация о вашем аккаунте ${ BRAND_NAME } остается защищенной и зашифрованной. ${ learnMoreLink }"
       ],
@@ -3220,6 +3259,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Возможно, этот документ не существует или у вас нет разрешения на его просмотр. Вы можете попробовать перезагрузить страницу, чтобы проверить, сохранилась ли проблема, или связаться с владельцем для получения доступа."
+      ],
+      "This folder is empty": [
+        "Эта папка пуста"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Это название или псевдоним для вашей организации, который будут видеть ваши пользователи. Вы можете изменить его в любое время."
@@ -3262,6 +3304,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Улучшите тариф, чтобы сохранить преимущества ${ planTitle }."
+      ],
+      "Uploaded": [
+        "Загружено"
       ],
       "Uppercase and lowercase letters": [
         "Заглавные и строчные буквы"
@@ -3586,6 +3631,9 @@
       "Integrated 2FA authenticator": [
         "Интегрированная двухфакторная аутентификация"
       ],
+      "Item #${ position }": [
+        "Элемент №${ position }"
+      ],
       "Log in or sign up ": [
         "Войти или зарегистрироваться "
       ],
@@ -3598,11 +3646,17 @@
       "Mark as verified": [
         "Отметить как проверенный"
       ],
+      "Modified": [
+        "Изменено"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Должно содержать не менее ${ MIN_PASSWORD_LENGTH } символов"
       ],
       "My files": [
         "Мои файлы"
+      ],
+      "Name": [
+        "Имя"
       ],
       "Navigation": [
         "Навигация"
@@ -3651,6 +3705,9 @@
       ],
       "Shared with me": [
         "В общем доступе со мной"
+      ],
+      "Size": [
+        "Размер"
       ],
       "Skip feedback": [
         "Пропустить обратную связь"
@@ -5724,6 +5781,12 @@
       "New spreadsheet": [
         "Новая электронная таблица"
       ],
+      "Open in ${ appName }": [
+        "Открыть в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Открыть в ${ appName } (бета)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Значения, разделённые табуляцией (.tsv)"
       ]
@@ -6580,6 +6643,9 @@
       ],
       "Something went wrong": [
         "Что-то пошло не так"
+      ],
+      "Sort files/folders": [
+        "Сортировка файлов/папок"
       ],
       "Stop sharing?": [
         "Прекратить доступ?"

@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Aktifkan metode pemulihan"
       ],
+      "Add": [
+        "Tambah"
+      ],
       "Add account": [
         "Tambahkan akun"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "Mengobrol dengan kami"
+      ],
+      "Clear": [
+        "Bersihkan"
       ],
       "Close": [
         "Tutup"
@@ -298,6 +304,9 @@
       "More info: ${ safeTitle }": [
         "Info lebih lanjut: ${ safeTitle }"
       ],
+      "More options": [
+        "Opsi lainnya"
+      ],
       "More options for accounts": [
         "Pilihan lainnya untuk akun"
       ],
@@ -321,6 +330,9 @@
       ],
       "Next month": [
         "Bulan selanjutnya"
+      ],
+      "Next page": [
+        "Halaman selanjutnya"
       ],
       "No, thanks": [
         "Tidak, terima kasih"
@@ -354,6 +366,9 @@
       ],
       "Previous month": [
         "Bulan sebelumnya"
+      ],
+      "Previous page": [
+        "Halaman sebelumnya"
       ],
       "Print": [
         "Cetak"
@@ -579,6 +594,9 @@
       ],
       "Upgrade now": [
         "Tingkatkan sekarang"
+      ],
+      "Upload": [
+        "Unggah"
       ],
       "Upload and share files": [
         "Unggah dan bagikan file"
@@ -967,9 +985,6 @@
       ],
       "Strict no-logs policy": [
         "Kebijakan tanpa log yang ketat"
-      ],
-      "Unlimited daily chats": [
-        "Obrolan harian tanpa batas"
       ],
       "Unlimited favorites for quick access": [
         "Tanpa batasan jumlah favorit untuk akses yang cepat"
@@ -2230,6 +2245,9 @@
       "Missing signature": [
         "Tanda tangan hilang"
       ],
+      "No file to upload": [
+        "Tidak ada file untuk diunggah"
+      ],
       "Not a valid number": [
         "Nomor telepon tidak valid"
       ],
@@ -2320,6 +2338,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Dasbor VPN tidak dapat dimuat. Silakan periksa koneksi Anda dan coba lagi."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Strategi konflik tidak dikenal: ${ strategy }"
+      ],
       "Unknown error": [
         "Kesalahan yang tidak diketahui"
       ],
@@ -2328,6 +2349,9 @@
       ],
       "Update Too Large": [
         "Pembaruan Terlalu Besar"
+      ],
+      "Upload failed": [
+        "Unggahan gagal"
       ],
       "Username must begin with a letter or digit": [
         "Nama pengguna harus dimulai dengan huruf atau angka"
@@ -2349,6 +2373,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Tidak dapat mengirim kode verifikasi menggunakan metode ini."
+      ],
+      "We were not able to load some items": [
+        "Kami tidak dapat memuat sebagian item"
       ],
       "Wrong billing address": [
         "Alamat penagihan salah"
@@ -2576,6 +2603,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } berakhir hari ini."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } dipilih"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } menyamarkan alamat IP Anda, sehingga situs web tidak dapat mengidentifikasi Anda."
@@ -3096,6 +3126,12 @@
       "The Beginning": [
         "Awal"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Jumlah unduhan mencakup unduhan sebenarnya serta saat file dipratinjau."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Data yang terenkripsi akan berukuran sedikit lebih besar berkat sisipan overhead enkripsi dan tanda tangan digital yang memastikan keamanan data Anda."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Informasi yang terpapar ini dibocorkan oleh layanan pihak ketiga. Informasi Akun ${ BRAND_NAME } Anda tetap aman dan terenkripsi. ${ learnMoreLink }"
       ],
@@ -3122,6 +3158,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Dokumen ini mungkin tidak ada, atau Anda mungkin tidak memiliki izin untuk melihatnya. Anda dapat mencoba memuat ulang halaman untuk melihat apakah masalah ini berlanjut, atau hubungi pemiliknya untuk mendapatkan akses."
+      ],
+      "This folder is empty": [
+        "Folder ini kosong"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Nama ini adalah nama atau julukan organisasi yang akan dilihat oleh para pengguna Anda. Anda dapat mengubah nama ini kapan saja."
@@ -3164,6 +3203,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Tingkatkan untuk mempertahankan berbagai manfaat ${ planTitle } Anda."
+      ],
+      "Uploaded": [
+        "Diunggah"
       ],
       "Uppercase and lowercase letters": [
         "Huruf besar dan kecil"
@@ -3482,6 +3524,9 @@
       "Integrated 2FA authenticator": [
         "Autentikator 2FA terintegrasi"
       ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
       "Log in or sign up ": [
         "Masuk atau daftar "
       ],
@@ -3494,11 +3539,17 @@
       "Mark as verified": [
         "Tandai terverifikasi"
       ],
+      "Modified": [
+        "Dimodifikasi"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Harus mengandung setidaknya ${ MIN_PASSWORD_LENGTH } karakter"
       ],
       "My files": [
         "File saya"
+      ],
+      "Name": [
+        "Nama"
       ],
       "Navigation": [
         "Navigasi"
@@ -3547,6 +3598,9 @@
       ],
       "Shared with me": [
         "Dibagikan dengan saya"
+      ],
+      "Size": [
+        "Ukuran"
       ],
       "Skip feedback": [
         "Lewati masukan"
@@ -5458,6 +5512,12 @@
       "New spreadsheet": [
         "Spreadsheet baru"
       ],
+      "Open in ${ appName }": [
+        "Buka di ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Buka di ${ appName } (Beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Nilai Dipisahkan Tab (.tsv)"
       ]
@@ -6260,6 +6320,9 @@
       ],
       "Something went wrong": [
         "Terjadi kesalahan"
+      ],
+      "Sort files/folders": [
+        "Urutkan file/folder"
       ],
       "Stop sharing?": [
         "Berhenti bagikan?"

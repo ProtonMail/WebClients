@@ -40,6 +40,9 @@
       "Activate recovery": [
         "Aktivovat obnovení"
       ],
+      "Add": [
+        "Přidat"
+      ],
       "Add account": [
         "Přidat účet"
       ],
@@ -78,6 +81,9 @@
       ],
       "Chat with us": [
         "Chatujte s námi"
+      ],
+      "Clear": [
+        "Smazat"
       ],
       "Close": [
         "Zavřít"
@@ -298,6 +304,9 @@
       "More info: ${ safeTitle }": [
         "Více informací: ${ safeTitle }"
       ],
+      "More options": [
+        "Více možností"
+      ],
       "More options for accounts": [
         "Další možnosti účtů"
       ],
@@ -321,6 +330,9 @@
       ],
       "Next month": [
         "Další měsíc"
+      ],
+      "Next page": [
+        "Další stránka"
       ],
       "No, thanks": [
         "Ne, děkuji"
@@ -354,6 +366,9 @@
       ],
       "Previous month": [
         "Předchozí měsíc"
+      ],
+      "Previous page": [
+        "Předchozí stránka"
       ],
       "Print": [
         "Vytisknout"
@@ -579,6 +594,9 @@
       ],
       "Upgrade now": [
         "Navýšit nyní"
+      ],
+      "Upload": [
+        "Nahrát"
       ],
       "Upload and share files": [
         "Nahrát a sdílet soubory"
@@ -1014,9 +1032,6 @@
       ],
       "Strict no-logs policy": [
         "Přísné zásady neukládání logů"
-      ],
-      "Unlimited daily chats": [
-        "Neomezený denní limit konverzací"
       ],
       "Unlimited favorites for quick access": [
         "Neomezený počet oblíbených pro rychlý přístup"
@@ -2280,6 +2295,9 @@
       "Missing signature": [
         "Chybí podpis"
       ],
+      "No file to upload": [
+        "Žádný soubor k nahrání"
+      ],
       "Not a valid number": [
         "Neplatné číslo"
       ],
@@ -2373,6 +2391,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Nelze načíst ovládací panel VPN. Zkontrolujte prosím své připojení a zkuste to znovu."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznámá strategie řešení konfliktů: ${ strategy }"
+      ],
       "Unknown error": [
         "Neznámá chyba"
       ],
@@ -2381,6 +2402,9 @@
       ],
       "Update Too Large": [
         "Aktualizace je moc velká"
+      ],
+      "Upload failed": [
+        "Nahrávání selhalo"
       ],
       "Username must begin with a letter or digit": [
         "Uživatelské jméno musí začínat písmenem nebo číslicí"
@@ -2402,6 +2426,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Pomocí této metody se nám nepodařilo odeslat ověřovací kód."
+      ],
+      "We were not able to load some items": [
+        "Některé položky se nám nepodařilo načíst"
       ],
       "Wrong billing address": [
         "Nesprávná fakturační adresa"
@@ -2657,11 +2684,11 @@
       "${ planName } expires today.": [
         "${ planName } vyprší dnes."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } vybrán",
-        "${ selection.selectedIds.length } vybrány",
-        "${ selection.selectedIds.length } vybráno",
-        "${ selection.selectedIds.length } vybráno"
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybrány",
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybráno"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } maskuje vaši IP adresu, takže vás webové stránky nemohou identifikovat."
@@ -3206,6 +3233,12 @@
       "The document could not be created.": [
         "Vytvoření dokumentu selhalo."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stahování zahrnuje jak skutečná stažení, tak případy, kdy jsou soubory zobrazeny v náhledu."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrovaná data jsou o něco větší kvůli režii šifrování a podpisů, které zajišťují bezpečnost vašich dat."
+      ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Odhalené informace unikly ze služby třetí strany. Informace vašeho účtu ${ BRAND_NAME } zůstaly v bezpečí a šifrované. ${ learnMoreLink }"
       ],
@@ -3232,6 +3265,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Tento dokument nemusí existovat nebo k jeho zobrazení nemáte oprávnění. Můžete zkusit znovu načíst stránku a zjistit, zda problém přetrvává nebo se obrátit na vlastníka a požádat ho o přístup."
+      ],
+      "This folder is empty": [
+        "Tato složka je prázdná"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Jedná se o název nebo přezdívku vaší organizace, kterou uživatelé uvidí. Můžete je kdykoli změnit."
@@ -3280,6 +3316,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Navyšte tarif a zachovejte si své výhody ${ planTitle }."
+      ],
+      "Uploaded": [
+        "Nahrané"
       ],
       "Uppercase and lowercase letters": [
         "Velká a malá písmena"
@@ -3601,6 +3640,9 @@
       "Integrated 2FA authenticator": [
         "Integrované ověřování 2FA"
       ],
+      "Item #${ position }": [
+        "Položka č. ${ position }"
+      ],
       "Log in or sign up ": [
         "Přihlaste se, nebo se zaregistrujte "
       ],
@@ -3613,11 +3655,17 @@
       "Mark as verified": [
         "Označit jako ověřené"
       ],
+      "Modified": [
+        "Upraveno"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Musí mít alespoň ${ MIN_PASSWORD_LENGTH } znaků"
       ],
       "My files": [
         "Moje soubory"
+      ],
+      "Name": [
+        "Jméno"
       ],
       "Navigation": [
         "Navigace"
@@ -3666,6 +3714,9 @@
       ],
       "Shared with me": [
         "Sdíleno se mnou"
+      ],
+      "Size": [
+        "Velikost"
       ],
       "Skip feedback": [
         "Přeskočit zpětnou vazbu"
@@ -5753,6 +5804,12 @@
       "New spreadsheet": [
         "Nová tabulka"
       ],
+      "Open in ${ appName }": [
+        "Otevřít v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otevřít v ${ appName } (Beta)"
+      ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddělené tabulátorem (.tsv)"
       ]
@@ -6609,6 +6666,9 @@
       ],
       "Something went wrong": [
         "Něco se pokazilo"
+      ],
+      "Sort files/folders": [
+        "Seřadit soubory/složky"
       ],
       "Stop sharing?": [
         "Ukončit sdílení?"

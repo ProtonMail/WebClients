@@ -40,6 +40,13 @@
       "Activate recovery": [
         "Ativar a recuperação"
       ],
+      "Add": [
+        "Adicionar"
+      ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } arquivo",
+        "Adicionar ${ count } arquivos"
+      ],
       "Add a payment method": [
         "Adicionar um método de pagamento"
       ],
@@ -90,6 +97,12 @@
       ],
       "Chat with us": [
         "Converse conosco"
+      ],
+      "Clear": [
+        "Limpar"
+      ],
+      "Clear all": [
+        "Limpar tudo"
       ],
       "Close": [
         "Fechar"
@@ -238,6 +251,9 @@
       "Forgot password?": [
         "Esqueceu sua senha?"
       ],
+      "Forward": [
+        "Encaminhar"
+      ],
       "Generate password": [
         "Gerar senha"
       ],
@@ -286,6 +302,9 @@
       "Hide more benefits": [
         "Ocultar mais benefícios"
       ],
+      "Hide selected files": [
+        "Ocultar os arquivos selecionados"
+      ],
       "Import": [
         "Importar"
       ],
@@ -297,6 +316,9 @@
       ],
       "Keep my subscription": [
         "Manter minha assinatura"
+      ],
+      "Keep uploading": [
+        "Continuar enviando"
       ],
       "Later": [
         "Mais tarde"
@@ -337,11 +359,17 @@
       "More info: ${ safeTitle }": [
         "Mais informações: ${ safeTitle }"
       ],
+      "More options": [
+        "Mais opções"
+      ],
       "More options for accounts": [
         "Mais opções para contas"
       ],
       "Move": [
         "Mover"
+      ],
+      "Move here": [
+        "Mover aqui"
       ],
       "Move to folder": [
         "Mover para pasta"
@@ -360,6 +388,9 @@
       ],
       "Next month": [
         "Próximo mês"
+      ],
+      "Next page": [
+        "Próxima página"
       ],
       "No, it wasn't me": [
         "Não, não fui eu"
@@ -403,6 +434,9 @@
       "Previous month": [
         "Mês anterior"
       ],
+      "Previous page": [
+        "Página anterior"
+      ],
       "Print": [
         "Imprimir"
       ],
@@ -420,6 +454,9 @@
       ],
       "Remove": [
         "Remover"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
       ],
       "Remove access": [
         "Remover o acesso"
@@ -483,6 +520,9 @@
       ],
       "Save changes": [
         "Salvar alterações"
+      ],
+      "Save here": [
+        "Salvar aqui"
       ],
       "Save preferences": [
         "Salvar preferências"
@@ -574,8 +614,14 @@
       "Sort by": [
         "Ordenar por"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
       "Stop sharing": [
         "Parar compartilhamento"
+      ],
+      "Stop uploading": [
+        "Parar de enviar"
       ],
       "Submit": [
         "Enviar"
@@ -636,6 +682,9 @@
       ],
       "Upgrade now": [
         "Atualizar agora"
+      ],
+      "Upload": [
+        "Enviar"
       ],
       "Upload and share files": [
         "Enviar e compartilhar arquivo"
@@ -1083,11 +1132,11 @@
       "Limited favorites": [
         "Favoritos limitados"
       ],
+      "More daily chats": [
+        "Mais bate-papos diários"
+      ],
       "Strict no-logs policy": [
         "Política rigorosa de inexistência de registros"
-      ],
-      "Unlimited daily chats": [
-        "Bate-papos diários ilimitados"
       ],
       "Unlimited favorites for quick access": [
         "Favoritos ilimitados para acesso rápido"
@@ -2188,6 +2237,16 @@
         "Baixar para Windows"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Abrir no ${ DRIVE_SHORT_APP_NAME }"
@@ -2252,6 +2311,9 @@
       "${ failureItems.length } item failed to be moved": [
         "Erro ao mover ${ failureItems.length } item",
         "Erro ao mover ${ failureItems.length } itens"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
       ],
       "A message is required when reporting copyright infringement or stolen data": [
         "Uma mensagem é necessária ao denunciar violação de direitos autorais ou dados roubados"
@@ -2331,6 +2393,12 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este arquivo do seu dispositivo. Ele pode ter sido movido ou excluído, ou o navegador perdeu o acesso a ele. Solte-o novamente ou faça o envio usando o botão Enviar."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Não é permitido criar documentos dentro de itens que não sejam pastas"
       ],
@@ -2357,6 +2425,9 @@
       ],
       "External invitations are temporarily disabled.": [
         "Convites externos estão indisponíveis temporariamente."
+      ],
+      "Failed to add the files. Try again.": [
+        "Erro ao adicionar o arquivo. Tente novamente."
       ],
       "Failed to change permissions settings": [
         "Falha ao alterar as configurações de permissões"
@@ -2409,6 +2480,9 @@
       "Failed to load 'My files' folder": [
         "Falha ao carregar a pasta 'Meus arquivos'"
       ],
+      "Failed to load files": [
+        "Falha ao enviar os arquivos"
+      ],
       "Failed to load recent documents": [
         "Falha ao carregar os documentos recentes"
       ],
@@ -2417,6 +2491,9 @@
       ],
       "Failed to load the membership data": [
         "Falha ao carregar os dados da associação"
+      ],
+      "Failed to open folder": [
+        "Falha ao abrir pasta"
       ],
       "Failed to remove older revisions": [
         "Falha ao remover revisões antigas"
@@ -2438,6 +2515,12 @@
       ],
       "Failed to update public share node": [
         "Erro ao atualizar o nó de compartilhamento público"
+      ],
+      "Failed to upload ${ name }": [
+        "Falha ao enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Falha ao enviar arquivos"
       ],
       "Failed to verify invitation": [
         "Erro ao verificar o convite"
@@ -2508,6 +2591,9 @@
       ],
       "No file data was received. Please try again.": [
         "Nenhum dado de arquivo foi recebido. Tente novamente."
+      ],
+      "No file to upload": [
+        "Sem arquivos para enviar"
       ],
       "Not a valid number": [
         "Não é um número válido"
@@ -2608,6 +2694,9 @@
       ],
       "Something went wrong": [
         "Algo deu errado"
+      ],
+      "Something went wrong, please try again later": [
+        "Ocorreu um erro, tente novamente mais tarde"
       ],
       "Something went wrong. Please try again.": [
         "Ocorreu um erro. Tente novamente."
@@ -2732,6 +2821,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "Não foi possível carregar o painel de controle da VPN. Verifique sua conexão e tente novamente."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estratégia de conflito desconhecida: ${ strategy }"
+      ],
       "Unknown error": [
         "Erro desconhecido"
       ],
@@ -2740,6 +2832,9 @@
       ],
       "Update Too Large": [
         "Atualização muito grande"
+      ],
+      "Upload failed": [
+        "Falha no envio"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Use letras minúsculas, números e hifens."
@@ -2773,6 +2868,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Não conseguimos enviar um código de verificação usando este método."
+      ],
+      "We were not able to load some items": [
+        "Não foi possível carregar alguns itens"
       ],
       "Wrong billing address": [
         "Endereço de cobrança incorreto"
@@ -3087,9 +3185,9 @@
         "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
         "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } selecionado",
-        "${ selection.selectedIds.length } selecionados"
+      "${ selectedCount } selected": [
+        "${ selectedCount } selecionados",
+        "${ selectedCount } selecionados"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } deixado em sua avaliação. ${ addPaymentMethodLink } para evitar perder acesso. ${ learnMoreLink }"
@@ -3221,6 +3319,9 @@
       "characters without spaces": [
         "caracteres sem espaços"
       ],
+      "Checking if you can upload into this folder": [
+        "Verificando se você pode enviar para esta pasta"
+      ],
       "Checking invitations…": [
         "Verificando convites…"
       ],
@@ -3250,6 +3351,9 @@
       ],
       "Copy “${ version }” to clipboard": [
         "Copiar “${ version }“ para a área de transferência"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
       ],
       "Country code": [
         "Código do país"
@@ -3538,6 +3642,9 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Nenhum documento fornecido no URL. Retorne ao ${ DRIVE_APP_NAME } e selecione um documento."
       ],
+      "No folders here": [
+        "Nenhuma pasta aqui"
+      ],
       "No recent documents match your search.": [
         "Nenhum documento recente corresponde à sua pesquisa."
       ],
@@ -3550,6 +3657,9 @@
       "Not connected": [
         "Não conectado"
       ],
+      "Not supported": [
+        "Não suportado"
+      ],
       "Numbers": [
         "Números"
       ],
@@ -3561,6 +3671,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ops! Esta planilha não consegue salvar suas edições mais recentes, por isso pausamos a edição para evitar que você perca seu trabalho."
+      ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "Comentários e sugestões abertos são copiados em seu nome; cada um deles indica seu autor original, cuja identidade não pode ser verificada."
@@ -3673,6 +3786,10 @@
       "Select a folder to move to.": [
         "Selecione uma pasta para onde deseja mover."
       ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } arquivos",
+        "Selecione até ${ maxItems } arquivos"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Os servidores estão inacessíveis. Tente novamente em alguns minutos"
       ],
@@ -3767,8 +3884,14 @@
       "The document could not be loaded.": [
         "O documento não pode ser carregado."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A contagem de downloads inclui downloads reais e instâncias em que os arquivos são visualizados."
+      ],
       "The editor could not be loaded.": [
         "Não foi possível carregar o editor."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Os dados criptografados são levemente maiores devido à sobrecarga da criptografia e assinaturas, que garantem a segurança dos seus dados."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "As informações expostas vazaram de um serviço de terceiros. As informações da sua conta ${ BRAND_NAME } permanecem seguras e criptografadas. ${ learnMoreLink }"
@@ -3817,6 +3940,9 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "É possível que esse documento não exista ou que você não tenha permissão para visualizá-lo. Você pode tentar recarregar a página para ver se o problema persiste ou entre em contato com o proprietário para ter acesso."
+      ],
+      "This folder is empty": [
+        "Esta pasta está vazia"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Este é um nome ou apelido para sua organização que seus usuários verão. Você pode alterá-lo a qualquer momento."
@@ -3869,6 +3995,13 @@
       "Unknown app": [
         "Aplicativo desconhecido"
       ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } arquivo",
+        "Até ${ maxItems } arquivos"
+      ],
       "Update recent documents": [
         "Atualizar documentos recentes"
       ],
@@ -3877,6 +4010,12 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Faça upgrade para manter seus benefícios ${ planTitle }."
+      ],
+      "Uploaded": [
+        "Enviado"
+      ],
+      "Uploading ${ progress }%": [
+        "Enviando ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas:"
@@ -3979,6 +4118,9 @@
       ],
       "You can now return to the application to continue": [
         "Agora você pode retornar ao aplicativo para continuar"
+      ],
+      "You can't upload into this folder": [
+        "Você não pode enviar para esta pasta"
       ],
       "You cannot undo this action.": [
         "Você não pode desfazer está ação."
@@ -4155,6 +4297,9 @@
       "Beta Access": [
         "Acesso beta"
       ],
+      "Breadcrumb": [
+        "Trilha de navegação"
+      ],
       "Browser": [
         "Navegador"
       ],
@@ -4242,6 +4387,9 @@
       "File": [
         "Arquivo"
       ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
       "Folder name": [
         "Nome da pasta"
       ],
@@ -4266,6 +4414,9 @@
       "Integrated 2FA authenticator": [
         "Autenticador A2F integrado"
       ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
       "Let our AI help with this request": [
         "Deixe nossa IA ajudar com esta solicitação"
       ],
@@ -4287,11 +4438,17 @@
       "Mark as verified": [
         "Marcar como verificada"
       ],
+      "Modified": [
+        "Modificado"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Deve conter ao menos ${ MIN_PASSWORD_LENGTH } caracteres"
       ],
       "My files": [
         "Meus arquivos"
+      ],
+      "Name": [
+        "Nome"
       ],
       "Navigation": [
         "Navegação"
@@ -4304,6 +4461,9 @@
       ],
       "Not selected": [
         "Não selecionado"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
       ],
       "Operating system": [
         "Sistema operacional"
@@ -4349,6 +4509,9 @@
       ],
       "Shared with me": [
         "Compartilhado comigo"
+      ],
+      "Size": [
+        "Tamanho"
       ],
       "Skip feedback": [
         "Pular feedback"
@@ -6131,6 +6294,9 @@
       "Message": [
         "Mensagem"
       ],
+      "New folder": [
+        "Nova pasta"
+      ],
       "Organization name": [
         "Nome da organização"
       ],
@@ -6559,6 +6725,12 @@
       ],
       "New spreadsheet": [
         "Nova planilha"
+      ],
+      "Open in ${ appName }": [
+        "Abrir no ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir no ${ appName } (Beta)"
       ],
       "Tab Separated Values (.tsv)": [
         "Valores separados por tabulação (.tsv)"
@@ -7142,6 +7314,9 @@
       "Account temporarily locked": [
         "Conta temporariamente bloqueada"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicionar arquivos do ${ DRIVE_APP_NAME }"
+      ],
       "Add user": [
         "Adicionar usuário"
       ],
@@ -7394,6 +7569,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Salve para mais tarde em ${ DRIVE_APP_NAME }"
       ],
+      "Save to folder": [
+        "Salvar na pasta"
+      ],
       "Security center": [
         "Centro de segurança"
       ],
@@ -7448,14 +7626,23 @@
       "Something went wrong": [
         "Algo deu errado"
       ],
+      "Sort files/folders": [
+        "Ordenar arquivos/pastas"
+      ],
       "Stop sharing?": [
         "Parar de compartilhar?"
+      ],
+      "Stop uploading?": [
+        "Parar de enviar?"
       ],
       "Subscription canceled": [
         "Assinatura cancelada"
       ],
       "This document is password protected": [
         "Este documento está protegido por senha"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este arquivo tem uma assinatura faltando ou inválida"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ativar ${ DARK_WEB_MONITORING_NAME }"

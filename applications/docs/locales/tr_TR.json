@@ -40,6 +40,13 @@
       "Activate recovery": [
         "Kurtarma özelliğini aç"
       ],
+      "Add": [
+        "Ekle"
+      ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
+      ],
       "Add a payment method": [
         "Bir ödeme yöntemi ekleyin"
       ],
@@ -90,6 +97,12 @@
       ],
       "Chat with us": [
         "Bizimle canlı görüşün"
+      ],
+      "Clear": [
+        "Temizle"
+      ],
+      "Clear all": [
+        "Tümünü temizle"
       ],
       "Close": [
         "Kapat"
@@ -238,6 +251,9 @@
       "Forgot password?": [
         "Parolamı unuttum"
       ],
+      "Forward": [
+        "İlet"
+      ],
       "Generate password": [
         "Parola üret"
       ],
@@ -286,6 +302,9 @@
       "Hide more benefits": [
         "Diğer faydaları gizle"
       ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
+      ],
       "Import": [
         "İçe aktar"
       ],
@@ -297,6 +316,9 @@
       ],
       "Keep my subscription": [
         "Aboneliğimi sürdür"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
       ],
       "Later": [
         "Daha sonra"
@@ -334,11 +356,17 @@
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
       ],
+      "More options": [
+        "Diğer seçenekler"
+      ],
       "More options for accounts": [
         "Hesaplar için diğer seçenekler"
       ],
       "Move": [
         "Taşı"
+      ],
+      "Move here": [
+        "Buraya taşı"
       ],
       "Move to folder": [
         "Klasöre taşı"
@@ -357,6 +385,9 @@
       ],
       "Next month": [
         "Sonraki ay"
+      ],
+      "Next page": [
+        "Sonraki sayfa"
       ],
       "No, it wasn't me": [
         "Hayır, ben değildim"
@@ -400,6 +431,9 @@
       "Previous month": [
         "Önceki ay"
       ],
+      "Previous page": [
+        "Önceki sayfa"
+      ],
       "Print": [
         "Yazdır"
       ],
@@ -417,6 +451,9 @@
       ],
       "Remove": [
         "Kaldır"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
       ],
       "Remove access": [
         "Erişimi kaldır"
@@ -480,6 +517,9 @@
       ],
       "Save changes": [
         "Değişiklikleri kaydet"
+      ],
+      "Save here": [
+        "Buraya kaydet"
       ],
       "Save preferences": [
         "Ayarları kaydet"
@@ -571,8 +611,14 @@
       "Sort by": [
         "Şuna göre sırala"
       ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
       "Stop sharing": [
         "Paylaşımdan kaldır"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
       ],
       "Submit": [
         "Gönder"
@@ -633,6 +679,9 @@
       ],
       "Upgrade now": [
         "Şimdi yükselt"
+      ],
+      "Upload": [
+        "Yükle"
       ],
       "Upload and share files": [
         "Dosyaları yükleyin ve paylaşın"
@@ -1080,11 +1129,11 @@
       "Limited favorites": [
         "Sınırlı sayıda sık kullanılan"
       ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
+      ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
-      ],
-      "Unlimited daily chats": [
-        "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
         "Hızlı erişim için sınırsız sayıda sık kullanılan"
@@ -2188,6 +2237,16 @@
         "Windows için indirin"
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
+      ]
+    },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
@@ -2255,6 +2314,12 @@
       "${ failureItems.length } item failed to be moved": [
         "${ failureItems.length } öge taşınamadı",
         "${ failureItems.length } öge taşınamadı"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
       ],
       "A message is required when reporting copyright infringement or stolen data": [
         "Telif hakkı ihlali veya çalıntı verileri bildirirken bir ileti yazılmalıdır"
@@ -2334,6 +2399,12 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Bu dosya aygıtınızdan okunamadı. Dosya taşınmış veya silinmiş olabilir ya da tarayıcı dosyanın erişimini kaybetmiş olabilir. Dosyayı tekrar sürükleyip bırakın ya da Yükle düğmesini kullanarak yükleyin."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
       ],
@@ -2360,6 +2431,9 @@
       ],
       "External invitations are temporarily disabled.": [
         "Dış davetler geçici olarak yapılamıyor."
+      ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
       ],
       "Failed to change permissions settings": [
         "İzin ayarları değiştirilemedi"
@@ -2412,6 +2486,9 @@
       "Failed to load 'My files' folder": [
         "'Dosyalarım' klasörü yüklenemedi"
       ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
       "Failed to load recent documents": [
         "Son çalışılan belgeler yüklenemedi"
       ],
@@ -2420,6 +2497,9 @@
       ],
       "Failed to load the membership data": [
         "Üyelik verileri yüklenemedi"
+      ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
       ],
       "Failed to remove older revisions": [
         "Eski sürümler kaldırılamadı"
@@ -2441,6 +2521,12 @@
       ],
       "Failed to update public share node": [
         "Herkese açık paylaşım noktası güncellenemedi"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
       ],
       "Failed to verify invitation": [
         "Davet doğrulanamadı"
@@ -2511,6 +2597,9 @@
       ],
       "No file data was received. Please try again.": [
         "Herhangi bir dosya verisi alınmadı. Lütfen yeniden deneyin."
+      ],
+      "No file to upload": [
+        "Yüklenecek bir dosya yok"
       ],
       "Not a valid number": [
         "Numara geçerli değil"
@@ -2611,6 +2700,9 @@
       ],
       "Something went wrong": [
         "Bir sorun çıktı"
+      ],
+      "Something went wrong, please try again later": [
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin"
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
@@ -2735,6 +2827,9 @@
       "Unable to load VPN dashboard. Please check your connection and try again.": [
         "VPN panosu yüklenemedi. Lütfen bağlantınızı denetleyip yeniden deneyin."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Çakışma yöntemi bilinmiyor: ${ strategy }"
+      ],
       "Unknown error": [
         "Bilinmeyen sorun"
       ],
@@ -2743,6 +2838,9 @@
       ],
       "Update Too Large": [
         "Güncelleme çok büyük"
+      ],
+      "Upload failed": [
+        "Yüklenemedi"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Küçük harf, rakam ve tire kullanın."
@@ -2776,6 +2874,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
+      ],
+      "We were not able to load some items": [
+        "Bazı ögeler yüklenemedi"
       ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
@@ -3090,9 +3191,9 @@
         "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
         "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
       ],
-      "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } seçilmiş",
-        "${ selection.selectedIds.length } seçilmiş"
+      "${ selectedCount } selected": [
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain } size ait. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
@@ -3218,6 +3319,9 @@
       "Can't move a folder into itself": [
         "Klasör kendi içine taşınamaz"
       ],
+      "Can't move to another location": [
+        "Başka bir konuma taşınamıyor"
+      ],
       "Can't write into folder": [
         "Klasöre yazılamadı"
       ],
@@ -3226,6 +3330,9 @@
       ],
       "characters without spaces": [
         "boşluksuz karakter"
+      ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
       ],
       "Checking invitations…": [
         "Davetiyeler kontrol ediliyor…"
@@ -3256,6 +3363,9 @@
       ],
       "Copy “${ version }” to clipboard": [
         "“${ version }” sürümünü panoya kopyala"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
       ],
       "Country code": [
         "Ülke kodu"
@@ -3386,6 +3496,9 @@
       ],
       "Failing signatures will be re-signed by you": [
         "İmzalanmamış değişiklikler sizin tarafınızdan yeniden imzalanacak"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
       ],
       "Forgot password?": [
         "Parolamı unuttum"
@@ -3544,6 +3657,12 @@
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Adreste bir belge belirtilmemiş. ${ DRIVE_APP_NAME } uygulamasına dönün ve bir belge seçin."
       ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
+      ],
       "No recent documents match your search.": [
         "Aramanıza uygun bir son kullanılan belge yok."
       ],
@@ -3556,6 +3675,9 @@
       "Not connected": [
         "Bağlı değil"
       ],
+      "Not supported": [
+        "Desteklenmiyor"
+      ],
       "Numbers": [
         "Rakamlar"
       ],
@@ -3567,6 +3689,15 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ne yazık ki bu elektronik tablodaki son düzenlemeleriniz kaydedilemedi. Bu nedenle çalışmalarınızı kaybetmemeniz için düzenleme özelliği duraklatıldı."
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her birinde kimliği doğrulanamayan asıl yazarı gösterilir."
@@ -3679,6 +3810,10 @@
       "Select a folder to move to.": [
         "Taşınacak bir klasör seçin."
       ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Sunuculara erişilemiyor. Lütfen birkaç dakika sonra yeniden deneyin"
       ],
@@ -3779,8 +3914,14 @@
       "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
         "Belge geçici olarak erişilemez durumda olduğundan düzenlenemiyor. Lütfen birkaç dakika sonra tekrar deneyin."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+      ],
       "The editor could not be loaded.": [
         "Düzenleyici yüklenemedi."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
@@ -3829,6 +3970,12 @@
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Bu belge var olmayabilir veya onu görüntüleme izniniz olmayabilir. Sorun sürüyor mu anlamak için sayfayı yeniden yüklemeyi ya da erişim izni vermesi için sahibi ile görüşmeyi deneyebilirsiniz."
+      ],
+      "This folder is empty": [
+        "Bu klasör boş"
+      ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Kullanıcılarınıza görüntülenecek kuruluş adınız veya kısaltmanız. İstediğiniz zaman değiştirebilirsiniz."
@@ -3881,6 +4028,13 @@
       "Unknown app": [
         "Bilinmeyen uygulama"
       ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
+      ],
       "Update recent documents": [
         "Son kullanılan belgeleri güncelle"
       ],
@@ -3889,6 +4043,12 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "${ planTitle } avantajlarınızı korumak için tarifenizi yükseltin."
+      ],
+      "Uploaded": [
+        "Yüklendi"
+      ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
       ],
       "Uppercase and lowercase letters": [
         "Büyük ve küçük harfler"
@@ -3994,6 +4154,9 @@
       ],
       "You can now return to the application to continue": [
         "İlerlemek için uygulamaya dönebilirsiniz"
+      ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
       ],
       "You cannot undo this action.": [
         "Bu işlemi geri alamazsınız."
@@ -4173,6 +4336,9 @@
       "Beta Access": [
         "Beta erişimi"
       ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
       "Browser": [
         "Tarayıcı"
       ],
@@ -4260,6 +4426,9 @@
       "File": [
         "Dosya"
       ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
       "Folder name": [
         "Klasör adı"
       ],
@@ -4284,6 +4453,9 @@
       "Integrated 2FA authenticator": [
         "Bütünleşik iki adımlı kimlik doğrulayıcı"
       ],
+      "Item #${ position }": [
+        "Öge no ${ position }"
+      ],
       "Let our AI help with this request": [
         "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ],
@@ -4305,11 +4477,17 @@
       "Mark as verified": [
         "Doğrulanmış olarak işaretle"
       ],
+      "Modified": [
+        "Değiştirilme"
+      ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "En az ${ MIN_PASSWORD_LENGTH } karakterden oluşmalıdır"
       ],
       "My files": [
         "Dosyalarım"
+      ],
+      "Name": [
+        "Ad"
       ],
       "Navigation": [
         "Gezinme"
@@ -4322,6 +4500,9 @@
       ],
       "Not selected": [
         "Seçilmemiş"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
       ],
       "Operating system": [
         "İşletim sistemi"
@@ -4367,6 +4548,9 @@
       ],
       "Shared with me": [
         "Benimle paylaşılanlar"
+      ],
+      "Size": [
+        "Boyut"
       ],
       "Skip feedback": [
         "Geri bildirimi atla"
@@ -6149,6 +6333,9 @@
       "Message": [
         "İleti"
       ],
+      "New folder": [
+        "Yeni klasör"
+      ],
       "Organization name": [
         "Kuruluş adı"
       ],
@@ -6577,6 +6764,12 @@
       ],
       "New spreadsheet": [
         "Yeni elektronik tablo"
+      ],
+      "Open in ${ appName }": [
+        "${ appName } ile aç"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (Beta) ile aç"
       ],
       "Tab Separated Values (.tsv)": [
         "Sekme ile ayrılmış değerler (.tsv)"
@@ -7160,6 +7353,9 @@
       "Account temporarily locked": [
         "Hesap geçici olarak kilitlendi"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
       "Add user": [
         "Kullanıcı ekleyin"
       ],
@@ -7343,6 +7539,10 @@
       "Mobile": [
         "Mobil"
       ],
+      "Move ${ count } item": [
+        "${ count } öğeyi taşı",
+        "${ count } öğeyi taşı"
+      ],
       "My files": [
         "Dosyalarım"
       ],
@@ -7412,6 +7612,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "Daha sonra kullanmak için ${ DRIVE_APP_NAME } üzerine kaydet"
       ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
       "Security center": [
         "Güvenlik merkezi"
       ],
@@ -7466,14 +7669,26 @@
       "Something went wrong": [
         "Bir sorun çıktı"
       ],
+      "Sort files/folders": [
+        "Dosyaları/klasörleri sırala"
+      ],
       "Stop sharing?": [
         "Paylaşmayı durdur?"
+      ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
       ],
       "Subscription canceled": [
         "Abonelik iptal edildi"
       ],
       "This document is password protected": [
         "Bu belge parola ile korunuyor"
+      ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini açın"
