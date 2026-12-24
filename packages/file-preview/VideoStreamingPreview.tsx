@@ -22,14 +22,18 @@ type VideoStreamingPreviewProps = {
 };
 
 export function VideoSplash({ ready = false, thumbnail }: { ready?: boolean; thumbnail?: string }) {
+    const label = c('Info').t`Loading video…`;
     return (
         <output
             className={ready ? 'video-splash video-splash--ready' : 'video-splash'}
             aria-hidden={ready}
-            aria-label={c('Info').t`Loading video…`}
+            aria-label={label}
         >
             {thumbnail?.startsWith('blob:') && <img src={thumbnail} alt="" className="video-splash-thumbnail" />}
-            <DriveLogo variant="glyph-only" scale={2} hasTitle={false} />
+            <span className="video-splash-content" aria-hidden="true">
+                <DriveLogo variant="glyph-only" scale={2} hasTitle={false} />
+                <span className="video-splash-activity">{label}</span>
+            </span>
         </output>
     );
 }

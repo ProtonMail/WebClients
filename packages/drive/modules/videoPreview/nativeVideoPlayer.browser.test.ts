@@ -17,6 +17,8 @@ it('plays and seeks the original MP4 with Proton Stream controls and releases it
         assert(video);
         expect(mount.textContent).toContain('0:00 / 1:35');
         await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(video.HAVE_FUTURE_DATA);
+        // readyState can advance before the canplay handler attempts autoplay.
+        await expect.poll(() => onReady.mock.calls.length).toBe(1);
         if (video.paused) {
             await player.resume.click();
         }

@@ -129,7 +129,7 @@ export function createVideoControls(
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const updateVolumeWidth = () => {
         const expanded = !finePointer.matches || volumeGroup.matches(':hover, :focus-within');
-        const expandedWidth = surface.clientWidth < 480 ? '48px' : '74px';
+        const expandedWidth = surface.clientWidth < 480 ? '64px' : '90px';
         sound.element.style.width = expanded ? expandedWidth : '0px';
         sound.element.style.opacity = expanded ? '1' : '0';
     };
@@ -155,10 +155,12 @@ export function createVideoControls(
     seek.step = '0.1';
     volume.max = '1';
     volume.step = '0.05';
-    let dragging = false;
+    let dragPointer: number | undefined;
+    let queuedPosition: number | undefined;
+    let seekTimer: ReturnType<typeof setTimeout> | undefined;
     let pendingPosition: number | undefined;
     let knownDuration = 0;
-    const position = () => pendingPosition ?? video.currentTime;
+    const position = () => queuedPosition ?? pendingPosition ?? video.currentTime;
     const updateTime = () => {
         if (pendingPosition === undefined || !knownDuration) {
             const hint = actions.durationHint ?? 0;
@@ -167,10 +169,10 @@ export function createVideoControls(
         }
         seek.disabled = !knownDuration;
         seek.max = String(knownDuration);
-        if (!dragging) {
+        if (dragPointer === undefined) {
             seek.value = String(position());
         }
-        const currentTime = formatTime(dragging ? seek.valueAsNumber : position());
+        const currentTime = formatTime(dragPointer !== undefined ? seek.valueAsNumber : position());
         time.textContent = knownDuration ? `${currentTime} / ${formatTime(knownDuration)}` : currentTime;
         timeline.paint();
         timeline.paintBuffer(video.buffered);
@@ -209,11 +211,31 @@ export function createVideoControls(
         timeline.paint();
         seek.setAttribute('aria-valuetext', position);
     }
-    function setPosition() {
-        const target = seek.valueAsNumber;
-        dragging = false;
-        if (!seek.disabled && Number.isFinite(target) && Math.abs(position() - target) > 0.05) {
-            actions.seek(target);
+    // A single seek must clear old captions immediately. Only defer subsequent requests in a burst.
+    const burstWindow = 100;
+    let lastRequest = -Infinity;
+    function queueSeek(target: number) {
+        if (seek.disabled || !Number.isFinite(target)) {
+            return;
+        }
+        clearTimeout(seekTimer);
+        queuedPosition = undefined;
+        const now = performance.now();
+        const rapid = now - lastRequest < burstWindow;
+        lastRequest = now;
+        if (Math.abs(position() - target) > 0.05) {
+            if (rapid) {
+                queuedPosition = target;
+                seekTimer = setTimeout(() => {
+                    queuedPosition = undefined;
+                    if (!seek.disabled) {
+                        actions.seek(target);
+                    }
+                    updateTime();
+                }, burstWindow);
+            } else {
+                actions.seek(target);
+            }
         }
         updateTime();
     }
@@ -237,24 +259,60 @@ export function createVideoControls(
             } else if (!seek.disabled && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
                 event.preventDefault();
                 const next = position() + (event.key === 'ArrowRight' ? 5 : -5);
-                actions.seek(Math.max(0, Math.min(knownDuration, next)));
+                queueSeek(Math.max(0, Math.min(knownDuration, next)));
             }
         },
         { signal }
     );
     video.addEventListener('click', actions.toggle, { signal });
-    seek.addEventListener('pointerdown', () => (dragging = true), { signal });
     seek.addEventListener(
-        'pointercancel',
-        () => {
-            dragging = false;
-            updateTime();
+        'pointerdown',
+        (event) => {
+            if (!event.isPrimary || event.button !== 0) {
+                return;
+            }
+            clearTimeout(seekTimer);
+            queuedPosition = undefined;
+            dragPointer = event.pointerId;
         },
         { signal }
     );
+    const cancelDrag = () => {
+        if (dragPointer !== undefined) {
+            dragPointer = undefined;
+            updateTime();
+        }
+    };
+    const cancelPointer = (event: PointerEvent) => {
+        if (dragPointer === event.pointerId) {
+            cancelDrag();
+        }
+    };
+    seek.addEventListener('pointercancel', cancelPointer, { signal });
+    seek.addEventListener('lostpointercapture', cancelPointer, { signal });
+    seek.addEventListener('contextmenu', cancelDrag, { signal });
+    window.addEventListener('blur', cancelDrag, { signal });
     seek.addEventListener('input', updateTimeWhileSeeking, { signal });
-    seek.addEventListener('change', setPosition, { signal });
-    seek.addEventListener('pointerup', setPosition, { signal });
+    seek.addEventListener(
+        'change',
+        () => {
+            // Native ranges can dispatch change before pointerup. Keyboard changes have no pointer events.
+            if (dragPointer === undefined) {
+                queueSeek(seek.valueAsNumber);
+            }
+        },
+        { signal }
+    );
+    document.addEventListener(
+        'pointerup',
+        (event) => {
+            if (dragPointer === event.pointerId) {
+                dragPointer = undefined;
+                queueSeek(seek.valueAsNumber);
+            }
+        },
+        { signal }
+    );
     mute.addEventListener(
         'click',
         () => {
@@ -331,7 +389,7 @@ export function createVideoControls(
             video.paused ||
             video.ended ||
             tracks.isOpen() ||
-            dragging ||
+            dragPointer !== undefined ||
             (keyboard && playback.contains(document.activeElement)) ||
             !loading.element.hidden
         ) {
@@ -458,6 +516,7 @@ export function createVideoControls(
             observer.disconnect();
             captions.destroy();
             clearTimeout(idle);
+            clearTimeout(seekTimer);
             loading.show(false);
             surface.remove();
         },

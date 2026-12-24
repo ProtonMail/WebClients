@@ -8,7 +8,12 @@ export function createStreamSlider(label: string, formatTime?: (value: number) =
     input.type = 'range';
     input.min = '0';
     input.setAttribute('aria-label', label);
-    Object.assign(element.style, { position: 'relative', height: '26px', minWidth: '0', direction: 'ltr' });
+    Object.assign(element.style, {
+        position: 'relative',
+        height: formatTime ? '26px' : '36px',
+        minWidth: '0',
+        direction: 'ltr',
+    });
     Object.assign(input.style, {
         position: 'absolute',
         inset: '0',
@@ -22,8 +27,10 @@ export function createStreamSlider(label: string, formatTime?: (value: number) =
         position: 'absolute',
         top: '50%',
         transform: 'translateY(-50%)',
-        left: '0',
-        right: '0',
+        // The native range thumb travels inside the input. Leave room to grab either
+        // side of the painted volume thumb, including at zero and full volume.
+        left: formatTime ? '0' : '8px',
+        right: formatTime ? '0' : '8px',
         background: '#ffffff47',
         height: formatTime ? '4px' : '3px',
         borderRadius: '6px',
