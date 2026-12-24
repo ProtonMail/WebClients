@@ -1194,11 +1194,11 @@
       "Limited favorites": [
         "收藏数量有限"
       ],
+      "More daily chats": [
+        "每日更多聊天次数"
+      ],
       "Strict no-logs policy": [
         "严格的无日志政策"
-      ],
-      "Unlimited daily chats": [
-        "无限聊天次数"
       ],
       "Unlimited favorites for quick access": [
         "无限收藏，快速访问"
@@ -1228,6 +1228,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "高速聊天和高级 AI 功能"
+      ],
+      "Privacy-first AI assistant": [
+        "以隐私为先的 AI 助手"
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要会话。"
@@ -2819,6 +2822,9 @@
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
       ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
+      ],
       "(${ memberCount } member)": [
         "（${ memberCount } 位成员）"
       ],
@@ -2986,6 +2992,9 @@
       ],
       "Google Pay mark": [
         "Google Pay 标记"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 别名和暗网警报"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "若您创建账户存在困难，请提交注册申请，我们将在一个工作日内回复。"
@@ -3514,6 +3523,9 @@
       "Optional": [
         "非必填"
       ],
+      "Optional add-ons": [
+        "可选附加组件"
+      ],
       "Payer": [
         "付款人"
       ],
@@ -3540,6 +3552,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "可滚动内容"
       ],
       "Show QRCode": [
         "显示二维码"
@@ -3876,6 +3891,9 @@
     "meet_2025: Info": {
       "${ seats } seat included": [
         "包含 ${ seats } 个席位"
+      ],
+      "End-to-end encrypted video calls": [
+        "端到端加密的视频通话"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "试用期间，最多可拥有 ${ TRIAL_MAX_MEET_SEATS } 个 ${ MEET_SHORT_APP_NAME } 席位"
@@ -4797,6 +4815,9 @@
       "Bank transfer": [
         "银行转款"
       ],
+      "Bitcoin": [
+        "Bitcoin"
+      ],
       "Credit/debit card": [
         "信用卡/借记卡"
       ],
@@ -4805,6 +4826,9 @@
       ],
       "New credit/debit card": [
         "添加信用卡/借记卡"
+      ],
+      "PayPal": [
+        "PayPal"
       ]
     },
     "Payment.Sepa.Action": {
@@ -4848,6 +4872,9 @@
       ],
       "Edit billing address": [
         "编辑账单地址"
+      ],
+      "Expiry": [
+        "过期时间"
       ],
       "Got it": [
         "了解"
