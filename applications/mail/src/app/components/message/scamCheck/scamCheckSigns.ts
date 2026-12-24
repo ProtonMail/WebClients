@@ -10,6 +10,7 @@ import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 import type { IconSize } from '@proton/icons/types';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
+import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
 import { ScamCheckFailure, ScamCheckVerdict } from './scamCheckTypes';
 
@@ -29,6 +30,11 @@ export interface ScamCheckSign {
 }
 
 export interface ScamCheckFailureSign extends ScamCheckSign {
+    text: string;
+}
+
+export interface ScamCheckVerdictArticle {
+    url: string;
     text: string;
 }
 
@@ -80,6 +86,32 @@ export const getVerdictSign = (verdict: ScamCheckVerdict): ScamCheckSign => {
         },
     };
     return signs[verdict];
+};
+
+export const getVerdictArticle = (verdict: ScamCheckVerdict): ScamCheckVerdictArticle => {
+    const articles: Record<ScamCheckVerdict, ScamCheckVerdictArticle> = {
+        [ScamCheckVerdict.LIKELY_PHISHING_OR_MALICIOUS]: {
+            url: getBlogURL('/what-is-phishing'),
+            text: c('Lumo safety check').t`How to spot a phishing email`,
+        },
+        [ScamCheckVerdict.LIKELY_SCAM]: {
+            url: getBlogURL('/can-phishing-attacks-fool-you'),
+            text: c('Lumo safety check').t`How to protect yourself from phishing scams`,
+        },
+        [ScamCheckVerdict.BE_CAREFUL]: {
+            url: getBlogURL('/email-verification'),
+            text: c('Lumo safety check').t`How to check whether an email address is legit`,
+        },
+        [ScamCheckVerdict.NOT_SURE]: {
+            url: getBlogURL('/what-is-phishing'),
+            text: c('Lumo safety check').t`How to check for phishing in three steps`,
+        },
+        [ScamCheckVerdict.NO_CLEAR_SIGNS]: {
+            url: getBlogURL('/phishing-attacks'),
+            text: c('Lumo safety check').t`Phishing signs to look out for`,
+        },
+    };
+    return articles[verdict];
 };
 
 export const getFailureSign = (failure: ScamCheckFailure): ScamCheckFailureSign => {
