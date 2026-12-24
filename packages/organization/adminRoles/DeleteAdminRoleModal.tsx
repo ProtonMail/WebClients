@@ -19,8 +19,6 @@ import type { ModalStateProps } from '@proton/components/components/modalTwo/use
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
-import { IcUsers } from '@proton/icons/icons/IcUsers';
-import { getInitials } from '@proton/shared/lib/helpers/string';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
 import {
     type OrganizationRoleDetail,
@@ -28,6 +26,7 @@ import {
     type RoleHolder,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
 
+import { GroupIcon, Person } from './RoleHolderRows';
 import { getAllRoleHolders, getGroupCount, getUserCount } from './helpers';
 
 interface GroupHolder {
@@ -36,44 +35,6 @@ interface GroupHolder {
 }
 
 const getAddressID = (member: GroupMember) => member.AddressID ?? member.AddressId;
-
-// Square icons as in the prototype: initials on grey for people, the users icon on the primary tint for groups
-const iconStyle = { width: '2rem', height: '2rem' };
-
-const Person = ({ name, email }: { name: string | null | undefined; email: string | null }) => {
-    const label = name || email || '';
-    return (
-        <li className="flex flex-nowrap items-center gap-3">
-            <span
-                className="flex items-center justify-center shrink-0 rounded text-sm"
-                style={{ ...iconStyle, background: 'var(--background-strong)' }}
-                aria-hidden="true"
-            >
-                {getInitials(label)}
-            </span>
-            <div className="flex-1 min-w-0">
-                <div className="text-ellipsis" title={label}>
-                    {label}
-                </div>
-                {name && email && (
-                    <div className="text-sm color-weak text-ellipsis" title={email}>
-                        {email}
-                    </div>
-                )}
-            </div>
-        </li>
-    );
-};
-
-const GroupIcon = () => (
-    <span
-        className="flex items-center justify-center shrink-0 rounded"
-        style={{ ...iconStyle, background: 'var(--primary-minor-2)', color: 'var(--primary)' }}
-        aria-hidden="true"
-    >
-        <IcUsers />
-    </span>
-);
 
 /** A group holding the role, which opens on its members. */
 const GroupItem = ({

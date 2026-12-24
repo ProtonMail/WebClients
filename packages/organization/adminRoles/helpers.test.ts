@@ -1,7 +1,7 @@
 import { getOrganizationRoleHolders } from '@proton/shared/lib/api/organizationRoles';
 import { ROLE_SOURCE, type RoleHolder } from '@proton/shared/lib/interfaces/OrganizationRole';
 
-import { ROLE_HOLDERS_PAGE_SIZE, getAllRoleHolders } from './helpers';
+import { ROLE_HOLDERS_PAGE_SIZE, getAllRoleHolders, getNameList } from './helpers';
 
 const holder = (id: string) =>
     ({
@@ -38,5 +38,21 @@ describe('getAllRoleHolders', () => {
 
         expect(await getAllRoleHolders(api, 'role-id')).toEqual([]);
         expect(api).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('getNameList', () => {
+    it('lists up to three names', () => {
+        expect(getNameList(['IT team'])).toBe('IT team');
+        expect(getNameList(['IT team', 'Pass team', 'Sales'])).toBe('IT team, Pass team, Sales');
+    });
+
+    it('counts the names after the third', () => {
+        expect(getNameList(['IT team', 'Pass team', 'Sales', 'Support'])).toBe('IT team, Pass team, Sales and 1 more');
+        expect(getNameList(['A', 'B', 'C', 'D', 'E'])).toBe('A, B, C and 2 more');
+    });
+
+    it('shortens long names', () => {
+        expect(getNameList(['Engineering and product design team Europe'])).toBe('Engineering and product desig…');
     });
 });
