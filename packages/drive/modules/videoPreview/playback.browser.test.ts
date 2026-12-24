@@ -46,8 +46,9 @@ async function checkPlayback(name: string) {
             throw new Error('Player did not mount a video');
         }
         expect(video.controls).toBe(false);
+        // Opening settings before the source attaches can race WebKit's initial layout.
+        await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(video.HAVE_FUTURE_DATA);
         await new VideoPlayer(createVitestBrowserPageDriver()).verifyAudioTrackCount(2);
-        await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(2);
         await video.play();
         await expect.poll(() => video.currentTime).toBeGreaterThan(0);
         video.pause();

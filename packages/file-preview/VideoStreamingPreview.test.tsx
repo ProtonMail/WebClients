@@ -8,6 +8,7 @@ it('keeps the splash until the mounted player is ready and resets it for another
     const mountPlayer = vi.fn((_mount: HTMLElement, _onReady: () => void) => dispose);
     const preview = render(<VideoStreamingPreview isLoading={false} videoStreaming={{ mountPlayer }} />);
     expect(preview.getByRole('status').getAttribute('aria-label')).toBe('Loading video…');
+    expect(preview.getByText('Loading video…')).toBeInTheDocument();
     act(() => mountPlayer.mock.calls[0][1]());
     expect(preview.queryByRole('status')).toBeNull();
     preview.rerender(<VideoStreamingPreview isLoading={false} videoStreaming={{ mountPlayer }} />);

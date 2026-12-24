@@ -59,6 +59,39 @@ it('unmutes with the volume slider and restores the level after muting', async (
     expect(media.video.muted).toBe(false);
 });
 
+it('keeps the entire painted volume thumb inside the pointer target at both limits', async () => {
+    // Start outside the volume group even if a previous test left the pointer on its button.
+    await player.button('Play').hover();
+    await player.button('Unmute').hover();
+    await driver.expect.visible(player.volume);
+    for (const key of ['Home', 'End']) {
+        await driver.actions.press(player.volume, key);
+        await driver.expect.value(player.volume, key === 'Home' ? '0' : '1');
+        const volume = document.activeElement;
+        if (!(volume instanceof HTMLInputElement)) {
+            throw new Error('Volume slider did not receive focus');
+        }
+        const rail = volume.previousElementSibling;
+        const thumb = rail?.firstElementChild?.firstElementChild;
+        if (!thumb || !rail) {
+            throw new Error('Missing volume track');
+        }
+        await expect
+            .poll(() => {
+                const rect = thumb.getBoundingClientRect();
+                const track = rail.getBoundingClientRect();
+                const y = rect.top + rect.height / 2;
+                return (
+                    track.width >= 48 &&
+                    Math.abs(rect.left + rect.width / 2 - (key === 'Home' ? track.left : track.right)) < 1 &&
+                    document.elementFromPoint(rect.left - 1, y) === volume &&
+                    document.elementFromPoint(rect.right + 1, y) === volume
+                );
+            })
+            .toBe(true);
+    }
+});
+
 it('changes speed and keeps it across a seek outside the buffer', async () => {
     await player.changeSpeed(2);
     expect(media.video.playbackRate).toBe(2);
@@ -104,6 +137,23 @@ it('switches audio while paused and playing, then honors pause during a delayed 
     expect(media.video.paused).toBe(true);
 });
 
+it('resumes at the last requested position after rapid seeks while a read is pending', async () => {
+    await player.resume.click();
+    await player.waitForPlaying();
+    media.delayReads();
+    try {
+        await player.seekTo(65);
+        await driver.expect.visible(player.loading);
+        for (const target of [5, 62, 11, 66, 14]) {
+            await player.seekTo(target);
+        }
+    } finally {
+        media.releaseReads();
+    }
+    await waitForPosition(14);
+    await player.waitForPlaying();
+});
+
 it('previews a timestamp on hover without seeking, then seeks with the timeline', async () => {
     await player.verifyTimelineHint('0:36');
     expect(media.video.currentTime).toBe(0);
@@ -113,6 +163,8 @@ it('previews a timestamp on hover without seeking, then seeks with the timeline'
 });
 
 it('keeps mute and audio choices available when the small layout hides the volume slider', async () => {
+    // Start outside the volume group even if a previous test left the pointer on its button.
+    await player.button('Play').hover();
     await player.button('Unmute').hover();
     await driver.expect.visible(player.volume);
     media.resize(350);
