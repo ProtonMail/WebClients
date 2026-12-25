@@ -53,7 +53,7 @@
         "添加其他账户"
       ],
       "Add payment method": [
-        "添加付款方式"
+        "添加支付方式"
       ],
       "Add people or groups to share": [
         "添加人员或群组进行共享"
@@ -887,7 +887,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -2180,7 +2180,7 @@
         "${ count } 个文件夹"
       ],
       "${ itemCount } item": [
-        "${ itemCount } 个项目"
+        "${ itemCount } 项"
       ]
     },
     "drive:action": {
@@ -3018,10 +3018,10 @@
         "**Kill switch**：当 VPN 意外断开时，立即阻断互联网连接，防止数据泄漏。"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
@@ -3822,7 +3822,7 @@
         "将您的访问权限更改为查看者后，您将无法再共享“${ fileName }”。所有者或具有共享权限的编辑者可以恢复您的编辑权限，您无法自行撤消此更改！"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -5807,7 +5807,7 @@
         "试用期结束后于 ${ formattedDate } 应付金额"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "续费价格会根据${ termsAndConditionsLink }进行调整。"
@@ -6008,7 +6008,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -6020,7 +6020,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取积分。"
+        "邀请朋友，获取抵扣金。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -6038,10 +6038,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取积分"
+        "开始赚取抵扣金"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 积分！"
+        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -6961,7 +6961,7 @@
         "同步出错"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
       ],
       "Get more from your VPN": [
         "从您的 VPN 获取更多信息"

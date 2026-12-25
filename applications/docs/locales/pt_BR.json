@@ -763,11 +763,11 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "Licenças ${ LUMO_APP_NAME }"
+        "Licenças do ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
         "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
@@ -789,16 +789,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença ${ LUMO_APP_NAME }",
-        "${ seats } licenças ${ LUMO_APP_NAME }"
+        "${ seats } licença do ${ LUMO_APP_NAME }",
+        "${ seats } licenças do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -872,10 +872,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -941,7 +941,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema com ${ LUMO_SHORT_APP_NAME }"
+        "Problema no ${ LUMO_SHORT_APP_NAME }"
       ],
       "Admin Console problem": [
         "Problema no console de administrador"
@@ -2922,6 +2922,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios da ${ BRAND_NAME } estão indisponíveis agora. Tente novamente mais tarde, ou conecte seu próprio domínio."
       ]
     },
     "Error message": {
@@ -3166,7 +3169,7 @@
         "${ DOCS_SHORT_APP_NAME } em"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "A oferta vitalícia do ${ PASS_SHORT_APP_NAME } não tem preço de renovação, é um pagamento único para acesso vitalício ao ${ PASS_SHORT_APP_NAME }."
@@ -4924,7 +4927,7 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -7235,7 +7238,7 @@
         "Preferência salva"
       ],
       "Problem reported": [
-        "Problema relatado"
+        "Problema reportado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
@@ -7300,7 +7303,7 @@
         "Assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Account recovery": [
         "Recuperação de conta"
@@ -7709,6 +7712,10 @@
       ],
       "Your subdomain is ready": [
         "Seu subdomínio está pronto"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } item",
+        "Mover ${ count } itens"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7841,6 +7848,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Você poderá atribuir funções assim que o usuário aceitar o convite."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Você não pode alterar a função de administrador da organização enquanto estiver iniciado a sessão com outro usuário. Inicie a sessão com sua própria conta para altera-lá."
       ]
     },
     "Validation": {
@@ -7956,7 +7966,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problema com Wallet"
+        "Problemas no Wallet"
       ]
     },
     "Warning": {

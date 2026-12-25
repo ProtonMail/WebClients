@@ -734,6 +734,9 @@
       ],
       "Yes, it was me": [
         "Sí, fui yo."
+      ],
+      "Save here": [
+        "Guardar aquí"
       ]
     },
     "Addon": {
@@ -2915,6 +2918,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "Failed to open folder": [
+        "Error al abrir carpeta"
       ]
     },
     "Error message": {
@@ -4263,6 +4269,15 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Podrás seguir viendo los datos de tu propia cuenta, pero todas las cuentas de usuario serán eliminadas de tu organización."
+      ],
+      "Could not check folder permissions": [
+        "No pudo verificar los permisos de la carpeta"
+      ],
+      "No folders here": [
+        "No hay carpetas aquí."
+      ],
+      "This folder is view only": [
+        "Esta carpeta es solo de visualización"
       ]
     },
     "Label": {
@@ -6334,6 +6349,9 @@
       ],
       "yourdomain.com": [
         "tudominio.com"
+      ],
+      "New folder": [
+        "Nueva carpeta"
       ]
     },
     "Plan description": {
@@ -7721,6 +7739,9 @@
       ],
       "Your subdomain is ready": [
         "Tu subdominio está listo"
+      ],
+      "Save to folder": [
+        "Guardar en carpeta"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7995,6 +8016,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Tu prueba terminará el ${ textDate }. No se te cobrará si cancelas antes del ${ textDate }. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
       ]
     }
   }

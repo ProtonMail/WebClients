@@ -2115,7 +2115,7 @@
         "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Bli aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjälp ditt team att säkert lagra lösenord till känslig företags- och klientinformation."
@@ -2148,7 +2148,7 @@
         "Använd den här guiden för att din organisation snabbt ska kunna dra nytta av ${ BRAND_NAME }:s branschledande kryptering och ekosystem för integritet."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
+        "Vi tycker att det är tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta. Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
       ],
       "Your account and data recovery methods are set and 2FA is enabled.": [
         "Ditt konto- och dataåterställningsmetoder är inställda och 2FA är aktiverat."
@@ -2979,7 +2979,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -4072,7 +4072,7 @@
         "Vi återkommer snart till dig."
       ],
       "We'll remind you to verify your password again later": [
-        "Vi kommer påminna dig om att verifiera ditt lösenord igen senare"
+        "Vi kommer att påminna dig om att verifiera ditt lösenord igen senare"
       ],
       "We'll send a new verification code to ${ strong }": [
         "Vi skickar en ny verifieringskod till ${ strong }"
@@ -4298,7 +4298,7 @@
         "Åtkomst"
       ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
-        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och utvecklingsarbetsflöden."
+        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och arbetsflöden inom utveckling."
       ],
       "Active": [
         "Aktiv"
@@ -4367,7 +4367,7 @@
         "Fortsätt avbryta"
       ],
       "Copy comments and suggestions": [
-        "Kopiera kommentarer och förslagen"
+        "Kopiera kommentarerna och förslagen"
       ],
       "Could you please let us know which provider?": [
         "Kan du berätta vilken leverantör?"
@@ -4463,7 +4463,7 @@
         "Huvud"
       ],
       "Main reason for cancelling": [
-        "Huvudsaklig anledning till att avbryta"
+        "Huvudsaklig anledning för att avbryta"
       ],
       "Mark as verified": [
         "Markera som verifierad"
@@ -4862,13 +4862,13 @@
         "Bokningssidor"
       ],
       "Browser, mobile, and desktop apps": [
-        "Appar för webbläsare, mobil och stationär dator"
+        "Appar för webbläsare, mobil och skrivbord"
       ],
       "Built-in chat": [
         "Inbyggd chatt"
       ],
       "End-to-end encrypted screen sharing and ephemeral in-call chat": [
-        "End-to-end-krypterad skärmdelning och kortvarig chatt i samtal"
+        "End-to-end-krypterad skärmdelning och tillfällig chatt under samtalet"
       ],
       "Hosts can record meetings locally on their computers": [
         "Värdar kan spela in möten lokalt på sina datorer"
@@ -4900,12 +4900,12 @@
     },
     "meet_2025: Info": {
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-användarplatser under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-platser under provperioden."
       ]
     },
     "Message": {
       "Your free trial has ended. ${ nonAutoRenewalAction }": [
-        "Din gratis provperiod har slutat. ${ nonAutoRenewalAction }"
+        "Din gratis provperiod har tagit slut. ${ nonAutoRenewalAction }"
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Din gratis provperiod har avslutats. Åtkomst till ditt konto kommer snart att inaktiveras. ${ action }"
@@ -6090,7 +6090,7 @@
         "När din fullständiga prenumeration startar …"
       ],
       "to keep using all of the features after your trial ends.": [
-        "för att kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
@@ -6270,15 +6270,15 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
         "Det speciellt rabatterade priset är giltigt för de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
@@ -7123,7 +7123,7 @@
         "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterat support."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email, 20 valv samt prioriterad support."
+        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal\n hide-my-email-alias, 20 valv samt prioriterad support."
       ]
     },
     "Subscription attribute": {
@@ -7781,7 +7781,7 @@
         "Delat med end-to-end-kryptering"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+        "En del av dina data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "This link has expired. Please extend expiration date": [
         "Denna länk har löpt ut. Förläng utgångsdatumet."
@@ -7864,7 +7864,7 @@
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett abonnemangspaket som stöder administratörsroller."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
