@@ -1445,7 +1445,7 @@
         "Återuppta import"
       ],
       "Resume in settings": [
-        "Återuppta i inställningar"
+        "Återuppta i Inställningar"
       ],
       "review your active sessions": [
         "granska dina aktiva sessioner"
@@ -3332,7 +3332,7 @@
         "För en sömlös övergång till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Bli aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjälp ditt team att säkert lagra lösenord till känslig företags- och klientinformation."
@@ -3419,7 +3419,7 @@
         "Lås upp 15 GB lagringsutrymme för endast ${ config.offerPrice }."
       ],
       "We will pause imports at 80% storage to reserve space for new messages.": [
-        "Vi kommer pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
+        "Vi kommer att pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Vi har börjat importera din e-post från Gmail. Vi meddelar dig när det är klart."
@@ -3431,13 +3431,13 @@
         "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
+        "Vi tycker att det är tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta. Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera ${ newUserStorageText } av dina senaste Gmail-meddelanden"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
-        "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
+        "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi importerar endast dina senaste Gmail-meddelanden."
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
@@ -4407,7 +4407,7 @@
         "Inte tillräckligt lagringsutrymme i ditt ${ DRIVE_APP_NAME }"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
-        "Kontrollera om ditt ABN är registrerat för moms vid gränsöverskridande handel"
+        "Kontrollera om ditt ABN är registrerat för gränsöverskridande moms."
       ],
       "Please complete the billing details": [
         "Vänligen fyll i faktureringsuppgifterna"
@@ -5181,7 +5181,7 @@
         "Något gick fel vid autentisering med din säkerhetsnyckel. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
@@ -6974,7 +6974,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration…"
+        "Registrerar din prenumeration …"
       ],
       "Report has been sent": [
         "Rapport har skickats"
@@ -7627,7 +7627,7 @@
         "Du har inte behörighet att kopiera filer till denna mapp."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "You have ${ expiresInDays } day left to claim your 3 GB welcome bonus and ": [
         "Du har ${ expiresInDays } dag kvar att göra anspråk på din 3 GB välkomstbonus och ",
@@ -7948,7 +7948,7 @@
         "För att hjälpa dig att komma ihåg ditt lösenord kommer vi att be dig ange det regelbundet. Vi ber dig att ange det mindre med tiden."
       ],
       "We'll remind you to verify your password again later": [
-        "Vi kommer påminna dig om att verifiera ditt lösenord igen senare"
+        "Vi kommer att påminna dig om att verifiera ditt lösenord igen senare"
       ],
       "All your files will be imported": [
         "Alla dina filer kommer att importeras"
@@ -7957,7 +7957,7 @@
         "${ MEET_APP_NAME } är en end-to-end-krypterad lösning för videokonferenser. Lägg till den i ditt paket för att hålla säkra möten."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om dark web** om dina uppgifter någonsin läcker."
+        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om mörka webben** om dina uppgifter någonsin läcker."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when your set up two-factor authentication. ${ learnMoreLink }": [
         "Om du har förlorat åtkomsten till din autentiseringsapp kan du använda 1 av de 16 återställningskoderna för säkerhetskopiering som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
@@ -7982,7 +7982,7 @@
         "Ditt konto är för närvarande konfigurerat för att tillämpa systemet för omvänd skattskyldighet. Detta stöds inte för det valda paketet. För att fortsätta, ta antingen bort momsregistreringsnumret från faktureringsadressen eller välj ett annat paket."
       ],
       "${ MEET_APP_NAME } seats": [
-        "Användarplatserför ${ MEET_APP_NAME }"
+        "Användarplatser för ${ MEET_APP_NAME }"
       ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
         "Om du tar bort dig själv förlorar du åtkomst till “${ fileName }“ och kommer inte kunna öppna det igen om inte ägaren delar det med dig."
@@ -8198,7 +8198,7 @@
         "${ importedSize } importerades"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+        "Rabatter beräknas på det ordinarie månadspriset. Din prenumeration förnyas till ordinarie årspriset när faktureringsperioden löper ut."
       ],
       "Drag your files and folders here or use the \"New\" button to upload": [
         "Dra och släpp dina filer och mappar här eller klicka på den \"Nya\" knappen för att ladda upp"
@@ -8255,7 +8255,7 @@
         "${ IDEAL_WERO_BRAND_NAME } märke"
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
-        "Din kostnadsfria provperiod har avslutats. Teckna en prenumeration nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
+        "Din kostnadsfria provperiod har avslutats. Prenumerera nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
       ],
       "Your import is blocked. Upgrade now to bring the rest of your files over.": [
         "Din import är blockerad. Uppgradera nu för att föra över resten av dina filer."
@@ -8604,7 +8604,7 @@
         "Åtkomst"
       ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
-        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och utvecklingsarbetsflöden."
+        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och arbetsflöden inom utveckling."
       ],
       "Account holder": [
         "Kontoinnehavare"
@@ -9340,7 +9340,7 @@
         "Väldigt missnöjd"
       ],
       "Main reason for cancelling": [
-        "Huvudsaklig anledning till att avbryta"
+        "Huvudsaklig anledning för att avbryta"
       ],
       "Indexing": [
         "Indexerar"
@@ -9449,6 +9449,24 @@
       ],
       "My files": [
         "Mina filer"
+      ],
+      "Audio": [
+        "Ljud"
+      ],
+      "Duration": [
+        "Varaktighet"
+      ],
+      "Format": [
+        "Format"
+      ],
+      "Resolution": [
+        "Upplösning"
+      ],
+      "Unavailable": [
+        "Otillgänglig"
+      ],
+      "Video": [
+        "Video"
       ]
     },
     "Label for contact group color": {
@@ -9751,13 +9769,13 @@
         "Bokningssidor"
       ],
       "Browser, mobile, and desktop apps": [
-        "Appar för webbläsare, mobil och stationär dator"
+        "Appar för webbläsare, mobil och skrivbord"
       ],
       "Built-in chat": [
         "Inbyggd chatt"
       ],
       "End-to-end encrypted screen sharing and ephemeral in-call chat": [
-        "End-to-end-krypterad skärmdelning och kortvarig chatt i samtal"
+        "End-to-end-krypterad skärmdelning och tillfällig chatt under samtalet"
       ],
       "Meeting recording": [
         "Mötesinspelning"
@@ -9789,7 +9807,7 @@
     },
     "Message": {
       "Your free trial has ended. ${ nonAutoRenewalAction }": [
-        "Din gratis provperiod har slutat. ${ nonAutoRenewalAction }"
+        "Din gratis provperiod har tagit slut. ${ nonAutoRenewalAction }"
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Din gratis provperiod har avslutats. Åtkomst till ditt konto kommer snart att inaktiveras. ${ action }"
@@ -11273,7 +11291,7 @@
         "Extern e-postinbjudan skickades igen"
       ],
       "Failed to accept share invitation": [
-        "Misslyckades att acceptera delningsinbjudan"
+        "Misslyckades med att acceptera delningsinbjudan"
       ],
       "Failed to convert external invitation": [
         "Misslyckades att konvertera extern inbjudan"
@@ -11867,7 +11885,7 @@
         "**Avbryt när som helst innan dess.** Du kommer att kunna använda ${ planTitle } tills provperioden är slut, gratis."
       ],
       "to keep using all of the features after your trial ends.": [
-        "för att kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
@@ -12152,15 +12170,15 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
         "Det speciellt rabatterade priset är giltigt för de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
@@ -12178,7 +12196,7 @@
         "Därefter förnyas det automatiskt i ${ renewalLength } månader för ${ renewPriceStr }. Du kan avbryta när som helst."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Denna åtgärd utökar den befintliga prenumerationen. Du kommer endast att debiteras för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
+        "Denna åtgärd utökar den befintliga prenumerationen. Du debiteras endast för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
       ],
       "This offer is not available with your current plan.": [
         "Detta erbjudande är inte tillgängligt med ditt nuvarande paket."
@@ -13550,7 +13568,7 @@
         "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterat support."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email, 20 valv samt prioriterad support."
+        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal\n hide-my-email-alias, 20 valv samt prioriterad support."
       ]
     },
     "Subscription attribute": {
@@ -15694,7 +15712,7 @@
         "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+        "En del av dina data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
         "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
@@ -16174,7 +16192,7 @@
         "${ seats } användarplatser inkluderade"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-användarplatser under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-platser under provperioden."
       ]
     },
     "Title header for keys table": {
@@ -16205,7 +16223,7 @@
         "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett abonnemangspaket som stöder administratörsroller."
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
@@ -16612,7 +16630,7 @@
     },
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
-        "Att ändra din fakturaadress kan påverka skatter på kommande fakturor."
+        "Att ändra din faktureringsadress kan påverka skatter på kommande fakturor."
       ]
     },
     "Visionary upsell": {

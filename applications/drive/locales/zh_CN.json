@@ -1396,7 +1396,7 @@
         "添加 ${ name }"
       ],
       "Add payment method": [
-        "添加付款方式"
+        "添加支付方式"
       ],
       "Cancel trial": [
         "取消试用"
@@ -1875,7 +1875,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -7482,7 +7482,7 @@
         "如果您在 ${ trialEndsOnFormatted } 之前取消，将不会被收取费用。"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -7773,10 +7773,10 @@
         "通过您的推荐链接 **邀请朋友加入 ${ BRAND_NAME }**"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
       ],
       "Do you remember your password? ${ verifyButton }": [
         "您还记得密码吗？ ${ verifyButton }"
@@ -7956,7 +7956,7 @@
         "此操作步骤较多，是否继续？"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我们将在新的浏览器标签页中重定向至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
+        "我们将在新的浏览器标签页中跳转至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
       ],
       "${ DRIVE_APP_NAME } could not decrypt the local search index. Rebuild the index to restore search.": [
         "${ DRIVE_APP_NAME } 无法解密本地搜索索引，请重建索引以恢复搜索。"
@@ -9176,6 +9176,24 @@
       ],
       "Scrollable content": [
         "可滚动内容"
+      ],
+      "Audio": [
+        "音频"
+      ],
+      "Duration": [
+        "持续时间"
+      ],
+      "Format": [
+        "格式"
+      ],
+      "Playback settings": [
+        "播放设置"
+      ],
+      "Unavailable": [
+        "不可用"
+      ],
+      "Video": [
+        "视频"
       ]
     },
     "Label for contact group color": {
@@ -11716,7 +11734,7 @@
         "更多计划以及其他货币提供"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "您需要提供付款方式，以便试用期结束后激活订阅。"
+        "您需要提供支付方式，以便试用期结束后激活订阅。"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "请先重新激活您的订阅以减少附加功能。"
@@ -11785,10 +11803,10 @@
         "您已订阅此套餐，您可以在 ${ subscriptionPlatform } 上更改您的订阅。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
-        "您即将被重定向至 PayPal 以验证付款。"
+        "您即将跳转至 PayPal 验证您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "您即将被重定向以验证付款"
+        "您即将跳转以验证您的付款。"
       ],
       "Your currency has been changed to euros (€) because SEPA bank transfers only support payments in euros.": [
         "您的货币已更改为欧元 (€)，因为 SEPA 银行转账只支持欧元支付。"
@@ -11833,7 +11851,7 @@
         "购买额度需要单独进行！"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Only one ${ PLAN_NAMES[PLANS.PASS_LIFETIME] } can be purchased.": [
         "仅可购买一个 ${ PLAN_NAMES[PLANS.PASS_LIFETIME] }。"
@@ -11959,7 +11977,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "积分将添加到账户余额"
+        "抵扣金将添加到您的余额"
       ]
     },
     "Payments.ModificationWarning": {
@@ -12083,7 +12101,7 @@
         "此密钥用于邮件验证"
       ],
       "This key is used to encrypt messages to this contact on older apps": [
-        "该密钥用于在旧版应用中加密加密发往此联系人的邮件"
+        "该密钥用于在旧版应用中加密发往此联系人的邮件"
       ]
     },
     "PGP key warning": {
@@ -12363,7 +12381,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -12375,7 +12393,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取积分。"
+        "邀请朋友，获取抵扣金。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -12393,10 +12411,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取积分"
+        "开始赚取抵扣金"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 积分！"
+        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -14196,7 +14214,7 @@
         "在手机上获取 ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
       ],
       "Get full access to ${ CALENDAR_APP_NAME }": [
         "获取 ${ CALENDAR_APP_NAME } 的完整访问权限"
@@ -16177,7 +16195,7 @@
         "${ count } 个文件夹"
       ],
       "${ itemCount } item": [
-        "${ itemCount } 个项目"
+        "${ itemCount } 项"
       ]
     }
   }

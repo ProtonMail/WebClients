@@ -1525,6 +1525,9 @@
       ],
       "Stop uploading": [
         "Yüklemeyi durdur"
+      ],
+      "Video diagnostics": [
+        "Video teşhisi"
       ]
     },
     "Action: Docs": {
@@ -4785,6 +4788,9 @@
       ],
       "Failed to upload files": [
         "Dosyalar yüklenemedi"
+      ],
+      "Could not download logs": [
+        "Günlükler indirilemedi"
       ]
     },
     "error": {
@@ -8600,6 +8606,12 @@
       ],
       "You can't upload into this folder": [
         "Bu klasöre dosya yükleyemezsiniz"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "İndirme ve şifre çözme dahil olmak üzere son okuma işlemlerine dayanarak."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "Tarayıcı bu oynatıcı için CPU, GPU veya toplam RAM kullanımını raporlamıyor."
       ]
     },
     "info": {
@@ -9579,6 +9591,87 @@
       ],
       "Optional add-ons": [
         "İsteğe bağlı eklentiler"
+      ],
+      "Audio": [
+        "Ses"
+      ],
+      "Audio codec": [
+        "Ses kod çözücü"
+      ],
+      "Audio tracks": [
+        "Ses parçaları"
+      ],
+      "Average bitrate": [
+        "Ortalama bit hızı"
+      ],
+      "Channels": [
+        "Kanallar"
+      ],
+      "Converted to": [
+        "Dönüştürüldü"
+      ],
+      "Critical": [
+        "Kritik"
+      ],
+      "Drive read speed": [
+        "Drive okuma hızı"
+      ],
+      "Dropped frames since last reload": [
+        "Son yeniden yüklemeden bu yana atlanan kareler"
+      ],
+      "Duration": [
+        "Süre"
+      ],
+      "Estimated audio bitrate": [
+        "Tahmini ses bit hızı"
+      ],
+      "Estimated frame rate": [
+        "Tahmini kare hızı"
+      ],
+      "Estimated JavaScript heap": [
+        "Tahmini JavaScript yığını"
+      ],
+      "Estimated video bitrate": [
+        "Tahmini video bit hızı"
+      ],
+      "Format": [
+        "Biçim"
+      ],
+      "High": [
+        "Yüksek"
+      ],
+      "Moderate": [
+        "Orta"
+      ],
+      "Normal": [
+        "Normal"
+      ],
+      "Performance": [
+        "Performans"
+      ],
+      "Playback settings": [
+        "Yeniden oynatma ayarları"
+      ],
+      "Resolution": [
+        "Çözüm"
+      ],
+      "Sample rate": [
+        "Örnekleme hızı"
+      ],
+      "Sampled frame decode time": [
+        "Örneklemeli kare kod çözme süresi"
+      ],
+      "System CPU pressure": [
+        "Sistem CPU yükü"
+      ],
+      "Unavailable": [
+        "Kullanılamıyor"
+      ],
+      "Video": [
+        "Görüntü"
+      ],
+      "Video codec": [
+        "Video kod çözücü"
       ]
     },
     "Label for contact group color": {
@@ -15715,6 +15808,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Bu klasörde imza eksik veya geçersiz"
+      ],
+      "Video diagnostics": [
+        "Video teşhisi"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16368,6 +16464,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Bu kullanıcı bir sonraki oturum açmasında yönetici yetkilerini alacak."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Başka bir kullanıcı olarak oturum açmışken Kuruluş Yöneticisi rolünü değiştiremezsiniz. Değiştirmek için kendi hesabınızla oturum açın."
       ]
     },
     "Role": {

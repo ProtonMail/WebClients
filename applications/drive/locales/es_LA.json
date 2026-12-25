@@ -1525,6 +1525,9 @@
       ],
       "Stop uploading": [
         "Detener la carga"
+      ],
+      "Video diagnostics": [
+        "Diagnósticos de video"
       ]
     },
     "Action: Docs": {
@@ -4785,6 +4788,9 @@
       ],
       "Failed to upload files": [
         "Error al cargar los archivos"
+      ],
+      "Could not download logs": [
+        "No se pudieron descargar los registros"
       ]
     },
     "error": {
@@ -8588,6 +8594,12 @@
       ],
       "You can't upload into this folder": [
         "No puede cargar en esta carpeta"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "Con base en lecturas recientes, incluyendo descarga y descifrado."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "El navegador no reporta el uso total de CPU, GPU o RAM para este reproductor."
       ]
     },
     "info": {
@@ -9570,6 +9582,87 @@
       ],
       "Optional add-ons": [
         "Complementos opcionales"
+      ],
+      "Audio": [
+        "Audio"
+      ],
+      "Audio codec": [
+        "Códec de audio"
+      ],
+      "Audio tracks": [
+        "Pistas de audio"
+      ],
+      "Average bitrate": [
+        "Tasa de bits promedio"
+      ],
+      "Channels": [
+        "Canales"
+      ],
+      "Converted to": [
+        "Convertido a"
+      ],
+      "Critical": [
+        "Crítico"
+      ],
+      "Drive read speed": [
+        "Velocidad de lectura de Drive"
+      ],
+      "Dropped frames since last reload": [
+        "Caída de fotogramas desde la última recarga"
+      ],
+      "Duration": [
+        "Duración"
+      ],
+      "Estimated audio bitrate": [
+        "Tasa de bits de audio estimada"
+      ],
+      "Estimated frame rate": [
+        "Velocidad de fotogramas estimada"
+      ],
+      "Estimated JavaScript heap": [
+        "Pila de JavaScript estimada"
+      ],
+      "Estimated video bitrate": [
+        "Tasa de bits de video estimada"
+      ],
+      "Format": [
+        "Formato"
+      ],
+      "High": [
+        "Alto"
+      ],
+      "Moderate": [
+        "Moderado"
+      ],
+      "Normal": [
+        "Normal"
+      ],
+      "Performance": [
+        "Rendimiento"
+      ],
+      "Playback settings": [
+        "Ajustes de reproducción"
+      ],
+      "Resolution": [
+        "Resolución"
+      ],
+      "Sample rate": [
+        "Frecuencia de muestreo"
+      ],
+      "Sampled frame decode time": [
+        "Tiempo de decodificación de fotograma muestreado"
+      ],
+      "System CPU pressure": [
+        "Presión de la CPU del sistema"
+      ],
+      "Unavailable": [
+        "No disponible"
+      ],
+      "Video": [
+        "Video"
+      ],
+      "Video codec": [
+        "Códec de video"
       ]
     },
     "Label for contact group color": {
@@ -15763,6 +15856,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Esta carpeta tiene una firma faltante o inválida"
+      ],
+      "Video diagnostics": [
+        "Diagnósticos de video"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16410,6 +16506,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Este usuario obtendrá permisos de administrador en el próximo inicio de sesión."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "No puede cambiar el rol de administrador de la organización con la sesión de otro usuario. Inicie sesión con su propia cuenta para cambiarlo."
       ]
     },
     "Role": {

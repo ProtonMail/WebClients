@@ -1533,6 +1533,9 @@
       ],
       "Move here": [
         "Mutare aici"
+      ],
+      "Video diagnostics": [
+        "Diagnostice video"
       ]
     },
     "Action: Docs": {
@@ -4826,6 +4829,9 @@
       ],
       "Failed to upload files": [
         "Nu s-a reușit încărcarea fișierelor."
+      ],
+      "Could not download logs": [
+        "Jurnalele nu s-au putut descărca."
       ]
     },
     "error": {
@@ -8730,6 +8736,12 @@
       ],
       "Hide-my-email aliases and dark-web alerts": [
         "Aliasuri hide-my-email și alerte de pe dark web"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "Pe baza citirilor recente, inclusiv descărcarea și decriptarea."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "Navigatorul web nu raportează utilizarea procesorului (CPU), a plăcii grafice (GPU) sau a memoriei RAM totale pentru acest player."
       ]
     },
     "info": {
@@ -9715,6 +9727,87 @@
       ],
       "Optional add-ons": [
         "Module opționale"
+      ],
+      "Audio": [
+        "Audio"
+      ],
+      "Audio codec": [
+        "Codec audio"
+      ],
+      "Audio tracks": [
+        "Piste audio"
+      ],
+      "Average bitrate": [
+        "Rată de biți medie"
+      ],
+      "Channels": [
+        "Canale"
+      ],
+      "Converted to": [
+        "Convertit în"
+      ],
+      "Critical": [
+        "Critică"
+      ],
+      "Drive read speed": [
+        "Viteză citire unitate"
+      ],
+      "Dropped frames since last reload": [
+        "Cadre pierdute de la ultima reîncărcare"
+      ],
+      "Duration": [
+        "Durata"
+      ],
+      "Estimated audio bitrate": [
+        "Rată de biți audio estimată"
+      ],
+      "Estimated frame rate": [
+        "Rată de cadre estimată"
+      ],
+      "Estimated JavaScript heap": [
+        "Heap JavaScript estimat"
+      ],
+      "Estimated video bitrate": [
+        "Rată de biți video estimată"
+      ],
+      "Format": [
+        "Format"
+      ],
+      "High": [
+        "Înaltă"
+      ],
+      "Moderate": [
+        "Moderată"
+      ],
+      "Normal": [
+        "Normală"
+      ],
+      "Performance": [
+        "Performanță"
+      ],
+      "Playback settings": [
+        "Setări de redare"
+      ],
+      "Resolution": [
+        "Rezoluție"
+      ],
+      "Sample rate": [
+        "Rată eșantion"
+      ],
+      "Sampled frame decode time": [
+        "Timp de decodare cadru eșantionat"
+      ],
+      "System CPU pressure": [
+        "Solicitare procesor sistem"
+      ],
+      "Unavailable": [
+        "Indisponibil"
+      ],
+      "Video": [
+        "Video"
+      ],
+      "Video codec": [
+        "Codec video"
       ]
     },
     "Label for contact group color": {
@@ -15994,6 +16087,9 @@
         "Mutare ${ count } articol",
         "Mutare ${ count } articole",
         "Mutare ${ count } de articole"
+      ],
+      "Video diagnostics": [
+        "Diagnostice video"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16665,6 +16761,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Acest utilizator primește drepturi de administrator la următoarea autentificare."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Nu puteți modifica rolul de administrator al organizației în timp ce v-ați conectat ca un alt utilizator. Conectați-vă la propriul cont pentru a efectua modificarea."
       ]
     },
     "Role": {

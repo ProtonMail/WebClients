@@ -1337,7 +1337,7 @@
         "Migrar"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar ${ LUMO_SHORT_APP_NAME }"
+        "Alternar o ${ LUMO_SHORT_APP_NAME }"
       ],
       "Keep going": [
         "Continue"
@@ -1522,6 +1522,9 @@
       ],
       "Stop uploading": [
         "Parar de enviar"
+      ],
+      "Video diagnostics": [
+        "Diagnósticos de vídeo"
       ]
     },
     "Action: Docs": {
@@ -1569,7 +1572,7 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "Licenças ${ LUMO_APP_NAME }"
+        "Licenças do ${ LUMO_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -1584,12 +1587,12 @@
         "${ price } por usuário"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença ${ LUMO_APP_NAME }",
-        "${ seats } licenças ${ LUMO_APP_NAME }"
+        "${ seats } licença do ${ LUMO_APP_NAME }",
+        "${ seats } licenças do ${ LUMO_APP_NAME }"
       ],
       "${ seats } writing assistant seat": [
         "${ seats } licença de assistente de escrita",
@@ -1633,8 +1636,8 @@
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ quantity } custom domain": [
         "${ quantity } domínio personalizado",
@@ -1650,8 +1653,8 @@
         "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alert": {
@@ -1712,7 +1715,7 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -1727,7 +1730,7 @@
         "Você atingiu o limite de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ]
     },
     "b2b_trials_Action": {
@@ -1952,7 +1955,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema com ${ LUMO_SHORT_APP_NAME }"
+        "Problema no ${ LUMO_SHORT_APP_NAME }"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -4761,6 +4764,9 @@
       ],
       "Failed to upload files": [
         "Falha ao enviar arquivos"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios da ${ BRAND_NAME } estão indisponíveis agora. Tente novamente mais tarde, ou conecte seu próprio domínio."
       ]
     },
     "error": {
@@ -5807,7 +5813,7 @@
         "${ invitationsCount } convites pendentes"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita da ${ BRAND_NAME } Scribe"
       ],
       "${ normalizedProgress }% completed": [
         "${ normalizedProgress }% concluído"
@@ -8069,7 +8075,7 @@
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Fastest VPN speeds of up to 10Gbps": [
         "Velocidades de VPN mais rápidas, até 10 Gbps"
@@ -8474,6 +8480,9 @@
       ],
       "You can't upload into this folder": [
         "Você não pode enviar para esta pasta"
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "O navegador não relatou o uso de CPU, GPU ou RAM total para esse reprodutor."
       ]
     },
     "info": {
@@ -9456,6 +9465,57 @@
       ],
       "Open ${ row.name }": [
         "Abrir ${ row.name }"
+      ],
+      "Audio": [
+        "Áudio"
+      ],
+      "Audio codec": [
+        "Codec de áudio"
+      ],
+      "Audio tracks": [
+        "Faixas de áudio"
+      ],
+      "Channels": [
+        "Canais"
+      ],
+      "Critical": [
+        "Crítico"
+      ],
+      "Duration": [
+        "Duração"
+      ],
+      "Format": [
+        "Formatar"
+      ],
+      "High": [
+        "Alto"
+      ],
+      "Moderate": [
+        "Moderado"
+      ],
+      "Normal": [
+        "Normal"
+      ],
+      "Performance": [
+        "Desempenho"
+      ],
+      "Playback settings": [
+        "Configurações de reprodução"
+      ],
+      "Resolution": [
+        "Resolução"
+      ],
+      "Sample rate": [
+        "Taxa de amostra"
+      ],
+      "Unavailable": [
+        "Indisponível"
+      ],
+      "Video": [
+        "Vídeo"
+      ],
+      "Video codec": [
+        "Codec de vídeo"
       ]
     },
     "Label for contact group color": {
@@ -9733,7 +9793,7 @@
         "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "meet_2025: Feature": {
@@ -10629,7 +10689,7 @@
         "Sem suporte para streaming"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
@@ -14157,7 +14217,7 @@
         "Preferências salvas"
       ],
       "Problem reported": [
-        "Problema relatado"
+        "Problema reportado"
       ],
       "Recovery has started": [
         "Recuperação iniciada"
@@ -15442,7 +15502,7 @@
         "Assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "We'd love to hear from you!": [
         "Adoraríamos ouvir você!"
@@ -15623,6 +15683,13 @@
       ],
       "This file has a missing or invalid signature": [
         "Este arquivo tem uma assinatura faltando ou inválida"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } item",
+        "Mover ${ count } itens"
+      ],
+      "Video diagnostics": [
+        "Diagnósticos de vídeo"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15908,7 +15975,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problema com Wallet"
+        "Problemas no Wallet"
       ]
     },
     "Warning": {
@@ -16267,6 +16334,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Este usuário receberá direitos de administrador na próxima vez que entrar."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Você não pode alterar a função de administrador da organização enquanto estiver iniciado a sessão com outro usuário. Inicie a sessão com sua própria conta para altera-lá."
       ]
     },
     "Role": {
@@ -16599,7 +16669,7 @@
     },
     "collider_2025: Error": {
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
+        "Essa conversa está muito longa para continuar. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando bem e ágil."
       ]
     },
     "Payment Method": {

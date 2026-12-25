@@ -709,7 +709,7 @@
         "ごみ箱に移動"
       ],
       "Name your album": [
-        "アルバムの名前"
+        "アルバムに名前をつける"
       ],
       "New": [
         "新規"
@@ -4588,6 +4588,9 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
+      ],
+      "Failed to open folder": [
+        "フォルダーを開けませんでした"
       ]
     },
     "error": {
@@ -8021,6 +8024,21 @@
       ],
       "View only": [
         "閲覧のみ"
+      ],
+      "Could not check folder permissions": [
+        "フォルダの権限を確認できませんでした"
+      ],
+      "No folders here": [
+        "フォルダはありません"
+      ],
+      "No other folders here": [
+        "フォルダはありません"
+      ],
+      "Open a folder first": [
+        "まずフォルダを開きましょう"
+      ],
+      "This folder is view only": [
+        "閲覧のみのフォルダです"
       ]
     },
     "info": {
@@ -8630,7 +8648,7 @@
         "共有済み"
       ],
       "Shared by": [
-        "から共有された"
+        "共有者"
       ],
       "Shared on": [
         "に共有された"
@@ -8976,6 +8994,24 @@
       ],
       "My files": [
         "マイファイル"
+      ],
+      "Audio": [
+        "音声"
+      ],
+      "Duration": [
+        "期間"
+      ],
+      "Format": [
+        "書式"
+      ],
+      "Resolution": [
+        "解像度"
+      ],
+      "Unavailable": [
+        "利用できません"
+      ],
+      "Video": [
+        "動画"
       ]
     },
     "Label for contact group color": {
@@ -11046,7 +11082,7 @@
         "始めましょう"
       ],
       "Install and continue": [
-        "インストールして続ける"
+        "インストールして続行"
       ],
       "Install later": [
         "また今度インストール"
@@ -12032,6 +12068,9 @@
       ],
       "your-organization": [
         "あなたの組織"
+      ],
+      "New folder": [
+        "新規フォルダ"
       ]
     },
     "Placeholder for contact group name": {
@@ -14843,6 +14882,9 @@
       ],
       "Your subdomain is ready": [
         "サブドメインが利用可能になりました"
+      ],
+      "Save to folder": [
+        "フォルダーへ保存"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -1504,6 +1504,12 @@
       ],
       "Move here": [
         "Mover aquí"
+      ],
+      "Save here": [
+        "Guardar aquí"
+      ],
+      "Video diagnostics": [
+        "Diagnóstico de vídeo"
       ]
     },
     "Action: Docs": {
@@ -4730,6 +4736,9 @@
       ],
       "Failed to upload files": [
         "No se pudieron cargar los archivos"
+      ],
+      "Failed to open folder": [
+        "Error al abrir carpeta"
       ]
     },
     "error": {
@@ -8392,6 +8401,30 @@
       ],
       "Hide-my-email aliases and dark-web alerts": [
         "Hide-my-email alias y alertas de la dark-web"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "Basado en las lecturas recientes, incluyendo la descarga y el descifrado."
+      ],
+      "Could not check folder permissions": [
+        "No pudo verificar los permisos de la carpeta"
+      ],
+      "No folders here": [
+        "No hay carpetas aquí."
+      ],
+      "No other folders here": [
+        "No hay otras carpetas aquí"
+      ],
+      "Open a folder first": [
+        "Abre una carpeta primero"
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "El navegador no informa del uso de CPU, GPU ni de la memoria RAM total para este reproductor."
+      ],
+      "This folder is view only": [
+        "Esta carpeta es solo de visualización"
+      ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "Esta vista previa no puede reproducir audio DTS. Descarga el video para verlo con sonido en un reproductor compatible."
       ]
     },
     "info": {
@@ -9374,6 +9407,66 @@
       ],
       "Optional add-ons": [
         "Complementos opcionales"
+      ],
+      "Audio": [
+        "Audio"
+      ],
+      "Average bitrate": [
+        "Tasa de bits promedio"
+      ],
+      "Channels": [
+        "Canales"
+      ],
+      "Converted to": [
+        "Se ha convertido a"
+      ],
+      "Duration": [
+        "Duración"
+      ],
+      "Estimated audio bitrate": [
+        "Tasa de bits de audio estimada"
+      ],
+      "Estimated frame rate": [
+        "Velocidad de fotogramas estimada"
+      ],
+      "Estimated JavaScript heap": [
+        "Memoria dinámica de JavaScript estimada"
+      ],
+      "Estimated video bitrate": [
+        "Tasa de bits de vídeo estimada"
+      ],
+      "Format": [
+        "Formato"
+      ],
+      "Moderate": [
+        "Moderado"
+      ],
+      "Normal": [
+        "Normal"
+      ],
+      "Performance": [
+        "Rendimiento"
+      ],
+      "Playback settings": [
+        "Configuración de reproducción"
+      ],
+      "Resolution": [
+        "Resolución"
+      ],
+      "Sample rate": [
+        "Frecuencia de muestreo"
+      ],
+      "Sampled frame decode time": [
+        "Tiempo de decodificación del fotograma muestreado"
+      ],
+      "System CPU pressure": [
+        "Presión de la CPU del sistema"
+      ],
+      "Unavailable": [
+        "No disponible"
+      ],
+      "Video": [
+        "Vídeo"
       ]
     },
     "Label for contact group color": {
@@ -12562,6 +12655,9 @@
       ],
       "your-organization": [
         "tu-organización"
+      ],
+      "New folder": [
+        "Nueva carpeta"
       ]
     },
     "Placeholder for contact group name": {
@@ -15492,6 +15588,12 @@
       "Move ${ count } item": [
         "Mover ${ count } elemento",
         "Mover ${ count } elementos"
+      ],
+      "Save to folder": [
+        "Guardar en carpeta"
+      ],
+      "Video diagnostics": [
+        "Diagnóstico de vídeo"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16603,6 +16705,16 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Copia de ${ translatedName }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
       ]
     }
   }

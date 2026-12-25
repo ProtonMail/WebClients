@@ -1449,6 +1449,9 @@
       ],
       "Stop uploading": [
         "Zaustavi učitavanje"
+      ],
+      "Video diagnostics": [
+        "Prikaži dijagnostiku videozapisa"
       ]
     },
     "Actions": {
@@ -4402,6 +4405,9 @@
       ],
       "Failed to upload files": [
         "Učitavanje datoteka nije uspjelo"
+      ],
+      "Could not download logs": [
+        "Preuzimanje zapisnika nije uspjelo."
       ]
     },
     "Error importing calendar": {
@@ -7898,6 +7904,12 @@
       ],
       "You can't upload into this folder": [
         "U ovu mapu ne možete učitavati datoteke"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "Izračun se temelji na posljednjim čitanjima podataka i uključuje vrijeme preuzimanja i dešifriranja."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "Preglednik za ovaj reproduktor ne navodi iskorištenost CPU-a i GPU-a ni ukupnu potrošnju RAM-a."
       ]
     },
     "info": {
@@ -8842,6 +8854,87 @@
       ],
       "Optional add-ons": [
         "Neobavezni dodaci"
+      ],
+      "Audio": [
+        "Zvuk"
+      ],
+      "Audio codec": [
+        "Kodek za zvuk"
+      ],
+      "Audio tracks": [
+        "Zvučni zapisi"
+      ],
+      "Average bitrate": [
+        "Prosječni protok bitova"
+      ],
+      "Channels": [
+        "Kanali"
+      ],
+      "Converted to": [
+        "Pretvoreno u"
+      ],
+      "Critical": [
+        "Kritično"
+      ],
+      "Drive read speed": [
+        "Brzina čitanja podataka s Drivea"
+      ],
+      "Dropped frames since last reload": [
+        "Broj ispuštenih sličica od posljednjeg ponovnog učitavanja"
+      ],
+      "Duration": [
+        "Trajanje"
+      ],
+      "Estimated audio bitrate": [
+        "Procijenjeni protok bitova za zvuk"
+      ],
+      "Estimated frame rate": [
+        "Procijenjeni broj sličica u sekundi"
+      ],
+      "Estimated JavaScript heap": [
+        "Procijenjena veličina memorijske hrpe za JavaScript"
+      ],
+      "Estimated video bitrate": [
+        "Procijenjeni protok bitova za video"
+      ],
+      "Format": [
+        "Formatiraj"
+      ],
+      "High": [
+        "Visoko"
+      ],
+      "Moderate": [
+        "Umjereno"
+      ],
+      "Normal": [
+        "Normalno"
+      ],
+      "Performance": [
+        "Performanse"
+      ],
+      "Playback settings": [
+        "Postavke reprodukcije"
+      ],
+      "Resolution": [
+        "Razlučivost"
+      ],
+      "Sample rate": [
+        "Frekvencija uzorkovanja"
+      ],
+      "Sampled frame decode time": [
+        "Vrijeme dekodiranja sličice u uzorku"
+      ],
+      "System CPU pressure": [
+        "Opterećenje procesora sustava"
+      ],
+      "Unavailable": [
+        "Nedostupno"
+      ],
+      "Video": [
+        "Videozapis"
+      ],
+      "Video codec": [
+        "Kodek za video"
       ]
     },
     "Label for contact group color": {
@@ -14175,6 +14268,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Potpis ove mape nedostaje ili nije valjan"
+      ],
+      "Video diagnostics": [
+        "Dijagnostika videozapisa"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15692,6 +15788,9 @@
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Ne možete mijenjati vlastite uloge. Zamolite drugog administratora da ih promijeni."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Dok ste prijavljeni kao drugi korisnik, ne možete promijeniti ulogu administratora organizacije. Da biste je promijenili, prijavite se na svoj korisnički račun."
       ]
     },
     "Role": {

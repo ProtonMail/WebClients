@@ -1513,6 +1513,9 @@
       ],
       "Move here": [
         "Sposta qui"
+      ],
+      "Video diagnostics": [
+        "Diagnostica video"
       ]
     },
     "Action: Docs": {
@@ -4756,6 +4759,9 @@
       ],
       "Failed to upload files": [
         "Caricamento dei file non riuscito"
+      ],
+      "Could not download logs": [
+        "Impossibile scaricare i log"
       ]
     },
     "error": {
@@ -8475,6 +8481,12 @@
       ],
       "Hide-my-email aliases and dark-web alerts": [
         "Alias Hide-my-email e avvisi sul dark web"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "In base alle recenti letture, inclusi download e decriptazione."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "Il browser non segnala l'utilizzo di CPU, GPU o RAM totale per questo lettore."
       ]
     },
     "info": {
@@ -9457,6 +9469,84 @@
       ],
       "Playback settings": [
         "Impostazioni di riproduzione"
+      ],
+      "Audio": [
+        "Audio"
+      ],
+      "Audio codec": [
+        "Codec audio"
+      ],
+      "Audio tracks": [
+        "Tracce audio"
+      ],
+      "Average bitrate": [
+        "Bitrate medio"
+      ],
+      "Channels": [
+        "Canali"
+      ],
+      "Converted to": [
+        "Convertito in"
+      ],
+      "Critical": [
+        "Critico"
+      ],
+      "Drive read speed": [
+        "Velocità di lettura dell'unità"
+      ],
+      "Dropped frames since last reload": [
+        "Perdita di frame dall'ultimo ricaricamento"
+      ],
+      "Duration": [
+        "Durata"
+      ],
+      "Estimated audio bitrate": [
+        "Bitrate audio stimato"
+      ],
+      "Estimated frame rate": [
+        "Frame rate stimato"
+      ],
+      "Estimated JavaScript heap": [
+        "Heap di Javascript stimato"
+      ],
+      "Estimated video bitrate": [
+        "Bitrate video stimato"
+      ],
+      "Format": [
+        "Formato"
+      ],
+      "High": [
+        "Alto"
+      ],
+      "Moderate": [
+        "Moderato"
+      ],
+      "Normal": [
+        "Normale"
+      ],
+      "Performance": [
+        "Prestazioni"
+      ],
+      "Resolution": [
+        "Risoluzione"
+      ],
+      "Sample rate": [
+        "Frequenza di campionamento"
+      ],
+      "Sampled frame decode time": [
+        "Tempo di decodifica del frame campionato"
+      ],
+      "System CPU pressure": [
+        "Pressione della CPU di sistema"
+      ],
+      "Unavailable": [
+        "Non disponibile"
+      ],
+      "Video": [
+        "Video"
+      ],
+      "Video codec": [
+        "Codec video"
       ]
     },
     "Label for contact group color": {
@@ -15602,6 +15692,9 @@
       "Move ${ count } item": [
         "Sposta ${ count } elemento",
         "Sposta ${ count } elementi"
+      ],
+      "Video diagnostics": [
+        "Diagnostica video"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16265,6 +16358,9 @@
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Non puoi modificare i tuoi ruoli. Chiedi a un altro amministratore di modificarli."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Non puoi modificare il ruolo di Amministratore dell'organizzazione mentre sei connesso come un altro utente. Accedi al tuo account per modificarlo."
       ]
     },
     "Role": {

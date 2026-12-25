@@ -1541,6 +1541,9 @@
       ],
       "Move here": [
         "Перамясціць сюды"
+      ],
+      "Video diagnostics": [
+        "Відэадыягностыкі"
       ]
     },
     "Action: Docs": {
@@ -2304,6 +2307,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Прыватныя відэазванкі для важных размоў."
+      ],
+      "Privacy-first AI assistant": [
+        "Памочнік ШІ, які ставіць вашу прыватнасць на першае месца"
       ]
     },
     "color": {
@@ -4834,6 +4840,12 @@
       ],
       "Failed to open folder": [
         "Не ўдалося адкрыць папку"
+      ],
+      "Could not download logs": [
+        "Немагчыма спампаваць жуналы"
+      ],
+      "Failed to add the files. Try again.": [
+        "Не ўдалося дадаць файлы. Паўтарыце спробу."
       ]
     },
     "error": {
@@ -8686,6 +8698,12 @@
       ],
       "Open a folder first": [
         "Спачатку адкрыйце папку"
+      ],
+      "Can't move to another location": [
+        "Немагчыма перамясціць у іншае размяшчэнне"
+      ],
+      "This folder is view only": [
+        "Гэта папка толькі для прыгляду"
       ]
     },
     "info": {
@@ -9677,6 +9695,87 @@
       ],
       "Optional add-ons": [
         "Неабавязковыя дадаткі"
+      ],
+      "Audio": [
+        "Аўдыя"
+      ],
+      "Audio codec": [
+        "Аўдыякодэк"
+      ],
+      "Audio tracks": [
+        "Гукавыя дарожкі"
+      ],
+      "Average bitrate": [
+        "Сярэдні бітрэйт"
+      ],
+      "Channels": [
+        "Каналы"
+      ],
+      "Converted to": [
+        "Пераўтворана ў"
+      ],
+      "Critical": [
+        "Крытычны"
+      ],
+      "Drive read speed": [
+        "Хуткасць чытання Drive"
+      ],
+      "Dropped frames since last reload": [
+        "Прапушчаныя фрэймы з моманту апошняй перазагрузкі"
+      ],
+      "Duration": [
+        "Працягласць"
+      ],
+      "Estimated audio bitrate": [
+        "Меркаваны бітрэйт аўдыя"
+      ],
+      "Estimated frame rate": [
+        "Меркаваная частата кадраў"
+      ],
+      "Estimated JavaScript heap": [
+        "Меркаваны Heap у JavaScript"
+      ],
+      "Estimated video bitrate": [
+        "Меркаваны бітрэйт відэа"
+      ],
+      "Format": [
+        "Фармат"
+      ],
+      "High": [
+        "Высокі"
+      ],
+      "Moderate": [
+        "Умераны"
+      ],
+      "Normal": [
+        "Нармальны"
+      ],
+      "Performance": [
+        "Прадукцыйнасць"
+      ],
+      "Playback settings": [
+        "Налады ўзнаўлення"
+      ],
+      "Resolution": [
+        "Раздзяляльнасць"
+      ],
+      "Sample rate": [
+        "Частата дыскрэтызацыі"
+      ],
+      "Sampled frame decode time": [
+        "Час дэкадзіравання выбранага фрэйма"
+      ],
+      "System CPU pressure": [
+        "Нагрузка на цэнтральны працэсар"
+      ],
+      "Unavailable": [
+        "Недаступна"
+      ],
+      "Video": [
+        "Відэа"
+      ],
+      "Video codec": [
+        "Відэакодэк"
       ]
     },
     "Label for contact group color": {
@@ -16009,6 +16108,12 @@
         "Перамясціць ${ count } элементы",
         "Перамясціць ${ count } элементаў",
         "Перамясціць ${ count } элементаў"
+      ],
+      "Video diagnostics": [
+        "Відэадыягностыкі"
+      ],
+      "Your import is paused to save space": [
+        "Ваш імпарт прыпынены, каб сэканоміць свабодную прастору"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16448,6 +16553,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "У вас можа быць да ${ TRIAL_MAX_MEET_SEATS } ліцэнзій ${ MEET_SHORT_APP_NAME } на працягу пробнага перыяду."
+      ],
+      "End-to-end encrypted video calls": [
+        "Відэазванкі са скразным шыфраваннем"
       ]
     },
     "Notitication": {

@@ -1525,6 +1525,9 @@
       ],
       "Stop uploading": [
         "Atura la càrrega"
+      ],
+      "Video diagnostics": [
+        "Diagnòstics de vídeo"
       ]
     },
     "Action: Docs": {
@@ -4785,6 +4788,9 @@
       ],
       "Failed to upload files": [
         "No s'han pogut carregar els fitxers"
+      ],
+      "Could not download logs": [
+        "No s'han pogut baixar els registres"
       ]
     },
     "error": {
@@ -8600,6 +8606,12 @@
       ],
       "You can't upload into this folder": [
         "No podeu carregar fitxers en aquesta carpeta"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "A partir de lectures recents, incloses la baixada i el desxiframent."
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "El navegador no informa de l'ús de la CPU, la GPU ni de la memòria RAM total d'aquest reproductor."
       ]
     },
     "info": {
@@ -9582,6 +9594,87 @@
       ],
       "Optional add-ons": [
         "Complements opcionals"
+      ],
+      "Audio": [
+        "Àudio"
+      ],
+      "Audio codec": [
+        "Codificador d'àudio"
+      ],
+      "Audio tracks": [
+        "Pistes d'àudio"
+      ],
+      "Average bitrate": [
+        "Taxa de bits mitjana"
+      ],
+      "Channels": [
+        "Canals"
+      ],
+      "Converted to": [
+        "S'ha convertit a"
+      ],
+      "Critical": [
+        "Crític"
+      ],
+      "Drive read speed": [
+        "Velocitat de lectura de la unitat"
+      ],
+      "Dropped frames since last reload": [
+        "Fotogrames perduts des de la darrera recàrrega"
+      ],
+      "Duration": [
+        "Durada"
+      ],
+      "Estimated audio bitrate": [
+        "Taxa de bits d'àudio estimada"
+      ],
+      "Estimated frame rate": [
+        "Freqüència de fotogrames estimada"
+      ],
+      "Estimated JavaScript heap": [
+        "Pila de JavaScript estimada"
+      ],
+      "Estimated video bitrate": [
+        "Taxa de bits de vídeo estimada"
+      ],
+      "Format": [
+        "Format"
+      ],
+      "High": [
+        "Alta"
+      ],
+      "Moderate": [
+        "Moderat"
+      ],
+      "Normal": [
+        "Normal"
+      ],
+      "Performance": [
+        "Rendiment"
+      ],
+      "Playback settings": [
+        "Preferències de reproducció"
+      ],
+      "Resolution": [
+        "Resolució"
+      ],
+      "Sample rate": [
+        "Freqüència de mostreig"
+      ],
+      "Sampled frame decode time": [
+        "Temps de descodificació de fotogrames mostrejats"
+      ],
+      "System CPU pressure": [
+        "Pressió de la CPU del sistema"
+      ],
+      "Unavailable": [
+        "No disponible"
+      ],
+      "Video": [
+        "Vídeo"
+      ],
+      "Video codec": [
+        "Codificador de vídeo"
       ]
     },
     "Label for contact group color": {
@@ -15679,6 +15772,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Aquesta carpeta no té signatura o la signatura no és vàlida"
+      ],
+      "Video diagnostics": [
+        "Diagnòstics de vídeo"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16332,6 +16428,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "No podeu canviar el rol d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ]
     },
     "Role": {
