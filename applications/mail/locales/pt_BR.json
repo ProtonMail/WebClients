@@ -1041,7 +1041,7 @@
         "Mover"
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the left": [
-        "Mover ${ LUMO_SHORT_APP_NAME } para à esquerda"
+        "Mover o ${ LUMO_SHORT_APP_NAME } para à esquerda"
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the right": [
         "Mover ${ LUMO_SHORT_APP_NAME } para à direita"
@@ -1656,7 +1656,7 @@
         "Para pesquisar seus e-mails com segurança, precisamos baixar uma cópia de suas mensagens para o navegador. O download inicial pode demorar um pouco."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar ${ LUMO_SHORT_APP_NAME }"
+        "Alternar o ${ LUMO_SHORT_APP_NAME }"
       ],
       "Toggle Calendar app": [
         "Alternar aplicativo de calendário"
@@ -1905,6 +1905,12 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Check email": [
+        "Verificar e-mail"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Salvar tudo no ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -1941,6 +1947,9 @@
     "Action: saved to Drive message": {
       "Open file": [
         "Abrir arquivo"
+      ],
+      "Open": [
+        "Abrir"
       ]
     },
     "Action: Sheets": {
@@ -2022,11 +2031,11 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "Licenças ${ LUMO_APP_NAME }"
+        "Licenças do ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
         "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
@@ -2048,16 +2057,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença ${ LUMO_APP_NAME }",
-        "${ seats } licenças ${ LUMO_APP_NAME }"
+        "${ seats } licença do ${ LUMO_APP_NAME }",
+        "${ seats } licenças do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -2249,10 +2258,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -2368,7 +2377,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema com ${ LUMO_SHORT_APP_NAME }"
+        "Problema no ${ LUMO_SHORT_APP_NAME }"
       ],
       "Admin Console problem": [
         "Problema no console de administrador"
@@ -2876,7 +2885,7 @@
     },
     "collider_2025: Error": {
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
+        "Essa conversa está muito longa para continuar. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando bem e ágil."
       ]
     },
     "collider_2025: feature": {
@@ -5909,6 +5918,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios da ${ BRAND_NAME } estão indisponíveis agora. Tente novamente mais tarde, ou conecte seu próprio domínio."
       ]
     },
     "error": {
@@ -7285,7 +7297,7 @@
         "${ label } filtro removido"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita da ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
@@ -7297,7 +7309,7 @@
         "Painel do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MAIL_APP_NAME } can protect your business as well.": [
         "${ MAIL_APP_NAME } tambem pode proteger seus negócios."
@@ -7832,7 +7844,7 @@
         "Mudou de ideia? Encontre em ${ unsubscribedLink }."
       ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
-        "Converse com ${ LUMO_SHORT_APP_NAME } para pesquisar, ler, organizar e rascunhar seus e-mails."
+        "Bate-papo com o ${ LUMO_SHORT_APP_NAME } para pesquisar, ler, organizar e redigir seus e-mails."
       ],
       "Checked ${ BRAND_NAME } support": [
         "Verifiquei o suporte da ${ BRAND_NAME }"
@@ -8348,16 +8360,16 @@
         "Veja o que acontece ao prosseguir:"
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Olá ${ LUMO_SHORT_APP_NAME }, dê uma olhada no que mais recebo na minha caixa de entrada, nas pastas e filtros que já tenho. Depois, sugira como mantê-la organizada: o que alterar no que já existe e o que mais valeria a pena adicionar. Primeiro, explique-me o plano e não mexa em nada até que eu diga que sim."
+        "Olá, ${ LUMO_SHORT_APP_NAME }, dê uma olhada no que mais recebo na minha caixa de entrada, nas pastas e filtros que já tenho. Depois, sugira como mantê-la organizada: o que alterar no que já existe e o que mais valeria a pena adicionar. Primeiro, explique-me o plano e não mexa em nada até que eu diga que sim."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Olá ${ LUMO_SHORT_APP_NAME }, vou viajar e quero configurar uma resposta automática de ausência. Pergunte-me as datas e o que deve estar escrito, depois mostre-me a mensagem antes de ativá-la."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Olá ${ LUMO_SHORT_APP_NAME }, pesquise meus e-mails dos últimos 7 dias e me diga quais deles realmente precisam de uma resposta minha. Me dê uma breve descrição do que cada um está pedindo e omita tudo o que eu possa ignorar."
+        "Olá, ${ LUMO_SHORT_APP_NAME }, pesquise meus e-mails dos últimos 7 dias e me diga quais deles realmente precisam de uma resposta minha. Me dê uma breve descrição do que cada um está pedindo e omita tudo o que eu possa ignorar."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Olá ${ LUMO_SHORT_APP_NAME }, explique-me como você pode me ajudar com minha caixa de e-mail. Que tipo de coisas posso te pedir para fazer e com o que você não pode me ajudar?"
+        "Olá, ${ LUMO_SHORT_APP_NAME }, explique-me como você pode me ajudar com minha caixa de e-mail. Que tipo de coisas posso te pedir para fazer e com o que você não pode me ajudar?"
       ],
       "Hide original message": [
         "Ocultar mensagem original"
@@ -10399,6 +10411,9 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Você está a alguns cliques de distância de ter uma caixa de entrada organizada"
+      ],
+      "Loading video…": [
+        "Carregando vídeo..."
       ]
     },
     "info": {
@@ -10673,7 +10688,7 @@
     },
     "Keyboard shortcut section name": {
       "${ LUMO_SHORT_APP_NAME } shortcuts": [
-        "Atalhos de ${ LUMO_SHORT_APP_NAME }"
+        "Atalhos do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Action shortcuts": [
         "Atalhos de ação"
@@ -10731,10 +10746,10 @@
         "${ length }/${ maxLength } caracteres"
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant": [
-        "Assistente de IA ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de IA do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } month": [
         "${ n } mês",
@@ -12281,6 +12296,21 @@
       ],
       "Not sure": [
         "Não tenho certeza"
+      ],
+      "Busy": [
+        "Ocupado"
+      ],
+      "Likely phishing": [
+        "Possível phishing"
+      ],
+      "No clear signs": [
+        "Sem sinais claros"
+      ],
+      "Sent encrypted.": [
+        "Enviado criptografado"
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Algo deu errado. Tente novamente em um momento."
       ]
     },
     "lumo_2026: feature": {
@@ -12381,7 +12411,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -12758,7 +12788,7 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -16742,10 +16772,10 @@
         "${ elementsCount } mensagens removidas dos Favoritos."
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant disabled": [
-        "Assistente de IA ${ LUMO_SHORT_APP_NAME } desativado"
+        "Assistente de IA do ${ LUMO_SHORT_APP_NAME } desativado"
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
-        "Assistente de IA ${ LUMO_SHORT_APP_NAME } ativado"
+        "Assistente de IA do ${ LUMO_SHORT_APP_NAME } ativado"
       ],
       "Address copied to clipboard": [
         "O endereço foi copiado para a área de transferência"
@@ -16944,7 +16974,7 @@
         "Preferências salvas"
       ],
       "Problem reported": [
-        "Problema relatado"
+        "Problema reportado"
       ],
       "Public key trusted": [
         "Chave pública confiável"
@@ -17202,7 +17232,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ numMessages } message": [
         "${ numMessages } mensagem",
@@ -18392,6 +18422,10 @@
       ],
       "Your subdomain is ready": [
         "Seu subdomínio está pronto"
+      ],
+      "Move ${ count } item": [
+        "Mover ${ count } item",
+        "Mover ${ count } itens"
       ]
     },
     "Title header for keys table": {
@@ -18629,6 +18663,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Você poderá atribuir funções assim que o usuário aceitar o convite."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Você não pode alterar a função de administrador da organização enquanto estiver iniciado a sessão com outro usuário. Inicie a sessão com sua própria conta para altera-lá."
       ]
     },
     "Validation": {
@@ -18817,7 +18854,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problema com Wallet"
+        "Problemas no Wallet"
       ]
     },
     "Warning": {

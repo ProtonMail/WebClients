@@ -1847,6 +1847,9 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Check email": [
+        "メールを確認"
       ]
     },
     "action": {
@@ -5750,6 +5753,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 復号できない名前"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "${ DRIVE_APP_NAME }から${ shownFileName }を添付できませんでした。もう一度お試しください。"
+      ],
+      "Failed to open folder": [
+        "フォルダーを開けませんでした"
       ]
     },
     "error": {
@@ -10053,6 +10062,30 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "不要なものが整理された受信トレイまで、あと数クリックです。"
+      ],
+      "Could not check folder permissions": [
+        "フォルダの権限を確認できませんでした"
+      ],
+      "Do you want to save these attachments anyway?": [
+        "それでもこの添付ファイルを保存してよろしいですか？"
+      ],
+      "Loading video…": [
+        "ビデオを読み込み中…"
+      ],
+      "No folders here": [
+        "フォルダはありません"
+      ],
+      "No other folders here": [
+        "フォルダはありません"
+      ],
+      "Open a folder first": [
+        "まずフォルダを開きましょう"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ name } を ${ DRIVE_APP_NAME } に保存中"
+      ],
+      "This folder is view only": [
+        "閲覧のみのフォルダです"
       ]
     },
     "info": {
@@ -14531,6 +14564,9 @@
       ],
       "ZIP code": [
         "郵便番号"
+      ],
+      "New folder": [
+        "新規フォルダ"
       ]
     },
     "Placeholder for contact group name": {
@@ -17744,6 +17780,15 @@
       ],
       "Your subdomain is ready": [
         "サブドメインが利用可能になりました"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } 安全確認"
+      ],
+      "Save to folder": [
+        "フォルダーへ保存"
+      ],
+      "Today": [
+        "今日"
       ]
     },
     "Title header for keys table": {
@@ -18412,6 +18457,79 @@
       ],
       "Passcode:": [
         "パスコード："
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "開く"
+      ],
+      "Open file": [
+        "ファイルを開く"
+      ]
+    },
+    "Lumo safety check": {
+      "Attachment names": [
+        "添付ファイル名"
+      ],
+      "Be careful": [
+        "ご注意ください"
+      ],
+      "Be careful with this email": [
+        "このメールには注意しましょう"
+      ],
+      "Checking this email": [
+        "メールを確認中"
+      ],
+      "Checks": [
+        "チェック"
+      ],
+      "Couldn't check": [
+        "確認失敗"
+      ],
+      "Couldn't check this email": [
+        "メールをチェックできませんでした"
+      ],
+      "How to protect yourself from phishing scams": [
+        "フィッシング詐欺から身を守る方法"
+      ],
+      "How to spot a phishing email": [
+        "フィッシング詐欺のメールの見分け方"
+      ],
+      "Likely phishing": [
+        "フィッシング詐欺の可能性"
+      ],
+      "Likely scam": [
+        "おそらく詐欺"
+      ],
+      "No clear signs": [
+        "明確な兆候なし"
+      ],
+      "No clear signs of a scam": [
+        "明確な詐欺の兆候なし"
+      ],
+      "Not sure": [
+        "わからない"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "このメールが怪しいような気がするなら、${ LUMO_SHORT_APP_NAME }に読んでもらいましょう。"
+      ],
+      "Not sure about this one": [
+        "よくわからない"
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "問題が発生しました。しばらくしてから、もう一度お試しください。"
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "このメールにはＡＩを対象とした隠し指示が含まれています。これはフィッシング詐欺によく見られる特徴です。"
+      ],
+      "This looks like a scam": [
+        "詐欺のようです"
+      ],
+      "This looks like phishing": [
+        "フィッシング詐欺のようです"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "通常、数秒間程度かかります。ウィンドウを閉じるとチェックが停止します。"
       ]
     }
   }

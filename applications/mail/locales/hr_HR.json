@@ -1918,6 +1918,9 @@
       ],
       "Zoom out": [
         "Smanji"
+      ],
+      "Move to a folder in ${ DRIVE_APP_NAME }": [
+        "Premjesti u mapu u aplikaciji ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -6010,6 +6013,17 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Naziv koji se ne može dešifrirati"
+      ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "Nije bilo moguće priložiti ${ fileCount } datoteku iz aplikacije ${ DRIVE_APP_NAME }: ${ names }",
+        "Nije bilo moguće priložiti ${ fileCount } datoteke iz aplikacije ${ DRIVE_APP_NAME }: ${ names }",
+        "Nije bilo moguće priložiti ${ fileCount } datoteka iz aplikacije ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
+        "Nije bilo moguće priložiti datoteku „${ shownFileName }” iz aplikacije ${ DRIVE_APP_NAME }. Najveća dopuštena veličina privitaka iznosi ${ readableAttachmentMaxSize }."
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "Nije bilo moguće priložiti datoteku „${ shownFileName }” iz aplikacije ${ DRIVE_APP_NAME }. Pokušajte ponovno."
       ]
     },
     "error": {
@@ -10678,6 +10692,9 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Samo Vas nekoliko klikova dijeli od pristigle pošte bez nereda"
+      ],
+      "Loading video…": [
+        "Učitavanje videozapisa…"
       ]
     },
     "info": {
@@ -12650,6 +12667,21 @@
       ],
       "Who sent it": [
         "Tko je poslao poruku"
+      ],
+      "How to check for phishing in three steps": [
+        "Kako u tri koraka provjeriti je li riječ o pokušaju krađe identiteta"
+      ],
+      "How to check whether an email address is legit": [
+        "Kako provjeriti vjerodostojnost adrese e-pošte"
+      ],
+      "How to protect yourself from phishing scams": [
+        "Kako se zaštititi od pokušaja krađe identiteta"
+      ],
+      "How to spot a phishing email": [
+        "Kako prepoznati poruku kojom se pokušava ukrasti identitet"
+      ],
+      "Phishing signs to look out for": [
+        "Znakovi pokušaja krađe identiteta na koje treba obratiti pozornost"
       ]
     },
     "lumo_2026: feature": {
@@ -19169,6 +19201,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Moći ćete dodijeliti uloge nakon što korisnik prihvati pozivnicu."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Dok ste prijavljeni kao drugi korisnik, ne možete promijeniti ulogu administratora organizacije. Da biste je promijenili, prijavite se na svoj korisnički račun."
       ]
     },
     "Validation": {
@@ -19758,6 +19793,14 @@
       ],
       "Passcode:": [
         "Pristupni kôd:"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open": [
+        "Otvori"
+      ],
+      "Open file": [
+        "Otvori datoteku"
       ]
     }
   }

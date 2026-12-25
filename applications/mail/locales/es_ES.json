@@ -1908,6 +1908,9 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Save here": [
+        "Guardar aquí"
       ]
     },
     "action": {
@@ -5933,6 +5936,16 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
+        "No se pudo adjuntar ${ fileCount } archivo de ${ DRIVE_APP_NAME }: ${ names }",
+        "No se pudo adjuntar ${ fileCount } archivos de ${ DRIVE_APP_NAME }: ${ names }"
+      ],
+      "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
+        "No se pudo adjuntar ${ shownFileName } de ${ DRIVE_APP_NAME }. Inténtelo de nuevo."
+      ],
+      "Failed to open folder": [
+        "Error al abrir carpeta"
       ]
     },
     "error": {
@@ -10447,6 +10460,21 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Estás a solo unos clics de tener una bandeja de entrada ordenada"
+      ],
+      "Could not check folder permissions": [
+        "No pudo verificar los permisos de la carpeta"
+      ],
+      "Loading video…": [
+        "Cargando vídeo…"
+      ],
+      "More storage for your import": [
+        "Más almacenamiento para tu importación"
+      ],
+      "No folders here": [
+        "No hay carpetas aquí."
+      ],
+      "This folder is view only": [
+        "Esta carpeta es solo de visualización"
       ]
     },
     "info": {
@@ -11885,6 +11913,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Unlocks free trial": [
+        "Desbloquea la prueba gratuita"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12407,6 +12438,15 @@
       ],
       "Who sent it": [
         "Quien lo mando"
+      ],
+      "How to check whether an email address is legit": [
+        "Como revisar si una dirección de correo es legítima"
+      ],
+      "How to protect yourself from phishing scams": [
+        "Como protegerte de las estafas de suplantación"
+      ],
+      "Phishing signs to look out for": [
+        "Señales de suplantación a las que prestar atención"
       ]
     },
     "lumo_2026: feature": {
@@ -15174,6 +15214,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "New folder": [
+        "Nueva carpeta"
       ]
     },
     "Placeholder for contact group name": {
@@ -18523,6 +18566,9 @@
       ],
       "Your subdomain is ready": [
         "Tu subdominio está listo"
+      ],
+      "Save to folder": [
+        "Guardar en carpeta"
       ]
     },
     "Title header for keys table": {
@@ -19303,6 +19349,21 @@
       ],
       "Passcode:": [
         "Código de acceso:"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open file": [
+        "Abrir archivo"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
       ]
     }
   }

@@ -770,7 +770,7 @@
         "Dölj avancerade PGP-inställningar"
       ],
       "Hide attachment details": [
-        "Dölj detaljer om bilaga"
+        "Dölj bilagedetaljer"
       ],
       "Hide details": [
         "Dölj detaljer"
@@ -969,7 +969,7 @@
         "Markera legitimt"
       ],
       "Maximize composer": [
-        "Maximera redigeringsfönster"
+        "Maximera redigerare"
       ],
       "Maybe": [
         "Kanske"
@@ -1050,7 +1050,7 @@
         "Flytta alla till arkiv"
       ],
       "Move all to trash": [
-        "Flytta alla till papperskorg"
+        "Flytta alla till Papperskorg"
       ],
       "move emails to": [
         "flytta e-post till"
@@ -1077,10 +1077,10 @@
         "Flytta till Inkorg (inte Skräppost)"
       ],
       "Move to spam": [
-        "Flytta till skräppost"
+        "Flytta till Skräppost"
       ],
       "Move to spam and unsubscribe": [
-        "Flytta till skräppost och avsluta prenumeration"
+        "Flytta till Skräppost och avsluta prenumeration"
       ],
       "Move to trash": [
         "Flytta till papperskorg"
@@ -1521,7 +1521,7 @@
         "Visa avancerade PGP-inställningar"
       ],
       "Show attachment details": [
-        "Visa detaljer om bilaga"
+        "Visa bilagedetaljer"
       ],
       "Show details": [
         "Visa detaljer"
@@ -1611,10 +1611,10 @@
         "Sluta markera som läst"
       ],
       "Stop moving to Archive": [
-        "Sluta flytta till arkiv"
+        "Sluta flytta till Arkiv"
       ],
       "Stop moving to Trash": [
-        "Sluta flytta till papperskorg"
+        "Sluta flytta till Papperskorg"
       ],
       "Stop uploading": [
         "Sluta ladda upp"
@@ -1987,7 +1987,7 @@
     },
     "Adding expiration to a message will create an expiring message": {
       "Expiring message": [
-        "Utlöpta meddelanden"
+        "Meddelande som löper ut"
       ]
     },
     "Addon": {
@@ -2170,7 +2170,7 @@
         "Data finns kvar på din enhet men kräver en engångsnedladdning och kompatibel hårdvara"
       ],
       "Fast and secure. No logs are kept.": [
-        "Snabbt och säkert. Inga loggar förs."
+        "Snabbt och säkert. Inga loggar behålls."
       ],
       "No logs are kept to protect your privacy. Faster processing.": [
         "Inga loggar sparas för att skydda din integritet. Snabbare bearbetning."
@@ -2580,13 +2580,13 @@
         "${ participantName } hade accepterat en inbjudan till denna händelse."
       ],
       "${ participantName } had accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } hade accepterat din inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade accepterat din inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
-        "${ participantName } hade accepterat din inbjudan och föreslog en ny tid för denna händelse. Svaret och förslaget är inaktuella."
+        "${ participantName } hade accepterat din inbjudan och föreslagit en ny tid för denna händelse. Svaret och förslaget är inaktuella."
       ],
       "${ participantName } had declined an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } hade avböjt en inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade avböjt en inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had declined an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } hade avböjt en inbjudan och föreslog en ny tid för denna händelse. Svar och förslag är inaktuella."
@@ -2652,7 +2652,7 @@
         "${ participantName } har preliminärt accepterat en inbjudan till denna händelse."
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } hade preliminärt accepterat din inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade preliminärt accepterat din inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } har preliminärt accepterat din inbjudan och föreslagit en ny tid för denna händelse. Svar och förslag är inaktuella."
@@ -2967,7 +2967,7 @@
         "koppar"
       ],
       "cyan-blue azure": [
-        "cyan"
+        "cyanblå azur"
       ],
       "dandelion": [
         "maskros"
@@ -3018,7 +3018,7 @@
         "majs"
       ],
       "mughal green": [
-        "mogulgrön"
+        "mughalgrön"
       ],
       "ocean": [
         "hav"
@@ -3093,7 +3093,7 @@
         "jordgubb"
       ],
       "vivid auburn": [
-        "intensiv kastanjebrun"
+        "livfullt rödbrun"
       ],
       "white": [
         "vit"
@@ -3113,7 +3113,7 @@
         "Gå till utkast"
       ],
       "Go to Inbox": [
-        "Gå till inkorg"
+        "Gå till Inkorg"
       ],
       "Go to Sent": [
         "Gå till Skickat"
@@ -3125,7 +3125,7 @@
         "Gå till Stjärnmärkt"
       ],
       "Go to Trash": [
-        "Gå till papperskorg"
+        "Gå till Papperskorg"
       ],
       "New message": [
         "Nytt meddelande"
@@ -3205,7 +3205,7 @@
         "Redigera och schemalägg på nytt"
       ],
       "Message saved to Drafts": [
-        "Meddelande sparat i utkast"
+        "Meddelande sparat i Utkast"
       ],
       "Quit import customization?": [
         "Avsluta importanpassning?"
@@ -4230,7 +4230,7 @@
         "${ DOCS_SHORT_APP_NAME } i ${ DRIVE_APP_NAME } låter dig arbeta tillsammans med andra i en säker, krypterad miljö."
       ],
       "${ manageBlockedAddressesSettingsLink } in settings.": [
-        "${ manageBlockedAddressesSettingsLink } i inställningar."
+        "${ manageBlockedAddressesSettingsLink } i Inställningar."
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated 24/7 monitoring of suspicious activity — including escalation to security specialists.": [
         "${ PROTON_SENTINEL_NAME } skyddar ditt konto med dedikerad övervakning 24/7 av misstänkt aktivitet – inklusive eskalering till säkerhetsspecialister."
@@ -4254,7 +4254,7 @@
         "Även inkluderat"
       ],
       "Automatically clear out emails moved to Trash and Spam more than 30 days ago.": [
-        "Rensa automatiskt bort e-post som flyttats till papperskorg och skräppost för mer än 30 dagar sedan."
+        "Rensa automatiskt bort e-post som flyttats till Papperskorg och Skräppost för mer än 30 dagar sedan."
       ],
       "Automatically forward incoming email to another email address.": [
         "Vidarebefordra automatiskt inkommande e-post till annan e-postadress."
@@ -4269,7 +4269,7 @@
         "Tillbaka till Free, om du inte uppgraderar"
       ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blocka Googles möjlighet att profilera dig. Gmail kan inte se vad du gör i ${ MAIL_APP_NAME }."
+        "Blockera Googles möjlighet att profilera dig. Gmail kan inte se vad du gör i ${ MAIL_APP_NAME }."
       ],
       "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
         "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_DAYS } dag med ${ mailPlusName }, gratis.",
@@ -4297,7 +4297,7 @@
         "Tar bort kontakter... Detta kan ta några minuter. När processen är klar kan du stänga detta fönster."
       ],
       "Don’t want to send your email right now? Schedule it for exactly the right time.": [
-        "Vill du inte skicka din e-post just nu? Schemalägg det för exakt rätt tid."
+        "Vill du inte skicka ditt mejl just nu? Schemalägg det för exakt rätt tid."
       ],
       "Easily access your email and calendar on desktop and mobile.": [
         "Enkel åtkomst till din e-post och kalender på stationär dator och mobil."
@@ -4336,7 +4336,7 @@
         "Full åtkomst till ${ mailPlusName }"
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Bli aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "Google can't profile you here": [
         "Google kan inte profilera dig här"
@@ -4485,7 +4485,7 @@
         "Uppgradera för att få ${ activatePmUser } för en kortare e-postadress som är lätt att komma ihåg utöver din nuvarande."
       ],
       "Use ${ MAIL_APP_NAME } to sign in to online services since, unlike other email providers, we will never track your data and share it with third parties.": [
-        "Använd ${ MAIL_APP_NAME } för att logga in på tjänster online eftersom vi, till skillnad från andra e-postleverantörer, aldrig kommer att spåra din data och dela den med tredje part."
+        "Använd ${ MAIL_APP_NAME } för att logga in på tjänster online eftersom vi, till skillnad från andra e-postleverantörer, aldrig kommer att spåra dina data och dela dem med tredje part."
       ],
       "Use Drag and Drop to rank merging priority between contacts. Uncheck the contacts you do not want to merge.": [
         "Använd dra och släpp för att ange prioritet vid sammanslagning av kontakter. Avmarkera kontakterna du inte vill sammanfoga."
@@ -4500,7 +4500,7 @@
         "Vi hittade inga kända spårare och spårnings-URL:er i detta e-postmeddelande."
       ],
       "We will pause imports at 80% storage to reserve space for new messages.": [
-        "Vi kommer pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
+        "Vi kommer att pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
       ],
       "We'll import your old emails and sync new messages from Gmail going forward": [
         "Vi kommer importera din gamla e-post och synkronisera nya meddelanden från Gmail framöver."
@@ -4512,7 +4512,7 @@
         "Vi påminner dig innan den slutar"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
+        "Vi tycker att det är tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta. Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
       ],
       "When do you want your message to be sent?": [
         "När vill du att ditt meddelande ska skickas?"
@@ -4524,10 +4524,10 @@
         "Med anpassad snooze kan du dölja e-post och ställa in dem att dyka upp igen vid en bättre tid."
       ],
       "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har redan en Gmail-adress som vidarebefordras till ${ MAIL_APP_NAME }. Anslut den nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
+        "Du har redan en Gmail-adress som vidarebefordrar till ${ MAIL_APP_NAME }. Anslut den nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
       ],
       "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har redan Gmail-adresser som vidarebefordras till ${ MAIL_APP_NAME }. Anslut en nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
+        "Du har redan Gmail-adresser som vidarebefordrar till ${ MAIL_APP_NAME }. Anslut en nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Du kan importera händelser i iCal-format (ICS-fil). Filen bör ha en maximal storlek på ${ MAX_IMPORT_FILE_SIZE_STRING } och ha upp till ${ MAX_IMPORT_EVENTS_STRING } händelser. Om din fil är större, dela upp den i mindre filer."
@@ -4566,7 +4566,7 @@
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera ${ newUserStorageText } av dina senaste Gmail-meddelanden"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
-        "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
+        "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi importerar endast dina senaste Gmail-meddelanden."
       ],
       "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
         "Ditt paket stöder ${ MAX_SYNC_FREE_USER } Gmail-adress.",
@@ -4830,12 +4830,12 @@
         "Händelseinformation är krypterad. Logga in igen för att återställa kalendern och dekryptera dina data. ${ learnMoreLink }"
       ],
       "Event details cannot be decrypted. ${ whyNotLink }": [
-        "Händelseinformation kan inte dekrypteras. ${ whyNotLink }"
+        "Händelsedetaljerna kan inte dekrypteras. ${ whyNotLink }"
       ]
     },
     "Email reminder error": {
       "Event is no longer in your calendar": [
-        "Händelse är inte i din kalender längre"
+        "Händelse är inte längre i din kalender"
       ]
     },
     "Email reminder out of date alert": {
@@ -4947,7 +4947,7 @@
         "Alternativ för alias kunde inte lösas"
       ],
       "Aliases could not be loaded": [
-        "Alias kunde inte läsas in"
+        "Alias kunde inte laddas"
       ],
       "Amount above the maximum.": [
         "Belopp över det maximala."
@@ -5199,7 +5199,7 @@
         "Misslyckades att avkryptera revisionsmetadata"
       ],
       "Failed to encrypt attachment. Please try again.": [
-        "Misslyckades att kryptera bilaga. Försök igen."
+        "Misslyckades med att kryptera bilaga. Försök igen."
       ],
       "Failed to expand folder": [
         "Misslyckades att expandera mapp"
@@ -5467,7 +5467,7 @@
         "Aktivera din sökning igen"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
-        "Kontrollera om ditt ABN är registrerat för moms vid gränsöverskridande handel"
+        "Kontrollera om ditt ABN är registrerat för gränsöverskridande moms."
       ],
       "Please complete the billing details": [
         "Vänligen fyll i faktureringsuppgifterna"
@@ -6331,7 +6331,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -6553,7 +6553,7 @@
     },
     "forwardmessage": {
       "Date: On ${ date }": [
-        "Datum: ${ date }"
+        "Datum: På ${ date }"
       ],
       "From: ${ senderString }": [
         "Från: ${ senderString }"
@@ -6610,7 +6610,7 @@
         "Blockera e-postkommunikation från bedragare permanent."
       ],
       "Block unsavory senders": [
-        "Blockera otrevliga avsändare"
+        "Blockera obehagliga avsändare"
       ],
       "Bravo for making your email even more secure, convenient, and relevant! We've upped your free storage to a total of 1 GB.": [
         "Bravo för att göra din e-post ännu säkrare, bekvämare och mer relevant! Vi har utökat ditt gratis lagringsutrymme till totalt 1 GB."
@@ -6622,7 +6622,7 @@
         "Gör anspråk på ${ BRAND_NAME }-adress"
       ],
       "Complete this checklist within ${ daysCount } to double your storage for free.": [
-        "Fyll i denna checklista inom ${ daysCount } för att dubbla ditt lagringsutrymme gratis."
+        "Slutför denna checklista inom ${ daysCount } för att fördubbla ditt lagringsutrymme gratis."
       ],
       "Discover privacy features": [
         "Upptäck integritetsfunktioner"
@@ -7332,7 +7332,7 @@
         "${ MEET_APP_NAME } är en end-to-end-krypterad lösning för videokonferenser. Lägg till den i ditt paket för att hålla säkra möten."
       ],
       "${ MEET_APP_NAME } seats": [
-        "Användarplatserför ${ MEET_APP_NAME }"
+        "Användarplatser för ${ MEET_APP_NAME }"
       ],
       "${ n } unread conversation": [
         "${ n } oläst konversation",
@@ -7477,7 +7477,7 @@
         "${ VPN_APP_NAME } maskerar din IP-adress så webbplatser inte kan identifiera dig."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om dark web** om dina uppgifter någonsin läcker."
+        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om mörka webben** om dina uppgifter någonsin läcker."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } medlem)",
@@ -7533,7 +7533,7 @@
         "Ett telefonnummer kan endast användas för att verifiera ett ${ BRAND_NAME }-konto"
       ],
       "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
-        "En snabb genomgång av vad jag kan hjälpa dig med i din inkorg, från att hitta gamla mail till att göra utkast, och vad jag inte kan göra."
+        "En snabb genomgång av vad jag kan hjälpa till med i din inkorg, från att hitta gamla mejl till att utforma svar, och vad jag inte kan göra."
       ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "En begäran om att avsluta prenumeration från denna e-postlista kommer att skickas till avsändaren av nyhetsbrevet och behandlas automatiskt."
@@ -7717,10 +7717,10 @@
         "Är du säker på att du vill kasta din import?"
       ],
       "Are you sure you want to move all messages in this location to archive?": [
-        "Är du säker på att du vill flytta alla meddelanden på denna plats till arkiv?"
+        "Är du säker på att du vill flytta alla meddelanden på denna plats till Arkiv?"
       ],
       "Are you sure you want to move all messages in this location to trash?": [
-        "Är du säker på att du vill flytta alla meddelanden på denna plats till papperskorg?"
+        "Är du säker på att du vill flytta alla meddelanden på denna plats till Papperskorg?"
       ],
       "Are you sure you want to permanently delete ${ count } conversation?": [
         "Är du säker på att du vill ta bort ${ count } konversation permanent?",
@@ -7900,7 +7900,7 @@
         "Stäng denna skärm för att avsluta."
       ],
       "Composer:": [
-        "Redigeringsfönster:"
+        "Redigerare:"
       ],
       "Confirm phishing report": [
         "Bekräfta nätfiskerapport"
@@ -8037,7 +8037,7 @@
         "Visste du detta ? Vi har reserverat en kortare e-postadress för dig. Det är ditt användarnamn följt av “@${ PM_DOMAIN }“."
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+        "Rabatter beräknas på det ordinarie månadspriset. Din prenumeration förnyas till ordinarie årspriset när faktureringsperioden löper ut."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Upptäck nya funktioner upplåsta och börja använda dem direkt!"
@@ -8077,7 +8077,7 @@
         "Glöm inte att dela lösenordet med mottagaren"
       ],
       "Don't have time to tackle an important email now, but don't want to forget about it? Set a better time for it to appear in your inbox.": [
-        "Har du inte tid att ta itu med ett viktigt e-post nu, men vill inte glömma det? Ställ in en bättre tid för att den ska visas i din inkorg."
+        "Har du inte tid att ta itu med ett viktigt mejl nu, men vill inte glömma det? Ställ in en bättre tid för att det ska visas i din inkorg."
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "Ser du inget? Kom ihåg att stänga av popup-blockerare."
@@ -8113,7 +8113,7 @@
         "Gör ett utkast ${ kind }"
       ],
       "Draft a ${ kind } to ${ recipient }": [
-        "Gör ett ${ kind } till ${ recipient }"
+        "Utkast ${ kind } till ${ recipient }"
       ],
       "Draft an ${ kind }": [
         "Upprätta ett ${ kind }"
@@ -8182,7 +8182,7 @@
         "E-postadress"
       ],
       "Email copied to clipboard": [
-        "E-post kopierat till urklipp"
+        "E-post kopierad till urklipp"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
         "E-postlagring är endast tillgängligt för domäner som du redan äger. Domänregistrering är för närvarande inte tillgänglig via ${ BRAND_NAME }. Du kan lagra e-post för domäner som är registrerade hos vilken domänregistrator som helst."
@@ -8355,7 +8355,7 @@
         "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
-        "Ge inkommande räkningar en färgkodad etikett, t.ex. “${ suggestedLabelName }“. När de har betalats ändrar du etiketten till “${ suggestedPaidLabelName }“."
+        "Ge inkommande räkningar en färgkodad etikett, t.ex. “${ suggestedLabelName }“. När de är betalda ändrar du etiketten till “${ suggestedPaidLabelName }“."
       ],
       "Gmail connected": [
         "Gmail ansluten"
@@ -8428,10 +8428,10 @@
         "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
       "If your alias is sold, leaked, or abused, simply disable it to stop receiving spam.": [
-        "Om ditt alias säljs, läcker eller missbrukas är det bara att inaktivera det för att sluta ta emot skräppost."
+        "Om ditt alias säljs, läcks eller missbrukas är det bara att inaktivera det för att sluta ta emot skräppost."
       ],
       "If your password ends up on the dark web, ${ BRAND_NAME } can tell you which service your data was leaked from and how to halt the damage.": [
-        "Om ditt lösenord hamnar på den mörka webben kan ${ BRAND_NAME } berätta för dig vilken tjänst din data läckte från och hur du stoppar skadan."
+        "Om ditt lösenord hamnar på den mörka webben kan ${ BRAND_NAME } berätta för dig vilken tjänst dina data läckte från och hur du stoppar skadan."
       ],
       "Image description": [
         "Bildbeskrivning"
@@ -8477,7 +8477,7 @@
         "Inkludera Skräppost/Papperskorg."
       ],
       "Include your prompt and the response to help us improve accuracy.": [
-        "Inkludera din prompt och svaret för att hjälpa oss förbättra noggrannhet."
+        "Inkludera din prompt och svaret för att hjälpa oss förbättra noggrannheten."
       ],
       "Included": [
         "Inkluderad"
@@ -8681,10 +8681,10 @@
         "Meddelande kommer att skickas imorgon kl. ${ formattedTime }"
       ],
       "Messages in Spam/Trash will automatically be deleted after 30 days.": [
-        "Meddelanden i Skräp-/Papperskorgen kommer automatiskt att tas bort efter 30 dagar."
+        "Meddelanden i Skräppost/Papperskorg kommer automatiskt att tas bort efter 30 dagar."
       ],
       "Messages that have been in trash and spam more than 30 days will be automatically deleted.": [
-        "Meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar kommer att tas bort automatiskt."
+        "Meddelanden som har legat i Papperskorg och Skräppost i mer än 30 dagar kommer att tas bort automatiskt."
       ],
       "Messages to all your email addresses will go to your inbox.": [
         "Meddelanden till alla dina e-postadresser kommer att hamna i din inkorg."
@@ -8717,7 +8717,7 @@
         "Flytta hit"
       ],
       "Move one-time code emails to Trash on copy": [
-        "Flytta engångs-kodeks e-post till Papperskorg när de kopieras"
+        "Flytta e-postmeddelanden med engångskoder till Papperskorgen vid kopiering"
       ],
       "Move their past emails to Archive. You can still search them.": [
         "Flytta de här gamla mejlen till Arkiv. Du kan fortfarande söka efter dem"
@@ -8900,7 +8900,7 @@
         "Våra varningar prioriterar säkerhet. Om du inte känner igen någon av intrångsinformationen kan du lugnt ignorera denna rapport."
       ],
       "Our system flagged this as suspicious. If it is not a phishing or scam email, mark as legitimate.": [
-        "Vårt system flaggade detta som misstänkt. Om det inte är ett nätfiske eller bedrägerimeddelande, markera som legitimt."
+        "Vårt system flaggade detta som misstänkt. Om det inte är ett nätfiske eller bedrägerimeddelande, markera det som legitimt."
       ],
       "Our system flagged this message as a phishing attempt. Please check to ensure that it is legitimate.": [
         "Vårt system flaggade detta meddelande som ett nätfiskeförsök. Kontrollera för att säkerställa att det är legitimt."
@@ -8976,7 +8976,7 @@
         "Välj vilken e-postadress eller adresser som ska läggas till i ${ groupName }."
       ],
       "Please share what the issue is": [
-        "Berätta vad problemet är"
+        "Dela vad problemet är"
       ],
       "Please share what you expected": [
         "Dela vad du förväntade dig"
@@ -9042,7 +9042,7 @@
         "Privat genom design."
       ],
       "Proofread selection": [
-        "Korrekturläs markering"
+        "Korrekturläs urval"
       ],
       "Proofread text": [
         "Korrekturläs text"
@@ -9136,7 +9136,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration…"
+        "Registrerar din prenumeration …"
       ],
       "Remember to update this in your password manager or wherever you keep your account and login information.": [
         "Kom ihåg att uppdatera detta i din lösenordshanterare eller var du än förvarar ditt konto och inloggningsinformation."
@@ -9169,7 +9169,7 @@
         "svara alla"
       ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
-        "Att rapportera ett meddelande som ett nätfiskeförsök kommer skicka meddelandet till oss så att vi kan analysera det och förbättra våra filter. Detta innebär att vi kommer kunna se innehållet i meddelandet i sin helhet."
+        "Att rapportera ett meddelande som ett nätfiskeförsök kommer att skicka meddelandet till oss så att vi kan analysera det och förbättra våra filter. Detta innebär att vi kommer kunna se innehållet i meddelandet i sin helhet."
       ],
       "Request read receipt": [
         "Begär läskvitto"
@@ -9187,7 +9187,7 @@
         "Revidera ${ draft }"
       ],
       "Rewrote and readdressed": [
-        "skrev om och adresserade på nytt"
+        "Skrev om och adresserade på nytt"
       ],
       "Rewrote and readdressed the draft": [
         "Skrev om och omarbetade utkastet"
@@ -9411,7 +9411,7 @@
         "Håll dig ansluten utan ansträngning genom att aktivera följande VPN-inställningar:"
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
-        "Lagringsmöjligheter stöds inte av den där webbläsaren och vi behöver stöd för det för att aktivera sökning av meddelandeinnehåll."
+        "Lagringsmöjligheter stöds inte av den här webbläsaren och vi behöver detta stöd för att aktivera sökning av meddelandeinnehåll."
       ],
       "Subdomains can't be changed after creation.": [
         "Underdomäner kan inte ändras efter att de har skapats."
@@ -9540,13 +9540,13 @@
         "Det finns inga meddelanden från denna avsändare i din inkorg."
       ],
       "There has been an error with the signature used to verify the contact details, which may be the result of a password reset.": [
-        "Det har uppstått ett fel med signaturen som används för att verifiera kontaktuppgifterna, vilket kan vara resultatet av en lösenordsåterställning."
+        "Det har uppstått ett fel med signaturen som användes för att verifiera kontaktuppgifterna, vilket kan vara resultatet av en lösenordsåterställning."
       ],
       "These conversations are kept here based on your organization's data retention policy.": [
         "Dessa konversationer sparas här baserat på din organisations policy för datalagring."
       ],
       "They can't spam you if they don't know your email address. Protect your inbox with hide-my-email aliases.": [
-        "De kan inte skicka skräppost till dig om de inte känner till din e-postadress. Skydda din inkorg med hide-my-email."
+        "De kan inte skicka skräppost till dig om de inte känner till din e-postadress. Skydda din inkorg med hide-my-email-alias."
       ],
       "Thinking about this": [
         "Tänker på detta"
@@ -9567,7 +9567,7 @@
         "Denna konversation innehåller ett eller flera utlöpta meddelanden"
       ],
       "This conversation contains trashed messages.": [
-        "Denna konversation innehåller kastade meddelanden."
+        "Denna konversation innehåller meddelanden som har slängts i papperskorgen."
       ],
       "This conversation will be marked as spam. Would you also like to unsubscribe from future emails?": [
         "Denna konversation kommer att markeras som skräppost. Vill du också avsluta prenumeration på kommande e-postmeddelanden?",
@@ -9644,13 +9644,13 @@
         "Detta meddelande kommer att flyttas till “Utkast“ så du kan redigera det. Du måste schemalägga det igen när det ska skickas."
       ],
       "This message will be purged on ${ value }": [
-        "Detta meddelande kommer att tömmas den ${ value }"
+        "Detta meddelande kommer att rensas den ${ value }"
       ],
       "This message will be purged today at ${ value }": [
-        "Detta meddelande kommer att tömmas bort idag kl. ${ value }"
+        "Detta meddelande kommer att raderas idag kl. ${ value }"
       ],
       "This message will be purged tomorrow at ${ value }": [
-        "Detta meddelande kommer att tömmas imorgon kl. ${ value }"
+        "Detta meddelande kommer att rensas imorgon kl. ${ value }"
       ],
       "This message will be sent in the morning at ${ formattedTime }": [
         "Detta meddelande kommer att skickas på morgonen kl. ${ formattedTime }."
@@ -9668,13 +9668,13 @@
         "Detta meddelande kommer att skickas imorgon kl. ${ formattedTime }"
       ],
       "This message will expire ${ formattedDate }": [
-        "Detta meddelande kommer löpa ut ${ formattedDate }"
+        "Detta meddelande kommer att löpa ut ${ formattedDate }"
       ],
       "This message will expire on ${ value }": [
         "Detta meddelande kommer löpa ut den ${ value }"
       ],
       "This message will expire today at ${ value }": [
-        "Detta meddelande kommer löpa ut idag kl. ${ value }"
+        "Detta meddelande kommer att löpa ut idag kl. ${ value }"
       ],
       "This message will expire tomorrow at ${ value }": [
         "Detta meddelande kommer löpa ut imorgon kl. ${ value }"
@@ -9725,7 +9725,7 @@
         "För att lägga till en ny bokningssida, uppgradera ditt paket."
       ],
       "To avoid getting sidetracked by the open tabs in your browser, use the desktop app.": [
-        "För att undvika att bli av med de öppna flikarna i din webbläsare, använd appen för stationär dator."
+        "För att undvika att bli av med de öppna flikarna i din webbläsare, använd skrivbordsappen."
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
         "För att slutföra din betalning, skicka ${ btcAmountBold } till adressen nedan."
@@ -9933,7 +9933,7 @@
         "URL: ${ unsubscribeMethods.HttpClient }"
       ],
       "Use different email addresses for different purposes so you can easily separate your emails by work, personal, or other areas.": [
-        "Använd olika e-postadresser för olika ändamål, så att du enkelt kan hålla isär e-post som rör arbete, privatliv eller andra områden."
+        "Använd olika e-postadresser för olika ändamål så att du enkelt kan separera din e-post efter arbete, personligt eller andra områden."
       ],
       "Use keyboard shortcuts to manage your email faster.": [
         "Använd tangentbordsgenvägar för att hantera din e-post snabbare."
@@ -9972,7 +9972,7 @@
         "Varning"
       ],
       "We apologize. This might have been a mistake from our side. Can you please confirm that you want to mark this email as a legitimate one?": [
-        "Vi ber om ursäkt. Detta kan ha varit ett misstag från vår sida. Kan du bekräfta att du vill markera detta e-postmeddelande som ett legitimt?"
+        "Vi ber om ursäkt. Detta kan ha varit ett misstag från vår sida. Kan du bekräfta att du vill markera detta e-postmeddelande som ett legitimt e-postmeddelande?"
       ],
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "Vi blockerade följande annonsörer och organisationer från att se när du öppnar detta e-postmeddelande, vilken enhet du använder och var du befinner dig."
@@ -10021,7 +10021,7 @@
         "Vi aviserar dig när importen är klar."
       ],
       "We'll remind you to verify your password again later": [
-        "Vi kommer påminna dig om att verifiera ditt lösenord igen senare"
+        "Vi kommer att påminna dig om att verifiera ditt lösenord igen senare"
       ],
       "We'll send a new verification code to ${ strong }": [
         "Vi skickar en ny verifieringskod till ${ strong }"
@@ -10114,7 +10114,7 @@
         "Du kan lägga till en domän eller underdomän senare under Inställningar."
       ],
       "You can add it as an attachment or display it inline in your mail body.": [
-        "Du kan lägga till den som en bilaga eller visa den inline i din e-posttext."
+        "Du kan lägga till den som en bilaga eller visa den direkt i meddelandetexten."
       ],
       "You can add your own custom domain to ${ MAIL_APP_NAME }": [
         "Du kan lägga till din egen anpassade domän till ${ MAIL_APP_NAME }"
@@ -10167,7 +10167,7 @@
         "Du har inga meddelanden här"
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "You have ${ totalLabel } in your inbox.": [
         "Du har ${ totalLabel } i din inkorg."
@@ -10359,7 +10359,7 @@
         "Dina filer kommer att krypteras och sedan sparas"
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
-        "Din kostnadsfria provperiod har avslutats. Teckna en prenumeration nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
+        "Din kostnadsfria provperiod har avslutats. Prenumerera nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "Din gratis provperiod har konverterats till en ${ cycle }-månaders prenumeration. Ditt förnyelsedatum är ${ nextBillingDate }."
@@ -10405,7 +10405,7 @@
         "Ditt meddelande kommer löpa ut idag."
       ],
       "Your message will expire tomorrow.": [
-        "Ditt meddelande kommer löpa ut imorgon."
+        "Ditt meddelande kommer att löpa ut imorgon."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
         "Ditt nästa faktureringsdatum är ${ renewalTime }. Du kan avbryta när som helst."
@@ -10455,6 +10455,9 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du är bara några klick bort från en skräpfri inkorg"
+      ],
+      "Loading video…": [
+        "Laddar video …"
       ]
     },
     "info": {
@@ -10579,7 +10582,7 @@
         "Kasta utkast"
       ],
       "Expand / contract composer": [
-        "Expandera / dra ihop kompositör"
+        "Expandera / dra ihop redigerare"
       ],
       "Filter": [
         "Filter"
@@ -10636,7 +10639,7 @@
         "Markera som oläst"
       ],
       "Minimize / maximize composer": [
-        "Minimera / maximera kompositör"
+        "Minimera / maximera redigerare"
       ],
       "Move down": [
         "Flytta ner"
@@ -10669,7 +10672,7 @@
         "Nytt meddelande"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Öppna ${ LUMO_SHORT_APP_NAME } / fokusinmatning"
+        "Öppna ${ LUMO_SHORT_APP_NAME } / fokusera på inmatningsfältet"
       ],
       "Open command panel": [
         "Öppna kommandopanel"
@@ -10741,7 +10744,7 @@
         "Grundläggande navigering"
       ],
       "Composer shortcuts": [
-        "Kompositörsgenvägar"
+        "Redigeringsgenvägar"
       ],
       "Desktop app navigation": [
         "Navigering i skrivbordsapp"
@@ -10803,7 +10806,7 @@
         "/månad"
       ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
-        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och utvecklingsarbetsflöden."
+        "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och arbetsflöden inom utveckling."
       ],
       "Account holder": [
         "Kontoinnehavare"
@@ -10968,7 +10971,7 @@
         "Kopia"
       ],
       "Cc": [
-        "Cc"
+        "Kopia"
       ],
       "Choose what to do instead": [
         "Välj vad du ska göra istället"
@@ -11013,7 +11016,7 @@
         "Företagsnamn"
       ],
       "Composer": [
-        "Kompositör"
+        "Redigerare"
       ],
       "Conditions": [
         "Villkor"
@@ -11124,7 +11127,7 @@
         "Drive"
       ],
       "Dropped frames": [
-        "Borttagna bilder"
+        "Tappade bildrutor"
       ],
       "Duration": [
         "Varaktighet"
@@ -11190,7 +11193,7 @@
         "Löper ut"
       ],
       "Export size": [
-        "Export storlek"
+        "Exportstorlek"
       ],
       "Extended address": [
         "Utökad adress"
@@ -11379,7 +11382,7 @@
         "Plats"
       ],
       "Log performance": [
-        "Logprestanda"
+        "Logga prestanda"
       ],
       "Long tasks (≥ 50 ms)": [
         "Långa uppgifter (≥ 50 ms)"
@@ -11397,7 +11400,7 @@
         "Huvud"
       ],
       "Main reason for cancelling": [
-        "Huvudsaklig anledning till att avbryta"
+        "Huvudsaklig anledning för att avbryta"
       ],
       "Manage categories": [
         "Hantera kategorier"
@@ -11580,7 +11583,7 @@
         "Kampanjer"
       ],
       "Promotions - Deals, offers, and marketing emails": [
-        "Erbjudanden - Erbjudanden, kampanjer och marknadsförings-e-post"
+        "Kampanjer – Erbjudanden, förmåner och marknadsföringsmejl"
       ],
       "Proration": [
         "Proportionell beräkning"
@@ -11688,7 +11691,7 @@
         "Socialt"
       ],
       "Social - Social media updates, activity, and messages": [
-        "Socialt - Uppdateringar, aktivitet och meddelanden från sociala medier"
+        "Socialt - Uppdateringar, aktivitet och meddelanden i sociala medier"
       ],
       "Social media updates and activity": [
         "Uppdateringar och aktivitet i sociala medier"
@@ -11712,7 +11715,7 @@
         "Uttryck"
       ],
       "Store state": [
-        "Lagra tillstånd"
+        "Store tillstånd"
       ],
       "Street address": [
         "Gatuadress"
@@ -11778,7 +11781,7 @@
         "Transaktioner"
       ],
       "Transactions - Receipts, bookings, bills, and orders": [
-        "Transaktioner - Kvitton, bokningar, fakturor och beställningar"
+        "Transaktioner - Kvitton, bokningar, räkningar och beställningar"
       ],
       "Undisclosed Recipients": [
         "Hemliga mottagare"
@@ -11802,7 +11805,7 @@
         "Uppdateringar"
       ],
       "Updates - Automated confirmations, alerts, and account updates": [
-        "Uppdateringar - Automatiska bekräftelser, aviseringar och kontouppdateringar"
+        "Uppdateringar - Automatiska bekräftelser, varningar och kontouppdateringar"
       ],
       "Upload picture": [
         "Ladda upp bild"
@@ -12011,7 +12014,7 @@
         "Lägg till en presentkod"
       ],
       "Add formatting, links or images": [
-        "Lägg till formattering, länkar eller bilder"
+        "Lägg till formatering, länkar eller bilder"
       ],
       "Advanced auto-reply options": [
         "Avancerade alternativ för automatiskt svar"
@@ -12516,13 +12519,13 @@
         "Bokningssidor"
       ],
       "Browser, mobile, and desktop apps": [
-        "Appar för webbläsare, mobil och stationär dator"
+        "Appar för webbläsare, mobil och skrivbord"
       ],
       "Built-in chat": [
         "Inbyggd chatt"
       ],
       "End-to-end encrypted screen sharing and ephemeral in-call chat": [
-        "End-to-end-krypterad skärmdelning och kortvarig chatt i samtal"
+        "End-to-end-krypterad skärmdelning och tillfällig chatt under samtalet"
       ],
       "Hosts can record meetings locally on their computers": [
         "Värdar kan spela in möten lokalt på sina datorer"
@@ -12558,7 +12561,7 @@
         "${ seats } användarplatser inkluderade"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-användarplatser under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-platser under provperioden."
       ]
     },
     "Message": {
@@ -12584,7 +12587,7 @@
         "Matchningsregel för jokerteckenmönster"
       ],
       "Your free trial has ended. ${ nonAutoRenewalAction }": [
-        "Din gratis provperiod har slutat. ${ nonAutoRenewalAction }"
+        "Din gratis provperiod har tagit slut. ${ nonAutoRenewalAction }"
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Din gratis provperiod har avslutats. Åtkomst till ditt konto kommer snart att inaktiveras. ${ action }"
@@ -13955,7 +13958,7 @@
         "${ advancedEncryptionTitle } säkerställer att endast du och avsedda mottagare kan komma åt din e-post."
       ],
       "${ industryLeadingSpamProtectionTitle } keeps scam emails from ever reaching your inbox.": [
-        "${ industryLeadingSpamProtectionTitle } hindrar bedragares e-postmeddelanden från att någonsin nå din inkorg."
+        "${ industryLeadingSpamProtectionTitle } förhindrar att bedragares e-postmeddelanden någonsin når din inkorg."
       ],
       "${ MAIL_APP_NAME } on App Store": [
         "${ MAIL_APP_NAME } på App Store"
@@ -14003,7 +14006,7 @@
         "Åtkomst när som helst, var som helst"
       ],
       "Auto-delete spam and trash": [
-        "Ta bort skräppost och papperskorg automatiskt"
+        "Radera skräppost och papperskorgen automatiskt"
       ],
       "browser": [
         "webbläsare"
@@ -14024,7 +14027,7 @@
         "Fortsätt"
       ],
       "Desktop": [
-        "Stationär dator"
+        "Skrivbord"
       ],
       "Discover ${ MAIL_APP_NAME }": [
         "Upptäck ${ MAIL_APP_NAME }"
@@ -14036,7 +14039,7 @@
         "Ladda ner skrivbordsappen"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
+        "Njut av en snabbare, fokuserad e-postupplevelse med skrivbordsappen."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ner vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
@@ -14090,7 +14093,7 @@
         "Låt oss komma igång"
       ],
       "Make ${ BRAND_NAME } my main email": [
-        "Göra ${ BRAND_NAME } till min primära e-post"
+        "Gör ${ BRAND_NAME } till min primära e-post"
       ],
       "Make the most of your paid plan.": [
         "Få ut det mesta av ditt betalda paket."
@@ -14141,7 +14144,7 @@
         "För att komma igång, välj ett visningsnamn. Detta är vad andra kommer att se när du skickar ett e-postmeddelande, bjuder in dem till en händelse eller delar en fil."
       ],
       "Use it for private or sensitive mail": [
-        "Använda det för privat eller känslig e-post"
+        "Använd det för privat eller känslig e-post"
       ],
       "Use it mostly for sign-ups and accounts": [
         "Använd det främst för registreringar och konton"
@@ -14156,7 +14159,7 @@
         "Vilken e-post använde du innan?"
       ],
       "Why did you join ${ MAIL_APP_NAME }?": [
-        "Varför gick du med ${ MAIL_APP_NAME }?"
+        "Varför gick du med i ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Du är klar!"
@@ -14244,7 +14247,7 @@
         "När din fullständiga prenumeration startar …"
       ],
       "to keep using all of the features after your trial ends.": [
-        "för att kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
@@ -14681,15 +14684,15 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
         "Det speciellt rabatterade priset är giltigt för de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
@@ -14707,7 +14710,7 @@
         "Därefter förnyas det automatiskt i ${ renewalLength } månader för ${ renewPriceStr }. Du kan avbryta när som helst."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Denna åtgärd utökar den befintliga prenumerationen. Du kommer endast att debiteras för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
+        "Denna åtgärd utökar den befintliga prenumerationen. Du debiteras endast för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
       ],
       "This offer is not available with your current plan.": [
         "Detta erbjudande är inte tillgängligt med ditt nuvarande paket."
@@ -14795,7 +14798,7 @@
     },
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
-        "Att ändra din fakturaadress kan påverka skatter på kommande fakturor."
+        "Att ändra din faktureringsadress kan påverka skatter på kommande fakturor."
       ]
     },
     "Payments.ModificationWarning": {
@@ -15094,10 +15097,10 @@
         "Berätta för ${ subject } vad du vill skriva. Exempel: ”Tacka min medarbetare för hjälpen med ett projekt”"
       ],
       "Tell ${ subject } what to write. Example: “Write a cover letter for an internship”": [
-        "Berätta för ${ subject } vad som ska skrivas. Exempel: ”Skriv ett personligt brev till en praktikplats”"
+        "Berätta för ${ subject } vad som ska skrivas. Exempel: ”Skriv ett personligt brev för en praktikplats”"
       ],
       "Tell ${ subject } what to write. Example: “Write a follow-up email to a client”": [
-        "Berätta för ${ subject } vad du vill skriva. Exempel: ”Skriv ett uppföljande e-postmeddelande till en klient”"
+        "Berätta för ${ subject } vad du vill skriva. Exempel: ”Skriv ett uppföljningsmejl till en klient”"
       ],
       "Text": [
         "Text"
@@ -15594,7 +15597,7 @@
         "Vi har upptäckt fel. Din e-post kan inte skickas till någon av de angivna e-postadresserna på grund av följande anledningar:"
       ],
       "We have detected some errors. Your email cannot be sent to one or more of the email addresses entered due to the following reasons:": [
-        "Vi har upptäckt några fel. Din e-post kan inte skickas till en eller flera av de angivna e-postadresserna på grund av följande anledning:"
+        "Vi har upptäckt några fel. Din e-post kan inte skickas till en eller flera av de angivna e-postadresserna på grund av följande anledningar:"
       ]
     },
     "Send email with warnings": {
@@ -16127,7 +16130,7 @@
         "Kolla in vad som är inkluderat i din prenumeration och börja njuta av förmånerna."
       ],
       "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
-        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME } krypterat."
+        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME }, krypterat."
       ],
       "Discover your subscription benefits": [
         "Upptäck dina prenumerationsförmåner"
@@ -16317,7 +16320,7 @@
         "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterat support."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email, 20 valv samt prioriterad support."
+        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal\n hide-my-email-alias, 20 valv samt prioriterad support."
       ]
     },
     "Subscription attribute": {
@@ -16962,7 +16965,7 @@
         "Meddelande flyttat till ${ labelName }."
       ],
       "Message moved to spam and sender added to your spam list.": [
-        "Meddelande flyttad till skräppost och avsändare lades till i din skräppostlista."
+        "Meddelande flyttat till Skräppost och avsändare lades till i din skräppostlista."
       ],
       "Message removed from ${ labelName }.": [
         "Meddelande borttaget från ${ labelName }."
@@ -17632,7 +17635,7 @@
         "E-postadresser"
       ],
       "Email composer": [
-        "E-postkompositör"
+        "E-postredigerare"
       ],
       "Email content": [
         "E-postinnehåll"
@@ -17683,7 +17686,7 @@
         "Mappalternativ"
       ],
       "Forward": [
-        "Vidarebefordrad"
+        "Vidarebefordra"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
         "Få **${ referralInfo.uiData.refereeRewardAmount }** i krediter med ${ planTitle }"
@@ -17710,7 +17713,7 @@
         "Grupper"
       ],
       "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Notera: Denna Gmail är länkat med ett annat ${ BRAND_NAME } konto"
+        "Obs: Denna Gmail är länkat med ett annat ${ BRAND_NAME } konto"
       ],
       "Help and feedback": [
         "Hjälp och feedback"
@@ -17734,7 +17737,7 @@
         "Hur fungerar det?"
       ],
       "How to update your email address": [
-        "Hur man uppdaterar din e-postadress"
+        "Så här uppdaterar du din e-postadress"
       ],
       "How your free trial works": [
         "Hur din gratis provperiod fungerar"
@@ -17765,7 +17768,7 @@
         "Importera grupper"
       ],
       "Import your data to ${ BRAND_NAME }": [
-        "Importera din data till ${ BRAND_NAME }"
+        "Importera dina data till ${ BRAND_NAME }"
       ],
       "Increase security with ${ VPN_APP_NAME }": [
         "Öka säkerheten med ${ VPN_APP_NAME }"
@@ -17899,7 +17902,7 @@
         "Flytta alla meddelanden till arkiv"
       ],
       "Move all messages to trash": [
-        "Flytta alla meddelanden till papperskorg"
+        "Flytta alla meddelanden till Papperskorg"
       ],
       "Move to": [
         "Flytta till"
@@ -17911,7 +17914,7 @@
         "Flytta till inkorg (inte skräppost)"
       ],
       "Move to spam": [
-        "Flytta till skräppost"
+        "Flytta till Skräppost"
       ],
       "Move to trash": [
         "Flytta till Papperskorg"
@@ -18010,7 +18013,7 @@
         "Organisationsinställning"
       ],
       "Other features included in your plan": [
-        "Andra funktioner inkluderat i ditt paket"
+        "Andra funktioner inkluderade i ditt paket"
       ],
       "Other information": [
         "Övrig information"
@@ -18567,7 +18570,7 @@
         "Visa sidopanel"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+        "En del av dina data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Systemundermappar kommer att visas som separata mappar i ${ MAIL_APP_NAME }"
@@ -18682,7 +18685,7 @@
     },
     "Update font modal": {
       "Today is a good day to write an email": [
-        "Idag är en bra dag att skriva e-post"
+        "Idag är en bra dag att skriva ett mejl"
       ],
       "Update default font and size": [
         "Uppdatera standardtypsnitt och storlek"
@@ -18696,7 +18699,7 @@
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett abonnemangspaket som stöder administratörsroller."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
