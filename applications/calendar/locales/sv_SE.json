@@ -3122,7 +3122,7 @@
         "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Bli aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjälp ditt team att säkert lagra lösenord till känslig företags- och klientinformation."
@@ -3188,7 +3188,7 @@
         "Vi kan inte komma åt ${ boldEmails } längre."
       ],
       "We will pause imports at 80% storage to reserve space for new messages.": [
-        "Vi kommer pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
+        "Vi kommer att pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Vi har börjat importera din e-post från Gmail. Vi meddelar dig när det är klart."
@@ -4511,7 +4511,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -5490,7 +5490,7 @@
         "Ignorera ändringar?"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+        "Rabatter beräknas på det ordinarie månadspriset. Din prenumeration förnyas till ordinarie årspriset när faktureringsperioden löper ut."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Upptäck nya funktioner upplåsta och börja använda dem direkt!"
@@ -6025,7 +6025,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration…"
+        "Registrerar din prenumeration …"
       ],
       "Removed participants will be notified.": [
         "Borttagna deltagare kommer att meddelas."
@@ -6479,7 +6479,7 @@
         "Du kan inte ångra denna åtgärd."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
         "Du har en provperiod på ${ planTitle }-prenumeration. Om du vill fortsätta med din prenumeration efter provperioden, lägg till en betalningsmetod."
@@ -6591,7 +6591,7 @@
         "Dina filer kommer att krypteras och sedan sparas"
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
-        "Din kostnadsfria provperiod har avslutats. Teckna en prenumeration nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
+        "Din kostnadsfria provperiod har avslutats. Prenumerera nu för att säkerställa att ditt team behåller sin åtkomst utan avbrott och att kontona förblir säkra."
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "Din gratis provperiod har konverterats till en ${ cycle }-månaders prenumeration. Ditt förnyelsedatum är ${ nextBillingDate }."
@@ -7896,7 +7896,7 @@
     },
     "Message": {
       "Your free trial has ended. ${ nonAutoRenewalAction }": [
-        "Din gratis provperiod har slutat. ${ nonAutoRenewalAction }"
+        "Din gratis provperiod har tagit slut. ${ nonAutoRenewalAction }"
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Din gratis provperiod har avslutats. Åtkomst till ditt konto kommer snart att inaktiveras. ${ action }"
@@ -9416,7 +9416,7 @@
         "När din fullständiga prenumeration startar …"
       ],
       "to keep using all of the features after your trial ends.": [
-        "för att kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
@@ -9795,7 +9795,7 @@
         "Det speciellt rabatterade priset är giltigt för de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
@@ -9813,7 +9813,7 @@
         "Därefter förnyas det automatiskt i ${ renewalLength } månader för ${ renewPriceStr }. Du kan avbryta när som helst."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Denna åtgärd utökar den befintliga prenumerationen. Du kommer endast att debiteras för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
+        "Denna åtgärd utökar den befintliga prenumerationen. Du debiteras endast för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
       ],
       "This offer is not available with your current plan.": [
         "Detta erbjudande är inte tillgängligt med ditt nuvarande paket."
@@ -9901,7 +9901,7 @@
     },
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
-        "Att ändra din fakturaadress kan påverka skatter på kommande fakturor."
+        "Att ändra din faktureringsadress kan påverka skatter på kommande fakturor."
       ]
     },
     "Payments.ModificationWarning": {
@@ -11012,7 +11012,7 @@
         "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterat support."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email, 20 valv samt prioriterad support."
+        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal\n hide-my-email-alias, 20 valv samt prioriterad support."
       ]
     },
     "Subscribe to calendar modal": {
@@ -12678,7 +12678,7 @@
         "Visa sidopanel"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+        "En del av dina data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Systemundermappar kommer att visas som separata mappar i ${ MAIL_APP_NAME }"
@@ -12792,7 +12792,7 @@
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett abonnemangspaket som stöder administratörsroller."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."

@@ -6773,6 +6773,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Ați atins limita locurilor de rezervare (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "This booking page no longer exists.": [
+        "Această pagină de rezervare nu mai există."
       ]
     },
     "info": {
@@ -13048,6 +13051,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Vei putea atribui roluri după ce utilizatorul a acceptat invitația."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Nu puteți modifica rolul de administrator al organizației în timp ce v-ați conectat ca un alt utilizator. Conectați-vă la propriul cont pentru a efectua modificarea."
       ]
     },
     "Validation": {

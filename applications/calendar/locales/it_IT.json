@@ -6677,6 +6677,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Hai raggiunto il limite di slot di prenotazione (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "This booking page no longer exists.": [
+        "Questa pagina di prenotazione non esiste più."
       ]
     },
     "info": {
@@ -12811,6 +12814,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Potrai assegnare i ruoli non appena l'utente avrà accettato l'invito."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Non puoi modificare il ruolo di Amministratore dell'organizzazione mentre sei connesso come un altro utente. Accedi al tuo account per modificarlo."
       ]
     },
     "Validation": {

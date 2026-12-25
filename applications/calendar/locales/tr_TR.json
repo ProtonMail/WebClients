@@ -6677,6 +6677,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Rezervasyon aralığı sayısı sınırına ulaştınız (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "This booking page no longer exists.": [
+        "Bu rezervasyon sayfası artık mevcut değil."
       ]
     },
     "info": {
@@ -12811,6 +12814,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Kullanıcı daveti kabul ettikten sonra rol atayabileceksiniz."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Başka bir kullanıcı olarak oturum açmışken Kuruluş Yöneticisi rolünü değiştiremezsiniz. Değiştirmek için kendi hesabınızla oturum açın."
       ]
     },
     "Validation": {
