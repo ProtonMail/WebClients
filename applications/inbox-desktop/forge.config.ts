@@ -50,6 +50,13 @@ const config: ForgeConfig = {
                   osxSign: process.env.APPLE_TEAM_ID
                       ? {
                             identity: `Developer ID Application: Proton AG (${process.env.APPLE_TEAM_ID!})`,
+                            provisioningProfile: `${__dirname}/signing/DeveloperID.provisionprofile`,
+                            // The profile covers the main app only. Helper apps keep the default entitlements,
+                            // because macOS does not start a helper that claims the passkey entitlement.
+                            optionsForFile: (file: string) =>
+                                file.endsWith(`${getName()}.app`)
+                                    ? { entitlements: `${__dirname}/signing/entitlements.plist` }
+                                    : {},
                         }
                       : undefined,
                   osxNotarize: {
