@@ -40,6 +40,7 @@ import fs from "node:fs";
 import { quitTracker } from "./utils/log/quitTracker";
 import { authStatusPoller } from "./utils/auth/authPoller";
 import { enableNotInAccountMenuItems } from "./utils/menus/menuApplication";
+import { enablePlatformPasskeys } from "./utils/passkeys";
 
 (async function () {
     const PROFILER_IIFE_START = Date.now();
@@ -180,6 +181,7 @@ import { enableNotInAccountMenuItems } from "./utils/menus/menuApplication";
     connectNetLogger(getWebContentsViewName);
     measureRequestTime();
     forceCalendarOldGen();
+    enablePlatformPasskeys();
 
     initializeUpdateChecks();
     new Notification();

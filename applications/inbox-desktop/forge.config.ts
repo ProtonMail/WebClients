@@ -169,19 +169,9 @@ const config: ForgeConfig = {
                     },
                 ],
             },
-            devServer: {
-                client: {
-                    overlay: {
-                        runtimeErrors: (error) => {
-                            if (error?.message === "ResizeObserver loop completed with undelivered notifications.") {
-                                console.error(error);
-                                return false;
-                            }
-                            return true;
-                        },
-                    },
-                },
-            },
+            // The dev server client imports `events`, which Forge leaves as a `require` in the preload script.
+            // Electron 45 removed that module from sandboxed preload scripts, so the preload would not load.
+            devServer: { client: false, hot: false },
         }),
 
         new FusesPlugin(

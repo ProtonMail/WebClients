@@ -137,7 +137,7 @@ catalog:
     docx-preview: ^0.4.1
     dompurify: ^3.5.1
     dotenv: ^17.4.2
-    # Pass desktop. Inbox and Meet desktop are on `catalog:legacy`.
+    # Pass desktop. Inbox desktop is on `catalog:electron45` and Meet desktop on `catalog:legacy`.
     electron: 44.11.5
     electron-log: ^5.4.4
     electron-store: ^8.2.0
@@ -280,12 +280,15 @@ catalogs:
     # Previous majors, for the workspaces that have not upgraded to the default catalog's version yet.
     # Remove an entry once its last workspace has moved to `catalog:`.
     legacy:
-        # Inbox and Meet desktop. INWEB-1584 moves every desktop app to Electron 45.
+        # Meet desktop. INWEB-1584 moves every desktop app to Electron 45.
         electron: 43.8.12
         # Drive. INWEB-1587 opens the Drive story for react-window 2.
         react-window: ^1.8.11
         # Drive, Admin and Docs. INWEB-1587 opens the Drive and Docs story for zustand 5.
         zustand: ^4.5.7
+    # Inbox desktop, ahead of the other desktop apps for macOS passkeys (INDA-801). INWEB-1584 moves them all here.
+    electron45:
+        electron: 45.8.2
 
 # Yarn resolved any range that a workspace satisfies to that workspace, including the `*` peer
 # dependencies between @proton packages.

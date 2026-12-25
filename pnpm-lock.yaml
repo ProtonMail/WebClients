@@ -883,6 +883,10 @@ catalogs:
     lexical:
       specifier: 0.54.0
       version: 0.54.0
+  electron45:
+    electron:
+      specifier: 45.8.2
+      version: 45.8.2
   legacy:
     electron:
       specifier: 43.8.12
@@ -3096,7 +3100,7 @@ importers:
         version: 5.4.4
       electron-store:
         specifier: 'catalog:'
-        version: 8.2.0(electron@43.8.12(supports-color@11.0.0))
+        version: 8.2.0(electron@45.8.2(supports-color@11.0.0))
       execa:
         specifier: 'catalog:'
         version: 8.0.1
@@ -3189,8 +3193,8 @@ importers:
         specifier: 'catalog:'
         version: 17.4.2
       electron:
-        specifier: catalog:legacy
-        version: 43.8.12(supports-color@11.0.0)
+        specifier: catalog:electron45
+        version: 45.8.2(supports-color@11.0.0)
       fork-ts-checker-webpack-plugin:
         specifier: 'catalog:'
         version: 9.2.4(@typescript/typescript6@6.0.2)(webpack@5.113.0)
@@ -24029,6 +24033,11 @@ packages:
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
+  electron@45.8.2:
+    resolution: {integrity: sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==}
+    engines: {node: '>= 22.12.0'}
+    hasBin: true
+
   emmet@2.4.11:
     resolution: {integrity: sha512-23QPJB3moh/U9sT4rQzGgeyyGIrcM+GH5uVYg2C6wZIxAIJq7Ng3QLT79tl8FUwDXhyq9SusfknOrofAKqvgyQ==}
 
@@ -42808,6 +42817,13 @@ snapshots:
     optionalDependencies:
       electron: 44.11.5(supports-color@11.0.0)
 
+  electron-store@8.2.0(electron@45.8.2(supports-color@11.0.0)):
+    dependencies:
+      conf: 10.2.0
+      type-fest: 2.19.0
+    optionalDependencies:
+      electron: 45.8.2(supports-color@11.0.0)
+
   electron-to-chromium@1.5.487: {}
 
   electron-windows-msix@https://codeload.github.com/Swiip/electron-windows-msix/tar.gz/f1c1f4f46439c7d94569afdedd9561d09d4a1c54(supports-color@11.0.0):
@@ -42844,6 +42860,14 @@ snapshots:
       - supports-color
 
   electron@44.11.5(supports-color@11.0.0):
+    dependencies:
+      '@electron-internal/extract-zip': 1.0.8
+      '@electron/get': 5.1.0(supports-color@11.0.0)
+      '@types/node': 24.19.2
+    transitivePeerDependencies:
+      - supports-color
+
+  electron@45.8.2(supports-color@11.0.0):
     dependencies:
       '@electron-internal/extract-zip': 1.0.8
       '@electron/get': 5.1.0(supports-color@11.0.0)
