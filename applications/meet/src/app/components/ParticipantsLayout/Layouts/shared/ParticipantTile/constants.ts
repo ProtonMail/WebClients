@@ -6,6 +6,14 @@ export const AUDIO_ICON_SIZE = {
     midLarge: '2rem',
 };
 
+export const ICON_SIZE_BY_SIZE = {
+    xsmall: 3,
+    small: 3,
+    medium: 3,
+    large: 4,
+    midLarge: 4,
+} as const;
+
 export const POSITION_BY_SIZE = {
     xsmall: 0.375,
     small: 0.375,

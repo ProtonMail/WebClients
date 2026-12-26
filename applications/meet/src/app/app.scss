@@ -192,6 +192,11 @@ $profile-colors:
 	}
 }
 
+.meet-see-through {
+	backdrop-filter: blur(24px);
+	background-color: var(--transparent-background);
+}
+
 .device-selector-dropdown {
 	/*
 		The settings toggle rows use `container-type: inline-size` (.setting-container) for the

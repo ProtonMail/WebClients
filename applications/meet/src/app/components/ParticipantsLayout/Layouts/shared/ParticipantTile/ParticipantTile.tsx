@@ -20,7 +20,7 @@ import { NetworkQualityIndicator } from '../../../../NetworkQualityIndicator/Net
 import { ParticipantPlaceholder } from '../../../../ParticipantPlaceholder/ParticipantPlaceholder';
 import { MicrophoneStatus } from './MicrophoneStatus';
 import { ParticipantTileReaction } from './ParticipantTileReaction';
-import { AUDIO_ICON_SIZE, INDICATOR_SIZE_BY_SIZE, POSITION_BY_SIZE } from './constants';
+import { AUDIO_ICON_SIZE, ICON_SIZE_BY_SIZE, INDICATOR_SIZE_BY_SIZE, POSITION_BY_SIZE } from './constants';
 import { useParticipantTileState } from './useParticipantTileState';
 
 import './ParticipantTile.scss';
@@ -176,8 +176,8 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                 {!isLocalParticipant && showReloadTrackButton && !isExtraSmall && (
                     <button
                         className={clsx(
-                            'user-select-none flex items-center justify-center w-custom h-custom bg-weak rounded-full border-none cursor-pointer transition-opacity',
-                            isRefreshing ? 'opacity-50 cursor-not-allowed' : 'opacity-80 hover:opacity-100'
+                            'participant-tile-refresh-button meet-see-through color-norm user-select-none flex items-center justify-center w-custom h-custom rounded-full border-none cursor-pointer',
+                            isRefreshing && 'opacity-50 cursor-not-allowed'
                         )}
                         style={{
                             '--w-custom': AUDIO_ICON_SIZE[viewSize],
@@ -189,7 +189,7 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                         title={c('Info').t`Refresh audio and video tracks`}
                     >
                         <IcArrowsRotate
-                            size={viewSize === 'large' ? 4 : 3}
+                            size={ICON_SIZE_BY_SIZE[viewSize]}
                             className={clsx(isRefreshing && 'animate-spin')}
                         />
                     </button>
@@ -210,8 +210,8 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
             {!isLocalParticipant && showReloadTrackButton && isExtraSmall && (
                 <button
                     className={clsx(
-                        'absolute z-up user-select-none flex items-center justify-center w-custom h-custom bg-weak rounded-full border-none cursor-pointer transition-opacity',
-                        isRefreshing ? 'opacity-50 cursor-not-allowed' : 'opacity-80 hover:opacity-100'
+                        'participant-tile-refresh-button meet-see-through color-norm absolute z-up user-select-none flex items-center justify-center w-custom h-custom rounded-full border-none cursor-pointer',
+                        isRefreshing && 'opacity-50 cursor-not-allowed'
                     )}
                     style={{
                         '--w-custom': AUDIO_ICON_SIZE[viewSize],
@@ -224,7 +224,10 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                     aria-label={c('Action').t`Refresh audio and video tracks`}
                     title={c('Info').t`Refresh audio and video tracks`}
                 >
-                    <IcArrowsRotate size={3} className={clsx(isRefreshing && 'animate-spin')} />
+                    <IcArrowsRotate
+                        size={ICON_SIZE_BY_SIZE[viewSize]}
+                        className={clsx(isRefreshing && 'animate-spin')}
+                    />
                 </button>
             )}
 
