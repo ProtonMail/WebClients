@@ -20,7 +20,7 @@ import { NetworkQualityIndicator } from '../../../../NetworkQualityIndicator/Net
 import { ParticipantPlaceholder } from '../../../../ParticipantPlaceholder/ParticipantPlaceholder';
 import { MicrophoneStatus } from './MicrophoneStatus';
 import { ParticipantTileReaction } from './ParticipantTileReaction';
-import { AUDIO_ICON_SIZE, ICON_SIZE_BY_SIZE, INDICATOR_SIZE_BY_SIZE, POSITION_BY_SIZE } from './constants';
+import { AUDIO_ICON_SIZE, ICON_SIZE_BY_CIRCLE, INDICATOR_SIZE_BY_SIZE, POSITION_BY_SIZE } from './constants';
 import { useParticipantTileState } from './useParticipantTileState';
 
 import './ParticipantTile.scss';
@@ -189,7 +189,7 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                         title={c('Info').t`Refresh audio and video tracks`}
                     >
                         <IcArrowsRotate
-                            size={ICON_SIZE_BY_SIZE[viewSize]}
+                            size={ICON_SIZE_BY_CIRCLE[INDICATOR_SIZE_BY_SIZE[viewSize]]}
                             className={clsx(isRefreshing && 'animate-spin')}
                         />
                     </button>
@@ -225,7 +225,7 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                     title={c('Info').t`Refresh audio and video tracks`}
                 >
                     <IcArrowsRotate
-                        size={ICON_SIZE_BY_SIZE[viewSize]}
+                        size={ICON_SIZE_BY_CIRCLE[INDICATOR_SIZE_BY_SIZE[viewSize]]}
                         className={clsx(isRefreshing && 'animate-spin')}
                     />
                 </button>

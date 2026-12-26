@@ -3,7 +3,7 @@ import type { Participant } from 'livekit-client';
 import { IcMeetMicrophoneOff } from '@proton/icons/icons/IcMeetMicrophoneOff';
 
 import { SpeakingIndicator } from '../../../../../atoms/SpeakingIndicator';
-import { AUDIO_ICON_SIZE, ICON_SIZE_BY_SIZE, INDICATOR_SIZE_BY_SIZE } from './constants';
+import { AUDIO_ICON_SIZE, ICON_SIZE_BY_CIRCLE, INDICATOR_SIZE_BY_SIZE } from './constants';
 
 interface Props {
     participant: Participant;
@@ -29,6 +29,6 @@ export const MicrophoneStatus = ({ participant, isMicrophoneOn, isSpeaking, view
                 '--h-custom': AUDIO_ICON_SIZE[viewSize],
             }}
         >
-            <IcMeetMicrophoneOff size={ICON_SIZE_BY_SIZE[viewSize]} />
+            <IcMeetMicrophoneOff size={ICON_SIZE_BY_CIRCLE[INDICATOR_SIZE_BY_SIZE[viewSize]]} />
         </div>
     );
