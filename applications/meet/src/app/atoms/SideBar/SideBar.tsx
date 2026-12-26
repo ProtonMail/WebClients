@@ -72,8 +72,7 @@ export const SideBar = ({
         onClose();
     };
 
-    // Publish the offset from the scroll region's top to the header's bottom so content (e.g. chat items
-    // scrolled into view) can align flush beneath the absolute header.
+    // Publish the header's offset below the content top and the aside's end paddings for side-bar-scroll-area.
     useEffect(() => {
         const headerEl = headerRef.current;
         const asideEl = asideRef.current;
@@ -88,6 +87,8 @@ export const SideBar = ({
             const contentTop = asideEl.getBoundingClientRect().top + borderTop + paddingTop;
             const offset = Math.max(0, headerEl.getBoundingClientRect().bottom - contentTop);
             asideEl.style.setProperty('--side-bar-header-height', `${offset}px`);
+            asideEl.style.setProperty('--side-bar-padding-inline-end', asideStyle.paddingInlineEnd);
+            asideEl.style.setProperty('--side-bar-padding-block-end', asideStyle.paddingBlockEnd);
         };
 
         updateHeaderOffset();

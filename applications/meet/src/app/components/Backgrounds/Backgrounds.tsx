@@ -85,7 +85,7 @@ export const Backgrounds = () => {
             {/* The header floats over the scroll region so the options blur behind it, leaving the
                 measured header height to keep the first section clear of it. */}
             <div
-                className="overflow-y-auto flex-1 min-h-0 pt-custom"
+                className="side-bar-scroll-area overflow-y-auto flex-1 min-h-0 pt-custom"
                 style={{ '--pt-custom': 'var(--side-bar-header-height)' }}
             >
                 <div className="flex flex-column flex-nowrap w-full gap-2">

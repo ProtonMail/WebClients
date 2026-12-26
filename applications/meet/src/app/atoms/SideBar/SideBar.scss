@@ -8,6 +8,40 @@
 	}
 }
 
+// Opt-in scrollbar for a side panel's scroll area: thin thumb against the panel's edge, clear of the header and corner.
+.meet-side-bar .side-bar-scroll-area {
+	margin-inline-end: calc(-1 * var(--side-bar-padding-inline-end));
+	padding-inline-end: var(--side-bar-padding-inline-end);
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	scrollbar-color: var(--border-alpha-strong) transparent;
+
+	@supports selector(::-webkit-scrollbar) {
+		padding-inline-end: calc(var(--side-bar-padding-inline-end) - var(--space-1));
+
+		// Chrome ignores ::-webkit-scrollbar while scrollbar-width or scrollbar-color is set, and the global hover-hide rule sets scrollbar-color.
+		scrollbar-width: auto !important;
+		scrollbar-color: auto !important;
+
+		&::-webkit-scrollbar {
+			inline-size: var(--space-1);
+		}
+
+		&::-webkit-scrollbar-thumb {
+			border: 0;
+			border-radius: var(--border-radius-full);
+			background-color: var(--border-alpha-strong);
+		}
+
+		&::-webkit-scrollbar-track {
+			background-color: transparent;
+			margin-block-start: calc(var(--side-bar-header-height) + var(--space-2));
+			/* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties -- the shorthand with var() reads back empty per longhand in CSSOM */
+			margin-block-end: max(var(--space-2), calc(2.5rem - var(--side-bar-padding-block-end)));
+		}
+	}
+}
+
 .side-bar-header-wrapper {
 	border-start-start-radius: 2.5rem;
 	border-start-end-radius: 2.5rem;
