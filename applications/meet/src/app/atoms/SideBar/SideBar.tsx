@@ -72,7 +72,6 @@ export const SideBar = ({
         onClose();
     };
 
-    // Publish the header's offset below the content top and the aside's end paddings for side-bar-scroll-area.
     useEffect(() => {
         const headerEl = headerRef.current;
         const asideEl = asideRef.current;
