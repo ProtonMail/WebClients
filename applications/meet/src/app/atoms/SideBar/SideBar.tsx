@@ -79,7 +79,7 @@ export const SideBar = ({
             return;
         }
 
-        const updateHeaderOffset = () => {
+        const publishLayoutProperties = () => {
             const asideStyle = getComputedStyle(asideEl);
             const borderTop = parseFloat(asideStyle.borderTopWidth) || 0;
             const paddingTop = parseFloat(asideStyle.paddingTop) || 0;
@@ -90,9 +90,9 @@ export const SideBar = ({
             asideEl.style.setProperty('--side-bar-padding-block-end', asideStyle.paddingBlockEnd);
         };
 
-        updateHeaderOffset();
+        publishLayoutProperties();
 
-        const observer = new ResizeObserver(updateHeaderOffset);
+        const observer = new ResizeObserver(publishLayoutProperties);
         observer.observe(headerEl);
         observer.observe(asideEl);
 
