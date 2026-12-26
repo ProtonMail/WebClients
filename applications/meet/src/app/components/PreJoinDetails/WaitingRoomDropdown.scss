@@ -3,4 +3,10 @@
 	.dropdown-content::after {
 		display: none;
 	}
+
+	.option-button {
+		inline-size: 100%;
+		max-inline-size: none;
+		margin-inline: 0;
+	}
 }
