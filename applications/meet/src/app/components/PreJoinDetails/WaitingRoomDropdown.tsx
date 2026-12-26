@@ -83,7 +83,7 @@ export const WaitingRoomDropdown = ({ instantMeeting }: { instantMeeting: boolea
                 className="waiting-room-dropdown meet-radius meet-dropdown"
                 originalPlacement="bottom-end"
             >
-                <div className="flex flex-column m-2">
+                <div className="flex flex-column mx-4 my-2">
                     <OptionButton
                         iconOnTheRight
                         showIcon={waitingRoomSetting}
