@@ -342,7 +342,7 @@ describe('usePictureInPicture with Document picture-in-picture', () => {
 
         await act(() => result.current.startPiP('more_menu'));
 
-        expect(documentPictureInPicture.requestWindow).toHaveBeenCalledWith({ width: 306, height: 571 });
+        expect(documentPictureInPicture.requestWindow).toHaveBeenCalledWith({ width: 306, height: 539 });
         expect(result.current.pipContainer).toBe(pictureInPictureWindow.document.body);
         expect(pictureInPictureWindow.document.title).toBe('Proton Meet');
         expect(sendMeetActionsEvent).toHaveBeenCalledWith(TelemetryMeetActionsEvents.picture_in_picture_toggled, {

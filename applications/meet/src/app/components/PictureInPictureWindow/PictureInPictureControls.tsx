@@ -139,9 +139,9 @@ export const PictureInPictureControls = ({ moreButtonRef, onOpenChat }: Props) =
     };
 
     return (
-        <div className="picture-in-picture-controls relative shrink-0 flex items-center gap-1 py-2">
-            <MicrophoneButton size={5} buttonStyle={circleButtonStyle} />
-            <CameraButton size={5} buttonStyle={circleButtonStyle} />
+        <div className="picture-in-picture-controls relative shrink-0 flex items-center gap-1 py-4">
+            <MicrophoneButton size={5} buttonStyle={circleButtonStyle} showWarningIndicator={false} />
+            <CameraButton size={5} buttonStyle={circleButtonStyle} showWarningIndicator={false} />
             <ScreenShareButton size={5} buttonStyle={circleButtonStyle} />
             <CircleButton
                 anchorRef={moreButtonRef}

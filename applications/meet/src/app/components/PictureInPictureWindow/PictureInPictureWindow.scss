@@ -1,10 +1,9 @@
 $large-radius: 1.25rem;
 
 .picture-in-picture-stage {
-	padding-block-start: 0.6875rem;
 	padding-inline: 0.6875rem;
 
-	// Keeps the tiles' raised layers (names at z-index 10) below the controls' menus, which open over the tiles.
+	// Keeps the raised layers of the tiles and alerts (z-index 10) below the controls' menus, which open over them.
 	isolation: isolate;
 }
 
@@ -60,6 +59,16 @@ $large-radius: 1.25rem;
 // instead of overflowing on both sides.
 .picture-in-picture-controls {
 	justify-content: safe center;
+
+	// Leave dialog open: Button's aria-expanded rule (ButtonLike.scss) paints --button-active-background-color
+	.leave-button[aria-expanded='true'] {
+		--button-active-background-color: var(--signal-danger-major-3);
+
+		&:hover,
+		&:focus-visible {
+			--button-active-background-color: var(--signal-danger-minor-1);
+		}
+	}
 }
 
 .picture-in-picture-menu {

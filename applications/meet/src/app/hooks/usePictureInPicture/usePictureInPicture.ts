@@ -43,7 +43,7 @@ import { usePiPMessages } from './usePiPMessages';
 import { usePiPRenderer } from './usePiPRenderer';
 import { usePiPTracks } from './usePiPTracks';
 
-const PICTURE_IN_PICTURE_WINDOW_SIZE = { width: 306, height: 571 };
+const PICTURE_IN_PICTURE_WINDOW_SIZE = { width: 306, height: 539 };
 
 const isAnyoneSharingScreen = (room: Room) =>
     [room.localParticipant, ...room.remoteParticipants.values()].some(

@@ -115,7 +115,7 @@ export const PictureInPictureWindow = () => {
                     />
                 </TopBanner>
             )}
-            <div className="picture-in-picture-stage relative flex-auto flex flex-column flex-nowrap gap-2 overflow-hidden">
+            <div className="picture-in-picture-stage relative flex-auto pt-2 flex flex-column flex-nowrap gap-2 overflow-hidden">
                 {isChatOpen ? (
                     <Chat isPictureInPicture onClose={closeChat} />
                 ) : (
