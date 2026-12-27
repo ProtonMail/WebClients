@@ -74,7 +74,7 @@
 
 	.button-copy {
 		background-color: color-mix(in srgb, var(--theme-color) 10%, transparent);
-		color: var(---ui-purple-interaction-minor-1);
+		color: var(--theme-color);
 
 		&:hover,
 		&:focus,
