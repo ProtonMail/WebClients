@@ -33,7 +33,6 @@ export const CameraButton = ({ size, buttonStyle, showWarningIndicator = true }:
 
     const hasCameraPermission = cameraPermission === 'granted';
     const cameraHasWarning = !hasCameraPermission || cameras.length === 0;
-    const warningIndicatorVisible = showWarningIndicator && cameraHasWarning;
 
     return (
         <CircleButton
@@ -46,8 +45,8 @@ export const CameraButton = ({ size, buttonStyle, showWarningIndicator = true }:
                     void withCameraToggleLoading(result);
                 }
             }}
-            indicatorContent={warningIndicatorVisible ? '!' : undefined}
-            indicatorStatus={warningIndicatorVisible ? 'warning' : 'success'}
+            indicatorContent={showWarningIndicator && cameraHasWarning ? '!' : undefined}
+            indicatorStatus={cameraHasWarning ? 'warning' : 'success'}
             ariaLabel={getCameraButtonAriaLabel({
                 hasPermission: hasCameraPermission,
                 noDeviceDetected: cameras.length === 0,

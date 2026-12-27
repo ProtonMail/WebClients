@@ -30,7 +30,6 @@ export const MicrophoneButton = ({ size, buttonStyle, showWarningIndicator = tru
     const microphones = useMeetSelector(selectMicrophones);
     const isMicrophoneInitializing = useMeetSelector(selectIsMicrophoneInitializing);
     const microphoneHasWarning = useMeetSelector(selectMicrophoneUnavailable);
-    const warningIndicatorVisible = showWarningIndicator && microphoneHasWarning;
 
     return (
         <CircleButton
@@ -40,8 +39,8 @@ export const MicrophoneButton = ({ size, buttonStyle, showWarningIndicator = tru
             onClick={() => {
                 void handleMicrophoneToggle();
             }}
-            indicatorContent={warningIndicatorVisible ? '!' : undefined}
-            indicatorStatus={warningIndicatorVisible ? 'warning' : 'success'}
+            indicatorContent={showWarningIndicator && microphoneHasWarning ? '!' : undefined}
+            indicatorStatus={microphoneHasWarning ? 'warning' : 'success'}
             ariaLabel={getMicrophoneButtonAriaLabel({
                 hasPermission: microphonePermission === 'granted',
                 noDeviceDetected: microphones.length === 0,
