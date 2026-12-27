@@ -27,7 +27,7 @@ export const WaitingRoomAdmission = () => {
     const isExpired = status === WaitingRoomAdmissionStatus.EXPIRED;
 
     const action = isExpired ? (
-        <Button key="try-again" size="large" color="norm" className="w-full rounded-full" onClick={retryWaitingRoom}>
+        <Button key="try-again" size="large" className="primary w-full rounded-full" onClick={retryWaitingRoom}>
             {c('Action').t`Try again`}
         </Button>
     ) : (
