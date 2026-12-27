@@ -1,5 +1,5 @@
-const servers = 22340;
-const capacity = 26137.8;
+const servers = 23111;
+const capacity = 27039.87;
 const countries = 149;
-const locations = 197;
+const locations = 198;
 export { servers, capacity, countries, locations };
