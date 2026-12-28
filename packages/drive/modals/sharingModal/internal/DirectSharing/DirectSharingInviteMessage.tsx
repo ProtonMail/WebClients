@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { SHARE_INVITE_MESSAGE_MAX_LENGTH } from '@proton/shared/lib/drive/constants';
 import clsx from '@proton/utils/clsx';
@@ -26,7 +26,7 @@ export const DirectSharingInviteMessage = ({
     <>
         {includeInviteMessage && (
             <div className="relative">
-                <InputFieldTwo
+                <InputField
                     as={TextAreaTwo}
                     disabled={isAdding}
                     id="direct-sharing-invite-message"

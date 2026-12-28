@@ -4,12 +4,12 @@ import React from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import noop from '@proton/utils/noop';
 
@@ -43,7 +43,7 @@ export const CreateFolderModalView = ({
         >
             <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={c('Title').t`Create a new folder`} />
             <ModalTwoContent>
-                <InputFieldTwo
+                <InputField
                     id="folder-name"
                     autoFocus
                     value={folderName}

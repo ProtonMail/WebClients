@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -12,7 +13,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcGift } from '@proton/icons/icons/IcGift';
 import { PLANS } from '@proton/payments/core/constants';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -139,7 +139,7 @@ export const SignupFlowModal = ({ customPassword, onClose, ...modalProps }: Prop
                 subline={c('Info').t`Keep your files secure with end-to-end encryption.`}
             />
             <ModalTwoContent className="mt-4">
-                <InputFieldTwo
+                <InputField
                     data-testid="public-share-signup-modal-email"
                     id="public-share-signup-modal-email"
                     label={c('Label').t`Log in or sign up `}

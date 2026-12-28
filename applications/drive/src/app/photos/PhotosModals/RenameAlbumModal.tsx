@@ -3,12 +3,12 @@ import React, { type ChangeEvent, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateReturnObj } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { validateNodeName } from '@proton/drive/modules/validation';
 
 export const RenameAlbumModal = ({
@@ -52,7 +52,7 @@ export const RenameAlbumModal = ({
                 <ModalTwo {...modalProps} as="form" onSubmit={onSubmit}>
                     <ModalTwoHeader title={c('Header').t`Rename album`} />
                     <ModalTwoContent>
-                        <InputFieldTwo
+                        <InputField
                             autoFocus
                             onChange={({ target }: ChangeEvent<HTMLInputElement>) => {
                                 setAlbumName(target.value);

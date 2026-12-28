@@ -4,9 +4,9 @@ import { useMemo, useRef } from 'react';
 import { c } from 'ttag';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import AddressesInput from '@proton/components/components/addressesInput/AddressesInput';
 import AddressesAutocompleteTwo from '@proton/components/components/v2/addressesAutocomplete/AddressesAutocomplete';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import clsx from '@proton/utils/clsx';
 
@@ -59,7 +59,7 @@ export const DirectSharingAutocomplete = ({
     return (
         <>
             <div className="flex justify-space-between items-center flex-nowrap relative mb-5">
-                <InputFieldTwo
+                <InputField
                     as={AddressesInput}
                     autocompleteContainerProps={{
                         className: 'max-w-custom max-h-custom overflow-auto',

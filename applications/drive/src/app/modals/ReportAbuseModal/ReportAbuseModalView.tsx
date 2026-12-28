@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import Form from '@proton/components/components/form/Form';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -13,7 +14,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import ModalContentLoader from '@proton/drive/modals/modalUtils/ModalContentLoader';
@@ -119,7 +119,7 @@ const ReportAbuseModalViewContent = ({
                 <p className="mt-0">{INFO_TEXT}</p>
                 <FileCard name={name} size={size} mediaType={mediaType} type={type} className="mb-4" />
                 <div className="mb-2">
-                    <InputFieldTwo
+                    <InputField
                         aria-required
                         as={SelectTwo}
                         autoFocus
@@ -134,10 +134,10 @@ const ReportAbuseModalViewContent = ({
                         {ABUSE_CATEGORIES.map((option) => {
                             return <Option title={option.getText()} value={option.type} key={option.type} />;
                         })}
-                    </InputFieldTwo>
+                    </InputField>
                 </div>
                 <div className="mb-2">
-                    <InputFieldTwo
+                    <InputField
                         data-testid="report-abuse-email"
                         disabled={submitting}
                         error={emailValidation}
@@ -150,7 +150,7 @@ const ReportAbuseModalViewContent = ({
                     />
                 </div>
                 <div className="mb-2">
-                    <InputFieldTwo
+                    <InputField
                         as={TextAreaTwo}
                         disabled={submitting}
                         error={commentValidation}
