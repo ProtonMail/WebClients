@@ -1,7 +1,6 @@
 import clsx from '@proton/utils/clsx';
 
-import type { LayoutCardProps } from './LayoutCard';
-import LayoutCard from './LayoutCard';
+import { LayoutCard, type LayoutCardProps } from './LayoutCard';
 
 interface Props {
     list: LayoutCardProps[];
@@ -10,7 +9,7 @@ interface Props {
     describedByID: string;
 }
 
-const LayoutCards = ({ list = [], className, liClassName, describedByID }: Props) => {
+export const LayoutCards = ({ list = [], className, liClassName, describedByID }: Props) => {
     return (
         <ul className={clsx(['unstyled m-0 flex gap-4', className])}>
             {list.map(({ selected, label, src, onChange, disabled }) => {
@@ -30,5 +29,3 @@ const LayoutCards = ({ list = [], className, liClassName, describedByID }: Props
         </ul>
     );
 };
-
-export default LayoutCards;

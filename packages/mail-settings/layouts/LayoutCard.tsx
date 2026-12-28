@@ -16,7 +16,7 @@ export interface LayoutCardProps {
     describedByID: string;
 }
 
-const LayoutCard = ({ label, src, selected, onChange, disabled, describedByID }: LayoutCardProps) => {
+export const LayoutCard = ({ label, src, selected, onChange, disabled, describedByID }: LayoutCardProps) => {
     return (
         <Button
             name="layoutCard"
@@ -42,5 +42,3 @@ const LayoutCard = ({ label, src, selected, onChange, disabled, describedByID }:
         </Button>
     );
 };
-
-export default LayoutCard;
