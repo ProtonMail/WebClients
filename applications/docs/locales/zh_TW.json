@@ -6590,6 +6590,9 @@
       ],
       "Your exposed information": [
         "你的外﻿﻿﻿洩資料"
+      ],
+      "Set up your email domain": [
+        "設定您的電子郵件網域"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -6817,6 +6820,14 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的試用將於 ${ textDate } 結束。若您在 ${ textDate } 前取消，則不會收費。${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 個資料夾"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 個項目"
       ]
     }
   }
