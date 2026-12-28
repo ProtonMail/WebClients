@@ -178,9 +178,13 @@ $profile-colors:
 	box-shadow: none;
 }
 
-.meet-dropdown {
+.meet-dropdown,
+.meet-see-through {
 	backdrop-filter: blur(24px);
 	background-color: var(--transparent-background);
+}
+
+.meet-dropdown {
 	box-shadow: var(--shadow-sm);
 
 	.dropdown-content {

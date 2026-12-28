@@ -50,16 +50,15 @@ interface SpeakingIndicatorProps {
     size: number;
     participant: Participant;
     stopped?: boolean;
-    /**
-     * Set opacity of SpeakingIndicator to opacity-80
-     * More info: https://design-system.protontech.ch/?path=/docs/css-utilities-opacity--opacity
-     *
-     * @default false
-     */
-    opacity?: boolean;
+    seeThrough?: boolean;
 }
 
-export const SpeakingIndicator = ({ size, participant, stopped = false, opacity = false }: SpeakingIndicatorProps) => {
+export const SpeakingIndicator = ({
+    size,
+    participant,
+    stopped = false,
+    seeThrough = false,
+}: SpeakingIndicatorProps) => {
     const heldAudioLevel = useHeldAudioLevel(participant, stopped);
     const level = stopped ? 0 : toBarLevel(heldAudioLevel);
 
@@ -69,12 +68,12 @@ export const SpeakingIndicator = ({ size, participant, stopped = false, opacity 
                 'speaking-indicator color-success border-weak border-radius-full flex items-center justify-center rounded-full',
                 'w-custom h-custom',
                 !stopped && 'speaking-indicator--speaking',
-                opacity && 'opacity-80'
+                seeThrough && 'meet-see-through'
             )}
             style={{
                 '--w-custom': `${size}px`,
                 '--h-custom': `${size}px`,
-                backgroundColor: 'var(--interaction-weak-minor-1)',
+                backgroundColor: seeThrough ? undefined : 'var(--interaction-weak-minor-1)',
             }}
         >
             <div

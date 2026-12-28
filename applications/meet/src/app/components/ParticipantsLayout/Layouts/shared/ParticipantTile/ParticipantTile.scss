@@ -44,6 +44,10 @@
 	border-radius: var(--border-radius-xl);
 }
 
+.participant-tile-refresh-button:not(:disabled):hover {
+	background-color: var(--interaction-weak-minor-1);
+}
+
 .participant-tile-name,
 .speaker-border {
 	z-index: +1;
