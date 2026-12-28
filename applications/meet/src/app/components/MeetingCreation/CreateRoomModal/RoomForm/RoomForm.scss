@@ -23,10 +23,7 @@
 			background-color: var(--theme-color) !important;
 		}
 
-		&:not(:disabled),
-		&[aria-busy='true'] {
-			color: var(--text-invert) !important;
-		}
+		color: var(--text-invert) !important;
 	}
 
 	&.variant-purple {

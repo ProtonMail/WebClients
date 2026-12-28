@@ -556,7 +556,7 @@ button {
 		&:is([disabled], .is-disabled):not([aria-busy='true'], .no-disabled-styles) {
 			color: var(--text-disabled) !important;
 
-			&:not(.participant-list-button-background) {
+			&:not(.participant-list-button-background, .icon-rotating) {
 				opacity: 1;
 			}
 		}
