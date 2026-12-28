@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
@@ -12,7 +13,6 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
@@ -195,7 +195,7 @@ const PublicLinkSettingsModal = ({
                         </div>
 
                         {passwordEnabled && (
-                            <InputFieldTwo
+                            <InputField
                                 dense
                                 className="items-center"
                                 rootClassName="flex items-center justify-end pr-0 w-custom"

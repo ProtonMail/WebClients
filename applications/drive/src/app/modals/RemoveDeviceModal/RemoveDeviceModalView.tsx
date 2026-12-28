@@ -3,13 +3,13 @@ import React from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Row } from '@proton/atoms/Row/Row';
 import Form from '@proton/components/components/form/Form';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
 import type { UseRemoveDeviceModalState } from './useRemoveDeviceModalState';
@@ -55,7 +55,7 @@ export const RemoveDeviceModalView = ({
                     {c('Info').t`This can NOT be undone. Please enter the device name to confirm removal.`}
                 </p>
                 <Row className="my-4">
-                    <InputFieldTwo
+                    <InputField
                         aria-required
                         autoFocus
                         label={c('Label').t`Device name`}

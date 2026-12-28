@@ -5,7 +5,7 @@ import BasicModal from '@proton/components/components/modalTwo/BasicModal'
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'
 import { Progress } from '@proton/atoms/Progress/Progress'
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField'
+import { InputField } from '@proton/atoms/InputField/InputField'
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea'
 import type { DocumentType } from '@proton/docs-shared/BasicTypes'
 import { useEffect, useState } from 'react'
@@ -160,7 +160,7 @@ function QuickReportModal({
         </>
       }
     >
-      <InputFieldTwo
+      <InputField
         as={TextAreaTwo}
         id="Description"
         label={c('Label').t`What happened?`}

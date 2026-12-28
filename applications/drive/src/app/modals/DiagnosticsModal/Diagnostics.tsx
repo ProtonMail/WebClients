@@ -6,10 +6,10 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import FileInput from '@proton/components/components/input/FileInput';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { ExpectedTreeNode } from '@proton/drive/diagnostic';
 import ModalContentLoader from '@proton/drive/modals/modalUtils/ModalContentLoader';
 import { getNodeName } from '@proton/drive/modules/nodes';
@@ -100,26 +100,26 @@ function DiagnosticsModalViewOptions({
 
     return (
         <Card>
-            <InputFieldTwo
+            <InputField
                 as={Toggle}
                 label={name ? c('Option').t`Only current location: ${name}` : c('Option').t`Only current location`}
                 disabled={!name}
                 checked={onlyCurrentFolder}
                 onChange={() => setOnlyCurrentFolder(!onlyCurrentFolder)}
             />
-            <InputFieldTwo
+            <InputField
                 as={Toggle}
                 label={c('Option').t`Verify content`}
                 checked={verifyContent}
                 onChange={() => setVerifyContent(!verifyContent)}
             />
-            <InputFieldTwo
+            <InputField
                 as={Toggle}
                 label={c('Option').t`Verify thumbnails`}
                 checked={verifyThumbnails}
                 onChange={() => setVerifyThumbnails(!verifyThumbnails)}
             />
-            <InputFieldTwo
+            <InputField
                 as={FileInput}
                 label={c('Option').t`Expected structure`}
                 onChange={(event) => {

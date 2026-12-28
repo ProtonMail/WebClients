@@ -1,4 +1,4 @@
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField'
+import { InputField } from '@proton/atoms/InputField/InputField'
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
@@ -37,7 +37,7 @@ export function PasswordPage({ submitPassword }: PasswordPageProps) {
         <p className="mt-0 text-center">{c('Info').t`Please enter the password to decrypt and view content.`}</p>
         <form className="mt-8 w-full" autoComplete="off" onSubmit={handlePasswordSubmit}>
           <div className="mb-8 mt-4">
-            <InputFieldTwo
+            <InputField
               bigger
               as={PasswordInputTwo}
               label={c('Label').t`Password`}

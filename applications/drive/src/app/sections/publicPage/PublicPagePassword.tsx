@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
 import { IcKeySkeleton } from '@proton/icons/icons/IcKeySkeleton';
@@ -38,7 +38,7 @@ export const PublicPagePassword = ({ submitPassword }: PublicPagePasswordProps) 
                     .t`Please enter the password to decrypt and view content.`}</p>
                 <form className="w-full mt-8" autoComplete="off" onSubmit={handlePasswordSubmit}>
                     <div className="mt-4 mb-8">
-                        <InputFieldTwo
+                        <InputField
                             bigger
                             as={PasswordInputTwo}
                             label={c('Label').t`Password`}
