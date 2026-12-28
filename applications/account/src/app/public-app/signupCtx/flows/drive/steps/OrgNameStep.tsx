@@ -7,10 +7,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
+import { APPS } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import DriveLayout from '../components/DriveLayout';
 
 const OrgNameStep = ({ onSubmit }: { onSubmit: (orgName: string) => Promise<void> }) => {
     const [loading, withLoading] = useLoading();
@@ -18,8 +19,8 @@ const OrgNameStep = ({ onSubmit }: { onSubmit: (orgName: string) => Promise<void
     const [orgName, setOrgName] = useState('');
     const { validator, onFormSubmit } = useFormErrors();
     return (
-        <Layout>
-            <Header />
+        <DriveLayout>
+            <SignupHeader app={APPS.PROTONDRIVE} />
 
             <div
                 className="flex flex-column flex-nowrap accountDetailsStep min-h-custom justify-center"
@@ -75,7 +76,7 @@ const OrgNameStep = ({ onSubmit }: { onSubmit: (orgName: string) => Promise<void
                     </div>
                 </div>
             </div>
-        </Layout>
+        </DriveLayout>
     );
 };
 
