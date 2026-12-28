@@ -20,9 +20,10 @@ import { getCameraButtonAriaLabel } from '../utils/mediaButtonAriaLabels';
 interface Props {
     size?: IconSize;
     buttonStyle?: CSSProperties;
+    showWarningIndicator?: boolean;
 }
 
-export const CameraButton = ({ size, buttonStyle }: Props) => {
+export const CameraButton = ({ size, buttonStyle, showWarningIndicator = true }: Props) => {
     const { isCameraEnabled } = useLocalParticipant();
     const { handleCameraToggle } = useMediaManagementContext();
     const [isCameraToggleLoading, withCameraToggleLoading] = useLoading();
@@ -44,7 +45,7 @@ export const CameraButton = ({ size, buttonStyle }: Props) => {
                     void withCameraToggleLoading(result);
                 }
             }}
-            indicatorContent={cameraHasWarning ? '!' : undefined}
+            indicatorContent={showWarningIndicator && cameraHasWarning ? '!' : undefined}
             indicatorStatus={cameraHasWarning ? 'warning' : 'success'}
             ariaLabel={getCameraButtonAriaLabel({
                 hasPermission: hasCameraPermission,

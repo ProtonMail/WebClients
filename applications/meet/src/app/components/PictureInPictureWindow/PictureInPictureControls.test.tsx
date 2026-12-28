@@ -186,6 +186,17 @@ describe('PictureInPictureControls', () => {
         expect(handleMicrophoneToggle).toHaveBeenCalledTimes(1);
     });
 
+    it('shows no warning badge on the microphone and camera buttons when their permissions are blocked', () => {
+        const { store } = renderControls();
+
+        act(() => {
+            store.dispatch(setPermissions({ microphone: 'denied', camera: 'denied' }));
+        });
+
+        expect(screen.getByRole('button', { name: 'Microphone blocked' })).not.toHaveTextContent('!');
+        expect(screen.getByRole('button', { name: 'Camera blocked' })).not.toHaveTextContent('!');
+    });
+
     it('offers to raise the hand in More options, and moves focus into the menu', async () => {
         renderControls();
 

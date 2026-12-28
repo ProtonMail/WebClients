@@ -20,9 +20,10 @@ import { getMicrophoneButtonAriaLabel } from '../utils/mediaButtonAriaLabels';
 interface Props {
     size?: IconSize;
     buttonStyle?: CSSProperties;
+    showWarningIndicator?: boolean;
 }
 
-export const MicrophoneButton = ({ size, buttonStyle }: Props) => {
+export const MicrophoneButton = ({ size, buttonStyle, showWarningIndicator = true }: Props) => {
     const { isMicrophoneEnabled } = useLocalParticipant();
     const { handleMicrophoneToggle } = useMediaManagementContext();
     const microphonePermission = useMeetSelector(selectMicrophonePermission);
@@ -38,7 +39,7 @@ export const MicrophoneButton = ({ size, buttonStyle }: Props) => {
             onClick={() => {
                 void handleMicrophoneToggle();
             }}
-            indicatorContent={microphoneHasWarning ? '!' : undefined}
+            indicatorContent={showWarningIndicator && microphoneHasWarning ? '!' : undefined}
             indicatorStatus={microphoneHasWarning ? 'warning' : 'success'}
             ariaLabel={getMicrophoneButtonAriaLabel({
                 hasPermission: microphonePermission === 'granted',

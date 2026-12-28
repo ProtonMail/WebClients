@@ -62,7 +62,7 @@ export const PictureInPictureAlerts = ({ isChatOpen, onOpenChat }: Props) => {
     const chatSnackbar = snackbars.filter(isChatSnackbar).at(-1);
 
     return (
-        <div className="picture-in-picture-alerts absolute flex flex-column flex-nowrap gap-2">
+        <div className="picture-in-picture-alerts absolute z-up flex flex-column flex-nowrap gap-2">
             {raisedHandIdentity && !isChatOpen && (
                 <div className="notification notification--info notification--in">
                     <span className="notification__content">
