@@ -15,10 +15,11 @@ import { getIsB2BAudienceFromPlan, getPlanNameFromIDs } from '@proton/shared/lib
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
+import { SignupRecoveryPhraseStep } from '../../shared/steps/SignupRecoveryPhraseStep';
+import DriveLayout from './components/DriveLayout';
 import DisplayNameStep from './steps/DisplayNameStep';
 import OrgNameStep from './steps/OrgNameStep';
 import PaymentStep from './steps/PaymentStep';
-import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
 import AccountDetailsStep from './steps/accountDetails/AccountDetailsStep';
 
 const getPlanIDsFromPlan = (plan: PLANS | undefined): PlanIDs => {
@@ -133,7 +134,10 @@ const DriveSignupInner = () => {
             )}
 
             {step === 'recovery' && (
-                <RecoveryPhraseStep
+                <SignupRecoveryPhraseStep
+                    layout={DriveLayout}
+                    app={APPS.PROTONDRIVE}
+                    minHeight="calc(100vh - 4.25rem - 3.75rem)"
                     onContinue={async () => {
                         setStep('display-name');
                     }}

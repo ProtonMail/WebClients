@@ -12,8 +12,10 @@ import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import * as signupSearchParams from '../../helpers/signupSearchParams';
+import { SignupRecoveryPhraseStep } from '../../shared/steps/SignupRecoveryPhraseStep';
 import DisplayNameStep from '../genericStart/steps/DisplayNameStep';
 import ReferralPlans from './ReferralPlans';
+import ReferralLayout from './components/ReferralLayout';
 import {
     REFERRAL_DEAFULT_CYCLE,
     REFERRAL_DEFAULT_PLAN,
@@ -25,7 +27,6 @@ import {
 } from './helpers/plans';
 import { getReferralIsTrial } from './helpers/referralIsTrial';
 import PaymentStep from './steps/PaymentStep';
-import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
 import AccountDetailsStep from './steps/accountDetails/AccountDetailsStep';
 
 type Step = 'account-details' | 'payment' | 'recovery' | 'display-name' | 'creating-account';
@@ -90,7 +91,9 @@ const ReferralSignupInner = () => {
                 />
             )}
             {step === 'recovery' && (
-                <RecoveryPhraseStep
+                <SignupRecoveryPhraseStep
+                    layout={ReferralLayout}
+                    minHeight="calc(100vh - 4.25rem - 3.75rem)"
                     onContinue={async () => {
                         setStep('display-name');
                     }}
