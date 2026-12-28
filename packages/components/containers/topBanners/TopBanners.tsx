@@ -5,6 +5,7 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import ErrorBoundary from '../app/ErrorBoundary';
 import AccessTypeTopBanner from './AccessTypeTopBanner';
 import BadAppVersionBanner from './BadAppVersionBanner';
+import { BrowserSupportNotice } from './BrowserSupportNotice';
 import DesktopNotificationTopBanner from './DesktopNotificationTopBanner';
 import NGCAccessTopBanner from './NGCAccessTopBanner';
 import OnlineTopBanner from './OnlineTopBanner';
@@ -30,6 +31,7 @@ const TopBanners = ({ children, app }: Props) => {
             <TimeOutOfSyncTopBanner className="one-of" />
             <StorageLimitTopBanner app={app} />
             <BadAppVersionBanner />
+            <BrowserSupportNotice />
             <AccessTypeTopBanner />
             <DesktopNotificationTopBanner />
             <SubscriptionEndsBanner app={app} />

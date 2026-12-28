@@ -151,7 +151,7 @@ export const TranslateApp = () => {
 
     return (
         <div className="translate-app flex flex-column flex-nowrap h-full lumo-bg-page">
-            <PublicTopBanners />
+            <PublicTopBanners showBrowserSupportNotice={isSignedIn} />
             <Header
                 mode={mode}
                 documentsActivity={isDocumentsShown ? undefined : documentsActivity}

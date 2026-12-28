@@ -114,6 +114,7 @@ export enum CommonFeatureFlag {
     B2BOnboardingDisabled = 'B2BOnboardingDisabled',
     B2BProtonSubdomains = 'B2BProtonSubdomains',
     BreachAlertsNotificationsCommon = 'BreachAlertsNotificationsCommon',
+    BrowserSupportNotices = 'BrowserSupportNotices',
     CentralisedOffersDelivery = 'CentralisedOffersDelivery',
     CollectLogs = 'CollectLogs',
     CryptoDisableUndecryptableKeys = 'CryptoDisableUndecryptableKeys',
