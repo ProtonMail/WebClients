@@ -9,6 +9,7 @@ import {
     getVisibilityStateSingleton,
     isVisible as isDocumentVisible,
 } from '@proton/shared/lib/eventManager/VisibilityState';
+import { wait } from '@proton/shared/lib/helpers/promise';
 
 import {
     AbortError,
@@ -34,6 +35,10 @@ export type ScopeEvent = DriveEvent | DeletedNodes;
 
 // Bound memory and deliver progress even while the SDK keeps fetching more pages.
 const MAX_DELETIONS_PER_BATCH = 500;
+
+// Cached SDK events can chain React renders in one task. Yield well before React's
+// nested update limit (50), as one event can update more than one store.
+const MAX_EVENTS_PER_TASK = 20;
 
 // The cursor advances only after delivery, so an interrupted poll retries pending deletions.
 async function* batchDeletions(events: AsyncIterable<DriveEvent>): AsyncGenerator<ScopeEvent> {
@@ -547,10 +552,17 @@ export class ScopeEvents {
 
             const sharedCursor = this.cursors.get(treeEventScopeId);
             const events = this.client.iterateEvents(treeEventScopeId, sharedCursor, signal);
+            let delivered = 0;
             const isScopeRemoved = await this.iterate(
                 batchDeletions(isOwnScope ? this.deliverToListeners(events, signal) : events),
                 signal,
-                (event) => deliver(this.onEvent, event),
+                async (event) => {
+                    await deliver(this.onEvent, event);
+                    delivered++;
+                    if (delivered % MAX_EVENTS_PER_TASK === 0) {
+                        await wait(0);
+                    }
+                },
                 (eventId) => {
                     this.cursors.set(treeEventScopeId, eventId);
                 }
