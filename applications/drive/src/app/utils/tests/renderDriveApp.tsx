@@ -93,6 +93,7 @@ export const currentAppPath = () => appPath;
  * `volume` (same shape as the e2e `volumeConfig`). Photos default to an empty root. Feature flags are off by default. Returns the fake Drive client,
  * to stub calls or check them, and the user, author of every node. The downloads fixture controls file downloads.
  * `sharedWithMe`: what other users share with the user. `featureFlags`: the feature flags turned on.
+ * `availableSpace`: the bytes the user can still upload, unlimited by default.
  */
 export const renderDriveApp = async ({
     url = '/',
@@ -100,17 +101,19 @@ export const renderDriveApp = async ({
     photos: photosConfig,
     sharedWithMe = {},
     featureFlags = [],
+    availableSpace,
 }: {
     url?: string;
     volume?: FakeVolumeConfig;
     photos?: FakePhotosConfig;
     sharedWithMe?: Record<string, FakeSharedWithMeItem>;
     featureFlags?: string[];
+    availableSpace?: number;
 } = {}) => {
     useContextMenuStore.setState(useContextMenuStore.getInitialState());
 
     const user = buildUser();
-    const fakeVolume = createFakeDriveVolume(volume, { author: user.Email });
+    const fakeVolume = createFakeDriveVolume(volume, { author: user.Email, availableSpace });
     const { drive, root, downloads } = fakeVolume;
     const photos = photosConfig ? createFakePhotosVolume(photosConfig, { author: user.Email }) : fakeVolume.photos;
     serveSharedWithMe({ drive, photos }, sharedWithMe, { invitee: user.Email });

@@ -95,6 +95,8 @@ type DriveFixtures = {
     sharedWithMe: Record<string, FakeSharedWithMeItem>;
     /** The feature flags turned on, as the e2e `driveFeaturesToMock`. */
     featureFlags: string[];
+    /** The bytes the user can still upload, as the backend's quota; unlimited when undefined. */
+    availableSpace: number | undefined;
     sharedWithMePage: SharedWithMePage;
     submitReportModal: SubmitReportModal;
     /** Photos and albums, as the albums and photos of the e2e test accounts. */
@@ -119,7 +121,10 @@ export const driveTest = test.extend<DriveFixtures>({
     url: '/',
     app: [
         // Needs `notifications` to record the notifications from the first render.
-        async ({ volumeConfig, url, photosConfig, sharedWithMe, featureFlags, notifications: _ }, provide) => {
+        async (
+            { volumeConfig, url, photosConfig, sharedWithMe, featureFlags, availableSpace, notifications: _ },
+            provide
+        ) => {
             try {
                 await provide(
                     await renderDriveApp({
@@ -128,6 +133,7 @@ export const driveTest = test.extend<DriveFixtures>({
                         photos: photosConfig,
                         sharedWithMe,
                         featureFlags,
+                        availableSpace,
                     })
                 );
             } finally {
@@ -167,6 +173,7 @@ export const driveTest = test.extend<DriveFixtures>({
     shareModalSettings: async ({}, provide) => provide(new ShareModalSettings(driver)),
     sharedWithMe: {},
     featureFlags: [],
+    availableSpace: undefined,
     sharedWithMePage: async ({ notifications }, provide) => provide(new SharedWithMePage(driver, notifications)),
     submitReportModal: async ({}, provide) => provide(new SubmitReportModal(driver)),
     photosConfig: undefined,
