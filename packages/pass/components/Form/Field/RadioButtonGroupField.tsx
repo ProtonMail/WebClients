@@ -2,7 +2,7 @@ import { Children, type FC, type ReactElement, type ReactNode, cloneElement } fr
 
 import type { FieldProps } from 'formik';
 
-import InputButton from '@proton/components/components/input/InputButton';
+import { InputButton } from '@proton/atoms/InputButton/InputButton';
 import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { IconComponent } from '@proton/icons/component';

@@ -1,8 +1,11 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
-import type { ButtonLikeProps as TButtonLikeProps } from '@proton/atoms/Button/ButtonLike';
-import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import clsx from '@proton/utils/clsx';
+
+import type { ButtonLikeProps as TButtonLikeProps } from '../Button/ButtonLike';
+import { ButtonLike } from '../Button/ButtonLike';
+
+import './InputButton.scss';
 
 export interface InputButtonProps extends ComponentPropsWithoutRef<'input'> {
     id?: string;
@@ -13,7 +16,7 @@ export interface InputButtonProps extends ComponentPropsWithoutRef<'input'> {
     ButtonLikeProps?: TButtonLikeProps<'span'>;
 }
 
-const InputButton = ({
+export const InputButton = ({
     id,
     title,
     checked,
@@ -41,5 +44,3 @@ const InputButton = ({
         </label>
     );
 };
-
-export default InputButton;

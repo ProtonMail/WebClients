@@ -1,4 +1,4 @@
-@use '../lib/em' as *;
+@use '~@proton/styles/scss/lib/em' as *;
 
 .input-button.button {
 	--button-default-border-color: var(--field-norm);
