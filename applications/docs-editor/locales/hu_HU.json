@@ -48,13 +48,13 @@
         "Vissza"
       ],
       "Bold": [
-        "Kövér"
+        "Félkövér"
       ],
       "Bulleted List": [
         "Felsorolásjeles lista"
       ],
       "Cancel": [
-        "Mégsem"
+        "Mégse"
       ],
       "Center align": [
         "Középre igazítás"
@@ -63,13 +63,13 @@
         "Jelölőnégyzetes lista"
       ],
       "Clear contents": [
-        "Tartalom törlése"
+        "Tartalom ürítése"
       ],
       "Clear formatting": [
         "Formázás törlése"
       ],
       "Click to open column menu": [
-        "Kattintson az oszlop menü megnyitásához"
+        "Kattintson az oszlopmenü megnyitásához"
       ],
       "Click to open row menu": [
         "Kattintson a sormenü megnyitásához"
@@ -105,7 +105,7 @@
         "Sor törlése"
       ],
       "Delete thread": [
-        "Beszélgetés törlése"
+        "Szál törlése"
       ],
       "Dismiss notification": [
         "Értesítés elvetése"
@@ -135,28 +135,28 @@
         "Behúzás növelése"
       ],
       "Insert above": [
-        "Beillesztés felülre"
+        "Beszúrás felülre"
       ],
       "Insert below": [
-        "Beillesztés alulra"
+        "Beszúrás alulra"
       ],
       "Insert comment": [
         "Megjegyzés beszúrása"
       ],
       "Insert image": [
-        "Kép beillesztése"
+        "Kép beszúrása"
       ],
       "Insert left": [
-        "Beillesztés balra"
+        "Beszúrás balra"
       ],
       "Insert link": [
         "Hivatkozás beszúrása"
       ],
       "Insert right": [
-        "Beillesztés jobbra"
+        "Beszúrás jobbra"
       ],
       "Insert table": [
-        "Táblázat beillesztése"
+        "Táblázat beszúrása"
       ],
       "Italic": [
         "Dőlt"
@@ -195,7 +195,7 @@
         "Újranyitás"
       ],
       "Re-open thread": [
-        "Beszélgetés újranyitása"
+        "Szál újranyitása"
       ],
       "Redo": [
         "Újra"
@@ -204,13 +204,13 @@
         "Oldal frissítése"
       ],
       "Remove link": [
-        "Link eltávolítása"
+        "Hivatkozás eltávolítása"
       ],
       "Reply": [
         "Válasz"
       ],
       "Resolve": [
-        "Megold"
+        "Megoldás"
       ],
       "Right align": [
         "Jobbra igazítás"
@@ -222,10 +222,10 @@
         "Mentés"
       ],
       "Show thread": [
-        "Beszélgetés megjelenítése"
+        "Szál megjelenítése"
       ],
       "Signature could not be verified": [
-        "Az aláírást nem lehetett ellenőrizni"
+        "Az aláírást nem lehetett ellenőrizni."
       ],
       "Strike-through": [
         "Áthúzás"
@@ -234,13 +234,28 @@
         "Felső index"
       ],
       "Table options": [
-        "Táblázat beállítások"
+        "Táblázatbeállítások"
       ],
       "Underline": [
         "Aláhúzott"
       ],
       "Undo": [
         "Visszavonás"
+      ],
+      "Close outline": [
+        "Vázlat bezárása"
+      ],
+      "Header column": [
+        "Fejlécoszlop"
+      ],
+      "Insert emoji": [
+        "Emoji beszúrása"
+      ],
+      "Open outline": [
+        "Vázlat megnyitása"
+      ],
+      "Subscript": [
+        "Alsó index"
       ]
     },
     "color": {
@@ -273,6 +288,9 @@
       ],
       "slateblue": [
         "palakék"
+      ],
+      "default": [
+        "Alapértelmezett"
       ]
     },
     "Confirm": {
@@ -285,7 +303,7 @@
         "Dokumentum szerkesztése közvetlenül"
       ],
       "Edits become suggestions": [
-        "A szerkesztések javaslatokká válnak"
+        "A szerkesztések javaslatokká válnak."
       ],
       "Read or print final document": [
         "A végleges dokumentum elolvasása vagy kinyomtatása"
@@ -296,15 +314,30 @@
         "Étel és ital"
       ],
       "Objects": [
-        "Objektumok"
+        "Tárgyak"
       ],
       "Symbols": [
         "Jelek"
+      ],
+      "Activities": [
+        "Tevékenységek"
+      ],
+      "Animals and nature": [
+        "Állatok és természet"
+      ],
+      "Flags": [
+        "Zászlók"
+      ],
+      "Smileys and people": [
+        "Hangulatjelek és emberek"
+      ],
+      "Travel and places": [
+        "Utazás és helyek"
       ]
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Hiba történt a dokumentum betöltése közben. A dokumentum sérülésének megelőzése érdekében a szerkesztő le lett zárva. Kérjük, töltse be újra az oldalt, és próbálja meg újra. Ha a hiba továbbra is fennáll, kérjük, nyissa meg a verziótörténetet a menüpontok közül, hogy megpróbálja visszaállítani a dokumentumot egy korábbi verzióra."
+        "Hiba történt a dokumentum betöltése során. A dokumentum sérülésének megelőzése érdekében a szerkesztőt zároltuk. Töltse újra az oldalt, és próbálja újra. Ha a hiba továbbra is fennáll, nyissa meg a verzióelőzményeket a menüpontok közül, hogy megpróbálja helyreállítani a dokumentumot egy korábbi verzióra."
       ],
       "Failed to export document.": [
         "Dokumentum exportálása sikertelen."
@@ -322,10 +355,25 @@
         "A szerkesztő inicializálása ismeretlen hiba miatt nem sikerült."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
-        "Hiba történt a dokumentum frissítéseinek feldolgozása során. Kérjük, töltse újra az oldalt, és próbálja megint."
+        "Hiba történt a dokumentum frissítéseinek feldolgozása során. Töltse újra az oldalt, és próbálja újra."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "Nem lehet konvertálni a Word-dokumentumot. Ha jelszóval van védve, távolítsa el a jelszóvédelmet és próbálja újra."
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "Nem sikerült betölteni a hangulatjeleket. Zárja be a hangulatjel-választót, és próbálja újra."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "A dokumentum importálása nem sikerült, mert a fájlformátum nem támogatott."
+      ],
+      "Failed to import OpenDocument file due to unknown error.": [
+        "Az OpenDocument fájl importálása ismeretlen hiba miatt nem sikerült."
+      ],
+      "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
+        "Ez a táblázat helyi szinkronizálási ellentmondást észlelt. A szerkesztés le van tiltva az adatvesztés megelőzése érdekében. Jelentsen hibát, és ha beleegyezik a tartalom megosztásába, töltse le és mellékelje az alábbi hibakeresési információkat."
+      ],
+      "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
+        "Ez a táblázat nem kompatibilis a jelenlegi kliensverzióval. Próbálja újratölteni a klienst. Ha a hiba továbbra is fennáll, forduljon a támogatáshoz."
       ]
     },
     "Error message": {
@@ -338,10 +386,10 @@
     },
     "Font face option": {
       "System default": [
-        "Rendszer alapértelmezett"
+        "Rendszer alapértelmezése"
       ],
       "Theme font": [
-        "Téma betűtípus"
+        "Téma betűtípusa"
       ]
     },
     "Font size option": {
@@ -366,17 +414,17 @@
         "${ allTypersExceptLast } és ${ lastTyper }"
       ],
       "${ usersTranslation } is typing...": [
-        "${ usersTranslation } épp ír",
-        "${ usersTranslation } épp ír"
+        "${ usersTranslation } épp ír...",
+        "${ usersTranslation } épp írnak..."
       ],
       "Are you sure you want to delete this comment?": [
-        "Biztos benne, hogy törölni akarja ezt a hozzászólást?"
+        "Biztos benne, hogy törölni akarja ezt a megjegyzést?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Biztos, hogy szeretné törölni ezt a beszélgetést?"
+        "Biztos, hogy szeretné törölni ezt a szálat?"
       ],
       "Comments": [
-        "Hozzászólások"
+        "Megjegyzések"
       ],
       "Editing": [
         "Szerkesztés"
@@ -403,16 +451,16 @@
         "Új"
       ],
       "No comments": [
-        "Nincsenek hozzászólások"
+        "Nincsenek megjegyzések"
       ],
       "No emoji found": [
-        "Nem található hangulatjel"
+        "Nem található hangulatjel."
       ],
       "Something went wrong:": [
         "Hiba történt:"
       ],
       "Suggesting": [
-        "Javaslatok"
+        "Javaslattétel"
       ],
       "Text color": [
         "Szöveg színe"
@@ -421,13 +469,58 @@
         "A tartalom, amit beilleszteni próbál túl nagy ahhoz, hogy egyszerre beillessze. Próbálja kisebb részletekben beilleszteni."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "Az Ön által használt nyelv jelenleg nem támogatott a javaslattételi módban. Kérjük, váltson szerkesztési módba, vagy változtassa meg a nyelvet."
+        "Az Ön által használt nyelv jelenleg nem támogatott a javaslattételi módban. Váltson szerkesztési módba, vagy változtassa meg a nyelvet."
       ],
       "Viewing": [
         "Megtekintés"
       ],
       "You cannot undo this action.": [
         "Ez a művelet nem vonható vissza."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Copied by ${ name }": [
+        "Másoló: ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Másik dokumentumból másolva. Csak az a személy kezeskedik a szerzőért és az időpontért, aki másolta."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Éjszaka kíméletesebb a szemnek. A dokumentum menüjében, a Téma pont alatt kapcsolhatja be."
+      ],
+      "Importing document…": [
+        "Dokumentum importálása…"
+      ],
+      "Importing Excel file...": [
+        "Excel-fájl importálása folyamatban..."
+      ],
+      "Importing ODS file...": [
+        "ODS-fájl importálása folyamatban..."
+      ],
+      "Loading document…": [
+        "Dokumentum betöltése…"
+      ],
+      "Loading spreadsheet content...": [
+        "Táblázat tartalmának betöltése..."
+      ],
+      "New in Docs": [
+        "Újdonságok a Docsban"
+      ],
+      "No title": [
+        "Nincs cím"
+      ],
+      "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
+        "Nyissa meg a hivatkozást a kép letöltéséhez, majd a „Kép beszúrása” lehetőséggel adja hozzá ehhez a dokumentumhoz."
+      ],
+      "Remote image blocked": [
+        "Távoli kép blokkolva"
+      ],
+      "This paste was blocked because the text contains invalid characters.": [
+        "A beillesztést blokkolta a rendszer, mert a szöveg érvénytelen karaktereket tartalmaz."
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Írjon x²-t és H₂O-t, vagy kezdjen új oldalt bárhol. Ezek az eszköztár ⋮ menüjében találhatók."
       ]
     },
     "Label": {
@@ -435,13 +528,13 @@
         "${ name } háttérszín és fehér szövegszín"
       ],
       "${ name } text color and highlight": [
-        "${ name } szöveg szín és kiemelés"
+        "${ name } szövegszín és kiemelés"
       ],
       "${ name } text color with no background": [
-        "${ name } szöveg színe háttér nélkül"
+        "${ name } szövegszín háttér nélkül"
       ],
       "Add link": [
-        "Link hozzáadása"
+        "Hivatkozás hozzáadása"
       ],
       "Align": [
         "Igazítás"
@@ -450,7 +543,7 @@
         "Képméret módosítása"
       ],
       "Change indent level": [
-        "Bekezdési szint módosítása"
+        "Behúzási szint módosítása"
       ],
       "Clear formatting": [
         "Formázás törlése"
@@ -465,7 +558,7 @@
         "Kép törlése"
       ],
       "Delete link": [
-        "Link törlése"
+        "Hivatkozás törlése"
       ],
       "Delete paragraph": [
         "Bekezdés törlése"
@@ -489,52 +582,52 @@
         "Hangulatjel"
       ],
       "Emoji suggestions": [
-        "Hangulatjel javaslatok"
+        "Hangulatjel-javaslatok"
       ],
       "Format": [
         "Formátum"
       ],
       "Insert": [
-        "Beillesztés"
+        "Beszúrás"
       ],
       "Insert divider": [
-        "Elválasztó beillesztése"
+        "Elválasztó beszúrása"
       ],
       "Insert image": [
-        "Kép beillesztése"
+        "Kép beszúrása"
       ],
       "Insert paragraph": [
         "Bekezdés beszúrása"
       ],
       "Insert table": [
-        "Táblázat beillesztése"
+        "Táblázat beszúrása"
       ],
       "Insert table column": [
-        "Oszlop beillesztése"
+        "Oszlop beszúrása"
       ],
       "Insert table row": [
-        "Sor beillesztése"
+        "Sor beszúrása"
       ],
       "Keyboard shortcut: ${ shortcut }": [
         "Gyorsbillentyű: ${ shortcut }"
       ],
       "Link text": [
-        "Link szövege"
+        "Hivatkozás szövege"
       ],
       "Link URL": [
-        "Link URL"
+        "Hivatkozás URL-je"
       ],
       "More options": [
         "További lehetőségek"
       ],
       "Recent": [
-        "Friss"
+        "Legutóbbi"
       ],
       "Replace": [
         "Csere"
       ],
       "Replace link": [
-        "Link cserélése"
+        "Hivatkozás cserélése"
       ],
       "Search results": [
         "Keresési eredmények"
@@ -543,7 +636,41 @@
         "Szöveg és kiemelés színe"
       ],
       "with \"${ replaceWith }\"": [
-        "a „${ replaceWith }”-vel"
+        "a(z) „${ replaceWith }” segítségével"
+      ],
+      "character": [
+        "karakter",
+        "karakter"
+      ],
+      "character out of": [
+        "karakter ebből:",
+        "karakter ebből:"
+      ],
+      "Comments": [
+        "Megjegyzések"
+      ],
+      "Page break": [
+        "Oldaltörés"
+      ],
+      "Resize outline": [
+        "Vázlat átméretezése"
+      ],
+      "Scrollable content": [
+        "Görgethető tartalom"
+      ],
+      "Search emoji": [
+        "Hangulatjel keresése"
+      ],
+      "Table": [
+        "Táblázat"
+      ],
+      "word": [
+        "szó",
+        "szó"
+      ],
+      "word out of": [
+        "szó ebből:",
+        "szó ebből:"
       ]
     },
     "Placeholder": {
@@ -554,7 +681,7 @@
         "Megjegyzés szerkesztése..."
       ],
       "Paste link": [
-        "Link beillesztése"
+        "Hivatkozás beillesztése"
       ],
       "Reply...": [
         "Válasz..."
@@ -565,20 +692,47 @@
     },
     "sheets_2025:Bottom bar": {
       "All sheets": [
-        "Összes lap"
+        "Összes munkalap"
       ],
       "New sheet": [
-        "Új lap"
+        "Új munkalap"
       ]
     },
     "sheets_2025:Color picker": {
       "Theme colors": [
         "Téma színei"
+      ],
+      "Recent colors": [
+        "Legutóbbi színek"
+      ],
+      "Reset": [
+        "Visszaállítás"
+      ],
+      "Standard colors": [
+        "Szabványos színek"
       ]
     },
     "sheets_2025:Sheet tab options": {
       "Rename": [
-        "Átnevez"
+        "Átnevezés"
+      ],
+      "Change color": [
+        "Szín módosítása"
+      ],
+      "Delete": [
+        "Törlés"
+      ],
+      "Duplicate": [
+        "Duplikálás"
+      ],
+      "Hide sheet": [
+        "Munkalap elrejtése"
+      ],
+      "Move left": [
+        "Mozgatás balra"
+      ],
+      "Move right": [
+        "Mozgatás jobbra"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -596,16 +750,55 @@
       ],
       "Vertical borders": [
         "Vertikális szegélyek"
+      ],
+      "All borders": [
+        "Minden szegély"
+      ],
+      "Bottom border": [
+        "Alsó szegély"
+      ],
+      "Dashed": [
+        "Szaggatott"
+      ],
+      "Double": [
+        "Dupla"
+      ],
+      "Left border": [
+        "Bal szegély"
+      ],
+      "No borders": [
+        "Nincs szegély"
+      ],
+      "Outer borders": [
+        "Külső szegélyek"
+      ],
+      "Solid": [
+        "Folytonos"
+      ],
+      "Solid medium": [
+        "Folytonos, közepes"
+      ],
+      "Solid thick": [
+        "Folytonos vastag"
+      ],
+      "Top border": [
+        "Felső szegély"
       ]
     },
     "sheets_2025:Spreadsheet cell tooltip": {
       "Error": [
         "Hiba"
+      ],
+      "Invalid": [
+        "Érvénytelen"
+      ],
+      "Note": [
+        "Megjegyzés"
       ]
     },
     "sheets_2025:Spreadsheet cellFormatOptions": {
       "Accounting": [
-        "Számvitel"
+        "Számviteli"
       ],
       "Bottom": [
         "Alsó"
@@ -620,7 +813,61 @@
         "Százalék"
       ],
       "Right": [
-        "Jobb"
+        "Jobbra"
+      ],
+      "Center": [
+        "Középre"
+      ],
+      "Clip": [
+        "Levágás"
+      ],
+      "Currency": [
+        "Pénznem"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "A pénznemformátumok általános pénzértékek formázására szolgálnak."
+      ],
+      "Custom": [
+        "Egyéni"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "A dátumformátumok a dátumok és az idők sorozatszámait dátumértékként jelenítik meg."
+      ],
+      "Fraction": [
+        "Tört"
+      ],
+      "General": [
+        "Általános"
+      ],
+      "General format cells have no specific number format.": [
+        "Az általános formátumú cellák nem rendelkeznek meghatározott számformátummal."
+      ],
+      "Left": [
+        "Balra"
+      ],
+      "Number is used for general display of numbers.": [
+        "A számok általános megjelenítésére szolgál."
+      ],
+      "Overflow": [
+        "Túlcsordulás"
+      ],
+      "Scientific": [
+        "Tudományos"
+      ],
+      "Text": [
+        "Szöveg"
+      ],
+      "Time": [
+        "Idő"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "Az időformátumok a dátum- és idő-sorszámokat dátumértékként jelenítik meg."
+      ],
+      "Top": [
+        "Felső"
+      ],
+      "Wrap": [
+        "Tördelés"
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -632,6 +879,15 @@
       ],
       "Median": [
         "Medián"
+      ],
+      "Count": [
+        "Darabszám"
+      ],
+      "Min": [
+        "Minimum"
+      ],
+      "Sum": [
+        "Összeg"
       ]
     },
     "sheets_2025:Spreadsheet chartTypes": {
@@ -652,6 +908,24 @@
       ],
       "Pie": [
         "Körcikk"
+      ],
+      "2D Pie": [
+        "2D-s kördiagram"
+      ],
+      "Smooth line": [
+        "Simított vonal"
+      ],
+      "Stacked column": [
+        "Halmozott oszlop"
+      ],
+      "Stacked line": [
+        "Halmozott vonal"
+      ],
+      "Sunburst": [
+        "Napkitörés"
+      ],
+      "Treemap": [
+        "Fatérkép"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -674,19 +948,19 @@
         "Nem üres"
       ],
       "January": [
-        "Január"
+        "január"
       ],
       "Last 7 days": [
         "Utolsó 7 nap"
       ],
       "Last quarter": [
-        "Utolsó negyed"
+        "Előző negyedév"
       ],
       "Less than or equal to previous": [
-        "Kevesebb vagy egyenlő az előzővel"
+        "Kisebb vagy egyenlő az előzővel"
       ],
       "March": [
-        "Március"
+        "március"
       ],
       "Next week": [
         "Következő hét"
@@ -695,22 +969,22 @@
         "Nem egyenlő"
       ],
       "November": [
-        "November"
+        "november"
       ],
       "October": [
-        "Október"
+        "október"
       ],
       "Quarter 2": [
-        "2. negyed"
+        "2. negyedév"
       ],
       "Quarter 3": [
         "3. negyed"
       ],
       "Quarter 4": [
-        "4. negyed"
+        "4. negyedév"
       ],
       "September": [
-        "Szeptember"
+        "szeptember"
       ],
       "This month": [
         "Ez a hónap"
@@ -726,17 +1000,173 @@
       ],
       "Yesterday": [
         "Tegnap"
+      ],
+      "Above average": [
+        "Átlag felett"
+      ],
+      "April": [
+        "április"
+      ],
+      "August": [
+        "augusztus"
+      ],
+      "Below average": [
+        "Átlag alatt"
+      ],
+      "Between": [
+        "Között"
+      ],
+      "Bottom N items": [
+        "Alsó N elem"
+      ],
+      "Checkbox": [
+        "Jelölőnégyzet"
+      ],
+      "Custom formula": [
+        "Egyéni képlet"
+      ],
+      "Date is after": [
+        "A dátum későbbi, mint"
+      ],
+      "Date is before": [
+        "Dátum korábbi, mint"
+      ],
+      "Date is between": [
+        "A dátum a két dátum között van"
+      ],
+      "Date is not between": [
+        "A dátum nincs két dátum között"
+      ],
+      "Date is on or after": [
+        "Dátum nem korábbi, mint"
+      ],
+      "Date is on or before": [
+        "A dátum legkésőbb ezen a napon"
+      ],
+      "Date is valid": [
+        "A dátum érvényes"
+      ],
+      "December": [
+        "december"
+      ],
+      "Dropdown (from a range)": [
+        "Legördülő (tartományból)"
+      ],
+      "Equal to": [
+        "Egyenlő"
+      ],
+      "Errors": [
+        "Hibák"
+      ],
+      "February": [
+        "február"
+      ],
+      "Greater than or equal to": [
+        "Nagyobb vagy egyenlő, mint"
+      ],
+      "Greater than or equal to previous": [
+        "Nagyobb vagy egyenlő, mint az előző"
+      ],
+      "Greater than previous": [
+        "Nagyobb az előzőnél"
+      ],
+      "Is empty": [
+        "Üres"
+      ],
+      "July": [
+        "július"
+      ],
+      "June": [
+        "június"
+      ],
+      "Last month": [
+        "Előző hónap"
+      ],
+      "Last week": [
+        "Előző hét"
+      ],
+      "Last year": [
+        "Előző év"
+      ],
+      "Less than": [
+        "Kisebb, mint"
+      ],
+      "Less than or equal to": [
+        "Kisebb vagy egyenlő, mint"
+      ],
+      "Less than previous": [
+        "Kisebb, mint az előző"
+      ],
+      "May": [
+        "május"
+      ],
+      "Next month": [
+        "Következő hónap"
+      ],
+      "Next quarter": [
+        "Következő negyedév"
+      ],
+      "Next year": [
+        "Következő év"
+      ],
+      "No errors": [
+        "Nincs hiba"
+      ],
+      "Not between": [
+        "Nem esik közé"
+      ],
+      "Quarter 1": [
+        "1. negyedév"
+      ],
+      "Text contains": [
+        "Szöveg tartalmazza"
+      ],
+      "Text does not contain": [
+        "A szöveg nem tartalmazza"
+      ],
+      "Text ends with": [
+        "A szöveg ezzel végződik"
+      ],
+      "Text is email": [
+        "A szöveg e-mail cím"
+      ],
+      "Text is exactly": [
+        "A szöveg pontosan egyezik"
+      ],
+      "Text is not equal": [
+        "Szöveg nem egyenlő"
+      ],
+      "Text is URL": [
+        "A szöveg URL"
+      ],
+      "Text starts with": [
+        "A szöveg ezzel kezdődik"
+      ],
+      "This quarter": [
+        "Ez a negyedév"
+      ],
+      "This year": [
+        "Ez az év"
+      ],
+      "Top N items": [
+        "Legfelső N elem"
+      ],
+      "Top N percent": [
+        "Felső N százalék"
+      ],
+      "Year to date": [
+        "Év elejétől"
       ]
     },
     "sheets_2025:Spreadsheet context menu": {
       "AI Quick Edit": [
-        "AI Gyors Szerkesztés"
+        "AI gyors szerkesztés"
       ],
       "Cell value": [
         "Cella értéke"
       ],
       "Clear": [
-        "Törlés"
+        "Ürítés"
       ],
       "Clear formatting": [
         "Formázás törlése"
@@ -764,6 +1194,147 @@
       ],
       "Values only": [
         "Csak érték"
+      ],
+      "(Blanks)": [
+        "(Üres)"
+      ],
+      "Auto fit to data": [
+        "Automatikus igazítás az adatokhoz"
+      ],
+      "Clear content": [
+        "Tartalom ürítése"
+      ],
+      "Comma": [
+        "Vessző"
+      ],
+      "Conditional format": [
+        "Feltételes formázás"
+      ],
+      "Convert to range": [
+        "Átalakítás tartománnyá"
+      ],
+      "Convert to table": [
+        "Táblázattá alakítás"
+      ],
+      "Copy": [
+        "Másolás"
+      ],
+      "Custom": [
+        "Egyéni"
+      ],
+      "Data validation": [
+        "Adatellenőrzés"
+      ],
+      "Define named range": [
+        "Elnevezett tartomány meghatározása"
+      ],
+      "Delete": [
+        "Törlés"
+      ],
+      "Delete cells and shift cells left": [
+        "Cellák törlése és a cellák balra tolása"
+      ],
+      "Delete cells and shift cells up": [
+        "Cella törlése és a cellák felfelé tolása"
+      ],
+      "Delete table column": [
+        "Táblázat oszlopának törlése"
+      ],
+      "Delete table row": [
+        "Táblázatsor törlése"
+      ],
+      "Filter": [
+        "Szűrés"
+      ],
+      "Formula only": [
+        "Csak képlet"
+      ],
+      "Freeze up to column": [
+        "Rögzítés az oszlopig"
+      ],
+      "Freeze up to row": [
+        "Befagyasztás eddig a sorig"
+      ],
+      "Hide column": [
+        "Oszlop elrejtése"
+      ],
+      "Hide row": [
+        "Sor elrejtése"
+      ],
+      "Insert cells and shift cells down": [
+        "Cellák beszúrása és a cellák eltolása lefelé"
+      ],
+      "Insert cells and shift cells right": [
+        "Cella beszúrása és a cellák jobbra tolása"
+      ],
+      "Insert link": [
+        "Hivatkozás beszúrása"
+      ],
+      "Insert note": [
+        "Megjegyzés beszúrása"
+      ],
+      "Insert table column to the left": [
+        "Táblázatoszlop beszúrása balra"
+      ],
+      "Insert table column to the right": [
+        "Oszlop beszúrása jobbra a táblázatba"
+      ],
+      "Insert table row": [
+        "Táblázatsor beszúrása"
+      ],
+      "Link only": [
+        "Csak hivatkozás"
+      ],
+      "More cell actions": [
+        "További cellaműveletek"
+      ],
+      "Paste": [
+        "Beillesztés"
+      ],
+      "Paste special": [
+        "Különleges illesztés"
+      ],
+      "Remove filter": [
+        "Szűrő eltávolítása"
+      ],
+      "Resize column": [
+        "Oszlop átméretezése"
+      ],
+      "Resize row": [
+        "Sor átméretezése"
+      ],
+      "Semicolon": [
+        "Pontosvessző"
+      ],
+      "Sort": [
+        "Rendezés"
+      ],
+      "Sort range A → Z": [
+        "Tartomány rendezése A → Z"
+      ],
+      "Sort range Z → A": [
+        "Tartomány rendezése Z → A"
+      ],
+      "Sort sheet A to Z": [
+        "Munkalap rendezése A–Z"
+      ],
+      "Sort sheet Z to A": [
+        "Munkalap rendezése Z-től A-ig"
+      ],
+      "Space": [
+        "Szóköz"
+      ],
+      "Table": [
+        "Táblázat"
+      ],
+      "Transposed": [
+        "Transzponálás"
+      ],
+      "Unfreeze columns": [
+        "Oszlopok feloldása"
+      ],
+      "Unfreeze rows": [
+        "Sorok rögzítésének feloldása"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -777,14 +1348,35 @@
       ],
       "above": [
         "felett"
+      ],
+      "below": [
+        "Lent"
+      ],
+      "Insert": [
+        "Beszúrás"
+      ],
+      "left": [
+        "Balra"
+      ],
+      "right": [
+        "Jobb"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
-        "Alkalmaz"
+        "Alkalmazás"
       ],
       "Format": [
         "Formátum"
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Custom date and time formats": [
+        "Egyéni dátum- és időformátumok"
+      ],
+      "Sample": [
+        "Minta"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats editor": {
@@ -817,26 +1409,164 @@
       ],
       "Month": [
         "Hónap"
+      ],
+      "AM/PM": [
+        "DE/DU"
+      ],
+      "Day": [
+        "Nap"
+      ],
+      "Day as full name": [
+        "Nap teljes neve"
+      ],
+      "Day with leading zero": [
+        "Nap vezető nullával"
+      ],
+      "Day without leading zero": [
+        "Nap vezető nulla nélkül"
+      ],
+      "Delete": [
+        "Törlés"
+      ],
+      "Elapsed hours": [
+        "Eltelt órák"
+      ],
+      "Elapsed hours with leading zero": [
+        "Eltelt órák vezető nullával"
+      ],
+      "Elapsed hours without leading zero": [
+        "Eltelt órák vezető nulla nélkül"
+      ],
+      "Elapsed minutes with leading zero": [
+        "Eltelt percek vezető nullával"
+      ],
+      "Elapsed minutes without leading zero": [
+        "Eltelt percek vezető nulla nélkül"
+      ],
+      "Elapsed seconds": [
+        "Eltelt másodpercek"
+      ],
+      "Elapsed seconds with leading zero": [
+        "Eltelt másodpercek vezető nullával"
+      ],
+      "Elapsed seconds without leading zero": [
+        "Eltelt másodpercek vezető nulla nélkül"
+      ],
+      "Full numeric year": [
+        "Négyjegyű év"
+      ],
+      "Hour with leading zero": [
+        "Óra vezető nullával"
+      ],
+      "Hour without leading zero": [
+        "Óra vezető nulla nélkül"
+      ],
+      "Minute with leading zero": [
+        "Perc vezető nullával"
+      ],
+      "Minute without leading zero": [
+        "Perc vezető nulla nélkül"
+      ],
+      "Month as abbreviation": [
+        "Hónap rövidítése"
+      ],
+      "Month as full name": [
+        "Hónap teljes neve"
+      ],
+      "Month with leading zero": [
+        "Hónap vezető nullával"
+      ],
+      "Month without leading zero": [
+        "Hónap vezető nulla nélkül"
+      ],
+      "Precision to 1/10 of a second": [
+        "1/10 másodperces pontosság"
+      ],
+      "Precision to 1/100 of a second": [
+        "1/100 másodperces pontosság"
+      ],
+      "Precision to 1/1000 of a second": [
+        "Ezredmásodperc-pontosság"
+      ],
+      "Second": [
+        "Másodperc"
+      ],
+      "Second with leading zero": [
+        "Másodperc vezető nullával"
+      ],
+      "Second without leading zero": [
+        "Másodperc vezető nulla nélkül"
+      ],
+      "Time": [
+        "Idő"
+      ],
+      "Two digit year": [
+        "Kétjegyű év"
+      ],
+      "Year": [
+        "Év"
       ]
     },
     "sheets_2025:Spreadsheet editor cell merge options": {
       "Merge all": [
         "Az összes egyesítése"
+      ],
+      "Merge cells": [
+        "Cellák egyesítése"
+      ],
+      "Merge horizontally": [
+        "Egyesítés vízszintesen"
+      ],
+      "Merge vertically": [
+        "Függőleges egyesítés"
+      ],
+      "Unmerge": [
+        "Egyesítés feloldása"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu": {
       "Create a filter": [
         "Szűrő létrehozása"
+      ],
+      "Data validation": [
+        "Adatellenőrzés"
+      ],
+      "Protect range": [
+        "Tartomány védelme"
+      ],
+      "Remove filter": [
+        "Szűrő eltávolítása"
+      ],
+      "Sort range": [
+        "Tartomány rendezése"
+      ],
+      "Sort sheet": [
+        "Munkalap rendezése"
+      ],
+      "Unlock range": [
+        "Tartomány feloldása"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
       "column ${ columnLetter }": [
         "oszlop ${ columnLetter }"
+      ],
+      "(A to Z)": [
+        "(A-tól Z-ig)"
+      ],
+      "(Z to A)": [
+        "(Z-től A-ig)"
+      ],
+      "Sort range by": [
+        "Tartomány rendezése"
+      ],
+      "Sort sheet by": [
+        "Munkalap rendezése"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
       "Copy": [
-        "Másol"
+        "Másolás"
       ],
       "Formatting only": [
         "Csak formázás"
@@ -848,13 +1578,28 @@
         "Beillesztés"
       ],
       "Redo": [
-        "Visszacsinál"
+        "Ismétlés"
       ],
       "Undo": [
-        "Visszavon"
+        "Visszavonás"
       ],
       "Values only": [
         "Csak érték"
+      ],
+      "Cut": [
+        "Kivágás"
+      ],
+      "Find": [
+        "Keresés"
+      ],
+      "Formula only": [
+        "Csak képlet"
+      ],
+      "Paste special": [
+        "Speciális beillesztés"
+      ],
+      "Transposed": [
+        "Transzponálás"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu": {
@@ -877,13 +1622,43 @@
         "Új táblázat"
       ],
       "See version history": [
-        "Változatelőzmények megjelenítése"
+        "Verzióelőzmények megjelenítése"
       ],
       "Settings": [
         "Beállítások"
       ],
       "Toggle debug mode": [
-        "Váltás a hibakeresési módra"
+        "Hibakeresési mód be- és kikapcsolása"
+      ],
+      "Comma Separated Values (.csv)": [
+        "Vesszővel elválasztott értékek (.csv)"
+      ],
+      "Download logs": [
+        "Naplók letöltése"
+      ],
+      "Import": [
+        "Importálás"
+      ],
+      "Microsoft Excel (.xlsx)": [
+        "Microsoft Excel (.xlsx)"
+      ],
+      "Move to trash": [
+        "Áthelyezés a Lomtárba"
+      ],
+      "Open Proton Drive": [
+        "Proton Drive megnyitása"
+      ],
+      "OpenDocument Spreadsheet (.ods) (Beta)": [
+        "OpenDocument táblázat (.ods) (béta)"
+      ],
+      "Print": [
+        "Nyomtatás"
+      ],
+      "Tab Separated Values (.tsv)": [
+        "Tabulátorral tagolt értékek (.tsv)"
+      ],
+      "View recent spreadsheets": [
+        "Legutóbbi táblázatok megtekintése"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -891,10 +1666,10 @@
         "Igazítás"
       ],
       "Clear": [
-        "Töröl"
+        "Ürítés"
       ],
       "Clear content": [
-        "Tartalom törlése"
+        "Tartalom ürítése"
       ],
       "Font size": [
         "Betűméret"
@@ -909,12 +1684,51 @@
         "Aláhúzás"
       ],
       "Wrapping": [
-        "Csomagolás"
+        "Szövegtördelés"
+      ],
+      "Bold": [
+        "Félkövér"
+      ],
+      "Cell styles": [
+        "Cellastílusok"
+      ],
+      "Clear formatting": [
+        "Formázás ürítése"
+      ],
+      "Conditional formatting": [
+        "Feltételes formázás"
+      ],
+      "Convert to table": [
+        "Konvertálás táblázattá"
+      ],
+      "Number": [
+        "Szám"
+      ],
+      "Text": [
+        "Szöveg"
+      ],
+      "Theme": [
+        "Téma"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
       "Bottom": [
         "Alsó"
+      ],
+      "Center": [
+        "Középre"
+      ],
+      "Left": [
+        "Balra"
+      ],
+      "Middle": [
+        "Középen"
+      ],
+      "Right": [
+        "Jobbra"
+      ],
+      "Top": [
+        "Felül"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar insert menu": {
@@ -925,13 +1739,37 @@
         "Legördülő lista"
       ],
       "Function": [
-        "Funkció"
+        "Függvény"
       ],
       "Rows": [
         "Sorok"
       ],
       "Sheet": [
-        "Lap"
+        "Munkalap"
+      ],
+      "Cells": [
+        "Cellák"
+      ],
+      "Chart": [
+        "Diagram"
+      ],
+      "Checkbox": [
+        "Jelölőnégyzet"
+      ],
+      "Image": [
+        "Kép"
+      ],
+      "Insert cells and shift down": [
+        "Cellák beszúrása és eltolás lefelé"
+      ],
+      "Insert cells and shift right": [
+        "Cellák beszúrása és eltolás jobbra"
+      ],
+      "Link": [
+        "Hivatkozás"
+      ],
+      "Note": [
+        "Megjegyzés"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar insert menu (columns/rows submenus)": {
@@ -944,10 +1782,19 @@
         "${ numberOfRows } sor"
       ],
       "Insert": [
-        "Beilleszt"
+        "Beszúrás"
       ],
       "right": [
-        "jobb"
+        "jobbra"
+      ],
+      "above": [
+        "feljebb"
+      ],
+      "below": [
+        "alá"
+      ],
+      "left": [
+        "balra"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar title": {
@@ -972,10 +1819,19 @@
     },
     "sheets_2025:Spreadsheet editor menubar view menu": {
       "Show": [
-        "Mutat"
+        "Megjelenítés"
       ],
       "Zoom": [
         "Nagyítás"
+      ],
+      "Formula bar": [
+        "Képletsáv"
+      ],
+      "Freeze": [
+        "Rögzítés"
+      ],
+      "Gridlines": [
+        "Rácsvonalak"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
@@ -983,12 +1839,15 @@
         "oszlop ${ columnLetter }"
       ],
       "Up to": [
-        "-ig"
+        "Eddig:"
+      ],
+      "row ${ rowNumber }": [
+        "sor ${ rowNumber }"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (hidden sheets submenu)": {
       "Hidden sheets": [
-        "Rejtett lapok"
+        "Rejtett munkalapok"
       ]
     },
     "sheets_2025:Spreadsheet editor number formats menu": {
@@ -1012,19 +1871,91 @@
       ],
       "€ Euro": [
         "€ Euró"
+      ],
+      "$ US Dollar": [
+        "$ US-dollár"
+      ],
+      "Accounting": [
+        "Könyvelés"
+      ],
+      "CN¥ Chinese Yuan": [
+        "CN¥ kínai jüan"
+      ],
+      "Currency": [
+        "Pénznem"
+      ],
+      "Currency rounded": [
+        "Kerekített pénznem"
+      ],
+      "Custom currency": [
+        "Egyéni pénznem"
+      ],
+      "Custom date and time": [
+        "Egyéni dátum és idő"
+      ],
+      "Custom number": [
+        "Egyéni szám"
+      ],
+      "Date": [
+        "Dátum"
+      ],
+      "Date time": [
+        "Dátum és idő"
+      ],
+      "Duration": [
+        "Időtartam"
+      ],
+      "More currency": [
+        "További pénznemek"
+      ],
+      "Number": [
+        "Szám"
+      ],
+      "Percent": [
+        "Százalék"
+      ],
+      "Scientific": [
+        "Tudományos"
+      ],
+      "£ Pound": [
+        "£ font"
+      ],
+      "₹ Rupee": [
+        "₹ rúpia"
       ]
     },
     "sheets_2025:Spreadsheet editor search dialog": {
       "Close": [
-        "Bezár"
+        "Bezárás"
       ],
       "Go to previous": [
         "Ugrás az előzőre"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
+      "Go to next": [
+        "Ugrás a következőre"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
       "Locale": [
         "Terület"
+      ],
+      "Auto": [
+        "Automatikus"
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Save and reload": [
+        "Mentés és újratöltés"
+      ],
+      "Settings for this spreadsheet": [
+        "A táblázat beállításai"
+      ],
+      "This affects formatting details such as functions, dates and currency": [
+        "Ez hatással van a formázás részleteire, például a függvényekre, dátumokra és pénznemre."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1035,7 +1966,7 @@
         "Szegély"
       ],
       "Choose text color": [
-        "Válasszon szöveg színt"
+        "Válasszon szövegszínt"
       ],
       "Fill color": [
         "Kitöltőszín"
@@ -1050,13 +1981,109 @@
         "Tizedesjegyek növelése"
       ],
       "Insert note": [
-        "Jegyzet beillesztése"
+        "Jegyzet beszúrása"
       ],
       "More": [
         "Több"
       ],
       "Unmerge cells": [
         "Cellák szétválasztása"
+      ],
+      "Apply fill color": [
+        "Kitöltőszín alkalmazása"
+      ],
+      "Apply text color": [
+        "Szövegszín alkalmazása"
+      ],
+      "Bold": [
+        "Félkövér"
+      ],
+      "Choose border": [
+        "Szegély kiválasztása"
+      ],
+      "Choose fill color": [
+        "Kitöltőszín kiválasztása"
+      ],
+      "Clear formatting": [
+        "Formázás ürítése"
+      ],
+      "Create a filter": [
+        "Szűrő létrehozása"
+      ],
+      "Decrease decimal places": [
+        "Tizedesjegyek számának csökkentése"
+      ],
+      "Decrease font size": [
+        "Betűméret csökkentése"
+      ],
+      "Default (${ defaultFont })": [
+        "Alapértelmezett (${ defaultFont })"
+      ],
+      "Find": [
+        "Keresés"
+      ],
+      "Font": [
+        "Betűtípus"
+      ],
+      "Format as percent": [
+        "Formázás százalékosként"
+      ],
+      "Horizontal align": [
+        "Vízszintes igazítás"
+      ],
+      "Increase font size": [
+        "Betűméret növelése"
+      ],
+      "Insert chart": [
+        "Diagram beszúrása"
+      ],
+      "Insert function": [
+        "Függvény beszúrása"
+      ],
+      "Insert link": [
+        "Hivatkozás beszúrása"
+      ],
+      "Italic": [
+        "Dőlt"
+      ],
+      "Merge cells": [
+        "Cellák egyesítése"
+      ],
+      "More formats": [
+        "További formátumok"
+      ],
+      "Paint format": [
+        "Formázás másolása"
+      ],
+      "Redo": [
+        "Újra"
+      ],
+      "Remove filter": [
+        "Szűrő eltávolítása"
+      ],
+      "Select merge type": [
+        "Egyesítés típusának kiválasztása"
+      ],
+      "Strikethrough": [
+        "Áthúzás"
+      ],
+      "Text color": [
+        "Szövegszín"
+      ],
+      "Text wrapping": [
+        "Szöveg tördelése"
+      ],
+      "Underline": [
+        "Aláhúzás"
+      ],
+      "Undo": [
+        "Visszavonás"
+      ],
+      "Vertical align": [
+        "Függőleges igazítás"
+      ],
+      "Zoom": [
+        "Nagyítás"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1070,13 +2097,40 @@
         "Beillesztés"
       ],
       "Select all": [
-        "Összes kijelölése"
+        "Összes kiválasztása"
       ],
       "Sort A → Z": [
         "Rendezés A → Z"
       ],
       "Sort Z → A": [
         "Rendezés Z → A"
+      ],
+      "Apply": [
+        "Alkalmazás"
+      ],
+      "Clear": [
+        "Ürítés"
+      ],
+      "Copy": [
+        "Másolás"
+      ],
+      "Delete table column": [
+        "Táblázat oszlopának törlése"
+      ],
+      "Filter by condition": [
+        "Szűrés feltétel szerint"
+      ],
+      "Filter by value": [
+        "Szűrés érték szerint"
+      ],
+      "Insert 1 table column left": [
+        "1 táblázatoszlop beszúrása balra"
+      ],
+      "Insert 1 table column right": [
+        "1 táblázatoszlop beszúrása jobbra"
+      ],
+      "Resize filter menu": [
+        "Szűrőmenü átméretezése"
       ]
     },
     "sheets_2025:Spreadsheet formulaBar": {
@@ -1084,12 +2138,24 @@
         "Szerkesztés"
       ],
       "Remove": [
-        "Eltávolít"
+        "Eltávolítás"
+      ],
+      "View": [
+        "Nézet"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
-        "Alkalmaz"
+        "Alkalmazás"
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Insert link": [
+        "Hivatkozás beszúrása"
+      ],
+      "Paste link": [
+        "Hivatkozás beillesztése"
       ]
     },
     "sheets_2025:Spreadsheet link tooltip": {
@@ -1098,11 +2164,38 @@
       ],
       "Link removed": [
         "Hivatkozás eltávolítva"
+      ],
+      "Copy link": [
+        "Hivatkozás másolása"
+      ],
+      "Link copied to clipboard": [
+        "Hivatkozás a vágólapra másolva"
+      ],
+      "Remove link": [
+        "Hivatkozás eltávolítása"
       ]
     },
     "sheets_2025:Spreadsheet resize dimension dialog": {
       "Cancel": [
         "Mégsem"
+      ],
+      "Default ${ size }": [
+        "Alapértelmezett ${ size }"
+      ],
+      "OK": [
+        "OK"
+      ],
+      "Resize column ${ title }": [
+        "Oszlop átméretezése: ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Sor átméretezése: ${ title }"
+      ],
+      "Specify column width (px)": [
+        "Oszlopszélesség megadása (px)"
+      ],
+      "Specify row height (px)": [
+        "Sormagasság megadása (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1113,13 +2206,46 @@
         "Maximum"
       ],
       "Min": [
-        "Perc"
+        "Minimum"
       ],
       "Sum": [
         "Összeg"
       ],
       "Summary": [
         "Összefoglaló"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Megjelenítés az állapotsávon"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, nem alkalmazható"
+      ],
+      "Average": [
+        "Átlag"
+      ],
+      "Copy": [
+        "Másolás"
+      ],
+      "Copy formula": [
+        "Képlet másolása"
+      ],
+      "Copy value": [
+        "Érték másolása"
+      ],
+      "Count numbers": [
+        "Számok darabszáma"
+      ],
+      "Detach from selection": [
+        "Leválasztás a kijelölésről"
+      ],
+      "Pin by the selection": [
+        "Kitűzés a kijelölés mellé"
+      ],
+      "Selection summary": [
+        "Kijelölés összegzése"
+      ],
+      "Unpin from selection": [
+        "Kitűzés feloldása a kijelölésről"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1142,16 +2268,16 @@
         "Tizedesjegyek"
       ],
       "Font size": [
-        "Betűméret"
+        "Betűtípus mérete"
       ],
       "Indent": [
-        "Bekezdés"
+        "Behúzás"
       ],
       "Merge all": [
         "Az összes egyesítése"
       ],
       "Merge vertically": [
-        "Vertikálisan összevon"
+        "Függőleges összevonás"
       ],
       "Preview": [
         "Előnézet"
@@ -1166,10 +2292,64 @@
         "Aláhúzás"
       ],
       "Use 1000 Separator (,)": [
-        "Használjon 1000 -es elválasztót (,)"
+        "Használjon 1000-es elválasztót (,)"
       ],
       "Vertical Alignment": [
         "Függőleges igazítás"
+      ],
+      "Border": [
+        "Szegély"
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Currency Symbol": [
+        "Pénznem szimbóluma"
+      ],
+      "Custom": [
+        "Egyéni"
+      ],
+      "Effects": [
+        "Effektek"
+      ],
+      "Font": [
+        "Betűtípus"
+      ],
+      "Format cells": [
+        "Cellák formázása"
+      ],
+      "General": [
+        "Általános"
+      ],
+      "Horizontal Alignment": [
+        "Vízszintes igazítás"
+      ],
+      "Italic": [
+        "Dőlt"
+      ],
+      "Merge": [
+        "Egyesítés"
+      ],
+      "Merge horizontally": [
+        "Vízszintes egyesítés"
+      ],
+      "Number": [
+        "Szám"
+      ],
+      "Overflow": [
+        "Túlcsordulás"
+      ],
+      "Save": [
+        "Mentés"
+      ],
+      "Text control": [
+        "Szövegbeállítás"
+      ],
+      "Type": [
+        "Típus"
+      ],
+      "Unmerge": [
+        "Egyesítés feloldása"
       ]
     },
     "sheets_2025:Spreadsheet sidebar chart editor dialog": {
@@ -1193,6 +2373,69 @@
       ],
       "Value": [
         "Érték"
+      ],
+      "Aggregate": [
+        "Összesítés"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "Chart data range": [
+        "Diagram adattartománya"
+      ],
+      "Chart editor": [
+        "Diagram szerkesztő"
+      ],
+      "Chart title": [
+        "Diagram címe"
+      ],
+      "Chart type": [
+        "Diagram típusa"
+      ],
+      "Enter title": [
+        "Cím bevitele"
+      ],
+      "Horizontal (category) axis labels": [
+        "Vízszintes (kategória) tengely címkéi"
+      ],
+      "Horizontal axis title": [
+        "Vízszintes tengely címe"
+      ],
+      "Labels": [
+        "Címkék"
+      ],
+      "Level ${ level }": [
+        "${ level } szint"
+      ],
+      "Parent labels": [
+        "Szülőcímkék"
+      ],
+      "Remove level ${ level }": [
+        "${ level } szint eltávolítása"
+      ],
+      "Series": [
+        "Adatsor"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "${ seriesNumber }. sorozat összesítése"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "A(z) ${ seriesNumber } sorozat neve"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "${ seriesNumber }. sorozat tartománya"
+      ],
+      "Show data in hidden rows and columns": [
+        "Adatok megjelenítése a rejtett sorokban és oszlopokban"
+      ],
+      "Size": [
+        "Méret"
+      ],
+      "Use first row as headers": [
+        "Az első sor használata fejlécként"
+      ],
+      "Vertical axis title": [
+        "Függőleges tengely címe"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -1200,22 +2443,76 @@
         "Szabály hozzáadása"
       ],
       "Apply to range": [
-        "Tartomány alkalmazása"
+        "Alkalmazás a tartományra"
       ],
       "Close": [
-        "Bezár"
+        "Bezárás"
       ],
       "Enter value": [
         "Érték megadása"
       ],
       "Mid point": [
-        "Közép pont"
+        "Középpont"
       ],
       "Preview": [
         "Előnézet"
       ],
       "Single color": [
         "Egyszínű"
+      ],
+      "Add another range": [
+        "További tartomány hozzáadása"
+      ],
+      "Add another rule": [
+        "További szabály hozzáadása"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "Color scale": [
+        "Színskála"
+      ],
+      "Conditional formatting": [
+        "Feltételes formázás"
+      ],
+      "Delete range": [
+        "Tartomány törlése"
+      ],
+      "Delete rule": [
+        "Szabály törlése"
+      ],
+      "Enter a formula": [
+        "Képlet bevitele"
+      ],
+      "Format rules": [
+        "Formázási szabályok"
+      ],
+      "Format style": [
+        "Formázási stílus"
+      ],
+      "Max point": [
+        "Maximális pont"
+      ],
+      "Max value": [
+        "Maximális érték"
+      ],
+      "Min point": [
+        "Minimumpont"
+      ],
+      "Min value": [
+        "Minimális érték"
+      ],
+      "None": [
+        "Nincs"
+      ],
+      "Number": [
+        "Szám"
+      ],
+      "Save": [
+        "Mentés"
+      ],
+      "Select a range": [
+        "Tartomány kiválasztása"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom number format dialog": {
@@ -1227,22 +2524,79 @@
       ],
       "Zero": [
         "Nulla"
+      ],
+      "Apply": [
+        "Alkalmazás"
+      ],
+      "Apply to create a custom number format": [
+        "Alkalmazás egyéni számformátum létrehozásához"
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Custom number format": [
+        "Egyéni számformátum"
+      ],
+      "Custom number formats": [
+        "Egyéni számformátumok"
+      ],
+      "Format": [
+        "Formátum"
+      ],
+      "Negative": [
+        "Negatív"
+      ],
+      "Positive": [
+        "Pozitív"
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
       "Enter value": [
-        "Érték megadása"
+        "Érték bevitele"
       ],
       "Formula": [
         "Képlet"
       ],
       "Validation rules": [
-        "Ellenőrzési szabály"
+        "Ellenőrzési szabályok"
+      ],
+      "Add another range": [
+        "Másik tartomány hozzáadása"
+      ],
+      "Add another rule": [
+        "Újabb szabály hozzáadása"
+      ],
+      "Add rule": [
+        "Szabály hozzáadása"
+      ],
+      "Allow blanks": [
+        "Üres cellák engedélyezése"
+      ],
+      "Apply to range": [
+        "Tartományra alkalmazás"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "Data validation": [
+        "Adatellenőrzés"
+      ],
+      "Delete data validation rule": [
+        "Adatellenőrzési szabály törlése"
+      ],
+      "Enter a formula": [
+        "Képlet bevitele"
+      ],
+      "Save": [
+        "Mentés"
+      ],
+      "Select a range": [
+        "Tartomány kiválasztása"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
       "Close": [
-        "Bezár"
+        "Bezárás"
       ]
     },
     "sheets_2025:Spreadsheet sidebar named ranges dialog": {
@@ -1251,6 +2605,42 @@
       ],
       "Cancel": [
         "Mégsem"
+      ],
+      "Add another named range": [
+        "Másik elnevezett tartomány hozzáadása"
+      ],
+      "Add named range": [
+        "Elnevezett tartomány hozzáadása"
+      ],
+      "Delete named range": [
+        "Elnevezett tartomány törlése"
+      ],
+      "Enter a formula": [
+        "Képlet bevitele"
+      ],
+      "Enter text or formula": [
+        "Szöveg vagy képlet bevitele"
+      ],
+      "Name": [
+        "Név"
+      ],
+      "Name should not contain spaces": [
+        "A név nem tartalmazhat szóközt."
+      ],
+      "Named Ranges": [
+        "Elnevezett tartományok"
+      ],
+      "Range": [
+        "Tartomány"
+      ],
+      "Save": [
+        "Mentés"
+      ],
+      "Text or formula": [
+        "Szöveg vagy képlet"
+      ],
+      "Type": [
+        "Típus"
       ]
     },
     "sheets_2025:Spreadsheet sidebar table editor dialog": {
@@ -1262,6 +2652,27 @@
       ],
       "Table title": [
         "Táblázat címe"
+      ],
+      "Banded columns": [
+        "Sávozott oszlopok"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "More settings": [
+        "További beállítások"
+      ],
+      "Save": [
+        "Mentés"
+      ],
+      "Select a range": [
+        "Tartomány kiválasztása"
+      ],
+      "Show filter button": [
+        "Szűrőgomb megjelenítése"
+      ],
+      "Table data range": [
+        "Táblázat adattartománya"
       ]
     },
     "Title": {
@@ -1269,15 +2680,287 @@
         "Megjegyzés törlése"
       ],
       "Delete thread": [
-        "Beszélgetés törlése"
+        "Szál törlése"
       ],
       "Language not supported": [
         "Nem támogatott nyelv"
+      ],
+      "Docs now has dark mode": [
+        "A Dokumentumokban mostantól elérhető a sötét mód"
+      ],
+      "Outline": [
+        "Vázlat"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Felső index, alsó index és oldaltörések"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "A kódblokkon belüli javaslatok készítése nem támogatott"
+        "A kódblokkon belüli javaslatok készítése nem támogatott."
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "A távoli képek beillesztése nem támogatott. Töltse le a képet, és használja inkább a „Kép beszúrása” lehetőséget."
+      ]
+    },
+    "sheets_2025:Formula bar": {
+      "Formula bar": [
+        "Képletsáv"
+      ]
+    },
+    "sheets_2025:Range selector": {
+      "Range selector": [
+        "Tartományválasztó"
+      ]
+    },
+    "sheets_2025:Range selector menu": {
+      "Add new": [
+        "Új hozzáadása"
+      ],
+      "Named ranges": [
+        "Elnevezett tartományok"
+      ],
+      "Sheets": [
+        "Munkalapok"
+      ],
+      "Tables": [
+        "Táblázatok"
+      ]
+    },
+    "sheets_2025:Sheet tab rename": {
+      "A sheet with this name already exists": [
+        "Már létezik ilyen nevű munkalap."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "A History fenntartott név, nem használható munkalap neveként."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "A munkalap neve nem lehet hosszabb 31 karakternél."
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "A munkalap neve nem tartalmazhatja a \\ / ? * [ ] vagy : karaktereket."
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "A munkalap neve nem kezdődhet és nem végződhet aposztróffal."
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Nincs"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Szűrő rendezése oszlop szerint"
+      ],
+      "Sort table by column": [
+        "Táblázat rendezése oszlop szerint"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "Formátum"
+      ],
+      "Symbol": [
+        "Szimbólum"
+      ]
+    },
+    "sheets_2025:Spreadsheet delete sheet dialog": {
+      "Are you sure you want to delete ${ sheetName }?": [
+        "Biztosan törli a(z) ${ sheetName } munkalapot?"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "Delete": [
+        "Törlés"
+      ],
+      "Delete sheet": [
+        "Munkalap törlése"
+      ]
+    },
+    "sheets_2025:Spreadsheet editing disabled dialog": {
+      "Mobile Editing Coming Soon": [
+        "Mobilos szerkesztés hamarosan érkezik"
+      ],
+      "Screen too small for editing": [
+        "A képernyő túl kicsi a szerkesztéshez."
+      ],
+      "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
+        "Hamarosan elhozzuk ezt a funkciót. Egyelőre a munkalapok csak asztali gépen szerkeszthetők."
+      ],
+      "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
+        "A képernyője túl kicsi a táblázat szerkesztéséhez. Jelenleg csak megtekintési módban van. A módosításokhoz nyissa meg ezt a táblázatot nagyobb képernyőn, vagy növelje a böngészőablak méretét."
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Szerkesztés"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor": {
+      "Cannot delete all columns": [
+        "Nem törölhető az összes oszlop."
+      ],
+      "Cannot delete all rows": [
+        "Nem törölhető az összes sor."
+      ],
+      "Find in sheet": [
+        "Keresés a munkalapon"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Sötét"
+      ],
+      "Light": [
+        "Világos"
+      ],
+      "Sync with system": [
+        "Szinkronizálás a rendszerrel"
+      ],
+      "System": [
+        "Rendszer"
+      ],
+      "Theme": [
+        "Téma"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
+      "Clip": [
+        "Levágás"
+      ],
+      "Overflow": [
+        "Túlcsordulás"
+      ],
+      "Wrap": [
+        "Sortörés"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "Nincs"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Hamarosan..."
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "Hozzáadás"
+      ],
+      "more rows at the bottom": [
+        "További sorok alul"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Néhány képet nem sikerült beilleszteni. Másolja magát a képet, vagy töltse le és illessze be a fájlt."
+      ]
+    },
+    "sheets_2025:Spreadsheet sidebar custom currency format dialog": {
+      "Apply": [
+        "Alkalmazás"
+      ],
+      "Apply to create a custom currency": [
+        "Egyéni pénznem létrehozásához alkalmazza."
+      ],
+      "Cancel": [
+        "Mégsem"
+      ],
+      "Currency symbol": [
+        "Pénznem jele"
+      ],
+      "Custom currencies": [
+        "Egyéni pénznemek"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Táblázatstílus"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Kék"
+      ],
+      "Green": [
+        "Zöld"
+      ],
+      "Grey": [
+        "Szürke"
+      ],
+      "Orange": [
+        "Narancssárga"
+      ],
+      "Plain": [
+        "Egyszerű"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1 oszlop"
+      ],
+      "1 row": [
+        "1 sor"
+      ],
+      "2 columns": [
+        "2 oszlop"
+      ],
+      "2 rows": [
+        "2 sor"
+      ],
+      "No columns": [
+        "Nincs oszlop"
+      ],
+      "No rows": [
+        "Nincs sor"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Fejlécek, szűrők és váltakozó színű sorok hozzáadása. Kattintson jobb gombbal a cellákra › Táblázattá alakítás."
+      ],
+      "Back": [
+        "Vissza"
+      ],
+      "Close": [
+        "Bezárás"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Éjszaka kíméletesebb a szemnek. A Fájl menüben, a Téma pont alatt kapcsolhatja be."
+      ],
+      "Got it": [
+        "Rendben"
+      ],
+      "New in Sheets": [
+        "Újdonságok a Sheetsben"
+      ],
+      "Next": [
+        "Következő"
+      ],
+      "Quick stats for your selection": [
+        "Gyors összesítő a kijelölésről"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Jelöljön ki cellákat, és a munkalap alján látni fogja azok összegét, átlagát és darabszámát."
+      ],
+      "Sheets now has dark mode": [
+        "A Táblázatokban mostantól elérhető a sötét mód"
+      ],
+      "Turn your data into a table": [
+        "Alakítsa adatait táblázattá"
       ]
     }
   }
