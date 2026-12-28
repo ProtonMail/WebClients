@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 
 import { render, screen } from '@testing-library/react';
@@ -63,6 +64,17 @@ describe('SignupHeader', () => {
 
         expect(screen.getByRole('img', { name: BRAND_NAME })).toBeInTheDocument();
         expect(screen.queryByRole('img', { name: MAIL_APP_NAME })).not.toBeInTheDocument();
+    });
+
+    it('forwards the ref to the header element', () => {
+        const ref = createRef<HTMLElement>();
+        render(
+            <MemoryRouter>
+                <SignupHeader app={APPS.PROTONDRIVE} ref={ref} />
+            </MemoryRouter>
+        );
+
+        expect(ref.current).toBe(screen.getByRole('banner'));
     });
 });
 

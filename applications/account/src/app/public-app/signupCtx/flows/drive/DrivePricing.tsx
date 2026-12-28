@@ -10,9 +10,9 @@ import { extractSubscriptionSearchParams } from '@proton/payments/core/subscript
 import { APPS } from '@proton/shared/lib/constants';
 
 import { ACCOUNT_PATHS } from '../../../../accountPaths';
+import { SignupFooter } from '../../shared/layout/SignupFooter';
 import { availablePlans } from './DriveSignup';
-import { Footer } from './components/Layout/Footer';
-import Layout from './components/Layout/Layout';
+import DriveLayout from './components/DriveLayout';
 import PlanSelector from './components/PlanSelector/PlanSelector';
 
 import '../../shared/styles/arizona.scss';
@@ -49,7 +49,7 @@ const DrivePricing = () => {
     }, []);
 
     return (
-        <Layout>
+        <DriveLayout>
             <div className="pt-2">
                 <PlanSelector
                     title={c('Signup').t`Pick your perfect plan`}
@@ -67,8 +67,8 @@ const DrivePricing = () => {
                     highlightedPlan={PLANS.DRIVE}
                 />
             </div>
-            <Footer />
-        </Layout>
+            <SignupFooter app={APPS.PROTONDRIVE} />
+        </DriveLayout>
     );
 };
 

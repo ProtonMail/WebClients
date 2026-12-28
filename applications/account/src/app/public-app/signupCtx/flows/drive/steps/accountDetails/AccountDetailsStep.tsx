@@ -6,13 +6,15 @@ import { c } from 'ttag';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
+import { APPS } from '@proton/shared/lib/constants';
 
-import { Aside } from '../../components/Layout/Aside';
-import { Footer } from '../../components/Layout/Footer';
-import Header from '../../components/Layout/Header';
-import Layout from '../../components/Layout/Layout';
-import { Main } from '../../components/Layout/Main';
-import { Wrapper } from '../../components/Layout/Wrapper';
+import { useSignup } from '../../../../context/SignupContext';
+import { SignupAside } from '../../../../shared/layout/SignupAside';
+import { SignupFooter } from '../../../../shared/layout/SignupFooter';
+import { SignupHeader } from '../../../../shared/layout/SignupHeader';
+import { SignupMain } from '../../../../shared/layout/SignupMain';
+import { SignupWrapper } from '../../../../shared/layout/SignupWrapper';
+import DriveLayout from '../../components/DriveLayout';
 import PlanSelector from '../../components/PlanSelector/PlanSelector';
 import { PricingCard } from '../../components/PricingCard/PricingCard';
 import { getSignupHrefFromPlanIDs } from '../../helpers/path';
@@ -42,20 +44,21 @@ const Plans = ({ onScrollToTop }: { onScrollToTop: () => void }) => {
 
 const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) => {
     const topRef = useRef<HTMLElement>(null);
+    const { loginUrl } = useSignup();
     const scrollToTop = () => {
         requestAnimationFrame(() => {
             topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     };
     return (
-        <Layout>
-            <Header ref={topRef} showSignIn />
+        <DriveLayout>
+            <SignupHeader ref={topRef} app={APPS.PROTONDRIVE} signInHref={loginUrl} />
 
-            <Wrapper minHeight="calc(100vh - 4.25rem)">
-                <Main>
+            <SignupWrapper minHeight="calc(100vh - 4.25rem)">
+                <SignupMain>
                     <AccountDetailsForm onSuccess={onSuccess} />
-                </Main>
-                <Aside>
+                </SignupMain>
+                <SignupAside>
                     <PricingCard step="account-details" />
                     <ButtonLike
                         as="a"
@@ -67,15 +70,15 @@ const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) =
                     >
                         {c('Signup').t`Compare plans`} <IcArrowDown className="shrink-0" />
                     </ButtonLike>
-                </Aside>
-            </Wrapper>
+                </SignupAside>
+            </SignupWrapper>
 
             <div>
                 <Plans onScrollToTop={scrollToTop} />
             </div>
 
-            <Footer />
-        </Layout>
+            <SignupFooter app={APPS.PROTONDRIVE} />
+        </DriveLayout>
     );
 };
 
