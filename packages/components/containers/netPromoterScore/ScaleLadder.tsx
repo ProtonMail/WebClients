@@ -7,7 +7,7 @@ import range from '@proton/utils/range';
 
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import useUid from '../../hooks/useUid';
-import ScaleLabel from './ScaleLabel';
+import { ScaleLabel } from './ScaleLabel';
 
 interface ScaleProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onChange'> {
     from: number;
@@ -18,7 +18,7 @@ interface ScaleProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onChange'> {
     onChange: (value: number) => void;
 }
 
-const ScaleLadder = ({ from, to, fromLabel, toLabel, value, onChange, ...rest }: ScaleProps) => {
+export const ScaleLadder = ({ from, to, fromLabel, toLabel, value, onChange, ...rest }: ScaleProps) => {
     const scale = range(from, to + 1);
     const scaleId = useUid('scale');
     const scaleFromToId = useUid('scale-from-to');
@@ -58,5 +58,3 @@ const ScaleLadder = ({ from, to, fromLabel, toLabel, value, onChange, ...rest }:
         </div>
     );
 };
-
-export default ScaleLadder;
