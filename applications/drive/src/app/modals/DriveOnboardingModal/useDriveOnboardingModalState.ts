@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { useDrivePlan } from '@proton/components/hooks/drive/useDrivePlan';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -26,10 +27,11 @@ export const useDriveOnboardingModalState = ({
     const { setDone: setWelcomeFlagsDone } = useWelcomeFlags();
 
     const { isLoading: isOnboardingLoading, hasPendingExternalInvitations } = useOnboarding();
-    const { isB2B, isAdmin } = useDrivePlan();
+    const [{ isAdmin }] = useUser();
+    const [entitlements, isEntitlementsLoading] = useEntitlementChecksForOrgAndUser();
 
     const { downloads: desktopDownloads, isLoading: isDesktopDownloadsLoading } = useDesktopDownloads();
-    const isLoading = isOnboardingLoading || isDesktopDownloadsLoading;
+    const isLoading = isOnboardingLoading || isDesktopDownloadsLoading || isEntitlementsLoading;
     const preferredPlatform = useMemo(
         () => desktopDownloads.find((platform) => platform.isPreferred),
         [desktopDownloads]
@@ -37,7 +39,7 @@ export const useDriveOnboardingModalState = ({
 
     const [step, setStep] = useState(0);
 
-    const showB2BInviteStep = isB2B && isAdmin;
+    const showB2BInviteStep = entitlements.isDriveB2B && isAdmin;
     const showDesktopAppStep = !!preferredPlatform && !isMobile();
     const showPendingInvitationsStep = !showB2BInviteStep && hasPendingExternalInvitations;
 
