@@ -21,7 +21,7 @@
         "Accepta el suggeriment"
       ],
       "Add comment": [
-        "Afegir document"
+        "Afegeix un comentari"
       ],
       "Add new table column": [
         "Afegeix una nova columna a la taula"
@@ -33,7 +33,7 @@
         "Afegeix un suggeriment"
       ],
       "Adjust font size": [
-        "Ajusta la mida de la font"
+        "Ajusta la mida del tipus de lletra"
       ],
       "Alphabetical": [
         "Ordre alfabètic"
@@ -57,7 +57,7 @@
         "Cancel·la"
       ],
       "Center align": [
-        "Alinear al centre"
+        "Alinea al centre"
       ],
       "characters": [
         "caràcters"
@@ -75,7 +75,7 @@
         "Neteja el format"
       ],
       "Click to open column menu": [
-        "Clica per obrir el menú de la columna"
+        "Feu clic per obrir el menú de la columna"
       ],
       "Click to open row menu": [
         "Feu clic per obrir el menú de la fila"
@@ -105,16 +105,16 @@
         "Elimina"
       ],
       "Delete column": [
-        "Eliminar la columna"
+        "Elimina la columna"
       ],
       "Delete comment": [
-        "Eliminar el comentari"
+        "Elimina el comentari"
       ],
       "Delete row": [
-        "Eliminar la fila"
+        "Elimina la fila"
       ],
       "Delete thread": [
-        "Eliminar el fil"
+        "Elimina el fil"
       ],
       "Dismiss notification": [
         "Descarta la notificació"
@@ -123,13 +123,13 @@
         "Divisor"
       ],
       "Duplicate": [
-        "Duplicar"
+        "Duplica"
       ],
       "Edit": [
         "Edita"
       ],
       "Edit link": [
-        "Editar l'enllaç"
+        "Edita l'enllaç"
       ],
       "Fit table to page width": [
         "Ajusta la taula a l'amplada de la pàgina"
@@ -177,10 +177,10 @@
         "Cursiva"
       ],
       "Justify align": [
-        "Alineació justificada"
+        "Justifica"
       ],
       "Left align": [
-        "Alinea a l’esquerra"
+        "Alinea a l'esquerra"
       ],
       "More options": [
         "Més opcions"
@@ -210,16 +210,16 @@
         "Cita"
       ],
       "Re-open": [
-        "Tornar a obrir"
+        "Torna a obrir"
       ],
       "Re-open thread": [
-        "Tornar a obrir el fil"
+        "Torna a obrir el fil"
       ],
       "Redo": [
         "Refés"
       ],
       "Refresh the page": [
-        "Refresca la pàgina"
+        "Actualitza la pàgina"
       ],
       "Remove link": [
         "Esborra l'enllaç"
@@ -228,7 +228,7 @@
         "Respon"
       ],
       "Resolve": [
-        "Resoldre"
+        "Resol"
       ],
       "Right align": [
         "Alinea a la dreta"
@@ -299,7 +299,7 @@
         "vermell"
       ],
       "reef": [
-        "corall"
+        "escull"
       ],
       "slateblue": [
         "blau pissarra"
@@ -349,7 +349,7 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "S'ha produït un error en carregar el document. Per a evitar la corrupció del document, l'editor s'ha bloquejat. Torneu a carregar la pàgina i proveu de nou. Si l'error continua, obriu l'historial de versions des de les opcions del menú per a intentar restaurar el document a una versió anterior."
+        "S'ha produït un error en carregar el document. Per evitar la corrupció del document, l'editor s'ha bloquejat. Torneu a carregar la pàgina i proveu de nou. Si l'error continua, obriu l'historial de versions des de les opcions del menú per intentar restaurar el document a una versió anterior."
       ],
       "Could not load emoji. Close the picker and try again.": [
         "No s'han pogut carregar els emojis. Tanqueu el selector i torneu-ho a provar."
@@ -390,7 +390,7 @@
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Refresqueu la pàgina o proveu de nou més tard."
+        "Actualitzeu la pàgina o proveu de nou més tard."
       ],
       "Something went wrong": [
         "S'ha produït un error."
@@ -398,10 +398,10 @@
     },
     "Font face option": {
       "System default": [
-        "Valor per defecte del sistema"
+        "Font per defecte del sistema"
       ],
       "Theme font": [
-        "Família tipogràfica del tema"
+        "Tipus de lletra del tema"
       ]
     },
     "Font size option": {
@@ -466,16 +466,16 @@
         "Ara mateix"
       ],
       "Loading": [
-        "Carregant"
+        "S'està carregant"
       ],
       "Loading emoji…": [
         "S'estan carregant els emojis…"
       ],
       "Loading spreadsheet content...": [
-        "S'està carregant el contingut del full de càlcul"
+        "S'està carregant el contingut del full de càlcul..."
       ],
       "New": [
-        "Nova"
+        "Nou"
       ],
       "New in Docs": [
         "Novetats a Docs"
@@ -490,7 +490,7 @@
         "Sense títol"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Obriu l'enllaç per a descarregar la imatge i, a continuació, utilitzeu \"Insereix una imatge\" per a afegir-la a aquest document."
+        "Obriu l'enllaç per descarregar la imatge i, a continuació, utilitzeu «Insereix una imatge» per afegir-la a aquest document."
       ],
       "Remote image blocked": [
         "S'ha bloquejat la imatge remota"
@@ -511,7 +511,7 @@
         "L'idioma que utilitzeu actualment no és compatible amb el mode de suggeriments. Canvieu al mode d'edició o trieu un altre idioma."
       ],
       "This paste was blocked because the text contains invalid characters.": [
-        "S'ha blocat l'acció d'enganxar perquè el text conté caràcters no vàlids."
+        "S'ha bloquejat l'operació d'enganxar perquè el text conté caràcters no vàlids."
       ],
       "Viewing": [
         "Visualització"
@@ -520,7 +520,19 @@
         "Escriviu x² i H₂O, o comenceu una pàgina nova a qualsevol lloc. Trobeu-los a ⋮ de la barra d'eines."
       ],
       "You cannot undo this action.": [
-        "No pots desfer aquesta acció."
+        "No podeu desfer aquesta acció."
+      ],
+      "Copied by ${ name }": [
+        "Copiat per ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "S'ha copiat d'un altre document. Només qui ho ha copiat pot donar fe de l'autor i del moment."
+      ],
+      "Importing document…": [
+        "S'està important el document…"
+      ],
+      "Loading document…": [
+        "S'està carregant el document…"
       ]
     },
     "Label": {
@@ -591,7 +603,7 @@
         "Format"
       ],
       "Insert": [
-        "Afegeix"
+        "Insereix"
       ],
       "Insert divider": [
         "Insereix un separador"
@@ -606,7 +618,7 @@
         "Insereix una taula"
       ],
       "Insert table column": [
-        "Insereix una fila a la taula"
+        "Insereix una columna a la taula"
       ],
       "Insert table row": [
         "Insereix una fila a la taula"
@@ -636,7 +648,7 @@
         "Substitueix l'enllaç"
       ],
       "Resize outline": [
-        "Canvia la mida del contorn"
+        "Canvia la mida de l'esquema"
       ],
       "Search emoji": [
         "Cerca un emoji"
@@ -652,6 +664,25 @@
       ],
       "with \"${ replaceWith }\"": [
         "per «${ replaceWith }»"
+      ],
+      "character": [
+        "caràcter",
+        "caràcters"
+      ],
+      "character out of": [
+        "caràcter de",
+        "caràcters de"
+      ],
+      "Scrollable content": [
+        "Contingut desplaçable"
+      ],
+      "word": [
+        "paraula",
+        "paraules"
+      ],
+      "word out of": [
+        "paraula de",
+        "paraules de"
       ]
     },
     "Placeholder": {
@@ -742,7 +773,7 @@
     },
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
-        "Ja hi ha un full de càlcul amb aquest nom."
+        "Ja hi ha un full amb aquest nom."
       ],
       "History is a reserved name and can't be used for a sheet": [
         "History és un nom reservat i no es pot utilitzar per a cap full"
@@ -862,7 +893,7 @@
         "Nombre"
       ],
       "Number is used for general display of numbers.": [
-        "Número s'utilitza per a la visualització general números."
+        "El número s'utilitza per a la visualització general de números."
       ],
       "Overflow": [
         "Desbordament"
@@ -897,7 +928,7 @@
         "Mitjana"
       ],
       "Count": [
-        "Quantitat"
+        "Recompte"
       ],
       "Max": [
         "Màx."
@@ -1104,7 +1135,7 @@
         "Sense errors"
       ],
       "Not between": [
-        "No entre"
+        "No està entre"
       ],
       "Not equal to": [
         "No és igual que"
@@ -1149,7 +1180,7 @@
         "El text no és igual a"
       ],
       "Text is URL": [
-        "El text és un URL"
+        "El text és una URL"
       ],
       "Text starts with": [
         "El text comença per"
@@ -1489,7 +1520,7 @@
         "Minuts amb zero inicial"
       ],
       "Minute without leading zero": [
-        "Minuts sense zero inicial"
+        "Minut sense zero inicial"
       ],
       "Month": [
         "Mes"
@@ -1519,10 +1550,10 @@
         "Segon"
       ],
       "Second with leading zero": [
-        "Segons amb zero inicial"
+        "Segon amb zero inicial"
       ],
       "Second without leading zero": [
-        "Segons sense zero inicial"
+        "Segon sense zero a l'esquerra"
       ],
       "Time": [
         "Hora"
@@ -1544,7 +1575,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Segur que voleu eliminar \"${ sheetName }\"?"
+        "Segur que voleu eliminar ${ sheetName }?"
       ],
       "Cancel": [
         "Cancel·la"
@@ -1567,12 +1598,12 @@
         "Estem treballant per a oferir-vos aquesta característica aviat. Per ara, els fulls només es poden editar a l'escriptori."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "La pantalla és massa petita per a editar aquest full de càlcul. Sou al mode de només lectura. Per a fer-hi canvis, obriu aquest full de càlcul en una pantalla més gran o amplieu la finestra del navegador."
+        "La pantalla és massa petita per a editar aquest full de càlcul. Esteu en mode de només lectura. Per a fer-hi canvis, obriu aquest full de càlcul en una pantalla més gran o amplieu la finestra del navegador."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
       "Edit": [
-        "Edita"
+        "Editar"
       ]
     },
     "sheets_2025:Spreadsheet editor": {
@@ -1621,6 +1652,9 @@
       ],
       "Unlock range": [
         "Desbloqueja l'interval"
+      ],
+      "Sort range": [
+        "Ordena l'interval"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1635,6 +1669,9 @@
       ],
       "Sort sheet by": [
         "Ordena el full per"
+      ],
+      "Sort range by": [
+        "Ordena l'interval per"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1660,7 +1697,7 @@
         "Enganxa"
       ],
       "Paste special": [
-        "Enganxa amb opcions especials"
+        "Enganxa especial"
       ],
       "Redo": [
         "Refés"
@@ -1713,13 +1750,13 @@
         "Obre Proton Drive"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "Full de càlcul d'OpenDocument (.ods) (Beta)"
+        "Full de càlcul d'OpenDocument (.ods) (beta)"
       ],
       "Print": [
         "Imprimeix"
       ],
       "See version history": [
-        "Mostra l’historial de versions"
+        "Mostra l'historial de versions"
       ],
       "Settings": [
         "Preferències"
@@ -1742,7 +1779,7 @@
         "Clar"
       ],
       "Sync with system": [
-        "Sincronitzar amb el sistema"
+        "Sincronitza amb el sistema"
       ],
       "System": [
         "Sistema"
@@ -1777,7 +1814,7 @@
         "Converteix en una taula"
       ],
       "Font size": [
-        "Mida de la lletra"
+        "Mida del tipus de lletra"
       ],
       "Italic": [
         "Cursiva"
@@ -1826,7 +1863,7 @@
         "Retalla"
       ],
       "Overflow": [
-        "Desborda"
+        "Desbordament"
       ],
       "Wrap": [
         "Ajusta"
@@ -1858,7 +1895,7 @@
         "Insereix cel·les i desplaça cap avall"
       ],
       "Insert cells and shift right": [
-        "Insereix cel·les i desplaça a la dreta"
+        "Insereix cel·les i desplaça cap a la dreta"
       ],
       "Link": [
         "Enllaç"
@@ -1892,7 +1929,7 @@
         "Insereix"
       ],
       "left": [
-        "esquerra"
+        "a l'esquerra"
       ],
       "right": [
         "dreta"
@@ -1965,7 +2002,7 @@
         "Moneda"
       ],
       "Currency rounded": [
-        "Moneda arredonida"
+        "Moneda arrodonida"
       ],
       "Custom currency": [
         "Moneda personalitzada"
@@ -2079,10 +2116,10 @@
         "Tria una vora"
       ],
       "Choose fill color": [
-        "Escolliu el color d'emplenat"
+        "Escull el color d'emplenat"
       ],
       "Choose text color": [
-        "Escolliu el color del text"
+        "Escull el color del text"
       ],
       "Clear formatting": [
         "Neteja el format"
@@ -2091,10 +2128,10 @@
         "Crea un filtre"
       ],
       "Decrease decimal places": [
-        "Elimina posicions decimals"
+        "Disminueix les posicions decimals"
       ],
       "Decrease font size": [
-        "Redueix la mida de la lletra"
+        "Redueix la mida del tipus de lletra"
       ],
       "Default (${ defaultFont })": [
         "Per defecte (${ defaultFont })"
@@ -2109,7 +2146,7 @@
         "Tipus de lletra"
       ],
       "Font size": [
-        "Mida de la lletra"
+        "Mida del tipus de lletra"
       ],
       "Format as currency": [
         "Formata com a moneda"
@@ -2124,7 +2161,7 @@
         "Afegeix posicions decimals"
       ],
       "Increase font size": [
-        "Augmenta la mida de la lletra"
+        "Augmenta la mida del tipus de lletra"
       ],
       "Insert chart": [
         "Insereix un gràfic"
@@ -2175,7 +2212,7 @@
         "Subratlla"
       ],
       "Undo": [
-        "Desfés"
+        "Desfer"
       ],
       "Unmerge cells": [
         "Desagrupa les cel·les"
@@ -2229,6 +2266,9 @@
       ],
       "Sort Z → A": [
         "Ordena Z → A"
+      ],
+      "Resize filter menu": [
+        "Canvia la mida del menú de filtre"
       ]
     },
     "sheets_2025:Spreadsheet filterByCondition": {
@@ -2313,10 +2353,10 @@
         "Canvia la mida de la fila ${ title }"
       ],
       "Specify column width (px)": [
-        "Especifica l'ample de la columna (px)"
+        "Especifiqueu l'amplada de la columna (px)"
       ],
       "Specify row height (px)": [
-        "Especifica l'alçària de la fila (px)"
+        "Especifiqueu l'alçària de la fila (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -2339,10 +2379,10 @@
         "Copia el valor"
       ],
       "Count": [
-        "Quantitat"
+        "Comptatge"
       ],
       "Count numbers": [
-        "Compteu els números"
+        "Recompte de nombres"
       ],
       "Detach from selection": [
         "Separa-ho de la selecció"
@@ -2366,7 +2406,7 @@
         "Resum"
       ],
       "Unpin from selection": [
-        "Treu de la selecció"
+        "Desfixa-ho de la selecció"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2407,7 +2447,7 @@
         "Tipus de lletra"
       ],
       "Font size": [
-        "Mida de la lletra"
+        "Mida del tipus de lletra"
       ],
       "Format cells": [
         "Formata les cel·les"
@@ -2443,7 +2483,7 @@
         "Desborda"
       ],
       "Preview": [
-        "Vista prèvia"
+        "Previsualització"
       ],
       "Save": [
         "Desa"
@@ -2461,7 +2501,7 @@
         "Tipus"
       ],
       "Underline": [
-        "Subratlla"
+        "Subratllat"
       ],
       "Unmerge": [
         "Separa"
@@ -2624,7 +2664,7 @@
         "Número"
       ],
       "Preview": [
-        "Vista prèvia"
+        "Previsualització"
       ],
       "Save": [
         "Desa"
@@ -2751,7 +2791,7 @@
         "Cancel·la"
       ],
       "Delete named range": [
-        "Elimina l’interval amb nom"
+        "Elimina l'interval amb nom"
       ],
       "Enter a formula": [
         "Introduïu una fórmula"
@@ -2875,22 +2915,22 @@
         "Entesos"
       ],
       "New in Sheets": [
-        "Nou a Sheets"
+        "Novetats a Sheets"
       ],
       "Next": [
         "Següent"
       ],
       "Quick stats for your selection": [
-        "Estadístiques ràpides de la vostra selecció"
+        "Estadístiques ràpides de la selecció"
       ],
       "Select cells to see their sum, average, and count at the bottom of the sheet.": [
-        "Seleccioneu cel·les per a veure'n la suma, la mitjana i el recompte a la part inferior del full."
+        "Seleccioneu cel·les per veure'n la suma, la mitjana i el recompte a la part inferior del full."
       ],
       "Sheets now has dark mode": [
-        "El full de càlcul ara té mode fosc"
+        "Sheets ara té mode fosc"
       ],
       "Turn your data into a table": [
-        "Convertiu les vostres dades en una taula"
+        "Convertiu les dades en una taula"
       ]
     },
     "Title": {
@@ -2904,7 +2944,7 @@
         "Ara Docs té mode fosc"
       ],
       "Language not supported": [
-        "L'idioma no està disponible."
+        "L'idioma no és compatible"
       ],
       "Outline": [
         "Esquema"
@@ -2918,7 +2958,21 @@
         "No s'admet fer suggeriments dins dels blocs de codi."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "No s'admet enganxar imatges remotes. Descarregueu la imatge i utilitzeu \"Insereix una imatge\"."
+        "No s'admet enganxar imatges remotes. Descarregueu la imatge i utilitzeu «Insereix una imatge» en lloc d'això."
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Ordena el filtre per columna"
+      ],
+      "Sort table by column": [
+        "Ordena la taula per columna"
       ]
     }
   }

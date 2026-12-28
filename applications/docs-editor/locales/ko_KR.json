@@ -12,7 +12,7 @@
         "A) B) C) D)"
       ],
       "A. B. C. D.": [
-        "A B C D."
+        "A. B. C. D."
       ],
       "a. b. c. d.": [
         "a. b. c. d."
@@ -33,7 +33,7 @@
         "제안 추가"
       ],
       "Adjust font size": [
-        "폰트 크기 조정"
+        "글꼴 크기 조정"
       ],
       "Alphabetical": [
         "알파벳 순"
@@ -51,7 +51,7 @@
         "굵게"
       ],
       "Bulleted List": [
-        "글 머리 기호 목록"
+        "글머리 기호 목록"
       ],
       "Cancel": [
         "취소"
@@ -69,25 +69,25 @@
         "체크리스트"
       ],
       "Clear contents": [
-        "콘텐츠 지우기"
+        "콘텐츠 비우기"
       ],
       "Clear formatting": [
-        "양식 초기화"
+        "서식 비우기"
       ],
       "Click to open column menu": [
-        "열 매뉴를 열려면 클릭하기"
+        "클릭하여 열 메뉴 열기"
       ],
       "Click to open row menu": [
-        "행 매뉴를 열려면 클릭하기"
+        "클릭하여 행 메뉴 열기"
       ],
       "Close": [
         "닫기"
       ],
       "Close outline": [
-        "아웃라인 닫기"
+        "개요 닫기"
       ],
       "Code block": [
-        "코드 블럭"
+        "코드 블록"
       ],
       "Color": [
         "색상"
@@ -99,7 +99,7 @@
         "링크 복사"
       ],
       "Decline suggestion": [
-        "제안 거절"
+        "제안 거부"
       ],
       "Delete": [
         "삭제"
@@ -114,7 +114,7 @@
         "행 삭제"
       ],
       "Delete thread": [
-        "대화목록 삭제"
+        "스레드 삭제"
       ],
       "Divider": [
         "구분선"
@@ -138,10 +138,10 @@
         "들여쓰기"
       ],
       "Insert above": [
-        "위에 추가"
+        "위에 삽입"
       ],
       "Insert below": [
-        "아래에 추가"
+        "아래에 삽입"
       ],
       "Insert comment": [
         "주석 삽입하기"
@@ -168,7 +168,7 @@
         "기울임"
       ],
       "Justify align": [
-        "단락 정렬"
+        "양쪽 정렬"
       ],
       "Left align": [
         "왼쪽 정렬"
@@ -186,7 +186,7 @@
         "확인"
       ],
       "Open outline": [
-        "아웃라인 열기"
+        "개요 열기"
       ],
       "Options": [
         "옵션"
@@ -204,13 +204,13 @@
         "다시 열기"
       ],
       "Re-open thread": [
-        "대화 목록 다시 열기"
+        "스레드 다시 열기"
       ],
       "Redo": [
         "다시 실행"
       ],
       "Refresh the page": [
-        "페이지 새로 고침"
+        "페이지 새로고침"
       ],
       "Remove link": [
         "링크 삭제"
@@ -225,7 +225,7 @@
         "오른쪽 정렬"
       ],
       "Roman": [
-        "로마자"
+        "로마 숫자"
       ],
       "Save": [
         "저장"
@@ -234,7 +234,7 @@
         "스레드 보기"
       ],
       "Signature could not be verified": [
-        "서명을 검증하지 못했습니다"
+        "서명을 검증하지 못했습니다."
       ],
       "Strike-through": [
         "취소선"
@@ -252,13 +252,22 @@
         "밑줄"
       ],
       "Undo": [
-        "되돌리기"
+        "실행 취소"
       ],
       "words": [
         "개 (단어)"
       ],
       "words out of": [
         "개의 단어들 다음 중에서:"
+      ],
+      "Dismiss notification": [
+        "알림 무시"
+      ],
+      "Header column": [
+        "헤더 열"
+      ],
+      "Header row": [
+        "헤더 행"
       ]
     },
     "color": {
@@ -266,10 +275,10 @@
         "검정"
       ],
       "carrot": [
-        "캐럿"
+        "당근"
       ],
       "gray": [
-        "그레이"
+        "회색"
       ],
       "olive": [
         "올리브"
@@ -284,26 +293,29 @@
         "퍼플"
       ],
       "red": [
-        "레드"
+        "빨간색"
       ],
       "reef": [
         "리프"
       ],
       "slateblue": [
         "슬레이트 블루"
+      ],
+      "default": [
+        "기본"
       ]
     },
     "Confirm": {
       "Discard comment?": [
-        "댓글을 지울까요?"
+        "댓글을 버리시겠습니까?"
       ]
     },
     "Description": {
       "Edit document directly": [
-        "즉시 문서 편집"
+        "문서 직접 편집"
       ],
       "Edits become suggestions": [
-        "편집이 수정 사안으로 변경됩니다."
+        "편집 내용이 제안으로 전환됩니다."
       ],
       "Read or print final document": [
         "최종 문서를 읽거나 프린트"
@@ -311,25 +323,25 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "문서를 로드하는 동안 오류가 발생했습니다. 문서 손상을 방지하기 위해 편집기가 잠겼습니다. 페이지를 다시 로드하고 다시 시도하십시오. 오류가 지속되면 메뉴 옵션에서 버전 기록을 열어 문서를 이전 버전으로 복원해보시기 바랍니다."
+        "문서를 로드하는 동안 오류가 발생했습니다. 문서 손상을 방지하기 위해 편집기가 잠겼습니다. 페이지를 다시 로드한 후 다시 시도해 주세요. 오류가 계속되면 메뉴 옵션에서 버전 기록을 열어 문서를 이전 버전으로 복원해 보세요."
       ],
       "Failed to export document.": [
-        "문서 추출에 실패했습니다."
+        "문서 내보내기에 실패했습니다."
       ],
       "Failed to import HTML due to unknown error.": [
         "알 수 없는 오류로 인해 HTML 문서를 불러올 수 없습니다."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "알 수 없는 오류로 인해 마크다운을 불러올 수 없습니다."
+        "알 수 없는 오류로 인해 Markdown을 불러올 수 없습니다."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
-        "알 수 없는 오류로 인해 OpenDocument 문서를 불러올 수 없습니다."
+        "알 수 없는 오류로 인해 OpenDocument 파일을 불러오지 못했습니다."
       ],
       "Failed to import Word document due to unknown error.": [
         "알 수 없는 오류로 인해 Word 문서를 불러올 수 없습니다."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "알 수 없는 오류로 인해 편집기를 구성할 수 없습니다."
+        "알 수 없는 오류로 인해 편집기를 초기화하지 못했습니다."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "문서 업데이트 처리 중 오류가 발생했습니다. 페이지 새로고침 후 다시 시도해 주세요."
@@ -341,12 +353,18 @@
         "이 스프레드시트는 현재 클라이언트 버전과 호환되지 않습니다. 클라이언트를 다시 로드해 보세요. 오류가 지속되면 지원팀에 문의해 주세요."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Word 문서로 변환할 수 없음. 비밀번호로 보호되는 문서라면 삭제 후 다시 시도하세요."
+        "Word 문서를 변환할 수 없습니다. 비밀번호로 보호되어 있습니까? 그렇다면 비밀번호를 삭제한 후 다시 시도해 주세요."
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "이모지를 불러오지 못했습니다. 선택기를 닫고 다시 시도해 주세요."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "지원되지 않는 파일 형식으로 인해 문서를 불러오지 못했습니다."
       ]
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "페이지를 새로고침 하거나 다시 시도하세요."
+        "페이지를 새로고침하거나 나중에 다시 시도해 주세요."
       ],
       "Something went wrong": [
         "문제가 발생했습니다"
@@ -357,7 +375,7 @@
         "시스템 기본값"
       ],
       "Theme font": [
-        "테마 폰트"
+        "테마 글꼴"
       ]
     },
     "Font size option": {
@@ -368,7 +386,7 @@
         "중간 (권장)"
       ],
       "Small": [
-        "적게"
+        "작게"
       ],
       "Very large": [
         "매우 크게"
@@ -379,25 +397,25 @@
     },
     "Info": {
       "${ allTypersExceptLast } and ${ lastTyper }": [
-        "${ allTypersExceptLast } 와(과) ${ lastTyper }"
+        "${ allTypersExceptLast }와(과) ${ lastTyper }"
       ],
       "${ page } of ${ pages }": [
         "${ page } / ${ pages }"
       ],
       "${ usersTranslation } is typing...": [
-        "${ usersTranslation }님이 작성 중입니다..."
+        "${ usersTranslation } 님이 작성 중입니다..."
       ],
       "Are you sure you want to delete this comment?": [
         "이 댓글을 정말 삭제하시겠습니까?"
       ],
       "Are you sure you want to delete this thread?": [
-        "이 대화 목록을 정말 삭제하시겠습니까?"
+        "이 스레드를 정말 삭제하시겠습니까?"
       ],
       "Comments": [
         "댓글"
       ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
-        "밤에 눈이 더 편안합니다. 문서 메뉴의 테마에서 켜세요."
+        "밤에 눈이 더 편안해집니다. 문서 메뉴의 테마에서 켜세요."
       ],
       "Editing": [
         "편집"
@@ -406,13 +424,13 @@
         "글꼴"
       ],
       "Font size": [
-        "글자 크기"
+        "글꼴 크기"
       ],
       "Highlight": [
         "하이라이트"
       ],
       "Importing Excel file...": [
-        "Excel 파일 불러오는 중..."
+        "Excel 파일을 불러오는 중..."
       ],
       "Importing ODS file...": [
         "ODS 파일을 불러오는 중..."
@@ -436,7 +454,7 @@
         "제목 없음"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "이 문서에 이미지를 삽입하려면 링크 속 이미지를 다운로드한 다음 \"이미지 삽입\"을 사용하세요."
+        "링크를 열어 이미지를 다운로드한 다음 \"이미지 삽입\"을 사용해 이 문서에 추가하세요."
       ],
       "Remote image blocked": [
         "원격 이미지 차단됨"
@@ -451,19 +469,43 @@
         "텍스트 색상"
       ],
       "The content you are attempting to paste is too large to be pasted at once. Try again by pasting in smaller pieces at a time.": [
-        "복사하려는 콘텐츠가 붙여넣기에 너무 큽니다. 콘텐츠를 줄여서 다시 붙여넣기를 시도해 보세요."
+        "붙여넣으려는 콘텐츠가 너무 커서 한 번에 붙여넣을 수 없습니다. 조금씩 나누어 다시 붙여넣어 주세요."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
         "현재 사용 중인 언어로는 제안 모드를 사용할 수 없습니다. 편집 모드로 전환하거나 언어를 변경하세요."
       ],
       "This paste was blocked because the text contains invalid characters.": [
-        "텍스트에 유효하지 않은 글자가 포함되어 있으므로 붙여놓기할 수 없습니다."
+        "텍스트에 유효하지 않은 글자가 포함되어 있으므로 붙여넣을 수 없습니다."
       ],
       "Viewing": [
         "보기"
       ],
       "You cannot undo this action.": [
-        "이 동작은 실행취소할 수 없습니다."
+        "이 동작은 실행 취소할 수 없습니다."
+      ],
+      "Copied by ${ name }": [
+        "${ name } 님이 복사함"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "다른 문서에서 복사된 댓글입니다. 작성자와 작성 시간은 복사한 사람만 보증합니다."
+      ],
+      "Importing document…": [
+        "문서 가져오는 중…"
+      ],
+      "Loading document…": [
+        "문서 불러오는 중…"
+      ],
+      "Loading emoji…": [
+        "이모지 로딩 중…"
+      ],
+      "New in Docs": [
+        "Docs의 새로운 기능"
+      ],
+      "No emoji found": [
+        "이모지를 찾을 수 없음"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "x² 및 H₂O를 작성하거나 어디서든 새 페이지를 시작하세요. 도구 모음의 ⋮에서 찾을 수 있습니다."
       ]
     },
     "Label": {
@@ -471,7 +513,7 @@
         "${ name } 배경색 및 흰색 텍스트 색상"
       ],
       "${ name } text color and highlight": [
-        "${ name } 텍스트 색상 및 강조표시"
+        "${ name } 텍스트 색상 및 강조 표시"
       ],
       "${ name } text color with no background": [
         "배경이 없는 ${ name } 텍스트 색상"
@@ -489,7 +531,7 @@
         "들여쓰기 수준 변경"
       ],
       "Clear formatting": [
-        "양식 초기화"
+        "서식 비우기"
       ],
       "Delete": [
         "삭제"
@@ -528,7 +570,7 @@
         "삽입"
       ],
       "Insert divider": [
-        "구분선 추가"
+        "구분선 삽입"
       ],
       "Insert image": [
         "이미지 삽입"
@@ -574,6 +616,42 @@
       ],
       "with \"${ replaceWith }\"": [
         "\"${ replaceWith }\"로"
+      ],
+      "character": [
+        "글자"
+      ],
+      "character out of": [
+        "글자 중"
+      ],
+      "Comments": [
+        "댓글"
+      ],
+      "Emoji": [
+        "이모지"
+      ],
+      "Emoji suggestions": [
+        "이모지 추천"
+      ],
+      "Resize outline": [
+        "아웃라인 크기 조절"
+      ],
+      "Scrollable content": [
+        "스크롤 가능한 콘텐츠"
+      ],
+      "Search emoji": [
+        "이모지 검색"
+      ],
+      "Search results": [
+        "검색 결과"
+      ],
+      "Table": [
+        "표"
+      ],
+      "word": [
+        "단어"
+      ],
+      "word out of": [
+        "단어 중"
       ]
     },
     "Placeholder": {
@@ -587,7 +665,7 @@
         "링크 붙여넣기"
       ],
       "Reply...": [
-        "회신..."
+        "답장..."
       ],
       "Text": [
         "텍스트"
@@ -606,7 +684,7 @@
         "최근 색상"
       ],
       "Reset": [
-        "초기화"
+        "재설정"
       ],
       "Standard colors": [
         "표준 색상"
@@ -653,7 +731,7 @@
         "시트 숨기기"
       ],
       "Move left": [
-        "왼족으로 이동"
+        "왼쪽으로 이동"
       ],
       "Move right": [
         "오른쪽으로 이동"
@@ -664,7 +742,19 @@
     },
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
-        "같은 이름의 시트가 이미 있습니다"
+        "같은 이름의 시트가 이미 있습니다."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "History는 예약된 이름이므로 시트에 사용할 수 없습니다."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "시트 이름은 31자를 초과할 수 없습니다."
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "시트 이름에는 \\ / ? * [ ] 또는 : 문자를 사용할 수 없습니다."
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "시트 이름은 작은따옴표로 시작하거나 끝날 수 없습니다."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -705,10 +795,10 @@
         "실선"
       ],
       "Solid medium": [
-        "굵은 중간"
+        "실선 중간"
       ],
       "Solid thick": [
-        "굵고 짙은"
+        "굵은 실선"
       ],
       "Top border": [
         "상단 테두리"
@@ -739,16 +829,16 @@
         "셀 값"
       ],
       "Clear": [
-        "지우기"
+        "비우기"
       ],
       "Clear content": [
-        "내용 삭제"
+        "내용 비우기"
       ],
       "Clear formatting": [
         "서식 지우기"
       ],
       "Comma": [
-        "쉽표"
+        "쉼표"
       ],
       "Conditional format": [
         "조건부 서식"
@@ -769,7 +859,7 @@
         "사용자 지정"
       ],
       "Data validation": [
-        "데이터 유효성 검사"
+        "데이터 검증"
       ],
       "Define named range": [
         "이름이 지정된 범위 정의"
@@ -811,7 +901,7 @@
         "열까지 고정"
       ],
       "Freeze up to row": [
-        "행 고정"
+        "행까지 고정"
       ],
       "Hide column": [
         "열 숨기기"
@@ -844,10 +934,10 @@
         "링크만"
       ],
       "More cell actions": [
-        "추가 셀 작업"
+        "셀 작업 더 보기"
       ],
       "Paste": [
-        "붙여놓기"
+        "붙여넣기"
       ],
       "Paste special": [
         "선택하여 붙여넣기"
@@ -874,7 +964,7 @@
         "정렬"
       ],
       "Sort range A → Z": [
-        "오름차순 정렬 A → Z"
+        "범위 정렬 A → Z"
       ],
       "Sort range Z → A": [
         "내림차순 정렬 Z → A"
@@ -902,6 +992,9 @@
       ],
       "Values only": [
         "값만"
+      ],
+      "(Blanks)": [
+        "빈 항목"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -915,16 +1008,16 @@
         "(위)"
       ],
       "below": [
-        "(아래)"
+        "아래"
       ],
       "Insert": [
-        "삽입:"
+        "삽입"
       ],
       "left": [
-        "(왼쪽)"
+        "왼쪽"
       ],
       "right": [
-        "(오른쪽)"
+        "오른쪽"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
@@ -994,7 +1087,7 @@
         "경과 초"
       ],
       "Elapsed seconds with leading zero": [
-        "앞자리 0을 포함한 경과 초"
+        "앞자리 0이 포함된 경과 초"
       ],
       "Elapsed seconds without leading zero": [
         "앞자리 0이 없는 경과 초"
@@ -1074,7 +1167,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "${ sheetName }을(를) 삭제하시겠습니까?"
+        "${ sheetName } 시트를 삭제하시겠습니까?"
       ],
       "Cancel": [
         "취소"
@@ -1097,15 +1190,15 @@
         "이 기능을 곧 제공해 드릴 예정입니다. 현재로서는 데스크톱에서만 시트를 수정할 수 있습니다."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "화면이 너무 작아 현재 스프레드시트를 편집할 수 없습니다. 보기 전용 모드로 변경되었습니다. 파일을 수정하려면 더 큰 화면에서 현재 스프레드시트를 열거나 브라우저 창을 확대시켜 주세요."
+        "화면이 너무 작아 이 스프레드시트를 편집할 수 없습니다. 보기 전용 모드입니다. 변경하려면 더 큰 화면에서 이 스프레드시트를 열거나 브라우저 창을 확대해 주세요."
       ]
     },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
-        "모든 열을 삭제할 수 없습니다"
+        "모든 열을 삭제할 수 없습니다."
       ],
       "Cannot delete all rows": [
-        "모든 행을 삭제할 수 없습니다"
+        "모든 행을 삭제할 수 없습니다."
       ],
       "Find in sheet": [
         "시트에서 찾기"
@@ -1133,7 +1226,7 @@
         "필터 추가"
       ],
       "Data validation": [
-        "데이터 유효성 검사"
+        "데이터 검증"
       ],
       "Protect range": [
         "범위 보호"
@@ -1146,6 +1239,9 @@
       ],
       "Unlock range": [
         "범위 잠금 해제"
+      ],
+      "Sort range": [
+        "범위 정렬"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1160,6 +1256,9 @@
       ],
       "Sort sheet by": [
         "시트 정렬 기준"
+      ],
+      "Sort range by": [
+        "범위 정렬 기준:"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1167,7 +1266,7 @@
         "복사"
       ],
       "Cut": [
-        "자르기"
+        "잘라내기"
       ],
       "Find": [
         "찾기"
@@ -1182,7 +1281,7 @@
         "링크만"
       ],
       "Paste": [
-        "붙여놓기"
+        "붙여넣기"
       ],
       "Paste special": [
         "선택하여 붙여넣기"
@@ -1250,10 +1349,10 @@
         "설정"
       ],
       "Tab Separated Values (.tsv)": [
-        "Tab Separated Values (.tsv)"
+        "탭으로 구분된 값(.tsv)"
       ],
       "Toggle debug mode": [
-        "디버깅 모드로 전환"
+        "디버그 모드로 전환"
       ],
       "View recent spreadsheets": [
         "최근 스프레드시트 보기"
@@ -1271,6 +1370,9 @@
       ],
       "Theme": [
         "테마"
+      ],
+      "Sync with system": [
+        "시스템과 동기화"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -1284,25 +1386,25 @@
         "셀 스타일"
       ],
       "Clear": [
-        "지우기"
+        "비우기"
       ],
       "Clear content": [
-        "내용 삭제"
+        "내용 비우기"
       ],
       "Clear formatting": [
-        "서식 지우기"
+        "서식 비우기"
       ],
       "Conditional formatting": [
         "조건부 서식"
       ],
       "Font size": [
-        "폰트 크기"
+        "글꼴 크기"
       ],
       "Italic": [
         "기울임꼴"
       ],
       "Number": [
-        "번호"
+        "숫자"
       ],
       "Strikethrough": [
         "취소선"
@@ -1318,6 +1420,9 @@
       ],
       "Wrapping": [
         "줄 바꿈"
+      ],
+      "Convert to table": [
+        "표로 변환"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -1342,7 +1447,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
       "Clip": [
-        "클립"
+        "잘라내기"
       ],
       "Overflow": [
         "넘침"
@@ -1400,19 +1505,19 @@
         "${ numberOfRows }개 행"
       ],
       "above": [
-        "(위)"
+        "위"
       ],
       "below": [
-        "(아래)"
+        "아래"
       ],
       "Insert": [
-        "삽입:"
+        "삽입"
       ],
       "left": [
-        "(왼쪽)"
+        "왼쪽"
       ],
       "right": [
-        "(오른쪽)"
+        "오른쪽"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar title": {
@@ -1437,7 +1542,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar view menu": {
       "Formula bar": [
-        "수식 입력 줄"
+        "수식 입력줄"
       ],
       "Freeze": [
         "고정"
@@ -1446,10 +1551,10 @@
         "눈금선"
       ],
       "Show": [
-        "표시"
+        "보기"
       ],
       "Zoom": [
-        "확대"
+        "확대/축소"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
@@ -1515,13 +1620,13 @@
         "통화 더 보기"
       ],
       "Number": [
-        "번호"
+        "숫자"
       ],
       "Percent": [
         "백분율"
       ],
       "Plain text": [
-        "평문"
+        "일반 텍스트"
       ],
       "Scientific": [
         "과학 표기법"
@@ -1551,6 +1656,9 @@
       ],
       "Go to previous": [
         "이전으로 이동"
+      ],
+      "${ current } of ${ total }": [
+        "${ total }개 중 ${ current }개"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -1570,7 +1678,7 @@
         "이 스프레드시트에 대한 설정"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "이 설정은 함수, 날짜 및 통화와 같은 서식 세부 정보에 영향을 미칩니다."
+        "이 설정은 함수, 날짜 및 통화와 같은 서식 세부사항에 영향을 미칩니다."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1578,7 +1686,7 @@
         "굵게"
       ],
       "Clear formatting": [
-        "서식 지우기"
+        "서식 비우기"
       ],
       "Create a filter": [
         "필터 추가"
@@ -1587,7 +1695,7 @@
         "소수점 이하 자릿수 줄이기"
       ],
       "Decrease font size": [
-        "폰트 크기 축소"
+        "글꼴 크기 축소"
       ],
       "Default (${ defaultFont })": [
         "기본 (${ defaultFont })"
@@ -1596,10 +1704,10 @@
         "찾기"
       ],
       "Font": [
-        "폰트"
+        "글꼴"
       ],
       "Font size": [
-        "폰트 크기"
+        "글꼴 크기"
       ],
       "Format as currency": [
         "통화로 숫자 서식 지정"
@@ -1611,10 +1719,10 @@
         "가로 정렬"
       ],
       "Increase decimal places": [
-        "소수점 이하 자리수 늘리기"
+        "소수점 이하 자릿수 늘리기"
       ],
       "Increase font size": [
-        "폰트 크기 확대"
+        "글꼴 크기 확대"
       ],
       "Insert chart": [
         "차트 삽입"
@@ -1638,7 +1746,7 @@
         "더 보기"
       ],
       "More formats": [
-        "더 많은 서식 보기"
+        "더 많은 서식"
       ],
       "Paint format": [
         "서식 복사"
@@ -1671,7 +1779,34 @@
         "세로 맞춤"
       ],
       "Zoom": [
-        "확대"
+        "확대/축소"
+      ],
+      "Apply border": [
+        "테두리 적용"
+      ],
+      "Apply fill color": [
+        "채우기 색 적용"
+      ],
+      "Apply text color": [
+        "텍스트 색상 적용"
+      ],
+      "Border": [
+        "테두리"
+      ],
+      "Choose border": [
+        "테두리 선택"
+      ],
+      "Choose fill color": [
+        "채우기 색상 선택"
+      ],
+      "Choose text color": [
+        "텍스트 색상 선택"
+      ],
+      "Fill color": [
+        "채우기 색상"
+      ],
+      "Text color": [
+        "텍스트 색상"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1682,7 +1817,7 @@
         "취소"
       ],
       "Clear": [
-        "지우기"
+        "비우기"
       ],
       "Copy": [
         "복사"
@@ -1706,16 +1841,19 @@
         "오른쪽에 표 열 1개 삽입"
       ],
       "Paste": [
-        "붙여놓기"
+        "붙여넣기"
       ],
       "Select all": [
         "모두 선택"
       ],
       "Sort A → Z": [
-        "오림차순 정렬 A → Z"
+        "오름차순 정렬 A → Z"
       ],
       "Sort Z → A": [
         "내림차순 정렬 Z → A"
+      ],
+      "Resize filter menu": [
+        "필터 메뉴 크기 조절"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -1755,6 +1893,21 @@
       ],
       "OK": [
         "확인"
+      ],
+      "Default ${ size }": [
+        "기본값 ${ size }"
+      ],
+      "Resize column ${ title }": [
+        "${ title } 열 크기 조절"
+      ],
+      "Resize row ${ title }": [
+        "${ title } 행 크기 조절"
+      ],
+      "Specify column width (px)": [
+        "열 너비 지정(px)"
+      ],
+      "Specify row height (px)": [
+        "행 높이 지정(px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1772,6 +1925,39 @@
       ],
       "Sum": [
         "합계"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. 상태 표시줄에 표시"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, 해당 없음"
+      ],
+      "Copy": [
+        "복사"
+      ],
+      "Copy formula": [
+        "수식 복사"
+      ],
+      "Copy value": [
+        "값 복사"
+      ],
+      "Count numbers": [
+        "숫자 세기"
+      ],
+      "Detach from selection": [
+        "선택 영역에서 분리"
+      ],
+      "Pin by the selection": [
+        "선택 영역 고정"
+      ],
+      "Selection summary": [
+        "선택 영역 요약"
+      ],
+      "Summary": [
+        "요약"
+      ],
+      "Unpin from selection": [
+        "선택 영역에서 고정 해제"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1809,10 +1995,10 @@
         "효과"
       ],
       "Font": [
-        "폰트"
+        "글꼴"
       ],
       "Font size": [
-        "폰트 크기"
+        "글꼴 크기"
       ],
       "Format cells": [
         "셀 서식"
@@ -1842,13 +2028,13 @@
         "세로로 병합"
       ],
       "Number": [
-        "번호"
+        "숫자"
       ],
       "Overflow": [
         "넘침"
       ],
       "Preview": [
-        "미리 보기"
+        "미리보기"
       ],
       "Save": [
         "저장"
@@ -1875,7 +2061,7 @@
         "1000 구분 기호 사용 (,)"
       ],
       "Vertical Alignment": [
-        "세로 맞춤"
+        "세로 정렬"
       ]
     },
     "sheets_2025:Spreadsheet sidebar chart editor dialog": {
@@ -1883,7 +2069,7 @@
         "추가"
       ],
       "Aggregate": [
-        "종합"
+        "집계"
       ],
       "Cancel": [
         "취소"
@@ -1932,6 +2118,36 @@
       ],
       "Vertical axis title": [
         "세로 축 제목"
+      ],
+      "Labels": [
+        "라벨"
+      ],
+      "Level ${ level }": [
+        "수준 ${ level }"
+      ],
+      "Parent labels": [
+        "상위 라벨"
+      ],
+      "Remove level ${ level }": [
+        "${ level } 수준 삭제"
+      ],
+      "Series ${ seriesNumber }": [
+        "시리즈 ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "시리즈 ${ seriesNumber } 집계"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "시리즈 ${ seriesNumber } 이름"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "시리즈 ${ seriesNumber } 범위"
+      ],
+      "Size": [
+        "크기"
+      ],
+      "Use first row as headers": [
+        "첫 번째 행을 헤더로 사용"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -1984,7 +2200,7 @@
         "최댓값"
       ],
       "Mid point": [
-        "중앙값"
+        "중간값"
       ],
       "Min point": [
         "최솟값"
@@ -1996,10 +2212,10 @@
         "없음"
       ],
       "Number": [
-        "번호"
+        "숫자"
       ],
       "Preview": [
-        "미리 보기"
+        "미리보기"
       ],
       "Save": [
         "저장"
@@ -2033,7 +2249,7 @@
         "적용"
       ],
       "Apply to create a custom number format": [
-        "사용자 지정 숫자 서식을 생성하려면 적용하기"
+        "사용자 지정 숫자 서식을 만들려면 적용하세요"
       ],
       "Cancel": [
         "취소"
@@ -2077,10 +2293,10 @@
         "취소"
       ],
       "Data validation": [
-        "데이터 유효성 검사"
+        "데이터 검증"
       ],
       "Delete data validation rule": [
-        "데이터 유효성 검사 규칙 삭제"
+        "데이터 검증 규칙 삭제"
       ],
       "Enter a formula": [
         "수식 입력"
@@ -2098,7 +2314,13 @@
         "범위 선택"
       ],
       "Validation rules": [
-        "유효성 검사 규칙"
+        "검증 규칙"
+      ],
+      "Add another rule": [
+        "다른 규칙 추가"
+      ],
+      "Add rule": [
+        "규칙 추가"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2132,7 +2354,7 @@
         "이름"
       ],
       "Name should not contain spaces": [
-        "이름에 공백이 포함되서는 안 됩니다."
+        "이름에 공백이 포함되면 안 됩니다."
       ],
       "Named Ranges": [
         "이름이 지정된 범위"
@@ -2144,7 +2366,7 @@
         "저장"
       ],
       "Text or formula": [
-        "텍스트 또는 수식 입력"
+        "텍스트 또는 수식"
       ],
       "Type": [
         "유형"
@@ -2152,7 +2374,7 @@
     },
     "sheets_2025:Spreadsheet sidebar table editor dialog": {
       "Banded columns": [
-        "테두리 열"
+        "줄무늬 열"
       ],
       "Banded rows": [
         "줄무늬 행"
@@ -2187,13 +2409,37 @@
         "${ page } / ${ pages }"
       ],
       "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
-        "밤에 눈이 더 편안합니다. 파일 메뉴의 테마에서 켜세요."
+        "밤에 눈이 더 편안해집니다. 파일 메뉴의 테마에서 켜세요."
       ],
       "Sheets now has dark mode": [
-        "시트에 다크 모드가 생겼습니다"
+        "Sheets에 다크 모드가 생겼습니다"
       ],
       "Turn your data into a table": [
         "데이터를 표로 만들기"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "헤더, 필터, 줄무늬 행을 추가합니다. 셀을 우클릭 › 표로 변환을 선택하세요."
+      ],
+      "Back": [
+        "이전"
+      ],
+      "Close": [
+        "닫기"
+      ],
+      "Got it": [
+        "확인"
+      ],
+      "New in Sheets": [
+        "Sheets의 새로운 기능"
+      ],
+      "Next": [
+        "다음"
+      ],
+      "Quick stats for your selection": [
+        "선택한 항목의 요약 통계"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "셀을 선택하면 시트 하단에서 합계, 평균, 개수를 볼 수 있습니다."
       ]
     },
     "Title": {
@@ -2201,7 +2447,7 @@
         "댓글 삭제"
       ],
       "Delete thread": [
-        "대화 목록 삭제"
+        "스레드 삭제"
       ],
       "Docs now has dark mode": [
         "문서에 다크 모드가 생겼습니다"
@@ -2211,6 +2457,9 @@
       ],
       "Outline": [
         "개요"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "위 첨자, 아래 첨자 및 페이지 나누기"
       ]
     },
     "Warning": {
@@ -2218,7 +2467,503 @@
         "코드 블록 내에 제안 추가가 지원되지 않습니다."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "원격 이미지 복사는 지원하지 않습니다. 이미지 다운로드 후 \"이미지 삽입\"을 대신 사용합니다."
+        "원격 이미지 붙여넣기는 지원하지 않습니다. 대신 이미지를 다운로드한 후 \"이미지 삽입\"을 사용하세요."
+      ]
+    },
+    "Emoji category": {
+      "Activities": [
+        "활동"
+      ],
+      "Animals and nature": [
+        "동물 및 자연"
+      ],
+      "Flags": [
+        "깃발"
+      ],
+      "Food and drink": [
+        "식음료"
+      ],
+      "Objects": [
+        "사물"
+      ],
+      "Smileys and people": [
+        "스마일리 및 사람"
+      ],
+      "Symbols": [
+        "기호"
+      ],
+      "Travel and places": [
+        "여행 및 장소"
+      ]
+    },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "회계"
+      ],
+      "Bottom": [
+        "아래쪽"
+      ],
+      "Center": [
+        "가운데"
+      ],
+      "Clip": [
+        "잘라내기"
+      ],
+      "Currency": [
+        "통화"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "통화 형식은 일반 통화 값에 사용됩니다."
+      ],
+      "Custom": [
+        "사용자 지정"
+      ],
+      "Date": [
+        "날짜"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "날짜 형식은 날짜 및 시간 일련번호를 날짜 값으로 표시합니다."
+      ],
+      "Fraction": [
+        "분수"
+      ],
+      "General": [
+        "일반"
+      ],
+      "General format cells have no specific number format.": [
+        "일반 서식 셀에는 특정 숫자 서식이 없습니다."
+      ],
+      "Left": [
+        "왼쪽"
+      ],
+      "Number": [
+        "숫자"
+      ],
+      "Number is used for general display of numbers.": [
+        "숫자는 일반적인 숫자 표시에 사용됩니다."
+      ],
+      "Overflow": [
+        "넘침"
+      ],
+      "Percentage": [
+        "백분율"
+      ],
+      "Right": [
+        "오른쪽"
+      ],
+      "Scientific": [
+        "과학"
+      ],
+      "Text": [
+        "텍스트"
+      ],
+      "Time": [
+        "시간"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "시간 형식은 날짜 및 시간 일련번호를 날짜 값으로 표시합니다."
+      ],
+      "Top": [
+        "맨 위"
+      ],
+      "Wrap": [
+        "줄 바꿈"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "평균"
+      ],
+      "Count": [
+        "개수"
+      ],
+      "Max": [
+        "최대"
+      ],
+      "Median": [
+        "중앙값"
+      ],
+      "Min": [
+        "최소"
+      ],
+      "Sum": [
+        "합계"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "없음"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "2D 원형 차트"
+      ],
+      "Clustered Column": [
+        "묶은 세로 막대형"
+      ],
+      "Column": [
+        "열"
+      ],
+      "Doughnut": [
+        "도넛형"
+      ],
+      "Hierarchy": [
+        "계층 구조"
+      ],
+      "Line": [
+        "선"
+      ],
+      "Pie": [
+        "원형 차트"
+      ],
+      "Smooth line": [
+        "부드러운 선"
+      ],
+      "Stacked column": [
+        "누적 열"
+      ],
+      "Stacked line": [
+        "누적 꺾은선형"
+      ],
+      "Sunburst": [
+        "선버스트"
+      ],
+      "Treemap": [
+        "트리맵"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "평균 이상"
+      ],
+      "April": [
+        "4월"
+      ],
+      "August": [
+        "8월"
+      ],
+      "Below average": [
+        "평균 이하"
+      ],
+      "Between": [
+        "사이"
+      ],
+      "Bottom N items": [
+        "하위 N개 항목"
+      ],
+      "Bottom N percent": [
+        "하위 N%"
+      ],
+      "Checkbox": [
+        "확인란"
+      ],
+      "Custom formula": [
+        "사용자 지정 수식"
+      ],
+      "Date is after": [
+        "날짜가 이후"
+      ],
+      "Date is before": [
+        "날짜가 지정한 날짜 이전"
+      ],
+      "Date is between": [
+        "날짜 범위"
+      ],
+      "Date is equal to": [
+        "날짜가 같음"
+      ],
+      "Date is not between": [
+        "날짜가 범위에 속하지 않음"
+      ],
+      "Date is not equal to": [
+        "날짜가 같지 않음"
+      ],
+      "Date is on or after": [
+        "날짜가 지정한 날짜 이상"
+      ],
+      "Date is on or before": [
+        "날짜가 이전이거나 같음"
+      ],
+      "Date is valid": [
+        "유효한 날짜"
+      ],
+      "December": [
+        "12월"
+      ],
+      "Dropdown": [
+        "드롭다운"
+      ],
+      "Dropdown (from a range)": [
+        "드롭다운(범위)"
+      ],
+      "Equal to": [
+        "다음과 같음"
+      ],
+      "Errors": [
+        "오류"
+      ],
+      "February": [
+        "2월"
+      ],
+      "Greater than": [
+        "보다 큼"
+      ],
+      "Greater than or equal to": [
+        "이상"
+      ],
+      "Greater than or equal to previous": [
+        "이전 값 이상"
+      ],
+      "Greater than previous": [
+        "이전 값 초과"
+      ],
+      "Is empty": [
+        "비어 있음"
+      ],
+      "Is not empty": [
+        "비어 있지 않음"
+      ],
+      "January": [
+        "1월"
+      ],
+      "July": [
+        "7월"
+      ],
+      "June": [
+        "6월"
+      ],
+      "Last 7 days": [
+        "최근 7일"
+      ],
+      "Last month": [
+        "지난달"
+      ],
+      "Last quarter": [
+        "지난 분기"
+      ],
+      "Last week": [
+        "지난주"
+      ],
+      "Last year": [
+        "작년"
+      ],
+      "Less than": [
+        "다음보다 작음"
+      ],
+      "Less than or equal to": [
+        "다음보다 작거나 같음"
+      ],
+      "Less than or equal to previous": [
+        "이전 값 이하"
+      ],
+      "Less than previous": [
+        "이전 값 미만"
+      ],
+      "March": [
+        "3월"
+      ],
+      "May": [
+        "5월"
+      ],
+      "Next month": [
+        "다음 달"
+      ],
+      "Next quarter": [
+        "다음 분기"
+      ],
+      "Next week": [
+        "다음 주"
+      ],
+      "Next year": [
+        "내년"
+      ],
+      "No errors": [
+        "오류 없음"
+      ],
+      "Not between": [
+        "사이 아님"
+      ],
+      "Not equal to": [
+        "같지 않음"
+      ],
+      "November": [
+        "11월"
+      ],
+      "October": [
+        "10월"
+      ],
+      "Quarter 1": [
+        "1분기"
+      ],
+      "Quarter 2": [
+        "2분기"
+      ],
+      "Quarter 3": [
+        "3분기"
+      ],
+      "Quarter 4": [
+        "4분기"
+      ],
+      "September": [
+        "9월"
+      ],
+      "Text contains": [
+        "텍스트 포함"
+      ],
+      "Text does not contain": [
+        "텍스트를 포함하지 않음"
+      ],
+      "Text ends with": [
+        "텍스트가 다음으로 끝남"
+      ],
+      "Text is email": [
+        "텍스트가 이메일임"
+      ],
+      "Text is exactly": [
+        "텍스트가 정확히 일치함"
+      ],
+      "Text is not equal": [
+        "텍스트가 같지 않음"
+      ],
+      "Text is URL": [
+        "텍스트가 URL임"
+      ],
+      "Text starts with": [
+        "텍스트가 다음으로 시작함"
+      ],
+      "This month": [
+        "이번 달"
+      ],
+      "This quarter": [
+        "이번 분기"
+      ],
+      "This week": [
+        "이번 주"
+      ],
+      "This year": [
+        "올해"
+      ],
+      "Today": [
+        "오늘"
+      ],
+      "Tomorrow": [
+        "내일"
+      ],
+      "Top N items": [
+        "상위 N개 항목"
+      ],
+      "Top N percent": [
+        "상위 N%"
+      ],
+      "Year to date": [
+        "올해 들어 현재까지"
+      ],
+      "Yesterday": [
+        "어제"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "열 기준 필터 정렬"
+      ],
+      "Sort table by column": [
+        "열 기준 표 정렬"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "서식"
+      ],
+      "Symbol": [
+        "기호"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "편집"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "없음"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "출시 예정..."
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "편집"
+      ],
+      "Remove": [
+        "삭제"
+      ],
+      "View": [
+        "보기"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "추가"
+      ],
+      "more rows at the bottom": [
+        "아래에 행이 더 있음"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "일부 이미지를 붙여넣지 못했습니다. 이미지 자체를 복사하거나 다운로드한 후 파일을 붙여넣으세요."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "표 스타일"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "파란색"
+      ],
+      "Green": [
+        "초록"
+      ],
+      "Grey": [
+        "회색"
+      ],
+      "Orange": [
+        "주황색"
+      ],
+      "Plain": [
+        "기본"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1개 열"
+      ],
+      "1 row": [
+        "행 1개"
+      ],
+      "2 columns": [
+        "2개 열"
+      ],
+      "2 rows": [
+        "행 2개"
+      ],
+      "No columns": [
+        "열 없음"
+      ],
+      "No rows": [
+        "행 없음"
       ]
     }
   }

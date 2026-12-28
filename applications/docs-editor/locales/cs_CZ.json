@@ -72,7 +72,7 @@
         "Vymazat obsah"
       ],
       "Clear formatting": [
-        "Vymazat formátování"
+        "Zrušit formátování"
       ],
       "Click to open column menu": [
         "Kliknutím otevřete menu sloupce"
@@ -102,13 +102,13 @@
         "Smazat"
       ],
       "Delete column": [
-        "Odstranit sloupec"
+        "Smazat sloupec"
       ],
       "Delete comment": [
         "Smazat komentář"
       ],
       "Delete row": [
-        "Odstranit řádek"
+        "Smazat řádek"
       ],
       "Delete thread": [
         "Smazat vlákno"
@@ -126,7 +126,7 @@
         "Upravit odkaz"
       ],
       "Fit table to page width": [
-        "Rozšířit tabulku na celou stránku"
+        "Přizpůsobit tabulku šířce stránky"
       ],
       "Got it": [
         "Rozumím"
@@ -186,7 +186,7 @@
         "Možnosti"
       ],
       "Outdent": [
-        "Předsazení"
+        "Zmenšit odsazení"
       ],
       "Page break": [
         "Zalomení stránky"
@@ -207,7 +207,7 @@
         "Obnovit stránku"
       ],
       "Remove link": [
-        "Odstranit odkaz"
+        "Odebrat odkaz"
       ],
       "Reply": [
         "Odpovědět"
@@ -219,7 +219,7 @@
         "Zarovnat vpravo"
       ],
       "Roman": [
-        "Roman"
+        "Římské"
       ],
       "Save": [
         "Uložit"
@@ -228,7 +228,7 @@
         "Zobrazit vlákno"
       ],
       "Signature could not be verified": [
-        "Podpis nebylo možné ověřit"
+        "Podpis nebylo možné ověřit."
       ],
       "Strike-through": [
         "Přeškrtnout"
@@ -246,13 +246,28 @@
         "Podtržení"
       ],
       "Undo": [
-        "Zpět"
+        "Vzít zpět"
       ],
       "words": [
         "slov"
       ],
       "words out of": [
         "slov z"
+      ],
+      "Close outline": [
+        "Zavřít osnovu"
+      ],
+      "Dismiss notification": [
+        "Odmítnout oznámení"
+      ],
+      "Header column": [
+        "Hlavička sloupce"
+      ],
+      "Header row": [
+        "Hlavička řádku"
+      ],
+      "Open outline": [
+        "Otevřít osnovu"
       ]
     },
     "color": {
@@ -269,7 +284,7 @@
         "oliva"
       ],
       "pacific": [
-        "pacifik"
+        "Pacifik"
       ],
       "pink": [
         "růžová"
@@ -285,6 +300,9 @@
       ],
       "slateblue": [
         "břidličná modř"
+      ],
+      "default": [
+        "výchozí"
       ]
     },
     "Confirm": {
@@ -305,39 +323,48 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Při načítání dokumentu došlo k chybě. Aby se zabránilo poškození dokumentu, byl editor uzamčen. Znovu načtěte stránku a zkuste to znovu. Pokud chyba přetrvává, otevřete v nabídce možnosti Historie verzí a zkuste obnovit dřívější verzi dokumentu."
+        "Při načítání dokumentu došlo k chybě. Aby se zabránilo poškození dokumentu, byl editor uzamčen. Znovu načtěte stránku a zkuste to znovu. Pokud chyba přetrvává, otevřete položku Historie verzí v nabídce možností a zkuste obnovit dřívější verzi dokumentu."
       ],
       "Failed to export document.": [
-        "Export dokumentu selhal."
+        "Dokument se nepodařilo exportovat."
       ],
       "Failed to import HTML due to unknown error.": [
-        "Selhal import HTML kvůli neznámé chybě."
+        "HTML se nepodařilo importovat kvůli neznámé chybě."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "Selhal import Markdown kvůli neznámé chybě."
+        "Markdown se nepodařilo importovat kvůli neznámé chybě."
       ],
       "Failed to import Word document due to unknown error.": [
-        "Selhal import dokumentu Word kvůli neznámé chybě."
+        "Dokument Word se nepodařilo importovat kvůli neznámé chybě."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Selhala inicializace editoru kvůli neznámé chybě."
+        "Editor se nepodařilo inicializovat kvůli neznámé chybě."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Při zpracování aktualizací dokumentu došlo k chybě. Znovu načtěte stránku a zkuste to znovu."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Tato tabulka zjistila nesrovnalost v místní synchronizaci. Úpravy byly deaktivovány, aby se zabránilo ztrátě dat. Odešlete prosím hlášení, a pokud souhlasíte se sdílením obsahu, stáhněte a přiložte informace o ladění uvedené níže."
+        "Tato tabulka zjistila nesrovnalost v místní synchronizaci. Možnost úprav byla zakázána, aby se zabránilo ztrátě dat. Odešlete hlášení, a pokud souhlasíte se sdílením obsahu, stáhněte a přiložte níže uvedené informace o ladění."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Tato tabulka není kompatibilní s aktuální verzí klienta. Zkuste prosím klienta znovu načíst. Pokud chyba přetrvává, obraťte se prosím na podporu."
+        "Tato tabulka není kompatibilní s aktuální verzí klienta. Zkuste klienta znovu načíst. Pokud chyba přetrvává, obraťte se na podporu."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Nepodařilo se převést dokument Word. Je chráněn heslem? Pokud ano, odstraňte prosím heslo a zkuste to znovu."
+        "Nepodařilo se převést dokument Word. Je chráněn heslem? Pokud ano, odeberte heslo a zkuste to znovu."
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "Emoji se nepodařilo načíst. Zavřete výběr a zkuste to znovu."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Dokument se nepodařilo importovat kvůli nepodporovanému formátu souboru."
+      ],
+      "Failed to import OpenDocument file due to unknown error.": [
+        "Soubor OpenDocument se kvůli neznámé chybě nepodařilo importovat."
       ]
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Aktualizujte prosím stránku nebo to zkuste znovu později."
+        "Obnovte stránku nebo to zkuste znovu později."
       ],
       "Something went wrong": [
         "Něco se pokazilo"
@@ -345,7 +372,7 @@
     },
     "Font face option": {
       "System default": [
-        "Systémové výchozí"
+        "Výchozí systémové písmo"
       ],
       "Theme font": [
         "Písmo motivu"
@@ -376,13 +403,13 @@
         "${ usersTranslation } píše...",
         "${ usersTranslation } píšou...",
         "${ usersTranslation } píše...",
-        "${ usersTranslation } píše..."
+        "${ usersTranslation } píšou..."
       ],
       "Are you sure you want to delete this comment?": [
-        "Jste si jisti, že chcete smazat tento komentář?"
+        "Opravdu chcete smazat tento komentář?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Jste si jisti, že chcete smazat toto vlákno?"
+        "Opravdu chcete smazat toto vlákno?"
       ],
       "Comments": [
         "Komentáře"
@@ -412,7 +439,7 @@
         "Načítání"
       ],
       "New": [
-        "Nově"
+        "Nový"
       ],
       "No comments": [
         "Žádné komentáře"
@@ -424,7 +451,7 @@
         "Něco se pokazilo:"
       ],
       "Suggesting": [
-        "Návrh"
+        "Navrhování"
       ],
       "Text color": [
         "Barva textu"
@@ -433,13 +460,55 @@
         "Obsah, který se pokoušíte vložit, je příliš velký na to, aby mohl být vložen najednou. Zkuste to znovu a vkládejte po menších částech."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "Jazyk, který používáte, není v současné době v režimu návrhů podporován. Přepněte se prosím do režimu úprav nebo změňte jazyk."
+        "Jazyk, který používáte, není v současné době v režimu návrhů podporován. Přepněte do režimu úprav nebo změňte jazyk."
       ],
       "Viewing": [
         "Prohlížení"
       ],
       "You cannot undo this action.": [
         "Tuto akci nemůžete vzít zpět."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
+      "Copied by ${ name }": [
+        "Zkopírováno uživatelem ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Zkopírováno z jiného dokumentu. Za autora a čas ručí pouze osoba, která kopii vytvořila."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "V noci šetrnější k očím. Zapněte ho v nabídce dokumentu v části Motiv."
+      ],
+      "Importing document…": [
+        "Importování dokumentu…"
+      ],
+      "Loading document…": [
+        "Načítání dokumentu…"
+      ],
+      "Loading emoji…": [
+        "Načítání emoji…"
+      ],
+      "Loading spreadsheet content...": [
+        "Načítání obsahu tabulky..."
+      ],
+      "New in Docs": [
+        "Novinky v aplikaci Docs"
+      ],
+      "No emoji found": [
+        "Nenalezeno žádné emoji"
+      ],
+      "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
+        "Otevřete odkaz ke stažení obrázku, poté obrázek pomocí „Vložit obrázek“ přidejte do tohoto dokumentu."
+      ],
+      "Remote image blocked": [
+        "Vzdálený obrázek byl zablokován."
+      ],
+      "This paste was blocked because the text contains invalid characters.": [
+        "Toto vložení bylo zablokováno, protože text obsahuje neplatné znaky."
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Pište x² a H₂O nebo začněte novou stránku kdekoli. Najdete je pod ⋮ na panelu nástrojů."
       ]
     },
     "Label": {
@@ -456,19 +525,19 @@
         "Přidat odkaz"
       ],
       "Align": [
-        "Zarovnání"
+        "Zarovnat"
       ],
       "Change image size": [
         "Změnit velikost obrázku"
       ],
       "Change indent level": [
-        "Změna úrovně odsazení"
+        "Změnit úroveň odsazení"
       ],
       "Clear formatting": [
-        "Odebrat formátování"
+        "Zrušit formátování"
       ],
       "Delete": [
-        "Odstranit"
+        "Smazat"
       ],
       "Delete divider": [
         "Smazat oddělovač"
@@ -528,7 +597,7 @@
         "Text odkazu"
       ],
       "Link URL": [
-        "Odkaz URL"
+        "URL odkazu"
       ],
       "More options": [
         "Více možností"
@@ -550,6 +619,54 @@
       ],
       "with \"${ replaceWith }\"": [
         "pomocí \"${ replaceWith }\""
+      ],
+      "character": [
+        "znak",
+        "znaky",
+        "znaky",
+        "znaků"
+      ],
+      "character out of": [
+        "znak z",
+        "znaky z",
+        "znaky z",
+        "znaků z"
+      ],
+      "Comments": [
+        "Komentáře"
+      ],
+      "Emoji": [
+        "Emoji"
+      ],
+      "Emoji suggestions": [
+        "Návrhy emoji"
+      ],
+      "Resize outline": [
+        "Změnit velikost osnovy"
+      ],
+      "Scrollable content": [
+        "Posuvný obsah"
+      ],
+      "Search emoji": [
+        "Hledat emoji"
+      ],
+      "Search results": [
+        "Výsledky hledání"
+      ],
+      "Table": [
+        "Tabulka"
+      ],
+      "word": [
+        "slovo",
+        "slova",
+        "slova",
+        "slov"
+      ],
+      "word out of": [
+        "slovo z",
+        "slova z",
+        "slova z",
+        "slov z"
       ]
     },
     "Placeholder": {
@@ -710,10 +827,10 @@
         "Hodnota buňky"
       ],
       "Clear": [
-        "Smazat"
+        "Zrušit"
       ],
       "Clear content": [
-        "Vyčistit obsah"
+        "Zrušit obsah"
       ],
       "Clear formatting": [
         "Zrušit formátování"
@@ -779,7 +896,7 @@
         "Pouze vzorec"
       ],
       "Freeze up to column": [
-        "Zmrazit ke sloupci"
+        "Zmrazit až po sloupec"
       ],
       "Freeze up to row": [
         "Zmrazit až po řádek"
@@ -827,7 +944,7 @@
         "Tečka"
       ],
       "Pipe": [
-        "Roura"
+        "Svislá čára"
       ],
       "Remove filter": [
         "Odebrat filtr"
@@ -863,7 +980,7 @@
         "Tabulka"
       ],
       "Transposed": [
-        "Převedeno"
+        "Transponovat"
       ],
       "Unfreeze columns": [
         "Rozmrazit sloupce"
@@ -873,19 +990,22 @@
       ],
       "Values only": [
         "Pouze hodnoty"
+      ],
+      "(Blanks)": [
+        "(Prázdné)"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
       "${ numberOfColumns } column": [
         "${ numberOfColumns } sloupec",
         "${ numberOfColumns } sloupce",
-        "${ numberOfColumns } sloupců",
+        "${ numberOfColumns } sloupce",
         "${ numberOfColumns } sloupců"
       ],
       "${ numberOfRows } row": [
         "${ numberOfRows } řádek",
         "${ numberOfRows } řádky",
-        "${ numberOfRows } řádků",
+        "${ numberOfRows } řádku",
         "${ numberOfRows } řádků"
       ],
       "above": [
@@ -923,7 +1043,7 @@
     },
     "sheets_2025:Spreadsheet custom date and time formats editor": {
       "AM/PM": [
-        "Dop./Odp."
+        "Dop./odp."
       ],
       "Date": [
         "Datum"
@@ -1051,7 +1171,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Opravdu chcete smazat \"${ sheetName }\"?"
+        "Opravdu chcete smazat „${ sheetName }“?"
       ],
       "Cancel": [
         "Zrušit"
@@ -1065,7 +1185,7 @@
     },
     "sheets_2025:Spreadsheet editing disabled dialog": {
       "Mobile Editing Coming Soon": [
-        "Úpravy v mobilní aplikaci již brzy"
+        "Úpravy v mobilu již brzy"
       ],
       "Screen too small for editing": [
         "Obrazovka je příliš malá pro úpravy"
@@ -1082,7 +1202,7 @@
         "Nelze smazat všechny sloupce"
       ],
       "Cannot delete all rows": [
-        "Nelze odstranit všechny řádky"
+        "Nelze smazat všechny řádky."
       ],
       "Find in sheet": [
         "Najít v listu"
@@ -1123,6 +1243,9 @@
       ],
       "Unlock range": [
         "Odemknout rozsah"
+      ],
+      "Sort range": [
+        "Seřadit oblast"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1133,10 +1256,13 @@
         "(Od Z do A)"
       ],
       "column ${ columnLetter }": [
-        "sloupec ${ columnLetter }"
+        "sloupce ${ columnLetter }"
       ],
       "Sort sheet by": [
         "Seřadit list podle"
+      ],
+      "Sort range by": [
+        "Seřadit oblast podle"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1168,10 +1294,10 @@
         "Znovu"
       ],
       "Transposed": [
-        "Převedeno"
+        "Transponovat"
       ],
       "Undo": [
-        "Zpět"
+        "Vzít zpět"
       ],
       "Values only": [
         "Pouze hodnoty"
@@ -1221,7 +1347,7 @@
         "Zobrazit historii verzí"
       ],
       "Settings": [
-        "Settings"
+        "Nastavení"
       ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddělené tabulátorem (.tsv)"
@@ -1231,6 +1357,9 @@
       ],
       "View recent spreadsheets": [
         "Zobrazit nedávné tabulky"
+      ],
+      "Open Proton Drive": [
+        "Otevřít Proton Drive"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -1244,10 +1373,10 @@
         "Styly buněk"
       ],
       "Clear": [
-        "Smazat"
+        "Zrušit"
       ],
       "Clear content": [
-        "Vyčistit obsah"
+        "Zrušit obsah"
       ],
       "Clear formatting": [
         "Zrušit formátování"
@@ -1265,7 +1394,7 @@
         "Číslo"
       ],
       "Strikethrough": [
-        "Přeškrtnuté"
+        "Přeškrtnutí"
       ],
       "Text": [
         "Text"
@@ -1278,6 +1407,9 @@
       ],
       "Wrapping": [
         "Zalamování"
+      ],
+      "Convert to table": [
+        "Převést na tabulku"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -1337,7 +1469,7 @@
         "Vložit buňky a posunout dolů"
       ],
       "Insert cells and shift right": [
-        "Vložit buňky a posunout doprava"
+        "Vložit buňky a posunout vpravo"
       ],
       "Link": [
         "Odkaz"
@@ -1356,13 +1488,13 @@
       "${ numberOfColumns } column": [
         "${ numberOfColumns } sloupec",
         "${ numberOfColumns } sloupce",
-        "${ numberOfColumns } sloupců",
+        "${ numberOfColumns } sloupce",
         "${ numberOfColumns } sloupců"
       ],
       "${ numberOfRows } row": [
         "${ numberOfRows } řádek",
         "${ numberOfRows } řádky",
-        "${ numberOfRows } řádků",
+        "${ numberOfRows } řádku",
         "${ numberOfRows } řádků"
       ],
       "above": [
@@ -1415,7 +1547,7 @@
         "Zobrazit"
       ],
       "Zoom": [
-        "Lupa"
+        "Přiblížení"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
@@ -1426,7 +1558,7 @@
         "řádek ${ rowNumber }"
       ],
       "Up to": [
-        "Až do"
+        "Až po"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (hidden sheets submenu)": {
@@ -1436,13 +1568,13 @@
     },
     "sheets_2025:Spreadsheet editor number formats menu": {
       "$ US Dollar": [
-        "$ Americký dolar"
+        "$ americký dolar"
       ],
       "Accounting": [
         "Účetnictví"
       ],
       "CN¥ Chinese Yuan": [
-        "CN¥ čínský jüan"
+        "CN¥ Čínský jüan"
       ],
       "Currency": [
         "Měna"
@@ -1490,7 +1622,7 @@
         "Prostý text"
       ],
       "Scientific": [
-        "Vědecký"
+        "Vědecké"
       ],
       "Time": [
         "Čas"
@@ -1517,6 +1649,9 @@
       ],
       "Go to previous": [
         "Přejít na předchozí"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } z ${ total }"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -1536,7 +1671,7 @@
         "Nastavení této tabulky"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Toto ovlivňuje detaily formátování, jako jsou funkce, data a měna"
+        "Toto ovlivňuje detaily formátování, jako jsou funkce, data a měna."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1607,7 +1742,7 @@
         "Další formáty"
       ],
       "Paint format": [
-        "Formát malování"
+        "Malování formátu"
       ],
       "Redo": [
         "Znovu"
@@ -1628,16 +1763,43 @@
         "Podtržení"
       ],
       "Undo": [
-        "Zpět"
+        "Vzít zpět"
       ],
       "Unmerge cells": [
-        "Rozdělit buňky"
+        "Zrušit sloučení buněk"
       ],
       "Vertical align": [
         "Svislé zarovnání"
       ],
       "Zoom": [
-        "Lupa"
+        "Přiblížení"
+      ],
+      "Apply border": [
+        "Použít ohraničení"
+      ],
+      "Apply fill color": [
+        "Použít barvu výplně"
+      ],
+      "Apply text color": [
+        "Použít barvu textu"
+      ],
+      "Border": [
+        "Ohraničení"
+      ],
+      "Choose border": [
+        "Zvolit ohraničení"
+      ],
+      "Choose fill color": [
+        "Zvolit barvu výplně"
+      ],
+      "Choose text color": [
+        "Zvolit barvu textu"
+      ],
+      "Fill color": [
+        "Barva výplně"
+      ],
+      "Text color": [
+        "Barva textu"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1648,7 +1810,7 @@
         "Zrušit"
       ],
       "Clear": [
-        "Smazat"
+        "Zrušit"
       ],
       "Copy": [
         "Kopírovat"
@@ -1682,6 +1844,9 @@
       ],
       "Sort Z → A": [
         "Seřadit Z → A"
+      ],
+      "Resize filter menu": [
+        "Změnit velikost nabídky filtru"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -1721,6 +1886,21 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Default ${ size }": [
+        "Výchozí ${ size }"
+      ],
+      "Resize column ${ title }": [
+        "Změnit šířku sloupce ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Změnit velikost řádku ${ title }"
+      ],
+      "Specify column width (px)": [
+        "Zadejte šířku sloupce (px)"
+      ],
+      "Specify row height (px)": [
+        "Zadejte výšku řádku (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1738,6 +1918,39 @@
       ],
       "Sum": [
         "Součet"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Zobrazit ve stavovém řádku"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, nelze použít"
+      ],
+      "Copy": [
+        "Kopírovat"
+      ],
+      "Copy formula": [
+        "Kopírovat vzorec"
+      ],
+      "Copy value": [
+        "Kopírovat hodnotu"
+      ],
+      "Count numbers": [
+        "Počet čísel"
+      ],
+      "Detach from selection": [
+        "Odpojit od výběru"
+      ],
+      "Pin by the selection": [
+        "Připnout k výběru"
+      ],
+      "Selection summary": [
+        "Souhrn výběru"
+      ],
+      "Summary": [
+        "Souhrn"
+      ],
+      "Unpin from selection": [
+        "Odepnout od výběru"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1835,7 +2048,7 @@
         "Podtržení"
       ],
       "Unmerge": [
-        "Rozdělit"
+        "Zrušit sloučení"
       ],
       "Use 1000 Separator (,)": [
         "Použít oddělovač tisíců (,)"
@@ -1849,7 +2062,7 @@
         "Přidat"
       ],
       "Aggregate": [
-        "Seskupit"
+        "Agregovat"
       ],
       "Cancel": [
         "Zrušit"
@@ -1870,7 +2083,7 @@
         "Zadejte název"
       ],
       "Horizontal (category) axis labels": [
-        "Popisy vodorovné osy (kategorie)"
+        "Popisky vodorovné osy (kategorie)"
       ],
       "Horizontal axis title": [
         "Název vodorovné osy"
@@ -1898,6 +2111,36 @@
       ],
       "Vertical axis title": [
         "Název svislé osy"
+      ],
+      "Labels": [
+        "Štítky"
+      ],
+      "Level ${ level }": [
+        "Úroveň ${ level }"
+      ],
+      "Parent labels": [
+        "Nadřazené štítky"
+      ],
+      "Remove level ${ level }": [
+        "Odebrat úroveň ${ level }"
+      ],
+      "Series ${ seriesNumber }": [
+        "Řada ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Agregace série ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "Název řady ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "Rozsah série ${ seriesNumber }"
+      ],
+      "Size": [
+        "Velikost"
+      ],
+      "Use first row as headers": [
+        "Použít první řádek jako hlavičky"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -1999,7 +2242,7 @@
         "Použít"
       ],
       "Apply to create a custom number format": [
-        "Použitím vytvoříte vlastní formát čísla"
+        "Použijte k vytvoření vlastního formátu čísla"
       ],
       "Cancel": [
         "Zrušit"
@@ -2064,7 +2307,13 @@
         "Vyberte rozsah"
       ],
       "Validation rules": [
-        "Validační pravidla"
+        "Pravidla ověření"
+      ],
+      "Add another rule": [
+        "Přidat další pravidlo"
+      ],
+      "Add rule": [
+        "Přidat pravidlo"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2121,7 +2370,7 @@
         "Pruhované sloupce"
       ],
       "Banded rows": [
-        "Spojené řádky"
+        "Střídavé řádky"
       ],
       "Cancel": [
         "Zrušit"
@@ -2160,11 +2409,588 @@
       ],
       "Outline": [
         "Osnova"
+      ],
+      "Docs now has dark mode": [
+        "V aplikaci Docs je nyní tmavý režim"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Horní index, dolní index a zlomy stránek"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Vytváření návrhů uvnitř bloků kódu není podporováno"
+        "Vytváření návrhů uvnitř bloků kódu není podporováno."
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Vkládání vzdálených obrázků není podporováno. Stáhněte obrázek a místo toho použijte „Vložit obrázek“."
+      ]
+    },
+    "Emoji category": {
+      "Activities": [
+        "Aktivity"
+      ],
+      "Animals and nature": [
+        "Zvířata a příroda"
+      ],
+      "Flags": [
+        "Vlajky"
+      ],
+      "Food and drink": [
+        "Jídlo a pití"
+      ],
+      "Objects": [
+        "Objekty"
+      ],
+      "Smileys and people": [
+        "Smajlíky a lidé"
+      ],
+      "Symbols": [
+        "Symboly"
+      ],
+      "Travel and places": [
+        "Cestování a místa"
+      ]
+    },
+    "sheets_2025:Sheet tab rename": {
+      "A sheet with this name already exists": [
+        "List s tímto názvem už existuje."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Název History je vyhrazený a nelze ho použít pro list"
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Názvy listů nesmí být delší než 31 znaků"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Názvy listů nesmí obsahovat \\ / ? * [ ] ani :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Názvy listů nesmí začínat ani končit apostrofem"
+      ]
+    },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "Účetní"
+      ],
+      "Bottom": [
+        "Dolů"
+      ],
+      "Center": [
+        "Na střed"
+      ],
+      "Clip": [
+        "Oříznout"
+      ],
+      "Currency": [
+        "Měna"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "Formáty měny se používají pro obecné peněžní hodnoty."
+      ],
+      "Custom": [
+        "Vlastní"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "Formáty data zobrazují sériová čísla data a času jako hodnoty data."
+      ],
+      "Fraction": [
+        "Zlomek"
+      ],
+      "General": [
+        "Obecné"
+      ],
+      "General format cells have no specific number format.": [
+        "Buňky s obecným formátem nemají žádný specifický číselný formát."
+      ],
+      "Left": [
+        "Vlevo"
+      ],
+      "Number": [
+        "Číslo"
+      ],
+      "Number is used for general display of numbers.": [
+        "Číslo se používá pro obecné zobrazení čísel."
+      ],
+      "Overflow": [
+        "Přetečení"
+      ],
+      "Percentage": [
+        "Procenta"
+      ],
+      "Right": [
+        "Vpravo"
+      ],
+      "Scientific": [
+        "Vědecký"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Time": [
+        "Čas"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "Formáty času zobrazují sériová čísla data a času jako hodnoty data."
+      ],
+      "Top": [
+        "Nahoře"
+      ],
+      "Wrap": [
+        "Zalamovat"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "Průměr"
+      ],
+      "Count": [
+        "Počet"
+      ],
+      "Max": [
+        "Max"
+      ],
+      "Median": [
+        "Medián"
+      ],
+      "Min": [
+        "Min"
+      ],
+      "Sum": [
+        "Součet"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Žádné"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "2D výsečový"
+      ],
+      "Clustered Column": [
+        "Shlukovaný sloupcový"
+      ],
+      "Column": [
+        "Sloupcový"
+      ],
+      "Doughnut": [
+        "Prstencový"
+      ],
+      "Hierarchy": [
+        "Hierarchie"
+      ],
+      "Line": [
+        "Spojnicový"
+      ],
+      "Pie": [
+        "Výsečový"
+      ],
+      "Smooth line": [
+        "Vyhlazený spojnicový"
+      ],
+      "Stacked column": [
+        "Skládaný sloupcový"
+      ],
+      "Stacked line": [
+        "Skládaný spojnicový"
+      ],
+      "Sunburst": [
+        "Sluneční výseč"
+      ],
+      "Treemap": [
+        "Stromová mapa"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "Nadprůměr"
+      ],
+      "April": [
+        "duben"
+      ],
+      "August": [
+        "srpen"
+      ],
+      "Below average": [
+        "Pod průměrem"
+      ],
+      "Between": [
+        "Mezi"
+      ],
+      "Bottom N items": [
+        "Spodních N položek"
+      ],
+      "Bottom N percent": [
+        "Spodních N procent"
+      ],
+      "Checkbox": [
+        "Zaškrtávací políčko"
+      ],
+      "Custom formula": [
+        "Vlastní vzorec"
+      ],
+      "Date is after": [
+        "Datum je později než"
+      ],
+      "Date is before": [
+        "Datum je před"
+      ],
+      "Date is between": [
+        "Datum je mezi"
+      ],
+      "Date is equal to": [
+        "Datum se rovná"
+      ],
+      "Date is not between": [
+        "Datum není mezi"
+      ],
+      "Date is not equal to": [
+        "Datum se nerovná"
+      ],
+      "Date is on or after": [
+        "Datum je v daný den nebo později"
+      ],
+      "Date is on or before": [
+        "Datum je v daný den nebo před ním"
+      ],
+      "Date is valid": [
+        "Datum je platné"
+      ],
+      "December": [
+        "Prosinec"
+      ],
+      "Dropdown": [
+        "Rozbalovací seznam"
+      ],
+      "Dropdown (from a range)": [
+        "Rozevírací seznam (z rozsahu)"
+      ],
+      "Equal to": [
+        "Rovná se"
+      ],
+      "Errors": [
+        "Chyby"
+      ],
+      "February": [
+        "únor"
+      ],
+      "Greater than": [
+        "Větší než"
+      ],
+      "Greater than or equal to": [
+        "Větší nebo rovno"
+      ],
+      "Greater than or equal to previous": [
+        "Větší nebo rovno předchozímu"
+      ],
+      "Greater than previous": [
+        "Větší než předchozí"
+      ],
+      "Is empty": [
+        "Je prázdné"
+      ],
+      "Is not empty": [
+        "Není prázdné"
+      ],
+      "January": [
+        "leden"
+      ],
+      "July": [
+        "červenec"
+      ],
+      "June": [
+        "červen"
+      ],
+      "Last 7 days": [
+        "Posledních 7 dní"
+      ],
+      "Last month": [
+        "Minulý měsíc"
+      ],
+      "Last quarter": [
+        "Poslední čtvrtletí"
+      ],
+      "Last week": [
+        "Minulý týden"
+      ],
+      "Last year": [
+        "Minulý rok"
+      ],
+      "Less than": [
+        "Menší než"
+      ],
+      "Less than or equal to": [
+        "Menší nebo rovno"
+      ],
+      "Less than or equal to previous": [
+        "Menší nebo rovno předchozímu"
+      ],
+      "Less than previous": [
+        "Menší než předchozí"
+      ],
+      "March": [
+        "březen"
+      ],
+      "May": [
+        "květen"
+      ],
+      "Next month": [
+        "Příští měsíc"
+      ],
+      "Next quarter": [
+        "Příští čtvrtletí"
+      ],
+      "Next week": [
+        "Příští týden"
+      ],
+      "Next year": [
+        "Příští rok"
+      ],
+      "No errors": [
+        "Žádné chyby"
+      ],
+      "Not between": [
+        "Není mezi"
+      ],
+      "Not equal to": [
+        "Nerovná se"
+      ],
+      "November": [
+        "listopad"
+      ],
+      "October": [
+        "říjen"
+      ],
+      "Quarter 1": [
+        "1. čtvrtletí"
+      ],
+      "Quarter 2": [
+        "2. čtvrtletí"
+      ],
+      "Quarter 3": [
+        "3. čtvrtletí"
+      ],
+      "Quarter 4": [
+        "4. čtvrtletí"
+      ],
+      "September": [
+        "září"
+      ],
+      "Text contains": [
+        "Text obsahuje"
+      ],
+      "Text does not contain": [
+        "Text neobsahuje"
+      ],
+      "Text ends with": [
+        "Text končí na"
+      ],
+      "Text is email": [
+        "Text je e-mail"
+      ],
+      "Text is exactly": [
+        "Text je přesně"
+      ],
+      "Text is not equal": [
+        "Text se nerovná"
+      ],
+      "Text is URL": [
+        "Text je URL"
+      ],
+      "Text starts with": [
+        "Text začíná na"
+      ],
+      "This month": [
+        "Tento měsíc"
+      ],
+      "This quarter": [
+        "Toto čtvrtletí"
+      ],
+      "This week": [
+        "Tento týden"
+      ],
+      "This year": [
+        "Tento rok"
+      ],
+      "Today": [
+        "Dnes"
+      ],
+      "Tomorrow": [
+        "Zítra"
+      ],
+      "Top N items": [
+        "N nejlepších položek"
+      ],
+      "Top N percent": [
+        "Horních N procent"
+      ],
+      "Year to date": [
+        "Od začátku roku"
+      ],
+      "Yesterday": [
+        "Včera"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Seřadit filtr podle sloupce"
+      ],
+      "Sort table by column": [
+        "Seřadit tabulku podle sloupce"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "Formát"
+      ],
+      "Symbol": [
+        "Symbol"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Upravit"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Tmavý"
+      ],
+      "Light": [
+        "Světlý"
+      ],
+      "Sync with system": [
+        "Synchronizovat se systémem"
+      ],
+      "System": [
+        "Systém"
+      ],
+      "Theme": [
+        "Motiv"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "Žádné"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Již brzy…"
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "Upravit"
+      ],
+      "Remove": [
+        "Odebrat"
+      ],
+      "View": [
+        "Zobrazení"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "Přidat"
+      ],
+      "more rows at the bottom": [
+        "více řádků na konci"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Některé obrázky se nepodařilo vložit. Zkopírujte samotný obrázek, nebo ho stáhněte a vložte soubor."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Styl tabulky"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Modrá"
+      ],
+      "Green": [
+        "Zelená"
+      ],
+      "Grey": [
+        "Šedá"
+      ],
+      "Orange": [
+        "Oranžová"
+      ],
+      "Plain": [
+        "Jednoduchý"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1 sloupec"
+      ],
+      "1 row": [
+        "1 řádek"
+      ],
+      "2 columns": [
+        "2 sloupce"
+      ],
+      "2 rows": [
+        "2 řádky"
+      ],
+      "No columns": [
+        "Žádné sloupce"
+      ],
+      "No rows": [
+        "Žádné řádky"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Přidejte hlavičky, filtry a střídavě podbarvené řádky. Klikněte pravým tlačítkem na buňky › Převést na tabulku."
+      ],
+      "Back": [
+        "Zpět"
+      ],
+      "Close": [
+        "Zavřít"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "V noci šetrnější k očím. Zapněte ho v nabídce Soubor v části Motiv."
+      ],
+      "Got it": [
+        "Rozumím"
+      ],
+      "New in Sheets": [
+        "Novinky v aplikaci Sheets"
+      ],
+      "Next": [
+        "Další"
+      ],
+      "Quick stats for your selection": [
+        "Rychlé statistiky pro výběr"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Vyberte buňky a dole na listu se zobrazí jejich součet, průměr a počet."
+      ],
+      "Sheets now has dark mode": [
+        "V aplikaci Sheets je nyní tmavý režim"
+      ],
+      "Turn your data into a table": [
+        "Přeměňte data na tabulku"
       ]
     }
   }

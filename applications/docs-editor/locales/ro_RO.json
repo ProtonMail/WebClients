@@ -21,7 +21,7 @@
         "Acceptare sugestie"
       ],
       "Add comment": [
-        "Adaugă comentariu"
+        "Adăugare comentariu"
       ],
       "Add new table column": [
         "Adăugare coloană în tabel"
@@ -72,7 +72,7 @@
         "Golire conținut"
       ],
       "Clear formatting": [
-        "Eliminare formatare"
+        "Golire formatare"
       ],
       "Click to open column menu": [
         "Faceți clic pentru a deschide meniul coloanei"
@@ -84,7 +84,7 @@
         "Închidere"
       ],
       "Close outline": [
-        "Închidere contur"
+        "Închidere schiță"
       ],
       "Code block": [
         "Bloc de cod"
@@ -96,7 +96,7 @@
         "Culoare"
       ],
       "Copy link": [
-        "Copiere legătură web"
+        "Copiere link"
       ],
       "Decline suggestion": [
         "Refuzare sugestie"
@@ -114,10 +114,10 @@
         "Ștergere rând"
       ],
       "Delete thread": [
-        "Ștergere conversație"
+        "Ștergere fir"
       ],
       "Dismiss notification": [
-        "Închidere notificare"
+        "Renunțare la notificare"
       ],
       "Divider": [
         "Separator"
@@ -129,7 +129,7 @@
         "Editare"
       ],
       "Edit link": [
-        "Editare legătură web"
+        "Editare link"
       ],
       "Fit table to page width": [
         "Potrivire tabel la lățimea paginii"
@@ -138,10 +138,10 @@
         "Am înțeles"
       ],
       "Header column": [
-        "Antet coloană"
+        "Coloană de antet"
       ],
       "Header row": [
-        "Antet rând"
+        "Rând de antet"
       ],
       "Indent": [
         "Indentare"
@@ -165,7 +165,7 @@
         "Inserare la stânga"
       ],
       "Insert link": [
-        "Inserare legătură web"
+        "Inserare link"
       ],
       "Insert right": [
         "Inserare la dreapta"
@@ -177,7 +177,7 @@
         "Înclinat"
       ],
       "Justify align": [
-        "Aliniere stânga-dreapta"
+        "Aliniere justificată"
       ],
       "Left align": [
         "Aliniere la stânga"
@@ -195,7 +195,7 @@
         "OK"
       ],
       "Open outline": [
-        "Deschidere contur"
+        "Deschidere schiță"
       ],
       "Options": [
         "Opțiuni"
@@ -204,7 +204,7 @@
         "Anulare indentare"
       ],
       "Page break": [
-        "Întrerupere pagină"
+        "Întrerupere de pagină"
       ],
       "Quote": [
         "Citat"
@@ -213,7 +213,7 @@
         "Redeschidere"
       ],
       "Re-open thread": [
-        "Redeschidere conversație"
+        "Redeschidere fir"
       ],
       "Redo": [
         "Refacere"
@@ -222,7 +222,7 @@
         "Împrospătare pagină"
       ],
       "Remove link": [
-        "Eliminare legătură web"
+        "Eliminare link"
       ],
       "Reply": [
         "Răspuns"
@@ -240,10 +240,10 @@
         "Salvare"
       ],
       "Show thread": [
-        "Afișare discuție"
+        "Afișare fir"
       ],
       "Signature could not be verified": [
-        "Semnătura nu a putut fi verificată"
+        "Semnătura nu a putut fi verificată."
       ],
       "Strike-through": [
         "Tăiat"
@@ -261,7 +261,7 @@
         "Subliniat"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ],
       "words": [
         "cuvinte"
@@ -272,7 +272,7 @@
     },
     "color": {
       "black": [
-        "neagră"
+        "negru"
       ],
       "carrot": [
         "morcov"
@@ -307,15 +307,15 @@
     },
     "Confirm": {
       "Discard comment?": [
-        "Anulați comentariul?"
+        "Renunțați la comentariu?"
       ]
     },
     "Description": {
       "Edit document directly": [
-        "Editare directă document"
+        "Editare directă a documentului"
       ],
       "Edits become suggestions": [
-        "Editările devin sugestii"
+        "Editările devin sugestii."
       ],
       "Read or print final document": [
         "Citire sau tipărire document final"
@@ -332,7 +332,7 @@
         "Steaguri"
       ],
       "Food and drink": [
-        "Mâncare şi băutură"
+        "Mâncare și băutură"
       ],
       "Objects": [
         "Obiecte"
@@ -355,19 +355,19 @@
         "Nu s-au putut încărca emoticoanele. Închideți selectorul și reîncercați."
       ],
       "Failed to export document.": [
-        "Exportarea documentului a eșuat."
+        "Nu s-a putut exporta documentul."
       ],
       "Failed to import document due to unsupported file format.": [
-        "Importarea documentului a eșuat din cauza unui format de fișier neacceptat."
+        "Documentul nu a putut fi importat din cauza unui format de fișier neacceptat."
       ],
       "Failed to import HTML due to unknown error.": [
-        "Importarea fișierului HTML a eșuat din cauza unei erori necunoscute."
+        "Nu s-a putut importa HTML din cauza unei erori necunoscute."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "Importarea fișierului Markdown a eșuat din cauza unei erori necunoscute."
+        "Nu s-a putut importa Markdown din cauza unei erori necunoscute."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
-        "Importul fișierului OpenDocument a eșuat din cauza unei erori necunoscute."
+        "Fișierul OpenDocument nu a putut fi importat din cauza unei erori necunoscute."
       ],
       "Failed to import Word document due to unknown error.": [
         "Nu s-a putut importa documentul Word din cauza unei erori necunoscute."
@@ -379,10 +379,10 @@
         "A apărut o eroare la procesarea actualizărilor documentului. Reîncărcați pagina și reîncercați."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Această foaie de calcul a detectat o inconsecvență la sincronizarea locală. Editarea a fost dezactivată pentru a preveni pierderea datelor. Trimiteți un raport de eroare și, dacă sunteți de acord să partajați conținutul, să descărcați și să includeți informațiile de depanare de mai jos."
+        "Această foaie de calcul a detectat o inconsecvență la sincronizarea locală. Editarea a fost dezactivată pentru a preveni pierderea datelor. Trimiteți un raport și, dacă sunteți de acord să partajați conținutul, descărcați și includeți informațiile de remediere a erorilor de mai jos."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Acest registru de lucru nu este compatibil cu versiunea curentă a clientului. Încercați să reîncărcați clientul. Dacă eroarea persistă, contactați asistența."
+        "Această foaie de calcul nu este compatibilă cu versiunea curentă a clientului. Încercați să reîncărcați clientul. Dacă eroarea persistă, contactați asistența."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "Nu se poate converti documentul Word. Este protejat prin parolă? Dacă da, trebuie să eliminați parola și să reîncercați."
@@ -393,7 +393,7 @@
         "Împrospătați pagina sau reîncercați mai târziu."
       ],
       "Something went wrong": [
-        "Ceva nu a funcționat corect."
+        "Ceva nu a funcționat corect"
       ]
     },
     "Font face option": {
@@ -434,16 +434,16 @@
         "${ usersTranslation } scriu..."
       ],
       "Are you sure you want to delete this comment?": [
-        "Ștergeți acest comentariu?"
+        "Sigur doriți să ștergeți acest comentariu?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Ștergeți această conversație?"
+        "Sigur doriți să ștergeți acest fir?"
       ],
       "Comments": [
         "Comentarii"
       ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
-        "Mai blând cu ochii pe timpul nopții. Activați-o din meniul documentului, la secțiunea Temă."
+        "Mai blând cu ochii pe timpul nopții. Activați-l din meniul documentului, la secțiunea Temă."
       ],
       "Editing": [
         "Se editează"
@@ -491,7 +491,7 @@
         "Fără titlu"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Deschideți legătura web pentru a descărca imaginea, apoi folosiți „Inserare imagine” pentru a o adăuga la acest document."
+        "Deschideți linkul pentru a descărca imaginea, apoi folosiți „Inserare imagine” pentru a o adăuga la acest document."
       ],
       "Remote image blocked": [
         "Imaginea la distanță a fost blocată"
@@ -506,7 +506,7 @@
         "Culoare text"
       ],
       "The content you are attempting to paste is too large to be pasted at once. Try again by pasting in smaller pieces at a time.": [
-        "Conținutul pe care încercați să-l inserați este prea mare pentru a fi lipit deodată. Încercați din nou lipind bucăți mai mici."
+        "Conținutul pe care încercați să-l lipiți este prea mare pentru a fi lipit deodată. Încercați din nou lipind bucăți mai mici."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
         "Limba pe care o utilizați nu este acceptată momentan în modul sugestie. Treceți în modul editare sau schimbați limba."
@@ -518,10 +518,22 @@
         "Se afișează"
       ],
       "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
-        "Scrieți x² și H₂O sau începeți o pagină nouă oriunde. Le găsiți în ⋮ în bara de instrumente."
+        "Scrieți x² și H₂O sau începeți o pagină nouă oriunde. Le găsiți sub ⋮ în bara de instrumente."
       ],
       "You cannot undo this action.": [
-        "Nu puteți anula această acțiune."
+        "Nu puteți reveni asupra acestei acțiuni."
+      ],
+      "Copied by ${ name }": [
+        "Copiat de către ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copiat dintr-un alt document. Doar persoana care l-a copiat garantează pentru autorul și momentul redactării acestuia."
+      ],
+      "Importing document…": [
+        "Se importă documentul…"
+      ],
+      "Loading document…": [
+        "Se încarcă documentul…"
       ]
     },
     "Label": {
@@ -535,7 +547,7 @@
         "Culoare text ${ name } fără fundal"
       ],
       "Add link": [
-        "Adăugare legătură web"
+        "Adăugare link"
       ],
       "Align": [
         "Aliniere"
@@ -547,7 +559,7 @@
         "Modificare nivel de indentare"
       ],
       "Clear formatting": [
-        "Eliminare formatare"
+        "Golire formatare"
       ],
       "Comments": [
         "Comentarii"
@@ -556,13 +568,13 @@
         "Ștergere"
       ],
       "Delete divider": [
-        "Ștergere divizor"
+        "Ștergere separator"
       ],
       "Delete image": [
         "Ștergere imagine"
       ],
       "Delete link": [
-        "Ștergere legătură web"
+        "Ștergere link"
       ],
       "Delete paragraph": [
         "Ștergere paragraf"
@@ -595,7 +607,7 @@
         "Inserare"
       ],
       "Insert divider": [
-        "Inserare divizor"
+        "Inserare separator"
       ],
       "Insert image": [
         "Inserare imagine"
@@ -613,19 +625,19 @@
         "Inserare rând tabel"
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "Combinații taste: ${ shortcut }"
+        "Scurtătură de tastatură: ${ shortcut }"
       ],
       "Link text": [
-        "Text legătură web"
+        "Text link"
       ],
       "Link URL": [
-        "URL legătură web web"
+        "URL link"
       ],
       "More options": [
         "Mai multe opțiuni"
       ],
       "Page break": [
-        "Întrerupere pagină"
+        "Întrerupere de pagină"
       ],
       "Recent": [
         "Recente"
@@ -634,7 +646,7 @@
         "Înlocuire"
       ],
       "Replace link": [
-        "Înlocuire legătură web"
+        "Înlocuire link"
       ],
       "Resize outline": [
         "Redimensionare contur"
@@ -646,13 +658,36 @@
         "Rezultate căutare"
       ],
       "Table": [
-        "Table"
+        "Tabel"
       ],
       "Text and highlight color": [
         "Text și culoare evidențiere"
       ],
       "with \"${ replaceWith }\"": [
         "cu „${ replaceWith }”"
+      ],
+      "character": [
+        "caracter",
+        "caractere",
+        "de caractere"
+      ],
+      "character out of": [
+        "caracter din",
+        "caractere din",
+        "de caractere din"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
+      ],
+      "word": [
+        "cuvânt",
+        "cuvinte",
+        "de cuvinte"
+      ],
+      "word out of": [
+        "cuvânt din",
+        "cuvinte din",
+        "de cuvinte din"
       ]
     },
     "Placeholder": {
@@ -663,7 +698,7 @@
         "Editare comentariu..."
       ],
       "Paste link": [
-        "Lipire legătură web"
+        "Lipire link"
       ],
       "Reply...": [
         "Răspuns..."
@@ -674,10 +709,10 @@
     },
     "sheets_2025:Bottom bar": {
       "All sheets": [
-        "Toate foile de calcul"
+        "Toate foile"
       ],
       "New sheet": [
-        "Foaie de calcul nouă"
+        "Foaie nouă"
       ]
     },
     "sheets_2025:Color picker": {
@@ -830,16 +865,16 @@
         "Centrare"
       ],
       "Clip": [
-        "Videoclip"
+        "Decupare"
       ],
       "Currency": [
-        "Moneda"
+        "Monedă"
       ],
       "Currency formats are used for general monetary values.": [
-        "Formatele valutare sunt utilizate pentru valori monetare generale."
+        "Formatele de monedă sunt utilizate pentru valori monetare generale."
       ],
       "Custom": [
-        "Personal"
+        "Personalizat"
       ],
       "Date": [
         "Dată"
@@ -881,16 +916,16 @@
         "Text"
       ],
       "Time": [
-        "Timp"
+        "Oră"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "Formatele de timp afișează numerele de serie pentru dată și oră sub formă de valori de dată."
+        "Formatele de oră afișează numerele de serie pentru dată și oră sub formă de valori de dată."
       ],
       "Top": [
         "Sus"
       ],
       "Wrap": [
-        "Încapsulare"
+        "Împărțire text"
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -898,7 +933,7 @@
         "Medie"
       ],
       "Count": [
-        "Total"
+        "Număr"
       ],
       "Max": [
         "Maxim"
@@ -926,7 +961,7 @@
         "Coloane grupate"
       ],
       "Column": [
-        "Coloana"
+        "Coloană"
       ],
       "Doughnut": [
         "Gogoașă"
@@ -935,22 +970,22 @@
         "Ierarhie"
       ],
       "Line": [
-        "Linia"
+        "Linie"
       ],
       "Pie": [
         "Plăcintă"
       ],
       "Smooth line": [
-        "Linie fină"
+        "Linie netedă"
       ],
       "Stacked column": [
-        "Coloane suprapuse"
+        "Coloană suprapusă"
       ],
       "Stacked line": [
         "Linie suprapusă"
       ],
       "Sunburst": [
-        "Explozie solară"
+        "Raze solare"
       ],
       "Treemap": [
         "Hartă arborescentă"
@@ -961,10 +996,10 @@
         "Peste medie"
       ],
       "April": [
-        "Aprilie"
+        "aprilie"
       ],
       "August": [
-        "August"
+        "august"
       ],
       "Below average": [
         "Sub medie"
@@ -973,22 +1008,22 @@
         "Între"
       ],
       "Bottom N items": [
-        "Ultimele N articole"
+        "Ultimele N elemente"
       ],
       "Bottom N percent": [
-        "Ultimul procentaj de N"
+        "Ultimele N procente"
       ],
       "Checkbox": [
         "Caseta de selectare"
       ],
       "Custom formula": [
-        "Formulă personală"
+        "Formulă personalizată"
       ],
       "Date is after": [
         "Data este după"
       ],
       "Date is before": [
-        "Data este înainte"
+        "Data este înainte de"
       ],
       "Date is between": [
         "Data este între"
@@ -1003,16 +1038,16 @@
         "Data nu este egală cu"
       ],
       "Date is on or after": [
-        "Data este egală cu sau ulterioară"
+        "Data este la sau după"
       ],
       "Date is on or before": [
         "Data este egală cu sau anterioară"
       ],
       "Date is valid": [
-        "Data este validă."
+        "Data este validă"
       ],
       "December": [
-        "Decembrie"
+        "decembrie"
       ],
       "Dropdown": [
         "Listă derulantă"
@@ -1027,13 +1062,13 @@
         "Erori"
       ],
       "February": [
-        "Februarie"
+        "februarie"
       ],
       "Greater than": [
         "Mai mare decât"
       ],
       "Greater than or equal to": [
-        "Mai mare sau egal decât"
+        "Mai mare sau egal cu"
       ],
       "Greater than or equal to previous": [
         "Mai mare sau egal cu precedentul"
@@ -1048,13 +1083,13 @@
         "Nu este gol"
       ],
       "January": [
-        "Ianuarie"
+        "ianuarie"
       ],
       "July": [
-        "Iulie"
+        "iulie"
       ],
       "June": [
-        "Iunie"
+        "iunie"
       ],
       "Last 7 days": [
         "Ultimele 7 zile"
@@ -1069,7 +1104,7 @@
         "Săptămâna trecută"
       ],
       "Last year": [
-        "Ultimul an"
+        "Anul trecut"
       ],
       "Less than": [
         "Mai puțin de"
@@ -1084,16 +1119,16 @@
         "Mai mic decât anteriorul"
       ],
       "March": [
-        "Martie"
+        "martie"
       ],
       "May": [
-        "Mai"
+        "mai"
       ],
       "Next month": [
         "Luna viitoare"
       ],
       "Next quarter": [
-        "Sfertul următor"
+        "Trimestrul următor"
       ],
       "Next week": [
         "Săptămâna viitoare"
@@ -1102,34 +1137,34 @@
         "Anul următor"
       ],
       "No errors": [
-        "Nu sunt erori."
+        "Nu sunt erori"
       ],
       "Not between": [
-        "Nu e între"
+        "Nu este între"
       ],
       "Not equal to": [
         "Nu este egal cu"
       ],
       "November": [
-        "Noiembrie"
+        "noiembrie"
       ],
       "October": [
-        "Octombrie"
+        "octombrie"
       ],
       "Quarter 1": [
-        "Sfertul 1"
+        "Trimestrul 1"
       ],
       "Quarter 2": [
-        "Sfertul 2"
+        "Trimestrul 2"
       ],
       "Quarter 3": [
-        "Sfertul 3"
+        "Trimestrul 3"
       ],
       "Quarter 4": [
-        "Sfertul 4"
+        "Trimestrul 4"
       ],
       "September": [
-        "Septembrie"
+        "septembrie"
       ],
       "Text contains": [
         "Textul conține"
@@ -1159,10 +1194,10 @@
         "Luna curentă"
       ],
       "This quarter": [
-        "Acest sfert"
+        "Acest trimestru"
       ],
       "This week": [
-        "Săptămâna asta"
+        "Săptămâna aceasta"
       ],
       "This year": [
         "Acest an"
@@ -1174,13 +1209,13 @@
         "Mâine"
       ],
       "Top N items": [
-        "Top N articole"
+        "Top N elemente"
       ],
       "Top N percent": [
         "Primele N procente"
       ],
       "Year to date": [
-        "Ultimul an"
+        "De la începutul anului"
       ],
       "Yesterday": [
         "Ieri"
@@ -1188,7 +1223,7 @@
     },
     "sheets_2025:Spreadsheet context menu": {
       "(Blanks)": [
-        "(Spații libere)"
+        "(Celule goale)"
       ],
       "AI Quick Edit": [
         "Editare rapidă IA"
@@ -1206,7 +1241,7 @@
         "Golire conținut"
       ],
       "Clear formatting": [
-        "Eliminare formatare"
+        "Golire formatare"
       ],
       "Comma": [
         "Virgulă"
@@ -1272,7 +1307,7 @@
         "Înghețare până la coloană"
       ],
       "Freeze up to row": [
-        "Înghețare până la rândul"
+        "Înghețare până la rândul curent"
       ],
       "Hide column": [
         "Ascundere coloană"
@@ -1287,7 +1322,7 @@
         "Inserare celule și deplasare celule la dreapta"
       ],
       "Insert link": [
-        "Inserare legătură web"
+        "Inserare link"
       ],
       "Insert note": [
         "Inserare notă"
@@ -1302,7 +1337,7 @@
         "Inserare rând tabel"
       ],
       "Link only": [
-        "Doar legătura web"
+        "Doar link"
       ],
       "More cell actions": [
         "Mai multe acțiuni pentru celulă"
@@ -1420,10 +1455,10 @@
         "Zi"
       ],
       "Day as abbreviation": [
-        "Zile ca abreviere"
+        "Ziua ca abreviere"
       ],
       "Day as full name": [
-        "Data ca nume întreg"
+        "Ziua ca nume complet"
       ],
       "Day with leading zero": [
         "Ziua cu zerouri inițiale"
@@ -1477,7 +1512,7 @@
         "Ora"
       ],
       "Hour with leading zero": [
-        "Ora cu zerouri inițiale"
+        "Ora cu zero inițial"
       ],
       "Hour without leading zero": [
         "Ora fără zerouri inițiale"
@@ -1510,10 +1545,10 @@
         "Luna fără zero inițial"
       ],
       "Precision to 1/10 of a second": [
-        "Precizie de până la 1/10 din secundă"
+        "Precizie de 1/10 din secundă"
       ],
       "Precision to 1/100 of a second": [
-        "Precizie de până la 1/100 din secundă"
+        "Precizie de 1/100 din secundă"
       ],
       "Precision to 1/1000 of a second": [
         "Precizie de până la 1/1000 din secundă"
@@ -1525,7 +1560,7 @@
         "Secunda cu zerouri inițiale"
       ],
       "Second without leading zero": [
-        "Secunde fără zerouri inițiale"
+        "Secunda fără zero inițial"
       ],
       "Time": [
         "Ora"
@@ -1567,10 +1602,10 @@
         "Ecran prea mic pentru editare"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Lucrăm pentru a vă oferi în curând această opțiune. Deocamdată, foile pot fi editate doar pe desktop."
+        "Lucrăm pentru a vă oferi în curând această caracteristică. Deocamdată, foile pot fi editate doar pe desktop."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Ecranul este prea mic pentru a edita această foaie de calcul. Sunteți în modul doar vizualizare. Pentru a face modificări, deschideți această foaie de calcul pe un ecran mai mare sau extindeți fereastra navigatorului web."
+        "Ecranul este prea mic pentru a edita această foaie de calcul. Sunteți în modul doar vizualizare. Pentru a face modificări, deschideți această foaie de calcul pe un ecran mai mare sau extindeți fereastra browserului."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1591,7 +1626,7 @@
     },
     "sheets_2025:Spreadsheet editor cell merge options": {
       "Merge all": [
-        "Îmbinare toate"
+        "Îmbinare completă"
       ],
       "Merge cells": [
         "Îmbinare celule"
@@ -1624,6 +1659,9 @@
       ],
       "Unlock range": [
         "Deblocare interval"
+      ],
+      "Sort range": [
+        "Sortare interval"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1638,6 +1676,9 @@
       ],
       "Sort sheet by": [
         "Sortare foaie după"
+      ],
+      "Sort range by": [
+        "Sortare interval după"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1657,7 +1698,7 @@
         "Doar formula"
       ],
       "Link only": [
-        "Doar legătura web"
+        "Doar link"
       ],
       "Paste": [
         "Lipire"
@@ -1672,7 +1713,7 @@
         "Transpus"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ],
       "Values only": [
         "Doar valori"
@@ -1716,7 +1757,7 @@
         "Deschidere Proton Drive"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "Registru de lucru OpenDocument (.ods) (Beta)"
+        "Foaie de calcul OpenDocument (.ods) (beta)"
       ],
       "Print": [
         "Tipărire"
@@ -1731,10 +1772,10 @@
         "Valori separate prin tab (.tsv)"
       ],
       "Toggle debug mode": [
-        "Comutare mod depanare"
+        "Comutare mod remediere erori"
       ],
       "View recent spreadsheets": [
-        "Afișare registre de lucru recente"
+        "Afișare foi de calcul recente"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
@@ -1771,7 +1812,7 @@
         "Golire conținut"
       ],
       "Clear formatting": [
-        "Eliminare formatare"
+        "Golire formatare"
       ],
       "Conditional formatting": [
         "Formatare condiționată"
@@ -1843,7 +1884,7 @@
         "Diagramă"
       ],
       "Checkbox": [
-        "Casetă de validare"
+        "Casetă de bifat"
       ],
       "Columns": [
         "Coloane"
@@ -1864,7 +1905,7 @@
         "Inserare celule și deplasare la dreapta"
       ],
       "Link": [
-        "Legătură web"
+        "Link"
       ],
       "Note": [
         "Notă"
@@ -1873,7 +1914,7 @@
         "Rânduri"
       ],
       "Sheet": [
-        "Foaie de calcul"
+        "Foaie"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar insert menu (columns/rows submenus)": {
@@ -1900,7 +1941,7 @@
         "stânga"
       ],
       "right": [
-        "dreapta"
+        "la dreapta"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar title": {
@@ -2015,7 +2056,7 @@
         "Științific"
       ],
       "Time": [
-        "Oră"
+        "Ora"
       ],
       "£ Pound": [
         "£ Liră"
@@ -2090,13 +2131,13 @@
         "Alegere culoare text"
       ],
       "Clear formatting": [
-        "Eliminare formatare"
+        "Golire formatare"
       ],
       "Create a filter": [
         "Creare filtru"
       ],
       "Decrease decimal places": [
-        "Reducere număr zecimale"
+        "Reducere număr de zecimale"
       ],
       "Decrease font size": [
         "Micșorare font"
@@ -2138,7 +2179,7 @@
         "Inserare funcție"
       ],
       "Insert link": [
-        "Inserare legătură web"
+        "Inserare link"
       ],
       "Insert note": [
         "Inserare notă"
@@ -2180,7 +2221,7 @@
         "Subliniat"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ],
       "Unmerge cells": [
         "Separare celule"
@@ -2218,7 +2259,7 @@
         "Filtrare după valoare"
       ],
       "Insert 1 table column left": [
-        "Inserare o coloană tabel stânga"
+        "Inserare unei coloane de tabel la stânga"
       ],
       "Insert 1 table column right": [
         "Inserare o coloană la dreapta"
@@ -2227,13 +2268,16 @@
         "Lipire"
       ],
       "Select all": [
-        "Selectare toate"
+        "Selectare tot"
       ],
       "Sort A → Z": [
         "Sortare A → Z"
       ],
       "Sort Z → A": [
         "Sortare Z → A"
+      ],
+      "Resize filter menu": [
+        "Redimensionare meniu de filtrare"
       ]
     },
     "sheets_2025:Spreadsheet filterByCondition": {
@@ -2278,27 +2322,27 @@
         "Anulare"
       ],
       "Insert link": [
-        "Inserare legătură web"
+        "Inserare link"
       ],
       "Paste link": [
-        "Lipire legătură web"
+        "Lipire link"
       ]
     },
     "sheets_2025:Spreadsheet link tooltip": {
       "Copy link": [
-        "Copiere legătură web"
+        "Copiere link"
       ],
       "Edit link": [
-        "Editare legătură web"
+        "Editare link"
       ],
       "Link copied to clipboard": [
-        "Legătura web s-a copiat în memorie"
+        "Link copiat în clipboard"
       ],
       "Link removed": [
-        "Legătură web eliminată"
+        "Link eliminat"
       ],
       "Remove link": [
-        "Eliminare legătură web"
+        "Eliminare link"
       ]
     },
     "sheets_2025:Spreadsheet resize dimension dialog": {
@@ -2315,7 +2359,7 @@
         "Redimensionare coloana ${ title }"
       ],
       "Resize row ${ title }": [
-        "Redimensionare rândul ${ title }"
+        "Redimensionare rând ${ title }"
       ],
       "Specify column width (px)": [
         "Specificați lățimea coloanei (px)"
@@ -2344,10 +2388,10 @@
         "Copiere valoare"
       ],
       "Count": [
-        "Total"
+        "Număr"
       ],
       "Count numbers": [
-        "Numărare cifre"
+        "Numărare numere"
       ],
       "Detach from selection": [
         "Detașare de la selecție"
@@ -2359,10 +2403,10 @@
         "Min"
       ],
       "Pin by the selection": [
-        "Fixare după selecție"
+        "Fixare lângă selecție"
       ],
       "Selection summary": [
-        "Rezumat selecţie"
+        "Rezumat selecție"
       ],
       "Sum": [
         "Suma"
@@ -2433,7 +2477,7 @@
         "Îmbinare"
       ],
       "Merge all": [
-        "Îmbinare toate"
+        "Îmbinare completă"
       ],
       "Merge horizontally": [
         "Îmbinare orizontală"
@@ -2448,7 +2492,7 @@
         "Depășire"
       ],
       "Preview": [
-        "Examinare"
+        "Previzualizare"
       ],
       "Save": [
         "Salvare"
@@ -2460,7 +2504,7 @@
         "Control text"
       ],
       "Thousands separator": [
-        "Separatori de mii"
+        "Separator de mii"
       ],
       "Type": [
         "Tip"
@@ -2489,10 +2533,10 @@
         "Anulare"
       ],
       "Chart data range": [
-        "Interval de date diagramă"
+        "Interval de date pentru diagramă"
       ],
       "Chart editor": [
-        "Editor diagramă"
+        "Editor de diagrame"
       ],
       "Chart title": [
         "Titlu diagramă"
@@ -2525,7 +2569,7 @@
         "Interval"
       ],
       "Remove level ${ level }": [
-        "Eliminare nivelul ${ level }"
+        "Eliminare nivel ${ level }"
       ],
       "Save": [
         "Salvare"
@@ -2546,7 +2590,7 @@
         "Numele seriei ${ seriesNumber }"
       ],
       "Series ${ seriesNumber } Range": [
-        "Interval serie ${ seriesNumber }"
+        "Interval seriei ${ seriesNumber }"
       ],
       "Show data in hidden rows and columns": [
         "Afișare date din rânduri și coloane ascunse"
@@ -2629,7 +2673,7 @@
         "Număr"
       ],
       "Preview": [
-        "Examinare"
+        "Previzualizare"
       ],
       "Save": [
         "Salvare"
@@ -2646,7 +2690,7 @@
         "Aplicare"
       ],
       "Apply to create a custom currency": [
-        "Aplicare pentru creare monedă personalizată"
+        "Aplicare pentru crearea unei monede personalizate"
       ],
       "Cancel": [
         "Anulare"
@@ -2704,7 +2748,7 @@
         "Adăugare regulă"
       ],
       "Allow blanks": [
-        "Permitere spații"
+        "Permitere spații goale"
       ],
       "Apply to range": [
         "Aplicare la interval"
@@ -2806,13 +2850,13 @@
         "Salvare"
       ],
       "Select a range": [
-        "Selectați un interval"
+        "Selectare interval"
       ],
       "Show filter button": [
         "Afișare buton de filtrare"
       ],
       "Table data range": [
-        "Interval de date tabel"
+        "Interval de date al tabelului"
       ],
       "Table title": [
         "Titlu tabel"
@@ -2874,7 +2918,7 @@
         "Închidere"
       ],
       "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
-        "Mai blând cu ochii pe timpul nopții. Activați-o din meniul Fișier, la secțiunea Temă."
+        "Mai blând cu ochii pe timpul nopții. Activați-l din meniul Fișier, la secțiunea Temă."
       ],
       "Got it": [
         "Am înțeles"
@@ -2892,7 +2936,7 @@
         "Selectați celule pentru a vedea suma, media și numărul acestora în partea de jos a foii de calcul."
       ],
       "Sheets now has dark mode": [
-        "Sheets are acum modul întunecat"
+        "Aplicația Sheets are acum modul întunecat"
       ],
       "Turn your data into a table": [
         "Transformați datele într-un tabel"
@@ -2903,13 +2947,13 @@
         "Ștergere comentariu"
       ],
       "Delete thread": [
-        "Ștergere conversație"
+        "Ștergere fir"
       ],
       "Docs now has dark mode": [
         "Docs are acum modul întunecat"
       ],
       "Language not supported": [
-        "Limba nu este suportată"
+        "Limba nu este acceptată"
       ],
       "Outline": [
         "Schiță"
@@ -2920,10 +2964,24 @@
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Crearea de sugestii în interiorul blocurilor de cod nu este suportată."
+        "Crearea de sugestii în interiorul blocurilor de cod nu este acceptată."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Lipirea imaginilor de la distanță nu este acceptată. Descărcați imaginea și folosiți în schimb opțiunea „Inserare imagine”."
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Sortare filtru după coloana"
+      ],
+      "Sort table by column": [
+        "Sortare tabel după coloana"
       ]
     }
   }

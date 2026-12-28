@@ -24,10 +24,10 @@
         "Agregar un comentario"
       ],
       "Add new table column": [
-        "Añadir columna a la tabla"
+        "Añadir nueva columna a la tabla"
       ],
       "Add new table row": [
-        "Añadir fila a la tabla"
+        "Añadir nueva fila a la tabla"
       ],
       "Add suggestion": [
         "Agregar sugerencia"
@@ -75,19 +75,19 @@
         "Borrar el formato"
       ],
       "Click to open column menu": [
-        "Pulsar para abrir menú de columna"
+        "Haga clic para abrir el menú de columna"
       ],
       "Click to open row menu": [
-        "Pulsar para abrir menú de fila"
+        "Haga clic para abrir el menú de fila"
       ],
       "Close": [
         "Cerrar"
       ],
       "Close outline": [
-        "Cerrar descripción"
+        "Cerrar esquema"
       ],
       "Code block": [
-        "Bloque de códigos"
+        "Bloque de código"
       ],
       "Color": [
         "Color"
@@ -192,10 +192,10 @@
         "Lista numerada"
       ],
       "OK": [
-        "OK"
+        "Aceptar"
       ],
       "Open outline": [
-        "Abrir descripción"
+        "Abrir esquema"
       ],
       "Options": [
         "Opciones"
@@ -219,16 +219,16 @@
         "Rehacer"
       ],
       "Refresh the page": [
-        "Refrescar la página"
+        "Actualizar la página"
       ],
       "Remove link": [
-        "Eliminar el enlace"
+        "Borrar el enlace"
       ],
       "Reply": [
         "Responder"
       ],
       "Resolve": [
-        "Solucionar"
+        "Resolver"
       ],
       "Right align": [
         "Alinear a la derecha"
@@ -278,7 +278,7 @@
         "zanahoria"
       ],
       "default": [
-        "predeterminado"
+        "por defecto"
       ],
       "gray": [
         "gris"
@@ -344,7 +344,7 @@
         "Símbolos"
       ],
       "Travel and places": [
-        "Viajes y destinos"
+        "Viajes y lugares"
       ]
     },
     "Error": {
@@ -373,7 +373,7 @@
         "Error al importar el documento de Word debido a un error desconocido."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Error al inicializar el editor debido a un error desconocido."
+        "No se pudo inicializar el editor debido a un error desconocido."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Hubo un error al procesar las actualizaciones del documento. Actualice la página e inténtelo de nuevo."
@@ -385,12 +385,12 @@
         "Esta hoja de cálculo no es compatible con la versión actual de la aplicación. Intente recargarla. Si el error persiste, contacte con el equipo de soporte."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "No se puede convertir el documento de Word. ¿Está protegido con contraseña? Si es así, elimine la contraseña e intente de nuevo."
+        "No se puede convertir el documento de Word. ¿Está protegido con contraseña? Si es así, borre la contraseña y vuelva a intentarlo."
       ]
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Actualice la página o intente nuevamente."
+        "Actualice la página o vuelva a intentarlo más tarde."
       ],
       "Something went wrong": [
         "Hubo un problema"
@@ -508,7 +508,7 @@
         "El contenido que está intentando pegar es demasiado grande para pegarlo de una vez. Intente nuevamente pegándolo en partes más pequeñas."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "El idioma que está usando no está disponible actualmente con el modo de sugerencia. Cambie al modo de edición o cambie el idioma."
+        "El idioma que está usando no es compatible actualmente con el modo de sugerencia. Cambie al modo de edición o cambie el idioma."
       ],
       "This paste was blocked because the text contains invalid characters.": [
         "Este texto fue bloqueado porque contiene caracteres inválidos."
@@ -521,6 +521,18 @@
       ],
       "You cannot undo this action.": [
         "No puede deshacer esta acción."
+      ],
+      "Copied by ${ name }": [
+        "Copiado por ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copiado de otro documento. Solo quien lo copió garantiza su autoría y fecha."
+      ],
+      "Importing document…": [
+        "Importando el documento…"
+      ],
+      "Loading document…": [
+        "Cargando el documento…"
       ]
     },
     "Label": {
@@ -636,7 +648,7 @@
         "Reemplazar el enlace"
       ],
       "Resize outline": [
-        "Redimensionar contorno"
+        "Redimensionar esquema"
       ],
       "Search emoji": [
         "Buscar emoji"
@@ -652,6 +664,25 @@
       ],
       "with \"${ replaceWith }\"": [
         "con «${ replaceWith }»"
+      ],
+      "character": [
+        "carácter",
+        "caracteres"
+      ],
+      "character out of": [
+        "carácter de",
+        "caracteres de"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
+      ],
+      "word": [
+        "palabra",
+        "palabras"
+      ],
+      "word out of": [
+        "palabra de",
+        "palabras de"
       ]
     },
     "Placeholder": {
@@ -745,13 +776,13 @@
         "Ya existe una hoja con este nombre"
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "Historia es un nombre reservado y no se puede usar para una hoja"
+        "History es un nombre reservado y no se puede usar para una hoja"
       ],
       "Sheet names can't be longer than 31 characters": [
         "Los nombres de las hojas no pueden tener más de 31 caracteres"
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Los nombres de las hojas no pueden contener \\ /? * [ ] o :"
+        "Los nombres de las hojas no pueden contener \\ / ? * [ ] o :"
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Los nombres de las hojas no pueden comenzar ni terminar con un apóstrofo"
@@ -768,7 +799,7 @@
         "Discontinua"
       ],
       "Dotted": [
-        "Discontinua"
+        "Punteada"
       ],
       "Double": [
         "Doble"
@@ -795,7 +826,7 @@
         "Sólido"
       ],
       "Solid medium": [
-        "Medio sólido"
+        "Sólido mediano"
       ],
       "Solid thick": [
         "Sólido grueso"
@@ -829,13 +860,13 @@
         "Centrar"
       ],
       "Clip": [
-        "Clip"
+        "Recortar"
       ],
       "Currency": [
-        "Moneda"
+        "Divisa"
       ],
       "Currency formats are used for general monetary values.": [
-        "Los formatos de moneda se usan para valores monetarios generales."
+        "Los formatos de divisa se usan para valores monetarios generales."
       ],
       "Custom": [
         "Personalizado"
@@ -844,7 +875,7 @@
         "Fecha"
       ],
       "Date formats display date and time serial numbers as date values.": [
-        "Los formatos de fecha muestran la fecha y hora en números de serie como valores de fecha."
+        "Los formatos de fecha muestran los números de serie de fecha y hora como valores de fecha."
       ],
       "Fraction": [
         "Fracción"
@@ -862,7 +893,7 @@
         "Número"
       ],
       "Number is used for general display of numbers.": [
-        "Número se usa para la visualización general de números."
+        "El número se usa para la visualización general de números."
       ],
       "Overflow": [
         "Desbordamiento"
@@ -883,7 +914,7 @@
         "Hora"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "Los formatos de hora muestran la fecha y hora en números de serie como valores de fecha."
+        "Los formatos de hora muestran los números de serie de fecha y hora como valores de fecha."
       ],
       "Top": [
         "Superior"
@@ -900,13 +931,13 @@
         "Cantidad"
       ],
       "Max": [
-        "Max"
+        "Máx."
       ],
       "Median": [
-        "Media"
+        "Mediana"
       ],
       "Min": [
-        "Min"
+        "Mín."
       ],
       "Sum": [
         "Suma"
@@ -928,7 +959,7 @@
         "Columna"
       ],
       "Doughnut": [
-        "Rosquilla"
+        "Anillo"
       ],
       "Hierarchy": [
         "Jerarquía"
@@ -949,7 +980,7 @@
         "Línea apilada"
       ],
       "Sunburst": [
-        "Proyección solar"
+        "Rayos solares"
       ],
       "Treemap": [
         "Mapa de árbol"
@@ -960,10 +991,10 @@
         "Por encima del promedio"
       ],
       "April": [
-        "Abril"
+        "abril"
       ],
       "August": [
-        "Agosto"
+        "agosto"
       ],
       "Below average": [
         "Por debajo del promedio"
@@ -972,7 +1003,7 @@
         "Entre"
       ],
       "Bottom N items": [
-        "Elementos N inferiores"
+        "N elementos inferiores"
       ],
       "Bottom N percent": [
         "Porcentaje N inferior"
@@ -990,7 +1021,7 @@
         "Fecha es anterior a"
       ],
       "Date is between": [
-        "Fecha entre"
+        "La fecha está entre"
       ],
       "Date is equal to": [
         "Fecha igual a"
@@ -1008,10 +1039,10 @@
         "Fecha igual o anterior a"
       ],
       "Date is valid": [
-        "Fecha inválida"
+        "La fecha es válida"
       ],
       "December": [
-        "Diciembre"
+        "diciembre"
       ],
       "Dropdown": [
         "Desplegable"
@@ -1026,7 +1057,7 @@
         "Errores"
       ],
       "February": [
-        "Febrero"
+        "febrero"
       ],
       "Greater than": [
         "Mayor que"
@@ -1050,10 +1081,10 @@
         "Enero"
       ],
       "July": [
-        "Julio"
+        "julio"
       ],
       "June": [
-        "Junio"
+        "junio"
       ],
       "Last 7 days": [
         "Últimos 7 días"
@@ -1068,7 +1099,7 @@
         "Última semana"
       ],
       "Last year": [
-        "Último año"
+        "Año pasado"
       ],
       "Less than": [
         "Menor que"
@@ -1086,7 +1117,7 @@
         "Marzo"
       ],
       "May": [
-        "Mayo"
+        "mayo"
       ],
       "Next month": [
         "Mes siguiente"
@@ -1107,10 +1138,10 @@
         "No entre"
       ],
       "Not equal to": [
-        "No igual que"
+        "No es igual a"
       ],
       "November": [
-        "Noviembre"
+        "noviembre"
       ],
       "October": [
         "Octubre"
@@ -1128,7 +1159,7 @@
         "Cuarto trimestre"
       ],
       "September": [
-        "Septiembre"
+        "septiembre"
       ],
       "Text contains": [
         "Texto contiene"
@@ -1140,7 +1171,7 @@
         "Texto termina con"
       ],
       "Text is email": [
-        "Texto es correo"
+        "Texto es correo electrónico"
       ],
       "Text is exactly": [
         "Texto es exactamente"
@@ -1173,13 +1204,13 @@
         "Mañana"
       ],
       "Top N items": [
-        "Elementos N superiores"
+        "N elementos superiores"
       ],
       "Top N percent": [
-        "Porcentaje N superior"
+        "N % superior"
       ],
       "Year to date": [
-        "Del año hasta la fecha"
+        "En lo que va del año"
       ],
       "Yesterday": [
         "Ayer"
@@ -1187,7 +1218,7 @@
     },
     "sheets_2025:Spreadsheet context menu": {
       "(Blanks)": [
-        "(Espacios en blanco)"
+        "(En blanco)"
       ],
       "AI Quick Edit": [
         "Edición rápida con IA"
@@ -1205,7 +1236,7 @@
         "Borrar el contenido"
       ],
       "Clear formatting": [
-        "Borrar el formato"
+        "Borrar formato"
       ],
       "Comma": [
         "Coma"
@@ -1247,7 +1278,7 @@
         "Eliminar la columna"
       ],
       "Delete row": [
-        "Eliminar la fila"
+        "Eliminar fila"
       ],
       "Delete table column": [
         "Eliminar columna de la tabla"
@@ -1319,7 +1350,7 @@
         "Barra vertical"
       ],
       "Remove filter": [
-        "Eliminar filtro"
+        "Borrar filtro"
       ],
       "Resize column": [
         "Cambiar tamaño de la columna"
@@ -1352,7 +1383,7 @@
         "Tabla"
       ],
       "Transposed": [
-        "Transpuesto"
+        "Transponer"
       ],
       "Unfreeze columns": [
         "Desinmovilizar columnas"
@@ -1386,7 +1417,7 @@
         "izquierda"
       ],
       "right": [
-        "derecha"
+        "Derecha"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
@@ -1471,7 +1502,7 @@
         "Año numérico completo"
       ],
       "Hour": [
-        "hora"
+        "Hora"
       ],
       "Hour with leading zero": [
         "Hora con cero inicial"
@@ -1544,7 +1575,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "¿En verdad desea eliminar ${ sheetName }?"
+        "¿Desea eliminar ${ sheetName }?"
       ],
       "Cancel": [
         "Cancelar"
@@ -1567,7 +1598,7 @@
         "Estamos trabajando para ofrecerle esta función próximamente. Por ahora, las hojas de cálculo solo se pueden editar en la versión de escritorio."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Su pantalla es demasiado pequeña para editar esta hoja de cálculo. Está en modo de solo lectura. Para realizar cambios, abra esta hoja en una pantalla más grande o expanda la ventana del navegador."
+        "Su pantalla es demasiado pequeña para editar esta hoja de cálculo. Está en modo de solo lectura. Para realizar cambios, abra esta hoja de cálculo en una pantalla más grande o expanda la ventana del navegador."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1591,7 +1622,7 @@
         "Combinar todo"
       ],
       "Merge cells": [
-        "Combinar las celdas"
+        "Combinar celdas"
       ],
       "Merge horizontally": [
         "Combinar horizontalmente"
@@ -1614,13 +1645,16 @@
         "Proteger rango"
       ],
       "Remove filter": [
-        "Eliminar filtro"
+        "Borrar filtro"
       ],
       "Sort sheet": [
         "Ordenar hoja"
       ],
       "Unlock range": [
         "Desbloquear rango"
+      ],
+      "Sort range": [
+        "Ordenar rango"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1635,6 +1669,9 @@
       ],
       "Sort sheet by": [
         "Ordenar hoja por"
+      ],
+      "Sort range by": [
+        "Ordenar rango por"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1823,7 +1860,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
       "Clip": [
-        "Capturar"
+        "Recortar"
       ],
       "Overflow": [
         "Desbordamiento"
@@ -1883,7 +1920,7 @@
         "${ numberOfRows } filas"
       ],
       "above": [
-        "encima"
+        "arriba"
       ],
       "below": [
         "debajo"
@@ -1892,7 +1929,7 @@
         "Insertar"
       ],
       "left": [
-        "izquierda"
+        "a la izquierda"
       ],
       "right": [
         "derecha"
@@ -1962,10 +1999,10 @@
         "CN¥ Yuan chino"
       ],
       "Currency": [
-        "Moneda"
+        "Divisa"
       ],
       "Currency rounded": [
-        "Moneda redondeada"
+        "Divisa redondeada"
       ],
       "Custom currency": [
         "Divisa personalizada"
@@ -1995,7 +2032,7 @@
         "Fecha larga"
       ],
       "More currency": [
-        "Más monedas"
+        "Más divisas"
       ],
       "Number": [
         "Número"
@@ -2050,13 +2087,13 @@
         "Configuración regional"
       ],
       "Save and reload": [
-        "Guardar y eliminar"
+        "Guardar y volver a cargar"
       ],
       "Settings for this spreadsheet": [
         "Ajustes de esta hoja de cálculo"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Esto afecta a los detalles de formato como funciones, fechas y moneda"
+        "Esto afecta a los detalles de formato como funciones, fechas y divisa"
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -2112,7 +2149,7 @@
         "Tamaño de fuente"
       ],
       "Format as currency": [
-        "Formatear como moneda"
+        "Formatear como divisa"
       ],
       "Format as percent": [
         "Formatear como porcentaje"
@@ -2142,7 +2179,7 @@
         "Cursiva"
       ],
       "Merge cells": [
-        "Combinar las celdas"
+        "Combinar celdas"
       ],
       "More": [
         "Más"
@@ -2157,7 +2194,7 @@
         "Rehacer"
       ],
       "Remove filter": [
-        "Eliminar filtro"
+        "Borrar filtro"
       ],
       "Select merge type": [
         "Seleccionar tipo de combinación"
@@ -2204,7 +2241,7 @@
         "Eliminar columna de la tabla"
       ],
       "Enter value": [
-        "Ingresar el valor"
+        "Ingresar valor"
       ],
       "Filter by condition": [
         "Filtrar por condición"
@@ -2216,7 +2253,7 @@
         "Insertar 1 columna de tabla a la izquierda"
       ],
       "Insert 1 table column right": [
-        "Insertar 1 columna a la derecha"
+        "Insertar 1 columna de tabla a la derecha"
       ],
       "Paste": [
         "Pegar"
@@ -2229,6 +2266,9 @@
       ],
       "Sort Z → A": [
         "Ordenar Z → A"
+      ],
+      "Resize filter menu": [
+        "Cambiar tamaño del menú de filtros"
       ]
     },
     "sheets_2025:Spreadsheet filterByCondition": {
@@ -2246,7 +2286,7 @@
         "Editar"
       ],
       "Remove": [
-        "Eliminar"
+        "Borrar"
       ],
       "View": [
         "Vista"
@@ -2254,7 +2294,7 @@
     },
     "sheets_2025:Spreadsheet gridFooter": {
       "Add": [
-        "Añadir"
+        "Agregar"
       ],
       "more rows at the bottom": [
         "más filas al final"
@@ -2262,7 +2302,7 @@
     },
     "sheets_2025:Spreadsheet image paste": {
       "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
-        "No se pudieron pegar algunas imágenes. Copie la imagen, o descárguela y pegue el archivo."
+        "No se pudieron pegar algunas imágenes. Copie la propia imagen o descárguela y pegue el archivo."
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -2281,10 +2321,10 @@
     },
     "sheets_2025:Spreadsheet link tooltip": {
       "Copy link": [
-        "Copiar el enlace"
+        "Copiar enlace"
       ],
       "Edit link": [
-        "Editar el enlace"
+        "Editar enlace"
       ],
       "Link copied to clipboard": [
         "Enlace copiado al portapapeles"
@@ -2293,7 +2333,7 @@
         "Enlace eliminado"
       ],
       "Remove link": [
-        "Eliminar el enlace"
+        "Borrar enlace"
       ]
     },
     "sheets_2025:Spreadsheet resize dimension dialog": {
@@ -2330,7 +2370,7 @@
         "Promedio"
       ],
       "Copy": [
-        "Copia"
+        "Copiar"
       ],
       "Copy formula": [
         "Copiar fórmula"
@@ -2345,16 +2385,16 @@
         "Contar números"
       ],
       "Detach from selection": [
-        "Desfijar de la selección"
+        "Separar de la selección"
       ],
       "Max": [
-        "Max"
+        "Máx."
       ],
       "Min": [
-        "Min"
+        "Mín."
       ],
       "Pin by the selection": [
-        "Fijado por la selección"
+        "Fijar junto a la selección"
       ],
       "Selection summary": [
         "Resumen de la selección"
@@ -2392,7 +2432,7 @@
         "Color"
       ],
       "Currency Symbol": [
-        "Símbolo de moneda"
+        "Símbolo de divisa"
       ],
       "Custom": [
         "Personalizado"
@@ -2416,7 +2456,7 @@
         "General"
       ],
       "Horizontal Alignment": [
-        "Alinear horizontalmente"
+        "Alineación horizontal"
       ],
       "Indent": [
         "Sangría"
@@ -2478,7 +2518,7 @@
         "Añadir"
       ],
       "Aggregate": [
-        "Añadir"
+        "Agregación"
       ],
       "Cancel": [
         "Cancelar"
@@ -2520,7 +2560,7 @@
         "Rango"
       ],
       "Remove level ${ level }": [
-        "Eliminar nivel ${ level }"
+        "Borrar nivel ${ level }"
       ],
       "Save": [
         "Guardar"
@@ -2594,7 +2634,7 @@
         "Ingrese una fórmula"
       ],
       "Enter value": [
-        "Ingresar el valor"
+        "Ingresar valor"
       ],
       "Format rules": [
         "Reglas de formato"
@@ -2650,7 +2690,7 @@
         "Símbolo de divisa"
       ],
       "Custom currencies": [
-        "Divisas personalizada"
+        "Divisas personalizadas"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom number format dialog": {
@@ -2667,7 +2707,7 @@
         "Formato de número personalizado"
       ],
       "Custom number formats": [
-        "Formatos de número personalizado"
+        "Formatos de número personalizados"
       ],
       "Format": [
         "Formato"
@@ -2699,7 +2739,7 @@
         "Añadir regla"
       ],
       "Allow blanks": [
-        "Permitir espacios en blanco"
+        "Permitir valores en blanco"
       ],
       "Apply to range": [
         "Aplicar al rango"
@@ -2860,7 +2900,7 @@
         "${ page } de ${ pages }"
       ],
       "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
-        "Añada encabezados, filtros y filas con bandas. Pulse con el botón derecho en las celdas › Convertir a tabla."
+        "Agregue encabezados, filtros y filas con bandas. Haga clic derecho en las celdas › Convertir a tabla."
       ],
       "Back": [
         "Regresar"
@@ -2904,7 +2944,7 @@
         "Docs ahora tiene modo oscuro"
       ],
       "Language not supported": [
-        "Este idioma no está disponible."
+        "Idioma no compatible"
       ],
       "Outline": [
         "Esquema"
@@ -2919,6 +2959,20 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "No se admite pegar imágenes remotas. Descargue la imagen y use «Insertar imagen» en su lugar."
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Ordenar filtro por columna"
+      ],
+      "Sort table by column": [
+        "Ordenar tabla por columna"
       ]
     }
   }

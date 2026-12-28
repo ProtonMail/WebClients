@@ -105,7 +105,7 @@
         "Usuń kolumnę"
       ],
       "Delete comment": [
-        "Usuń komentarz "
+        "Usuń komentarz"
       ],
       "Delete row": [
         "Usuń wiersz"
@@ -201,7 +201,7 @@
         "Otwórz ponownie wątek"
       ],
       "Redo": [
-        "Powtórz"
+        "Ponów"
       ],
       "Refresh the page": [
         "Odśwież stronę"
@@ -253,6 +253,21 @@
       ],
       "words out of": [
         "słowa z"
+      ],
+      "Close outline": [
+        "Zamknij konspekt"
+      ],
+      "Dismiss notification": [
+        "Odrzuć powiadomienie"
+      ],
+      "Header column": [
+        "Kolumna nagłówka"
+      ],
+      "Header row": [
+        "Wiersz nagłówka"
+      ],
+      "Open outline": [
+        "Otwórz konspekt"
       ]
     },
     "color": {
@@ -284,7 +299,10 @@
         "rafa koralowa"
       ],
       "slateblue": [
-        "slateblue"
+        "łupkowy"
+      ],
+      "default": [
+        "domyślny"
       ]
     },
     "Confirm": {
@@ -297,7 +315,7 @@
         "Edytuj dokument bezpośrednio"
       ],
       "Edits become suggestions": [
-        "Zmiany stają się sugestią"
+        "Zmiany stają się sugestiami"
       ],
       "Read or print final document": [
         "Przeczytaj lub wydrukuj ostateczny dokument"
@@ -333,6 +351,15 @@
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "Nie można przekonwertować dokumentu Word. Czy jest on chroniony hasłem? Jeśli tak, usuń hasło i spróbuj ponownie."
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "Nie udało się wczytać emoji. Zamknij okno wyboru i spróbuj ponownie."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Nie udało się zaimportować dokumentu z powodu nieobsługiwanego formatu pliku."
+      ],
+      "Failed to import OpenDocument file due to unknown error.": [
+        "Nie udało się zaimportować pliku OpenDocument z powodu nieznanego błędu."
       ]
     },
     "Error message": {
@@ -345,10 +372,10 @@
     },
     "Font face option": {
       "System default": [
-        "Domyślne ustawienia systemu"
+        "Domyślna czcionka systemu"
       ],
       "Theme font": [
-        "Czcionka"
+        "Czcionka motywu"
       ]
     },
     "Font size option": {
@@ -406,7 +433,7 @@
         "Importowanie pliku ODS..."
       ],
       "Just now": [
-        "Teraz"
+        "Przed chwilą"
       ],
       "Loading": [
         "Ładowanie"
@@ -430,7 +457,7 @@
         "Kolor tekstu"
       ],
       "The content you are attempting to paste is too large to be pasted at once. Try again by pasting in smaller pieces at a time.": [
-        "Zawartość, którą próbujesz wkleić, jest zbyt duża. Spróbuj ponownie wkleić mniejsze części."
+        "Zawartość, którą próbujesz wkleić, jest zbyt duża, aby wkleić ją naraz. Spróbuj ponownie, wklejając mniejsze fragmenty."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
         "Używany język nie jest obecnie obsługiwany w trybie sugestii. Przejdź do trybu edycji lub zmień język."
@@ -440,6 +467,48 @@
       ],
       "You cannot undo this action.": [
         "Tej akcji nie można cofnąć."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
+      "Copied by ${ name }": [
+        "Skopiowane przez ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Skopiowano z innego dokumentu. Tylko osoba, która to skopiowała, ręczy za autora i czas."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Łagodniejszy dla oczu wieczorem. Włącz go w menu dokumentu, w sekcji Motyw."
+      ],
+      "Importing document…": [
+        "Importowanie dokumentu…"
+      ],
+      "Loading document…": [
+        "Ładowanie dokumentu…"
+      ],
+      "Loading emoji…": [
+        "Ładowanie emoji…"
+      ],
+      "Loading spreadsheet content...": [
+        "Wczytywanie zawartości arkusza kalkulacyjnego..."
+      ],
+      "New in Docs": [
+        "Nowości w Docs"
+      ],
+      "No emoji found": [
+        "Nie znaleziono emoji"
+      ],
+      "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
+        "Otwórz link, aby pobrać obraz, a następnie użyj opcji „Wstaw obraz”, aby dodać go do tego dokumentu."
+      ],
+      "Remote image blocked": [
+        "Zdalny obraz zablokowany"
+      ],
+      "This paste was blocked because the text contains invalid characters.": [
+        "To wklejenie zostało zablokowane, ponieważ tekst zawiera nieprawidłowe znaki."
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Zapisz x² i H₂O lub w dowolnym miejscu rozpocznij nową stronę. Znajdź je pod ⋮ na pasku narzędzi."
       ]
     },
     "Label": {
@@ -522,7 +591,7 @@
         "Wstaw wiersz tabeli"
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "Skróty klawiszowe: ${ shortcut }"
+        "Skrót klawiszowy: ${ shortcut }"
       ],
       "Link text": [
         "Tekst linku"
@@ -546,10 +615,58 @@
         "Zastąp link"
       ],
       "Text and highlight color": [
-        "Tekst i kolor wyróżenienia"
+        "Tekst i kolor wyróżnienia"
       ],
       "with \"${ replaceWith }\"": [
-        "przez \"${ replaceWith }\""
+        "przez „${ replaceWith }”"
+      ],
+      "character": [
+        "znak",
+        "znaki",
+        "znaków",
+        "znaku"
+      ],
+      "character out of": [
+        "znak z",
+        "znaki z",
+        "znaków z",
+        "znaku z"
+      ],
+      "Comments": [
+        "Komentarze"
+      ],
+      "Emoji": [
+        "Emoji"
+      ],
+      "Emoji suggestions": [
+        "Sugestie emoji"
+      ],
+      "Resize outline": [
+        "Zmień rozmiar konspektu"
+      ],
+      "Scrollable content": [
+        "Przewijana zawartość"
+      ],
+      "Search emoji": [
+        "Szukaj emoji"
+      ],
+      "Search results": [
+        "Wyniki wyszukiwania"
+      ],
+      "Table": [
+        "Tabela"
+      ],
+      "word": [
+        "słowo",
+        "słowa",
+        "słów",
+        "słowa"
+      ],
+      "word out of": [
+        "słowo z",
+        "słowa z",
+        "słów z",
+        "słowa z"
       ]
     },
     "Placeholder": {
@@ -873,6 +990,9 @@
       ],
       "Values only": [
         "Tylko wartości"
+      ],
+      "(Blanks)": [
+        "(Puste)"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -1068,10 +1188,10 @@
         "Edycja na urządzeniach mobilnych już wkrótce"
       ],
       "Screen too small for editing": [
-        "Ekran jest zbyt mały, aby edytować"
+        "Ekran jest zbyt mały, aby edytować."
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Pracujemy nad tym, aby wkrótce udostępnić Ci tę funkcję. Na razie arkusze można edytować tylko na komputerze stacjonarnym"
+        "Pracujemy nad tym, aby wkrótce udostępnić Ci tę funkcję. Na razie arkusze można edytować tylko na komputerze stacjonarnym."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
         "Twój ekran jest zbyt mały, aby edytować ten arkusz kalkulacyjny. Jesteś w trybie tylko do odczytu. Aby wprowadzić zmiany, otwórz ten arkusz kalkulacyjny na większym ekranie lub rozszerz okno przeglądarki."
@@ -1079,7 +1199,7 @@
     },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
-        "Nie można usunąć wszystkich kolumn"
+        "Nie można usunąć wszystkich kolumn."
       ],
       "Cannot delete all rows": [
         "Nie można usunąć wszystkich wierszy"
@@ -1123,6 +1243,9 @@
       ],
       "Unlock range": [
         "Odblokuj zakres"
+      ],
+      "Sort range": [
+        "Sortuj zakres"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1133,10 +1256,13 @@
         "(Od Z do A)"
       ],
       "column ${ columnLetter }": [
-        "kolumna ${ columnLetter }"
+        "kolumny ${ columnLetter }"
       ],
       "Sort sheet by": [
         "Sortuj arkusz według"
+      ],
+      "Sort range by": [
+        "Sortuj zakres według"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1227,10 +1353,13 @@
         "Wartości rozdzielone tabulatorami (.tsv)"
       ],
       "Toggle debug mode": [
-        "Przełącz tryb debugowania"
+        "Przełącz tryb informacji diagnostycznych"
       ],
       "View recent spreadsheets": [
         "Wyświetl ostatnie arkusze kalkulacyjne"
+      ],
+      "Open Proton Drive": [
+        "Otwórz Proton Drive"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -1278,6 +1407,9 @@
       ],
       "Wrapping": [
         "Zawijanie"
+      ],
+      "Convert to table": [
+        "Konwertuj na tabelę"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -1420,10 +1552,10 @@
     },
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
       "column ${ columnLetter }": [
-        "kolumna ${ columnLetter }"
+        "kolumny ${ columnLetter }"
       ],
       "row ${ rowNumber }": [
-        "wiersz ${ rowNumber }"
+        "wiersza ${ rowNumber }"
       ],
       "Up to": [
         "Do"
@@ -1442,7 +1574,7 @@
         "Księgowość"
       ],
       "CN¥ Chinese Yuan": [
-        "CN¥ Juan chiński"
+        "CN¥ juan chiński"
       ],
       "Currency": [
         "Waluta"
@@ -1517,6 +1649,9 @@
       ],
       "Go to previous": [
         "Przejdź do poprzedniego"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } z ${ total }"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -1536,7 +1671,7 @@
         "Ustawienia tego arkusza kalkulacyjnego"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Wpływa to na szczegóły formatowania, takie jak funkcje, daty i waluta"
+        "Wpływa to na szczegóły formatowania, takie jak funkcje, daty i waluta."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1550,7 +1685,7 @@
         "Utwórz filtr"
       ],
       "Decrease decimal places": [
-        "Zmniejsz miejsca dziesiętne"
+        "Zmniejsz liczbę miejsc dziesiętnych"
       ],
       "Decrease font size": [
         "Zmniejsz rozmiar czcionki"
@@ -1638,6 +1773,33 @@
       ],
       "Zoom": [
         "Powiększenie"
+      ],
+      "Apply border": [
+        "Zastosuj obramowanie"
+      ],
+      "Apply fill color": [
+        "Zastosuj kolor wypełnienia"
+      ],
+      "Apply text color": [
+        "Zastosuj kolor tekstu"
+      ],
+      "Border": [
+        "Obramowanie"
+      ],
+      "Choose border": [
+        "Wybierz obramowanie"
+      ],
+      "Choose fill color": [
+        "Wybierz kolor wypełnienia"
+      ],
+      "Choose text color": [
+        "Wybierz kolor tekstu"
+      ],
+      "Fill color": [
+        "Kolor wypełnienia"
+      ],
+      "Text color": [
+        "Kolor tekstu"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1675,13 +1837,16 @@
         "Wklej"
       ],
       "Select all": [
-        "Zaznacz wszystko"
+        "Wybierz wszystko"
       ],
       "Sort A → Z": [
         "Sortuj od A do Z"
       ],
       "Sort Z → A": [
         "Sortuj od Z do A"
+      ],
+      "Resize filter menu": [
+        "Zmień rozmiar menu filtra"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -1720,7 +1885,22 @@
         "Anuluj"
       ],
       "OK": [
-        "Ok"
+        "OK"
+      ],
+      "Default ${ size }": [
+        "Domyślny ${ size }"
+      ],
+      "Resize column ${ title }": [
+        "Zmień rozmiar kolumny ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Zmień rozmiar wiersza ${ title }"
+      ],
+      "Specify column width (px)": [
+        "Podaj szerokość kolumny (px)"
+      ],
+      "Specify row height (px)": [
+        "Określ wysokość wiersza (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1728,7 +1908,7 @@
         "Średnia"
       ],
       "Count": [
-        "Licznik"
+        "Liczba"
       ],
       "Max": [
         "Maks"
@@ -1738,6 +1918,39 @@
       ],
       "Sum": [
         "Suma"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Pokaż na pasku stanu"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, nie dotyczy"
+      ],
+      "Copy": [
+        "Kopiuj"
+      ],
+      "Copy formula": [
+        "Kopiuj formułę"
+      ],
+      "Copy value": [
+        "Kopiuj wartość"
+      ],
+      "Count numbers": [
+        "Zlicz liczby"
+      ],
+      "Detach from selection": [
+        "Odłącz od zaznaczenia"
+      ],
+      "Pin by the selection": [
+        "Przypnij przy zaznaczeniu"
+      ],
+      "Selection summary": [
+        "Podsumowanie zaznaczenia"
+      ],
+      "Summary": [
+        "Podsumowanie"
+      ],
+      "Unpin from selection": [
+        "Odepnij od zaznaczenia"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1748,7 +1961,7 @@
         "Pogrubienie"
       ],
       "Border": [
-        "Krawędź"
+        "Obramowanie"
       ],
       "Border style": [
         "Styl krawędzi"
@@ -1766,7 +1979,7 @@
         "Symbol waluty"
       ],
       "Custom": [
-        "Niestandardowe"
+        "Niestandardowy"
       ],
       "Decimal places": [
         "Miejsca dziesiętne"
@@ -1790,7 +2003,7 @@
         "Wyrównanie w poziomie"
       ],
       "Indent": [
-        "Zwiększ wcięcie"
+        "Wcięcie"
       ],
       "Italic": [
         "Kursywa"
@@ -1898,6 +2111,36 @@
       ],
       "Vertical axis title": [
         "Tytuł osi pionowej"
+      ],
+      "Labels": [
+        "Etykiety"
+      ],
+      "Level ${ level }": [
+        "Poziom ${ level }"
+      ],
+      "Parent labels": [
+        "Etykiety nadrzędne"
+      ],
+      "Remove level ${ level }": [
+        "Usuń poziom ${ level }"
+      ],
+      "Series ${ seriesNumber }": [
+        "Seria ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Agregacja serii ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "Nazwa serii ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "Zakres serii ${ seriesNumber }"
+      ],
+      "Size": [
+        "Rozmiar"
+      ],
+      "Use first row as headers": [
+        "Użyj pierwszego wiersza jako nagłówków"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2065,6 +2308,12 @@
       ],
       "Validation rules": [
         "Reguły weryfikacji"
+      ],
+      "Add another rule": [
+        "Dodaj kolejną regułę"
+      ],
+      "Add rule": [
+        "Dodaj regułę"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2098,7 +2347,7 @@
         "Nazwa"
       ],
       "Name should not contain spaces": [
-        "Nazwa nie powinna zawierać spacji"
+        "Nazwa nie powinna zawierać spacji."
       ],
       "Named Ranges": [
         "Nazwane zakresy"
@@ -2160,11 +2409,588 @@
       ],
       "Outline": [
         "Konspekt"
+      ],
+      "Docs now has dark mode": [
+        "Docs ma teraz ciemny motyw"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Indeks górny, indeks dolny i podziały stron"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Tworzenie sugestii wewnątrz bloków kodu nie jest obsługiwane"
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Wklejanie zdalnych obrazów nie jest obsługiwane. Pobierz obraz i użyj zamiast tego opcji „Wstaw obraz”."
+      ]
+    },
+    "Emoji category": {
+      "Activities": [
+        "Aktywności"
+      ],
+      "Animals and nature": [
+        "Zwierzęta i przyroda"
+      ],
+      "Flags": [
+        "Flagi"
+      ],
+      "Food and drink": [
+        "Jedzenie i napoje"
+      ],
+      "Objects": [
+        "Przedmioty"
+      ],
+      "Smileys and people": [
+        "Uśmiechy i ludzie"
+      ],
+      "Symbols": [
+        "Symbole"
+      ],
+      "Travel and places": [
+        "Podróże i miejsca"
+      ]
+    },
+    "sheets_2025:Sheet tab rename": {
+      "A sheet with this name already exists": [
+        "Arkusz o tej nazwie już istnieje"
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Nazwa „Historia” jest zarezerwowana i nie można jej użyć dla arkusza."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Nazwy arkuszy nie mogą być dłuższe niż 31 znaków."
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Nazwy arkuszy nie mogą zawierać znaków \\ / ? * [ ] lub :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Nazwy arkuszy nie mogą zaczynać się ani kończyć apostrofem."
+      ]
+    },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "Księgowe"
+      ],
+      "Bottom": [
+        "Dół"
+      ],
+      "Center": [
+        "Wyśrodkuj"
+      ],
+      "Clip": [
+        "Przytnij"
+      ],
+      "Currency": [
+        "Waluta"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "Formaty walutowe są stosowane do ogólnych wartości pieniężnych."
+      ],
+      "Custom": [
+        "Niestandardowy"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "Formaty dat wyświetlają numery seryjne daty i godziny jako wartości dat."
+      ],
+      "Fraction": [
+        "Ułamek"
+      ],
+      "General": [
+        "Ogólny"
+      ],
+      "General format cells have no specific number format.": [
+        "Komórki w formacie ogólnym nie mają określonego formatu liczbowego."
+      ],
+      "Left": [
+        "Do lewej"
+      ],
+      "Number": [
+        "Liczba"
+      ],
+      "Number is used for general display of numbers.": [
+        "Liczba służy do ogólnego wyświetlania liczb."
+      ],
+      "Overflow": [
+        "Przepełnienie"
+      ],
+      "Percentage": [
+        "Procent"
+      ],
+      "Right": [
+        "Do prawej"
+      ],
+      "Scientific": [
+        "Naukowy"
+      ],
+      "Text": [
+        "Tekst"
+      ],
+      "Time": [
+        "Czas"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "Formaty czasu wyświetlają numery seryjne daty i godziny jako wartości daty."
+      ],
+      "Top": [
+        "Góra"
+      ],
+      "Wrap": [
+        "Zawijanie"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "Średnia"
+      ],
+      "Count": [
+        "Liczba"
+      ],
+      "Max": [
+        "Maksimum"
+      ],
+      "Median": [
+        "Mediana"
+      ],
+      "Min": [
+        "Min."
+      ],
+      "Sum": [
+        "Suma"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Brak"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "Kołowy 2D"
+      ],
+      "Clustered Column": [
+        "Kolumnowy zgrupowany"
+      ],
+      "Column": [
+        "Kolumnowy"
+      ],
+      "Doughnut": [
+        "Pierścieniowy"
+      ],
+      "Hierarchy": [
+        "Hierarchia"
+      ],
+      "Line": [
+        "Liniowy"
+      ],
+      "Pie": [
+        "Kołowy"
+      ],
+      "Smooth line": [
+        "Wygładzona linia"
+      ],
+      "Stacked column": [
+        "Kolumnowy skumulowany"
+      ],
+      "Stacked line": [
+        "Liniowy skumulowany"
+      ],
+      "Sunburst": [
+        "Wykres słoneczny"
+      ],
+      "Treemap": [
+        "Mapa drzewa"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "Powyżej średniej"
+      ],
+      "April": [
+        "kwiecień"
+      ],
+      "August": [
+        "sierpień"
+      ],
+      "Below average": [
+        "Poniżej średniej"
+      ],
+      "Between": [
+        "Między"
+      ],
+      "Bottom N items": [
+        "Najniższe N elementów"
+      ],
+      "Bottom N percent": [
+        "Dolne N procent"
+      ],
+      "Checkbox": [
+        "Pole wyboru"
+      ],
+      "Custom formula": [
+        "Formuła niestandardowa"
+      ],
+      "Date is after": [
+        "Data jest późniejsza niż"
+      ],
+      "Date is before": [
+        "Data jest wcześniejsza"
+      ],
+      "Date is between": [
+        "Data jest między"
+      ],
+      "Date is equal to": [
+        "Data jest równa"
+      ],
+      "Date is not between": [
+        "Data nie mieści się między"
+      ],
+      "Date is not equal to": [
+        "Data nie jest równa"
+      ],
+      "Date is on or after": [
+        "Data jest równa lub późniejsza"
+      ],
+      "Date is on or before": [
+        "Data jest wcześniejsza lub równa"
+      ],
+      "Date is valid": [
+        "Data jest prawidłowa"
+      ],
+      "December": [
+        "grudzień"
+      ],
+      "Dropdown": [
+        "Lista rozwijana"
+      ],
+      "Dropdown (from a range)": [
+        "Lista rozwijana (z zakresu)"
+      ],
+      "Equal to": [
+        "Równe"
+      ],
+      "Errors": [
+        "Błędy"
+      ],
+      "February": [
+        "luty"
+      ],
+      "Greater than": [
+        "Większe niż"
+      ],
+      "Greater than or equal to": [
+        "Większe lub równe"
+      ],
+      "Greater than or equal to previous": [
+        "Większa lub równa poprzedniej"
+      ],
+      "Greater than previous": [
+        "Większa niż poprzednia"
+      ],
+      "Is empty": [
+        "Jest puste"
+      ],
+      "Is not empty": [
+        "Nie jest puste"
+      ],
+      "January": [
+        "styczeń"
+      ],
+      "July": [
+        "lipiec"
+      ],
+      "June": [
+        "czerwiec"
+      ],
+      "Last 7 days": [
+        "Ostatnie 7 dni"
+      ],
+      "Last month": [
+        "W zeszłym miesiącu"
+      ],
+      "Last quarter": [
+        "Ostatni kwartał"
+      ],
+      "Last week": [
+        "W zeszłym tygodniu"
+      ],
+      "Last year": [
+        "Zeszły rok"
+      ],
+      "Less than": [
+        "Mniejsze niż"
+      ],
+      "Less than or equal to": [
+        "Mniejsze niż lub równe"
+      ],
+      "Less than or equal to previous": [
+        "Mniejsza lub równa poprzedniej"
+      ],
+      "Less than previous": [
+        "Mniejsza niż poprzednia"
+      ],
+      "March": [
+        "marzec"
+      ],
+      "May": [
+        "maj"
+      ],
+      "Next month": [
+        "Następny miesiąc"
+      ],
+      "Next quarter": [
+        "Następny kwartał"
+      ],
+      "Next week": [
+        "W przyszłym tygodniu"
+      ],
+      "Next year": [
+        "W przyszłym roku"
+      ],
+      "No errors": [
+        "Brak błędów"
+      ],
+      "Not between": [
+        "Nie między"
+      ],
+      "Not equal to": [
+        "Różne"
+      ],
+      "November": [
+        "listopad"
+      ],
+      "October": [
+        "październik"
+      ],
+      "Quarter 1": [
+        "Kwartał 1"
+      ],
+      "Quarter 2": [
+        "Kwartał 2"
+      ],
+      "Quarter 3": [
+        "III kwartał"
+      ],
+      "Quarter 4": [
+        "Kwartał 4"
+      ],
+      "September": [
+        "wrzesień"
+      ],
+      "Text contains": [
+        "Tekst zawiera"
+      ],
+      "Text does not contain": [
+        "Tekst nie zawiera"
+      ],
+      "Text ends with": [
+        "Tekst kończy się na"
+      ],
+      "Text is email": [
+        "Tekst jest wiadomością"
+      ],
+      "Text is exactly": [
+        "Tekst jest dokładnie"
+      ],
+      "Text is not equal": [
+        "Tekst nie jest równy"
+      ],
+      "Text is URL": [
+        "Tekst jest adresem URL"
+      ],
+      "Text starts with": [
+        "Tekst zaczyna się od"
+      ],
+      "This month": [
+        "W tym miesiącu"
+      ],
+      "This quarter": [
+        "W tym kwartale"
+      ],
+      "This week": [
+        "W tym tygodniu"
+      ],
+      "This year": [
+        "W tym roku"
+      ],
+      "Today": [
+        "Dzisiaj"
+      ],
+      "Tomorrow": [
+        "Jutro"
+      ],
+      "Top N items": [
+        "Pierwsze N elementów"
+      ],
+      "Top N percent": [
+        "Najwyższe N procent"
+      ],
+      "Year to date": [
+        "Od początku roku"
+      ],
+      "Yesterday": [
+        "Wczoraj"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Sortuj filtr według kolumny"
+      ],
+      "Sort table by column": [
+        "Sortuj tabelę według kolumny"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "Format"
+      ],
+      "Symbol": [
+        "Symbol"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Edytuj"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Ciemny"
+      ],
+      "Light": [
+        "Jasny"
+      ],
+      "Sync with system": [
+        "Synchronizuj z systemem"
+      ],
+      "System": [
+        "Systemowy"
+      ],
+      "Theme": [
+        "Motyw"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "Brak"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Wkrótce..."
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "Edytuj"
+      ],
+      "Remove": [
+        "Usuń"
+      ],
+      "View": [
+        "Widok"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "Dodaj"
+      ],
+      "more rows at the bottom": [
+        "więcej wierszy na dole"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Niektórych obrazów nie udało się wkleić. Skopiuj sam obraz lub pobierz go i wklej plik."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Styl tabeli"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Niebieski"
+      ],
+      "Green": [
+        "Zielony"
+      ],
+      "Grey": [
+        "Szary"
+      ],
+      "Orange": [
+        "Pomarańczowy"
+      ],
+      "Plain": [
+        "Zwykły"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1 kolumna"
+      ],
+      "1 row": [
+        "1 wiersz"
+      ],
+      "2 columns": [
+        "2 kolumny"
+      ],
+      "2 rows": [
+        "2 wiersze"
+      ],
+      "No columns": [
+        "Brak kolumn"
+      ],
+      "No rows": [
+        "Brak wierszy"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Dodaj nagłówki, filtry i naprzemienne kolory wierszy. Kliknij komórki prawym przyciskiem myszy › Konwertuj na tabelę."
+      ],
+      "Back": [
+        "Wstecz"
+      ],
+      "Close": [
+        "Zamknij"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Łagodniejszy dla oczu wieczorem. Włącz go w menu Plik, w sekcji Motyw."
+      ],
+      "Got it": [
+        "Rozumiem"
+      ],
+      "New in Sheets": [
+        "Nowości w Sheets"
+      ],
+      "Next": [
+        "Dalej"
+      ],
+      "Quick stats for your selection": [
+        "Szybkie statystyki zaznaczenia"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Wybierz komórki, aby zobaczyć ich sumę, średnią i liczbę na dole arkusza."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets ma teraz ciemny motyw"
+      ],
+      "Turn your data into a table": [
+        "Zamień dane w tabelę"
       ]
     }
   }
