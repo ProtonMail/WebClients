@@ -380,9 +380,12 @@ describe('hasB2BOnboarding', () => {
 });
 
 describe('isDriveB2B', () => {
-    it.each([PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO_2024] as const)('returns true for %s', (plan) => {
-        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isDriveB2B).toBe(true);
-    });
+    it.each([PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)(
+        'returns true for %s',
+        (plan) => {
+            expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isDriveB2B).toBe(true);
+        }
+    );
 
     it.each([PLANS.DRIVE, PLANS.DRIVE_LITE, PLANS.BUNDLE, PLANS.MAIL_PRO, PLANS.VPN_BUSINESS] as const)(
         'returns false for %s',

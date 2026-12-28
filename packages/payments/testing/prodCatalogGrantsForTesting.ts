@@ -72,6 +72,7 @@ export const prodCatalogGrantsForTesting = {
     ],
     [PLANS.BUNDLE_BIZ_2025]: [
         EntitlementName.FlagsInbox,
+        EntitlementName.FlagsDrive,
         EntitlementName.FlagsVpn,
         EntitlementName.FlagsPass,
         EntitlementName.FlagsMeet,
