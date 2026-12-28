@@ -30,6 +30,7 @@ const noEnumDestructuring = {
 
 export default createOxlintConfig({
     restrictedImports: {
+        rollout: ['deprecated-alert'],
         paths: [
             {
                 name: '@proton/mail/store/counts/conversationCountsSlice',
@@ -107,6 +108,7 @@ export default createOxlintConfig({
             files: ['src/app/store/tests/**/*.ts'],
             rules: {
                 'proton/restricted-imports': createRestrictedImportRule({
+                    rollout: ['deprecated-alert'],
                     patterns: [
                         {
                             group: ['**/rootReducer', '**/store/store', '**/hooks'],
