@@ -31,7 +31,7 @@ import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitleme
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { prodCatalogGrantsForTesting } from '@proton/payments/testing/prodCatalogGrantsForTesting';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
+import { APPS, ORGANIZATION_STATE, USER_ROLES } from '@proton/shared/lib/constants';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import YourPlanSection from './YourPlanSection';
@@ -40,6 +40,8 @@ vi.mock('@proton/app-context/useConfig');
 const mockUseConfig = useConfig as MockedFunction<any>;
 mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONMAIL });
 
+const { mockBilling } = vi.hoisted(() => ({ mockBilling: vi.fn() }));
+vi.mock('@proton/account/userPermissions/hooks', () => ({ useCanUpdateBilling: mockBilling }));
 vi.mock('@proton/account/user/hooks');
 const mockUseUser = useUser as MockedFunction<any>;
 
@@ -96,6 +98,7 @@ mockUseFlag().mockImplementation(() => {
 describe('YourPlanSection', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mockBilling.mockReturnValue([true, false]);
 
         mockUseUser.mockReturnValue([user, false]);
         mockUsePendingUserInvitations.mockReturnValue([[], false]);
@@ -109,6 +112,44 @@ describe('YourPlanSection', () => {
         mockUseOrganization.mockRestore();
         mockUseAllEntitlements.mockRestore();
     });
+
+    it.each([true, false])('shows a read-only admin panel with billing loading=%s', async (loading) => {
+        mockBilling.mockReturnValue([false, loading]);
+        mockUseOrganization.mockReturnValue([organization, false]);
+        mockUsePendingUserInvitations.mockReturnValue([[pendingInvite], false]);
+        renderWithProviders(<YourPlanSection app={APPS.PROTONMAIL} />, {
+            preloadedState: buildPreloadedState({ subscription: subscriptionBundle }),
+        });
+
+        const dashboard = await screen.findByTestId('dashboard-panels-container');
+        expect(dashboard).toHaveClass('grid-column-3');
+        expect(within(dashboard).getByTestId('plan-name')).toHaveTextContent('Proton Unlimited');
+        expect(within(dashboard).getByText("Your account's usage")).toBeInTheDocument();
+        expect(within(dashboard).getByText('View invitation')).toBeInTheDocument();
+        expect(within(dashboard).queryByTestId('edit-billing-details')).not.toBeInTheDocument();
+        expect(within(dashboard).queryByTestId('explore-other-plan')).not.toBeInTheDocument();
+        expect(within(dashboard).queryByTestId('upsell-cta')).not.toBeInTheDocument();
+    });
+
+    it.each([
+        { canUpdateBilling: false, subscription: FREE_SUBSCRIPTION as unknown as Subscription },
+        { canUpdateBilling: true, subscription: subscriptionBundle },
+    ])(
+        'hides the subscription panel and upsells for a member with billing access=$canUpdateBilling',
+        async ({ canUpdateBilling, subscription }) => {
+            mockUseUser.mockReturnValue([
+                { ...user, Role: USER_ROLES.MEMBER_ROLE, isAdmin: false, isMember: true, canPay: false },
+                false,
+            ]);
+            mockBilling.mockReturnValue([canUpdateBilling, false]);
+            renderWithProviders(<YourPlanSection app={APPS.PROTONMAIL} />, {
+                preloadedState: buildPreloadedState({ subscription }),
+            });
+            const dashboard = await screen.findByTestId('dashboard-panels-container');
+            expect(within(dashboard).queryByTestId('current-plan')).not.toBeInTheDocument();
+            expect(within(dashboard).queryAllByTestId('upsell-cta')).toHaveLength(0);
+        }
+    );
 
     describe('when user has no pending invite', () => {
         it('should only render subscription panel and upsell panels', async () => {
@@ -185,7 +226,10 @@ describe('YourPlanSection', () => {
 
     describe('[duo]', () => {
         it('should render subscription and upsells, including sentinel and excluding users', async () => {
-            mockUseUser.mockReturnValue([{ ...user, isFree: true }]);
+            mockUseUser.mockReturnValue([
+                { ...user, Role: USER_ROLES.FREE_ROLE, isAdmin: false, isFree: true, isPaid: false },
+                false,
+            ]);
             mockUseOrganization.mockReturnValue([{}]);
 
             const { getByTestId } = renderWithProviders(<YourPlanSection app={APPS.PROTONMAIL} />, {
@@ -203,6 +247,7 @@ describe('YourPlanSection', () => {
             // Subscription Panel
             expect(subscriptionPanel).toBeTruthy();
             within(subscriptionPanel as HTMLElement).getByText('Free');
+            within(subscriptionPanel as HTMLElement).getByTestId('explore-other-plan');
 
             // Upsell Panel
             expect(mailPlusUpsell).toBeTruthy();

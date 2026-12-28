@@ -5,6 +5,7 @@ import { createAsyncModelThunk, handleAsyncModel, previousSelector } from '@prot
 import { getInitialModelState } from '@proton/redux-utilities/initialModelState';
 import type { ModelState } from '@proton/redux-utilities/initialModelState/interface';
 import { getUserPermissions } from '@proton/shared/lib/api/userPermissions';
+import { USER_ROLES } from '@proton/shared/lib/constants';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import {
     type OrgPermissions,
@@ -22,7 +23,7 @@ const name = 'userPermissions';
 
 export interface ExtendedUserPermission extends UserPermission {
     permissions: OrgPermissions | null;
-    role: number;
+    role: USER_ROLES;
     /** Can read the organization's domains: has a domain read permission, is the owner, or is a self-admin whose permissions endpoint failed. */
     canReadDomains: boolean;
     /** Can read the organization's members: has the user read permission, is the owner, or is a self-admin whose permissions endpoint failed. */
@@ -97,7 +98,7 @@ const modelThunk = createAsyncModelThunk<Model, UserPermissionsState, ProtonThun
 
 const defaultUserPermissions: Model = {
     permissions: null,
-    role: 0,
+    role: USER_ROLES.FREE_ROLE,
     Roles: [],
     Permissions: [],
     ShowAdminRolesUI: false,

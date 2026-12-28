@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
@@ -106,6 +107,7 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
     const { cancelSubscription, cancelSubscriptionModals } = useCancelSubscriptionFlow({ app: APP_NAME });
     const [organization] = useOrganization();
     const [user] = useUser();
+    const [canUpdateBilling] = useCanUpdateBilling();
     const getPaymentMethods = useGetPaymentMethods();
     const [hasPaymentMethod, setHasPaymentMethod] = useState<boolean>();
     const [showModal, setShowModal] = useState(open);
@@ -129,12 +131,11 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
             .catch(() => onClose());
     }, [loading, getPaymentMethods, onClose]);
 
-    const trialInfo = getTrialInfo(planTitle, !!hasPaymentMethod);
-
     if (loading || loadingPaymentMethods) {
         return null;
     }
 
+    const trialInfo = canUpdateBilling ? getTrialInfo(planTitle, hasPaymentMethod) : [];
     const timeRemaining = <TimeRemaining expiry={trialEndsOn} key="time-remaining" />;
 
     // translator: full sentence is: "Your free trial ends in 14 days" or "Your free trial ends in 14 hours" or "Your free trial ends in 14 minutes"
@@ -156,12 +157,17 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
                     {hasPaymentMethod && (
                         <p>{c('Onboarding Trial').jt`Your full ${planTitle} subscription starts on ${boldEndDate}.`}</p>
                     )}
-                    <div className="flex flex-column gap-y-4 mt-12">
-                        {trialInfo.map(({ id, description, img }) => (
-                            <TrialFeature key={id} description={description} imgSrc={img} />
-                        ))}
-                    </div>
-                    {!hasPaymentMethod && (
+                    {!canUpdateBilling && !hasPaymentMethod && (
+                        <p>{c('Onboarding Trial').jt`Your ${planTitle} trial ends on ${boldEndDate}.`}</p>
+                    )}
+                    {trialInfo.length > 0 && (
+                        <div className="flex flex-column gap-y-4 mt-12">
+                            {trialInfo.map(({ id, description, img }) => (
+                                <TrialFeature key={id} description={description} imgSrc={img} />
+                            ))}
+                        </div>
+                    )}
+                    {canUpdateBilling && !hasPaymentMethod && (
                         <ButtonLike
                             as={SettingsLink}
                             color="norm"
@@ -176,21 +182,23 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
                     )}
                 </ModalTwoContent>
                 <ModalTwoFooter className={clsx(!hasPaymentMethod && 'border-top border-norm pt-4')}>
-                    <Button
-                        shape={hasPaymentMethod ? undefined : 'ghost'}
-                        onClick={async () => {
-                            setShowModal(false);
-                            try {
-                                await cancelSubscription({ subscription });
-                            } finally {
-                                // Once `cancelSubscription` shows a modal instead of a notification,
-                                // we can call onClose instead of onExit to display a closing animation
-                                onExit();
-                            }
-                        }}
-                    >
-                        {hasPaymentMethod ? c('Action').t`Cancel subscription` : c('Action').t`Cancel trial`}
-                    </Button>
+                    {canUpdateBilling && (
+                        <Button
+                            shape={hasPaymentMethod ? undefined : 'ghost'}
+                            onClick={async () => {
+                                setShowModal(false);
+                                try {
+                                    await cancelSubscription({ subscription });
+                                } finally {
+                                    // Once `cancelSubscription` shows a modal instead of a notification,
+                                    // we can call onClose instead of onExit to display a closing animation
+                                    onExit();
+                                }
+                            }}
+                        >
+                            {hasPaymentMethod ? c('Action').t`Cancel subscription` : c('Action').t`Cancel trial`}
+                        </Button>
+                    )}
                     <Button color={hasPaymentMethod ? 'norm' : undefined} onClick={onClose}>{c('Action')
                         .t`Got it`}</Button>
                 </ModalTwoFooter>

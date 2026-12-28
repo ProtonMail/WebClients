@@ -153,6 +153,7 @@ const TrialCopy = ({ subscription, onLearnMore }: { subscription: Subscription; 
 interface Props {
     app: APP_NAMES;
     user: UserModel;
+    canUpdateBilling: boolean;
     subscription: MaybeFreeSubscription;
     entitlements: EntitlementChecksForOrgAndUser;
     organization?: Organization;
@@ -166,6 +167,7 @@ const SubscriptionPanel = ({
     subscription,
     organization,
     entitlements,
+    canUpdateBilling,
     user,
     addresses,
     upsells,
@@ -194,10 +196,6 @@ const SubscriptionPanel = ({
         MaxLumo = 0,
         MaxMeet = 0,
     } = organization || {};
-
-    if (!user.canPay) {
-        return null;
-    }
 
     // Referral and family trials are rendered by dedicated TrialInfo panels
     if (trialInfo.isReferralTrial || trialInfo.isFamilyTrial) {
@@ -355,6 +353,7 @@ const SubscriptionPanel = ({
         );
     };
 
+    const getMoreButton = canUpdateBilling ? <GetMoreButton /> : null;
     const b2bUsersItem: Item | false = !!userText &&
         (MaxMembers > 1 || entitlements.isB2B || upsellsShowB2BUsersRow(upsells)) && {
             id: 'users',
@@ -367,7 +366,7 @@ const SubscriptionPanel = ({
             return false;
         }
         const showGetMoreButton = MaxLumo < MaxMembers;
-        const actionElement = showGetMoreButton ? <GetMoreButton /> : null;
+        const actionElement = showGetMoreButton ? getMoreButton : null;
 
         return {
             id: 'lumo',
@@ -383,7 +382,7 @@ const SubscriptionPanel = ({
             return false;
         }
         const showGetMoreButton = MaxMeet < MaxMembers;
-        const actionElement = showGetMoreButton ? <GetMoreButton /> : null;
+        const actionElement = showGetMoreButton ? getMoreButton : null;
 
         return {
             id: 'meet',
@@ -400,7 +399,7 @@ const SubscriptionPanel = ({
         }
 
         const showGetMoreButton = !scribeToLumo && MaxAI < MaxMembers && entitlements.isB2B;
-        const actionElement = showGetMoreButton ? <GetMoreButton /> : null;
+        const actionElement = showGetMoreButton ? getMoreButton : null;
 
         return {
             id: 'scribe',
@@ -477,7 +476,7 @@ const SubscriptionPanel = ({
         const items = [
             b2bUsersItem && {
                 ...b2bUsersItem,
-                actionElement: <GetMoreButton />,
+                actionElement: getMoreButton,
             },
             lumoItem,
             ...getLumoPlusFeatures(),
@@ -523,18 +522,16 @@ const SubscriptionPanel = ({
     };
 
     const getVpnB2B = () => {
-        const getMoreButtonVpnUpsell = <GetMoreButton />;
-
         const items: Item[] = [
             !!b2bUsersItem && {
                 ...b2bUsersItem,
-                actionElement: getMoreButtonVpnUpsell,
+                actionElement: getMoreButton,
             },
             entitlements.isVpnB2B && {
                 id: 'servers',
                 icon: IcServers,
                 text: serverText,
-                actionElement: getMoreButtonVpnUpsell,
+                actionElement: getMoreButton,
                 dataTestId: 'servers',
             },
         ].filter(isTruthy);
@@ -547,18 +544,16 @@ const SubscriptionPanel = ({
     };
 
     const getVpnPassProfessional = () => {
-        const getMoreButtonVpnUpsell = <GetMoreButton />;
-
         const items: Item[] = [
             !!b2bUsersItem && {
                 ...b2bUsersItem,
-                actionElement: getMoreButtonVpnUpsell,
+                actionElement: getMoreButton,
             },
             {
                 id: 'servers',
                 icon: IcServers,
                 text: serverText,
-                actionElement: getMoreButtonVpnUpsell,
+                actionElement: getMoreButton,
                 dataTestId: 'servers',
             },
             getNetShield(true),
@@ -706,8 +701,12 @@ const SubscriptionPanel = ({
                     return getDefault();
                 })()}
                 <SubscriptionPanelManageUserButton />
-                <ActionButtons user={user} subscription={subscription} />
-                {trialInfo.isTrial && <PassSwitchToBasicPrompt subscription={subscription} />}
+                {canUpdateBilling && (
+                    <>
+                        <ActionButtons user={user} subscription={subscription} />
+                        {trialInfo.isTrial && <PassSwitchToBasicPrompt subscription={subscription} />}
+                    </>
+                )}
             </Panel>
         </>
     );
