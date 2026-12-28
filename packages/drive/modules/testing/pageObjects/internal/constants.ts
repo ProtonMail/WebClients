@@ -65,11 +65,6 @@ export const getVersionHistoryTime = (period: VersionsRetentionPeriod) => {
     return `Previous versions are kept for ${period}`;
 };
 
-export enum EmptyModalsText {
-    shareModalHeader = 'You have no files to share',
-    shareModalInfo = 'Go to "My files" and upload some files first.',
-}
-
 export enum ShareModalText {
     header = 'Share',
     publicLinkSettingsHeader = 'Public link settings',
