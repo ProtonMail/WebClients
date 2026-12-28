@@ -1,12 +1,8 @@
 .referral-program-invite-input {
 	flex-basis: 7em;
 
-	.field {
-		block-size: auto;
+	.input-element {
+		min-block-size: 0;
 		padding: 0;
-		border: none;
-		border-radius: 0;
-		background: inherit;
-		box-shadow: none;
 	}
 }

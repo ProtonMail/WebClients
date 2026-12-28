@@ -162,9 +162,9 @@ im.$media-expressions: $media-expressions;
 			padding-inline-end: rem(30);
 		}
 
-		.field {
-			border: none;
+		.input-element {
 			padding: 0;
+			min-block-size: 0;
 			min-inline-size: rem(100);
 			background: inherit;
 			block-size: auto;

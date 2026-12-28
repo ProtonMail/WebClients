@@ -5,10 +5,10 @@ import debounce from 'lodash/debounce';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import FileButton from '@proton/components/components/button/FileButton';
 import Form from '@proton/components/components/form/Form';
-import Input from '@proton/components/components/input/Input';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -92,13 +92,14 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
                     <div className="flex flex-nowrap flex-column md:flex-row">
                         <Label htmlFor={`editor-image-address-${uid}`}>{c('Info').t`Add image URL`}</Label>
                         <div className="md:flex-1">
-                            <Input
+                            <InputField
                                 id={`editor-image-address-${uid}`}
                                 type="text"
                                 autoComplete="off"
                                 placeholder={c('Info').t`Image URL`}
                                 error={imageState === ImageState.Error ? c('Info').t`Not a valid URL` : undefined}
                                 onChange={handleChange}
+                                assistContainerClassName={imageState === ImageState.Error ? undefined : 'hidden'}
                                 data-testid="insert-image:url"
                                 autoFocus
                             />

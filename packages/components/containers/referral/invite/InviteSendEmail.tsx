@@ -176,7 +176,7 @@ const InviteSendEmail = ({ className, b2c2b }: { className?: string; b2c2b?: boo
                             <div className="flex-1 flex referral-program-invite-input">
                                 <AddressesAutocomplete
                                     id="recipientsAutocomplete"
-                                    className="bg-weak border-none p-1"
+                                    unstyled
                                     ref={anchorRef}
                                     anchorRef={anchorRef}
                                     loading={contactEmailIsLoading}

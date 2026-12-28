@@ -5,7 +5,6 @@ import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
-import useInput from '../input/useInput';
 import ErrorZone from '../text/ErrorZone';
 
 export interface OptionProps extends DetailedHTMLProps<OptionHTMLAttributes<HTMLOptionElement>, HTMLOptionElement> {
@@ -78,13 +77,14 @@ const Select = forwardRef<HTMLSelectElement, Props>(
             loading = false,
             isSubmitted = false,
             classNameContainer,
+            onChange,
             ...rest
         }: Props,
         ref
     ) => {
-        const { handlers, statusClasses, status } = useInput<HTMLSelectElement>(rest);
+        const [isDirty, setIsDirty] = useState(false);
         const [uid] = useState(generateUID('select'));
-        const hasError = error && (status.isDirty || isSubmitted);
+        const hasError = error && (isDirty || isSubmitted);
         const hasGroup = options.some(({ group }) => group);
 
         return (
@@ -92,13 +92,16 @@ const Select = forwardRef<HTMLSelectElement, Props>(
                 <span className={clsx(['w-full flex flex-column', classNameContainer])}>
                     <span className="flex relative w-full">
                         <select
-                            className={clsx(['field w-full', className, statusClasses])}
+                            className={clsx('field w-full', className)}
                             size={size}
                             multiple={multiple}
                             disabled={loading || rest.disabled}
                             ref={ref}
                             {...rest}
-                            {...handlers}
+                            onChange={(event) => {
+                                setIsDirty(true);
+                                onChange?.(event);
+                            }}
                         >
                             {hasGroup ? buildGroupedOptions(options) : buildOptions(options)}
                         </select>

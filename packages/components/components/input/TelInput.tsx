@@ -1,6 +1,6 @@
-import Input, { type Props } from './Input';
+import { Input, type InputProps } from '@proton/atoms/Input/Input';
 
-const TelInput = (props: Props) => {
+const TelInput = (props: InputProps) => {
     return <Input type="tel" {...props} />;
 };
 
