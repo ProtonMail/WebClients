@@ -3,9 +3,9 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Label } from '@proton/atoms/Label/Label';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
-import Label from '@proton/components/components/label/Label';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
