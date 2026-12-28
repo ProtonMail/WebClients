@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } a ${ remainingCount } ďalšie zistené potenciálne úniky. Ak chcete zobraziť podrobnosti a prijať opatrenia zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
+        "${ name } a ${ remainingCount } ďalšie zistené potenciálne úniky. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } a 1 ďalší zistený potenciálny únik. Ak chcete zobraziť podrobnosti a prijať opatrenia zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
+        "${ name } a 1 ďalší zistený potenciálny únik. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "Bol zistený potenciálny únik ${ name }. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Bol zistený potenciálny únik z položky ${ name }. Zapnite ${ DARK_WEB_MONITORING_NAME } pre zobrazenie podrobností a prijatie opatrení. ${ link }"
+        "Bol zistený potenciálny únik z položky ${ name }. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Bol zistený potenciálny únik z položky ${ name }. Ak chcete zobraziť podrobnosti, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Vaše informácie sa našli v najmenej jednom úniku údajov. Zapnite ${ DARK_WEB_MONITORING_NAME } pre zobrazenie podrobností a prijatie opatrení. ${ link }"
+        "Vaše informácie sa našli v najmenej jednom úniku údajov. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ]
     },
     "Action": {
@@ -46,7 +46,7 @@
       "Add ${ count } file": [
         "Pridať ${ count } súbor",
         "Pridať ${ count } súbory",
-        "Pridať ${ count } súborov",
+        "Pridať ${ count } súboru",
         "Pridať ${ count } súborov"
       ],
       "Add a payment method": [
@@ -62,13 +62,13 @@
         "Pridať spôsob platby"
       ],
       "Add people or groups to share": [
-        "Pre zdieľanie pridajte ľudí alebo skupiny"
+        "Pridajte ľudí alebo skupiny na zdieľanie"
       ],
       "Ask me next time": [
         "Opýtať sa nabudúce"
       ],
       "Attach screenshot(s)": [
-        "Priložiť snímok(ky) obrazovky"
+        "Priložiť snímku/snímky obrazovky"
       ],
       "Attention required": [
         "Vyžaduje sa pozornosť"
@@ -98,7 +98,7 @@
         "Zmeniť poradie triedenia"
       ],
       "Chat with us": [
-        "Komunikácia s nami"
+        "Chatovať s nami"
       ],
       "Clear": [
         "Vyčistiť"
@@ -107,13 +107,13 @@
         "Vyčistiť všetko"
       ],
       "Close": [
-        "Zatvoriť"
+        "Zavrieť"
       ],
       "Close navigation": [
         "Zavrieť menu"
       ],
       "Close this banner": [
-        "Zatvoriť tento banner"
+        "Zavrieť tento banner"
       ],
       "Collaborate on documents": [
         "Spolupráca na dokumentoch"
@@ -131,7 +131,7 @@
         "Potvrdiť"
       ],
       "Connect apps and devices": [
-        "Pripojenie aplikácií a zariadení"
+        "Pripojiť aplikácie a zariadenia"
       ],
       "Connect to video conferencing": [
         "Pripojiť sa k videokonferencii"
@@ -149,7 +149,7 @@
         "Kopírovať adresu"
       ],
       "Copy as markdown": [
-        "Kopírovať ako markdown"
+        "Kopírovať ako Markdown"
       ],
       "Copy invite link": [
         "Skopírovať pozývací odkaz"
@@ -191,7 +191,7 @@
         "Navždy vymazať"
       ],
       "Dismiss": [
-        "Odmietnuť"
+        "Zavrieť"
       ],
       "Dismiss notification": [
         "Zavrieť notifikáciu"
@@ -215,7 +215,7 @@
         "Stiahnuť ladiace informácie"
       ],
       "Download logs": [
-        "Záznamy sťahovania"
+        "Stiahnuť záznamy"
       ],
       "Edit email address": [
         "Upraviť emailovú adresu"
@@ -227,13 +227,13 @@
         "Upraviť prihlasovacie údaje"
       ],
       "enable desktop notifications": [
-        "povoliť notifikácie na pracovnej ploche"
+        "povoliť oznámenia na ploche"
       ],
       "Encrypted": [
-        "Šifrované"
+        "Zašifrované"
       ],
       "Explore other plans": [
-        "Preskúmajte ďalšie plány"
+        "Preskúmať ďalšie plány"
       ],
       "Export editor state for version": [
         "Exportovať stav editora pre danú verziu"
@@ -272,7 +272,7 @@
         "Získajte asistenta písania"
       ],
       "Get verification code": [
-        "Odoslať overovací kód"
+        "Získať overovací kód"
       ],
       "Go back": [
         "Späť"
@@ -290,7 +290,7 @@
         "Rozumiem"
       ],
       "Help": [
-        "Pomocník"
+        "Pomoc"
       ],
       "Help and feedback": [
         "Pomoc a spätná väzba"
@@ -365,7 +365,7 @@
         "Ďalšie možnosti pre účty"
       ],
       "Move": [
-        "Presun"
+        "Presunúť"
       ],
       "Move to folder": [
         "Presunúť do priečinka"
@@ -422,7 +422,7 @@
         "PDF (.pdf)"
       ],
       "Plain Text (.txt)": [
-        "Neformátovaný text (.txt)"
+        "Obyčajný text (.txt)"
       ],
       "Preview logs": [
         "Náhľad záznamov"
@@ -449,7 +449,7 @@
         "Znovu načítať tabuľku"
       ],
       "Remove": [
-        "Vymazať"
+        "Odstrániť"
       ],
       "Remove ${ file.name }": [
         "Odstrániť ${ file.name }"
@@ -464,7 +464,7 @@
         "Odstrániť súbor"
       ],
       "Remove my access": [
-        "Odstrániť mô prístup"
+        "Odstrániť môj prístup"
       ],
       "Rename": [
         "Premenovať"
@@ -482,10 +482,10 @@
         "Požiadať o hovor"
       ],
       "Request a feature": [
-        "Požiadavka na funkciu"
+        "Požiadať o funkciu"
       ],
       "Request new code": [
-        "Vyžiadajte si nový kód"
+        "Vyžiadať si nový kód"
       ],
       "Resend code": [
         "Znovu odoslať kód"
@@ -548,7 +548,7 @@
         "Vybrať ${ planOrAppName }"
       ],
       "Set password or expiration date": [
-        "Nastaviť heslo alebo dátum exspirácie"
+        "Nastaviť heslo alebo dátum expirácie"
       ],
       "Set recovery methods": [
         "Nastaviť metódy obnovenia"
@@ -560,10 +560,10 @@
         "Nastaviť 2FA"
       ],
       "Set up a custom domain": [
-        "Nastavte vlastnú doménu"
+        "Nastaviť vlastnú doménu"
       ],
       "Set up email forwarding": [
-        "Nastavenie preposielania emailov"
+        "Nastaviť preposielanie emailov"
       ],
       "Settings": [
         "Nastavenia"
@@ -572,7 +572,7 @@
         "Zdieľať"
       ],
       "Share your calendar with your team": [
-        "Zdieľajte svoj kalendár so svojím tímom"
+        "Zdieľať svoj kalendár so svojím tímom"
       ],
       "Shared": [
         "Zdieľané"
@@ -593,7 +593,7 @@
         "Odhlásiť sa"
       ],
       "Sign out of all accounts": [
-        "Odhlásiť zo všetkých účtov"
+        "Odhlásiť sa zo všetkých účtov"
       ],
       "Sign up": [
         "Zaregistrovať sa"
@@ -617,7 +617,7 @@
         "Zastaviť nahrávanie"
       ],
       "Submit": [
-        "Potvrdiť"
+        "Odoslať"
       ],
       "Subscribe": [
         "Predplatiť"
@@ -644,7 +644,7 @@
         "Presúva sa do koša..."
       ],
       "Try again": [
-        "Skús znova"
+        "Skúsiť znova"
       ],
       "Try another method": [
         "Skúsiť inú metódu"
@@ -659,28 +659,28 @@
         "Vrátiť späť"
       ],
       "Unlock data": [
-        "Odomknutie údajov"
+        "Odomknúť údaje"
       ],
       "Update recovery file": [
-        "Aktualizujte súbor na obnovenie"
+        "Aktualizovať obnovovací súbor"
       ],
       "Update recovery phrase": [
-        "Aktualizujte frázu na obnovenie"
+        "Aktualizovať obnovovaciu frázu"
       ],
       "Upgrade": [
-        "Prejsť na platený plán"
+        "Zvýšiť úroveň"
       ],
       "Upgrade for 200GB": [
-        "Navýšte na 200GB"
+        "Zvýšiť úroveň na 200 GB"
       ],
       "Upgrade now": [
-        "Aktualizovať teraz"
+        "Zvýšiť úroveň teraz"
       ],
       "Upload": [
         "Nahrať"
       ],
       "Upload and share files": [
-        "Nahrávanie a zdieľanie súborov"
+        "Nahrať a zdieľať súbory"
       ],
       "Use ${ label } theme": [
         "Použiť motív ${ label }"
@@ -712,7 +712,7 @@
       "View ${ pendingCount } invitation": [
         "Zobraziť ${ pendingCount } pozvánku",
         "Zobraziť ${ pendingCount } pozvánky",
-        "Zobraziť všetkých ${ pendingCount } pozvánok",
+        "Zobraziť ${ pendingCount } pozvánky",
         "Zobraziť všetkých ${ pendingCount } pozvánok"
       ],
       "View all reports": [
@@ -732,6 +732,12 @@
       ],
       "Yes, it was me": [
         "Áno, som to ja"
+      ],
+      "Move here": [
+        "Presunúť sem"
+      ],
+      "Save here": [
+        "Uložiť sem"
       ]
     },
     "Addon": {
@@ -766,7 +772,7 @@
         "${ LUMO_APP_NAME } AI licencia"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } licencií"
+        "${ LUMO_APP_NAME } licencie"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME }, asistent písania (pre ${ quantity } používateľa)",
@@ -775,7 +781,7 @@
         "${ LUMO_SHORT_APP_NAME }, asistent písania (pre ${ quantity } používateľov)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licencií asistentov písania"
+        "${ LUMO_SHORT_APP_NAME } licencie asistenta písania"
       ],
       "${ price } per dedicated server": [
         "${ price } za dedikovaný server"
@@ -796,16 +802,16 @@
         "${ quantity } vlastných domén"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats }${ LUMO_APP_NAME } AI licencia",
-        "${ seats }${ LUMO_APP_NAME } AI licencie",
-        "${ seats }${ LUMO_APP_NAME } AI licencií",
-        "${ seats }${ LUMO_APP_NAME } AI licencií"
+        "${ seats } ${ LUMO_APP_NAME } AI licencia",
+        "${ seats } ${ LUMO_APP_NAME } AI licencie",
+        "${ seats } ${ LUMO_APP_NAME } AI licencií",
+        "${ seats } ${ LUMO_APP_NAME } AI licencií"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats }${ LUMO_APP_NAME } licencia",
-        "${ seats }${ LUMO_APP_NAME } licencie",
-        "${ seats }${ LUMO_APP_NAME } licencií",
-        "${ seats }${ LUMO_APP_NAME } licencií"
+        "${ seats } ${ LUMO_APP_NAME } licencia",
+        "${ seats } ${ LUMO_APP_NAME } licencie",
+        "${ seats } ${ LUMO_APP_NAME } licencie",
+        "${ seats } ${ LUMO_APP_NAME } licencií"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
         "${ seats } ${ LUMO_SHORT_APP_NAME } – licencia asistenta písania",
@@ -815,9 +821,9 @@
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } licencia ${ MEET_APP_NAME }",
-        "${ seats }${ MEET_APP_NAME } licencie",
-        "${ seats }${ MEET_APP_NAME } licencií",
-        "${ seats }${ MEET_APP_NAME } licencií"
+        "${ seats } licencie ${ MEET_APP_NAME }",
+        "${ seats } licencie ${ MEET_APP_NAME }",
+        "${ seats } licencií ${ MEET_APP_NAME }"
       ],
       "${ seats } writing assistant seat": [
         "${ seats } licencia asistenta písania",
@@ -858,28 +864,28 @@
     },
     "Admin role name": {
       "Copy of ${ translatedName }": [
-        "Kópia – ${ translatedName }"
+        "Kópia ${ translatedName }"
       ]
     },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
-        "Aplikácia ${ BRAND_NAME }"
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Pozdvihnite efektivitu práce s emailami na novú úroveň. Nechajte ${ BRAND_NAME } Scribe, aby vám pomohol písať, odpovedať a opravovať emaily."
+        "Pozdvihnite efektivitu práce s emailmi na novú úroveň. Nechajte ${ BRAND_NAME } Scribe, aby vám pomohol písať emaily, odpovedať na ne a opravovať ich."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Pozdvihnite efektivitu práce s emailami na novú úroveň. Nechajte ${ LUMO_SHORT_APP_NAME }, aby vám pomohol písať, odpovedať a opravovať emaily."
+        "Pozdvihnite efektivitu práce s emailmi na novú úroveň. Nechajte ${ LUMO_SHORT_APP_NAME }, aby vám pomohol písať, odpovedať a opravovať emaily."
       ]
     },
     "Autocomplete": {
       "${ hiddenResultsCount } more result not shown": [
         "${ hiddenResultsCount } ďalší výsledok nebol zobrazený",
-        "${ hiddenResultsCount } ďalšie výsledky nezobrazené",
-        "${ hiddenResultsCount } ďalších výsledkov nezobrazených",
-        "${ hiddenResultsCount } ďalších výsledkov nezobrazených"
+        "${ hiddenResultsCount } ďalšie výsledky neboli zobrazené",
+        "${ hiddenResultsCount } ďalších výsledkov nebolo zobrazených",
+        "${ hiddenResultsCount } ďalších výsledkov nebolo zobrazených"
       ]
     },
     "b2b_trials_2025_Info": {
@@ -890,16 +896,16 @@
         "Po skončení skúšobného obdobia dňa ${ formattedDate1 } sa stane plateným predplatným, ktoré sa automaticky obnovuje mesačne. Nebudú vám účtované poplatky, ak ho zrušíte pred ${ formattedDate2 }."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
-        "Môžete mať až ${ TRIAL_MAX_DEDICATED_IPS } vyhradených serverov počas skúšobného obdobia."
+        "Môžete mať až ${ TRIAL_MAX_DEDICATED_IPS } vyhradený server počas skúšobného obdobia."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Môžete mať až ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } miest počas skúšobného obdobia."
+        "Počas skúšobného obdobia môžete mať až ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } licencií."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
         "Môžete mať až ${ TRIAL_MAX_SCRIBE_SEATS } licencií na asistenta písania ${ LUMO_SHORT_APP_NAME } počas skúšobného obdobia."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
-        "Môžete mať až ${ TRIAL_MAX_SCRIBE_SEATS } Scribe miest počas skúšobného obdobia."
+        "Môžete mať až ${ TRIAL_MAX_SCRIBE_SEATS } licencií Scribe počas skúšobného obdobia."
       ],
       "You can have up to ${ TRIAL_MAX_USERS } users during the trial period.": [
         "Môžete mať až ${ TRIAL_MAX_USERS } používateľov počas skúšobného obdobia."
@@ -918,7 +924,7 @@
     },
     "b2b_trials_Title": {
       "Your free trial ends in ${ timeRemaining }": [
-        "Vaša bezplatná skúšobná verzia skončí o ${ timeRemaining }"
+        "Bezplatná skúšobná verzia skončí o ${ timeRemaining }"
       ]
     },
     "bf2023: Deal details": {
@@ -928,7 +934,7 @@
     },
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30-dňová záruka vrátenia peňazí: ak chcete zrušiť objednávku do 30 dní od nákupu, kontaktujte našu zákaznícku podporu ${ customerSupportLink } a požiadajte o vrátenie peňazí."
+        "30-dňová záruka vrátenia peňazí: ak zrušíte do 30 dní od nákupu, kontaktujte ${ customerSupportLink } a požiadajte o vrátenie peňazí."
       ]
     },
     "BF2024: Deal details": {
@@ -936,7 +942,7 @@
         "Desktopová aplikácia ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
-        "${ storageSize } úložisko"
+        "${ storageSize } úložiska"
       ],
       "Unlimited folders, labels and filters": [
         "Neobmedzený počet priečinkov, štítkov a filtrov"
@@ -962,7 +968,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "${ LUMO_SHORT_APP_NAME } problém"
+        "Problém s aplikáciou ${ LUMO_SHORT_APP_NAME }"
       ],
       "Admin Console problem": [
         "Problém s konzolou správcu"
@@ -971,7 +977,7 @@
         "Problém aplikácie"
       ],
       "Authenticator problem": [
-        "Problém s overovačom"
+        "Problém s aplikáciou Authenticator"
       ],
       "Bridge problem": [
         "Problém s aplikáciou Bridge"
@@ -998,19 +1004,19 @@
         "Žiadosť o novú funkciu"
       ],
       "Import / export problem": [
-        "Problém Import/Export"
+        "Problém s importom/exportom"
       ],
       "Installation problem": [
         "Problém s inštaláciou"
       ],
       "Mail problem": [
-        "Problém s aplikáciou Email"
+        "Problém s aplikáciou Mail"
       ],
       "Manual setup problem": [
         "Problém s ručným nastavením"
       ],
       "Meet problem": [
-        "Problém s aplikáciou Meet"
+        "Problém s Meet"
       ],
       "Other": [
         "Iné"
@@ -1040,7 +1046,7 @@
         "Problém s rýchlosťou"
       ],
       "Streaming problem": [
-        "Problém so streamingom"
+        "Problém so streamovaním"
       ],
       "Update problem": [
         "Problém s aktualizáciou"
@@ -1049,12 +1055,12 @@
         "Problém s VPN"
       ],
       "Website access problem": [
-        "Problém s prístupom k stránke"
+        "Problém s prístupom k webovej stránke"
       ]
     },
     "Button": {
       "Continue using ${ MAIL_APP_NAME }.": [
-        "Pokračovať s ${ MAIL_APP_NAME }."
+        "Pokračovať v aplikácii ${ MAIL_APP_NAME }."
       ],
       "Continue using ${ planTitle }": [
         "Pokračovať s ${ planTitle }"
@@ -1092,19 +1098,19 @@
         "Cloudové úložisko a zdieľanie veľkých súborov"
       ],
       "Encrypted cloud storage for photos and documents": [
-        "Šifrované cloudové úložisko pre fotografie a dokumenty"
+        "Zašifrované cloudové úložisko pre fotografie a dokumenty"
       ],
       "Encrypted password manager": [
-        "Šifrovaný správca hesiel"
+        "Zašifrovaný správca hesiel"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Náš základný bezplatný plán s end-to-end šifrovaným emailom a úložiskom. Neobsahuje žiadne prémiové funkcie."
+        "Náš základný plán Free s end-to-end šifrovaným emailom a úložiskom. Neobsahuje žiadne prémiové funkcie."
       ],
       "Save ${ upsellSavings }": [
         "Ušetrite ${ upsellSavings }"
       ],
       "Save money with ${ upsellPlanName }": [
-        "Ušetrite peniaze s ${ upsellPlanName }"
+        "Ušetrite peniaze s plánom ${ upsellPlanName }"
       ],
       "Secure personal and shared calendar": [
         "Bezpečný osobný a zdieľaný kalendár"
@@ -1158,10 +1164,10 @@
         "Obmedzené obľúbené položky"
       ],
       "Strict no-logs policy": [
-        "Prísna zásada neuchovávania záznamov"
+        "Prísne zásady neukladania záznamov"
       ],
       "Unlimited favorites for quick access": [
-        "Neobmedzené obľúbené položky pre rýchly prístup"
+        "Neobmedzené obľúbené položky na rýchly prístup"
       ],
       "Upload and query multiple large files": [
         "Nahrávanie a vyhľadávanie viacerých veľkých súborov"
@@ -1174,6 +1180,9 @@
       ],
       "Zero-access encryption": [
         "Šifrovanie s nulovým prístupom"
+      ],
+      "More daily chats": [
+        "Viac chatov denne"
       ]
     },
     "collider_2025: Info": {
@@ -1335,7 +1344,7 @@
         "Bolívia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Bonaire, Svätý Eustach a Saba"
+        "Bonaire, Sint Eustatius a Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosna a Hercegovina"
@@ -1350,7 +1359,7 @@
         "Brazília"
       ],
       "British Indian Ocean Territory": [
-        "Britské indické oceánske územie"
+        "Britské indickooceánske územie"
       ],
       "British Virgin Islands": [
         "Britské Panenské ostrovy"
@@ -1554,7 +1563,7 @@
         "Guinea"
       ],
       "Guinea-Bissau": [
-        "Guinea Bissau"
+        "Guinea-Bissau"
       ],
       "Guyana": [
         "Guyana"
@@ -1647,7 +1656,7 @@
         "Kirgizsko"
       ],
       "Lao People's Democratic Republic": [
-        "Laoská ľudovo-demokratická republika"
+        "Laoská ľudovodemokratická republika"
       ],
       "Laos": [
         "Laos"
@@ -1668,7 +1677,7 @@
         "Líbya"
       ],
       "Libyan Arab Jamahiriya": [
-        "Líbyjská arabská džamahírija"
+        "Líbyjská arabská džamáhírija"
       ],
       "Liechtenstein": [
         "Lichtenštajnsko"
@@ -1833,7 +1842,7 @@
         "Katar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumunsko"
@@ -2007,7 +2016,7 @@
         "Ukrajina"
       ],
       "United Arab Emirates": [
-        "Spojené Arabské Emiráty"
+        "Spojené arabské emiráty"
       ],
       "United Kingdom": [
         "Veľká Británia"
@@ -2055,37 +2064,37 @@
         "Zimbabwe"
       ],
       "Åland Islands": [
-        "Alandské ostrovy"
+        "Ålandské ostrovy"
       ]
     },
     "customer_support.feature.all": {
       "For all ${ BRAND_NAME } services": [
-        "Za všetky ${ BRAND_NAME } služby"
+        "Pre všetky ${ BRAND_NAME } služby"
       ]
     },
     "customer_support.feature.drive": {
       "For ${ DRIVE_APP_NAME }": [
-        "Za ${ DRIVE_APP_NAME }"
+        "Pre ${ DRIVE_APP_NAME }"
       ]
     },
     "customer_support.feature.mail": {
       "For ${ MAIL_APP_NAME }": [
-        "Za ${ MAIL_APP_NAME }"
+        "Pre ${ MAIL_APP_NAME }"
       ]
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "Na ${ MEET_APP_NAME }"
+        "Pre ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
       "For ${ PASS_APP_NAME }": [
-        "Za ${ PASS_APP_NAME }"
+        "Pre ${ PASS_APP_NAME }"
       ]
     },
     "customer_support.feature.vpn": {
       "For ${ VPN_APP_NAME }": [
-        "Za ${ VPN_APP_NAME }"
+        "Pre ${ VPN_APP_NAME }"
       ]
     },
     "Delinquent modal title": {
@@ -2098,7 +2107,7 @@
         "${ DOCS_SHORT_APP_NAME } v ${ DRIVE_APP_NAME } vám umožňuje spolupracovať s ostatnými v zabezpečenom, šifrovanom prostredí."
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated 24/7 monitoring of suspicious activity — including escalation to security specialists.": [
-        "${ PROTON_SENTINEL_NAME } chráni váš účet pomocou nepretržitého monitorovania podozrivých aktivít - vrátane eskalácie na bezpečnostných špecialistov."
+        "${ PROTON_SENTINEL_NAME } chráni váš účet pomocou vyhradeného nepretržitého monitorovania podozrivých aktivít – vrátane eskalácie na bezpečnostných špecialistov."
       ],
       "2FA adds an extra security layer, preventing unauthorized access.": [
         "2FA pridáva ďalšiu úroveň zabezpečenia a zabraňuje neoprávnenému prístupu."
@@ -2167,19 +2176,19 @@
         "Zjednodušte si synchronizáciu a plánovanie pomocou zdieľaných kalendárov."
       ],
       "To ensure highest possible security of your account, set a recovery phrase.": [
-        "Ak chcete zabezpečiť čo najvyššiu bezpečnosť svojho účtu, nastavte frázu na obnovenie."
+        "Ak chcete zabezpečiť čo najvyššiu bezpečnosť svojho účtu, nastavte obnovovaciu frázu."
       ],
       "To start, give your organization a name.": [
         "Začnite tým, že zadáte názov svojej organizácie."
       ],
       "Upgrade to ${ planName } to keep sharing files with edit access": [
-        "Navýšte na ${ planName }, aby ste mohli naďalej zdieľať súbory s prístupom na úpravu"
+        "Zvýšte úroveň na ${ planName }, aby ste mohli naďalej zdieľať súbory s prístupom na úpravu"
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
         "Použite tohto sprievodcu, aby vaša organizácia mohla okamžite využívať výhody špičkového ekosystému šifrovania a ochrany osobných údajov od spoločnosti ${ BRAND_NAME }."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Je nám ľúto, že odchádzate. Ak máte chvíľku, veľmi by sme ocenili, keby ste nám povedali, prečo chcete zrušiť odber. Vaša spätná väzba nám pomáha vylepšovať ${ BRAND_NAME } pre všetkých."
+        "Je nám ľúto, že odchádzate. Ak máte chvíľku, veľmi by sme ocenili, keby ste nám povedali, prečo chcete zrušiť predplatné. Vaša spätná väzba nám pomáha vylepšovať ${ BRAND_NAME } pre všetkých."
       ],
       "Your account and data recovery methods are set and 2FA is enabled.": [
         "Váš účet a metódy obnovy údajov sú nastavené a funkcia 2FA je povolená."
@@ -2188,7 +2197,7 @@
         "Váš účet a metódy obnovy údajov sú nastavené."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.sk."
       ]
     },
     "Downgrade account reason": {
@@ -2196,7 +2205,7 @@
         "Chyby alebo problém s kvalitou"
       ],
       "I do not wish to share": [
-        "Nechcem sa podeliť"
+        "Nechcem zdieľať"
       ],
       "I found a cheaper VPN": [
         "Našiel som lacnejšiu VPN"
@@ -2248,7 +2257,7 @@
         "Odstrániť zľavu"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "Vaše predplatné ${ PLAN_NAMES[PLANS.PASS] } je za špeciálnu cenu ${ price } ročne. Znížením ceny na bezplatný plán natrvalo stratíte zľavu, a to aj v prípade, že v budúcnosti opäť prejdete na vyšší plán."
+        "Vaše predplatné ${ PLAN_NAMES[PLANS.PASS] } je za špeciálnu cenu ${ price } ročne. Znížením úrovne na plán Free natrvalo stratíte zľavu, a to aj v prípade, že v budúcnosti opäť zvýšite úroveň."
       ]
     },
     "Drawer tab, Action": {
@@ -2264,7 +2273,7 @@
     },
     "drive:action": {
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Otvoriť v ${ DRIVE_SHORT_APP_NAME }"
+        "Otvoriť v aplikácii ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Save for later": [
         "Uložiť na neskôr"
@@ -2297,10 +2306,10 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4-krát viac úložného priestoru"
+        "Získajte 4-krát viac úložiska"
       ],
       "Share your plan": [
-        "Zdieľajte váš plán"
+        "Zdieľajte svoj plán"
       ]
     },
     "Duo offer: Title": {
@@ -2324,12 +2333,12 @@
         "${ DRIVE_APP_NAME } bol aktualizovaný. Obnovte stránku, prosím."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
-        "${ errorMessage }. Môžete tiež pozrieť, čo hovorí naša ${ statusPageLink }"
+        "${ errorMessage }. Môžete tiež pozrieť, čo hovorí naša ${ statusPageLink }."
       ],
       "${ failureItems.length } item failed to be moved": [
         "${ failureItems.length } položku sa nepodarilo presunúť",
         "${ failureItems.length } položky sa nepodarilo presunúť",
-        "${ failureItems.length } položiek sa nepodarilo presunúť",
+        "${ failureItems.length } položky sa nepodarilo presunúť",
         "${ failureItems.length } položiek sa nepodarilo presunúť"
       ],
       "${ name } is empty and was not uploaded": [
@@ -2339,7 +2348,7 @@
         "Súbor ${ name } sa nahral, ale nepodarilo sa ho pridať do zoznamu"
       ],
       "A message is required when reporting copyright infringement or stolen data": [
-        "Pri nahlásení porušenia autorských práv alebo odcudzenia údajov je potrebné zanechať správu"
+        "Pri nahlásení porušenia autorských práv alebo odcudzenia údajov je potrebné zanechať správu."
       ],
       "Already a member of this share": [
         "Už ste členom tohto zdieľania"
@@ -2357,28 +2366,28 @@
         "Pri pokuse o obnovenie dokumentu došlo k chybe. Skúste to znova, prosím."
       ],
       "An error occurred while attempting to trash the document. Please try again.": [
-        "Pri pokuse o vymazanie dokumentu došlo k chybe. Skúste to znova, prosím."
+        "Pri pokuse o presunutie dokumentu do koša došlo k chybe. Skúste to znova, prosím."
       ],
       "An error occurred while creating a new document. Please try again.": [
-        "Pri vytváraní dokumentu došlo k chybe. Skúste to znova, prosím."
+        "Pri vytváraní nového dokumentu došlo k chybe. Skúste to znova, prosím."
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Keďže sa tento dokument nachádzal v zdieľanom priečinku, obnoviť ho môže iba vlastník priečinka"
       ],
       "Bookmark password is not available": [
-        "Heslo záložky nie je k dispozícii"
+        "Heslo záložky nie je k dispozícii."
       ],
       "Cannot add photo to album without a valid name": [
         "Fotografiu bez platného názvu nie je možné pridať do albumu"
       ],
       "Cannot download a folder": [
-        "Priečinok nie je možné stiahnuť"
+        "Priečinok nie je možné stiahnuť."
       ],
       "Cannot find move target": [
         "Cieľ presunu nebol nájdený"
       ],
       "Cannot move item without a valid name, please rename the item first": [
-        "Položku bez platného názvu nie je možné presunúť, najskôr ju premenujte, prosím"
+        "Položku bez platného názvu nie je možné presunúť, najskôr ju premenujte, prosím."
       ],
       "Cannot share root folder": [
         "Koreňový priečinok nie je možné zdieľať"
@@ -2396,7 +2405,7 @@
         "Kopírovanie položky do miesta, ktoré nie je priečinkom, nie je povolené"
       ],
       "Could not find an available name": [
-        "Nepodarilo sa nájsť voľné meno"
+        "Nepodarilo sa nájsť voľné meno."
       ],
       "Could not grant access to the organization key": [
         "Nepodarilo sa udeliť prístup ku kľúču organizácie"
@@ -2408,7 +2417,7 @@
         "Nepodarilo sa načítať náhľad obrázku: ${ message }"
       ],
       "Could not read part of this file: ${ message }": [
-        "Nepodarilo sa prečítať časť tohto súboru: ${ message }"
+        "Nepodarilo sa prečítať časť tohto súboru: ${ message }."
       ],
       "Could not unlock the parent folder": [
         "Nepodarilo sa odomknúť nadradený priečinok"
@@ -2423,7 +2432,7 @@
         "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
       ],
       "Creating documents in non-folders is not allowed": [
-        "Vytváranie dokumentov mimo zložiek nie je povolené"
+        "Vytváranie dokumentov mimo priečinkov nie je povolené."
       ],
       "Creating files in non-folders is not allowed": [
         "Vytváranie súborov mimo priečinkov nie je povolené"
@@ -2438,13 +2447,13 @@
         "Emailová adresa nie je platná"
       ],
       "Enter 6 digits": [
-        "Zadajte 6 číslic"
+        "Zadajte 6 číslic."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Zadajte používateľské meno bez domény (@príklad.com)"
+        "Zadajte používateľské meno bez domény (@priklad.sk)"
       ],
       "Expiration date cannot be in the past": [
-        "Dátum ukončenia platnosti nemôže byť v minulosti"
+        "Dátum expirácie nemôže byť v minulosti."
       ],
       "External invitations are temporarily disabled.": [
         "Externé pozvánky sú dočasne zablokované."
@@ -2477,10 +2486,10 @@
         "Nepodarilo sa dešifrovať názov položky: ${ message }"
       ],
       "Failed to decrypt node key: ${ message }": [
-        "Nepodarilo sa dešifrovať kľúč uzla: ${ message }"
+        "Nepodarilo sa dešifrovať kľúč uzla: ${ message }."
       ],
       "Failed to decrypt revision metadata": [
-        "Nepodarilo sa dešifrovať metadáta revízie"
+        "Nepodarilo sa dešifrovať metadáta revízie."
       ],
       "Failed to expand folder": [
         "Nepodarilo sa rozbaliť priečinok"
@@ -2504,10 +2513,10 @@
         "Nepodarilo sa načítať priečinok „Moje súbory“"
       ],
       "Failed to load files": [
-        "Súbory sa nepodarilo načítať"
+        "Súbory sa nepodarilo načítať."
       ],
       "Failed to load recent documents": [
-        "Nepodarilo sa načítať nedávne dokumenty"
+        "Nepodarilo sa načítať nedávne dokumenty."
       ],
       "Failed to load the membership": [
         "Načítanie členstva zlyhalo"
@@ -2543,7 +2552,7 @@
         "Súbory sa nepodarilo nahrať"
       ],
       "Failed to verify invitation": [
-        "Overenie pozvánky zlyhalo"
+        "Overenie pozvánky zlyhalo."
       ],
       "Failed to verify membership": [
         "Overenie členstva zlyhalo"
@@ -2561,13 +2570,13 @@
         "Nesprávne záložné heslo. Skúste to znova, prosím."
       ],
       "Incorrect password. Please try again.": [
-        "Nesprávne heslo. Skúste to prosím, znovu."
+        "Nesprávne heslo. Skúste to znova, prosím."
       ],
       "Incorrect second password. Please try again.": [
         "Nesprávne druhé heslo. Skúste to znova, prosím."
       ],
       "Invalid coupon": [
-        "Neplatná poukážka"
+        "Neplatný kupón"
       ],
       "Invalid URL": [
         "Neplatná URL"
@@ -2582,22 +2591,22 @@
         "Položka nebola nájdená"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Starý verejný odkaz nie je možné aktualizovať. Vytvorte nový verejný odkaz, prosím."
+        "Verejný odkaz Legacy nie je možné aktualizovať. Vytvorte nový verejný odkaz, prosím."
       ],
       "Missing inviter email": [
-        "Chýba emailová adresa pozývajúceho"
+        "Chýba email pozývajúceho"
       ],
       "Missing signature": [
         "Chýbajúci podpis"
       ],
       "Missing signature for ${ signatureType }": [
-        "Chýba podpis pre ${ signatureType }"
+        "Chýba podpis pre ${ signatureType }."
       ],
       "Move operation aborted": [
-        "Operácia presunu bola prerušená"
+        "Operácia presunu bola prerušená."
       ],
       "Moving item to a non-folder is not allowed": [
-        "Presun položky do miesta, ktoré nie je priečinkom, nie je povolené"
+        "Presun položky do miesta, ktoré nie je priečinkom, nie je povolený"
       ],
       "Moving root item is not allowed": [
         "Presun koreňovej položky nie je povolený"
@@ -2605,7 +2614,7 @@
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "Meno môže obsahovať maximálne ${ MAX_NODE_NAME_LENGTH } znak",
         "Meno môže obsahovať maximálne ${ MAX_NODE_NAME_LENGTH } znaky",
-        "Meno môže obsahovať maximálne ${ MAX_NODE_NAME_LENGTH } znakov",
+        "Meno môže obsahovať maximálne ${ MAX_NODE_NAME_LENGTH } znaku",
         "Meno môže obsahovať maximálne ${ MAX_NODE_NAME_LENGTH } znakov"
       ],
       "Name must not be empty": [
@@ -2621,7 +2630,7 @@
         "Neplatné číslo"
       ],
       "Only admins can convert external invitations": [
-        "Externé pozvánky môžu konvertovať len správcovia"
+        "Externé pozvánky môžu konvertovať len správcovia."
       ],
       "Operation aborted": [
         "Operácia bola prerušená"
@@ -2642,13 +2651,13 @@
         "Fotografia nebola nájdená"
       ],
       "Please enter a valid postal code": [
-        "Zadajte platné PSČ, prosím"
+        "Zadajte platné PSČ, prosím."
       ],
       "Please enter a valid ZIP code": [
-        "Zadajte platné PSČ, prosím"
+        "Zadajte platné PSČ, prosím."
       ],
       "Please enter postal code": [
-        "Zadajte PSČ, prosím"
+        "Zadajte PSČ, prosím."
       ],
       "Please enter ZIP code": [
         "Zadajte PSČ, prosím"
@@ -2660,19 +2669,19 @@
         "Vyberte kraj, prosím"
       ],
       "Removed duplicate invitee: ${ joinedInvitee }": [
-        "Duplicitný pozývateľ odstránený: ${ joinedInvitee }",
-        "Duplicitní pozývatelia odstránení: ${ joinedInvitee }",
-        "Duplicitní pozývatelia odstránení: ${ joinedInvitee }",
-        "Odstránené duplicitné pozvánky: ${ joinedInvitee }"
+        "Odstránený duplicitný pozvaný: ${ joinedInvitee }",
+        "Odstránení duplicitní pozvaní: ${ joinedInvitee }",
+        "Odstránení duplicitní pozvaní: ${ joinedInvitee }",
+        "Odstránení duplicitní pozvaní: ${ joinedInvitee }"
       ],
       "Renaming root item is not allowed": [
-        "Pomenovanie koreňovej položky nie je povolené"
+        "Premenovanie koreňovej položky nie je povolené"
       ],
       "Request aborted": [
-        "Dopyt prerušený"
+        "Požiadavka bola prerušená."
       ],
       "Request timed out": [
-        "Požiadavka časovo omeškaná"
+        "Požiadavke vypršal časový limit"
       ],
       "Reverse charge scheme is not supported for this plan": [
         "Systém prenesenia daňovej povinnosti nie je pre tento plán podporovaný."
@@ -2684,7 +2693,7 @@
         "Overenie podpisu zlyhalo"
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Overenie podpisu zlyhalo: ${ errorMessage }"
+        "Overenie podpisu zlyhalo: ${ errorMessage }."
       ],
       "Signature verification for ${ signatureType } failed": [
         "Overenie podpisu ${ signatureType } zlyhalo"
@@ -2696,7 +2705,7 @@
         "Niektoré dokumenty sa nepodarilo načítať"
       ],
       "Some file data failed to upload. Please try again.": [
-        "Niektoré súbory sa nepodarilo nahrať. Skúste to znova, prosím."
+        "Niektoré dáta súboru sa nepodarilo nahrať. Skúste to znova, prosím."
       ],
       "Some file parts failed to upload. Please try again.": [
         "Niektoré časti súboru sa nepodarilo nahrať. Skúste to znova, prosím."
@@ -2714,13 +2723,13 @@
         "Niektoré z vašich posledných zmien sa nepodarilo uložiť, preto je úprava deaktivovaná. Skopírujte si všetko, čo potrebujete, a potom stránku znovu načítajte."
       ],
       "Some trashed documents could not be loaded": [
-        "Niektoré dokumenty v koši sa nepodarilo načítať"
+        "Niektoré dokumenty v koši sa nepodarilo načítať."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
       ],
       "Something went wrong, please try again later": [
-        "Niečo sa pokazilo, skúste to znova neskôr, prosím"
+        "Niečo sa pokazilo, skúste to znova neskôr, prosím."
       ],
       "Something went wrong. Please try again.": [
         "Niečo sa pokazilo. Skúste to znova, prosím."
@@ -2765,7 +2774,7 @@
         "Posledná aktualizácia, ktorú ste vykonali v dokumente, je buď príliš veľká, alebo by prekročila celkový limit veľkosti dokumentu. Úpravy boli dočasne zakázané. Vaša zmena sa neuloží. Exportujte kópiu dokumentu a znova načítajte stránku, prosím."
       ],
       "The link to your item failed to be deleted": [
-        "Odkaz na vašu položku sa nepodarilo zmazať"
+        "Odkaz na vašu položku sa nepodarilo vymazať"
       ],
       "The suggestion wasn't accepted.": [
         "Návrh sa nepodarilo prijať."
@@ -2819,7 +2828,7 @@
         "Túto verziu súboru nebolo možné nahrať"
       ],
       "This item has no image preview": [
-        "Tento produkt nemá obrazovú ukážku"
+        "Táto položka nemá náhľad obrázka"
       ],
       "This item is no longer shared": [
         "Táto položka už nie je zdieľaná"
@@ -2828,7 +2837,7 @@
         "Táto položka nie je zdieľaná"
       ],
       "This version could not be loaded. Close the history and try again.": [
-        "Túto verziu sa nepodarilo načítať. Zatvorte históriu a skúste to znova."
+        "Túto verziu sa nepodarilo načítať. Zavrite históriu a skúste to znova."
       ],
       "Too many server errors, please try again later": [
         "Vyskytlo sa príliš veľa chýb servera, skúste to neskôr, prosím"
@@ -2852,7 +2861,7 @@
         "Neznáma chyba"
       ],
       "Unknown location": [
-        "Neznáma poloha"
+        "Neznáma lokalita"
       ],
       "Update Too Large": [
         "Aktualizácia je príliš veľká"
@@ -2864,13 +2873,13 @@
         "Použite malé písmená, číslice a spojovníky."
       ],
       "Username must begin with a letter or digit": [
-        "Používateľské meno musí začínať písmenom alebo číslom"
+        "Používateľské meno musí začínať písmenom alebo číslom."
       ],
       "Username must end with a letter or digit": [
-        "Používateľské meno musí končiť písmenom alebo číslom"
+        "Používateľské meno musí končiť písmenom alebo číslom."
       ],
       "Validation error": [
-        "Chyba overenia"
+        "Chyba overenia platnosti"
       ],
       "Verification keys are not available": [
         "Overovacie kľúče nie sú k dispozícii"
@@ -2888,7 +2897,7 @@
         "Nepodarilo sa overiť, či ho môžete obnoviť z koša."
       ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
-        "Tento súbor sa nepodarilo importovať do aplikácie ${ SHEETS_APP_NAME }. Môžete skúsiť skopírovať a vložiť obsah do nového dokumentu ${ SHEETS_APP_NAME }."
+        "Tento súbor sa nepodarilo importovať do aplikácie ${ SHEETS_APP_NAME }. Môžete skúsiť skopírovať a vložiť obsah do novej tabuľky ${ SHEETS_APP_NAME }."
       ],
       "We couldn’t send a verification code using this method.": [
         "Touto metódou sa nám nepodarilo odoslať overovací kód."
@@ -2900,16 +2909,16 @@
         "Nesprávna fakturačná adresa"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Zlá obnovovacia fráza. Skúste to znovu, alebo použite inú metódu obnovenia."
+        "Nesprávna obnovovacia fráza. Skúste to znova alebo použite inú metódu obnovenia."
       ],
       "You can create public links for your own files only": [
         "Verejné odkazy môžete vytvárať iba na svoje vlastné súbory"
       ],
       "You can only leave items that are shared with you": [
-        "Môžete opustiť len položky, ktoré sú s vami zdieľané"
+        "Môžete opustiť len položky, ktoré sú s vami zdieľané."
       ],
       "You can only upload a new version to a file": [
-        "Do súboru môžete nahrať iba novú verziu"
+        "Do súboru môžete nahrať iba novú verziu."
       ],
       "You can update a public link for your own files only": [
         "Verejný odkaz môžete aktualizovať iba pre svoje vlastné súbory"
@@ -2946,6 +2955,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "Failed to open folder": [
+        "Priečinok sa nepodarilo otvoriť"
       ]
     },
     "Error message": {
@@ -2962,7 +2974,7 @@
         "Otvoriť v prehliadači"
       ],
       "Please refresh the page or try again later.": [
-        "Obnovte stránku, prosím, alebo skúste znovu neskôr."
+        "Obnovte stránku alebo skúste znova neskôr, prosím."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
@@ -2971,17 +2983,17 @@
         "Pre použitie ${ MAIL_APP_NAME } alebo ${ CALENDAR_APP_NAME }, prejdite na webovú verziu."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Túto stránku sa nepodarilo načítať. Obnovte stránku, prosím, alebo skontrolujte svoje internetové pripojenie."
+        "Túto stránku sa nepodarilo načítať. Obnovte stránku alebo skontrolujte svoje internetové pripojenie, prosím."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
       "No image selected": [
-        "Nie je vybraný žiadny obrázok"
+        "Nie je vybraný žiadny obrázok."
       ]
     },
     "Feature": {
       "Encrypted cloud storage for files, photos and documents": [
-        "Šifrované cloudové úložisko na súbory, fotografie a dokumenty"
+        "Zašifrované cloudové úložisko na súbory, fotografie a dokumenty"
       ],
       "More premium features": [
         "Viac prémiových funkcií"
@@ -3039,7 +3051,7 @@
         "GB"
       ],
       "KB": [
-        "KB"
+        "kB"
       ],
       "MB": [
         "MB"
@@ -3076,13 +3088,13 @@
       "Terabyte": [
         "terabajt",
         "terabajty",
-        "terabajtov",
+        "terabajtu",
         "terabajtov"
       ]
     },
     "Font face option": {
       "System default": [
-        "Podľa systému"
+        "Predvolené systémové písmo"
       ],
       "Theme font": [
         "Písmo motívu"
@@ -3093,7 +3105,7 @@
         "Veľké"
       ],
       "Medium (recommended)": [
-        "Stredná (odporúčané)"
+        "Stredné (odporúčané)"
       ],
       "Small": [
         "Malé"
@@ -3150,7 +3162,7 @@
         "Našlo sa ${ itemsCount } návrhov, na navigáciu použite klávesnicu."
       ],
       "Use Up and Down keys to access and browse suggestions after input. Press Enter to confirm your choice, or Escape to close the suggestions box.": [
-        "Použite klávesy hore a dole pre prechádzanie návrhov po zadaní. Stlačte tlačidlo Enter pre potvrdenie vašej voľby, alebo tlačidlo Esc pre zatvorenie návrhov."
+        "Použite klávesy hore a dole na prechádzanie návrhov po zadaní. Stlačte kláves Enter na potvrdenie vašej voľby alebo kláves Esc na zatvorenie návrhov."
       ]
     },
     "Human verification method": {
@@ -3167,7 +3179,7 @@
         "Ručne"
       ],
       "No verification method available": [
-        "Nie sú k dispozícii žiadne metódy overovania"
+        "Nie sú k dispozícii žiadne metódy overovania."
       ],
       "SMS": [
         "SMS"
@@ -3181,7 +3193,7 @@
         "Dokument „${ documentTitle }“ je v koši a zostane tam, kým ho natrvalo nevymažete."
       ],
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
-        "Aplikácia ${ appName } potrebuje Váš súhlas, aby mohla ${ enableDesktopNotifications }."
+        "Aplikácia ${ appName } potrebuje váš súhlas, aby mohla ${ enableDesktopNotifications }."
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe, asistent písania"
@@ -3198,11 +3210,11 @@
       "${ daysRemaining } day": [
         "${ daysRemaining } deň",
         "${ daysRemaining } dni",
-        "${ daysRemaining } dní",
+        "${ daysRemaining } dňa",
         "${ daysRemaining } dní"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
-        "${ DOCS_APP_NAME } umožňuje spoluprácu v reálnom čase s end-to-end šifrovaním pre dokonalé súkromie. Vytvorte kópiu a začnite upravovať alebo požiadajte vlastníka o prístup k úpravám."
+        "${ DOCS_APP_NAME } umožňuje spoluprácu v reálnom čase s end-to-end šifrovaním pre úplné súkromie. Vytvorte kópiu a začnite upravovať alebo požiadajte vlastníka o prístup k úpravám."
       ],
       "${ DOCS_SHORT_APP_NAME } in": [
         "${ DOCS_SHORT_APP_NAME } v"
@@ -3211,19 +3223,19 @@
         "Asistent písania ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "Doživotná služba ${ PASS_SHORT_APP_NAME } nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }"
+        "Doživotná ponuka ${ PASS_SHORT_APP_NAME } nemá cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }."
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }. Your ${ planTitle } subscription renewal price and date remain unchanged.": [
         "${ PASS_SHORT_APP_NAME } doživotná služba nemá cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }. Cena a dátum obnovenia vášho predplatného ${ planTitle } zostávajú nezmenené."
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } skončí o ${ daysLeft } deň.",
-        "${ planName } skončí o ${ daysLeft } dni.",
-        "${ planName } skončí o ${ daysLeft } dní.",
-        "${ planName } skončí o ${ daysLeft } dní."
+        "${ planName } vyprší o ${ daysLeft } deň.",
+        "${ planName } vyprší o ${ daysLeft } dni.",
+        "${ planName } vyprší o ${ daysLeft } dňa.",
+        "${ planName } vyprší o ${ daysLeft } dní."
       ],
       "${ planName } expires today.": [
-        "${ planName } skončí dnes."
+        "${ planName } vyprší dnes."
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
@@ -3241,10 +3253,10 @@
         "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
-        "Zostáva vám ešte ${ timeRemaining } v rámci skúšobnej doby. Kliknite na ${ addPaymentMethodLink }, aby ste neprišli o prístup. ${ learnMoreLink }"
+        "${ timeRemaining } do konca skúšobného obdobia. ${ addPaymentMethodLink }, aby ste neprišli o prístup. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Zostáva vám ${ timeRemaining } skúšobnej doby. Kliknite na ${ addPaymentMethodLink }, ak si chcete predplatné zachovať. ${ learnMoreLink }"
+        "${ timeRemaining } do konca skúšobného obdobia. ${ addPaymentMethodLink }, ak si chcete predplatné zachovať. ${ learnMoreLink }"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } maskuje vašu IP adresu, aby vás webové stránky nemohli identifikovať."
@@ -3256,7 +3268,7 @@
         "(${ memberCount } členov)"
       ],
       "**Auto-connect**: Opens and connects to VPN as soon as you turn on your device.": [
-        "**Automatické pripojenie**: Otvorí sa a pripojí k VPN hneď po zapnutí zariadenia."
+        "**Automatické pripojenie**: Otvorí sa a pripojí sa k VPN hneď po zapnutí zariadenia."
       ],
       "**Invite your friends** to ${ BRAND_NAME } with your referral link.": [
         "**Pozvite svojich priateľov** do ${ BRAND_NAME } pomocou svojho odporúčacieho odkazu."
@@ -3280,7 +3292,7 @@
         "K dispozícii je nová verzia ${ DOCS_APP_NAME }. Ak chcete otvoriť dokument, obnovte stránku."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
+        "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpečné pripojenie je pri práci na diaľku nevyhnutné. VPN chráni firemné údaje pred kybernetickými hrozbami a udržiava vašu prácu v súkromí."
@@ -3298,10 +3310,10 @@
         "VPN skrýva vašu IP adresu a šifruje vašu aktivitu pri surfovaní, takže webové stránky, inzerenti a poskytovatelia internetových služieb budú mať sťažené dlhodobé sledovanie."
       ],
       "A VPN is a secure tunnel between your device and the internet. It hides your location and activity from your internet service provider (ISP) and the websites you visit.": [
-        "VPN je bezpečný tunel medzi vaším zariadením a internetom. Skrýva vašu polohu a aktivity pred poskytovateľom internetových služieb (ISP) a navštívenými webovými stránkami."
+        "VPN je bezpečný tunel medzi vaším zariadením a internetom. Skrýva vašu lokalitu a aktivity pred poskytovateľom internetových služieb (ISP) a navštívenými webovými stránkami."
       ],
       "Accept/decline": [
-        "Prijať/odmietnuť"
+        "Prijať/Odmietnuť"
       ],
       "Accepting invitation…": [
         "Prijíma sa pozvánka…"
@@ -3325,7 +3337,7 @@
         "Najmenej ${ BETTER_PASSWORD_LENGTH } znakov"
       ],
       "At the end of your trial ${ boldCancelDate }, you’ll be downgraded to ${ boldProtonFree }. All user accounts will be removed from your organization.": [
-        "Na konci vášho skúšobného obdobia ${ boldCancelDate } vás preradíme do ${ boldProtonFree }. Všetky používateľské účty budú z vašej organizácie odstránené."
+        "Na konci vášho skúšobného obdobia ${ boldCancelDate } vás preradíme do plánu ${ boldProtonFree }. Všetky používateľské účty budú z vašej organizácie odstránené."
       ],
       "Attention required": [
         "Vyžaduje sa pozornosť"
@@ -3382,7 +3394,7 @@
         "Vyberte si plán, ktorý vám najviac vyhovuje."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Kliknite na \"Požiadať o nový kód\" pre zaslanie nového overovacieho kódu na ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na tlačidlo \"Upraviť\" pre jeho opravu."
+        "Kliknutím na „Požiadať o nový kód“ vám pošleme nový overovací kód na číslo ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na „Upraviť“ a opravte ho."
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Pripojte sa k ${ VPN_APP_NAME } a surfujte v súkromí"
@@ -3400,7 +3412,7 @@
         "Skopírované do schránky"
       ],
       "Copy your referral link": [
-        "Kopírujte váš odporúčací odkaz"
+        "Kopírovať odporúčací odkaz"
       ],
       "Copy “${ version }” to clipboard": [
         "Kopírovať „${ version }“ do schránky"
@@ -3463,7 +3475,7 @@
         "Dokumenty"
       ],
       "Downgrade": [
-        "Znížiť"
+        "Zníženie"
       ],
       "Download current logs": [
         "Stiahnuť aktuálne záznamy"
@@ -3478,7 +3490,7 @@
         "Emailový hosting je dostupný len pre domény, ktoré už vlastníte. Registrácia domény nie je momentálne dostupná prostredníctvom ${ BRAND_NAME }. Môžete hostiť email pre domény registrované u ktoréhokoľvek registrátora domén."
       ],
       "Encrypted": [
-        "Šifrované"
+        "Zašifrované"
       ],
       "End-to-end encrypted": [
         "End-to-end šifrované"
@@ -3493,13 +3505,13 @@
         "Zadajte heslo"
       ],
       "Enter the code from your authenticator app": [
-        "Zadajte kód z vašej overovacej aplikácie"
+        "Zadajte kód z vašej autentifikačnej aplikácie"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Zadajte overovací kód, ktorý bol odoslaný na ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Zadajte overovací kód. Číslice ${ digit }."
+        "Zadajte overovací kód. Číslica ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Zadajte vlastné heslo (ako správca organizácie)."
@@ -3532,7 +3544,7 @@
         "Všetko v ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Všetko v ${ planOrAppName }, navyše:"
+        "Všetko v pláne ${ planOrAppName } a navyše:"
       ],
       "Failing signatures will be re-signed by you": [
         "Podpisy, ktoré sa nepodarilo overiť, znova podpíšete vy"
@@ -3544,7 +3556,7 @@
         "Zabudli ste heslo?"
       ],
       "Free 5GB encrypted storage to get started": [
-        "5 GB bezplatného šifrovaného úložného priestoru"
+        "5 GB bezplatného zašifrovaného úložiska na začiatok"
       ],
       "Geoblocking": [
         "Geoblokácia"
@@ -3577,19 +3589,19 @@
         "Ak máte problémy s vytvorením účtu, požiadajte prosím o pozvánku a my odpovieme do jedného pracovného dňa."
       ],
       "If you cancel, your ${ planTitle } subscription will not be renewed when it expires on ${ expiryDate }.": [
-        "Zrušením nebude vaše predplatné ${ planTitle } obnovené, keď uplynie dňa ${ expiryDate } jeho platnosť."
+        "Ak zrušíte predplatné, vaše predplatné ${ planTitle } sa po vypršení platnosti dňa ${ expiryDate } neobnoví."
       ],
       "If you change your mind, you can subscribe again at any time. Sorry to see you go!": [
-        "Ak si to rozmyslíte, môžete sa kedykoľvek znova prihlásiť. Je nám ľúto, že odchádzate."
+        "Ak si to rozmyslíte, môžete si kedykoľvek znova predplatiť. Je nám ľúto, že odchádzate."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Ak email v priečinku doručenej pošty nenájdete, skontrolujte priečinok so spamom, prosím."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Ak ste stratili prístup k aplikácii na overovanie, môžete použiť jeden zo 16 záložných obnovovacích kódov, ktoré ste dostali pri nastavovaní dvojfaktorovej autentifikácie. ${ learnMoreLink }"
+        "Ak ste stratili prístup k autentifikačnej aplikácii, môžete použiť jeden zo 16 záložných kódov na obnovenie, ktoré ste dostali pri nastavení dvojstupňového overenia. ${ learnMoreLink }"
       ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
-        "Ak odstránite seba, stratíte prístup k súboru \"${ fileName }\" a nebudete ho môcť znova otvoriť, pokiaľ vám ho vlastník znovu nesprístupní."
+        "Ak sa odstránite, stratíte prístup k „${ fileName }“ a nebudete ho môcť znova otvoriť, pokiaľ ho s vami vlastník nezdieľa."
       ],
       "Important note": [
         "Dôležitá poznámka"
@@ -3598,7 +3610,7 @@
         "Importovanie ODS súborov je momentálne v beta verzii."
       ],
       "In restrictive countries": [
-        "V krajinách s reštriktívnym režimom"
+        "V reštriktívnych krajinách"
       ],
       "Initializing…": [
         "Inicializácia…"
@@ -3607,7 +3619,7 @@
         "Strata internetového pripojenia"
       ],
       "Internet connection lost. Please check your device's connectivity.": [
-        "Pripojenie k internetu sa prerušilo. Skontrolujte prosím pripojenie vašeho zariadenia."
+        "Pripojenie k internetu sa prerušilo. Skontrolujte pripojenie svojho zariadenia, prosím."
       ],
       "Internet connection restored.": [
         "Pripojenie k internetu obnovené."
@@ -3631,7 +3643,7 @@
         "Zistiť viac"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "Zistite, čo robiť ${ dataLeakedLink }"
+        "Zistite, čo robiť, ${ dataLeakedLink }"
       ],
       "Limited availability": [
         "Obmedzená dostupnosť"
@@ -3675,7 +3687,7 @@
       "Max ${ MAX_SHARED_URL_PASSWORD_LENGTH } character": [
         "Maximálne ${ MAX_SHARED_URL_PASSWORD_LENGTH } znak",
         "Maximálne ${ MAX_SHARED_URL_PASSWORD_LENGTH } znaky",
-        "Maximálne ${ MAX_SHARED_URL_PASSWORD_LENGTH } znakov",
+        "Maximálne ${ MAX_SHARED_URL_PASSWORD_LENGTH } znaku",
         "Maximálne ${ MAX_SHARED_URL_PASSWORD_LENGTH } znakov"
       ],
       "Me": [
@@ -3703,7 +3715,7 @@
         "Žiadne nedávne dokumenty nezodpovedajú vášmu vyhľadávaniu."
       ],
       "No results found": [
-        "Nenájdené žiadne výsledky"
+        "Nenašli sa žiadne výsledky"
       ],
       "No version history available": [
         "História verzií nie je k dispozícii"
@@ -3733,7 +3745,7 @@
         "Otvorte priečinok, ak doň chcete nahrávať"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
-        "Otvorené komentáre a návrhy sa skopírujú pod vaším menom. Pri každom bude uvedené pôvodné autorstvo, ktoré nie je možné overiť."
+        "Otvorené komentáre a návrhy sa skopírujú pod vaším menom. Pri každom bude uvedený jeho pôvodný autor, ktorého nie je možné overiť."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otvorte príručku s odporúčanými akciami a užitočnými odkazmi."
@@ -3772,19 +3784,19 @@
         "Čakajúce pozvánky"
       ],
       "Please enter the password to decrypt and view content.": [
-        "Vložte heslo na dešifrovanie a zobrazenie obsahu, prosím."
+        "Zadajte heslo na dešifrovanie a zobrazenie obsahu, prosím."
       ],
       "Please export a copy of your current changes from the main menu and reload the page.": [
-        "Exportujte kópiu aktuálnych zmien z hlavnej ponuky a znovu načítajte stránku."
+        "Exportujte kópiu aktuálnych zmien z hlavnej ponuky a znovu načítajte stránku, prosím."
       ],
       "Please try again in a few moments": [
-        "Skúste to znova o chvíľu, prosím"
+        "Skúste to znova o chvíľu, prosím."
       ],
       "Preparing editor…": [
         "Príprava editora…"
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
-        "Súkromné surfovanie (alebo režim „inkognito“) je užitočné len na to, aby vaša aktivita v zariadení zostala skrytá. Zabráni prehliadaču ukladať históriu a súbory cookie, ale neurobí vás neviditeľnými. Váš poskytovateľ internetových služieb, správca siete a webové stránky, ktoré navštevujete, môžu stále vidieť, čo robíte online."
+        "Súkromné prehliadanie (alebo režim „inkognito“) je užitočné len na to, aby vaša aktivita v zariadení zostala skrytá. Zabráni prehliadaču ukladať históriu a súbory cookie, ale neurobí vás neviditeľnými. Váš ISP, správca siete a webové stránky, ktoré navštevujete, môžu stále vidieť, čo robíte online."
       ],
       "Read-only": [
         "Iba na čítanie"
@@ -3802,13 +3814,13 @@
         "Obnovuje sa spojenie…"
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "Informácie o obnovení zostanú v tomto zariadení, pokiaľ nezvolíte ich odstránenie."
+        "Informácie o obnovení zostanú v tomto zariadení, pokiaľ nezvolíte ich vymazanie."
       ],
       "Redirecting…": [
-        "Presmerovanie..."
+        "Presmerovanie…"
       ],
       "Referral link copied to your clipboard": [
-        "Odkaz skopírovaný do schránky"
+        "Odkaz na odporúčanie skopírovaný do schránky"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Obnovením stránky alebo ${ link } sa automaticky vyrieši väčšina problémov."
@@ -3835,7 +3847,7 @@
         "Ukladanie…"
       ],
       "Scan the QR code with your mobile device": [
-        "Naskenujte QR kód pomocou mobilného zariadenia"
+        "Naskenujte QR kód pomocou mobilného zariadenia."
       ],
       "Select a destination folder": [
         "Vyberte cieľový priečinok"
@@ -3846,11 +3858,11 @@
       "Select up to ${ maxItems } file": [
         "Vyberte najviac ${ maxItems } súbor",
         "Vyberte najviac ${ maxItems } súbory",
-        "Vyberte najviac ${ maxItems } súborov",
+        "Vyberte najviac ${ maxItems } súboru",
         "Vyberte najviac ${ maxItems } súborov"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servery sú nedostupné. Skúste to prosím o pár minút"
+        "Servery sú nedostupné. Skúste to znova o pár minút, prosím."
       ],
       "Session timed out": [
         "Relácia vypršala"
@@ -3862,7 +3874,7 @@
         "Aktualizácia nastavenia zlyhala"
       ],
       "Settings updated": [
-        "Nastavenie aktualizované"
+        "Nastavenia aktualizované"
       ],
       "Shared by": [
         "Zdieľané používateľom"
@@ -3892,7 +3904,7 @@
         "Časť obsahu dokumentu sa nepodarilo prečítať."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
-        "Niektoré webové lokality a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
+        "Niektoré webové stránky a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
@@ -3961,19 +3973,19 @@
         "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Informácie, ktoré boli zverejnené, unikli zo služby tretej strany. Vaše informácie o účte ${ BRAND_NAME } zostávajú zabezpečené a zašifrované. ${ learnMoreLink }"
+        "Odhalené informácie unikli zo služby tretej strany. Vaše informácie o účte ${ BRAND_NAME } zostávajú zabezpečené a zašifrované. ${ learnMoreLink }"
       ],
       "The file could not be loaded.": [
         "Súbor sa nepodarilo načítať."
       ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
-        "Vami zadaná URL adresa bola zrejme nesprávne skopírovaná zo služby Slack. Pri kopírovaní dlhých odkazov zo služby Slack kliknite pravým tlačidlom myši na odkaz a vyberte možnosť „Kopírovať odkaz“, namiesto priameho kopírovania skráteného textu URL adresy."
+        "Vami zadaná URL adresa bola zrejme nesprávne skopírovaná zo služby Slack. Pri kopírovaní dlhých odkazov zo služby Slack kliknite pravým tlačidlom myši na odkaz a vyberte možnosť „Kopírovať odkaz“ namiesto priameho kopírovania skráteného textu URL adresy."
       ],
       "There are no documents in the trash.": [
         "V koši nie sú žiadne dokumenty."
       ],
       "This action will delete the link and revoke access for all users.": [
-        "Táto akcia odstráni prepojenie a zruší prístup pre všetkých používateľov."
+        "Táto akcia vymaže odkaz a odvolá prístup pre všetkých používateľov."
       ],
       "This document can't be edited right now.": [
         "Tento dokument momentálne nie je možné upravovať."
@@ -4012,16 +4024,16 @@
         "Tento priečinok je prázdny"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
-        "Toto je názov alebo prezývka vašej organizácie, ktorú uvidia vaši používatelia. Môžete ho kedykoľvek zmeniť."
+        "Toto je názov alebo prezývka vašej organizácie, ktorý uvidia vaši používatelia. Môžete ho kedykoľvek zmeniť."
       ],
       "This link is not supported on this page.": [
         "Tento odkaz nie je na tejto stránke podporovaný."
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
-        "To znamená, že poskytovateľ internetových služieb a navštívené webové lokality nemôžu spájať vaše osobné údaje s vašou online aktivitou."
+        "To znamená, že váš poskytovateľ internetových služieb a navštívené webové stránky nemôžu spájať vaše osobné údaje s vašou online aktivitou."
       ],
       "This message will be presented again later": [
-        "Toto hlásenie sa objaví znova neskôr"
+        "Táto správa sa znova zobrazí neskôr."
       ],
       "This name can't be changed later.": [
         "Tento názov neskôr nebude možné zmeniť."
@@ -4030,19 +4042,19 @@
         "Táto žiadosť o prihlásenie už nečaká na vybavenie"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
-        "Tento jedinečný kód môžu webové stránky a poskytovatelia internetových služieb (ISP) použiť na prepojenie vašej polohy a histórie prehliadania s vaším zariadením"
+        "Tento jedinečný kód môžu webové stránky a poskytovatelia internetových služieb (ISP) použiť na prepojenie vašej lokality a histórie prehliadania s vaším zariadením."
       ],
       "This will sign you out of all accounts currently logged in.": [
         "Týmto sa odhlásite zo všetkých aktuálne prihlásených účtov."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Aby ste zamedzili spamu a obťažovaniu, potvrďte, že ste človek."
+        "Aby ste zamedzili spamu a zneužitiu, potvrďte, že ste človek, prosím."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "V záujme ochrany vášho účtu pred pokračovaním potvrďte svoju totožnosť."
+        "Aby sme pomohli chrániť váš účet, potvrďte pred pokračovaním, že ste to naozaj vy."
       ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
-        "Na účely riešenia tohto problému budú informácie potrebné na odstraňovanie chýb nahrané na váš Drive a bezpečne zdieľané s tímom podpory spoločnosti ${ BRAND_NAME }. Môžu obsahovať aj obsah súborov. Zdieľanie môžete kedykoľvek zrušiť a zdieľané údaje budú po dokončení kontroly vymazané."
+        "Na účely riešenia tohto problému budú ladiace informácie nahrané na váš Drive a bezpečne zdieľané s tímom podpory spoločnosti ${ BRAND_NAME }. Môžu obsahovať aj obsah súborov. Zdieľanie môžete kedykoľvek zrušiť a zdieľané údaje budú po dokončení kontroly vymazané."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Aby sme vám pomohli nezabudnúť heslo, budeme vás pravidelne žiadať o jeho zadanie. Časom vás o to budeme žiadať čoraz menej."
@@ -4068,14 +4080,14 @@
       "Up to ${ maxItems } file": [
         "Najviac ${ maxItems } súbor",
         "Najviac ${ maxItems } súbory",
-        "Najviac ${ maxItems } súborov",
+        "Najviac ${ maxItems } súboru",
         "Najviac ${ maxItems } súborov"
       ],
       "Update recent documents": [
         "Aktualizovať nedávne dokumenty"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
-        "Navýšte teraz a získajte prémiové funkcie, produkty a úložisko za špeciálnu cenu"
+        "Zvýšte úroveň teraz a získajte prémiové funkcie, produkty a úložisko za špeciálnu cenu"
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Zvýšte si úroveň, aby ste si zachovali svoje ${ planTitle } výhody."
@@ -4096,7 +4108,7 @@
         "Používatelia"
       ],
       "Version number successfully copied to clipboard": [
-        "Číslo verzie bolo úspešne skopírované do schránky"
+        "Číslo verzie sa skopírovalo do schránky"
       ],
       "View only": [
         "Len na prezeranie"
@@ -4108,7 +4120,7 @@
         "IP VPN"
       ],
       "Warning": [
-        "Varovanie"
+        "Upozornenie"
       ],
       "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
         "Server je momentálne nedostupný, preto dokument nie je možné upravovať. Keď sa na túto stránku vrátite, skúsime sa znova pripojiť."
@@ -4120,7 +4132,7 @@
         "Neskôr vám pripomenieme, aby ste si heslo overili ešte raz"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Na adresu ${ strong } pošleme nový overovací kód"
+        "Na číslo ${ strong } pošleme nový overovací kód."
       ],
       "We've detected that you've previously experienced issues opening a document.": [
         "Zistili sme, že ste v minulosti mali problémy s otvorením dokumentu."
@@ -4135,10 +4147,10 @@
         "Čo ste napísali:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
-        "eď sa otvorí dialógové okno, zmeňte položku „Cieľ“ na „Uložiť ako PDF“ a potom kliknite na Uložiť."
+        "Keď sa otvorí dialógové okno, zmeňte položku „Cieľ“ na „Uložiť ako PDF“ a potom kliknite na Uložiť."
       ],
       "When the dialog opens, change the \"Destination\" to \"Save to PDF\", then press Save.": [
-        "Keď sa otvorí dialógové okno, zmeňte položku \"Umiestnenie\" na \"Uložiť ako PDF\" a potom stlačte tlačidlo Uložiť."
+        "Keď sa otvorí dialógové okno, zmeňte položku „Cieľ“ na „Uložiť ako PDF“ a potom stlačte tlačidlo Uložiť."
       ],
       "When the dialog opens, select \"PDF\" in the lower-left corner, then press Save.": [
         "Po otvorení dialógového okna vyberte v ľavom dolnom rohu položku „PDF“ a potom kliknite na Uložiť."
@@ -4174,10 +4186,10 @@
         "Už máte bezplatný účet"
       ],
       "You are currently signed in as ${ username } for ${ organizationName }.": [
-        "Momentálne ste prihlásený ako ${ username } v (${ organizationName }."
+        "Momentálne ste prihlásený ako ${ username } za organizáciu ${ organizationName }."
       ],
       "You are currently signed in as ${ username }.": [
-        "V súčasnosti používate účet ako ${ username }."
+        "Momentálne ste prihlásený ako ${ username }."
       ],
       "You are currently viewing this document in view-only mode. Reach out to the owner to request access to edit and comment.": [
         "Tento dokument si práve prezeráte v režime len na prezeranie. Obráťte sa na vlastníka a požiadajte ho o prístup na úpravu a komentovanie."
@@ -4189,7 +4201,7 @@
         "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
       ],
       "You can now return to the application to continue": [
-        "Teraz sa môžete vrátiť do aplikácie a pokračovať"
+        "Teraz sa môžete vrátiť do aplikácie a pokračovať."
       ],
       "You can't upload into this folder": [
         "Do tohto priečinka nemôžete nahrávať"
@@ -4225,7 +4237,7 @@
         "Po zmene vášho prístupu na čitateľa nebudete môcť zdieľať „${ fileName }“. Vlastník alebo redaktor s oprávnením na zdieľanie vám môže obnoviť prístup na úpravy. Túto zmenu nemôžete sami vrátiť späť."
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "Kreditné odmeny získate 1 mesiac po tom, ako si váš priateľ predplatí ročný plán, a 2 mesiace po tom, ako si predplatí mesačný plán."
+        "Kreditnú odmenu získate 1 mesiac po tom, ako si váš priateľ predplatí ročný plán, a 2 mesiace po tom, ako si predplatí mesačný plán."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Potom vám bude každý ${ renewCycle } mesiac fakturovaná suma ${ renewAmountStr }. Zrušiť môžete kedykoľvek.",
@@ -4237,10 +4249,10 @@
         "Chystáte sa odmietnuť pozvánku k položke ${ invitationName }. Ak budete pokračovať, nebudete mať k nej prístup, pokiaľ vás vlastník znovu nepozve. Skutočne chcete pokračovať?"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Váš účet ${ BRAND_NAME } je momentálne pozastavený. Po 28 dňoch vám už nebudú do schránky doručované emaily, odkazy na zdieľanie na Disku budú zablokované a nebudete môcť nahrávať nové súbory. Ak chcete obnoviť normálnu prevádzku, uhraďte všetky faktúry po splatnosti."
+        "Váš účet ${ BRAND_NAME } je momentálne pozastavený. Po 28 dňoch vám už nebudú emaily doručované do doručenej pošty, vaše odkazy na zdieľanie v službe Drive budú zablokované a nebudete môcť nahrávať nové súbory. Ak chcete obnoviť normálnu prevádzku, uhraďte všetky faktúry po splatnosti, prosím."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "Vaše ${ plan } predplatné bude nahradené predplatným ${ PASS_SHORT_APP_NAME } Lifetime. Zostávajúci zostatok vášho predplatného bude pripísaný na váš účet. Dohoda o ${ PASS_SHORT_APP_NAME } doživotnom predplatnom nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }."
+        "Vaše ${ plan } predplatné bude nahradené predplatným ${ PASS_SHORT_APP_NAME } Lifetime. Zostávajúci zostatok vášho predplatného bude pripísaný na váš účet. Doživotná ponuka ${ PASS_SHORT_APP_NAME } nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k aplikácii ${ PASS_SHORT_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
@@ -4261,28 +4273,28 @@
         "Váš aktuálny dokument bude nahradený touto verziou. Komentáre a návrhy budú z dokumentu odstránené, ale zostanú prístupné v histórii komentárov."
       ],
       "Your email address and password were leaked:": [
-        "Unikla vaša emailová adresa a heslo:"
+        "Unikli vaša emailová adresa a heslo:"
       ],
       "Your email address was exposed:": [
         "Vaša emailová adresa bola prezradená:"
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
-        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
+        "Vaše emailové adresy budú končiť na @vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Váš email bude použitý iba pre toto jednorazové overenie."
+        "Váš email bude použitý iba na toto jednorazové overenie."
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
-        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+        "Vaša bezplatná skúšobná verzia sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Vaše informácie boli nájdené dňa ${ displayedDate }"
       ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
-        "Poskytovateľ internetových služieb môže sledovať a niekedy aj predávať vaše údaje alebo dokonca obmedzovať prístup na webové stránky."
+        "Váš poskytovateľ internetových služieb môže sledovať a niekedy aj predávať vaše údaje alebo dokonca obmedziť, na aké webové stránky máte prístup."
       ],
       "Your IP": [
-        "Vaša IP"
+        "IP adresa"
       ],
       "Your IP address is visible and can be used to track your online activity.": [
         "Vaša IP adresa je viditeľná a môže sa použiť na sledovanie vašej online aktivity."
@@ -4300,19 +4312,19 @@
         "Vaše heslo bolo prezradené:"
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
+        "Vaše telefónne číslo bude použité iba na toto jednorazové overenie."
       ],
       "Your physical location is visible and can be used to restrict your access to the internet.": [
-        "Vaša fyzická poloha je viditeľná a môže sa použiť na obmedzenie vášho prístupu na internet."
+        "Vaša fyzická lokalita je viditeľná a môže sa použiť na obmedzenie vášho prístupu na internet."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každý ${ cycle } mesiac.",
-        "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každé ${ cycle } mesiace.",
-        "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každých ${ cycle } mesiacov.",
-        "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každých ${ cycle } mesiacov."
+        "Váš naplánovaný plán sa začína ${ renewalTime } a bude sa automaticky obnovovať každý ${ cycle } mesiac.",
+        "Váš naplánovaný plán sa začína ${ renewalTime } a bude sa automaticky obnovovať každé ${ cycle } mesiace.",
+        "Váš naplánovaný plán sa začína ${ renewalTime } a bude sa automaticky obnovovať každých ${ cycle } mesiacov.",
+        "Váš naplánovaný plán sa začína ${ renewalTime } a bude sa automaticky obnovovať každých ${ cycle } mesiacov."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každý mesiac."
+        "Váš naplánovaný plán sa začína ${ renewalTime } a bude sa automaticky obnovovať každý mesiac."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Vaše predplatné sa automaticky obnoví dňa ${ renewalTime }."
@@ -4321,16 +4333,34 @@
         "Emailové adresy vášho tímu budú končiť na:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
-        "Vaše skúšobné obdobie končí ${ timeRemaining }."
+        "Vaše skúšobné obdobie sa skončí o ${ timeRemaining }."
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Taktiež stratíte prístup k funkciám ${ boldPlanTitle }:"
       ],
       "You’ll lose access to ${ boldPlanTitle } on ${ boldEndDate }.": [
-        "Prístup k ${ boldPlanTitle } stratíte ${ boldEndDate }."
+        "Prístup k plánu ${ boldPlanTitle } stratíte ${ boldEndDate }."
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
-        "Stále si budete môcť prezerať svoje vlastné údaje, ale všetky používateľské účty budú z vašej organizácie odstránené."
+        "Stále si budete môcť prezerať údaje svojho vlastného účtu, ale všetky používateľské účty budú z vašej organizácie odstránené."
+      ],
+      "Can't move to another location": [
+        "Nie je možné presunúť do inej lokality"
+      ],
+      "Could not check folder permissions": [
+        "Oprávnenia priečinka sa nepodarilo overiť"
+      ],
+      "No folders here": [
+        "Nie sú tu žiadne priečinky"
+      ],
+      "No other folders here": [
+        "Nie sú tu žiadne ďalšie priečinky"
+      ],
+      "Open a folder first": [
+        "Najskôr otvorte priečinok"
+      ],
+      "This folder is view only": [
+        "Tento priečinok je len na prezeranie"
       ]
     },
     "Label": {
@@ -4362,16 +4392,16 @@
         "Povoliť editorom zmeniť oprávnenia a zdieľať."
       ],
       "Anonymous": [
-        "Anonymne"
+        "Anonym"
       ],
       "Anyone on the Internet with the link": [
         "Ktokoľvek na internete s odkazom"
       ],
       "Attach screenshot(s)": [
-        "Priložiť snímok(ky) obrazovky"
+        "Priložiť snímku(y) obrazovky"
       ],
       "Authenticator app": [
-        "Overovacia aplikácia"
+        "Autentifikačná aplikácia"
       ],
       "Beta Access": [
         "Beta prístup"
@@ -4404,7 +4434,7 @@
         "Verzia klienta"
       ],
       "Code is 6 digits without spaces": [
-        "Kód je 6 čísiel bez medzier"
+        "Kód má 6 číslic bez medzier"
       ],
       "Command line interface (CLI)": [
         "Rozhranie príkazového riadka (CLI)"
@@ -4431,13 +4461,13 @@
         "Vytvorené používateľom ${ displayName }"
       ],
       "Delete": [
-        "Odstrániť"
+        "Vymazať"
       ],
       "Delete link and remove access for everyone": [
-        "Odstrániť odkaz a zrušiť pre všetkých prístup"
+        "Vymazať odkaz a odstrániť prístup pre všetkých"
       ],
       "Delete recovery-related information.": [
-        "Odstrániť informácie súvisiace s obnovením."
+        "Vymazať informácie súvisiace s obnovením"
       ],
       "Disable this link on a specific date": [
         "Deaktivovať tento odkaz k určitému dátumu"
@@ -4479,7 +4509,7 @@
         "Ignorovať"
       ],
       "Include application logs in bug report": [
-        "Vrátane záznamov aplikácie v chybovom hlásení"
+        "Zahrnúť záznamy aplikácie do hlásenia chýb"
       ],
       "Include debug information": [
         "Zahrnúť ladiace informácie"
@@ -4503,10 +4533,10 @@
         "Načítavanie"
       ],
       "Location ${ locationLabel }": [
-        "Umiestnenie: ${ locationLabel }"
+        "Lokalita ${ locationLabel }"
       ],
       "Log in or sign up ": [
-        "Prihláste sa alebo zaregistrujte "
+        "Prihláste sa alebo zaregistrujte sa "
       ],
       "Main": [
         "Hlavné"
@@ -4539,7 +4569,7 @@
         "Neaktívne"
       ],
       "Not selected": [
-        "Nezvolené"
+        "Nevybraté"
       ],
       "Operating system": [
         "Operačný systém"
@@ -4560,7 +4590,7 @@
         "Telefónne číslo"
       ],
       "Please share any feedback to help us improve.": [
-        "Prosím zdieľajte akúkoľvek spätnú väzbu, aby ste nám pomohli zlepšiť sa."
+        "Zdieľajte akúkoľvek spätnú väzbu, aby ste nám pomohli zlepšiť sa, prosím."
       ],
       "Require password": [
         "Vyžadovať heslo"
@@ -4614,7 +4644,7 @@
         "Systémové informácie"
       ],
       "Theme": [
-        "Vzhľad"
+        "Motív"
       ],
       "Trash": [
         "Kôš"
@@ -4647,13 +4677,13 @@
         "Prečo chcete zrušiť?"
       ],
       "Your IP": [
-        "Vaša IP"
+        "IP adresa"
       ],
       "Your ISP": [
-        "Váš ISP"
+        "ISP"
       ],
       "Your location": [
-        "Vaša poloha"
+        "Lokalita"
       ],
       "Your password (admin)": [
         "Vaše heslo (správca)"
@@ -4663,11 +4693,14 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "Open ${ row.name }": [
+        "Otvoriť položku ${ row.name }"
       ]
     },
     "Link": {
       "clearing your browser cache": [
-        "vymazanie medzipamäte prehliadača"
+        "vymazanie vyrovnávacej pamäte prehliadača"
       ],
       "Customer Support": [
         "Zákaznícka podpora"
@@ -4682,7 +4715,7 @@
         "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
-        "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
+        "Ako spolupracovať v aplikácii ${ DOCS_SHORT_APP_NAME }"
       ],
       "How to enable ${ PROTON_SENTINEL_NAME }": [
         "Ako povoliť ${ PROTON_SENTINEL_NAME }"
@@ -4709,7 +4742,7 @@
         "Ako používať ${ DARK_WEB_MONITORING_NAME }"
       ],
       "How to use ${ PASS_APP_NAME } for Business": [
-        "Ako používať ${ PASS_APP_NAME } Business"
+        "Ako používať ${ PASS_APP_NAME } pre firmy"
       ],
       "How to use email forwarding": [
         "Ako používať preposielanie emailov"
@@ -4730,7 +4763,7 @@
         "Zaplatiť"
       ],
       "Reactivate now": [
-        "Znovu aktivovať"
+        "Znovu aktivovať teraz"
       ],
       "Reactivate subscription": [
         "Obnoviť predplatné"
@@ -4764,19 +4797,19 @@
         "Ak chcete naďalej používať ${ BRAND_NAME }, uistite sa, prosím, že vaše prémiové funkcie už nepoužívate, alebo si zvýšte úroveň svojho plánu."
       ],
       "upgrade for more storage": [
-        "upgradujte pre väčšie úložisko"
+        "zvýšte úroveň pre viac úložiska"
       ],
       "Upgrade to restore full access": [
-        "Upgradujte pre obnovenie plného prístupu"
+        "Zvýšte úroveň na obnovenie plného prístupu"
       ],
       "Your ${ driveStorage } is full. To upload or sync files, free up space or ${ cta }.": [
         "Vaše ${ driveStorage } je plné. Ak chcete nahrať alebo synchronizovať súbory, uvoľnite miesto alebo ${ cta }."
       ],
       "Your ${ mailStorage } is full. To send or receive emails, free up space or ${ cta }.": [
-        "Vaše ${ mailStorage } je plné. Pre odosielanie alebo prijímanie emailov uvoľnite miesto alebo ${ cta }."
+        "Vaše ${ mailStorage } je plné. Ak chcete odosielať alebo prijímať emaily, uvoľnite miesto alebo ${ cta }."
       ],
       "Your account is at risk of deletion. To avoid data loss, ask your admin to upgrade. ${ cta }": [
-        "Vášmu kontu hrozí vymazanie. Ak chcete zabrániť strate údajov, požiadajte správcu o aktualizáciu. ${ cta }"
+        "Vášmu účtu hrozí vymazanie. Ak chcete zabrániť strate údajov, požiadajte správcu o zvýšenie úrovne. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
         "Vaše úložisko je plné. Ak chcete naďalej používať produkty ${ BRAND_NAME }, uvoľnite miesto alebo ${ cta }."
@@ -4792,7 +4825,7 @@
     },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
-        "${ LUMO_SHORT_APP_NAME } kód"
+        "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
         "2-násobné využitie Basic"
@@ -4819,7 +4852,7 @@
         "Všetko z plánu Free a:"
       ],
       "Everything in Plus, and:": [
-        "Všetko z Plus a navyše:"
+        "Všetko z plánu Plus a navyše:"
       ],
       "Extended image generation": [
         "Rozšírené vytváranie obrázkov"
@@ -4840,7 +4873,7 @@
         "Maximálne vytváranie obrázkov"
       ],
       "Maximum Skills and Projects": [
-        "Najlepšie schopnosti a projekty"
+        "Maximálne schopnosti a projekty"
       ],
       "More image generation": [
         "Viac vytváraní obrázkov"
@@ -4849,12 +4882,12 @@
         "Viac schopností, projektov a naplánovaných úloh"
       ],
       "More usage": [
-        "Ďalšie možnosti použitia"
+        "Viac využitia"
       ]
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Pre programovanie a tvorbu"
+        "Na programovanie a tvorbu"
       ],
       "For everyday chats": [
         "Na každodenné chatovanie"
@@ -4882,27 +4915,27 @@
         "${ MEET_APP_NAME } (pre ${ quantity } používateľov)"
       ],
       "${ MEET_APP_NAME } license": [
-        "${ MEET_APP_NAME } licencia"
+        "Licencia ${ MEET_APP_NAME }"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } licencií"
+        "Licencie ${ MEET_APP_NAME }"
       ],
       "${ price } per seat": [
         "${ price } za licenciu"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats }${ MEET_APP_NAME } licencia",
-        "${ seats }${ MEET_APP_NAME } licencie",
-        "${ seats }${ MEET_APP_NAME } licencií",
-        "${ seats }${ MEET_APP_NAME } licencií"
+        "${ seats } licencia ${ MEET_APP_NAME }",
+        "${ seats } licencie ${ MEET_APP_NAME }",
+        "${ seats } licencie ${ MEET_APP_NAME }",
+        "${ seats } licencií ${ MEET_APP_NAME }"
       ]
     },
     "meet_2025: Feature": {
       "${ MEET_APP_NAME }: Confidential video conferencing for the conversations that matter": [
-        "${ MEET_APP_NAME }: Dôverné videokonferencie pre rozhovory, na ktorých záleží"
+        "${ MEET_APP_NAME }: Dôverné videokonferencie pre konverzácie, na ktorých záleží"
       ],
       "${ n } active meeting at a time": [
-        "${ n } aktívna schôdza",
+        "${ n } aktívna schôdza naraz",
         "${ n } aktívne schôdze naraz",
         "${ n } aktívnych schôdzí naraz",
         "${ n } aktívnych schôdzí naraz"
@@ -4932,7 +4965,7 @@
         "End-to-end šifrované zdieľanie obrazovky a dočasný chat počas hovoru"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Moderátori môžu nahrávať stretnutia vo svojich počítačoch"
+        "Moderátori môžu nahrávať stretnutia lokálne na svojich počítačoch"
       ],
       "Meeting recording": [
         "Nahrávanie schôdze"
@@ -4961,13 +4994,13 @@
       "Video meetings, ${ n } participant": [
         "Videokonferencie, ${ n } účastník",
         "Videokonferencie, ${ n } účastníci",
-        "Videokonferencie, ${ n } účastníkov",
+        "Videokonferencie, ${ n } účastníka",
         "Videokonferencie, ${ n } účastníkov"
       ]
     },
     "meet_2025: Info": {
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Môžete mať až ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } miest počas skúšobného obdobia."
+        "Môžete mať až ${ TRIAL_MAX_MEET_SEATS } licencií ${ MEET_SHORT_APP_NAME } počas skúšobného obdobia."
       ]
     },
     "Message": {
@@ -4991,7 +5024,7 @@
         "Udržujte svoju doručenú poštu organizovanú pomocou priečinkov"
       ],
       "Medium VPN speed": [
-        "Stredná VPN rýchlosť"
+        "Stredná rýchlosť VPN"
       ]
     },
     "new_plans: Action": {
@@ -4999,7 +5032,7 @@
         "Predplatné začína od ${ priceDrivePlus }"
       ],
       "Upgrade": [
-        "Upgradovať"
+        "Zvýšiť úroveň"
       ]
     },
     "new_plans: action": {
@@ -5041,7 +5074,7 @@
       "${ n } device": [
         "${ n } zariadenie",
         "${ n } zariadenia",
-        "${ n } zariadení",
+        "${ n } zariadenia",
         "${ n } zariadení"
       ],
       "${ n } email address": [
@@ -5077,7 +5110,7 @@
       "${ n } hide-my-email alias": [
         "${ n } hide-my-email alias",
         "${ n } hide-my-email aliasy",
-        "${ n } hide-my-email aliasov",
+        "${ n } hide-my-email aliasu",
         "${ n } hide-my-email aliasov"
       ],
       "${ n } label": [
@@ -5095,13 +5128,13 @@
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
         "${ n } zdieľaný trezor ${ PASS_SHORT_APP_NAME } na používateľa",
         "${ n } zdieľané trezory ${ PASS_SHORT_APP_NAME } na používateľa",
-        "${ n } zdieľaných trezorov ${ PASS_SHORT_APP_NAME } na používateľa",
+        "${ n } zdieľaného trezora ${ PASS_SHORT_APP_NAME } na používateľa",
         "${ n } zdieľaných trezorov ${ PASS_SHORT_APP_NAME } na používateľa"
       ],
       "${ n } vault": [
         "${ n } trezor",
         "${ n } trezory",
-        "${ n } trezorov",
+        "${ n } trezora",
         "${ n } trezorov"
       ],
       "${ n } VPN connection": [
@@ -5138,10 +5171,10 @@
         "${ size } bezpečného úložiska na používateľa"
       ],
       "${ size } storage": [
-        "${ size } úložisko"
+        "${ size } úložiska"
       ],
       "${ size } storage per user": [
-        "${ size } úložisko na používateľa"
+        "${ size } úložiska na používateľa"
       ],
       "1 TB secure storage": [
         "1 TB bezpečného úložiska"
@@ -5159,10 +5192,10 @@
         "10-ročná história verzií súborov"
       ],
       "15 GB storage": [
-        "15 GB úložisko"
+        "15 GB úložiska"
       ],
       "200 GB of storage": [
-        "200 GB úložisko"
+        "200 GB úložiska"
       ],
       "24/7 account management support": [
         "Podpora správy účtu 24/7"
@@ -5174,10 +5207,10 @@
         "Prístup ku všetkým krajinám"
       ],
       "Ad-blocker and malware protection": [
-        "Blokovanie reklám a ochrana pred škodlivým softvérom"
+        "Blokovač reklám a ochrana pred malvérom"
       ],
       "Admin console": [
-        "Admin konzola"
+        "Konzola správcu"
       ],
       "Administration Panel": [
         "Panel administrácie"
@@ -5204,7 +5237,7 @@
         "Plánovanie schôdzok s ${ n } rezervačnými stránkami"
       ],
       "Auto-delete Spam and Trash": [
-        "Automatické mazanie nevyžiadanej pošty a koša"
+        "Automatické vymazanie Spamu a Koša"
       ],
       "Auto-reply": [
         "Automatická odpoveď"
@@ -5234,7 +5267,7 @@
         "Správa skupín kontaktov"
       ],
       "Custom and secure business email": [
-        "Zákaznícky prispôsobený a zabezpečený firemný email"
+        "Vlastný a zabezpečený firemný email"
       ],
       "Custom email domains": [
         "Vlastné emailové domény"
@@ -5243,7 +5276,7 @@
         "Vlastné polia"
       ],
       "Custom workspace branding": [
-        "Prispôsobenie pracovného priestoru"
+        "Vlastné brandovanie Workspace"
       ],
       "Data breach monitoring": [
         "Monitorovanie úniku dát"
@@ -5264,7 +5297,7 @@
         "Double hop"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch asistent importu"
+        "Import Assistant v nástroji Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
         "Podpora emailových klientov (cez IMAP/SMTP)"
@@ -5276,10 +5309,10 @@
         "Umožňuje súlad s HIPAA"
       ],
       "Encrypted contact details": [
-        "Šifrované kontaktné údaje"
+        "Zašifrované kontaktné údaje"
       ],
       "Encrypted VPN servers": [
-        "Šifrované VPN servery"
+        "Zašifrované VPN servery"
       ],
       "End-to-end encryption": [
         "End-to-end šifrovanie"
@@ -5291,7 +5324,7 @@
         "Rýchle sťahovanie P2P/BitTorrent"
       ],
       "Free features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and ${ DRIVE_SHORT_APP_NAME }": [
-        "Bezplatné funkcie od ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, a ${ DRIVE_SHORT_APP_NAME }"
+        "Bezplatné funkcie od ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } a ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Fully refundable for 30 days": [
         "Možnosť vrátenia peňazí do 30 dní"
@@ -5300,7 +5333,7 @@
         "Dohoda o spracovaní údajov v zmysle GDPR"
       ],
       "Generate emails with a prompt": [
-        "Generujte emaily len pomocou podnetu"
+        "Generujte emaily pomocou výzvy"
       ],
       "Group management (coming soon)": [
         "Správa skupiny (už čoskoro)"
@@ -5318,10 +5351,10 @@
         "Správa používateľských oprávnení a prístupov"
       ],
       "Multiple admin roles": [
-        "Viacero správcovských rolí"
+        "Viaceré pozície správcu"
       ],
       "No streaming support": [
-        "Žiadna podpora zabezpečeného streamovania"
+        "Žiadna podpora streamovania"
       ],
       "Online document editor": [
         "Online editor dokumentov"
@@ -5333,7 +5366,7 @@
         "Podpora prístupových kľúčov"
       ],
       "Password health": [
-        "Zdravie hesla"
+        "Kondícia hesiel"
       ],
       "Password manager": [
         "Správca hesiel"
@@ -5405,7 +5438,7 @@
         "Zdieľanie súborov bez obmedzenia veľkosti"
       ],
       "Short domain (@pm.me)": [
-        "Skrátený tvar domény (@pm.me)"
+        "Krátka doména (@pm.me)"
       ],
       "Sign in as user": [
         "Prihlásiť sa ako používateľ"
@@ -5414,13 +5447,13 @@
         "Odosielanie pomocou SMTP"
       ],
       "Split tunneling (Android and Windows)": [
-        "Split tunneling (Android a Windows)"
+        "Delené tunelovanie (Android a Windows)"
       ],
       "SSO integration": [
         "SSO integrácia"
       ],
       "Strict no-logs policy": [
-        "Prísna politika neuchovávania záznamov"
+        "Prísne zásady neukladania záznamov"
       ],
       "Support for up to 2 users": [
         "Podpora až pre 2 používateľov"
@@ -5465,7 +5498,7 @@
         "Neobmedzený počet zdieľaných ${ PASS_SHORT_APP_NAME } trezorov na používateľa"
       ],
       "Unlimited vault sharing": [
-        "Neobmedzené zdieľanie trezora"
+        "Neobmedzené zdieľanie trezorov"
       ],
       "Unlimited vaults": [
         "Neobmedzené trezory"
@@ -5477,7 +5510,7 @@
         "Odomknite streamovanie"
       ],
       "Up to ${ n } user": [
-        "Až ${ n } užívateľ",
+        "Až ${ n } používateľ",
         "Až ${ n } používatelia",
         "Až ${ n } používateľov",
         "Až ${ n } používateľov"
@@ -5489,16 +5522,16 @@
         "Až ${ n } používateľov (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Až ${ totalStorageSize } úložného priestoru"
+        "Až ${ totalStorageSize } úložiska"
       ],
       "Use on up to ${ n } device at once": [
-        "Používajte na ${ n } zariadení",
-        "Používajte až na ${ n } zariadeniach súčasne",
-        "Používajte súčasne až na ${ n } zariadeniach",
-        "Používajte súčasne až na ${ n } zariadeniach"
+        "Používajte súčasne až na ${ n } zariadení",
+        "Používajte súčasne až na ${ n } zariadení",
+        "Používajte súčasne až na ${ n } zariadení",
+        "Používajte súčasne až na ${ n } zariadení"
       ],
       "User credential management": [
-        "Správa používateľských údajov"
+        "Správa poverení používateľov"
       ],
       "User session management": [
         "Správa relácií používateľov"
@@ -5507,19 +5540,19 @@
         "Správa používateľského úložiska"
       ],
       "Vault sharing (up to ${ n } person)": [
-        "Zdieľanie trezora (s ${ n } osobou)",
-        "Zdieľanie trezora (s ${ n } osobami)",
+        "Zdieľanie trezora (až s ${ n } osobou)",
+        "Zdieľanie trezora (až s ${ n } osobami)",
         "Zdieľanie trezora (až s ${ n } osobami)",
         "Zdieľanie trezora (až s ${ n } osobami)"
       ],
       "Vault sharing with up to ${ n } person": [
-        "Zdieľanie trezora s ${ n } osobou",
+        "Zdieľanie trezora až s ${ n } osobou",
         "Zdieľanie trezora až s ${ n } osobami",
         "Zdieľanie trezora až s ${ n } osobami",
         "Zdieľanie trezora až s ${ n } osobami"
       ],
       "VPN with ad-blocker and malware protection": [
-        "VPN s blokovaním reklám a ochranou pred malvérom"
+        "VPN s blokovačom reklám a ochranou pred malvérom"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skenujeme dark web a kontrolujeme, či nedošlo k úniku vašich adries alebo aliasov ${ BRAND_NAME }, a ak niečo nájdeme, okamžite vás upozorníme."
@@ -5590,13 +5623,13 @@
         "Základná ochrana a bezpečná spolupráca pre neobmedzený počet používateľov."
       ],
       "For next-level password management and identity protection.": [
-        "Pre správu hesiel a ochranu identity ďalšej úrovne."
+        "Pre správu hesiel a ochranu identity na vyššej úrovni."
       ],
       "Free forever for small teams to securely share accounts and manage users.": [
         "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ],
       "Pay once, secure your passwords and identity forever.": [
-        "Zaplaťte raz a zabezpečte navždy svoje heslá a identity."
+        "Zaplaťte raz a zabezpečte navždy svoje heslá a svoju identitu."
       ],
       "Popular": [
         "Populárne"
@@ -5614,16 +5647,16 @@
         "Bezpečný prístup k internetu odkiaľkoľvek so základným monitorovaním siete"
       ],
       "Secure email with advanced features for your everyday communications.": [
-        "Bezpečný email s pokročilými funkciami pre vašu každodennú komunikáciu."
+        "Zabezpečený email s pokročilými funkciami pre vašu každodennú komunikáciu."
       ],
       "The dedicated VPN solution that provides secure, unrestricted, high-speed access to the internet.": [
         "Špecializované riešenie VPN, ktoré poskytuje bezpečný, neobmedzený a vysokorýchlostný prístup k internetu."
       ],
       "The no-cost starter account designed to empower everyone with privacy by default.": [
-        "Bezplatný štartovací účet, ktorý je navrhnutý tak, aby poskytol súkromie pre všetkých už v základnom nastavení."
+        "Bezplatný štartovací účet navrhnutý tak, aby každému poskytol súkromie už v predvolenom nastavení."
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
-        "Neobmedzené súkromie a viac úložného priestoru až pre 2 používateľov."
+        "Neobmedzené súkromie a viac úložiska pre až 2 používateľov."
       ]
     },
     "new_plans: Subtext": {
@@ -5642,7 +5675,7 @@
         "${ CALENDAR_APP_NAME }: Zabezpečte svoj kalendár pomocou end-to-end šifrovania. Súčasťou je podpora vlastných kalendárov, zdieľanie kalendára a ďalšie funkcie."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované dokumenty a spolupracujte na nich."
+        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané dokumenty a spolupracujte na nich."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Obsahuje automatickú synchronizáciu, šifrované zdieľanie súborov a ďalšie funkcie."
@@ -5651,16 +5684,16 @@
         "${ MAIL_APP_NAME }: Zabezpečte svoje emaily pomocou end-to-end šifrovania. Zahŕňa podporu vlastných emailových domén, 15 emailových adries, neobmedzený počet hide-my-email aliasov a ďalšie."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované tabuľky a spolupracujte na nich."
+        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané hárky a spolupracujte na nich."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
-        "${ VPN_APP_NAME }: Získajte prístup k blokovanému obsahu a surfujte v súkromí. Obsahuje ${ serversAndCountries }, najvyššie rýchlosti VPN, prístup k celosvetovým streamovacím službám, blokovanie malvéru a reklám, rýchle sťahovanie cez BitTorrent a ďalšie."
+        "${ VPN_APP_NAME }: Získajte prístup k blokovanému obsahu a surfujte v súkromí. Obsahuje ${ serversAndCountries }, najvyššie rýchlosti VPN, prístup k celosvetovým streamovacím službám, ochranu pred malvérom a blokovač reklám, rýchle sťahovanie cez BitTorrent a ďalšie."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Prístup k ${ MAIL_APP_NAME } a ${ CALENDAR_APP_NAME } z pohodlia vašej pracovnej plochy"
+        "Prístup k aplikácii ${ MAIL_APP_NAME } a ku kalendáru ${ CALENDAR_APP_NAME } z pohodlia vašej pracovnej plochy"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
-        "Získajte prístup k obsahu na streamovacích službách vrátane Netflix, Disney+ a Prime Video odkiaľkoľvek"
+        "Získajte prístup k obsahu na streamovacích službách vrátane Netflix, Disney+ a Prime Video odkiaľkoľvek."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Adresy majú plnú schopnosť odosielania a prijímania. Používateľ môže mať priradených viacero adries; jedna adresa však nemôže byť priradená viacerým používateľom."
@@ -5669,7 +5702,7 @@
         "Umožňuje vám pristupovať k viacerým sieťam súčasne, napr. streamovať film z inej krajiny a zároveň získať miestne výsledky vyhľadávania"
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Umožňuje vám nastaviť pre vaše prichádzajúce správy automatické odpovedanie (automatická odpoveď)"
+        "Umožňuje vám nastaviť pre vaše prichádzajúce správy automatické odpovedanie (automatická odpoveď)."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Automaticky vymazať správy staršie ako 30 dní z Koša a Spamu"
@@ -5684,28 +5717,28 @@
         "Zvoľte si vlastné časy, kedy chcete dostať upozornenie na email alebo kedy má prísť vaša správa."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Vytvorte si viacero emailových adries pre svoje online identity, napr. JanNakupy@${ domain } pre nákupné účty, JanSpravy@${ domain } pre odber noviniek"
+        "Vytvorte si viacero emailových adries pre svoje online identity, napr. JanNakupy@${ domain } pre nákupné účty, JanSpravy@${ domain } pre odber noviniek."
       ],
       "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
-        "Vytvorte si ${ n } kalendár alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií",
+        "Vytvorte si až ${ n } kalendár alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií",
         "Vytvorte si až ${ n } kalendáre alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií",
-        "Vytvorte si až ${ n } kalendárov alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií",
+        "Vytvorte si až ${ n } kalendára alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií",
         "Vytvorte si až ${ n } kalendárov alebo pridajte kalendáre od priateľov, rodiny, kolegov a organizácií"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Vytvorte až ${ n } emailových adries/aliasov, ktoré môžete priradiť členom rodiny. Použite ich pre online identity, napr. JanNakupy@${ domain } pre nákupné účty."
+        "Vytvorte až ${ n } emailových adries/aliasov, ktoré môžete priradiť členom rodiny. Použite ich na online identity, napr. JanNakupy@${ domain } na nákupné účty."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
         "Vlastné domény pre aliasy, ďalšie poštové schránky, možnosť odosielať emaily z aliasov a ďalšie"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "K súkromným bránam je možné pridať dedikované servery s vyhradenými IP adresami, ktoré umožňujú podrobnejšie nastavenie prístupu"
+        "K súkromným bránam je možné pridať vyhradené servery s vyhradenými IP adresami, ktoré umožňujú podrobnejšie nastavenie prístupu"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
-        "Chráni pred hrozbou VPN súkromia tým, že internetovú prevádzku prenáša cez viacero serverov"
+        "Chráni súkromie VPN pred hrozbou tým, že vašu internetovú prevádzku prenáša cez viacero serverov."
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers.": [
-        "Chráni pred hrozbou VPN súkromia tým, že internetovú prevádzku prenáša cez viacero serverov."
+        "Chráni pred hrozbou pre súkromie VPN tým, že vašu internetovú prevádzku prenáša cez viacero serverov."
       ],
       "Easily share your calendars with your family, friends, or colleagues": [
         "Svoje kalendáre zdieľajte jednoducho s rodinou, priateľmi alebo kolegami"
@@ -5714,10 +5747,10 @@
         "Pošlite email všetkým v skupine pomocou jednej emailovej adresy"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Zabezpečuje, aby ste dostávali všetky emaily odoslané na vašu doménu, aj keď emailová adresa neexistuje, už viac neexistuje alebo má preklep"
+        "Zabezpečuje, aby ste dostávali všetky emaily odoslané na vašu doménu, aj keď emailová adresa neexistuje, už viac neexistuje alebo má preklep."
       ],
       "Force sign-out of user sessions when user credentials are believed to be compromised": [
-        "Vynútenie odhlásenia relácií používateľa, ak sa predpokladá, že poverovacie údaje používateľa sú ohrozené."
+        "Vynútenie odhlásenia používateľských relácií, ak sa predpokladá, že prihlasovacie údaje používateľa sú ohrozené"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "Podpora IMAP je obmedzená na používanie aplikácií pre počítače (napr. Outlook, Apple Mail, Thunderbird) cez ${ MAIL_APP_NAME } Bridge. Cloudové integrácie IMAP momentálne nie sú podporované."
@@ -5732,7 +5765,7 @@
         "Chráni vás blokovaním všetkých sieťových pripojení, keď ste neočakávane odpojení od nášho servera VPN."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Štítky sú jednoduché značky, ktoré môžete pridať do správ, aby ste ich ľahšie našli alebo na ne použili filtre"
+        "Štítky sú jednoduché značky, ktoré môžete pridať do správ, aby ste ich ľahšie našli alebo na ne použili filtre."
       ],
       "Lifetime access to ${ PASS_APP_NAME } + SimpleLogin premium features.": [
         "Doživotný prístup k prémiovým funkciám ${ PASS_APP_NAME } + SimpleLogin."
@@ -5741,7 +5774,7 @@
         "Podobne ako priečinok, aj trezor je pohodlný spôsob organizácie položiek."
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Uzamknite svoje firemné zdroje z verejného internetu a sprístupnite ich len cez vaše súkromné brány"
+        "Uzamknite svoje firemné zdroje pred verejným internetom a sprístupnite ich len cez vaše súkromné brány."
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
         "Spravujte svoje predplatné vrátane prispôsobenia vášho plánu. Akceptované spôsoby platby sú platobná karta, PayPal, kryptomena a bankový prevod."
@@ -5756,46 +5789,46 @@
         "Možnosť zobraziť nesúkromné schránky používateľov tak, ako by to urobil používateľ, vrátane celých správ a kontaktných údajov"
       ],
       "Organization management tool that lets admins add and remove users, manage their access to ${ BRAND_NAME } services, and perform other tasks.": [
-        "Nástroj na správu organizácie, ktorý umožňuje správcom pridávať a odoberať používateľov, spravovať ich prístup k službám ${ BRAND_NAME } a vykonávať ďalšie úlohy."
+        "Nástroj na správu organizácie, ktorý umožňuje správcom pridávať a odstraňovať používateľov, spravovať ich prístup k službám ${ BRAND_NAME } a vykonávať ďalšie úlohy."
       ],
       "Our robust infrastructure ensures you will be able to access your account when you need it": [
-        "Naša robustná infraštruktúra zaisťuje, že budete mať prístup k svojmu účtu, keď ho budete potrebovať"
+        "Naša robustná infraštruktúra zaisťuje, že k svojmu účtu budete môcť pristupovať, keď ho budete potrebovať"
       ],
       "Our servers’ hard disks are fully encrypted with multiple password layers so your data is protected even if our hardware is compromised": [
-        "Pevné disky našich serverov sú plne šifrované viacerými vrstvami hesiel, takže vaše údaje sú chránené aj v prípade, že dôjde k ohrozeniu nášho hardvéru"
+        "Pevné disky našich serverov sú plne zašifrované viacerými vrstvami hesiel, takže vaše údaje sú chránené aj v prípade, že dôjde k ohrozeniu nášho hardvéru."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Prispôsobte si svoj emailový podpis pomocou log, obrázkov, ikon sociálnych médií, odkazov na vaše kontaktné údaje a ďalších"
+        "Prispôsobte si svoj emailový podpis pomocou lôg, obrázkov, ikon sociálnych médií, odkazov na vaše kontaktné údaje a ďalších."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "Telefonická podpora od tímu zákazníckej podpory ${ BRAND_NAME } je k dispozícii počas európskych pracovných hodín pre zákazníkov s minimálne ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } používateľmi."
+        "Telefónna podpora od tímu zákazníckej podpory ${ BRAND_NAME } je k dispozícii počas európskych pracovných hodín pre zákazníkov s minimálne ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } používateľmi."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Zabraňuje prístupu ${ BRAND_NAME } alebo tretím stranám k správam. Jediní ľudia, ktorí môžu čítať správy, sú odosielateľ a zamýšľaný príjemca."
+        "Zabraňuje tomu, aby k správam získali prístup ${ BRAND_NAME } alebo tretie strany. Jediní ľudia, ktorí môžu čítať správy, sú odosielateľ a zamýšľaný príjemca."
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
         "Chráňte každé zariadenie pripojené k vašej WiFi sieti. Je to tiež užitočné, ak máte zariadenia, ktoré priamo nepodporujú nastavenia VPN."
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
-        "Chráňte svoju rodinu pred škodlivými webovými stránkami a získajte prístup k našim vysokorýchlostným serverom VPN, aby ste mohli streamovať svoj obľúbený obsah"
+        "Chráňte svoju rodinu pred škodlivými webovými stránkami a získajte prístup k našim vysokorýchlostným serverom VPN, aby ste mohli streamovať svoj obľúbený obsah."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "Chráňte svoju skutočnú emailovú adresu pred prezradením alebo únikom pomocou aliasov (náhodne vygenerovaná emailová adresa, ktorá preposiela emaily do vašej hlavnej schránky)."
+        "Chráňte svoju skutočnú emailovú adresu pred prezradením alebo únikom pomocou aliasov (náhodne vygenerovaná emailová adresa, ktorá preposiela emaily do vašej hlavnej doručenej pošty)."
       ],
       "Provides the highest level of account security protection and specialist support": [
         "Poskytuje najvyššiu úroveň zabezpečenia účtu a odbornú podporu"
       ],
       "Quickly set up out-of-office messages": [
-        "Rýchle nastavenie správ mimo kancelárie (out-of-office)"
+        "Rýchlo nastavte správy mimo kancelárie."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Rýchlo preneste svoje emaily, kalendáre alebo kontakty od akéhokoľvek poskytovateľa"
       ],
       "Requires a code sent to a mobile phone to sign in. This ensures even if a password is compromised, the account stays secure.": [
-        "Na prihlásenie sa vyžaduje odoslanie kódu na mobilný telefón. To zaisťuje, že aj v prípade prelomenia hesla zostane účet bezpečný."
+        "Na prihlásenie sa vyžaduje kód zaslaný na mobilný telefón. To zaisťuje, že aj v prípade ohrozenia hesla zostane účet bezpečný."
       ],
       "Reset user passwords and reset two-factor authentication on users": [
-        "Obnoviť heslá a dvojstupňové overenie používateľov"
+        "Resetovať heslá používateľov a ich dvojstupňové overenie"
       ],
       "Route your internet traffic through the Tor network with a single click": [
         "Smerujte vašu internetovú prevádzku cez sieť Tor jediným kliknutím"
@@ -5813,10 +5846,10 @@
         "Pozrite si dostupnosť účastníkov stretnutí a ušetrite čas pri ich plánovaní"
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Posielajte emaily veľkým skupinám rýchlo a jednoducho vytvorením toľkých skupín kontaktov, koľko potrebujete (až 100 kontaktov na skupinu)"
+        "Posielajte emaily veľkým skupinám rýchlo a jednoducho vytvorením toľkých skupín kontaktov, koľko potrebujete (až 100 kontaktov na skupinu)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Nastavte filtre pre automatickú odpoveď, triedenie a/alebo označenie emailov"
+        "Nastavte filtre pre automatickú odpoveď, triedenie a/alebo označenie emailov."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "Zdieľajte svoje súbory alebo priečinky s kýmkoľvek pomocou bezpečných a zdieľateľných odkazov"
@@ -5825,16 +5858,16 @@
         "SMTP umožňuje službám alebo zariadeniam tretích strán odosielať emaily prostredníctvom ${ MAIL_APP_NAME }."
       ],
       "Specially designed NetShield protects your device and speeds up your browsing by blocking ads, trackers, and malware": [
-        "Špeciálne navrhnutý NetShield chráni vaše zariadenie a zrýchľuje vaše prehliadanie tým, že blokuje reklamy, sledovače a malvér"
+        "Špeciálne navrhnutý NetShield chráni vaše zariadenie a zrýchľuje vaše prehliadanie tým, že blokuje reklamy, sledovače a malvér."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Úložný priestor zdieľajú ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Úložný priestor je zdieľaný cez ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } a ${ DRIVE_APP_NAME }. Administrátori môžu používateľom vo svojej organizácii prideliť rôznu veľkosť úložného priestoru"
+        "Úložný priestor sa zdieľa medzi aplikáciami ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } a ${ DRIVE_APP_NAME }. Administrátori môžu používateľom vo svojej organizácii prideliť rôznu veľkosť úložného priestoru"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Úložný priestor sa zdieľa medzi používateľmi v ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
+        "Úložný priestor sa zdieľa medzi používateľmi v aplikáciách ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
       ],
       "Support for file-sharing protocols like BitTorrent": [
         "Podpora protokolov na zdieľanie súborov, ako je BitTorrent"
@@ -5843,16 +5876,16 @@
         "Nahrajte logo svojej firmy a prispôsobte tak tímové prostredie na webových aplikáciách ${ BRAND_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Použite svoje vlastné emailové adresy domény, napr. vy@vasemeno.sk"
+        "Použite svoje vlastné emailové adresy domény, napr. vy@vasemeno.sk."
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "Neuchovávame žiadne záznamy používania relácie o tom, čo robíte online, a nezaznamenávame metadáta, ktoré by mohli ohroziť vaše súkromie"
+        "Neuchovávame žiadne záznamy používania relácie o tom, čo robíte online, a nezaznamenávame metadáta, ktoré môžu kompromitovať vaše súkromie."
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "Zaviazali sme sa pomáhať zákazníkom, na ktorých sa vzťahujú predpisy HIPAA/HITECH, zabezpečiť chránené zdravotné informácie (PHI). Podpísané zmluvy BAA sú k dispozícii pre všetkých firemných zákazníkov ${ BRAND_NAME }."
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
-        "Keď sa pripojíte k našej VPN sieti, vaše DNS dopyty prostredníctvom nášho šifrovaného tunela VPN zvyšujú vaše online súkromie a bezpečnosť"
+        "Keď sa pripojíte k našej VPN sieti, vaše DNS dopyty prechádzajú prostredníctvom nášho šifrovaného tunela VPN, čo zvyšuje vaše online súkromie a bezpečnosť."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Pri odosielaní iným používateľom ${ MAIL_APP_NAME } je šifrovanie automatické. Odosielanie používateľom, ktorí nie sú členmi ${ MAIL_APP_NAME_TWO }, vyžaduje pred odoslaním nastavenie hesla."
@@ -5869,7 +5902,7 @@
         "${ n } krajín"
       ],
       "AES 256-bit VPN encryption": [
-        "AES 256bitové VPN šifrovanie"
+        "AES 256-bitové VPN šifrovanie"
       ],
       "Auto-connect": [
         "Automatické pripojenie"
@@ -5887,7 +5920,7 @@
         "Centrálny ovládací panel"
       ],
       "Dedicated server locations in ${ numberOfCountries }+ countries": [
-        "Umiestnenie špecializovaných serverov v ${ numberOfCountries }+ krajinách"
+        "Lokality dedikovaných serverov v ${ numberOfCountries }+ krajinách"
       ],
       "Multi-platform support": [
         "Podpora viacerých platforiem"
@@ -5898,7 +5931,7 @@
       "Support for ${ n } custom email domain": [
         "Podpora pre ${ n } vlastnú emailovú doménu",
         "Podpora pre ${ n } vlastné emailové domény",
-        "Podpora pre ${ n } vlastných emailových domén",
+        "Podpora pre ${ n } vlastnej emailovej domény",
         "Podpora pre ${ n } vlastných emailových domén"
       ]
     },
@@ -5914,27 +5947,27 @@
     },
     "Notification": {
       "\"${ ellipsedName }\" created successfully": [
-        "„${ ellipsedName }“ úspešne vytvorené"
+        "„${ ellipsedName }“ sa úspešne vytvoril"
       ],
       "\"${ ellipsedName }\" moved": [
         "Položka „${ ellipsedName }“ bola presunutá"
       ],
       "\"${ fileName }\" shared": [
-        "\"${ fileName }\" zdieľané"
+        "„${ fileName }“ zdieľané"
       ],
       "\"${ newName }\" renamed successfully": [
-        "Premenovanie „${ newName }“ úspešné"
+        "Premenovanie „${ newName }“ bolo úspešné"
       ],
       "${ count } item could not be moved to trash": [
         "${ count } položku sa nepodarilo presunúť do koša",
         "${ count } položky sa nepodarilo presunúť do koša",
-        "${ count } položiek sa nepodarilo presunúť do koša",
+        "${ count } položky sa nepodarilo presunúť do koša",
         "${ count } položiek sa nepodarilo presunúť do koša"
       ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } položka presunutá",
         "${ numberOfItems } položky presunuté",
-        "${ numberOfItems } položiek presunutých",
+        "${ numberOfItems } položky presunutej",
         "${ numberOfItems } položiek presunutých"
       ],
       "${ numberOfItems } item moved to trash": [
@@ -6009,29 +6042,29 @@
       "Move ${ n } file": [
         "Presunúť ${ n } súbor",
         "Presunúť ${ n } súbory",
-        "Presunúť ${ n } súborov",
+        "Presunúť ${ n } súboru",
         "Presunúť ${ n } súborov"
       ],
       "Move ${ n } folder": [
         "Presunúť ${ n } priečinok",
         "Presunúť ${ n } priečinky",
-        "Presunúť ${ n } priečinkov",
+        "Presunúť ${ n } priečinka",
         "Presunúť ${ n } priečinkov"
       ],
       "Move ${ n } item": [
         "Presunúť ${ n } položku",
         "Presunúť ${ n } položky",
-        "Presunúť ${ n } položiek",
+        "Presunúť ${ n } položky",
         "Presunúť ${ n } položiek"
       ],
       "Public link access updated": [
-        "Verejný prístupový odkaz bol aktualizovaný"
+        "Prístup k verejnému odkazu bol aktualizovaný"
       ],
       "Recent documents updated": [
         "Nedávne dokumenty boli aktualizované"
       ],
       "Report submitted successfully": [
-        "Hlásenie bolo úspešne odoslané"
+        "Hlásenie sa odoslalo"
       ],
       "Setting updated. Editors can change permissions and share.": [
         "Nastavenie aktualizované. Editori môžu meniť oprávnenia a zdieľať."
@@ -6040,13 +6073,13 @@
         "Nastavenie aktualizované. Editori nemôžu meniť oprávnenia ani zdieľať."
       ],
       "The link to your item was deleted": [
-        "Odkaz na vašu položku bol zmazaný"
+        "Odkaz na vašu položku bol vymazaný"
       ],
       "You stopped sharing this item": [
         "Prestali ste zdieľať túto položku"
       ],
       "Your settings have been changed successfully": [
-        "Vaše nastavenia boli úspešne zmenené"
+        "Nastavenia sa zmenili"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -6062,7 +6095,7 @@
         "${ planName } na 12 mesiacov"
       ],
       "${ pricingTitle } offer expires today!": [
-        "${ pricingTitle } ponuka končí dnes!"
+        "Ponuka ${ pricingTitle } vyprší dnes!"
       ],
       "Don't show this again": [
         "Nabudúce nezobrazovať"
@@ -6083,7 +6116,7 @@
         "Využiť ponuku"
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
-        "Posledná šanca získať 80% zľavu na prvý mesiac ${ plan }."
+        "Posledná šanca získať 80 % zľavu na prvý mesiac plánu ${ plan }."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
         "Posledná šanca získať prvý mesiac v rámci ${ plan } za túto cenu."
@@ -6101,7 +6134,7 @@
         "Možno neskôr"
       ],
       "Offer expires ${ formattedDate }.": [
-        "Ponuka skončí ${ formattedDate }."
+        "Ponuka vyprší ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
         "Plaťte ročne, zaistíte si našu najlepšiu ponuku"
@@ -6119,10 +6152,10 @@
         "Táto ponuka sa už nezobrazí."
       ],
       "Upgrade your productivity for just ${ pricingTitle } with ${ planName }": [
-        "Zvýšte úroveň svojej produktivity len za ${ pricingTitle } s ${ planName }"
+        "Zvýšte úroveň svojej produktivity len za ${ pricingTitle } s plánom ${ planName }"
       ],
       "Upgrade your storage for just ${ pricingTitle } with ${ planName }": [
-        "Navýšte svoje úložisko len za ${ pricingTitle } s ${ planName }"
+        "Zvýšte úroveň úložiska len za ${ pricingTitle } s plánom ${ planName }"
       ],
       "When you switch from a monthly to annual subscription.": [
         "Keď prejdete z mesačného na ročné predplatné."
@@ -6131,12 +6164,12 @@
         "V súčasnosti platíte"
       ],
       "Your subscription renews soon": [
-        "Vaše predplatné sa čoskoro obnoví"
+        "Predplatné sa čoskoro obnoví"
       ]
     },
     "Offer fearue": {
       "Encrypted password manager": [
-        "Šifrovaný správca hesiel"
+        "Zašifrovaný správca hesiel"
       ]
     },
     "Offer feature": {
@@ -6150,13 +6183,13 @@
         "Pokročilá ochrana pred hrozbami"
       ],
       "Collaborate with non-${ BRAND_NAME } users": [
-        "Spolupracujte s používateľmi mimo ${ BRAND_NAME }"
+        "Spolupráca s používateľmi mimo ${ BRAND_NAME }"
       ],
       "Custom email domain": [
         "Vlastná emailová doména"
       ],
       "Edit docs online": [
-        "Upravujte dokumenty online"
+        "Úprava dokumentov online"
       ],
       "Email addresses": [
         "Emailové adresy"
@@ -6177,7 +6210,7 @@
         "Úložisko"
       ],
       "Ultrafast VPN servers in 110+ countries": [
-        "Ultra rýchle VPN servery v 110+ krajinách"
+        "Ultrarýchle VPN servery v 110+ krajinách"
       ],
       "Unlimited aliases to protect your identity": [
         "Neobmedzené aliasy na ochranu vašej identity"
@@ -6188,16 +6221,16 @@
         " navštívte naše ${ helpCenterLink } alebo ${ contactSupportLink }."
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
-        "**Pridajte spôsob platby**, aby ste mohli naďalej využívať všetky funkcie aj po uplynutí skúšobnej doby."
+        "**Pridajte spôsob platby**, aby ste mohli naďalej využívať všetky funkcie aj po uplynutí skúšobného obdobia."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Zrušiť môžete kedykoľvek pred týmto termínom.** ${ planTitle } budete môcť bezplatne využívať až do konca skúšobného obdobia."
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Zmenili ste názor po skončení skúšobnej doby?** Ak zrušíte predplatné do 30 dní od prvej platby, vrátime vám peniaze za nevyčerpanú dobu."
+        "**Zmenili ste názor po skončení skúšobného obdobia?** Ak zrušíte predplatné do 30 dní od prvej platby, vrátime vám peniaze za nevyčerpanú dobu."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**Po začatí platnosti predplatného...** môžete do 30 dní predplatné zrušiť a získať pomernú refundáciu."
+        "**Po začatí plného predplatného...** Stále ho môžete do 30 dní zrušiť a získať pomernú refundáciu."
       ],
       "Add a payment method": [
         "Pridať spôsob platby"
@@ -6218,7 +6251,7 @@
         "centrum pomoci"
       ],
       "If you continue after your trial,": [
-        "Ak budete pokračovať aj po skončení skúšobnej doby,"
+        "Ak budete pokračovať aj po skončení skúšobného obdobia,"
       ],
       "If you need help,": [
         "Ak potrebujete pomoc,"
@@ -6227,13 +6260,13 @@
         "Akonáhle začne vaše plné predplatné..."
       ],
       "to keep using all of the features after your trial ends.": [
-        "aby ste mohli naďalej využívať všetky funkcie aj po uplynutí skúšobnej doby."
+        "aby ste mohli naďalej využívať všetky funkcie aj po uplynutí skúšobného obdobia."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
-        "môžete službu zrušiť do 30 dní a získať pomernú refundáciu."
+        "môžete do 30 dní zrušiť a získať pomernú refundáciu."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
-        "Stále môžete zrušiť do 30 dní a získať pomernú náhradu späť."
+        "Stále môžete zrušiť do 30 dní a získať pomernú náhradu."
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Môžete používať ${ planTitle } až do konca skúšobného obdobia bez spoplatnenia."
@@ -6242,7 +6275,7 @@
         "Vaša bezplatná skúšobná verzia sa začala"
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
-        "Vaše plné ${ planTitle } predplatné začína dňa ${ boldEndDate }."
+        "Vaše plné predplatné ${ planTitle } začína dňa ${ boldEndDate }."
       ]
     },
     "Page title": {
@@ -6261,7 +6294,7 @@
         "Bezpečné zdieľanie trezoru"
       ],
       "Secure vault, item and link sharing": [
-        "Zabezpečený trezor, položky a zdieľanie odkazov"
+        "Zabezpečené zdieľanie trezora, položiek a odkazov"
       ]
     },
     "pass_signup_2024: Action": {
@@ -6294,7 +6327,7 @@
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } trezor na používateľa",
         "${ PASS_BASIC_VAULTS } trezory na používateľa",
-        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezora na používateľa",
         "${ PASS_BASIC_VAULTS } trezorov na používateľa"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
@@ -6364,7 +6397,7 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Nesúkromní používatelia môžu byť povýšení na správcu, ak majú inštalačné kľúče"
+        "Nesúkromní používatelia môžu byť povýšení na správcu, keď majú nastavené kľúče"
       ],
       "Organization key does not exist.": [
         "Kľúč organizácie neexistuje."
@@ -6382,7 +6415,7 @@
         "Najprv musí byť aktivovaný kľúč organizácie."
       ],
       "You must delete all groups before generating a new organization key": [
-        "Pred vytvorením nového kľúča organizácie musíte odstrániť všetky skupiny."
+        "Pred vytvorením nového kľúča organizácie musíte vymazať všetky skupiny."
       ],
       "You must privatize all users before generating a new organization key": [
         "Pred vygenerovaním nového kľúča organizácie musíte všetkých používateľov nastaviť ako súkromných"
@@ -6396,7 +6429,7 @@
         "${ formattedPrice } (bez DPH)"
       ],
       "Amount due after trial on ${ formattedDate }": [
-        "Suma splatná po skončení skúšobnej prevádzky dňa ${ formattedDate }"
+        "Suma splatná po skončení skúšobného obdobia dňa ${ formattedDate }"
       ],
       "By switching, you agree to our ${ termsLink }.": [
         "Prechodom súhlasíte s našimi ${ termsLink }."
@@ -6408,7 +6441,7 @@
         "Obnovuje sa za ${ renewPriceStr }, zrušiť môžete kedykoľvek."
       ],
       "terms and conditions": [
-        "zmluvnými podmienkami používania"
+        "zmluvné podmienky používania"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
         "Zľava je platná na ${ renewalsWithCoupon } obnovenie.",
@@ -6417,25 +6450,25 @@
         "Zľava je platná na ${ renewalsWithCoupon } obnovení."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiac. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiace. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiacov. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiacov. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť."
+        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiac. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiace. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiacov. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena platí ${ couponRedemptions } mesiacov. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Špeciálna zľavnená cena platí pre prvý ${ subscriptionLength } mesiac.",
         "Špeciálna zľavnená cena platí pre prvé ${ subscriptionLength } mesiace.",
-        "Špeciálna zľavnená cena platí pre prvých ${ subscriptionLength } mesiacov.",
+        "Špeciálna zľavnená cena platí pre prvých ${ subscriptionLength } mesiaca.",
         "Špeciálna zľavnená cena platí pre prvých ${ subscriptionLength } mesiacov."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Špeciálne zľavnená cena platí prvý mesiac. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr }. Službu môžete kedykoľvek zrušiť."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiac. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiace. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiacov. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
-        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiacov. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť."
+        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiac. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiace. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiacov. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť.",
+        "Špeciálne zľavnená cena ${ priceWithDiscount } platí ${ couponRedemptions } mesiacov. Potom sa automaticky obnoví za ${ renewPriceStr } na 1 mesiac. Službu môžete kedykoľvek zrušiť."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
         "Špeciálna zľavnená cena ${ priceWithDiscount } platí pre prvý ${ subscriptionLength } mesiac.",
@@ -6447,10 +6480,10 @@
         "Špeciálne zľavnená cena ${ priceWithDiscount } platí prvý mesiac. Potom sa každý mesiac automaticky obnoví za ${ renewPriceStr }. Službu môžete kedykoľvek zrušiť."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
-        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiac. Obnovenie môžete kedykoľvek zrušiť.",
-        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiace. Obnovenie môžete kedykoľvek zrušiť.",
-        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiacov. Obnovenie môžete kedykoľvek zrušiť.",
-        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiacov. Obnovenie môžete kedykoľvek zrušiť."
+        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiac. Predplatné môžete kedykoľvek zrušiť.",
+        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiace. Predplatné môžete kedykoľvek zrušiť.",
+        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiacov. Predplatné môžete kedykoľvek zrušiť.",
+        "Potom sa automaticky obnoví za ${ renewPriceStr } na ${ renewalLength } mesiacov. Predplatné môžete kedykoľvek zrušiť."
       ]
     },
     "Placeholder": {
@@ -6470,7 +6503,7 @@
         "Email"
       ],
       "Enter a name": [
-        "Zadajte meno"
+        "Zadajte názov"
       ],
       "Enter a new folder name": [
         "Zadajte nový názov priečinka"
@@ -6488,7 +6521,7 @@
         "Opíšte prosím problém a uveďte akékoľvek chybové správy"
       ],
       "Please select the main reason": [
-        "Prosím vyberte hlavný dôvod"
+        "Vyberte hlavný dôvod, prosím."
       ],
       "Select": [
         "Vybrať"
@@ -6506,7 +6539,10 @@
         "vasa-organizacia"
       ],
       "yourdomain.com": [
-        "vasadomena.com"
+        "vasadomena.sk"
+      ],
+      "New folder": [
+        "Nový priečinok"
       ]
     },
     "Plan description": {
@@ -6568,7 +6604,7 @@
         "Skôr"
       ],
       "Location": [
-        "Umiestnenie"
+        "Lokalita"
       ],
       "Modified": [
         "Upravené"
@@ -6600,7 +6636,7 @@
         "${ referrerRewardAmount } za odporúčanie"
       ],
       "**If you cancel before this date,** you will be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends.": [
-        "**Ak zrušíte pred týmto dátumom**, po skončení skúšobnej doby dôjde k **zníženíu** na ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
+        "**Ak zrušíte pred týmto dátumom**, po skončení skúšobného obdobia dôjde k **zníženiu** na ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "**If you don't subscribe,** you'll be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }.": [
         "**Ak si nepredplatíte,** dôjde k **zníženiu** na ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
@@ -6615,7 +6651,7 @@
         "Po tomto dátume bude váš účet znížený na **${ BRAND_NAME } Free**. Ak si to rozmyslíte, môžete **opätovne obnoviť svoje predplatné** a zachovať si prístup k prémiovým funkciám."
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "Získajte až ${ maxRewardAmount } v kreditoch. Získate ${ referrerRewardAmount }, keď si osoba, ktorú pozvete predplatí ${ BRAND_NAME } plán."
+        "Získajte až ${ maxRewardAmount } v kreditoch. Získate ${ referrerRewardAmount }, keď si osoba, ktorú pozvete, predplatí plán ${ BRAND_NAME }."
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "Užite si **${ planTitle }** zadarmo až do **${ textDate }**."
@@ -6636,7 +6672,7 @@
         "Pozvite priateľov. Získajte kredity."
       ],
       "Invited friends": [
-        "Pozvite priateľov"
+        "Pozvaní priatelia"
       ],
       "Last chance to explore all the powerful features that **${ planTitle }** has to offer.": [
         "Posledná šanca vyskúšať všetky pokročilé funkcie, ktoré ponúka **${ planTitle }**."
@@ -6684,7 +6720,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Registrácia nebola úspešne dokončená."
+        "Prihlásenie sa nepodarilo dokončiť."
       ]
     },
     "Section": {
@@ -6722,7 +6758,7 @@
     },
     "session_recovery:available:action": {
       "Cancel reset": [
-        "Zrušiť obnovenie"
+        "Zrušiť resetovanie"
       ],
       "Reset password": [
         "Resetovať heslo"
@@ -6730,42 +6766,42 @@
     },
     "session_recovery:available:error": {
       "Account recovery not available for legacy address keys": [
-        "Obnovenie účtu nie je k dispozícii pre staršie kľúče adries"
+        "Obnovenie účtu nie je k dispozícii pre kľúče adries Legacy"
       ]
     },
     "session_recovery:available:info": {
       "${ timeRemaining.inDays } day": [
         "${ timeRemaining.inDays } deň",
         "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dní",
+        "${ timeRemaining.inDays } dňa",
         "${ timeRemaining.inDays } dní"
       ],
       "${ timeRemaining.inHours } hour": [
-        "${ timeRemaining.inHours } hodina",
+        "${ timeRemaining.inHours } hodinu",
         "${ timeRemaining.inHours } hodiny",
-        "${ timeRemaining.inHours } hodín",
+        "${ timeRemaining.inHours } hodiny",
         "${ timeRemaining.inHours } hodín"
       ],
       "Password reset request approved (${ user.Email }).": [
-        "Žiadosť o obnovenie hesla bola schválená (${ user.Email })."
+        "Žiadosť o resetovanie hesla bola schválená (${ user.Email })."
       ],
       "Please go to the signed-in device (in the session where the request was initiated) to change your password.": [
-        "Prejdite na prihlásené zariadenie (v relácii, kde bola žiadosť iniciovaná) a zmeňte heslo."
+        "Prejdite na prihlásené zariadenie (v relácii, kde bola žiadosť iniciovaná) a zmeňte heslo, prosím."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
         "Toto povolenie vyprší za ${ timeRemaining.inDays } deň",
         "Toto povolenie vyprší za ${ timeRemaining.inDays } dni",
-        "Toto povolenie vyprší za ${ timeRemaining.inDays } dní",
+        "Toto povolenie vyprší za ${ timeRemaining.inDays } dňa",
         "Toto povolenie vyprší za ${ timeRemaining.inDays } dní"
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
         "Toto povolenie vyprší za ${ timeRemaining.inHours } hodinu",
         "Toto povolenie vyprší za ${ timeRemaining.inHours } hodiny",
-        "Toto povolenie vyprší za ${ timeRemaining.inHours } hodín",
+        "Toto povolenie vyprší za ${ timeRemaining.inHours } hodiny",
         "Toto povolenie vyprší za ${ timeRemaining.inHours } hodín"
       ],
       "This permission expires soon": [
-        "Platnosť tohto povolenia čoskoro uplynie"
+        "Platnosť tohto povolenia čoskoro vyprší"
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Heslo pre účet ${ boldEmail } si teraz môžete ľubovoľne zmeniť po dobu ${ boldDaysRemaining }."
@@ -6774,10 +6810,10 @@
         "Teraz môžete zmeniť heslo pre účet ${ boldEmail }."
       ],
       "You have ${ timeRemaining.inDays } day to reset your password.": [
-        "Na obnovu vášho hesla máte ${ timeRemaining.inDays } deň.",
-        "Na obnovu vášho hesla máte ${ timeRemaining.inDays } dni.",
-        "Na obnovu vášho hesla máte ${ timeRemaining.inDays } dní.",
-        "Na obnovu vášho hesla máte ${ timeRemaining.inDays } dní."
+        "Na resetovanie vášho hesla máte ${ timeRemaining.inDays } deň.",
+        "Na resetovanie vášho hesla máte ${ timeRemaining.inDays } dni.",
+        "Na resetovanie vášho hesla máte ${ timeRemaining.inDays } dňa.",
+        "Na resetovanie vášho hesla máte ${ timeRemaining.inDays } dní."
       ],
       "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "Na obnovu vášho hesla máte ${ timeRemaining.inHours } hodinu.",
@@ -6810,17 +6846,17 @@
     },
     "session_recovery:available:title": {
       "Reset your password": [
-        "Obnoviť heslo"
+        "Resetovať heslo"
       ]
     },
     "session_recovery:cancellation:action": {
       "Cancel password reset": [
-        "Zrušiť obnovenie hesla"
+        "Zrušiť resetovanie hesla"
       ]
     },
     "session_recovery:cancellation:info": {
       "Enter your current password to cancel the password reset process. No other changes will take effect.": [
-        "Zadaním aktuálneho hesla zrušíte proces obnovenia hesla. Žiadne ďalšie zmeny sa neuskutočnia."
+        "Zadaním aktuálneho hesla zrušíte proces resetovania hesla. Žiadne ďalšie zmeny sa neuskutočnia."
       ]
     },
     "session_recovery:cancellation:notification": {
@@ -6830,12 +6866,12 @@
     },
     "session_recovery:cancellation:title": {
       "Cancel password reset?": [
-        "Zrušiť obnovenie hesla?"
+        "Zrušiť resetovanie hesla?"
       ]
     },
     "session_recovery:cancelled:info": {
       "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
-        "Žiadosť o obnovenie hesla bola zrušená (${ user.Email }). Ak ste túto žiadosť nepodali, ${ changePasswordLink }."
+        "Žiadosť o resetovanie hesla bola zrušená (${ user.Email }). Ak ste túto žiadosť nepodali, ${ changePasswordLink }."
       ]
     },
     "session_recovery:cancelled:link": {
@@ -6856,25 +6892,25 @@
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "Zostáva ${ gracePeriodHoursRemaining } hodina",
-        "Zostávajú ${ gracePeriodHoursRemaining } hodiny",
-        "Zostáva ${ gracePeriodHoursRemaining } hodín",
-        "Zostáva ${ gracePeriodHoursRemaining } hodín"
+        "ešte ${ gracePeriodHoursRemaining } hodinu",
+        "ešte ${ gracePeriodHoursRemaining } hodiny",
+        "ešte ${ gracePeriodHoursRemaining } hodiny",
+        "ešte ${ gracePeriodHoursRemaining } hodín"
       ],
       "If you didn’t ask to reset your password, cancel this request now.": [
-        "Ak ste nepožiadali o obnovenie hesla, zrušte teraz túto žiadosť."
+        "Ak ste nepožiadali o resetovanie hesla, zrušte teraz túto žiadosť."
       ],
       "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
-        "Bolo vyžiadané obnovenie hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodinu.",
-        "Bolo vyžiadané obnovenie hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodiny.",
-        "Bolo vyžiadané obnovenie hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodín.",
-        "Bolo vyžiadané obnovenie hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodín."
+        "Bol vyžiadaný reset hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodinu.",
+        "Bol vyžiadaný reset hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodiny.",
+        "Bol vyžiadaný reset hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodiny.",
+        "Bol vyžiadaný reset hesla (${ user.Email }). Heslo si môžete zmeniť za ${ hoursRemaining } hodín."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
-        "Aby sme sa uistili, že sa pokúšate obnoviť heslo naozaj vy, počkáme 72 hodín pred schválením žiadosti. Heslo si môžete zmeniť o ${ boldTimeLeft }. ${ viewRequest }"
+        "Aby sme sa uistili, že sa pokúšate resetovať heslo naozaj vy, počkáme 72 hodín pred schválením žiadosti. Heslo si môžete zmeniť o ${ boldTimeLeft }. ${ viewRequest }"
       ],
       "We received a password reset request for ${ boldEmail }.": [
-        "Dostali sme žiadosť o obnovenie hesla pre ${ boldEmail }."
+        "Dostali sme žiadosť o resetovanie hesla pre ${ boldEmail }."
       ]
     },
     "session_recovery:in_progress:link": {
@@ -6897,32 +6933,32 @@
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining } hodina",
+        "${ gracePeriodHoursRemaining } hodinu",
         "${ gracePeriodHoursRemaining } hodiny",
-        "${ gracePeriodHoursRemaining } hodín",
+        "${ gracePeriodHoursRemaining } hodiny",
         "${ gracePeriodHoursRemaining } hodín"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } je teraz k dispozícii."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "Ak sa odhlásite pred obnovením vášho hesla, môžete stratiť prístup k svojmu účtu."
+        "Ak sa odhlásite pred resetovaním hesla, môžete stratiť prístup k svojmu účtu."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "Ak sa odhlásite bez obnovenia vášho hesla, môžete stratiť prístup k svojmu účtu."
+        "Ak sa odhlásite bez resetovania hesla, môžete stratiť prístup k svojmu účtu."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Heslo budete môcť obnoviť za ${ boldTimeLeft }."
+        "Heslo budete môcť resetovať za ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
       "Password reset": [
-        "Obnovenie hesla"
+        "Reset hesla"
       ]
     },
     "session_recovery:sign_out:title": {
       "Sign out without password reset?": [
-        "Odhlásiť sa bez obnovenia hesla?"
+        "Odhlásiť sa bez resetu hesla?"
       ]
     },
     "sheets_2025:Action": {
@@ -6939,7 +6975,7 @@
         "Otvoriť v ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Otvoriť v ${ appName } (Beta)"
+        "Otvoriť v ${ appName } (beta)"
       ],
       "Tab Separated Values (.tsv)": [
         "Hodnoty oddelené tabulátorom (.tsv)"
@@ -6959,7 +6995,7 @@
         "Nahradiť aktuálny hárok"
       ],
       "Replace data at selected cell": [
-        "Nahradiť údaje vo vybratej bunke"
+        "Nahradiť údaje vo vybranej bunke"
       ],
       "Replace spreadsheet": [
         "Nahradiť tabuľku"
@@ -7100,17 +7136,17 @@
         "Odblokujte streamovaný obsah"
       ],
       "Upgrade": [
-        "Inovovať"
+        "Zvýšiť úroveň"
       ],
       "Upgrade for ${ pricingTitle }": [
-        "Upgradujte na ${ pricingTitle }"
+        "Zvýšiť na ${ pricingTitle }"
       ]
     },
     "specialoffer: Offers": {
       "${ n } month": [
         "${ n } mesiac",
         "${ n } mesiace",
-        "${ n } mesiacov",
+        "${ n } mesiaca",
         "${ n } mesiacov"
       ],
       "/ month": [
@@ -7161,7 +7197,7 @@
         "Získajte 500 GB na bezpečné uloženie všetkých vašich súborov a fotografií"
       ],
       "Get access to ultrafast VPN servers in 110+ countries": [
-        "Získajte prístup k ultra rýchlym VPN serverom vo viac než 110 krajinách"
+        "Získajte prístup k ultrarýchlym VPN serverom vo viac než 110 krajinách"
       ],
       "Get one plan that includes it all, get ${ BRAND_NAME } Unlimited": [
         "Získajte jeden plán, ktorý zahŕňa všetko, získajte ${ BRAND_NAME } Unlimited"
@@ -7173,26 +7209,26 @@
         "Udržujte si svoje heslá v bezpečí a usporiadané vo viacerých trezoroch"
       ],
       "Protect your account from threats with Sentinel": [
-        "Chráňte svoj účet pred hrozbami so Sentinelom"
+        "Chráňte svoj účet pred hrozbami s doplnkom Sentinel"
       ],
       "Upgrade and save more with 2 years of ${ planName }": [
-        "Inovujte a ušetrite viac s 2 rokmi ${ planName }"
+        "Zvýšte úroveň a ušetrite viac s 2 rokmi ${ planName }"
       ]
     },
     "specialoffer: Tooltip": {
       "Access blocked content and browse privately. Includes 1700 servers in 60+ countries, highest VPN speed, 10 VPN connections, worldwide streaming services, malware and ad-blocker, and more.": [
-        "Získajte prístup k zablokovanému obsahu a prehliadajte v súkromí. Zahŕňa 1700 serverov vo viac ako 60 krajinách, najvyššiu rýchlosť VPN, 10 pripojení VPN, celosvetové streamovacie služby, blokovanie malvéru a reklám a ďalšie."
+        "Získajte prístup k zablokovanému obsahu a prehliadajte v súkromí. Zahŕňa 1700 serverov vo viac ako 60 krajinách, najvyššiu rýchlosť VPN, 10 pripojení VPN, celosvetové streamovacie služby, malvér, blokovač reklám a ďalšie."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
         "Zahŕňa podporu pre 3 vlastné emailové domény, 15 emailových adries, neobmedzený počet hide-my-email aliasov, zdieľanie kalendára a ďalšie."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Zahŕňa automatickú synchronizáciu, šifrované zdieľanie súborov a ďalšie funkcie."
+        "Zabezpečte svoje súbory pomocou zašifrovaného cloudového úložiska. Zahŕňa automatickú synchronizáciu, zašifrované zdieľanie súborov a ďalšie funkcie."
       ]
     },
     "Spotlight": {
       "A link to this item has been saved in your drive. You can access it later in the 'Shared with me' section.": [
-        "Odkaz na túto položku bol uložený na vašom disku. Prístup k nemu môžete získať neskôr v časti \"Zdieľané so mnou\"."
+        "Odkaz na túto položku bol uložený na vašom disku. Prístup k nemu môžete získať neskôr v časti „Zdieľané so mnou“."
       ],
       "To edit this document, create a copy that you can modify.": [
         "Ak chcete tento dokument upraviť, vytvorte si kópiu, ktorú môžete meniť."
@@ -7211,7 +7247,7 @@
     },
     "State": {
       "Canceling your subscription, please wait": [
-        "Rušenie vášho predplatného, počkajte prosím"
+        "Rušenie vášho predplatného, počkajte, prosím"
       ]
     },
     "Status": {
@@ -7224,10 +7260,10 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Navýšiť úložisko"
+        "Zvýšiť úroveň úložiska"
       ],
       "Your current storage:": [
-        "Vaše aktuálne úložisko:"
+        "Aktuálne úložisko:"
       ]
     },
     "storage_split: action": {
@@ -7240,21 +7276,21 @@
         "Úložisko pre údaje generované pomocou ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } a ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "Až ${ totalStorageSize } úložného priestoru"
+        "Až ${ totalStorageSize } úložného priestoru v aplikácii Drive"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "Až ${ totalStorageSize } úložisko pošty"
+        "Až ${ totalStorageSize } úložného priestoru v aplikácii Mail"
       ]
     },
     "storage_split: info": {
       "${ app } storage": [
-        "${ app } uložisko"
+        "úložisko ${ app }"
       ],
       "${ app } storage used": [
-        "${ app } využitého úložiska"
+        "Využité úložisko aplikácie ${ app }"
       ],
       "${ storage } ${ percentage }% full": [
-        "${ storage } ${ percentage }% využitých"
+        "${ storage } je plné na ${ percentage } %"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
         "Znížením predplatného prídete o nasledujúce benefity. Naozaj chcete pokračovať?"
@@ -7269,16 +7305,16 @@
         "Využité úložisko"
       ],
       "To continue using ${ BRAND_NAME } products, free up space or ${ upgrade }": [
-        "Ak chcete naďalej používať produkty ${ BRAND_NAME }, uvoľnite miesto alebo ${ upgrade }"
+        "Ak chcete naďalej používať produkty ${ BRAND_NAME }, uvoľnite miesto alebo ${ upgrade }."
       ],
       "To send or receive emails, free up space or ${ upgrade }": [
         "Ak chcete odosielať alebo prijímať emaily, uvoľnite miesto alebo ${ upgrade }"
       ],
       "To upload or sync files, free up space or ${ upgrade }": [
-        "Ak chcete nahrať alebo synchronizovať súbory, uvoľnite miesto alebo ${ upgrade }"
+        "Ak chcete nahrať alebo synchronizovať súbory, uvoľnite miesto alebo ${ upgrade }."
       ],
       "upgrade for more storage": [
-        "upgrajdujte pre väčšie úložisko"
+        "zvýšte úroveň a získajte viac úložiska"
       ],
       "You still have **${ daysRemaining }** day left on your **${ currentPlanName }** plan.": [
         "Stále vám zostáva **${ daysRemaining }** deň vo vašom pláne **${ currentPlanName }**.",
@@ -7287,19 +7323,19 @@
         "Stále vám zostáva **${ daysRemaining }** dní vo vašom pláne **${ currentPlanName }**."
       ],
       "Your ${ appStorage } is almost full": [
-        "Vaše úložisko ${ appStorage } je takmer plné"
+        "Vaše ${ appStorage } je takmer plné"
       ],
       "Your ${ appStorage } is full": [
         "Vaše ${ appStorage } je plné"
       ],
       "Your ${ productString } is ${ percentage }% full. ${ cta }.": [
-        "Vaše ${ productString } je zaplnené na ${ percentage }%. ${ cta }."
+        "Vaše ${ productString } je zaplnené na ${ percentage } %. ${ cta }."
       ],
       "Your ${ productString } is full. ${ cta }.": [
         "Vaše ${ productString } je plné. ${ cta }."
       ],
       "Your storage is ${ percentage }% full. ${ cta }.": [
-        "Vaše úložisko je zaplnené na ${ percentage }%. ${ cta }."
+        "Vaše úložisko je zaplnené na ${ percentage } %. ${ cta }."
       ],
       "Your storage is full": [
         "Vaše úložisko je plné"
@@ -7314,7 +7350,7 @@
         "Stratíte prístup k ďalšiemu úložisku, emailovým adresám, aliasom, kalendárom a tiež k prioritnej podpore."
       ],
       "You’ll lose access to the highest VPN speed, protection for 10 devices, high-speed streaming, ad-blocker and malware protection, as well as priority support.": [
-        "Stratíte prístup k najvyššej rýchlosti VPN, ochrane 10 zariadení, vysokorýchlostnému streamovaniu, blokovaniu reklám a malvéru, ako aj prioritnej podpore."
+        "Stratíte prístup k najvyššej rýchlosti VPN, ochrane 10 zariadení, vysokorýchlostnému streamovaniu, blokovaču reklám a ochrane pred malvérom, ako aj prioritnej podpore."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
         "Stratíte prístup k neobmedzenému počtu prihlásení a poznámok, neobmedzenému počtu hide-my-email aliasov, 20 trezorom, ako aj prioritnej podpore."
@@ -7322,10 +7358,10 @@
     },
     "Subscription attribute": {
       "${ n } free VPN connection per user": [
-        "${ n } VPN pripojenie zdarma na používateľa",
-        "${ n } VPN pripojenia zdarma na používateľa",
-        "${ n } VPN pripojení zdarma na používateľa",
-        "${ n } VPN pripojení zdarma na používateľa"
+        "${ n } bezplatné VPN pripojenie na používateľa",
+        "${ n } bezplatné VPN pripojenia na používateľa",
+        "${ n } bezplatných VPN pripojení na používateľa",
+        "${ n } bezplatných VPN pripojení na používateľa"
       ],
       "${ n } high-speed VPN connection": [
         "${ n } vysokorýchlostné VPN pripojenie",
@@ -7348,7 +7384,7 @@
       "VPN connection for ${ n } device per user": [
         "VPN pripojenie pre ${ n } zariadenie na používateľa",
         "VPN pripojenie pre ${ n } zariadenia na používateľa",
-        "VPN pripojenie pre ${ n } zariadení na používateľa",
+        "VPN pripojenie pre ${ n } zariadenia na používateľa",
         "VPN pripojenie pre ${ n } zariadení na používateľa"
       ]
     },
@@ -7357,7 +7393,7 @@
         "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+        "Google Play: prihláste sa do svojho účtu v Obchode Play a potom stlačte ${ subscriptions }."
       ],
       "Got it": [
         "Rozumiem"
@@ -7366,7 +7402,7 @@
         "Stačí sa prihlásiť do účtu v Apple App Store a vybrať ${ subscriptions }."
       ],
       "Just sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Prihláste sa do Obchodu Play a potom stlačte ${ subscriptions }."
+        "Stačí sa prihlásiť do účtu v Obchode Play a potom stlačiť ${ subscriptions }."
       ],
       "Manage your subscription on ${ subscriptionManager }": [
         "Spravujte svoje predplatné na ${ subscriptionManager }"
@@ -7389,12 +7425,12 @@
     },
     "subscription downgrading info": {
       "The subscription will be downgraded at the end of the billing cycle.": [
-        "Na konci fakturačného cyklu sa predplatné zníži."
+        "Na konci fakturačného obdobia sa predplatné zníži."
       ]
     },
     "subscription reminder": {
       "15 GB storage": [
-        "15 GB úložisko"
+        "15 GB úložiska"
       ],
       "and 15 more premium features": [
         "a ďalších 15 prémiových funkcií"
@@ -7409,7 +7445,7 @@
         "Desktopová aplikácia"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Pomôžte nám udržať bezpečný a súkromný internet pre všetkých. Prejdite na platený tarif."
+        "Pomôžte nám udržať bezpečný a súkromný internet pre všetkých. Zvýšte úroveň na platený plán."
       ],
       "No ads or tracking": [
         "Žiadne reklamy alebo sledovanie"
@@ -7435,21 +7471,21 @@
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } úložisko na používateľa"
+        "${ planMaxSpace } úložiska na používateľa"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
-        "${ planName } vám poskytne všetky aplikácie, všetky funkcie, predbežný prístup k novým verziám a všetko, čo potrebujete, aby ste mali svoje dáta a ich zabezpečenie pod kontrolou."
+        "${ planName } vám poskytne všetky aplikácie, všetky funkcie, skorší prístup k novým verziám a všetko, čo potrebujete, aby ste mali svoje dáta a ich zabezpečenie pod kontrolou."
       ],
       "${ planNumberOfDomains } custom email domain": [
         "${ planNumberOfDomains } vlastná emailová doména",
         "${ planNumberOfDomains } vlastné emailové domény",
-        "${ planNumberOfDomains } vlastných emailových domén",
+        "${ planNumberOfDomains } vlastnej emailovej domény",
         "${ planNumberOfDomains } vlastných emailových domén"
       ],
       "${ planNumberOfEmails } email address": [
         "${ planNumberOfEmails } emailová adresa",
         "${ planNumberOfEmails } emailové adresy",
-        "${ planNumberOfEmails } emailových adries",
+        "${ planNumberOfEmails } emailovej adresy",
         "${ planNumberOfEmails } emailových adries"
       ],
       "Folders, labels, and custom filters": [
@@ -7467,7 +7503,7 @@
         "Emailová adresa skopírovaná do schránky"
       ],
       "Preference saved": [
-        "Nastavenie uložené"
+        "Preferencia bola uložená"
       ],
       "Problem reported": [
         "Problém nahlásený"
@@ -7492,7 +7528,7 @@
         "Vytvorte si bezpečné prihlasovacie údaje na všetkých svojich zariadeniach. Zahŕňa neobmedzené aliasy, 20 trezorov, integrované 2FA, automatické dopĺňanie platobných kariet a ďalšie."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
-        "Zahŕňa 2950+ serverov vo viac ako 65 krajinách, pripojenie až 10 zariadení, prístup k celosvetovým streamovacím službám, blokovanie malvéru a reklám a ďalšie."
+        "Zahŕňa 2950+ serverov vo viac ako 65 krajinách, pripojenie až 10 zariadení, prístup k celosvetovým streamovacím službám, blokovanie malvéru a blokovač reklám a ďalšie."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
         "Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Zahŕňa históriu verzií, zdieľanie šifrovaných súborov a ďalšie."
@@ -7516,25 +7552,25 @@
       "${ ceilDays } day": [
         "${ ceilDays } deň",
         "${ ceilDays } dni",
-        "${ ceilDays } dní",
+        "${ ceilDays } dňa",
         "${ ceilDays } dní"
       ],
       "${ ceilHours } hour": [
         "${ ceilHours } hodina",
         "${ ceilHours } hodiny",
-        "${ ceilHours } hodín",
+        "${ ceilHours } hodiny",
         "${ ceilHours } hodín"
       ],
       "${ ceilMinutes } minute": [
         "${ ceilMinutes } minúta",
         "${ ceilMinutes } minúty",
-        "${ ceilMinutes } minút",
+        "${ ceilMinutes } minúty",
         "${ ceilMinutes } minút"
       ],
       "${ seconds } second": [
         "${ seconds } sekunda",
         "${ seconds } sekundy",
-        "${ seconds } sekúnd",
+        "${ seconds } sekundy",
         "${ seconds } sekúnd"
       ]
     },
@@ -7543,7 +7579,7 @@
         "${ BRAND_NAME } Scribe, asistent písania"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } asistenta písania"
+        "${ LUMO_SHORT_APP_NAME } asistent písania"
       ],
       "Account recovery": [
         "Obnovenie účtu"
@@ -7558,7 +7594,7 @@
         "Účet dočasne zablokovaný"
       ],
       "Add files from ${ DRIVE_APP_NAME }": [
-        "Pridať súbory z ${ DRIVE_APP_NAME }"
+        "Pridať súbory z aplikácie ${ DRIVE_APP_NAME }"
       ],
       "Add user": [
         "Pridať používateľa"
@@ -7582,7 +7618,7 @@
         "CAPTCHA"
       ],
       "Change access to viewer?": [
-        "Zmeniť prístup čitateľovi?"
+        "Zmeniť prístup na čitateľa?"
       ],
       "Change password": [
         "Zmeniť heslo"
@@ -7645,7 +7681,7 @@
         "Zahodiť"
       ],
       "Discard changes?": [
-        "Zrušiť zmeny?"
+        "Zahodiť zmeny?"
       ],
       "Do you already own a domain?": [
         "Už vlastníte doménu?"
@@ -7687,7 +7723,7 @@
         "Chyba synchronizácie"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "Získajte **${ referralInfo.uiData.refereeRewardAmount }** v kreditoch s ${ planTitle }"
+        "Získajte **${ referralInfo.uiData.refereeRewardAmount }** v kreditoch s plánom ${ planTitle }"
       ],
       "Get more from your VPN": [
         "Získajte zo svojej VPN viac"
@@ -7702,7 +7738,7 @@
         "Centrum pomoci"
       ],
       "High security for your account": [
-        "Vysoké zabezpečenie vášho účtu"
+        "Vysoké zabezpečenie účtu"
       ],
       "How does it all work?": [
         "Ako to všetko funguje?"
@@ -7714,7 +7750,7 @@
         "Ako funguje vaša bezplatná skúšobná verzia"
       ],
       "Human verification": [
-        "Overenie, že nie ste robot"
+        "Overenie človeka"
       ],
       "Information exposed in breach": [
         "Informácie odhalené pri úniku"
@@ -7729,7 +7765,7 @@
         "Vytvoriť kópiu"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
-        "Vytvoriť kópiu v ${ DRIVE_APP_NAME }"
+        "Vytvoriť kópiu do aplikácie ${ DRIVE_APP_NAME }"
       ],
       "Make a secure connection your default": [
         "Nastavte zabezpečené pripojenie ako predvolené"
@@ -7774,10 +7810,10 @@
         "Fotografie"
       ],
       "Previous": [
-        "Predchádzajúci"
+        "Predchádzajúca"
       ],
       "Private browsing vs VPN": [
-        "Súkromné surfovanie v porovnaní s VPN"
+        "Súkromné prehliadanie v porovnaní s VPN"
       ],
       "Problems Detected": [
         "Zistené problémy"
@@ -7810,13 +7846,13 @@
         "Požiadavka odoslaná"
       ],
       "Save it for later in ${ DRIVE_APP_NAME }": [
-        "Uložiť na neskôr v ${ DRIVE_APP_NAME }"
+        "Uložiť na neskôr v aplikácii ${ DRIVE_APP_NAME }"
       ],
       "Security center": [
         "Centrum zabezpečenia"
       ],
       "Select link expiration date": [
-        "Vyberte koniec platnosti odkazu"
+        "Vyberte dátum expirácie odkazu"
       ],
       "Set recovery methods": [
         "Nastaviť metódy obnovenia"
@@ -7840,13 +7876,13 @@
         "Nastavenia pre ${ sharedFileName }"
       ],
       "Share \"${ fileName }\"": [
-        "Zdieľať \"${ fileName }\""
+        "Zdieľať „${ fileName }“"
       ],
       "Share your calendar with your team": [
         "Zdieľajte svoj kalendár so svojím tímom"
       ],
       "Share your link": [
-        "Zdieľajte váš odkaz"
+        "Zdieľať odkaz"
       ],
       "Shared with me": [
         "Zdieľané so mnou"
@@ -7900,22 +7936,22 @@
         "Tabuľka bez názvu ${ date }"
       ],
       "Upgrade to ${ planName }": [
-        "Navýšiť na ${ planName }"
+        "Zvýšiť úroveň na plán ${ planName }"
       ],
       "Upgrade to keep your premium benefits.": [
         "Zvýšte si úroveň, aby ste si zachovali svoje prémiové výhody."
       ],
       "Upgrade your productivity for ${ formattedPrice } with ${ planName }": [
-        "Zvýšte úroveň svojej produktivity za ${ formattedPrice } s ${ planName }"
+        "Zvýšte úroveň svojej produktivity za ${ formattedPrice } s plánom ${ planName }"
       ],
       "Upgrade your storage for ${ formattedPrice } with ${ planName }": [
-        "Navýšte svoje úložisko za ${ formattedPrice } s ${ planName }"
+        "Zvýšte úroveň úložiska za ${ formattedPrice } s plánom ${ planName }"
       ],
       "Upload and share files": [
         "Nahrávanie a zdieľanie súborov"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
-        "Používajte ${ VPN_SHORT_APP_NAME } na ochranu osobných údajov"
+        "Používajte ${ VPN_SHORT_APP_NAME } na ochranu súkromia údajov"
       ],
       "Verify it’s you": [
         "Overiť, že ste to vy"
@@ -7945,13 +7981,22 @@
         "Váš účet je chránený"
       ],
       "Your document cannot be loaded": [
-        "Váš dokument nemožno načítať"
+        "Dokument nemožno načítať"
       ],
       "Your exposed information": [
         "Vaše odhalené informácie"
       ],
       "Your subdomain is ready": [
         "Vaša subdoména je pripravená"
+      ],
+      "Move ${ count } item": [
+        "Presunúť ${ count } položku",
+        "Presunúť ${ count } položky",
+        "Presunúť ${ count } položiek",
+        "Presunúť ${ count } položiek"
+      ],
+      "Save to folder": [
+        "Uložiť do priečinka"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7967,10 +8012,10 @@
         "Pridajte email alebo telefón na obnovenie, aby ste si mohli resetovať heslo, ak ho zabudnete."
       ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
-        "Tento zdieľaný súbor pridajte do svojho ${ DRIVE_APP_NAME } pre neskorší jednoduchý prístup."
+        "Tento zdieľaný súbor pridajte do svojej aplikácie ${ DRIVE_APP_NAME } na neskorší jednoduchý prístup."
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
-        "Automaticky prepínať medzi preferovanými motívmi počas dňa a noci, synchronizovane s motívmi vášho systému"
+        "Automaticky prepínať medzi preferovanými motívmi počas dňa a noci, synchronizovane s dennými a nočnými režimami vášho systému"
       ],
       "Change shared item settings": [
         "Zmeniť nastavenia zdieľanej položky"
@@ -7988,7 +8033,7 @@
         "Správa a názov súboru sú uložené so šifrovaním s nulovým prístupom, ak sú súčasťou emailu"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Nie všetky informácie, ktoré sú tu uvedené, boli sprístupnené všetkým používateľom."
+        "Nie všetky informácie uvedené tu boli odhalené všetkým používateľom."
       ],
       "Shared with end-to-end encryption": [
         "Zdieľané s end-to-end šifrovaním"
@@ -7997,7 +8042,7 @@
         "Niektoré vaše údaje sú zamknuté. Odomknite ich pomocou metódy obnovenia."
       ],
       "This link has expired. Please extend expiration date": [
-        "Platnosť tohto odkazu vypršala. Predĺžte dátum vypršania platnosti, prosím."
+        "Tento odkaz expiroval. Predĺžte dátum expirácie, prosím."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Pokiaľ nie sú dešifrované, zašifrované heslá zostávajú v bezpečí, aj keď sú odhalené."
@@ -8042,7 +8087,7 @@
         "Všetky prémiové funkcie z vášho aktuálneho plánu"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Zľavy sa vzťahujú na štandardné mesačné ceny. Vaše predplatné sa po skončení fakturačného cyklu obnoví za štandardnú ročnú sadzbu."
+        "Zľavy sa vzťahujú na štandardné mesačné ceny. Vaše predplatné sa po skončení fakturačného obdobia obnoví za štandardnú ročnú sadzbu."
       ]
     },
     "tryduo2026: Title": {
@@ -8077,35 +8122,38 @@
         "Tento používateľ získa práva správcu pri najbližšom prihlásení."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Navýšte úroveň na podporovaný plán, aby ste mohli využívať pozície správcov."
+        "Zvýšte úroveň na podporovaný plán, aby ste mohli využívať pozície správcov."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Svoje vlastné role nemôžete zmeniť. Požiadajte iného správcu, aby ich zmenil."
+        "Svoje pozície nemôžete zmeniť. Požiadajte iného správcu, aby ich zmenil."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Akonáhle používateľ prijme pozvánku, budete môcť priradiť pozície."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Pozíciu správcu organizácie nie je možné zmeniť, kým ste v účte iného používateľa. Ak ju chcete zmeniť, prihláste sa do vlastného účtu."
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znak",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaky",
-        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov",
+        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaku",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov"
       ],
       "Try a shorter username (${ n } character max)": [
         "Skúste kratšie používateľské meno (max. ${ n } znak)",
         "Skúste kratšie používateľské meno (max. ${ n } znaky)",
-        "Skúste kratšie používateľské meno (max. ${ n } znakov)",
+        "Skúste kratšie používateľské meno (max. ${ n } znaku)",
         "Skúste kratšie používateľské meno (max. ${ n } znakov)"
       ]
     },
     "Validation Error": {
       "Name must be ${ MAX_NAME_LENGTH } character long at most": [
-        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znak",
-        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znaky",
-        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov",
-        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov"
+        "Názov môže obsahovať maximálne ${ MAX_NAME_LENGTH } znak",
+        "Názov môže obsahovať maximálne ${ MAX_NAME_LENGTH } znaky",
+        "Názov môže obsahovať maximálne ${ MAX_NAME_LENGTH } znaku",
+        "Názov môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov"
       ],
       "Name must not be empty": [
         "Názov nemôže byť prázdny"
@@ -8132,14 +8180,14 @@
       "${ n } device": [
         "${ n } zariadenie",
         "${ n } zariadenia",
-        "${ n } zariadení",
+        "${ n } zariadenia",
         "${ n } zariadení"
       ],
       "${ n } server": [
         "${ n } server",
-        "${ n } servery",
-        "${ n } serverov",
-        "${ n } serverov"
+        "${ n }+ servery",
+        "${ n }+ servera",
+        "${ n }+ serverov"
       ],
       "${ n } VPN connection": [
         "${ n } VPN pripojenie",
@@ -8150,14 +8198,14 @@
       "${ numberOfCountries } country": [
         "${ numberOfCountries } krajina",
         "${ numberOfCountries } krajiny",
-        "${ numberOfCountries } krajín",
+        "${ numberOfCountries } krajiny",
         "${ numberOfCountries } krajín"
       ],
       "${ numberOfServers } across ${ numberOfCountries } country": [
         "${ numberOfServers } v ${ numberOfCountries } krajine",
-        "${ numberOfServers } v ${ numberOfCountries } krajinách",
-        "${ numberOfServers } v ${ numberOfCountries } krajinách",
-        "${ numberOfServers } v ${ numberOfCountries } krajinách"
+        "${ numberOfServers } v ${ numberOfCountries }+ krajinách",
+        "${ numberOfServers } v ${ numberOfCountries }+ krajinách",
+        "${ numberOfServers } v ${ numberOfCountries }+ krajinách"
       ],
       "${ numberOfServers } in ${ numberOfCountries } country": [
         "${ numberOfServers } v ${ numberOfCountries } krajine",
@@ -8168,7 +8216,7 @@
       "Auto-selects from ${ numberOfCountries } country": [
         "Automatický výber z ${ numberOfCountries } krajiny",
         "Automatický výber z ${ numberOfCountries } krajín",
-        "Automatický výber z ${ numberOfCountries } krajín",
+        "Automatický výber z ${ numberOfCountries } krajiny",
         "Automatický výber z ${ numberOfCountries } krajín"
       ],
       "Servers in ${ numberOfCountries }+ country": [
@@ -8188,7 +8236,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Prístup k Secure core serverom, rýchle P2P/BitTorrent sťahovanie, TOR cez VPN a ďalšie."
+        "Prístup k Secure Core serverom, rýchle sťahovanie P2P/BitTorrent, Tor cez VPN a ďalšie."
       ]
     },
     "wallet_signup_2024: Info": {
@@ -8201,20 +8249,20 @@
       "${ n } account per wallet": [
         "${ n } účet na peňaženku",
         "${ n } účty na peňaženku",
-        "${ n } účtov na peňaženku",
+        "${ n } účtu na peňaženku",
         "${ n } účtov na peňaženku"
       ],
       "${ n } wallet": [
         "${ n } peňaženka",
         "${ n } peňaženky",
-        "${ n } peňaženiek",
+        "${ n } peňaženky",
         "${ n } peňaženiek"
       ],
       "Bitcoin via Email": [
         "Bitcoin cez email"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
-        "Zašifrovaná a bezpečná emailová adresa ${ MAIL_APP_NAME }. Môžete jednoducho odoslať Bitcoin komukoľvek pomocou ich ${ BRAND_NAME } mena."
+        "Zašifrovaná a bezpečná emailová adresa ${ MAIL_APP_NAME }. Môžete jednoducho odoslať Bitcoin komukoľvek len pomocou ${ BRAND_NAME } mena."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
         "Bezpečne vymieňajte Bitcoin prostredníctvom emailu namiesto zložitých, 26-znakových bitcoinových adries, ktoré sú náchylné na chybu"
@@ -8222,7 +8270,7 @@
     },
     "wallet_signup_2024:app-switcher": {
       "A safer way to hold Bitcoin": [
-        "Bezpečnejší spôsob ako vlastniť Bitcoin"
+        "Bezpečnejší spôsob, ako vlastniť Bitcoin"
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -8232,28 +8280,42 @@
     },
     "Warning": {
       "A change from another editor could not be read and is missing from this page.": [
-        "Zmenu od iného spolupracovníka sa nepodarilo načítať a na tejto stránke chýba."
+        "Zmena od iného editora sa nedala prečítať a na tejto stránke chýba."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Hlásenia nie sú zabezpečené end-to-end šifrovaním, neposielajte žiadne citlivé informácie, prosím."
+        "Hlásenia nie sú end-to-end šifrované, neposielajte žiadne citlivé informácie, prosím."
       ],
       "Some of the document could not be read, so editing is disabled.": [
         "Časť dokumentu nebolo možné prečítať, preto je úprava zakázaná."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
-        "Nastavenie dátumu a času na vašom zariadení nie sú synchronizované. ${ learnMore }"
+        "Nastavenia dátumu a času na vašom zariadení nie sú synchronizované. ${ learnMore }"
       ],
       "This will replace all the data in the spreadsheet": [
         "Týmto krokom sa nahradia všetky údaje v tabuľke."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Bohužiaľ nie sme momentálne dostupní. Ak chcete popísať svoj problém, vyplňte nižšie uvedený formulár. Budeme sa ním zaoberať a kontaktovať vás, až budeme opäť online."
+        "Bohužiaľ, momentálne nie sme online. Ak chcete popísať svoj problém, vyplňte nižšie uvedený formulár, prosím. Budeme sa ním zaoberať a ozveme sa vám, keď budeme opäť online."
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Bezplatná skúšobná verzia končí ${ textDate }. ${ action }"
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Vaše skúšobné obdobie skončí dňa ${ textDate }. Ak ho zrušíte pred ${ textDate }, nebudú vám účtované žiadne poplatky. ${ action }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } priečinok",
+        "${ count } priečinky",
+        "${ count } priečinka",
+        "${ count } priečinkov"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } položka",
+        "${ itemCount } položky",
+        "${ itemCount } položky",
+        "${ itemCount } položiek"
       ]
     }
   }
