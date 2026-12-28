@@ -67,6 +67,7 @@ export const PersonalMeetingRowUpsell = () => {
                                     shape="ghost"
                                     disabled
                                     icon
+                                    aria-label={c('Action').t`Generate a new meeting link`}
                                 >
                                     <IcArrowsRotate />
                                 </Button>
@@ -81,6 +82,7 @@ export const PersonalMeetingRowUpsell = () => {
                                 shape="ghost"
                                 disabled
                                 icon
+                                aria-label={c('Action').t`Copy link`}
                             >
                                 <IcSquares />
                             </Button>
