@@ -74,8 +74,4 @@
 .button.is-disabled.pre-join-details-join-button-awaiting-name {
 	pointer-events: auto;
 	cursor: default;
-
-	&:focus-visible {
-		opacity: 1;
-	}
 }

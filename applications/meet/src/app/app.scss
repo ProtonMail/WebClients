@@ -551,6 +551,21 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 // https://www.figma.com/design/enM75uGIsAX3EyyVwVtd7Z/Proton-Meet----Design-Decisions?node-id=9935-46039&m=dev
 // While loading ([aria-busy='true']), each class keeps its own background instead of the disabled one from ButtonLike.scss
 button {
+	&.button,
+	&.button-underline {
+		&:is([disabled], .is-disabled):not([aria-busy='true'], .no-disabled-styles) {
+			color: var(--text-disabled) !important;
+
+			&:not(.participant-list-button-background, .icon-rotating) {
+				opacity: 1;
+			}
+		}
+	}
+
+	&.button:is([disabled], .is-disabled):not([aria-busy='true'], .no-disabled-styles, [class*='button-ghost']) {
+		background-color: var(--interaction-weak-minor-1);
+	}
+
 	&.primary {
 		background-color: var(--interaction-norm);
 		color: var(--text-invert);
