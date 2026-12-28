@@ -300,6 +300,7 @@ const AddressesInput = ({
                             onAddRecipients={handleAddRecipient}
                             onKeyDown={handleInputKey}
                             placeholder={recipients.length > 0 ? '' : placeholder}
+                            unstyled
                             hasEmailPasting
                             hasAddOnBlur
                             data-testid={dataTestId}

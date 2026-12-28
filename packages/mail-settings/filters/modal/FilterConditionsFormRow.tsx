@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Input } from '@proton/atoms/Input/Input';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Input from '@proton/components/components/input/Input';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
@@ -158,7 +158,7 @@ const FilterConditionsFormRow = ({
         return (
             <div className="mt-4 flex-1">
                 <div className="flex flex-nowrap">
-                    <span className="flex-1 pr-4">
+                    <div className="flex-1 pr-4">
                         <Input
                             onChange={onChangeInputValue}
                             type="text"
@@ -183,7 +183,7 @@ const FilterConditionsFormRow = ({
                                 }
                             }}
                         />
-                    </span>
+                    </div>
                     <Button disabled={!inputValue.trim()} onClick={onAddNewToken} className="button-blue">{c('Action')
                         .t`Insert`}</Button>
                 </div>

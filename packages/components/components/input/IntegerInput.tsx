@@ -1,7 +1,8 @@
 import type { FormEvent } from 'react';
+import { useState } from 'react';
 
-import type { Props as InputProps } from './Input';
-import Input from './Input';
+import type { InputProps } from '@proton/atoms/Input/Input';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 interface Props extends Omit<InputProps, 'onChange' | 'value' | 'min' | 'max'> {
     max?: number;
@@ -9,6 +10,7 @@ interface Props extends Omit<InputProps, 'onChange' | 'value' | 'min' | 'max'> {
     value: number | undefined;
     onChange: (value: number | undefined) => void;
     step?: number;
+    isSubmitted?: boolean;
 }
 
 /**
@@ -17,15 +19,20 @@ interface Props extends Omit<InputProps, 'onChange' | 'value' | 'min' | 'max'> {
  */
 const toString = (x: any) => (['number', 'string'].includes(typeof x) ? `${x}` : undefined);
 
-const IntegerInput = ({ value, onChange, max, min, step, ...rest }: Props) => {
+const IntegerInput = ({ value, onChange, max, min, step, error, isSubmitted, ...rest }: Props) => {
+    const [isDirty, setIsDirty] = useState(false);
+    const visibleError = (isDirty || isSubmitted) && error;
     const minStr = toString(min);
     const maxStr = toString(max);
     const stepStr = toString(step) || '1';
     const intValue = parseInt(`${value}`, 10);
 
     return (
-        <Input
+        <InputField
             type="number"
+            error={visibleError}
+            assistContainerClassName={visibleError ? undefined : 'hidden'}
+            onChange={() => setIsDirty(true)}
             step={stepStr}
             min={minStr}
             max={maxStr}

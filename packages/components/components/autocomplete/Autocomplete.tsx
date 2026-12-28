@@ -1,11 +1,10 @@
 import type { ReactNode, RefObject } from 'react';
 import { useRef } from 'react';
 
+import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import type { MatchChunk } from '@proton/shared/lib/helpers/regex';
 
-import type { Props as InputProps } from '../input/Input';
-import Input from '../input/Input';
 import Option from '../option/Option';
 import AutocompleteList from './AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from './useAutocomplete';
@@ -95,13 +94,7 @@ const Autocomplete = <T,>({
 
     const extraResultsCount = options.length > limit ? options.length - limit : 0;
 
-    const anchorRef = (() => {
-        if (suggestionsRef) {
-            return suggestionsRef;
-        } else {
-            return containerRef.current ? containerRef : inputRef;
-        }
-    })();
+    const anchorRef = suggestionsRef ?? containerRef;
 
     return (
         <>

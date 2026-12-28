@@ -5,6 +5,8 @@ import type { Locale } from 'date-fns';
 import { addDays, format, parse } from 'date-fns';
 import { c } from 'ttag';
 
+import type { InputProps } from '@proton/atoms/Input/Input';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import { fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
@@ -13,8 +15,6 @@ import generateUID from '@proton/utils/generateUID';
 
 import Dropdown from '../dropdown/Dropdown';
 import LocalizedMiniCalendar from '../miniCalendar/LocalizedMiniCalendar';
-import type { Props as InputProps } from './Input';
-import Input from './Input';
 
 const toFormatted = (value: Date, locale: Locale) => {
     return format(value, 'PP', { locale });
@@ -32,6 +32,7 @@ const DEFAULT_MIN = new Date(1900, 0, 1);
 const DEFAULT_MAX = new Date(2200, 0, 1);
 
 interface Props extends Omit<InputProps, 'min' | 'max' | 'value' | 'onChange'> {
+    isSubmitted?: boolean;
     displayWeekNumbers?: boolean;
     weekStartsOn?: 0 | 2 | 1 | 6 | 5 | 4 | 3;
     value?: Date;
@@ -58,6 +59,8 @@ const DateInput = ({
     placeholder,
     prefixPlaceholder = true,
     autoFocus,
+    error,
+    isSubmitted,
     onChange,
     onFocus,
     onBlur,
@@ -75,6 +78,7 @@ const DateInput = ({
     const [uid] = useState(generateUID('dropdown'));
     const { anchorRef, isOpen, open, close } = usePopperAnchor<HTMLInputElement>();
 
+    const [isDirty, setIsDirty] = useState(false);
     const [temporaryInput, setTemporaryInput] = useState<string>('');
     const [showTemporary, setShowTemporary] = useState<boolean>(false);
 
@@ -194,6 +198,7 @@ const DateInput = ({
     };
 
     const handleInputChange = ({ target: { value } }: ChangeEvent<HTMLInputElement>) => {
+        setIsDirty(true);
         setTemporaryInput(value);
     };
 
@@ -211,22 +216,22 @@ const DateInput = ({
         return fromUTCDateToTimezone(now, tzid);
     }, [tzid]);
 
+    const inputPlaceholder =
+        placeholder ??
+        (prefixPlaceholder ? `${c('Placeholder').t`E.g., `}${placeholderInLocale}` : placeholderInLocale);
+    const visibleError = (isDirty || isSubmitted) && error;
+
     return (
         <>
-            <Input
+            <InputField
                 type="text"
                 onFocus={handleFocusInput}
                 onBlur={handleBlurInput}
                 value={showTemporary ? temporaryInput : currentInput}
                 onChange={handleInputChange}
-                placeholder={
-                    // eslint-disable-next-line no-nested-ternary
-                    placeholder !== undefined
-                        ? placeholder
-                        : prefixPlaceholder
-                          ? `${c('Placeholder').t`E.g., `}${placeholderInLocale}`
-                          : placeholderInLocale
-                }
+                placeholder={inputPlaceholder}
+                error={visibleError}
+                assistContainerClassName={visibleError ? undefined : 'hidden'}
                 autoFocus={autoFocus}
                 {...rest}
                 ref={anchorRef}

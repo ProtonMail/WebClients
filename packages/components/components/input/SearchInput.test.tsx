@@ -27,6 +27,13 @@ describe('<SearchInput />', () => {
 
     const type = (input: HTMLElement, value: string) => fireEvent.change(input, { target: { value } });
 
+    it('shows a search icon without changing the accessible name', () => {
+        render(<SearchInput aria-label="Find a contact" />);
+
+        expect(screen.getByRole('searchbox', { name: 'Find a contact' })).toBeInTheDocument();
+        expect(screen.getByTestId('input-prefix')).toBeInTheDocument();
+    });
+
     it('should not drop a character typed while the debounced value is echoed back by the parent', () => {
         render(<Controlled />);
         const input = screen.getByLabelText('search') as HTMLInputElement;

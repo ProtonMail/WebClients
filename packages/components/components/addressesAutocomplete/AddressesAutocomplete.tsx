@@ -1,6 +1,7 @@
 import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
+import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
@@ -13,8 +14,6 @@ import { handleRecipientInputChange, inputToRecipient } from '@proton/shared/lib
 
 import AutocompleteList from '../autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '../autocomplete/useAutocomplete';
-import type { Props as InputProps } from '../input/Input';
-import Input from '../input/Input';
 import AddressesAutocompleteOption from './AddressesAutocompleteOption';
 import type { AddressesAutocompleteItem, GroupsWithContactsMap } from './helper';
 import {
@@ -33,6 +32,7 @@ type AutocompleteItemWithSelection = AddressesAutocompleteItem & { selected: boo
 
 interface Props extends Omit<InputProps, 'value'> {
     id: string;
+    loading?: boolean;
     onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
     onAddRecipients: (recipients: Recipient[]) => void;
     recipients: Recipient[];
@@ -62,6 +62,8 @@ const AddressesAutocomplete = forwardRef<HTMLInputElement, Props>(
             hasAddOnBlur = false,
             limit = 20,
             onChange,
+            disabled,
+            loading,
             ...rest
         }: Props,
         ref
@@ -184,6 +186,7 @@ const AddressesAutocomplete = forwardRef<HTMLInputElement, Props>(
                     {...inputProps}
                     ref={useCombinedRefs(ref, inputRef)}
                     value={input}
+                    disabled={loading || disabled}
                     onChange={(event) => {
                         handleInputChange(event.currentTarget.value.trimStart());
                         onChange?.(event);
