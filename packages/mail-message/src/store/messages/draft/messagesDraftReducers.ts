@@ -89,6 +89,10 @@ export const draftSaved = (
     const messageState = getMessage(state, ID);
 
     if (messageState && messageState.data) {
+        // The cached document is still in the previous format, so the next opening decrypts the saved draft again
+        if (messageState.data.MIMEType !== message.MIMEType) {
+            messageState.messageDocument = undefined;
+        }
         messageState.data = message;
         messageState.messageImages = replaceEmbeddedAttachments(
             messageState.data as PartialMessageState,

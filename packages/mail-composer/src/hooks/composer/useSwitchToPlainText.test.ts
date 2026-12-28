@@ -131,6 +131,28 @@ describe('useSwitchToPlainText', () => {
         expect(isSwitchToPlainText(onChange.mock.calls[0][0])).toBe(true);
     });
 
+    it('should switch at once during a pending save when there are no embedded images to delete', () => {
+        const message: MessageState = {
+            ...getMessage(undefined),
+            data: { MIMEType: MIME_TYPES.DEFAULT, Attachments: [report] } as MessageState['data'],
+        };
+        const { result, unmount, onChange, setBlockquoteExpanded } = setup({ modelMessage: message, isSaving: true });
+
+        act(() => result.current.handleSwitchToPlainText(() => '<div>content</div>'));
+        // A composer closed before the save ends must still save the switch
+        unmount();
+
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(onChange).toHaveBeenCalledWith(
+            expect.objectContaining({
+                messageDocument: { plainText: 'content' },
+                data: { MIMEType: MIME_TYPES.PLAINTEXT, Attachments: [report] },
+            })
+        );
+        expect(setBlockquoteExpanded).toHaveBeenCalledWith(true);
+        expect(mockApi).not.toHaveBeenCalled();
+    });
+
     it('should not keep the send waiting when the composer closes before the switch starts', async () => {
         const { result, unmount, onChange } = setup({ modelMessage: getMessage(undefined), isSaving: true });
 
