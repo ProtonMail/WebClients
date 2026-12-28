@@ -1,87 +1,25 @@
-import { useState } from 'react';
-
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { IcShield2CheckFilled } from '@proton/icons/icons/IcShield2CheckFilled';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import noop from '@proton/utils/noop';
 
 import Terms from '../../../../components/Terms';
-import { usePasswordInputInline } from '../../../../containers/password/usePasswordInput';
-import useEmailInput from '../../../../containers/username/useEmailInput';
-import { useSignup } from '../../../../context/SignupContext';
+import { useAccountDetailsForm } from '../../../../shared/accountDetails/useAccountDetailsForm';
 import cybernews from '../../assets/images/cybernews.svg';
 import pcmag from '../../assets/images/pcmag.svg';
 import slashdot from '../../assets/images/slashdot.svg';
 import useMailSignupVariant, { MAIL_SIGNUP_VARIANTS } from '../../hooks/useMailSignupVariant';
 
-type Step = 'email' | 'password';
-
 const AccountDetailsForm = ({ onSuccess }: { onSuccess: () => Promise<void> }) => {
-    const [step, setStep] = useState<Step>('email');
-    const signup = useSignup();
-    const [submitting, setSubmitting] = useState(false);
-    const variant = useMailSignupVariant();
-
-    const handleRequestSubmit = () => {
-        signup.accountForm.refs.form.current?.requestSubmit();
-    };
-    const { emailInput, loadingChallenge } = useEmailInput({
-        autoFocus: step === 'email',
-        onSubmit: handleRequestSubmit,
-        loading: submitting,
-        bigger: true,
+    const { step, submitting, loadingChallenge, emailInput, passwordInputs, formProps } = useAccountDetailsForm({
+        onSuccess,
         usernameLabel: c('Signup label').t`Email address`,
     });
-    const { passwordInputs } = usePasswordInputInline({
-        autoFocus: step === 'password',
-        loading: submitting,
-        bigger: true,
-    });
-
-    const handleSubmit = async () => {
-        if (step === 'email') {
-            try {
-                setSubmitting(true);
-                if (await signup.accountForm.getIsValid({ passwords: false })) {
-                    setStep('password');
-                }
-            } catch {
-                // Ignore, not valid
-            } finally {
-                setSubmitting(false);
-            }
-        }
-
-        if (step === 'password') {
-            try {
-                setSubmitting(true);
-                const accountData = await signup.accountForm.getValidAccountData({ passwords: true });
-                signup.submitAccountData(accountData);
-                await onSuccess();
-            } finally {
-                setSubmitting(false);
-            }
-        }
-    };
+    const variant = useMailSignupVariant();
 
     return (
-        <form
-            ref={signup.accountForm.refs.form}
-            name="accountForm"
-            onSubmit={(e) => {
-                e.preventDefault();
-                if (submitting) {
-                    return;
-                }
-                handleSubmit().catch(noop);
-            }}
-            method="post"
-            autoComplete="off"
-            noValidate
-            className="w-full"
-        >
+        <form {...formProps}>
             {variant === MAIL_SIGNUP_VARIANTS.A && (
                 <h1 className="font-arizona lh120 text-5xl lg:text-7xl">
                     {step === 'email'
