@@ -1,9 +1,9 @@
 import { featureFlagStore } from '@proton/drive/modules/flags';
-import { MemberRole } from '@proton/drive/sdk';
+import { MemberRole, NodeType } from '@proton/drive/sdk';
 import type { OpenInDocsType } from '@proton/shared/lib/helpers/mimetype';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
 import { getOpenInDocsInfo } from '../../../utils/docs/openInDocs';
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { NODE_EDIT_EXPIRACY } from '../constants';
 import { usePublicAuthStore } from '../usePublicAuth.store';
 import type { PublicFolderItem } from '../usePublicFolder.store';
@@ -39,7 +39,9 @@ export const createActionsItemChecker = (items: PublicFolderItem[]): PublicItemC
     const firstItem = items.at(0);
     const isSingleSelection = items.length === 1 && !!firstItem;
 
-    const hasPreviewAvailable = !!firstItem?.mediaType && isPreviewAvailable(firstItem.mediaType, firstItem.size);
+    const isSingleFile = isSingleSelection && firstItem.type !== NodeType.Folder;
+    const hasPreviewAvailable =
+        isSingleFile && isDrivePreviewAvailable(firstItem.mediaType, firstItem.size, firstItem.name);
 
     const canEdit = items.length > 0 && publicRole === MemberRole.Editor && items.every(getIsOwnedByUser);
     const openInDocsInfo = firstItem?.mediaType ? getOpenInDocsInfo(firstItem.mediaType) : undefined;

@@ -27,7 +27,7 @@ type Props = {
     volumeId: string;
     allSortedItems: {
         nodeUid: string;
-
+        name?: string;
         mimeType?: string;
         storageSize: number;
     }[];
@@ -72,7 +72,9 @@ export const useFolderActions = ({ allSortedItems, selectedItems, shareId, linkI
 
     const getPreviewableNodeUids = () =>
         allSortedItems
-            .filter((item) => isPreviewOrFallbackAvailable(item.mimeType, item.storageSize, enableStreamPlayer))
+            .filter((item) =>
+                isPreviewOrFallbackAvailable(item.mimeType, item.storageSize, item.name, enableStreamPlayer)
+            )
             .map((item) => item.nodeUid);
 
     const showPreview = () => {

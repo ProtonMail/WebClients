@@ -124,7 +124,7 @@ export function Preview({
                 error={preview.errorMessage}
                 contents={preview.content.data}
                 fileName={preview.node.name}
-                mimeType={preview.node.mediaType}
+                mimeType={preview.content.mimeType}
                 sharedStatus={preview.node.sharedStatus}
                 fileSize={preview.node.displaySize}
                 onClose={onClose}

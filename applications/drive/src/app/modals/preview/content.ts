@@ -33,9 +33,7 @@ interface DownloadController {
     isDownloadCompleteWithSignatureIssues: () => boolean;
 }
 
-export function getContentPreviewMethod(node: NodeEntity): ContentPreviewMethod {
-    const mimeType = getNodeMimeType(node);
-
+export function getContentPreviewMethod(node: NodeEntity, mimeType = getNodeMimeType(node)): ContentPreviewMethod {
     if (!mimeType) {
         return ContentPreviewMethod.Thumbnail;
     }

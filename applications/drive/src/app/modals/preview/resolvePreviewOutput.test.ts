@@ -41,22 +41,25 @@ describe('getEffectivePreviewMethod', () => {
         );
     });
 
-    it('offers a download immediately for a large video when streaming is unavailable', () => {
-        const largeVideo = { ...node, mediaType: 'video/x-matroska', totalStorageSize: MAX_PREVIEW_FILE_SIZE };
+    it.each(['video/x-matroska', 'application/octet-stream', undefined])(
+        'offers a download for a large video with stored type %s when streaming is unavailable',
+        (mediaType) => {
+            const largeVideo = { ...node, mediaType, totalStorageSize: MAX_PREVIEW_FILE_SIZE };
 
-        const result = resolvePreviewOutput({
-            ...defaults,
-            node: largeVideo,
-            previewMethod: ContentPreviewMethod.Streaming,
-            isLargeThumbnailLoading: true,
-            smallThumbnailUrl,
-        });
+            const result = resolvePreviewOutput({
+                ...defaults,
+                node: largeVideo,
+                previewMethod: ContentPreviewMethod.Streaming,
+                isLargeThumbnailLoading: true,
+                smallThumbnailUrl,
+            });
 
-        expect(result.effectivePreviewMethod).toBe(ContentPreviewMethod.Download);
-        expect(result.thumbnailUrl).toBeUndefined();
-        expect(result.data).toBeUndefined();
-        expect(result.isContentLoading).toBe(false);
-    });
+            expect(result.effectivePreviewMethod).toBe(ContentPreviewMethod.Download);
+            expect(result.thumbnailUrl).toBeUndefined();
+            expect(result.data).toBeUndefined();
+            expect(result.isContentLoading).toBe(false);
+        }
+    );
 
     it('returns Streaming when Streaming method and videoStreaming is defined', () => {
         expect(getEffectivePreviewMethod(ContentPreviewMethod.Streaming, node, videoStreaming)).toBe(

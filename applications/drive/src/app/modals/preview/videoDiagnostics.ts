@@ -1,4 +1,5 @@
 import type { MediaProfile, VideoPreviewEvent, VideoPreviewFailure } from '@proton/drive/modules/videoPreview';
+import { SupportedMimeTypes } from '@proton/shared/lib/drive/constants';
 import { getBrowser, getOs } from '@proton/shared/lib/helpers/browser';
 import { sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
@@ -85,7 +86,7 @@ export function createVideoDiagnostics(mimeType: string, fileSize?: number, dura
     let longestRecoveryMs = 0;
     let lastCause: Cause | undefined;
     const container = getStreamContainer(mimeType);
-    const ebmlFormat = sanitizeMimeType(mimeType) === 'video/webm' ? 'webm' : 'mkv';
+    const ebmlFormat = sanitizeMimeType(mimeType) === SupportedMimeTypes.webm ? 'webm' : 'mkv';
     const format = container === 'ebml' ? ebmlFormat : (container ?? 'other');
     const started = performance.now();
     const elapsed = () => Math.round(performance.now() - started);

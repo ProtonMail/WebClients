@@ -1,11 +1,11 @@
 import { Vr } from '@proton/atoms/Vr/Vr';
 import Toolbar from '@proton/components/components/toolbar/Toolbar';
 import { NodeType, getDrivePerNodeType } from '@proton/drive/sdk';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
 import type { Drive } from '../../../modals/preview/interface';
 import { DownloadManager } from '../../../modules/download/DownloadManager';
 import { useSelectionStore } from '../../../modules/selection';
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { DetailsButton } from '../../commonButtons/DetailsButton';
 import { DownloadButton } from '../../commonButtons/DownloadButton';
 import { PreviewButton } from '../../commonButtons/PreviewButton';
@@ -53,8 +53,7 @@ export const TrashToolbar = ({ onRestore, onDelete, onPreview, showDetailsModal,
         const hasPreview =
             selectedItems.length === 1 &&
             isFileOrPhoto(selectedItem) &&
-            selectedItem.mediaType &&
-            isPreviewAvailable(selectedItem.mediaType, selectedItem.size);
+            isDrivePreviewAvailable(selectedItem.mediaType, selectedItem.size, selectedItem.name);
 
         const hasDownload = selectedItems.every(isFileOrPhoto);
 

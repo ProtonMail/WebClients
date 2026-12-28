@@ -312,3 +312,10 @@ describe('createActionsItemChecker', () => {
         });
     });
 });
+
+it('offers preview for a video with missing metadata but excludes folders', () => {
+    const item = createItem({ name: 'Holiday.mp4', mediaType: undefined });
+    expect(createActionsItemChecker([item], 'toolbar').canPreview).toBe(true);
+    expect(createActionsItemChecker([{ ...item, size: 10 ** 10 }], 'toolbar').canPreview).toBe(false);
+    expect(createActionsItemChecker([{ ...item, type: NodeType.Folder }], 'contextMenu').canPreview).toBe(false);
+});

@@ -10,11 +10,11 @@ import { AbortError, MemberRole, ProtonDriveError } from '@proton/drive/sdk';
 import useLoading from '@proton/hooks/useLoading';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { getStreamContainer } from '../../utils/isPreviewOrFallbackAvailable';
+import { getStreamContainer, getStreamMimeType } from '../../utils/isPreviewOrFallbackAvailable';
 import { ContentPreviewMethod, downloadContent, getContentPreviewMethod } from './content';
 import type { Drive } from './interface';
 import { getNavigation } from './navigation';
-import { getNodeActiveRevisionUid, getNodeMediaDuration, getNodeMimeType } from './nodeUtils';
+import { getNodeActiveRevisionUid, getNodeMediaDuration, getNodeMimeType, getNodeName } from './nodeUtils';
 import { getEffectivePreviewMethod, resolvePreviewOutput } from './resolvePreviewOutput';
 import { useVideoStreaming } from './streaming';
 import usePreviewActions from './usePreviewActions';
@@ -63,7 +63,7 @@ export function usePreviewState({
 
     const thumbnailData = useThumbnail(activeRevisionUid);
 
-    const previewMethod = node ? getContentPreviewMethod(node) : undefined;
+    const previewMethod = node ? getContentPreviewMethod(node, mimeType) : undefined;
     const videoStreaming = useVideoStreaming({
         diagnostics,
         drive,
@@ -103,13 +103,18 @@ export function usePreviewState({
                     if (nodeUidRef.current !== nodeUid) {
                         return;
                     }
-                    const mimeType = getNodeMimeType(node);
+                    const mimeType = getStreamMimeType(getNodeMimeType(node), getNodeName(node), revisionUid);
                     const mediaDuration = getNodeMediaDuration(node);
                     const journal =
                         enableStreamPlayer && !revisionUid && mimeType && getStreamContainer(mimeType)
                             ? createVideoDiagnostics(mimeType, node.activeRevision?.claimedSize, mediaDuration)
                             : undefined;
-                    setMetadata({ node, mimeType, mediaDuration, diagnostics: journal });
+                    setMetadata({
+                        node,
+                        mimeType,
+                        mediaDuration,
+                        diagnostics: journal,
+                    });
                     const effectiveRole = await getNodeEffectiveRole(node, drive);
                     if (nodeUidRef.current === nodeUid) {
                         setRole(effectiveRole);
@@ -233,6 +238,7 @@ export function usePreviewState({
             contentSignatureIssueLabel: resolved.contentSignatureIssueLabel,
         },
         content: {
+            mimeType,
             thumbnailUrl: resolved.thumbnailUrl,
             data: resolved.data,
             videoStreaming: resolved.videoStreaming,

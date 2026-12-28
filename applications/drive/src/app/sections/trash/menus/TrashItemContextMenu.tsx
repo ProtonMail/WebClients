@@ -1,10 +1,10 @@
 import { NodeType, getDrivePerNodeType } from '@proton/drive/sdk';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
 import { ItemContextMenu } from '../../../legacy/components/sections/ContextMenu/ItemContextMenu';
 import type { Drive } from '../../../modals/preview/interface';
 import type { ContextMenuPosition } from '../../../modules/contextMenu';
 import { DownloadManager } from '../../../modules/download/DownloadManager';
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { DetailsButton } from '../../commonButtons/DetailsButton';
 import { DownloadButton } from '../../commonButtons/DownloadButton';
 import { PreviewButton } from '../../commonButtons/PreviewButton';
@@ -51,8 +51,7 @@ export function TrashItemContextMenu({
     const hasPreviewAvailable =
         selectedItems.length === 1 &&
         isFileOrPhoto(selectedItem) &&
-        selectedItem.mediaType &&
-        isPreviewAvailable(selectedItem.mediaType, selectedItem.size);
+        isDrivePreviewAvailable(selectedItem.mediaType, selectedItem.size, selectedItem.name);
 
     const hasDownloadAvailable = selectedItems.every(isFileOrPhoto);
     const handlePreviewClick = () =>

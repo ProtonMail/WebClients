@@ -1,7 +1,7 @@
 import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
 import type { OpenInDocsType } from '@proton/shared/lib/helpers/mimetype';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { DetailsButton } from '../../commonButtons/DetailsButton';
 import { DownloadButton } from '../../commonButtons/DownloadButton';
 import { OpenInDocsOrSheetsButton } from '../../commonButtons/OpenInDocsOrSheetsButton';
@@ -50,7 +50,9 @@ export const SharedByMeActions = ({
 }: SharedByMeActionsProps) => {
     const firstUid = selectedUids.at(0);
     const openInDocsInfo = itemChecker.openInDocsInfo;
-    const hasPreviewAvailable = itemChecker.hasPreviewAvailable(isPreviewAvailable);
+    const item = itemChecker.items.at(0);
+    const hasPreviewAvailable =
+        itemChecker.isOnlyOneFile && item && isDrivePreviewAvailable(item.mediaType, item.size, item.name);
 
     if (selectedUids.length === 0) {
         return null;

@@ -1,8 +1,8 @@
 import { MemberRole, NodeType } from '@proton/drive/sdk';
 import { type OpenInDocsType, isNativeProtonDocsAppFile } from '@proton/shared/lib/helpers/mimetype';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
 import { getOpenInDocsInfo } from '../../../../utils/docs/openInDocs';
+import { isDrivePreviewAvailable } from '../../../../utils/isPreviewOrFallbackAvailable';
 import type { SearchResultItemUI } from '../store';
 
 type DocsCapability =
@@ -86,7 +86,9 @@ export const createActionsItemChecker = (
 
     // Single-selection case:
     if (items.length === 1 && firstItem) {
-        const hasPreviewAvailable = !!firstItem.mediaType && isPreviewAvailable(firstItem.mediaType, firstItem.size);
+        const hasPreviewAvailable =
+            firstItem.type !== NodeType.Folder &&
+            isDrivePreviewAvailable(firstItem.mediaType, firstItem.size, firstItem.name);
 
         const openInDocsInfo = firstItem.mediaType ? getOpenInDocsInfo(firstItem.mediaType) : undefined;
         const openableDocsResult = getOpenableDocsInfo(openInDocsInfo, canEdit);

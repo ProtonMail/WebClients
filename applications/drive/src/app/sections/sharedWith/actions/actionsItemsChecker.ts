@@ -22,7 +22,6 @@ export interface ItemTypeChecker {
     isOnlyInvitations: boolean;
     isOnlyOneItem: boolean;
     isOnlyOneFile: boolean;
-    hasPreviewAvailable: (isPreviewAvailableFn: (mimeType: string, size?: number) => boolean) => boolean;
     hasDirectShares: boolean;
     canDownload: boolean;
     canOpenInDocs: boolean;
@@ -91,14 +90,6 @@ export const createItemChecker = (items: SharedWithMeItem[]): ItemTypeChecker =>
         isOnlyInvitations: metadata.allInvitations,
         isOnlyOneItem: isOnlyOneItem,
         isOnlyOneFile: isOnlyOneItem && (singleItem?.type === NodeType.File || singleItem?.type === NodeType.Photo),
-        hasPreviewAvailable: (isPreviewAvailableFn) => {
-            return (
-                isOnlyOneItem &&
-                (singleItem?.type === NodeType.File || singleItem?.type === NodeType.Photo) &&
-                !!singleItem.mediaType &&
-                isPreviewAvailableFn(singleItem.mediaType, singleItem.size)
-            );
-        },
         hasDirectShares: metadata.hasDirectShares,
         canDownload: items.length > 0 && !metadata.hasNonDownloadableItems,
         canOpenInDocs: isOnlyOneItem && singleItem?.type === NodeType.File,

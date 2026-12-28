@@ -66,7 +66,8 @@ export function FolderItemContextMenu({
 
     const openInDocsInfo = selectedItem?.mimeType ? getOpenInDocsInfo(selectedItem.mimeType) : undefined;
     const hasPreviewAvailable =
-        isOnlyOneFileItem && isDrivePreviewAvailable(selectedItem.mimeType, selectedItem.size, enableStreamPlayer);
+        isOnlyOneFileItem &&
+        isDrivePreviewAvailable(selectedItem.mimeType, selectedItem.size, selectedItem.name, enableStreamPlayer);
 
     const {
         showPreviewModal,
