@@ -11,7 +11,6 @@ export { CancelAllTransfersModal } from './internal/CancelAllTransfersModal';
 export { CancelFailedTransfersModal } from './internal/CancelFailedTransfersModal';
 export { ComputersPage, ComputersToolbarBtns } from './internal/ComputersPage';
 export {
-    EmptyModalsText,
     type EmptyPageTextInfo,
     FIVE_SECONDS,
     FileBrowserLayout,
