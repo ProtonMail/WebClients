@@ -9,6 +9,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -30,7 +31,6 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import TotpInput from '../../../components/v2/input/TotpInput';
 import useFormErrors from '../../../components/v2/useFormErrors';
 import useErrorHandler from '../../../hooks/useErrorHandler';
@@ -237,7 +237,7 @@ const EnableTOTPModal = ({ onClose, ...rest }: ModalProps) => {
                 section: (
                     <>
                         <div className="mb-4">{c('Info').t`Enter the code from your authenticator app`}</div>
-                        <InputFieldTwo
+                        <InputField
                             as={TotpInput}
                             autoFocus
                             length={6}

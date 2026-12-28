@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
@@ -88,8 +88,8 @@ const OAuthSetPasswordForm = ({ onSuccess }: { onSuccess: () => void }) => {
                 {c('Info')
                     .t`Enter a password to finalize your ${BRAND_NAME} Account and start using ${VPN_APP_NAME} across all your devices!`}
             </div>
-            <InputFieldTwo id="username" label={c('Label').t`Email`} readOnly={true} value={user.Email} />
-            <InputFieldTwo
+            <InputField id="username" label={c('Label').t`Email`} readOnly={true} value={user.Email} />
+            <InputField
                 as={PasswordInputTwo}
                 id="password"
                 label={c('Label').t`New password`}

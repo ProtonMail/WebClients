@@ -11,13 +11,13 @@ import type { EnrichedOutgoingDelegatedAccess } from '@proton/account/delegatedA
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { SECOND } from '@proton/shared/lib/constants';
@@ -87,7 +87,7 @@ export const EditOutgoingEmergencyContactModal = ({ value, ...rest }: EditOutgoi
                         .jt`Change the time that ${user} will have to wait before automatically giving them access.`}
                 </div>
                 <div>
-                    <InputFieldTwo
+                    <InputField
                         as={SelectTwo<number>}
                         id="wait-time"
                         label={c('emergency_access').t`Wait time for access`}
@@ -99,7 +99,7 @@ export const EditOutgoingEmergencyContactModal = ({ value, ...rest }: EditOutgoi
                         {waitTimeOptions.map(({ value, label }) => (
                             <Option key={value} value={value} title={label} />
                         ))}
-                    </InputFieldTwo>
+                    </InputField>
                 </div>
             </ModalTwoContent>
             <ModalTwoFooter>

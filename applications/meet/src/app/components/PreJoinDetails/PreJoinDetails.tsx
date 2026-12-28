@@ -6,9 +6,9 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcMeetCopy } from '@proton/icons/icons/IcMeetCopy';
 import { useMeetSelector } from '@proton/meet/store/hooks';
@@ -129,7 +129,7 @@ export const PreJoinDetails = ({
 
     const NameInput = (
         <InputFieldStacked isGroupElement classname={clsx(!showHostScreen && viewportWidth['<=small'] && 'rounded-xl')}>
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Name`}
                 type="text"
                 unstyled
@@ -206,7 +206,7 @@ export const PreJoinDetails = ({
                 <>
                     <InputFieldStackedGroup classname="w-full">
                         <InputFieldStacked classname="meeting-id-field hidden md:block py-4 px-5" isGroupElement>
-                            <InputFieldTwo
+                            <InputField
                                 label={c('Label').t`Meeting ID`}
                                 type="text"
                                 unstyled

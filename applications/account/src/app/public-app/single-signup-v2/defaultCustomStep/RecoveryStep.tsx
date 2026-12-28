@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
@@ -129,7 +129,7 @@ const RecoveryStep = ({ defaultPhone, defaultEmail, defaultCountry, onSubmit, on
                 >
                     <div className="flex mb-2">
                         <div className="flex-1 pl-2 mt-0.5">
-                            <InputFieldTwo
+                            <InputField
                                 as={PhoneInput}
                                 id="recovery-phone"
                                 bigger
@@ -149,7 +149,7 @@ const RecoveryStep = ({ defaultPhone, defaultEmail, defaultCountry, onSubmit, on
 
                     <div className="flex">
                         <div className="flex-1 pl-2 mt-0.5">
-                            <InputFieldTwo
+                            <InputField
                                 id="recovery-email"
                                 bigger
                                 label={c('Label').t`Email address`}

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import {
     requiredValidator,
@@ -52,7 +52,7 @@ const GenerateAddressForm = ({
             }}
             method="post"
         >
-            <InputFieldTwo
+            <InputField
                 bigger
                 id="username"
                 label={c('Label').t`Username`}

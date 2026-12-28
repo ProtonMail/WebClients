@@ -2,6 +2,8 @@ import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
 import type { Input } from '@proton/atoms/Input/Input';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
@@ -24,8 +26,6 @@ import {
 import AutocompleteList from '../../autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '../../autocomplete/useAutocomplete';
 import Option from '../../option/Option';
-import { InputField } from '../field/InputField';
-import type { InputFieldProps } from '../field/InputField';
 
 interface Props extends Omit<InputFieldProps<typeof Input>, 'value' | 'onChange'> {
     id: string;

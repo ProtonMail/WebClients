@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import CalendarInviteButtons from '@proton/calendar-settings/CalendarInviteButtons';
 import { DeleteNoteButton, EditNoteButton } from '@proton/calendar-settings/RsvpSection/RsvpSectionButtons';
 import { stripAllTags } from '@proton/calendar/sanitize';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaWithCounter from '@proton/components/components/v2/input/TextAreaWithCounter';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
@@ -267,7 +267,7 @@ const RsvpSection = ({ handleChangePartstat, userPartstat, userComment, disabled
                         disabled={disabled}
                         attendeeStatus={rsvpState.Status}
                     />
-                    <InputFieldTwo
+                    <InputField
                         autoFocus
                         className="mt-4 resize-none"
                         assistContainerClassName="m-0"

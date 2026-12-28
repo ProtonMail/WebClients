@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowUpAndRightBig } from '@proton/icons/icons/IcArrowUpAndRightBig';
@@ -31,7 +31,7 @@ type Story = StoryObj<typeof InputFieldStacked>;
 export const Default: Story = {
     render: () => (
         <InputFieldStacked icon={<IcAlias />} classname="mb-2">
-            <InputFieldTwo
+            <InputField
                 type="text"
                 label="Title"
                 inputClassName="rounded-none"
@@ -45,7 +45,7 @@ export const Default: Story = {
 export const Bigger: Story = {
     render: () => (
         <InputFieldStacked isBigger classname="mb-2">
-            <InputFieldTwo
+            <InputField
                 type="text"
                 label="Title"
                 inputClassName="text-bold rounded-none"
@@ -60,17 +60,17 @@ export const Group: Story = {
     render: () => (
         <InputFieldStackedGroup classname="mb-4">
             <InputFieldStacked isGroupElement icon={<IcAlias />}>
-                <InputFieldTwo label="Your alias" type="text" unstyled inputClassName="rounded-none" value="Test" />
+                <InputField label="Your alias" type="text" unstyled inputClassName="rounded-none" value="Test" />
             </InputFieldStacked>
             <InputFieldStacked isGroupElement icon={<IcArrowUpAndRightBig />}>
-                <InputFieldTwo label="Forwards to" as={SelectTwo} unstyled className="rounded-none" placeholder="one">
+                <InputField label="Forwards to" as={SelectTwo} unstyled className="rounded-none" placeholder="one">
                     <Option title="one" value="one" />
                     <Option title="two" value="two" />
                     <Option title="three" value="three" />
-                </InputFieldTwo>
+                </InputField>
             </InputFieldStacked>
             <InputFieldStacked isGroupElement icon={<IcNote />}>
-                <InputFieldTwo
+                <InputField
                     label="Note"
                     as={TextAreaTwo}
                     autoGrow

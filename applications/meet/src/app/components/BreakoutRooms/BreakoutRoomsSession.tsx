@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import type { BreakoutSession } from '@proton/meet/utils/breakoutRooms';
@@ -153,7 +153,7 @@ export const BreakoutRoomsSession = ({ session }: { session: BreakoutSession }) 
                     void send();
                 }}
             >
-                <InputFieldTwo
+                <InputField
                     as={TextAreaTwo}
                     label={c('Label').t`Message to all rooms`}
                     value={message}

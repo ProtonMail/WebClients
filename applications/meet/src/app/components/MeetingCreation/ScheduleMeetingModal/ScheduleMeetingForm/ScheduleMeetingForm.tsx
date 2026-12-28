@@ -9,10 +9,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowWithinSquare } from '@proton/icons/icons/IcArrowWithinSquare';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
@@ -430,7 +430,7 @@ export const ScheduleMeetingForm = ({
                             className="shrink-0"
                             style={{ color: 'var(--interaction-weak-major-3)' }}
                         />
-                        <InputFieldTwo
+                        <InputField
                             id="meetingName"
                             name="meetingName"
                             placeholder={c('Placeholder').t`Meeting name, e.g. team sync, project update, etc`}

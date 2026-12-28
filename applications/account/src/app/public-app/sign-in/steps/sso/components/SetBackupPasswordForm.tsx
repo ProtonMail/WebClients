@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 import JoinOrganizationAdminItem from '../../../../components/JoinOrganizationAdminItem';
 import SetPasswordWithPolicyForm from '../../../../components/password-forms/SetPasswordWithPolicyForm';
@@ -34,7 +34,7 @@ const SetBackupPasswordForm = ({ submitting, onSubmit, organization }: Props) =>
                 submitting={submitting}
                 type="backup"
             >
-                <InputFieldTwo
+                <InputField
                     id="username"
                     bigger
                     label={c('Info').t`Username`}

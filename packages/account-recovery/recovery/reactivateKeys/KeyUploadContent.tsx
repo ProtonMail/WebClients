@@ -6,10 +6,10 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableRow from '@proton/components/components/table/TableRow';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { type ProcessedKey, useProcessKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
@@ -155,7 +155,7 @@ export const KeyUploadContent = ({
             ) : (
                 <div className="flex flex-wrap flex-column md:flex-row items-center">
                     <div className="mr-0 md:mr-4 md:flex-1 min-w-custom" style={{ '--min-w-custom': '14em' }}>
-                        <InputFieldTwo
+                        <InputField
                             id={id}
                             label={label}
                             placeholder={placeholder}

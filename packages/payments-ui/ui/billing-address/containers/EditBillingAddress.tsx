@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { changeBillingAddress } from '@proton/account/paymentStatus';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -12,7 +13,6 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '@proton/components/components/modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { InfoBanner } from '@proton/components/containers/payments/subscription/confirm-button/InfoBanner';
 import useLoading from '@proton/hooks/useLoading';
@@ -186,7 +186,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             validator={validator}
                         />
                     </div>
-                    <InputFieldTwo
+                    <InputField
                         label={
                             fullBillingAddress.BillingAddress.CountryCode === 'US'
                                 ? c('Label').t`ZIP code`
@@ -207,7 +207,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.ZipCode)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={vatNumberName}
                         placeholder={vatNumberName}
                         name="vat"
@@ -226,7 +226,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.VatId)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Company`}
                         placeholder={c('Placeholder').t`Company name`}
                         name="company"
@@ -243,7 +243,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.Company)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`City`}
                         placeholder={c('Placeholder').t`Anytown`}
                         name="city"
@@ -260,7 +260,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.City)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Street address`}
                         placeholder={c('Placeholder').t`Main street 12`}
                         name="address"
@@ -278,7 +278,7 @@ export const EditBillingAddressModal = (props: Props) => {
                         }
                     />
                     <div className="flex gap-4">
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`First name`}
                             placeholder={c('Placeholder').t`Thomas`}
                             name="firstname"
@@ -296,7 +296,7 @@ export const EditBillingAddressModal = (props: Props) => {
                             }
                             rootClassName="flex-1"
                         />
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`Last name`}
                             placeholder={c('Placeholder').t`Anderson`}
                             name="lastname"

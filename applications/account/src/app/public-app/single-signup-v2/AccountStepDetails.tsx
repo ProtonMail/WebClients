@@ -5,11 +5,11 @@ import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Info from '@proton/components/components/link/Info';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';
 import useRightToLeft from '@proton/hooks/useRightToLeft';
@@ -201,7 +201,7 @@ const AccountStepDetails = ({
                         <div className={clsx(inputsWrapper, signupV2Theme.dark && 'ui-prominent', 'bg-transparent')}>
                             {(state.signupType === SignupType.External ||
                                 state.signupType === SignupType.BringYourOwnEmail) && (
-                                <InputFieldTwo
+                                <InputField
                                     ref={refs.email}
                                     id="email"
                                     label={hideEmailLabel ? undefined : c('Signup label').t`Email address`}
@@ -257,7 +257,7 @@ const AccountStepDetails = ({
                             )}
 
                             {state.signupType === SignupType.Proton && (
-                                <InputFieldTwo
+                                <InputField
                                     ref={refs.username}
                                     id="username"
                                     label={c('Signup label').t`Username`}
@@ -403,7 +403,7 @@ const AccountStepDetails = ({
                                 password={state.password}
                                 anchorRef={passwordContainerRef}
                             >
-                                <InputFieldTwo
+                                <InputField
                                     ref={refs.password}
                                     containerRef={passwordContainerRef}
                                     id="password"
@@ -440,7 +440,7 @@ const AccountStepDetails = ({
                             </PasswordStrengthIndicatorSpotlight>
 
                             {inputStates.password.interactive && (
-                                <InputFieldTwo
+                                <InputField
                                     ref={refs.passwordConfirm}
                                     id="password-confirm"
                                     as={PasswordInputTwo}

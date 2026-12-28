@@ -7,9 +7,9 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useDebounceInput from '@proton/hooks/useDebounceInput';
 import useLoading from '@proton/hooks/useLoading';
@@ -225,7 +225,7 @@ export const ModalMoveToFolder = ({ subscription, handleUpsellModalDisplay, ...p
             {...props}
         >
             <div className="modal-move-folder">
-                <InputFieldTwo
+                <InputField
                     id="search-input"
                     unstyled
                     labelContainerClassName="color-weak text-sm"

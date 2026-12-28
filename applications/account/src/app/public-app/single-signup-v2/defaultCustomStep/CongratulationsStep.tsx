@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -53,7 +53,7 @@ const CongratulationsStep = ({ defaultName = '', planTitle: maybePlanTitle, onSu
                     autoComplete="off"
                     noValidate
                 >
-                    <InputFieldTwo
+                    <InputField
                         id="displayName"
                         bigger
                         label={c('Signup label').t`Display name`}

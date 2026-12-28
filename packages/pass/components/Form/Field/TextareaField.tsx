@@ -3,8 +3,8 @@ import { type FC, forwardRef, useMemo, useState } from 'react';
 
 import type { FieldProps } from 'formik';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import clsx from '@proton/utils/clsx';
 
@@ -41,7 +41,7 @@ const BaseTextAreaFieldRender: ForwardRefRenderFunction<HTMLTextAreaElement, Bas
     );
 
     return (
-        <InputFieldTwo
+        <InputField
             as={TextAreaTwo}
             ref={ref}
             autoGrow

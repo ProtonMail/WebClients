@@ -3,12 +3,12 @@ import { type FC, type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import type { AsyncModalState } from '@proton/pass/hooks/useAsyncModalHandles';
 
@@ -51,7 +51,7 @@ export const PasswordModal: FC<Props> = ({
             <ModalTwoHeader title={title} />
             <ModalTwoContent className="mb-6">
                 <div className="mb-4">{message}</div>
-                <InputFieldTwo
+                <InputField
                     as={PasswordInputTwo}
                     autoFocus
                     dense

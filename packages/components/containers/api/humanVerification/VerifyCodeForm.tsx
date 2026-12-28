@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { numberValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { isNumber } from '@proton/shared/lib/helpers/validators';
 import type { VerificationModel } from '@proton/shared/lib/interfaces/HumanVerification';
 import noop from '@proton/utils/noop';
 
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import useFormErrors from '../../../components/v2/useFormErrors';
 import Text from './Text';
 import { getFormattedCode } from './helper';
@@ -49,7 +49,7 @@ const VerifyCodeForm = ({ onSubmit, onNoReceive, verification, description, foot
                         : null}
                 </Text>
             )}
-            <InputFieldTwo
+            <InputField
                 id="verification"
                 bigger
                 label={c('Label').t`Verification code`}

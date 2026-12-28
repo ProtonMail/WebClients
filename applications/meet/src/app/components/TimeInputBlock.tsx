@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Option from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import type { SETTINGS_TIME_FORMAT } from '@proton/shared/lib/interfaces/UserSettings';
@@ -57,7 +57,7 @@ export const TimeInputBlock = ({
                     className={clsx('flex-1 flex flex-nowrap items-start gap-2', showTimezones && 'grow-custom')}
                     style={{ '--grow-custom': '1.25' }}
                 >
-                    <InputFieldTwo
+                    <InputField
                         as={DateInputTwo}
                         id={`${name}Date`}
                         name={`${name}Date`}

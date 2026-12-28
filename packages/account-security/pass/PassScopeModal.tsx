@@ -7,13 +7,13 @@ import { useDispatch } from '@proton/account/store/hooks';
 import { userThunk } from '@proton/account/user';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -134,7 +134,7 @@ const PassScopeModal = ({ onSuccess, onClose, onCancel, ...rest }: PassScopeModa
         >
             <ModalHeader title={c('emergency_access').t`Unlock ${PASS_APP_NAME}`} />
             <ModalContent>
-                <InputFieldTwo
+                <InputField
                     ref={passwordInput}
                     autoFocus
                     autoComplete="current-password"

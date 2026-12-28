@@ -11,6 +11,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
@@ -21,7 +22,6 @@ import Option from '@proton/components/components/option/Option';
 import PasswordWithPolicyInputs from '@proton/components/components/passwordPolicy/PasswordWithPolicyInputs';
 import { usePasswordPolicyValidation } from '@proton/components/components/passwordPolicy/usePasswordPolicyValidation';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -162,7 +162,7 @@ const AddressModal = ({ member, members, useEmail, ...rest }: Props) => {
                     )}
                 </div>
 
-                <InputFieldTwo
+                <InputField
                     id="address"
                     autoFocus
                     value={model.address}
@@ -213,7 +213,7 @@ const AddressModal = ({ member, members, useEmail, ...rest }: Props) => {
                     })()}
                 />
                 {!useEmail && (
-                    <InputFieldTwo
+                    <InputField
                         id="name"
                         value={model.name}
                         onValue={(name: string) => setModel({ ...model, name })}

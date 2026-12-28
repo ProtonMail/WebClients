@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -23,7 +23,7 @@ const MessageDecryptForm = ({ onSubmit }: Props) => {
         <form onSubmit={(e) => e.preventDefault()} className="px-7 sm:px-0">
             <h1 className="eo-layout-title mb-0 mt-2 md:mt-0">{c('Info').t`Unlock message`}</h1>
             <div className="mt-1 color-weak mb-8">{MAIL_APP_NAME}</div>
-            <InputFieldTwo
+            <InputField
                 autoFocus
                 id="password"
                 label={c('Label').t`Password`}

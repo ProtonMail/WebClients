@@ -2,8 +2,8 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordStrengthIndicator from '@proton/components/components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import { getMinPasswordLengthMessage } from '@proton/shared/lib/helpers/formValidators';
 import clsx from '@proton/utils/clsx';
@@ -31,7 +31,7 @@ export const usePasswordInputSpotlight = ({ autoFocus, loading, bigger, placehol
                 password={state.password}
                 anchorRef={passwordContainerRef}
             >
-                <InputFieldTwo
+                <InputField
                     bigger={bigger}
                     ref={refs.password}
                     containerRef={passwordContainerRef}
@@ -64,7 +64,7 @@ export const usePasswordInputSpotlight = ({ autoFocus, loading, bigger, placehol
             </PasswordStrengthIndicatorSpotlight>
 
             {inputStates.password.interactive && (
-                <InputFieldTwo
+                <InputField
                     bigger={bigger}
                     ref={refs.passwordConfirm}
                     id="password-confirm"
@@ -99,7 +99,7 @@ export const usePasswordInputInline = ({ autoFocus, loading, bigger, placeholder
 
     const passwordInputs = (
         <>
-            <InputFieldTwo
+            <InputField
                 bigger={bigger}
                 ref={refs.password}
                 id="password"
@@ -144,7 +144,7 @@ export const usePasswordInputInline = ({ autoFocus, loading, bigger, placeholder
                 }
             />
 
-            <InputFieldTwo
+            <InputField
                 bigger={bigger}
                 ref={refs.passwordConfirm}
                 id="password-confirm"

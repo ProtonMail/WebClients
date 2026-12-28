@@ -10,6 +10,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -17,7 +18,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
@@ -122,7 +122,7 @@ const EditGroupModal = () => {
                 <Form id="groups" className="flex flex-column gap-4">
                     <InputFieldStackedGroup>
                         <InputFieldStacked isGroupElement icon={<IcUser />}>
-                            <InputFieldTwo
+                            <InputField
                                 data-protonpass-ignore={true}
                                 label={c('Label').t`Group name`}
                                 type="text"
@@ -147,7 +147,7 @@ const EditGroupModal = () => {
                             />
                         </InputFieldStacked>
                         <InputFieldStacked isGroupElement icon={<IcTextAlignLeft />}>
-                            <InputFieldTwo
+                            <InputField
                                 data-protonpass-ignore={true}
                                 className="rounded-none p-0 resize-none"
                                 as={TextAreaTwo}
@@ -166,7 +166,7 @@ const EditGroupModal = () => {
                     {!hideMail && (
                         <InputFieldStackedGroup>
                             <InputFieldStacked isGroupElement icon={<IcEarth />}>
-                                <InputFieldTwo
+                                <InputField
                                     data-protonpass-ignore={true}
                                     label={c('Label').t`Group address`}
                                     unstyled
@@ -203,7 +203,7 @@ const EditGroupModal = () => {
                                 />
                             </InputFieldStacked>
                             <InputFieldStacked isGroupElement icon={<IcLock />}>
-                                <InputFieldTwo
+                                <InputField
                                     label={c('Label').t`Who can send to this group address?`}
                                     as={SelectTwo}
                                     unstyled
@@ -220,7 +220,7 @@ const EditGroupModal = () => {
                                         title={c('option').t`Group members`}
                                         value={GroupPermissions.GroupMembersCanSend}
                                     />
-                                </InputFieldTwo>
+                                </InputField>
                             </InputFieldStacked>
                         </InputFieldStackedGroup>
                     )}

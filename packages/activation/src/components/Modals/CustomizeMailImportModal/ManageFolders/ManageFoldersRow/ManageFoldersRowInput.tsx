@@ -1,6 +1,6 @@
 import type { KeyboardEvent, Ref } from 'react';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 import { EasyTrans } from '../../../../../helpers/easyTrans';
 import { MailImportPayloadError } from '../../../../../interface';
@@ -49,7 +49,7 @@ const ManageFolderRowInput = ({
     }
 
     return (
-        <InputFieldTwo
+        <InputField
             autoFocus
             disabled={disabled}
             required

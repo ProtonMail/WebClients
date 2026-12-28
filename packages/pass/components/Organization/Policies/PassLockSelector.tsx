@@ -2,9 +2,9 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 import { TTL_LABELS, TTL_OPTIONS } from '../../Lock/LockTTLField';
 
@@ -23,7 +23,7 @@ const getOptions = () => [
 ];
 
 export const PassLockSelector: FC<Props> = ({ value, disabled, onChange }) => (
-    <InputFieldTwo
+    <InputField
         as={SelectTwo<number>}
         id="pass-lock-select"
         disabled={disabled}
@@ -35,5 +35,5 @@ export const PassLockSelector: FC<Props> = ({ value, disabled, onChange }) => (
         {getOptions().map(({ title, value }) => (
             <Option key={value} title={title} value={value} />
         ))}
-    </InputFieldTwo>
+    </InputField>
 );

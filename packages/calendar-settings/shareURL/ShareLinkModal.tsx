@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { getPrimaryCalendarKey } from '@proton/calendar/crypto/keys/helpers';
 import {
     buildLink,
@@ -17,7 +18,6 @@ import type { BasicModalProps } from '@proton/components/components/modalTwo/Bas
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { createPublicLink } from '@proton/shared/lib/api/calendars';
 import { MAX_CHARS_CLEARTEXT } from '@proton/shared/lib/calendar/constants';
 import type { CalendarLink, CalendarUrlResponse } from '@proton/shared/lib/interfaces/calendar/Link';
@@ -130,7 +130,7 @@ const ShareLinkModal = ({ calendarID, calendarName, onSubmit, onClose, isOpen, .
             size="medium"
             as={Form}
         >
-            <InputFieldTwo
+            <InputField
                 label={c('Link label (optional)').t`Access`}
                 as={SelectTwo}
                 value={accessLevel}
@@ -138,8 +138,8 @@ const ShareLinkModal = ({ calendarID, calendarName, onSubmit, onClose, isOpen, .
             >
                 <Option value={0} title={c('Access level').t`Limited view (see only free/busy)`} />
                 <Option value={1} title={c('Access level').t`Full view (see all event details)`} />
-            </InputFieldTwo>
-            <InputFieldTwo
+            </InputField>
+            <InputField
                 value={untrimmedPurpose}
                 onValue={setUntrimmedPurpose}
                 maxLength={MAX_CHARS_CLEARTEXT.PURPOSE}

@@ -7,8 +7,8 @@ import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Info from '@proton/components/components/link/Info';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
@@ -132,7 +132,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                         </label>
                     </SettingsLayoutLeft>
                     <SettingsLayoutRight className="w-full">
-                        <InputFieldTwo id="ssoEntityID" value={entity} readOnly />
+                        <InputField id="ssoEntityID" value={entity} readOnly />
                     </SettingsLayoutRight>
                 </SettingsLayout>
                 <SettingsLayout>
@@ -146,7 +146,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                         </label>
                     </SettingsLayoutLeft>
                     <SettingsLayoutRight className="w-full">
-                        <InputFieldTwo id="ssoUserAffiliations" value={edugainAffiliationsValue} readOnly />
+                        <InputField id="ssoUserAffiliations" value={edugainAffiliationsValue} readOnly />
                     </SettingsLayoutRight>
                 </SettingsLayout>
 
@@ -178,7 +178,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                     </label>
                 </SettingsLayoutLeft>
                 <SettingsLayoutRight className="w-full">
-                    <InputFieldTwo
+                    <InputField
                         id="ssoUrl"
                         value={url}
                         onValue={onChange('url')}
@@ -198,7 +198,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                     </label>
                 </SettingsLayoutLeft>
                 <SettingsLayoutRight className="w-full">
-                    <InputFieldTwo
+                    <InputField
                         id="ssoEntity"
                         value={entity}
                         onValue={onChange('entity')}
@@ -219,7 +219,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                     </label>
                 </SettingsLayoutLeft>
                 <SettingsLayoutRight className="w-full">
-                    <InputFieldTwo
+                    <InputField
                         id="ssoCertificate"
                         as={TextAreaTwo}
                         rows={12}

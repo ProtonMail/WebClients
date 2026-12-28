@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import type { SupportedProvider } from '@proton/activation/src/oles/providers';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Alert from '@proton/components/components/alert/Alert';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getZoneManagerOptions } from '@proton/shared/lib/domains/zoneManagerDetails';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -60,11 +60,11 @@ const DomainSection = ({
                 )}
             </Alert>
             {domain?.ID ? (
-                <InputFieldTwo label={c('Label').t`Domain name`} as="div">
+                <InputField label={c('Label').t`Domain name`} as="div">
                     {domainName}
-                </InputFieldTwo>
+                </InputField>
             ) : (
-                <InputFieldTwo
+                <InputField
                     id="domainName"
                     rootClassName="max-w-custom"
                     rootStyle={{ '--max-w-custom': '18em' }}
@@ -87,7 +87,7 @@ const DomainSection = ({
                             <DomainEasySwitchFeature provider={olesProvider} />
                         </div>
                     ) : null}
-                    <InputFieldTwo
+                    <InputField
                         id="domainProvider"
                         as={SelectTwo<DomainProvider>}
                         label={c('Title').t`Domain provider`}
@@ -112,7 +112,7 @@ const DomainSection = ({
                                 title={c('Provider option').t`Unknown`}
                             />,
                         ]}
-                    </InputFieldTwo>
+                    </InputField>
                 </div>
             ) : null}
         </>

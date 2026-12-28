@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import noop from '@proton/utils/noop';
 
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import PhoneInput from '../../../components/v2/phone/LazyPhoneInput';
 import useFormErrors from '../../../components/v2/useFormErrors';
 
@@ -34,7 +34,7 @@ const PhoneMethodForm = ({ onSubmit, defaultPhone = '', defaultCountry, isEmbedd
 
     return (
         <>
-            <InputFieldTwo
+            <InputField
                 as={PhoneInput}
                 id="phone"
                 autoComplete="tel"

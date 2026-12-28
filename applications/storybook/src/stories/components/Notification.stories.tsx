@@ -8,8 +8,8 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 
 const meta: Meta = {
@@ -85,7 +85,7 @@ export const Default: Story = {
                 <div className="block">
                     <form>
                         <div className="flex flex-column gap-4 mb-4">
-                            <InputFieldTwo
+                            <InputField
                                 name="content"
                                 id="content"
                                 label="Content"
@@ -130,7 +130,7 @@ export const Default: Story = {
                             >
                                 Show Button
                             </Checkbox>
-                            <InputFieldTwo
+                            <InputField
                                 name="byoButtonText"
                                 id="byoButtonText"
                                 label="Button Text"
@@ -141,7 +141,7 @@ export const Default: Story = {
                                     setByoButtonText(e.target.value)
                                 }
                             />
-                            <InputFieldTwo
+                            <InputField
                                 name="expiration"
                                 id="expiration"
                                 label="Expiration"

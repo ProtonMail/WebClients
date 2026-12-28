@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { updateAddressThunk } from '@proton/account/addresses/updateAddress';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { SimpleEditorActions } from '@proton/components/containers/editor/SimpleEditorContext';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import type { WithLoading } from '@proton/hooks/useLoading';
@@ -68,7 +68,7 @@ const MobileEditAddressSection = ({ address, onAddressUpdate, isSavingAddressUpd
             }}
         >
             <MobileSectionLabel htmlFor="displayName">{c('Label').t`Display name`}</MobileSectionLabel>
-            <InputFieldTwo
+            <InputField
                 id="displayName"
                 value={displayName}
                 placeholder={c('Placeholder').t`Choose display name`}

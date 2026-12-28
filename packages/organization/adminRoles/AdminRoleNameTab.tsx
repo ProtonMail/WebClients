@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 
 const NAME_MAX_LENGTH = 191;

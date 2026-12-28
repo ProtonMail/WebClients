@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -58,7 +58,7 @@ const SSOBackupPasswordForm = ({
             }}
             method="post"
         >
-            <InputFieldTwo
+            <InputField
                 as={PasswordInputTwo}
                 id={data.passwordId}
                 bigger

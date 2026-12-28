@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import TotpInput from '../../../components/v2/input/TotpInput';
 
 interface TotpInputFieldProps {
@@ -17,7 +17,7 @@ export const TotpInputField = ({ error, loading, code, setCode }: TotpInputField
     return (
         <>
             <div className="mb-6">{c('Info').t`Enter the code from your authenticator app`}</div>
-            <InputFieldTwo
+            <InputField
                 id="totp"
                 as={TotpInput}
                 key="totp"
@@ -59,7 +59,7 @@ export const TotpRecoveryCodeInputField = ({
                 {c('Info')
                     .jt`If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${learnMoreLink}`}
             </div>
-            <InputFieldTwo
+            <InputField
                 label={c('Info').t`Enter code`}
                 type="text"
                 id="recovery-code"

@@ -7,6 +7,7 @@ import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -16,7 +17,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -340,7 +340,7 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
             <ModalTwoContent>
                 {model.step === ForwardModalStep.Setup && (
                     <>
-                        <InputFieldTwo
+                        <InputField
                             id="from-select"
                             as={SelectTwo}
                             label={c('email_forwarding_2023: Label').t`Forward from`}
@@ -362,8 +362,8 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
                                     </Option>
                                 )
                             )}
-                        </InputFieldTwo>
-                        <InputFieldTwo
+                        </InputField>
+                        <InputField
                             id="to-input"
                             label={c('email_forwarding_2023: Label').t`Forward to`}
                             placeholder={c('email_forwarding_2023: Placeholder').t`Enter email address`}

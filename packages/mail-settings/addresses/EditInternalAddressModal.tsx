@@ -7,12 +7,12 @@ import { renameInternalAddressThunk } from '@proton/account/addresses/renameInte
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -88,7 +88,7 @@ const EditInternalAddressModal = ({ address, member, ...rest }: Props) => {
                     {c('Info')
                         .t`Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.`}
                 </div>
-                <InputFieldTwo
+                <InputField
                     type="email"
                     autoComplete="email"
                     id="email"
@@ -117,7 +117,7 @@ const EditInternalAddressModal = ({ address, member, ...rest }: Props) => {
                     label={c('Label').t`Address`}
                 />
                 {isSelf /* API route to update display name only exists for self */ && (
-                    <InputFieldTwo
+                    <InputField
                         id="displayName"
                         value={displayName}
                         onValue={setDisplayName}

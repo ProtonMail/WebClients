@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { IcClockRotateLeft } from '@proton/icons/icons/IcClockRotateLeft';
 import { IcCross } from '@proton/icons/icons/IcCross';
@@ -105,7 +105,7 @@ export const FileAttachment: FC<Props> = ({
                     className={clsx(canDownload && 'cursor-pointer')}
                     onDoubleClick={canRename ? enableRenaming : noop}
                 >
-                    <InputFieldTwo
+                    <InputField
                         ref={inputRef}
                         inputClassName={clsx(
                             'p-0 rounded-none',

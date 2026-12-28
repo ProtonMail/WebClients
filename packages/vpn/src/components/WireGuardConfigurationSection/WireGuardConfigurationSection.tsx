@@ -12,6 +12,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
@@ -23,7 +24,6 @@ import { useModalTwoPromise, useModalTwoStatic } from '@proton/components/compon
 import Option from '@proton/components/components/option/Option';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
@@ -702,7 +702,7 @@ const WireGuardConfigurationSection = () => {
                     )}
                     <form onSubmit={handleFormSubmit} className="mt-8">
                         <h3 className="mt-8 mb-2">{c('Title').t`1. Give a name to the config to be generated`}</h3>
-                        <InputFieldTwo
+                        <InputField
                             id="certificate-device-name"
                             ref={nameInputRef}
                             label={

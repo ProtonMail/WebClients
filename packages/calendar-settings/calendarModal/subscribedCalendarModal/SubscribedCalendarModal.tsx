@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import Form from '@proton/components/components/form/Form';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
@@ -105,7 +105,7 @@ const SubscribedCalendarModal = ({ open, onClose, onExit, onCreateCalendar }: Pr
                             .jt`To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.
 ${kbLink}
 `}</p>
-                        <InputFieldTwo
+                        <InputField
                             autoFocus
                             error={errorText}
                             label={c('Subscribe to calendar modal').t`Calendar URL`}

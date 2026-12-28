@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Copy from '@proton/components/components/button/Copy';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -11,7 +12,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { EXPIRATION_OPTIONS } from '@proton/lumo-usage/apiKeysHelpers';
 import {
     MAX_API_KEY_NAME_LENGTH,
@@ -63,7 +63,7 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                         {c('collider_2025: Warning').t`This is the only time you'll see this key. Copy it now.`}
                     </p>
                     <div className="flex flex-nowrap items-center gap-2">
-                        <InputFieldTwo
+                        <InputField
                             id="api-key-secret"
                             label={c('Label').t`API key`}
                             value={secret}
@@ -94,7 +94,7 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
         >
             <ModalTwoHeader title={c('collider_2025: Title').t`Create new API key`} />
             <ModalTwoContent>
-                <InputFieldTwo
+                <InputField
                     id="api-key-name"
                     label={c('Label').t`Key name`}
                     placeholder={c('Placeholder').t`e.g. My automation script`}
@@ -107,7 +107,7 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                     maxLength={MAX_API_KEY_NAME_LENGTH}
                     autoFocus
                 />
-                <InputFieldTwo
+                <InputField
                     as={SelectTwo<string>}
                     id="api-key-expiry"
                     label={c('Label').t`Expires in`}
@@ -117,7 +117,7 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                     {EXPIRATION_OPTIONS.map(({ value, text }) => (
                         <Option key={value} value={value} title={text} />
                     ))}
-                </InputFieldTwo>
+                </InputField>
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={modalProps.onClose} disabled={isSubmitting}>

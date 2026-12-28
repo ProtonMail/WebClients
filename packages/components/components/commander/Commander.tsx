@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Mark } from '@proton/atoms/Mark/Mark';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
@@ -15,7 +16,6 @@ import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 import Form from '../form/Form';
 import type { ModalProps } from '../modalTwo/Modal';
 import ModalTwo from '../modalTwo/Modal';
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 
 import './Commander.scss';
 
@@ -100,7 +100,7 @@ const Commander = ({ onClose, list, ...rest }: Props) => {
                     <label className="sr-only" htmlFor="commander-search-input">
                         {c('Placeholder').t`Filter quick actions`}
                     </label>
-                    <InputFieldTwo
+                    <InputField
                         unstyled
                         dense
                         autoFocus

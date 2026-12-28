@@ -4,11 +4,11 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
@@ -124,7 +124,7 @@ export const AgentPickerModal = ({ conversationId }: AgentPickerModalProps) => {
             <ModalTwo open={isOpen} onClose={close} size="medium">
                 <ModalTwoHeader title={c('collider_2025:Title').t`Custom ${LUMO_SHORT_APP_NAME}s`} />
                 <ModalTwoContent>
-                    <InputFieldTwo
+                    <InputField
                         dir="auto"
                         placeholder={c('collider_2025:Placeholder').t`Search custom ${LUMO_SHORT_APP_NAME}`}
                         value={search}

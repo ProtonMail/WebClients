@@ -7,11 +7,11 @@ import { c } from 'ttag';
 import { parseJoiningLinkConfig } from '@proton/account/orgJoiningLink/helpers';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Progress } from '@proton/atoms/Progress/Progress';
 import { PasswordPolicySpotlight } from '@proton/components/components/passwordPolicy/PasswordPolicy';
 import { usePasswordPolicyValidation } from '@proton/components/components/passwordPolicy/usePasswordPolicyValidation';
 import PasswordStrengthIndicator from '@proton/components/components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import TotpInput from '@proton/components/components/v2/input/TotpInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
@@ -208,7 +208,7 @@ const TokenRedemptionContainer = () => {
                 <form onSubmit={handleSubmit} className="flex flex-column items-start w-full grow">
                     {view === 'email' && (
                         <>
-                            <InputFieldTwo
+                            <InputField
                                 autoFocus
                                 name="email"
                                 label={c('Label').t`Email address`}
@@ -230,7 +230,7 @@ const TokenRedemptionContainer = () => {
                     {view === 'otp' && (
                         <>
                             <div className="w-full">
-                                <InputFieldTwo
+                                <InputField
                                     id="totp"
                                     as={TotpInput}
                                     key="totp"
@@ -282,7 +282,7 @@ const TokenRedemptionContainer = () => {
                                         {input}
                                     </PasswordStrengthIndicatorSpotlight>
                                 ))(
-                                <InputFieldTwo
+                                <InputField
                                     as={PasswordInputTwo}
                                     autoComplete="new-password"
                                     autoFocus
@@ -322,7 +322,7 @@ const TokenRedemptionContainer = () => {
                                         service={passwordStrengthIndicatorSpotlight.service}
                                     />
                                 )}
-                            <InputFieldTwo
+                            <InputField
                                 as={PasswordInputTwo}
                                 autoComplete="new-password"
                                 name="confirm-new-password"

@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Form from '@proton/components/components/form/Form';
@@ -15,7 +16,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useModalState, { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 
@@ -114,7 +114,7 @@ const WrappedFormModal = (props: ModalProps) => {
             <ModalTwoHeader title="Title in ModalHeader" subline="Subline in ModalHeader" />
             <ModalTwoContent>
                 <p>I will lose any local state of mine after closing.</p>
-                <InputFieldTwo value={name} label="Name" placeholder="e.g. John Fitzgerald..." onValue={setName} />
+                <InputField value={name} label="Name" placeholder="e.g. John Fitzgerald..." onValue={setName} />
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button>Secondary action</Button>
@@ -267,7 +267,7 @@ export const WithFormRoot: Story = {
                         <ModalTwoContent>
                             <p>{loremIpsum}</p>
                             <div className="mt-4">
-                                <InputFieldTwo
+                                <InputField
                                     label="Name"
                                     value={value}
                                     onValue={setValue}

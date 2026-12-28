@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { ButtonNumberInput } from '@proton/components/containers/payments/planCustomizer/ButtonNumberInput';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -17,7 +17,7 @@ const GeneralSettings = () => {
     return (
         <>
             {isMspV2 && <p className="mt-0 mb-4 color-weak">{c('Info').t`Set the name and allocated licenses`}</p>}
-            <InputFieldTwo
+            <InputField
                 className="mb-6"
                 label={c('Label').t`Company name`}
                 placeholder={c('Placeholder').t`Enter company name`}

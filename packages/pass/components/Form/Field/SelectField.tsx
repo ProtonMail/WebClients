@@ -3,9 +3,9 @@ import { useRef } from 'react';
 
 import type { FieldProps } from 'formik';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
 import clsx from '@proton/utils/clsx';
 
 import { useFieldControl } from '../../../hooks/useFieldControl';
@@ -39,7 +39,7 @@ export const SelectField: FC<SelectFieldProps> = ({
 
     return (
         <FieldBox className={clsx('items-center', className)} icon={icon} ref={fieldBoxRef} unstyled={props.unstyled}>
-            <InputFieldTwo<typeof SelectTwo>
+            <InputField<typeof SelectTwo>
                 as={SelectTwo}
                 assistContainerClassName="empty:hidden"
                 error={error}
@@ -58,7 +58,7 @@ export const SelectField: FC<SelectFieldProps> = ({
                 }}
             >
                 {children}
-            </InputFieldTwo>
+            </InputField>
         </FieldBox>
     );
 };

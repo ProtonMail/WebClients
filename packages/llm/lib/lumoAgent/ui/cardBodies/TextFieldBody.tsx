@@ -1,4 +1,4 @@
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
  * one puts a gap between a card's fields.
  */
 const TextFieldBody = ({ label, value, onChange, rows }: Props) => (
-    <InputFieldTwo
+    <InputField
         dense
         label={label}
         value={value}

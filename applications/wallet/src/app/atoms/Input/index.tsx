@@ -1,9 +1,9 @@
 import type { ElementType, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
+import { InputField as CoreInput } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
-import { InputField as CoreInput } from '@proton/components/components/v2/field/InputField';
 
 import '../InputFieldStacked/InputFieldStacked.scss';
 

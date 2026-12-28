@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
@@ -14,7 +14,7 @@ const meta: Meta<typeof Toggle> = {
         docs: {
             description: {
                 component:
-                    'A toggle switch input. Supports loading state with blocked interactions, disabled state, labels, and integration with InputFieldTwo.',
+                    'A toggle switch input. Supports loading state with blocked interactions, disabled state, labels, and integration with InputField.',
             },
         },
     },
@@ -88,6 +88,6 @@ export const AsInputField: Story = {
     render: () => {
         const [checked, setChecked] = useState(false);
 
-        return <InputFieldTwo as={Toggle} label="Toggle" checked={checked} onChange={() => setChecked(!checked)} />;
+        return <InputField as={Toggle} label="Toggle" checked={checked} onChange={() => setChecked(!checked)} />;
     },
 };

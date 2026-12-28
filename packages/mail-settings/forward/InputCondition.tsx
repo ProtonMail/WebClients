@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 import type { Condition } from '../filters/interfaces';
 import TokensCondition from './TokensCondition';
@@ -53,7 +53,7 @@ const InputCondition = ({ index, validator, condition, onUpdate }: Props) => {
         <>
             <span id={`conditionvalue_${index}`} className="sr-only">{c('email_forwarding_2023: Placeholder')
                 .t`Type text or keyword for this condition:`}</span>
-            <InputFieldTwo
+            <InputField
                 onValue={setInputValue}
                 value={inputValue}
                 dense

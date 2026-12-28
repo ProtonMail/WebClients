@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import type { Input } from '@proton/atoms/Input/Input';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
 import type { SETTINGS_TIME_FORMAT } from '@proton/shared/lib/interfaces/UserSettings';
 import clsx from '@proton/utils/clsx';
 
@@ -88,7 +88,7 @@ export const TimeInput = ({
 
     return (
         <div className={clsx('relative', className)}>
-            <InputFieldTwo
+            <InputField
                 value={isFocused ? inputBuffer : displayValue}
                 onClick={() => setIsOpen(true)}
                 onFocus={handleFocus}

@@ -6,7 +6,7 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { REPORT_MAX_CHARS } from '@proton/components/containers/support/constants';
 import { getCharacterCountText } from '@proton/components/helpers/getCharacterCountText';

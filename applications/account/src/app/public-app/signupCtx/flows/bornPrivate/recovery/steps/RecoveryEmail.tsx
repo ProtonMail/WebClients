@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { requestLoginResetToken } from '@proton/shared/lib/api/reset';
@@ -72,7 +72,7 @@ const RecoveryEmail = ({ reservedEmail, onContinue, onBack }: RecoveryEmailProps
 
                     {!hasUsername && (
                         <div className="mt-6">
-                            <InputFieldTwo
+                            <InputField
                                 id="reserved-email"
                                 type="email"
                                 label={c('Label').t`Reserved address`}
@@ -90,7 +90,7 @@ const RecoveryEmail = ({ reservedEmail, onContinue, onBack }: RecoveryEmailProps
                     )}
 
                     <div className="mt-2">
-                        <InputFieldTwo
+                        <InputField
                             id="parent-email"
                             type="email"
                             label={c('Label').t`Email address`}

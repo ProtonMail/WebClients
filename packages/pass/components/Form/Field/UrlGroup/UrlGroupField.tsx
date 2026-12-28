@@ -5,7 +5,7 @@ import { FieldArray, type FormikErrors, useFormikContext } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
@@ -84,7 +84,7 @@ export const UrlGroupField: FC<UrlGroupProps> = ({ initialTestUrl, renderExtraAc
                                         className="flex items-center flex-nowrap bg-norm border border-weak rounded-lg px-2"
                                     >
                                         <div className="w-full flex flex-column py-1">
-                                            <InputFieldTwo
+                                            <InputField
                                                 error={(errors.urls?.[index] as FormikErrors<UrlItem>)?.url}
                                                 onValue={handleReplace(index)}
                                                 onBlur={handleSanitize(index)}
@@ -130,7 +130,7 @@ export const UrlGroupField: FC<UrlGroupProps> = ({ initialTestUrl, renderExtraAc
                                 ))}
                             </ul>
 
-                            <InputFieldTwo
+                            <InputField
                                 unstyled
                                 id="next-url-field"
                                 assistContainerClassName="empty:hidden"

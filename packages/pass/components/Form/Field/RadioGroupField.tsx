@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 
 import type { FieldProps } from 'formik';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
 import clsx from '@proton/utils/clsx';
 
 import { useFieldControl } from '../../../hooks/useFieldControl';
@@ -61,7 +61,7 @@ export const RadioGroupField = <T extends RadioValue>({
     const { error } = useFieldControl({ field, form, meta });
 
     return (
-        <InputFieldTwo<typeof RadioGroup<T>>
+        <InputField<typeof RadioGroup<T>>
             as={RadioGroup}
             assistContainerClassName="empty:hidden"
             error={error}

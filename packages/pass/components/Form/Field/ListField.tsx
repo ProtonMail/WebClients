@@ -6,8 +6,8 @@ import { FieldArray } from 'formik';
 import debounce from 'lodash/debounce';
 
 import type { Input } from '@proton/atoms/Input/Input';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import type { IconComponent } from '@proton/icons/component';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
@@ -237,7 +237,7 @@ export const ListField = <
                     style={{ '--min-w-custom': '5em' }}
                 >
                     <div className="flex-1 flex items-center">
-                        <InputFieldTwo
+                        <InputField
                             assistContainerClassName="hidden"
                             autoFocus={autoFocus}
                             inputClassName="color-norm px-2 py-1 rounded-none"

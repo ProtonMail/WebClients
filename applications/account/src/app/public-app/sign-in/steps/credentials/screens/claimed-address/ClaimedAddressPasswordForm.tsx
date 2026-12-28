@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -43,7 +43,7 @@ const ClaimedAddressPasswordForm = ({ email, loading, error, onSubmit, onChangeP
             method="post"
         >
             <Text>{c('Info').jt`Enter your old password for ${boldEmail}.`}</Text>
-            <InputFieldTwo
+            <InputField
                 id="password"
                 bigger
                 autoFocus

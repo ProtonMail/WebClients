@@ -6,8 +6,8 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -75,7 +75,7 @@ const ForgotUsernameForm = ({
                                     {c('Info')
                                         .t`Enter your recovery email address and we will send you your username or email address.`}
                                 </div>
-                                <InputFieldTwo
+                                <InputField
                                     id="email"
                                     bigger
                                     label={c('Label').t`Recovery email address`}
@@ -97,7 +97,7 @@ const ForgotUsernameForm = ({
                                     {c('Info')
                                         .t`Enter your recovery phone number and we will send you your username or email address.`}
                                 </div>
-                                <InputFieldTwo
+                                <InputField
                                     as={PhoneInput}
                                     id="phone"
                                     bigger

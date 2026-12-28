@@ -7,13 +7,13 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcLock } from '@proton/icons/icons/IcLock';
 import { IcPassTrash } from '@proton/icons/icons/IcPassTrash';
@@ -202,7 +202,7 @@ export const PauseList: FC = () => {
 
             <div className="flex mt-2 items-center">
                 <div className="flex-1 mr-2">
-                    <InputFieldTwo
+                    <InputField
                         value={url}
                         onValue={setUrl}
                         onKeyUp={(e: KeyboardEvent) => e.key === 'Enter' && addDisallowedUrl(url)}

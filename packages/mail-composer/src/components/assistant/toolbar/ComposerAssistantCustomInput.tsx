@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextArea from '@proton/components/components/v2/input/TextArea';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import type { IconComponent } from '@proton/icons/component';
@@ -156,7 +156,7 @@ const ComposerAssistantCustomInput = ({
                         </div>
                     )}
 
-                    <InputFieldTwo
+                    <InputField
                         as={TextArea}
                         autoFocus
                         value={prompt}

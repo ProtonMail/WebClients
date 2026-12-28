@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import Info from '@proton/components/components/link/Info';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getColorName } from '@proton/shared/lib/colors';
 import { LABEL_TYPE, MAX_FOLDER_NESTING_LEVEL } from '@proton/shared/lib/constants';
@@ -49,7 +49,7 @@ function NewLabelForm({
 
         return (
             <div>
-                <InputFieldTwo
+                <InputField
                     as={ColorPicker}
                     layout="inline"
                     label={ColorPickerLabel(label.Color)}
@@ -85,7 +85,7 @@ function NewLabelForm({
                                 <div className="mt-2">{c('Info').t`Inherited from parent folder`}</div>
                             </div>
                         ) : (
-                            <InputFieldTwo
+                            <InputField
                                 as={ColorPicker}
                                 layout="inline"
                                 label={ColorPickerLabel(folder.Color)}
@@ -128,7 +128,7 @@ function NewLabelForm({
                 </div>
             ) : null}
             <div>
-                <InputFieldTwo
+                <InputField
                     id="folder"
                     label={
                         labelOrFolder.Type === LABEL_TYPE.MESSAGE_FOLDER

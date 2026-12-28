@@ -3,13 +3,13 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 
@@ -189,7 +189,7 @@ export const AccessExpirationSelect: FC<Props> = ({ disabled, mixed = false, val
                         </div>
 
                         <div className="flex flex-nowrap gap-2">
-                            <InputFieldTwo
+                            <InputField
                                 as={DateInputTwo}
                                 label={c('Label').t`Date`}
                                 rootClassName="flex-1"
@@ -198,7 +198,7 @@ export const AccessExpirationSelect: FC<Props> = ({ disabled, mixed = false, val
                                 min={minDate}
                                 placeholder={c('Label').t`Select a date`}
                             />
-                            <InputFieldTwo
+                            <InputField
                                 as={TimeInput}
                                 label={c('Label').t`Time`}
                                 rootClassName="flex-1"

@@ -4,8 +4,8 @@ import type { ChangeEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Select from '@proton/components/components/select/Select';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { EXPIRATION_OPTIONS } from '@proton/lumo-usage/apiKeysHelpers';
 import {
     MAX_API_KEY_NAME_LENGTH,
@@ -61,7 +61,7 @@ export const CreateKeyForm = ({
                 .t`Create new API key`}</h4>
 
             <div className="api-keys-form-fields gap-3 items-start">
-                <InputFieldTwo
+                <InputField
                     id="api-key-name"
                     label={c('Label').t`Key name`}
                     placeholder={c('Placeholder').t`e.g. My automation script`}

@@ -17,6 +17,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
@@ -28,7 +29,6 @@ import Option from '@proton/components/components/option/Option';
 import PasswordWithPolicyInputs from '@proton/components/components/passwordPolicy/PasswordWithPolicyInputs';
 import { usePasswordPolicyValidation } from '@proton/components/components/passwordPolicy/usePasswordPolicyValidation';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AssistantUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/assistant/AssistantUpdateSubscriptionButton';
 import LumoUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/lumo/LumoUpdateSubscriptionButton';
@@ -367,7 +367,7 @@ const SubUserCreateModal = ({
 
     const generalTabContent = (
         <>
-            <InputFieldTwo
+            <InputField
                 id="name"
                 autoFocus
                 data-protonpass-ignore={true}
@@ -379,7 +379,7 @@ const SubUserCreateModal = ({
             />
             {model.mode === CreateMemberMode.Password && (
                 <>
-                    <InputFieldTwo
+                    <InputField
                         id="address"
                         data-protonpass-ignore={true}
                         value={model.address}
@@ -413,7 +413,7 @@ const SubUserCreateModal = ({
             {model.mode === CreateMemberMode.Invitation && (
                 <>
                     {!useEmail && (
-                        <InputFieldTwo
+                        <InputField
                             id="address"
                             data-protonpass-ignore={true}
                             value={model.address}
@@ -423,7 +423,7 @@ const SubUserCreateModal = ({
                             suffix={addressSuffix}
                         />
                     )}
-                    <InputFieldTwo
+                    <InputField
                         id="invitation-email"
                         data-protonpass-ignore={true}
                         rootClassName="mb-4"

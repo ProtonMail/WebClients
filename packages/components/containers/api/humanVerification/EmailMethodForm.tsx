@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import noop from '@proton/utils/noop';
 
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import useFormErrors from '../../../components/v2/useFormErrors';
 
 interface Props {
@@ -31,7 +31,7 @@ const EmailMethodForm = ({ onSubmit, defaultEmail = '' }: Props) => {
 
     return (
         <>
-            <InputFieldTwo
+            <InputField
                 id="email"
                 bigger
                 label={c('Label').t`Email address`}

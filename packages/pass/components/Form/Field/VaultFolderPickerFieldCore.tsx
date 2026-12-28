@@ -2,10 +2,10 @@ import { type FC, useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 import { resolveFolderPath } from '../../../lib/folders/folder.utils';
 import { fromFolderKey, getFolderKey } from '../../../lib/items/item.utils';
@@ -56,7 +56,7 @@ export const VaultFolderPickerFieldCore: FC<VaultFolderPickerFieldCoreProps> = (
     if (vaults.length <= 1 && !hasFolders) return null;
 
     return (
-        <InputFieldTwo<typeof SelectTwo<string>>
+        <InputField<typeof SelectTwo<string>>
             as={SelectTwo}
             unstyled
             dense
@@ -117,6 +117,6 @@ export const VaultFolderPickerFieldCore: FC<VaultFolderPickerFieldCoreProps> = (
                     </Option>
                 );
             })}
-        </InputFieldTwo>
+        </InputField>
     );
 };

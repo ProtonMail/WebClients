@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { BasicModalProps } from '@proton/components/components/modalTwo/BasicModal';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { MAX_CHARS_CLEARTEXT } from '@proton/shared/lib/calendar/constants';
 import type { Nullable } from '@proton/shared/lib/interfaces/utils';
@@ -71,7 +71,7 @@ const EditLinkModal = ({ decryptedPurpose, onClose, onSubmit, ...rest }: EditLin
             onClose={onClose}
             as={Form}
         >
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Link label (optional)`}
                 assistiveText={c('Info').t`Only you can see the label`}
                 placeholder={c('Shared calendar label input placeholder').t`Add label`}

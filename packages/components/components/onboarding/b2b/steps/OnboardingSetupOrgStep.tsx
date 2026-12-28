@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { MAX_CHARS_API } from '@proton/account/organization';
 import { initOrganization } from '@proton/account/organization/actions';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -18,7 +19,6 @@ import ModalTwoContent from '../../../modalTwo/ModalContent';
 import ModalTwoFooter from '../../../modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 import { useModalTwoPromise } from '../../../modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '../../../v2/field/InputField';
 
 interface Props {
     onNextStep: () => void;
@@ -74,7 +74,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
             <ModalTwoContent>
                 <div className="py-8">
                     <InputFieldStacked icon={<IcBuildings />} classname="mb-2">
-                        <InputFieldTwo
+                        <InputField
                             id="organization-name"
                             unstyled
                             inputClassName="rounded-none"

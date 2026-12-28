@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
@@ -15,7 +16,6 @@ import { MIN_PASSWORD_LENGTH } from '@proton/shared/lib/constants';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import clsx from '@proton/utils/clsx';
 
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 import empty from './illustrations/empty.svg';
 import strong from './illustrations/strong.svg';
 import vulnerable from './illustrations/vulnerable.svg';
@@ -162,7 +162,7 @@ const GeneratePassword = ({ onGeneratePassword, generatedPassword }: GeneratePas
     return (
         <div className="flex justify-center mt-6">
             {generatedPassword ? (
-                <InputFieldTwo
+                <InputField
                     label={c('Label').t`Strong password`}
                     labelContainerClassName="text-normal text-sm color-weak"
                     inputClassName="text-monospace color-weak"

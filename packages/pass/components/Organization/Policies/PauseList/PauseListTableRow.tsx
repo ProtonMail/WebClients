@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import isTruthy from '@proton/utils/isTruthy';
@@ -84,7 +84,7 @@ export const PauseListTableRowNew: FC<NewRowProps> = ({ entry, onUrlChange, onSu
                         }
                     }}
                 >
-                    <InputFieldTwo
+                    <InputField
                         value={entry.Url}
                         onValue={onUrlChange}
                         dense

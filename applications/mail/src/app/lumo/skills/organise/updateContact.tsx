@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
 import { ToolInputError } from '@proton/llm/lib/lumoAgent/contracts/errors';
 import type {
@@ -284,22 +284,22 @@ const renderUpdateContactBody = ({ params, onChange }: CardBodyProps) => {
 
     return (
         <div className="flex flex-column gap-2">
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`First name`}
                 value={firstName ?? ''}
                 onValue={(value: string) => onChange({ ...params, first_name: value })}
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Last name`}
                 value={lastName ?? ''}
                 onValue={(value: string) => onChange({ ...params, last_name: value })}
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Display name`}
                 value={name ?? ''}
                 onValue={(value: string) => onChange({ ...params, name: value })}
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Email`}
                 type="email"
                 value={email ?? ''}

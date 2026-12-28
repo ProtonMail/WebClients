@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 export const UsernameField = ({
     label,
@@ -23,7 +23,7 @@ export const UsernameField = ({
     inputRef: Ref<HTMLInputElement>;
     onChange: () => void;
 }) => (
-    <InputFieldTwo
+    <InputField
         id="username"
         bigger
         autoFocus={!readOnly}

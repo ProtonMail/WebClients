@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import type { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outgoing/useAddContactInputs';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcUser } from '@proton/icons/icons/IcUser';
@@ -42,7 +42,7 @@ export const AddContactInputs = ({
                         icon={<IcUser />}
                         suffix={
                             type === 'emergencyContacts' ? (
-                                <InputFieldTwo
+                                <InputField
                                     as={SelectTwo<number>}
                                     id="wait-time"
                                     value={input.waitTime}
@@ -57,11 +57,11 @@ export const AddContactInputs = ({
                                     {addContactInputs.waitTimeOptions.map(({ value, label }) => (
                                         <Option key={value} value={value} title={label} />
                                     ))}
-                                </InputFieldTwo>
+                                </InputField>
                             ) : undefined
                         }
                     >
-                        <InputFieldTwo
+                        <InputField
                             unstyled
                             inputClassName="rounded-none"
                             placeholder="name@example.com"

@@ -8,12 +8,12 @@ import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import Info from '@proton/components/components/link/Info';
-import PermissionBanner from '@proton/components/components/orgPermissions/PermissionBanner';
 import '@proton/shared/lib/api/passwordPolicies';
+import PermissionBanner from '@proton/components/components/orgPermissions/PermissionBanner';
 import PermissionTooltip from '@proton/components/components/orgPermissions/PermissionTooltip';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
@@ -285,7 +285,7 @@ const OrganizationPasswordPoliciesSection = ({ organization }: OrganizationProto
                         </label>
                     </SettingsLayoutLeft>
                     <SettingsLayoutRight>
-                        <InputFieldTwo
+                        <InputField
                             type="number"
                             id="min-character-length"
                             aria-labelledby="min-character-length-label"

@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { ChargebeeDirectDebitProcessorHook } from '@proton/payments-hooks/react-extensions/useSepaDirectDebit';
 import { SepaAuthorizationText } from '@proton/payments-hooks/ui/components/SepaAuthorizationText';
 
@@ -50,7 +50,7 @@ export const SepaDirectDebit = ({ directDebit, ...rest }: DirectDebitProps) => {
     return (
         <div>
             {directDebit.customer.customerNameType === 'company' ? (
-                <InputFieldTwo
+                <InputField
                     placeholder={c('Label').t`Company name`}
                     value={company}
                     onValue={directDebit.setCompanyName}
@@ -66,7 +66,7 @@ export const SepaDirectDebit = ({ directDebit, ...rest }: DirectDebitProps) => {
             ) : (
                 <div className="md:flex md:flew-row">
                     <div className="sm:w-full md:w-1/2 md:pr-1">
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`First name`}
                             placeholder={c('Label').t`Thomas`}
                             value={firstName}
@@ -81,7 +81,7 @@ export const SepaDirectDebit = ({ directDebit, ...rest }: DirectDebitProps) => {
                         />
                     </div>
                     <div className="sm:w-full md:w-1/2 md:pl-1">
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`Last name`}
                             placeholder={c('Label').t`Anderson`}
                             value={lastName}
@@ -112,7 +112,7 @@ export const SepaDirectDebit = ({ directDebit, ...rest }: DirectDebitProps) => {
                     ? c('Payment.Sepa.Action').t`Use company name`
                     : c('Payment.Sepa.Action').t`Use personal name`}
             </Button>
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`IBAN`}
                 placeholder={'XX00 0000 0000 0000 0000 00'}
                 value={directDebit.bankAccount.iban}
@@ -142,7 +142,7 @@ export const SepaDirectDebit = ({ directDebit, ...rest }: DirectDebitProps) => {
                         disabled={loading}
                         className="mb-3"
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Address`}
                         placeholder={c('Label').t`Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva`}
                         value={directDebit.customer.addressLine1}

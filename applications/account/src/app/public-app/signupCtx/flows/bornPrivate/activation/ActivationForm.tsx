@@ -6,9 +6,9 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
@@ -172,7 +172,7 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
                         .t`Activate your reserved email address`}</BornPrivateFormHeading>
 
                     <div className="mt-6">
-                        <InputFieldTwo
+                        <InputField
                             id="username"
                             label={c('Label').t`Reserved email address`}
                             value={username}
@@ -187,7 +187,7 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
                     </div>
 
                     <div className="mt-2">
-                        <InputFieldTwo
+                        <InputField
                             id="new-password"
                             label={c('Label').t`Set password`}
                             as={PasswordInputTwo}
@@ -208,7 +208,7 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
                     </div>
 
                     <div className="mt-2">
-                        <InputFieldTwo
+                        <InputField
                             id="confirm-password"
                             label={c('Label').t`Confirm password`}
                             as={PasswordInputTwo}
@@ -233,7 +233,7 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
 
                     {!isPrefilled && (
                         <div className="mt-2 ">
-                            <InputFieldTwo
+                            <InputField
                                 id="activation-code"
                                 label={c('Label').t`Activation code`}
                                 maxLength={ACTIVATION_CODE_LENGTH}

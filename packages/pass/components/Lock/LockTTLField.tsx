@@ -2,9 +2,9 @@ import type { FC, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 type Props = {
     ttl?: number;
@@ -27,7 +27,7 @@ export const TTL_LABELS: Partial<Record<number, () => string>> = {
 export const TTL_OPTIONS: number[] = [60, 120, 300, 600, 3_600];
 
 export const LockTTLField: FC<Props> = ({ ttl, disabled, onChange, label }) => (
-    <InputFieldTwo
+    <InputField
         as={SelectTwo<number>}
         label={label}
         disabled={disabled}
@@ -39,5 +39,5 @@ export const LockTTLField: FC<Props> = ({ ttl, disabled, onChange, label }) => (
         {TTL_OPTIONS.map((value) => (
             <Option key={value} title={TTL_LABELS[value]?.() ?? ''} value={value} />
         ))}
-    </InputFieldTwo>
+    </InputField>
 );

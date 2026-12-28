@@ -9,6 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import useLoading from '@proton/hooks/useLoading';
 import type { TwoFactorCredentials } from '@proton/shared/lib/api/auth';
@@ -21,7 +22,6 @@ import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
 import { Tabs } from '../../components/tabs/Tabs';
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import PasswordInputTwo from '../../components/v2/input/PasswordInput';
 import useFormErrors from '../../components/v2/useFormErrors';
 import useErrorHandler from '../../hooks/useErrorHandler';
@@ -64,7 +64,7 @@ const UnlockForm = ({
             }}
             method="post"
         >
-            <InputFieldTwo
+            <InputField
                 as={PasswordInputTwo}
                 id="mailboxPassword"
                 bigger
@@ -289,7 +289,7 @@ const LoginForm = ({
             }}
             method="post"
         >
-            <InputFieldTwo
+            <InputField
                 id="username"
                 bigger
                 autoFocus
@@ -299,7 +299,7 @@ const LoginForm = ({
                 value={username}
                 onValue={setUsername}
             />
-            <InputFieldTwo
+            <InputField
                 id="password"
                 bigger
                 label={c('Label').t`Password`}

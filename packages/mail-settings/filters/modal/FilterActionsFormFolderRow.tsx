@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { IconComponent } from '@proton/icons/component';
 import { IcArchiveBox } from '@proton/icons/icons/IcArchiveBox';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
@@ -169,7 +169,7 @@ const FilterActionsFormFolderRow = ({ folders, actions, handleUpdateActions }: P
             <div className="flex flex-column flex-nowrap w-full">
                 {isOpen ? (
                     <div className="w-full">
-                        <InputFieldTwo
+                        <InputField
                             as={SearchableSelect<string>}
                             id="move-to-select"
                             value={moveTo.folder || noFolderValue}
@@ -178,7 +178,7 @@ const FilterActionsFormFolderRow = ({ folders, actions, handleUpdateActions }: P
                             }}
                         >
                             {folderOptions}
-                        </InputFieldTwo>
+                        </InputField>
                         {canCreateLabel && (
                             <Button shape="outline" onClick={() => setEditLabelModalOpen(true)}>
                                 {c('Action').t`Create folder`}

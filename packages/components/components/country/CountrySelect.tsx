@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import generateUID from '@proton/utils/generateUID';
 
 import type { OptionProps } from '../option/Option';
@@ -10,7 +11,6 @@ import Option from '../option/Option';
 import type { SearcheableSelectProps } from '../selectTwo/SearchableSelect';
 import SearchableSelect from '../selectTwo/SearchableSelect';
 import { defaultFilterFunction } from '../selectTwo/helpers';
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 import { getFlagSvg } from '../v2/phone/flagSvgs';
 import type { CountryOption } from './helpers';
 import {
@@ -139,7 +139,7 @@ const CountrySelect = ({
     );
 
     return (
-        <InputFieldTwo
+        <InputField
             id="countrySelect"
             as={as}
             placeholder={c('Placeholder').t`Please select a country`}
@@ -163,7 +163,7 @@ const CountrySelect = ({
             assistContainerClassName={assistContainerClassName}
         >
             {optionsComponents}
-        </InputFieldTwo>
+        </InputField>
     );
 };
 

@@ -8,6 +8,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircledNumber } from '@proton/atoms/CircledNumber/CircledNumber';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
@@ -24,7 +25,6 @@ import ModalHeader from '../../../../components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '../../../../components/modalTwo/useModalTwo';
 import Option from '../../../../components/option/Option';
 import SelectTwo from '../../../../components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '../../../../components/v2/field/InputField';
 import TextAreaTwo from '../../../../components/v2/input/TextArea';
 import useFormErrors from '../../../../components/v2/useFormErrors';
 import { getCharacterCountText } from '../../../../helpers/getCharacterCountText';
@@ -200,7 +200,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
         {
             forReason: SUBSCRIPTION_CANCELLATION_REASONS.MISSING_FEATURE,
             content: (
-                <InputFieldTwo
+                <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.MISSING_FEATURE}
                     as={TextAreaTwo}
                     rows={2}
@@ -219,7 +219,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
         {
             forReason: SUBSCRIPTION_CANCELLATION_REASONS.QUALITY_ISSUE,
             content: (
-                <InputFieldTwo
+                <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.QUALITY_ISSUE}
                     as={TextAreaTwo}
                     rows={2}
@@ -238,7 +238,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
         {
             forReason: SUBSCRIPTION_CANCELLATION_REASONS.STREAMING_SERVICE_UNSUPPORTED,
             content: (
-                <InputFieldTwo
+                <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.STREAMING_SERVICE_UNSUPPORTED}
                     as={TextAreaTwo}
                     rows={2}
@@ -262,7 +262,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                         className="text-semibold mb-4"
                     >{c('Label').t`Could you please let us know which provider?`}</label>
                     <div className="flex justify-space-between items-center gap-2 my-4">
-                        <InputFieldTwo
+                        <InputField
                             id={SUBSCRIPTION_CANCELLATION_REASONS.SWITCHING_TO_DIFFERENT_SERVICE}
                             as={SelectTwo}
                             placeholder={c('Placeholder').t`Select a provider`}
@@ -285,9 +285,9 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                             rootClassName="w-full md:w-1/2"
                         >
                             {providerOptions}
-                        </InputFieldTwo>
+                        </InputField>
                         {selectedProvider === 'Other' && (
-                            <InputFieldTwo
+                            <InputField
                                 id="provider-name"
                                 value={model.ReasonDetails}
                                 onValue={(value: string) => {
@@ -362,7 +362,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                             .t`Main reason for cancelling`}</label>
                     </div>
                     <div className="pl-6">
-                        <InputFieldTwo
+                        <InputField
                             as={SelectTwo}
                             placeholder={c('Placeholder').t`Select a reason`}
                             id="reason"
@@ -378,7 +378,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                             rootClassName="w-full md:w-1/2"
                         >
                             {options}
-                        </InputFieldTwo>
+                        </InputField>
                     </div>
                 </div>
 
@@ -394,7 +394,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                 })}
 
                 <div className="mb-4">
-                    <InputFieldTwo
+                    <InputField
                         id="feedback"
                         as={TextAreaTwo}
                         rootClassName="mt-2"

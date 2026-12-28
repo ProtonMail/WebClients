@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import { InputField } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 const meta: Meta<typeof InputField> = {
-    title: 'Components/InputField',
+    title: 'Atoms/InputField',
     argTypes: {
         label: {
             control: 'text',
@@ -19,7 +19,7 @@ const meta: Meta<typeof InputField> = {
     parameters: {
         docs: {
             description: {
-                component: 'Generally used to display a label, hint, assistive text, and an input field.',
+                component: 'Wraps an input or another control with a label, hint, and accessible feedback.',
             },
         },
     },
@@ -46,6 +46,15 @@ export const Disabled: Story = {
     },
 };
 
+export const DisabledOnlyField: Story = {
+    args: {
+        disabled: true,
+        disabledOnlyField: true,
+        label: 'Name',
+        assistiveText: 'Contact support to change your name',
+    },
+};
+
 export const Bigger: Story = {
     args: {
         bigger: true,
@@ -62,14 +71,42 @@ export const Dense: Story = {
 
 export const Error: Story = {
     args: {
-        error: true,
+        label: 'Name',
+        error: 'Enter your name',
         placeholder: 'Placeholder',
     },
 };
 
 export const Warning: Story = {
     args: {
+        label: 'Name',
         placeholder: 'Placeholder',
-        warning: true,
+        warning: 'Check the spelling of your name',
+    },
+};
+
+export const ReadOnly: Story = {
+    args: {
+        label: 'Account name',
+        readOnly: true,
+        value: 'Example account',
+    },
+};
+
+export const ReadOnlyWithoutFieldStyling: Story = {
+    args: {
+        label: 'Account name',
+        readOnly: true,
+        disableReadOnlyField: true,
+        value: 'Example account',
+    },
+};
+
+export const DenseWithError: Story = {
+    args: {
+        dense: true,
+        label: 'Name',
+        error: 'Enter your name',
+        placeholder: 'Placeholder',
     },
 };

@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { BreakoutDraft } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { MAX_BREAKOUT_ROOMS } from '@proton/meet/utils/breakoutRooms';
 
@@ -38,7 +38,7 @@ export const BreakoutRoomsDraft = () => {
                 void open();
             }}
         >
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Number of rooms`}
                 type="number"
                 min={1}
@@ -51,7 +51,7 @@ export const BreakoutRoomsDraft = () => {
             {labels.map((label, index) => {
                 const roomNumber = index + 1;
                 return (
-                    <InputFieldTwo
+                    <InputField
                         key={index}
                         label={c('Label').t`Room ${roomNumber} name`}
                         value={label}
@@ -95,7 +95,7 @@ export const BreakoutRoomsDraft = () => {
                 )}
             </fieldset>
 
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Timer in minutes`}
                 hint={c('Info').t`Optional`}
                 type="number"

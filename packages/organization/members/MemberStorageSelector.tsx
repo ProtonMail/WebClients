@@ -4,12 +4,12 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import type { getStorageRange, getTotalStorage } from '@proton/account/organization/storage';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Slider } from '@proton/atoms/Slider/Slider';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { Donut } from '@proton/charts/Donut';
 import getVariableFromThemeColor from '@proton/colors/get-variable-from-theme-color';
 import { ThemeColor } from '@proton/colors/types';
-import { InputField } from '@proton/components/components/v2/field/InputField';
 import useElementRect from '@proton/hooks/useElementRect';
 import humanSize, { getLongSizeFormat, getSizeFormat, getUnit } from '@proton/shared/lib/helpers/humanSize';
 import { sizeUnits } from '@proton/shared/lib/helpers/size';

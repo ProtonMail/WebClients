@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { rotateOrganizationKeys } from '@proton/account/organizationKey/actions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Alert from '@proton/components/components/alert/Alert';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -12,7 +13,6 @@ import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -81,7 +81,7 @@ const ChangeOrganizationKeysModal = ({ onClose, mode, hasOtherAdmins, organizati
                             .t`Save your password somewhere safe. Click on icon to confirm that you have typed your password correctly.`}
                     </Alert>
 
-                    <InputFieldTwo
+                    <InputField
                         id="organizationPassword"
                         as={PasswordInputTwo}
                         label={c('Label').t`New organization password`}
@@ -93,7 +93,7 @@ const ChangeOrganizationKeysModal = ({ onClose, mode, hasOtherAdmins, organizati
                         autoFocus
                     />
 
-                    <InputFieldTwo
+                    <InputField
                         id="confirmPassword"
                         as={PasswordInputTwo}
                         label={c('Label').t`Confirm organization password`}

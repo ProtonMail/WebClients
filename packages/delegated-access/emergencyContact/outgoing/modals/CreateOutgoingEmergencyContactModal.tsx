@@ -7,13 +7,13 @@ import { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outg
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME, SECOND } from '@proton/shared/lib/constants';
@@ -88,7 +88,7 @@ export const CreateOutgoingEmergencyContactModal = ({ ...rest }: CreateOutgoingE
                     </div>
                 </div>
                 <div className="mb-4">
-                    <InputFieldTwo
+                    <InputField
                         as={ContactEmailInput}
                         protonDomains={addContactInputs.createOutgoingDelegatedAccessData.domains}
                         addresses={addContactInputs.createOutgoingDelegatedAccessData.addresses}
@@ -103,7 +103,7 @@ export const CreateOutgoingEmergencyContactModal = ({ ...rest }: CreateOutgoingE
                         autoFocus={true}
                         error={addContactInputs.submitted ? input.asyncError || input.emailError : undefined}
                     />
-                    <InputFieldTwo
+                    <InputField
                         as={SelectTwo<number>}
                         id="wait-time"
                         label={c('emergency_access').t`Wait time for access`}
@@ -115,7 +115,7 @@ export const CreateOutgoingEmergencyContactModal = ({ ...rest }: CreateOutgoingE
                         {addContactInputs.waitTimeOptions.map(({ value, label }) => (
                             <Option key={value} value={value} title={label} />
                         ))}
-                    </InputFieldTwo>
+                    </InputField>
                 </div>
                 <div>{c('emergency_access').t`You will be notified when someone requests emergency access.`}</div>
             </ModalTwoContent>

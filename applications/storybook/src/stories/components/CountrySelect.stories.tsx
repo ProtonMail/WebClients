@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import CountrySelect from '@proton/components/components/country/CountrySelect';
 import type { CountryOption } from '@proton/components/components/country/helpers';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 const options: CountryOption[] = [
     { countryName: 'France', countryCode: 'fr' },
@@ -93,13 +93,13 @@ export const InteractivePreSelect: Story = {
                     />
                 </div>
                 <div className="flex flex-nowrap gap-7 py-7">
-                    <InputFieldTwo
+                    <InputField
                         label="Divider"
                         placeholder="Change the pre-selected option divider text"
                         value={preSelectedOptionDivider}
                         onValue={(value: string) => setPreSelectedOptionDivider(value)}
                     />
-                    <InputFieldTwo
+                    <InputField
                         label="Hint"
                         placeholder="Add a hint to the select"
                         value={hint}

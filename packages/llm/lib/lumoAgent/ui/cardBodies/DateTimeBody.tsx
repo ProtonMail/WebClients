@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { getHours, getMinutes, isValid, parseISO, set } from 'date-fns';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
 
@@ -83,7 +83,7 @@ const DateTimeBody = ({ params, onChange, fields }: Props) => {
 
                 return (
                     <div key={param} className="flex flex-row flex-nowrap gap-2">
-                        <InputFieldTwo
+                        <InputField
                             as={DateInputTwo}
                             dense
                             label={dateLabel}
@@ -97,7 +97,7 @@ const DateTimeBody = ({ params, onChange, fields }: Props) => {
                                 emit(param, withTimeOfDay(date, current));
                             }}
                         />
-                        <InputFieldTwo
+                        <InputField
                             as={TimeInput}
                             dense
                             label={timeLabel}
