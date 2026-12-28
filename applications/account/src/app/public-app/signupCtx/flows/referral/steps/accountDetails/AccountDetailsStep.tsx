@@ -7,13 +7,14 @@ import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 
 import { ACCOUNT_PATHS } from '../../../../../../accountPaths';
-import { Aside } from '../../components/Layout/Aside';
+import { useSignup } from '../../../../context/SignupContext';
+import { SignupAside } from '../../../../shared/layout/SignupAside';
+import { SignupHeader } from '../../../../shared/layout/SignupHeader';
+import { SignupMain } from '../../../../shared/layout/SignupMain';
 import { Footer } from '../../components/Layout/Footer';
-import Header from '../../components/Layout/Header';
-import Layout from '../../components/Layout/Layout';
-import { Main } from '../../components/Layout/Main';
 import { Wrapper } from '../../components/Layout/Wrapper';
 import { PricingCard } from '../../components/PricingCard/PricingCard';
+import ReferralLayout from '../../components/ReferralLayout';
 import { useIsVPNPlanWithoutTrialVariant } from '../../helpers/useIsVPNPlanWithoutTrialVariant';
 import AccountDetailsForm from './AccountDetailsForm';
 
@@ -22,15 +23,16 @@ const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) =
     const location = useLocation();
     const payments = usePaymentOptimistic();
     const { selectedPlan } = payments;
+    const { loginUrl } = useSignup();
 
     const isVPNPlanWithoutTrial = useIsVPNPlanWithoutTrialVariant(selectedPlan.name);
 
     return (
-        <Layout>
-            <Header showSignIn />
+        <ReferralLayout>
+            <SignupHeader signInHref={loginUrl} />
 
             <Wrapper marginTop="5vh">
-                <Main>
+                <SignupMain>
                     <Button
                         onClick={() => {
                             history.push({
@@ -48,14 +50,14 @@ const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) =
                         {c('Action').t`Go back`}
                     </Button>
                     <AccountDetailsForm onSuccess={onSuccess} />
-                </Main>
-                <Aside>
+                </SignupMain>
+                <SignupAside>
                     <PricingCard step={isVPNPlanWithoutTrial ? 'payment' : 'account-details'} />
-                </Aside>
+                </SignupAside>
             </Wrapper>
 
             <Footer />
-        </Layout>
+        </ReferralLayout>
     );
 };
 
