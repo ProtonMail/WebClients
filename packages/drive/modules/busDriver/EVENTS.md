@@ -57,6 +57,7 @@ BusDriver
 ### Delivery
 
 - Events go to `BusDriver` in order. The cursor moves after each one, even if a listener failed: the failure is reported, and the event is not delivered again.
+- During a shared poll, each scope yields to the browser after every 20 deliveries to the app. This breaks chains of React renders when cached events arrive back to back. A batch of deletions counts as one delivery. Search catch-up runs separately.
 - A failed poll restarts from the cursor at the next tick. Events after the cursor can then be delivered twice, so listeners must be idempotent. Today they re-read the node by UID.
 
 | SDK event | `busDriver` event |

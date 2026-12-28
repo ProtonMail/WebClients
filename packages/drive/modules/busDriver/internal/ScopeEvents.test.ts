@@ -454,6 +454,22 @@ describe('ScopeEvents', () => {
             ]);
         });
 
+        it('preserves order across yields and resumes an interrupted burst at the last delivered cursor', async () => {
+            const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+
+            const burst = Array.from({ length: 100 }, (_, index) => nodeEvent(String(index)));
+            nextIteration([...burst.slice(0, 60), new Error('Interrupted')]);
+            await tick();
+            nextIteration(burst.slice(60));
+            await tick();
+            await tick();
+
+            expect(onEvent.mock.calls.map(([event]) => event)).toEqual(burst);
+            expect(cursorsUsed()).toEqual([undefined, '59', '99']);
+        });
+
         it('groups deletions in order and retries an interrupted batch from the last delivered cursor', async () => {
             const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
             events.subscribe('folders');
