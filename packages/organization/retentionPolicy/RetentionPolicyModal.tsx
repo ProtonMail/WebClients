@@ -4,13 +4,13 @@ import { c, msgid } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { type ModalStateProps, useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { maxLengthValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import {
@@ -219,7 +219,7 @@ const RetentionPolicyModal = ({
                         />
                         <InputField
                             id="policy-name"
-                            as={TextAreaTwo}
+                            as={TextArea}
                             rows={2}
                             label={c('retention_policy_2025_Label').t`Rule title`}
                             placeholder={getRuleNamePlaceholder(products)}

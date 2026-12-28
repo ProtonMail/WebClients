@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
@@ -63,7 +63,7 @@ export const SkillLumoBrief = ({ value, onValue, onSubmit }: SkillLumoBriefProps
             </div>
         </div>
         <div className="skill-lumo-prompt radius-12 p-3">
-            <TextAreaTwo
+            <TextArea
                 dir="auto"
                 unstyled
                 autoGrow
@@ -161,7 +161,7 @@ export const SkillLumoPrompt = ({
                 )}
             </div>
             <div className="flex flex-nowrap items-end gap-2">
-                <TextAreaTwo
+                <TextArea
                     dir="auto"
                     unstyled
                     autoGrow

@@ -7,13 +7,13 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
@@ -646,7 +646,7 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
                 />
                 <InputField
                     dir="auto"
-                    as={TextAreaTwo}
+                    as={TextArea}
                     rows={2}
                     label={c('collider_2025:Label').t`Description`}
                     hint={getCharacterCount(description, SKILL_DESCRIPTION_MAX_LENGTH)}

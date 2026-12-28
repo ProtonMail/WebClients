@@ -1,8 +1,7 @@
 import { forwardRef } from 'react';
 
+import { TextArea, type TextAreaProps } from '@proton/atoms/TextArea/TextArea';
 import clsx from '@proton/utils/clsx';
-
-import TextAreaTwo, { type TextAreaTwoProps } from './TextArea';
 
 type CounterPosition = 'bottom-right' | 'bottom-left';
 
@@ -34,7 +33,7 @@ const CharacterCount = ({
     </div>
 );
 
-interface TextAreaWithCounterProps extends TextAreaTwoProps {
+interface TextAreaWithCounterProps extends TextAreaProps {
     maxCharacterCount?: number;
     showCharacterCount?: boolean;
     characterCountClassName?: string;
@@ -42,7 +41,7 @@ interface TextAreaWithCounterProps extends TextAreaTwoProps {
 }
 
 /**
- * TextAreaWithCounter is a component that extends the TextAreaTwo component with a character counter.
+ * TextAreaWithCounter is a component that extends the TextArea component with a character counter.
  * It allows you to display the character count of the input text.
  *
  * @example
@@ -58,9 +57,9 @@ interface TextAreaWithCounterProps extends TextAreaTwoProps {
  *  - showCharacterCount: Whether to show the character count.
  *  - characterCountClassName: The class name for the character count.
  *  - counterPosition: The position of the character count.
- *  - ref: The ref for the TextAreaTwo component.
+ *  - ref: The ref for the TextArea component.
  *
- * The remaining props are same as the TextAreaTwo component.
+ * The remaining props are same as the TextArea component.
  */
 const TextAreaWithCounter = forwardRef<HTMLTextAreaElement, TextAreaWithCounterProps>((props, ref) => {
     const {
@@ -90,7 +89,7 @@ const TextAreaWithCounter = forwardRef<HTMLTextAreaElement, TextAreaWithCounterP
 
     return (
         <div className="flex flex-column gap-1">
-            <TextAreaTwo
+            <TextArea
                 ref={ref}
                 value={value}
                 error={error || isOverLimit}

@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { removeVideoConfInfoFromDescription } from '@proton/calendar-video-conferencing/videoConferencing/videoConfHelpers';
 import IconRow from '@proton/components/components/iconRow/IconRow';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { IcTextAlignLeft } from '@proton/icons/icons/IcTextAlignLeft';
 import { DESCRIPTION_INPUT_ID, MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';
@@ -26,7 +26,7 @@ export const RowDescription = ({ canEditSharedEventData, model, setModel }: Prop
             title={c('Label').t`Description`}
             id={DESCRIPTION_INPUT_ID}
         >
-            <TextAreaTwo
+            <TextArea
                 id={DESCRIPTION_INPUT_ID}
                 minRows={2}
                 autoGrow

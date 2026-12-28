@@ -18,7 +18,7 @@ export interface UncontrolledField<T extends FieldElement> {
     getValue: () => string;
     /** Imperatively set the value (DOM node + mirror). Needed to clear a field that stays mounted between uses. */
     reset: (next?: string) => void;
-    /** Props to spread onto an uncontrolled `<input>`/`<textarea>` (also works with `InputField`/`TextAreaTwo`). */
+    /** Props to spread onto an uncontrolled `<input>`/`<textarea>` (also works with `InputField`/`TextArea`). */
     bind: UncontrolledFieldBind<T>;
 }
 

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowUpAndRightBig } from '@proton/icons/icons/IcArrowUpAndRightBig';
 import { IcNote } from '@proton/icons/icons/IcNote';
@@ -72,7 +72,7 @@ export const Group: Story = {
             <InputFieldStacked isGroupElement icon={<IcNote />}>
                 <InputField
                     label="Note"
-                    as={TextAreaTwo}
+                    as={TextArea}
                     autoGrow
                     unstyled
                     className="rounded-none p-0 resize-none"

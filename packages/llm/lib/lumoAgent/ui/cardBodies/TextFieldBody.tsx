@@ -1,5 +1,5 @@
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 
 interface Props {
     label: string;
@@ -23,7 +23,7 @@ const TextFieldBody = ({ label, value, onChange, rows }: Props) => (
         label={label}
         value={value}
         onValue={onChange}
-        {...(rows && rows > 1 ? { as: TextAreaTwo, rows } : {})}
+        {...(rows && rows > 1 ? { as: TextArea, rows } : {})}
     />
 );
 

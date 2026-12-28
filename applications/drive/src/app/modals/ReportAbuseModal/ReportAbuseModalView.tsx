@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import Form from '@proton/components/components/form/Form';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -14,7 +15,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import ModalContentLoader from '@proton/drive/modals/modalUtils/ModalContentLoader';
 import { AbuseCategory, type NodeType } from '@proton/drive/sdk';
@@ -151,7 +151,7 @@ const ReportAbuseModalViewContent = ({
                 </div>
                 <div className="mb-2">
                     <InputField
-                        as={TextAreaTwo}
+                        as={TextArea}
                         disabled={submitting}
                         error={commentValidation}
                         id="comment"

@@ -8,8 +8,8 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import Info from '@proton/components/components/link/Info';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
@@ -221,7 +221,7 @@ const SSOInfoForm = ({ domain, sso, issuerID, callbackURL, onImportSaml, onTestS
                 <SettingsLayoutRight className="w-full">
                     <InputField
                         id="ssoCertificate"
-                        as={TextAreaTwo}
+                        as={TextArea}
                         rows={12}
                         value={certificate}
                         onValue={onChange('certificate')}

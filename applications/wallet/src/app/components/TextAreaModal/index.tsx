@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 
 import { Button, Input, Modal } from '../../atoms';
 
@@ -35,7 +35,7 @@ export const TextAreaModal = ({
         <Modal title={title} {...modalProps}>
             <Input
                 autoFocus
-                as={TextAreaTwo}
+                as={TextArea}
                 rows={3}
                 label={inputLabel}
                 value={value}

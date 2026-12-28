@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import type { BreakoutSession } from '@proton/meet/utils/breakoutRooms';
 
@@ -154,7 +154,7 @@ export const BreakoutRoomsSession = ({ session }: { session: BreakoutSession }) 
                 }}
             >
                 <InputField
-                    as={TextAreaTwo}
+                    as={TextArea}
                     label={c('Label').t`Message to all rooms`}
                     value={message}
                     onValue={setMessage}

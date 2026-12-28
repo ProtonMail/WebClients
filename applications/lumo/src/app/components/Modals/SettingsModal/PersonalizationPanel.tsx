@@ -6,8 +6,8 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useLumoUserSettings } from '../../../hooks';
@@ -305,7 +305,7 @@ const PersonalizationPanel = () => {
                                 <div className="flex flex-column gap-2">
                                     <InputField
                                         dir="auto"
-                                        as={TextAreaTwo}
+                                        as={TextArea}
                                         label={c('Label')
                                             .t`Anything else ${LUMO_SHORT_APP_NAME} should know about you?`}
                                         placeholder={contextPlaceholders[placeholderIndices.context]}
@@ -322,7 +322,7 @@ const PersonalizationPanel = () => {
                                 {/* Lumo Traits Text Area - shows selected traits */}
                                 <InputField
                                     dir="auto"
-                                    as={TextAreaTwo}
+                                    as={TextArea}
                                     label={c('Label').t`How should ${LUMO_SHORT_APP_NAME} behave?`}
                                     placeholder={c('Placeholder').t`Selected traits will appear here automatically`}
                                     value={personalization.lumoTraits}

@@ -11,6 +11,7 @@ import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
@@ -21,7 +22,6 @@ import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import NotificationsContainer from '@proton/components/containers/notifications/Container';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 import { IcCross } from '@proton/icons/icons/IcCross';
@@ -331,7 +331,7 @@ function Fields() {
         <>
             <StateMatrix
                 design="Web/Text input"
-                code="InputField · Input · TextAreaTwo"
+                code="InputField · Input · TextArea"
                 states={textFieldStates}
                 rows={[
                     {
@@ -351,7 +351,7 @@ function Fields() {
                         label: 'Multiline',
                         render: (state) => (
                             <InputField
-                                as={TextAreaTwo}
+                                as={TextArea}
                                 label="What should Lumo know about you?"
                                 placeholder="I like clear, short answers."
                                 defaultValue={state === 'empty' ? '' : 'I like clear, short answers.'}

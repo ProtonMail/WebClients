@@ -7,6 +7,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { reportCancelPlan } from '@proton/shared/lib/api/reports';
 import { getBrowser, getOS } from '@proton/shared/lib/helpers/browser';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -21,7 +22,6 @@ import ModalHeader from '../../../../components/modalTwo/ModalHeader';
 import Option from '../../../../components/option/Option';
 import Prompt from '../../../../components/prompt/Prompt';
 import SelectTwo from '../../../../components/selectTwo/SelectTwo';
-import TextAreaTwo from '../../../../components/v2/input/TextArea';
 import useFormErrors from '../../../../components/v2/useFormErrors';
 import { getClientName } from '../../../../helpers/report';
 import useErrorHandler from '../../../../hooks/useErrorHandler';
@@ -145,7 +145,7 @@ const CancelSubscriptionViaSupportModal = ({ open, onClose, ...rest }: Props) =>
                     ))}
                 </InputField>
                 <InputField
-                    as={TextAreaTwo}
+                    as={TextArea}
                     id="feedback"
                     label={c('Label').t`Please share any feedback to help us improve.`}
                     value={feedback}

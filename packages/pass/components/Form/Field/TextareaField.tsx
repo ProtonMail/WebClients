@@ -5,7 +5,7 @@ import type { FieldProps } from 'formik';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import clsx from '@proton/utils/clsx';
 
 import { useFieldControl } from '../../../hooks/useFieldControl';
@@ -17,7 +17,7 @@ import { FieldBox, type FieldBoxProps } from './Layout/FieldBox';
 
 import './TextareaField.scss';
 
-export type BaseTextAreaFieldProps = FieldProps & InputFieldProps<typeof TextAreaTwo>;
+export type BaseTextAreaFieldProps = FieldProps & InputFieldProps<typeof TextArea>;
 
 const DEFAULT_MIN_ROWS = 1;
 const DEFAULT_MAX_ROWS = 5;
@@ -42,7 +42,7 @@ const BaseTextAreaFieldRender: ForwardRefRenderFunction<HTMLTextAreaElement, Bas
 
     return (
         <InputField
-            as={TextAreaTwo}
+            as={TextArea}
             ref={ref}
             autoGrow
             unstyled

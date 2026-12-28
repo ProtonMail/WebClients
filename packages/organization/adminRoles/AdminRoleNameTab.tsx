@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 
 const NAME_MAX_LENGTH = 191;
 const DESCRIPTION_MAX_LENGTH = 255;
@@ -38,7 +38,7 @@ const AdminRoleNameTab = ({ name, description, nameError, readOnly, onChangeName
             </div>
             <InputField
                 id="admin-role-description"
-                as={TextAreaTwo}
+                as={TextArea}
                 rows={3}
                 style={{ resize: 'vertical' }}
                 label={c('Label').t`Role description`}

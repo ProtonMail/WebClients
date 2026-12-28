@@ -9,12 +9,12 @@ import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcWallet } from '@proton/icons/icons/IcWallet';
 import { useWalletSettings } from '@proton/wallet/store/hooks/useWalletSettings';
@@ -131,7 +131,7 @@ export const WalletImportModal = ({
                         />
                     </div>
                     <Input
-                        as={TextAreaTwo}
+                        as={TextArea}
                         rows={3}
                         label={c('Wallet setup').t`Seed phrase (12 to 24 words, separated by space)`}
                         value={mnemonic}

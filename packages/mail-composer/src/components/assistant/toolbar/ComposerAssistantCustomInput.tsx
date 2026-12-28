@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import TextArea from '@proton/components/components/v2/input/TextArea';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import type { IconComponent } from '@proton/icons/component';
 import { IcArrowLeftAndUp } from '@proton/icons/icons/IcArrowLeftAndUp';

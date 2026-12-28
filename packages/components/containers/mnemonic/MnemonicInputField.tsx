@@ -4,9 +4,8 @@ import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { validateMnemonic } from '@proton/shared/lib/mnemonic/bip39Wrapper';
-
-import TextAreaTwo from '../../components/v2/input/TextArea';
 
 export const useMnemonicInputValidation = (
     mnemonic: string,
@@ -33,7 +32,7 @@ export const useMnemonicInputValidation = (
     ];
 };
 
-interface Props extends Omit<InputFieldProps<typeof TextAreaTwo>, 'as'> {}
+interface Props extends Omit<InputFieldProps<typeof TextArea>, 'as'> {}
 
 const MnemonicInputField = ({
     id = 'mnemonic',
@@ -48,7 +47,7 @@ const MnemonicInputField = ({
         <InputField
             id={id}
             bigger={bigger}
-            as={TextAreaTwo}
+            as={TextArea}
             rows={rows}
             label={label}
             assistiveText={assistiveText}

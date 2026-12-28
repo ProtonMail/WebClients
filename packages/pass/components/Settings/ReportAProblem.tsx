@@ -7,7 +7,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { REPORT_MAX_CHARS } from '@proton/components/containers/support/constants';
 import { getCharacterCountText } from '@proton/components/helpers/getCharacterCountText';
 import { getReportInfo } from '@proton/components/helpers/report';
@@ -82,7 +82,7 @@ export const ReportAProblem: FC = () => {
             <FormikProvider value={form}>
                 <Form>
                     <InputField
-                        as={TextAreaTwo}
+                        as={TextArea}
                         className="border-norm"
                         id="description"
                         onChange={form.handleChange}

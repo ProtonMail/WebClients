@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 
 import type { Formality, Gender, TranslationStyle, TranslationType } from '../lib/translationStyle';
 import { CONTEXT_MAX_LENGTH, DEFAULT_STYLE, isDefaultStyle } from '../lib/translationStyle';
@@ -303,7 +303,7 @@ export const StyleSettings = ({ style: applied, onChange: onApply, care }: Props
                         <label htmlFor={contextId} className="lumo-title-small lumo-color-glyph">
                             {c('Label').t`Context`}
                         </label>
-                        <TextAreaTwo
+                        <TextArea
                             ref={contextRef}
                             id={contextId}
                             rows={1}
