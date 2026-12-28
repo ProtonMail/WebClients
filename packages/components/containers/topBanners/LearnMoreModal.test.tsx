@@ -5,6 +5,7 @@ import type { Mock } from 'vitest';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { getModelState } from '@proton/account/testing/getModelState';
+import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { getReadableTime } from '@proton/atoms/Time/Time';
 import { PLANS } from '@proton/payments/core/constants';
 import type { SavedPaymentMethod } from '@proton/payments/core/interface';
@@ -17,6 +18,8 @@ import { buildUser } from '@proton/shared/testing/buildUser';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import { useCancelSubscriptionFlow } from '../payments/subscription/cancelSubscription/useCancelSubscriptionFlow';
 import LearnMoreModal from './LearnMoreModal';
+
+vi.mock('@proton/account/userPermissions/hooks', () => ({ useCanUpdateBilling: vi.fn() }));
 
 vi.mock('@proton/account/paymentMethods/hooks', async () => ({
     ...(await vi.importActual('@proton/account/paymentMethods/hooks')),
@@ -60,9 +63,44 @@ describe('LearnMoreModal', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.mocked(useCanUpdateBilling).mockReturnValue([true, false]);
         (useOrganization as Mock).mockReturnValue([{}, false]);
         (useGetPaymentMethods as Mock).mockReturnValue(() => Promise.resolve([{ ID: 'card' } as SavedPaymentMethod]));
         (useCancelSubscriptionFlow as Mock).mockReturnValue({ cancelSubscription, cancelSubscriptionModals: null });
+    });
+
+    it.each([true, false])(
+        'keeps trial details read-only without billing access (payment method present: %s)',
+        async (hasCard) => {
+            vi.mocked(useCanUpdateBilling).mockReturnValue([false, false]);
+            if (!hasCard) {
+                vi.mocked(useGetPaymentMethods).mockReturnValue(async () => []);
+            }
+            renderModal(mailPlusTrial);
+
+            expect(await screen.findByText('Your free trial ends in 10 days')).toBeInTheDocument();
+            if (hasCard) {
+                expect(getFullSubscriptionParagraph('Mail Plus', mailPlusTrial.PeriodEnd)).toBeInTheDocument();
+            } else {
+                const endDate = getReadableTime({ value: mailPlusTrial.PeriodEnd });
+                expect(screen.getByText(/Your Mail Plus trial ends on/)).toHaveTextContent(
+                    `Your Mail Plus trial ends on ${endDate}.`
+                );
+            }
+            expect(screen.queryByText(/cancel|add a payment method/i)).not.toBeInTheDocument();
+            expect(screen.getByRole('button', { name: 'Got it' })).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: /Cancel subscription|Cancel trial/ })).not.toBeInTheDocument();
+            expect(screen.queryByText('Add payment method')).not.toBeInTheDocument();
+        }
+    );
+
+    it('offers to add a payment method with billing access and no saved card', async () => {
+        vi.mocked(useGetPaymentMethods).mockReturnValue(async () => []);
+        renderModal(mailPlusTrial);
+
+        expect(await screen.findByText('Add a payment method')).toBeInTheDocument();
+        expect(screen.getByText('Add payment method')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Cancel trial' })).toBeInTheDocument();
     });
 
     it('describes the trial it is given', async () => {
@@ -70,6 +108,7 @@ describe('LearnMoreModal', () => {
 
         expect(await screen.findByText('Your free trial ends in 10 days')).toBeInTheDocument();
         expect(getFullSubscriptionParagraph('Mail Plus', mailPlusTrial.PeriodEnd)).toBeInTheDocument();
+        expect(screen.getByText('Cancel anytime before then.')).toBeInTheDocument();
     });
 
     it('describes the trial it is given, not the trial that ends first', async () => {

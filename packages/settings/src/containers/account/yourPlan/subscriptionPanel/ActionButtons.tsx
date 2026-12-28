@@ -48,21 +48,18 @@ export const ActionButtons = ({ user, subscription }: { user: UserModel; subscri
 
     const hasPassB2B = getHasPassB2BPlan(subscription);
 
-    const showCustomizePlan = user.isPaid && user.canPay && getIsB2BAudienceFromSubscription(subscription);
+    const showCustomizePlan = user.isPaid && getIsB2BAudienceFromSubscription(subscription);
 
     const showStartSubscription = isTrial(subscription) && !isAutoRenewTrial(subscription);
 
     const showEditBillingDetails =
         user.isPaid &&
-        user.canPay &&
         !hasPassB2B &&
         !hasCustomCycle(subscription) &&
         !hasVPNPassBundle(subscription) &&
         !showCustomizePlan &&
         !showStartSubscription &&
         !isManagedExternally(subscription);
-
-    const showExploreOtherPlans = user.canPay;
 
     const explorePlansButtonVariant = (() => {
         if (hasPassBasic(subscription)) {
@@ -111,16 +108,14 @@ export const ActionButtons = ({ user, subscription }: { user: UserModel; subscri
                     fullWidth
                 >{c('Action').t`Customize plan`}</Button>
             ) : null}
-            {showExploreOtherPlans ? (
-                <Button
-                    onClick={handleExplorePlans}
-                    size="large"
-                    shape={explorePlansButtonVariant.shape}
-                    color={explorePlansButtonVariant.color}
-                    fullWidth
-                    data-testid="explore-other-plan"
-                >{c('Action').t`Explore other ${BRAND_NAME} plans`}</Button>
-            ) : null}
+            <Button
+                onClick={handleExplorePlans}
+                size="large"
+                shape={explorePlansButtonVariant.shape}
+                color={explorePlansButtonVariant.color}
+                fullWidth
+                data-testid="explore-other-plan"
+            >{c('Action').t`Explore other ${BRAND_NAME} plans`}</Button>
         </>
     );
 };

@@ -1,7 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import type { Mock, MockedFunction } from 'vitest';
 
+import { buildPreloadedState } from '@proton/components/testing/buildPreloadedState';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import { organization } from '@proton/components/testing/subscriptionData';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { createEntitlementResolverForOrgAndUser } from '@proton/payments/core/entitlements/resolver';
 import type { FullPlansMap } from '@proton/payments/core/subscription/interface';
@@ -9,8 +11,9 @@ import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitleme
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { PLANS_MAP } from '@proton/payments/testing/data-plans';
 import { regularAdmin } from '@proton/payments/testing/regularAdmin';
-import { APPS } from '@proton/shared/lib/constants';
+import { APPS, ORGANIZATION_FLAGS } from '@proton/shared/lib/constants';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
+import { UserType } from '@proton/shared/lib/interfaces/User';
 import { Renew, SubscriptionPlatform, TrialType } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -45,6 +48,7 @@ describe('SubscriptionPanel', () => {
     const defaultProps = {
         app: APPS.PROTONMAIL,
         user: buildUser(),
+        canUpdateBilling: true,
         upsells: [],
         subscription: undefined,
         entitlements: defaultEntitlements,
@@ -52,13 +56,6 @@ describe('SubscriptionPanel', () => {
 
     beforeEach(() => {
         mockUsePaymentMethods = vi.fn().mockReturnValue([[{}] as any, false]);
-    });
-
-    it('should not render if user cannot pay', () => {
-        const { container } = renderWithProviders(
-            <SubscriptionPanel {...defaultProps} user={buildUser({ canPay: false })} />
-        );
-        expect(container).toBeEmptyDOMElement();
     });
 
     it('should not render for referral trials', () => {
@@ -79,6 +76,50 @@ describe('SubscriptionPanel', () => {
             />
         );
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it.each([true, false])(
+        'gates the Pass Basic switch and trial checkout on billing access (%s)',
+        (canUpdateBilling) => {
+            const user = buildUser({ Type: UserType.EXTERNAL });
+            const subscription = buildSubscription(PLANS.PASS_BUSINESS, { IsTrial: true, Renew: Renew.Disabled });
+            mockUsePaymentMethods.mockReturnValue([[], false]);
+            renderWithProviders(
+                <SubscriptionPanel
+                    {...defaultProps}
+                    app={APPS.PROTONPASS}
+                    user={user}
+                    subscription={subscription}
+                    canUpdateBilling={canUpdateBilling}
+                />,
+                {
+                    preloadedState: buildPreloadedState({
+                        user,
+                        subscription,
+                        organization: { ...organization, Flags: ORGANIZATION_FLAGS.PASS_ONLY },
+                    }),
+                }
+            );
+
+            expect(screen.getByTestId('plan-name')).toHaveTextContent('Pass Professional');
+            for (const id of ['start-subscription', 'switch-to-pass-basic']) {
+                expect(screen.queryByTestId(id) !== null).toBe(canUpdateBilling);
+            }
+        }
+    );
+
+    it('keeps trial information available without a checkout action for a read-only admin', () => {
+        renderWithProviders(
+            <SubscriptionPanel
+                {...defaultProps}
+                canUpdateBilling={false}
+                subscription={buildSubscription(PLANS.MAIL, { IsTrial: true, TrialType: TrialType.Manual })}
+            />
+        );
+
+        expect(screen.getByText('Learn more')).toBeInTheDocument();
+        expect(screen.queryByTestId('start-subscription')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('explore-other-plan')).not.toBeInTheDocument();
     });
 
     it('should render combined sentence for manual trial with payment method', () => {
@@ -194,11 +235,11 @@ describe('SubscriptionPanel', () => {
         expect(screen.getByTestId('plan-name')).toHaveTextContent('Free');
     });
 
-    it('should render paid plan name correctly', () => {
+    it.each([false, true])('shows the paid plan when isDelinquent is %s', (isDelinquent) => {
         renderWithProviders(
             <SubscriptionPanel
                 {...defaultProps}
-                user={buildUser({ isPaid: true, hasPaidMail: true })}
+                user={buildUser({ isPaid: true, hasPaidMail: true, isDelinquent })}
                 subscription={buildSubscription({
                     planName: PLANS.MAIL,
                     cycle: CYCLE.MONTHLY,
@@ -271,11 +312,12 @@ describe('SubscriptionPanel', () => {
     });
 
     describe('Scribe seat holder', () => {
-        const renderScribeSeatHolder = (scribeToLumo: boolean) => {
+        const renderScribeSeatHolder = (scribeToLumo: boolean, canUpdateBilling = true) => {
             mockUseFlag.mockImplementation((flag) => flag === MailFeatureFlag.ScribeToLumo && scribeToLumo);
             renderWithProviders(
                 <SubscriptionPanel
                     {...defaultProps}
+                    canUpdateBilling={canUpdateBilling}
                     user={buildUser({ isPaid: true, hasPaidMail: true })}
                     subscription={buildSubscription({
                         planName: PLANS.MAIL_PRO,
@@ -292,6 +334,16 @@ describe('SubscriptionPanel', () => {
 
         afterEach(() => {
             mockUseFlag.mockReset();
+        });
+
+        it('shows seat details without purchase actions for an admin without billing access', () => {
+            renderScribeSeatHolder(false, false);
+
+            expect(screen.getByText(/writing assistant for 2 users/)).toBeInTheDocument();
+            expect(screen.getByText(/^Lumo for 1 user/)).toBeInTheDocument();
+            expect(screen.queryAllByTestId('get-more-btn')).toHaveLength(0);
+            expect(screen.queryByTestId('customize-plan')).not.toBeInTheDocument();
+            expect(screen.queryByTestId('explore-other-plan')).not.toBeInTheDocument();
         });
 
         it('hides Get more on the Scribe row and keeps it on the Lumo row with ScribeToLumo on', () => {

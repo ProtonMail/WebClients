@@ -5,6 +5,7 @@ import { usePlans } from '@proton/account/plans/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserInvitations } from '@proton/account/userInvitations/hooks';
+import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import SettingsSectionExtraWide from '@proton/components/containers/account/SettingsSectionExtraWide';
@@ -26,11 +27,10 @@ import {
     hasLumo,
     hasPassBasic,
     isAutoRenewTrial,
-    isTrial,
 } from '@proton/payments/core/subscription/helpers';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
+import { APPS, ORGANIZATION_STATE, USER_ROLES } from '@proton/shared/lib/constants';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
@@ -46,6 +46,7 @@ interface Props {
 
 const YourPlanSectionInner = ({ app }: Props) => {
     const [user] = useUser();
+    const [canUpdateBilling] = useCanUpdateBilling();
     const [entitlementCatalog] = useEntitlementCatalog();
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
@@ -72,7 +73,8 @@ const YourPlanSectionInner = ({ app }: Props) => {
         user,
         isReferralExpansionEnabled,
         multiSubscriptionContext,
-        ...pick(user, ['canPay', 'isFree', 'hasPaidMail']),
+        canPay: canUpdateBilling,
+        ...pick(user, ['isFree', 'hasPaidMail']),
     });
 
     const hasTrialPaymentMethods = useTrialOnlyPaymentMethods();
@@ -84,15 +86,14 @@ const YourPlanSectionInner = ({ app }: Props) => {
         entitlementsLoading ||
         loadingPlans ||
         plansMapLoading ||
-        upsellsLoading;
+        (canUpdateBilling && upsellsLoading);
 
     if (!subscription || !plans || loading) {
         return <Loader />;
     }
     const planCanShowUsage = !getHasVpnOnlyB2BPlan(subscription) && !hasPassBasic(subscription);
     const isWalletEA = app === APPS.PROTONWALLET;
-    // Subscription panel is displayed for user with a free or paid plan and not in a trial
-    const shouldRenderSubscription = user.canPay || (appSubscription !== undefined && !isTrial(appSubscription));
+    const shouldRenderSubscription = user.isAdmin || user.Role === USER_ROLES.FREE_ROLE;
     const shouldRenderPendingInvitation = !!invites.length;
 
     const trialInfo = getTrialInfoForSingleSubscription(entitlementCatalog, appSubscription);
@@ -102,7 +103,7 @@ const YourPlanSectionInner = ({ app }: Props) => {
         ((!hasTrialPaymentMethods && !isAutoRenewTrial(appSubscription)) || isAutoRenewTrial(appSubscription));
     // Upsell panel if the user has a subscription and is not vpn or wallet
     const shouldRenderUpsells =
-        !isWalletEA && shouldRenderSubscription && !hasLumo(subscription) && !shouldRenderTrialInfo;
+        !isWalletEA && shouldRenderSubscription && canUpdateBilling && !hasLumo(subscription) && !shouldRenderTrialInfo;
     const shouldRenderUsagePanel =
         (organization?.UsedMembers || 0) > 1 && planCanShowUsage && organization?.State === ORGANIZATION_STATE.ACTIVE;
 
@@ -127,6 +128,7 @@ const YourPlanSectionInner = ({ app }: Props) => {
                 {/* Subcription details */}
                 {shouldRenderSubscription && (
                     <SubscriptionPanel
+                        canUpdateBilling={canUpdateBilling}
                         app={app}
                         subscription={appSubscription}
                         entitlements={entitlements}
