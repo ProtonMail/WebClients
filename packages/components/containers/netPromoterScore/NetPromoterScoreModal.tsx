@@ -7,7 +7,6 @@ import { Button } from '@proton/atoms/Button/Button';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { dismissNps, submitNps } from '@proton/shared/lib/api/netPromoterScore';
 
-import ScaleLadder from '../../components/input/ScaleLadder';
 import Modal from '../../components/modalTwo/Modal';
 import ModalContent from '../../components/modalTwo/ModalContent';
 import ModalFooter from '../../components/modalTwo/ModalFooter';
@@ -15,6 +14,7 @@ import ModalHeader from '../../components/modalTwo/ModalHeader';
 import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import TextAreaTwo from '../../components/v2/input/TextArea';
 import useErrorHandler from '../../hooks/useErrorHandler';
+import { ScaleLadder } from './ScaleLadder';
 import type { NetPromoterScoreModalProps } from './interface';
 
 const NetPromoterScoreModal = ({ open, onClose, config, updateFeatureValue }: NetPromoterScoreModalProps) => {
