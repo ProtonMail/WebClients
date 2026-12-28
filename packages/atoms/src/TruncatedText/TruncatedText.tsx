@@ -2,15 +2,16 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import truncate from '@proton/utils/truncate';
+
+import { InlineLinkButton } from '../InlineLinkButton/InlineLinkButton';
 
 interface Props {
     children: string;
     maxChars: number;
 }
 
-const TruncatedText = ({ children, maxChars }: Props) => {
+export const TruncatedText = ({ children, maxChars }: Props) => {
     const [isShowingMore, setIsShowingMore] = useState(false);
 
     return (
@@ -28,5 +29,3 @@ const TruncatedText = ({ children, maxChars }: Props) => {
         </>
     );
 };
-
-export default TruncatedText;
