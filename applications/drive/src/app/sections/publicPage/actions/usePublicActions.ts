@@ -56,7 +56,10 @@ export const usePublicActions = () => {
                 if (!item) {
                     return false;
                 }
-                return isPreviewOrFallbackAvailable(item.mediaType, item.size, enableStreamPlayer);
+                return (
+                    item.type !== NodeType.Folder &&
+                    isPreviewOrFallbackAvailable(item.mediaType, item.size, item.name, enableStreamPlayer)
+                );
             }),
         });
     };

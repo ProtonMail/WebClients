@@ -97,6 +97,7 @@ export function FolderBrowser({
         nodeUid: item.uid,
         mimeType: item.mimeType,
         storageSize: item.size,
+        name: item.isFile ? item.name : undefined,
     }));
 
     const { moveNodes } = useMoveNodes(getDrive());

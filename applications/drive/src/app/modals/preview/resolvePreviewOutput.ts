@@ -1,5 +1,5 @@
 import type { NodeEntity } from '@proton/drive/sdk';
-import { isPreviewTooLarge } from '@proton/shared/lib/helpers/preview';
+import { MAX_PREVIEW_FILE_SIZE } from '@proton/shared/lib/helpers/preview';
 
 import { getNodeDisplaySize } from '../../utils/sdk/getNodeDisplaySize';
 import { ContentPreviewMethod } from './content';
@@ -53,7 +53,8 @@ export function getEffectivePreviewMethod(
     videoStreaming: VideoStreamingResult | undefined
 ): ContentPreviewMethod | undefined {
     if (previewMethod === ContentPreviewMethod.Streaming && node !== undefined && videoStreaming === undefined) {
-        return isPreviewTooLarge(getNodeMimeType(node), getNodeDisplaySize(node))
+        const size = getNodeDisplaySize(node);
+        return size !== undefined && size >= MAX_PREVIEW_FILE_SIZE
             ? ContentPreviewMethod.Download
             : ContentPreviewMethod.Buffer;
     }

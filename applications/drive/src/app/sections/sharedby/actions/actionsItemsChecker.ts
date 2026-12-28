@@ -10,7 +10,6 @@ export interface ItemTypeChecker {
     hasAlbums: boolean;
     isOnlyOneItem: boolean;
     isOnlyOneFile: boolean;
-    hasPreviewAvailable: (isPreviewAvailableFn: (mimeType: string, size?: number) => boolean) => boolean;
     canDownload: boolean;
     canOpenInDocs: boolean;
     canRename: boolean;
@@ -55,14 +54,6 @@ export const createItemChecker = (items: SharedByMeItem[]): ItemTypeChecker => {
         hasAlbums: metadata.hasAlbums,
         isOnlyOneItem: isOnlyOneItem,
         isOnlyOneFile: isOnlyOneItem && (singleItem.type === NodeType.File || singleItem.type === NodeType.Photo),
-        hasPreviewAvailable: (isPreviewAvailableFn) => {
-            return (
-                isOnlyOneItem &&
-                (singleItem.type === NodeType.File || singleItem.type === NodeType.Photo) &&
-                !!singleItem.mediaType &&
-                isPreviewAvailableFn(singleItem.mediaType, singleItem.size)
-            );
-        },
         canDownload: items.length > 0 && !metadata.hasNonDownloadableItems,
         canOpenInDocs: isOnlyOneItem && singleItem.type === NodeType.File,
         canRename: isOnlyOneItem,

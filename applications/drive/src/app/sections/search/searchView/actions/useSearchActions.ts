@@ -1,7 +1,7 @@
 import { sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { useMoveItemsModal } from '@proton/drive/modals/moveItemsModal';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
-import { getDrive, getDrivePerNodeType } from '@proton/drive/sdk';
+import { NodeType, getDrive, getDrivePerNodeType } from '@proton/drive/sdk';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -35,7 +35,11 @@ export const useSearchActions = () => {
             nodeUid: uid,
             verifySignatures: false,
             previewableNodeUids: getAllSearchResultItems()
-                .filter((item) => isPreviewOrFallbackAvailable(item.mediaType, item.size, enableStreamPlayer))
+                .filter(
+                    (item) =>
+                        item.type !== NodeType.Folder &&
+                        isPreviewOrFallbackAvailable(item.mediaType, item.size, item.name, enableStreamPlayer)
+                )
                 .map((item) => item.nodeUid),
             deprecatedContextShareId: '',
             // TODO: Search doesn't support photos for now so we can force getDrive

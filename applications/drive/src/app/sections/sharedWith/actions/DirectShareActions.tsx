@@ -8,7 +8,6 @@ import type { useSharingModal } from '@proton/drive/modals/sharingModal';
 import { getNodeEffectiveRole } from '@proton/drive/modules/nodes';
 import { MemberRole, getDrivePerNodeType } from '@proton/drive/sdk';
 import { isProtonDocsDocument, isProtonDocsSpreadsheet } from '@proton/shared/lib/helpers/mimetype';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
 import type { useDetailsModal } from '../../../modals/DetailsModal';
 import type { useFilesDetailsModal } from '../../../modals/FilesDetailsModal';
@@ -16,7 +15,7 @@ import type { useReportAbuseModal } from '../../../modals/ReportAbuseModal';
 import type { useDrivePreviewModal } from '../../../modals/preview';
 import { downloadManager } from '../../../modules/download/DownloadManager';
 import { downloadDocument, getOpenInDocsInfo, openDocsOrSheetsDocument } from '../../../utils/docs/openInDocs';
-import { isPreviewOrFallbackAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
+import { isDrivePreviewAvailable, isPreviewOrFallbackAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { DetailsButton } from '../../commonButtons/DetailsButton';
 import { DownloadButton } from '../../commonButtons/DownloadButton';
 import { OpenInDocsOrSheetsButton } from '../../commonButtons/OpenInDocsOrSheetsButton';
@@ -117,7 +116,10 @@ export const DirectShareActions = ({
         return null;
     }
 
-    const hasPreviewAvailable = itemChecker.hasPreviewAvailable(isPreviewAvailable);
+    const hasPreviewAvailable =
+        itemChecker.isOnlyOneFile &&
+        singleItem &&
+        isDrivePreviewAvailable(singleItem.mediaType, singleItem.size, singleItem.name);
 
     return (
         <>
@@ -128,9 +130,7 @@ export const DirectShareActions = ({
                             nodeUid: singleItem.nodeUid,
                             deprecatedContextShareId: '',
                             previewableNodeUids: selectedItems
-                                .filter(
-                                    (item) => item.mediaType && isPreviewOrFallbackAvailable(item.mediaType, item.size)
-                                )
+                                .filter((item) => isPreviewOrFallbackAvailable(item.mediaType, item.size, item.name))
                                 .map((item) => item.nodeUid),
                             drive: getDrivePerNodeType(singleItem.type),
                         });

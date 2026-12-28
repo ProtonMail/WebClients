@@ -13,6 +13,7 @@ type Item = {
     uid: string;
     isFile: boolean;
     mimeType: string;
+    name: string;
     rootShareId: string;
     linkId: string;
     size?: number;
@@ -31,7 +32,7 @@ export const PreviewButton = ({ selectedItems, type, close, onClick }: Props) =>
         isMultiSelect(selectedItems) ||
         hasFoldersSelected(selectedItems) ||
         !item ||
-        !isDrivePreviewAvailable(item.mimeType, item.size, enableStreamPlayer);
+        !isDrivePreviewAvailable(item.mimeType, item.size, item.name, enableStreamPlayer);
     if (disabled) {
         return null;
     }

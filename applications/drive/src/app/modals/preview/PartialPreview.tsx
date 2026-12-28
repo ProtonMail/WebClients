@@ -69,7 +69,7 @@ export function PartialPreview({
                 error={preview.errorMessage}
                 contents={preview.content.data}
                 fileName={preview.node.name}
-                mimeType={preview.node.mediaType}
+                mimeType={preview.content.mimeType}
                 fileSize={preview.node.displaySize}
                 onDownload={onDownload}
                 videoStreaming={preview.content.videoStreaming}
