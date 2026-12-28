@@ -6,6 +6,7 @@ import {
     endOfWeek,
     fromUnixTime,
     isAfter,
+    startOfDay,
     startOfMonth,
     startOfToday,
     startOfWeek,
@@ -19,7 +20,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import { useBookingStore } from '../../booking.store';
 import { WEEKS_IN_MINI_CALENDAR } from '../../constants';
 import { useExternalBookingLoader } from '../../useExternalBookingLoader';
-import { getDateKey } from '../../utils/bookingsHelpers';
 
 interface BookingMiniCalendarProps {
     selectedDate: Date;
@@ -28,7 +28,7 @@ interface BookingMiniCalendarProps {
 
 export const BookingMiniCalendar = ({ selectedDate, onSelectDate }: BookingMiniCalendarProps) => {
     const isLoading = useBookingStore((state) => state.isLoading);
-    const getDateKeySet = useBookingStore((state) => state.getDateKeySet);
+    const bookingSlots = useBookingStore((state) => state.bookingSlots);
     const latestAvailableSlot = useBookingStore((state) => state.latestAvailableSlot);
     const [displayedMonth, setDisplayedMonth] = useState(selectedDate);
 
@@ -38,10 +38,14 @@ export const BookingMiniCalendar = ({ selectedDate, onSelectDate }: BookingMiniC
         setDisplayedMonth(startOfMonth(selectedDate));
     }, [selectedDate]);
 
+    const availableDays = new Map<number, Date>();
+    for (const { tzDate } of bookingSlots) {
+        const day = startOfDay(tzDate);
+        availableDays.set(day.getTime(), day);
+    }
+
     const getDayClassName = (date: Date) => {
-        const dateKey = getDateKey(date.getTime());
-        const hasSlots = getDateKeySet().has(dateKey);
-        return hasSlots ? 'booking-day-with-slots' : undefined;
+        return availableDays.has(startOfDay(date).getTime()) ? 'booking-day-with-slots' : undefined;
     };
 
     const handleSelectDate = (date: Date) => {
@@ -69,7 +73,7 @@ export const BookingMiniCalendar = ({ selectedDate, onSelectDate }: BookingMiniC
     };
 
     const today = new Date();
-    const highlightedDates = Array.from(getDateKeySet()).map((key) => new Date(key));
+    const highlightedDates = [...availableDays.values()];
 
     const weekdaysShort = getFormattedWeekdays('ccc', { locale: dateLocale });
 
