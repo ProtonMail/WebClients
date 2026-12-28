@@ -347,6 +347,8 @@ export const shouldLoadElements = createSelector(
  * @returns true when user is in an unpredictable context because we don't have enough conversations/message metadata infos
  * An ordered search result is not one: its membership doesn't depend on the elements in state, so events can
  * be applied to them, and the list picks up deletions, moves and read status changes without searching again.
+ * A keyword search is always invalidated because web can't replicate the backend search, so events can't be applied
+ * to its list without the local state drifting from the backend totals.
  */
 export const shouldInvalidateElementsState = createSelector(
     [selectParams, contextPages, contextOrderedSearchResultIDs],

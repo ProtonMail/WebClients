@@ -426,6 +426,12 @@ export const deleteDraft = (state: Draft<ElementsState>, { payload: ID }: Payloa
  * A message listed in a search stays listed when it's sent, or when its send is undone: show its new state right away
  * instead of at the next event loop. Only an element already listed is updated, and only with the metadata the list
  * uses, not the body the server returns.
+ *
+ * This is an optimistic update. The proper fix is to apply event loop updates to a keyword search like any other
+ * list, but web can't replicate the backend search (Sphinx), so the list can't tell which messages match. Applying
+ * events anyway could leave our local total different from the backend's, which would trigger event loop calls again
+ * and again (infinite loading).
+ * That's why `shouldInvalidateElementsState` resets the state on a keyword search, and why we patch the row ourselves.
  */
 export const updateListedMessage = (state: Draft<ElementsState>, { payload: message }: PayloadAction<Message>) => {
     const listedElement = state.elements[message.ID];
