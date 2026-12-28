@@ -70,8 +70,9 @@ const MAX_MESSAGE_CANDIDATES = 2_000;
 /** Other chats searched per call: the index's best matches, plus the latest ones it may not have caught up with. */
 const MAX_RANKED_CONVERSATIONS = 25;
 const RECENT_CONVERSATIONS = 5;
-const MAX_ID_CHARS = 128;
+const MAX_MESSAGE_ID_CHARS = 128;
 const MAX_FILE_NAME_CHARS = 300;
+const INVALID_FILE_ID = 'file_id must be a non-blank string';
 /** Chats named to the model as likely relevant before it answers. */
 const MAX_RELATED_CHATS = 3;
 /** Chats weighed for that hint when the index has no match, newest first. */
@@ -154,8 +155,11 @@ const parseArguments = (rawArguments: string): Record<string, unknown> | undefin
     }
 };
 
-const isId = (value: unknown): value is string =>
-    typeof value === 'string' && value.length > 0 && value.length <= MAX_ID_CHARS;
+// Drive file IDs are opaque and must reach the index unchanged.
+const isFileId = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
+
+const isMessageId = (value: unknown): value is string =>
+    typeof value === 'string' && value.length > 0 && value.length <= MAX_MESSAGE_ID_CHARS;
 
 function getMessageText(message: Message): string {
     const blocks = message.blocks?.filter(isTextBlock).map((block) => block.content) ?? [];
@@ -265,8 +269,11 @@ function parseFileIds(value: unknown): Parsed<ReadonlySet<string> | undefined> {
     if (value === undefined) {
         return { value: undefined };
     }
-    if (!Array.isArray(value) || value.length === 0 || value.length > MAX_FILE_IDS || !value.every(isId)) {
+    if (!Array.isArray(value) || value.length === 0 || value.length > MAX_FILE_IDS) {
         return { error: `file_ids must be a list of 1 to ${MAX_FILE_IDS} file ids` };
+    }
+    if (!value.every(isFileId)) {
+        return { error: 'Each entry in file_ids must be a non-blank string' };
     }
     return { value: new Set(value) };
 }
@@ -725,11 +732,15 @@ export const createRetrievalToolExecutor = (
             return errorResult(pageCount.error);
         }
         const given = ['file_id', 'file_name', 'message_id'].filter((key) => args?.[key] !== undefined);
-        if (given.length === 1 && isId(args?.file_id)) {
-            return readFile(args.file_id, page.value, pageCount.value);
+        if (given.length === 1 && args?.file_id !== undefined) {
+            return isFileId(args.file_id)
+                ? readFile(args.file_id, page.value, pageCount.value)
+                : errorResult(INVALID_FILE_ID);
         }
-        if (given.length === 1 && isId(args?.message_id)) {
-            return readMessage(args.message_id, page.value, pageCount.value);
+        if (given.length === 1 && args?.message_id !== undefined) {
+            return isMessageId(args.message_id)
+                ? readMessage(args.message_id, page.value, pageCount.value)
+                : errorResult(`message_id must be a non-empty string of at most ${MAX_MESSAGE_ID_CHARS} characters`);
         }
         const fileName = args?.file_name;
         if (
@@ -756,7 +767,10 @@ export const createRetrievalToolExecutor = (
         }
         const given = ['file_id', 'file_name'].filter((key) => args?.[key] !== undefined);
         let fileId: string | undefined;
-        if (given.length === 1 && isId(args?.file_id)) {
+        if (given.length === 1 && args?.file_id !== undefined) {
+            if (!isFileId(args.file_id)) {
+                return errorResult(INVALID_FILE_ID);
+            }
             fileId = args.file_id;
         } else if (
             given.length === 1 &&

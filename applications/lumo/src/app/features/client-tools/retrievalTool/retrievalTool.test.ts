@@ -457,6 +457,29 @@ describe('read_knowledge', () => {
         });
     });
 
+    it('keeps the 128-character message id limit', async () => {
+        const maxId = 'm'.repeat(128);
+        const overlongId = `${maxId}m`;
+        const context = makeContext();
+        const { conversations } = context.getState();
+        const executor = createRetrievalToolExecutor({
+            ...context,
+            getState: () => ({
+                conversations,
+                messages: {
+                    [maxId]: message(maxId, 'current', 'A message with a maximum-length id'),
+                    [overlongId]: message(overlongId, 'current', 'A message with an overlong id'),
+                },
+            }),
+        });
+
+        const accepted = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { message_id: maxId });
+        const rejected = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { message_id: overlongId });
+
+        expect(accepted.body).toMatchObject({ ok: true, message_id: maxId });
+        expect(rejected.body).toMatchObject({ ok: false, error: expect.stringContaining('message_id must') });
+    });
+
     it('rejects a page past the end and ambiguous ids', async () => {
         const executor = createRetrievalToolExecutor(makeContext());
         for (const args of [
@@ -483,13 +506,21 @@ function memoryIndex(docs: IndexedDoc[]): RetrievalIndex {
         rankDocumentsInScope: async (query, scope = {}) =>
             docs
                 .filter((doc) => !scope.spaceId || doc.spaceId === scope.spaceId)
+                .filter((doc) => !scope.documentIds || scope.documentIds.has(doc.id))
                 .map((doc) => ({
                     doc,
                     score: words(query).filter((word) => words(`${doc.name} ${doc.text}`).includes(word)).length,
                 }))
                 .filter(({ score }) => score > 0)
                 .sort((a, b) => b.score - a.score)
-                .map(({ doc, score }) => ({ id: doc.id, name: doc.name, content: doc.text, score, coverage: 1 })),
+                .map(({ doc, score }) => ({
+                    id: doc.id,
+                    name: doc.name,
+                    spaceId: doc.spaceId,
+                    content: doc.text,
+                    score,
+                    coverage: 1,
+                })),
         getIndexedDocument: async (id) => docs.find((doc) => doc.id === id),
         rankConversations: async () => [],
         listDocuments: async (scope = {}) =>
@@ -498,6 +529,109 @@ function memoryIndex(docs: IndexedDoc[]): RetrievalIndex {
                 .map(({ id, name, folderPath }) => ({ id, name, folderPath })),
     };
 }
+
+describe('Drive file ids', () => {
+    const driveFileId = `${'Ab-_'.repeat(21)}AA==~${'Cd_-'.repeat(21)}BA==`;
+    const driveFile = {
+        id: driveFileId,
+        name: 'Supplier terms.md',
+        spaceId: 'space',
+        folderPath: 'Drive/Legal',
+        text: `${'a'.repeat(PAGE_CHARS - 2)}\n\n${'b'.repeat(PAGE_CHARS - 2)}\n\nAcme payment terms: net 60.`,
+    };
+    const duplicate = {
+        ...driveFile,
+        id: 'draft',
+        folderPath: 'Drive/Drafts',
+        text: 'Draft Acme payment terms: net 30.',
+    };
+
+    it('uses the id returned for a duplicate name to read more pages and filter search', async () => {
+        const executor = createRetrievalToolExecutor(
+            makeContext({ isProject: true, index: memoryIndex([driveFile, duplicate]) })
+        );
+        const ambiguous = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { file_name: driveFile.name });
+
+        expect(ambiguous.result.is_error).toBe(true);
+        expect(ambiguous.body.matches).toEqual([
+            { file_id: driveFileId, file_name: driveFile.name, folder: driveFile.folderPath },
+            { file_id: duplicate.id, file_name: duplicate.name, folder: duplicate.folderPath },
+        ]);
+        const fileId = ambiguous.body.matches[0].file_id;
+
+        const first = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { file_id: fileId, page_count: 2 });
+        expect(first.body).toMatchObject({ ok: true, file_id: driveFileId, page: 1, last_page: 2, next_page: 3 });
+
+        const last = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { file_id: fileId, page: first.body.next_page });
+        expect(last.body).toMatchObject({
+            ok: true,
+            file_id: driveFileId,
+            page: 3,
+            content: 'Acme payment terms: net 60.',
+        });
+        expect(last.body.next_page).toBeUndefined();
+
+        const search = await call(executor, SEARCH_KNOWLEDGE_TOOL_NAME, { query: 'Acme payment', file_ids: [fileId] });
+        expect(search.body.results).toEqual([expect.objectContaining({ file_id: driveFileId, page: 3 })]);
+    });
+
+    it('analyzes an indexed file by its full Drive id', async () => {
+        const analyze = vi.fn(async () => 'Payment is due in 60 days.');
+        const context = makeContext({ index: memoryIndex([driveFile]), analyze });
+
+        const { body } = await call(context, ANALYZE_FILE_TOOL_NAME, {
+            file_id: driveFileId,
+            goal: 'Find payment terms',
+        });
+
+        expect(body).toMatchObject({ ok: true, file_id: driveFileId, file_name: driveFile.name, pages: 3 });
+        expect(body.notes).toContain('Payment is due in 60 days.');
+        expect(analyze).toHaveBeenCalled();
+    });
+
+    it('keeps an excluded Drive file out of read, search and analysis', async () => {
+        const index = memoryIndex([driveFile]);
+        const lookup = vi.spyOn(index, 'getIndexedDocument');
+        const analyze = vi.fn(async () => 'Payment is due in 60 days.');
+        const executor = createRetrievalToolExecutor(
+            makeContext({
+                index,
+                analyze,
+                exclusions: { documentIds: new Set([driveFileId]), attachmentIds: new Set() },
+            })
+        );
+
+        const read = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { file_id: driveFileId });
+        const search = await call(executor, SEARCH_KNOWLEDGE_TOOL_NAME, { query: 'payment', file_ids: [driveFileId] });
+        const analysis = await call(executor, ANALYZE_FILE_TOOL_NAME, {
+            file_id: driveFileId,
+            goal: 'Find payment terms',
+        });
+
+        expect(read.body.error).toContain('Unknown file_id');
+        expect(search.body.results).toEqual([]);
+        expect(analysis.body.error).toContain('Unknown file_id');
+        expect(lookup).not.toHaveBeenCalled();
+        expect(analyze).not.toHaveBeenCalled();
+    });
+
+    it.each(['', ' \t\n', 42])('rejects an invalid file id (%j) before looking it up', async (fileId) => {
+        const index = memoryIndex([driveFile]);
+        const lookup = vi.spyOn(index, 'getIndexedDocument');
+        const rank = vi.spyOn(index, 'rankDocumentsInScope');
+        const executor = createRetrievalToolExecutor(makeContext({ index, analyze: async () => '' }));
+
+        const read = await call(executor, READ_KNOWLEDGE_TOOL_NAME, { file_id: fileId });
+        const search = await call(executor, SEARCH_KNOWLEDGE_TOOL_NAME, { query: 'payment', file_ids: [fileId] });
+        const analysis = await call(executor, ANALYZE_FILE_TOOL_NAME, { file_id: fileId, goal: 'Find payment terms' });
+
+        expect(read.body.error).toContain('file_id must be a non-blank string');
+        expect(search.body.error).toContain('Each entry in file_ids must be a non-blank string');
+        expect(analysis.body.error).toContain('file_id must be a non-blank string');
+        expect(lookup).not.toHaveBeenCalled();
+        expect(rank).not.toHaveBeenCalled();
+    });
+});
 
 describe('following references between files', () => {
     const docs: IndexedDoc[] = [
