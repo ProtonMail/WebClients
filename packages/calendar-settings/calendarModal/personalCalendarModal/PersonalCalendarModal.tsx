@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { TruncatedText } from '@proton/atoms/TruncatedText/TruncatedText';
 import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
 import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/calendar/calendar';
 import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults';
@@ -17,7 +18,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TruncatedText from '@proton/components/components/truncatedText/TruncatedText';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';

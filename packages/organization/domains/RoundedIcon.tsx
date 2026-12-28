@@ -19,7 +19,7 @@ interface Props {
     icon: IconComponent;
 }
 
-const RoundedIcon = (
+const RoundedIconWithRef = (
     { className = '', type = 'success', padding = 'p-2', title, icon: Icon, ...rest }: Props,
     ref: Ref<HTMLSpanElement>
 ) => {
@@ -34,4 +34,4 @@ const RoundedIcon = (
     );
 };
 
-export default forwardRef<HTMLSpanElement, Props>(RoundedIcon);
+export const RoundedIcon = forwardRef<HTMLSpanElement, Props>(RoundedIconWithRef);

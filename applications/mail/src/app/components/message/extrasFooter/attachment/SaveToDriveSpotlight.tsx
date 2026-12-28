@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 import { useEffect, useState } from 'react';
 
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
-import { useVisibilityTracker } from '@proton/components/components/visibility/useVisibilityTracker';
+import { useVisibilityTracker } from '@proton/hooks/useVisibilityTracker';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 
 import SaveToDriveSpotlightContent from './SaveToDriveSpotlightContent';

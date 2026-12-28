@@ -1,8 +1,10 @@
+import { type ReactNode, useRef } from 'react';
+
 import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { VisibilityTracker } from '@proton/components/components/visibility/VisibilityTracker';
+import { useVisibilityTracker } from '@proton/hooks/useVisibilityTracker';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcServers } from '@proton/icons/icons/IcServers';
 import clsx from '@proton/utils/clsx';
@@ -24,6 +26,23 @@ import './GatewayCard.scss';
 
 const SERVER_GRID_COLUMNS: Record<number, string> = { 1: '', 2: 'xl:grid-cols-2' };
 
+interface GatewayCardSectionProps {
+    name: string;
+    onEnter: () => void;
+    children: ReactNode;
+}
+
+const GatewayCardSection = ({ name, onEnter, children }: GatewayCardSectionProps) => {
+    const ref = useRef<HTMLElement>(null);
+    useVisibilityTracker(ref, { threshold: 'any', marginAroundTarget: '50% 0px', onEnter });
+
+    return (
+        <section ref={ref} aria-label={name}>
+            {children}
+        </section>
+    );
+};
+
 interface Props {
     gateway: Gateway;
 }
@@ -40,14 +59,7 @@ export const GatewayCard = ({ gateway }: Props) => {
     const connectedUsersNow = getConnectedUsersNow(state);
 
     return (
-        <VisibilityTracker
-            key={serverIds}
-            as="section"
-            aria-label={gateway.Name}
-            threshold="any"
-            marginAroundTarget="50% 0px"
-            onEnter={load}
-        >
+        <GatewayCardSection key={serverIds} name={gateway.Name} onEnter={load}>
             <Card rounded="xl" bordered={false} className="flex flex-column gap-4">
                 <div className="flex flex-nowrap items-start gap-2">
                     <div className="flex-1 flex flex-column gap-1">
@@ -114,6 +126,6 @@ export const GatewayCard = ({ gateway }: Props) => {
                     </p>
                 )}
             </Card>
-        </VisibilityTracker>
+        </GatewayCardSection>
     );
 };

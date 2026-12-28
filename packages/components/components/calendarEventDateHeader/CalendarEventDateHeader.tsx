@@ -7,7 +7,7 @@ import type { Options } from '@proton/shared/lib/date-fns-utc/format';
 import formatUTC from '@proton/shared/lib/date-fns-utc/format';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
-import EnDash from '../text/EnDash';
+const EnDash = () => <span className="mx-2">–</span>;
 
 interface Props extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
     startDate: Date;
@@ -50,7 +50,7 @@ const CalendarEventDateHeader = ({
         return format(date, 'p', formatOptions);
     };
     const formatForVocalization = (date: Date) => {
-        return format(date, 'yyyy-MM-dd');
+        return format(date, 'yyyy-MM-dd', formatOptions);
     };
 
     const dateStart = formatDate(startDate);

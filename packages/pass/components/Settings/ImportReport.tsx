@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { c, msgid } from 'ttag';
 
-import TruncatedText from '@proton/components/components/truncatedText/TruncatedText';
+import { TruncatedText } from '@proton/atoms/TruncatedText/TruncatedText';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import { PROVIDER_INFO_MAP } from '../../lib/import/types';

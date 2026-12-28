@@ -1,11 +1,9 @@
-import React, { useRef } from 'react';
+import React, { type ReactNode, useRef } from 'react';
 
-import { act, render, screen } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { VisibilityTracker } from './VisibilityTracker';
-import type { VisibilityThreshold, VisibilityTrackerOptions } from './types';
-import { useVisibilityTracker } from './useVisibilityTracker';
+import { type VisibilityThreshold, type VisibilityTrackerOptions, useVisibilityTracker } from './useVisibilityTracker';
 
 // ---------------------------------------------------------------------------
 // IntersectionObserver mock
@@ -75,7 +73,13 @@ function HookWrapper({
     return <div ref={targetRef} data-testid="target" />;
 }
 
-describe('VisibilityTracker', () => {
+function ObservedElement({ children, ...options }: VisibilityTrackerOptions & { children: ReactNode }) {
+    const ref = useRef<HTMLDivElement>(null);
+    useVisibilityTracker(ref, options);
+    return <div ref={ref}>{children}</div>;
+}
+
+describe('useVisibilityTracker', () => {
     beforeEach(() => {
         createMockIntersectionObserver();
     });
@@ -84,122 +88,52 @@ describe('VisibilityTracker', () => {
         vi.clearAllMocks();
     });
 
-    // ===========================================================================
-    // 1. Component rendering
-    // ===========================================================================
-
-    describe('rendering', () => {
-        it('renders a div wrapper by default', () => {
-            render(
-                <VisibilityTracker onEnter={vi.fn()}>
-                    <span data-testid="child">hello</span>
-                </VisibilityTracker>
-            );
-            const child = screen.getByTestId('child');
-            expect(child.parentElement?.tagName).toBe('DIV');
-        });
-
-        it('renders children correctly', () => {
-            render(
-                <VisibilityTracker>
-                    <p data-testid="para">content</p>
-                </VisibilityTracker>
-            );
-            expect(screen.getByTestId('para')).toBeInTheDocument();
-        });
-
-        it('renders the element specified by the `as` prop', () => {
-            render(
-                <VisibilityTracker as="section" data-testid="wrapper">
-                    <span>child</span>
-                </VisibilityTracker>
-            );
-            expect(screen.getByTestId('wrapper').tagName).toBe('SECTION');
-        });
-
-        it('forwards extra props (className, style, data-*) to the wrapper element', () => {
-            render(
-                <VisibilityTracker
-                    className="my-class"
-                    style={{ color: 'rgb(255,0,0)' }}
-                    data-testid="wrapper"
-                    data-custom="yes"
-                >
-                    child
-                </VisibilityTracker>
-            );
-            const el = screen.getByTestId('wrapper');
-            expect(el).toHaveClass('my-class');
-            expect(el).toHaveStyle({ color: 'rgb(255,0,0)' });
-            expect(el).toHaveAttribute('data-custom', 'yes');
-        });
-
-        it('renders multiple children', () => {
-            render(
-                <VisibilityTracker>
-                    <span data-testid="a">A</span>
-                    <span data-testid="b">B</span>
-                </VisibilityTracker>
-            );
-            expect(screen.getByTestId('a')).toBeInTheDocument();
-            expect(screen.getByTestId('b')).toBeInTheDocument();
-        });
-    });
-
-    // ===========================================================================
-    // 2. IntersectionObserver lifecycle
-    // ===========================================================================
-
     describe('observer lifecycle', () => {
         it('creates an IntersectionObserver on mount', () => {
-            render(<VisibilityTracker>child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             expect(window.IntersectionObserver).toHaveBeenCalledTimes(1);
         });
 
         it('calls observe on the wrapper element', () => {
-            render(<VisibilityTracker data-testid="wrapper">child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             const obs = latestObserver();
             expect(obs.observe).toHaveBeenCalledTimes(1);
             expect(obs.targets.size).toBe(1);
         });
 
         it('disconnects the observer on unmount', () => {
-            const { unmount } = render(<VisibilityTracker>child</VisibilityTracker>);
+            const { unmount } = render(<ObservedElement>child</ObservedElement>);
             const obs = latestObserver();
             unmount();
             expect(obs.disconnect).toHaveBeenCalledTimes(1);
         });
 
         it('re-creates the observer when `threshold` changes', () => {
-            const { rerender } = render(<VisibilityTracker threshold="any">child</VisibilityTracker>);
+            const { rerender } = render(<ObservedElement threshold="any">child</ObservedElement>);
             expect(observerInstances).toHaveLength(1);
 
-            rerender(<VisibilityTracker threshold="full">child</VisibilityTracker>);
+            rerender(<ObservedElement threshold="full">child</ObservedElement>);
             expect(observerInstances).toHaveLength(2);
         });
 
         it('re-creates the observer when `marginAroundTarget` changes', () => {
-            const { rerender } = render(<VisibilityTracker marginAroundTarget="0px">child</VisibilityTracker>);
-            rerender(<VisibilityTracker marginAroundTarget="100px">child</VisibilityTracker>);
+            const { rerender } = render(<ObservedElement marginAroundTarget="0px">child</ObservedElement>);
+            rerender(<ObservedElement marginAroundTarget="100px">child</ObservedElement>);
             expect(observerInstances).toHaveLength(2);
         });
 
         it('re-creates the observer when `once` changes', () => {
-            const { rerender } = render(<VisibilityTracker once={true}>child</VisibilityTracker>);
-            rerender(<VisibilityTracker once={false}>child</VisibilityTracker>);
+            const { rerender } = render(<ObservedElement once={true}>child</ObservedElement>);
+            rerender(<ObservedElement once={false}>child</ObservedElement>);
             expect(observerInstances).toHaveLength(2);
         });
 
         it('does NOT re-create the observer when only callbacks change', () => {
-            const { rerender } = render(<VisibilityTracker onEnter={vi.fn()}>child</VisibilityTracker>);
-            rerender(<VisibilityTracker onEnter={vi.fn()}>child</VisibilityTracker>);
+            const { rerender } = render(<ObservedElement onEnter={vi.fn()}>child</ObservedElement>);
+            rerender(<ObservedElement onEnter={vi.fn()}>child</ObservedElement>);
             expect(observerInstances).toHaveLength(1);
         });
     });
-
-    // ===========================================================================
-    // 3. Threshold
-    // ===========================================================================
 
     describe('threshold mapping', () => {
         const cases: [VisibilityThreshold, number][] = [
@@ -209,47 +143,39 @@ describe('VisibilityTracker', () => {
         ];
 
         it.each(cases)('passes numeric threshold %f to IntersectionObserver for "%s"', (label, numeric) => {
-            render(<VisibilityTracker threshold={label}>child</VisibilityTracker>);
+            render(<ObservedElement threshold={label}>child</ObservedElement>);
             expect(latestObserver().options?.threshold).toBe(numeric);
         });
 
         it('defaults to "half" (0.5) when no threshold is provided', () => {
-            render(<VisibilityTracker>child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             expect(latestObserver().options?.threshold).toBe(0.5);
         });
     });
 
-    // ===========================================================================
-    // 4. marginAroundTarget
-    // ===========================================================================
-
     describe('marginAroundTarget', () => {
         it('passes marginAroundTarget to IntersectionObserver as rootMargin', () => {
-            render(<VisibilityTracker marginAroundTarget="200px 0px">child</VisibilityTracker>);
+            render(<ObservedElement marginAroundTarget="200px 0px">child</ObservedElement>);
             expect(latestObserver().options?.rootMargin).toBe('200px 0px');
         });
 
         it('observer rootMargin is undefined when marginAroundTarget is not provided', () => {
-            render(<VisibilityTracker>child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             expect(latestObserver().options?.rootMargin).toBeUndefined();
         });
     });
 
-    // ===========================================================================
-    // 5. onEnter callback
-    // ===========================================================================
-
     describe('onEnter', () => {
         it('fires onEnter when the element becomes visible', () => {
             const onEnter = vi.fn();
-            render(<VisibilityTracker onEnter={onEnter}>child</VisibilityTracker>);
+            render(<ObservedElement onEnter={onEnter}>child</ObservedElement>);
             act(() => latestObserver().trigger([{ isIntersecting: true }]));
             expect(onEnter).toHaveBeenCalledTimes(1);
         });
 
         it('does NOT fire onEnter when the element is not intersecting', () => {
             const onEnter = vi.fn();
-            render(<VisibilityTracker onEnter={onEnter}>child</VisibilityTracker>);
+            render(<ObservedElement onEnter={onEnter}>child</ObservedElement>);
             act(() => latestObserver().trigger([{ isIntersecting: false }]));
             expect(onEnter).not.toHaveBeenCalled();
         });
@@ -257,9 +183,9 @@ describe('VisibilityTracker', () => {
         it('fires onEnter at most once in one-shot mode (once=true)', () => {
             const onEnter = vi.fn();
             render(
-                <VisibilityTracker onEnter={onEnter} once={true}>
+                <ObservedElement onEnter={onEnter} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -271,9 +197,9 @@ describe('VisibilityTracker', () => {
         it('fires onEnter multiple times when once=false', () => {
             const onEnter = vi.fn();
             render(
-                <VisibilityTracker onEnter={onEnter} once={false}>
+                <ObservedElement onEnter={onEnter} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -287,15 +213,15 @@ describe('VisibilityTracker', () => {
             const secondEnter = vi.fn();
 
             const { rerender } = render(
-                <VisibilityTracker onEnter={firstEnter} once={false}>
+                <ObservedElement onEnter={firstEnter} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
 
             rerender(
-                <VisibilityTracker onEnter={secondEnter} once={false}>
+                <ObservedElement onEnter={secondEnter} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
 
             act(() => latestObserver().trigger([{ isIntersecting: true }]));
@@ -305,19 +231,15 @@ describe('VisibilityTracker', () => {
         });
 
         it('does not throw when onEnter is not provided', () => {
-            render(<VisibilityTracker>child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             expect(() => act(() => latestObserver().trigger([{ isIntersecting: true }]))).not.toThrow();
         });
     });
 
-    // ===========================================================================
-    // 6. onExit callback
-    // ===========================================================================
-
     describe('onExit', () => {
         it('fires onExit after the element has entered and then left', () => {
             const onExit = vi.fn();
-            render(<VisibilityTracker onExit={onExit}>child</VisibilityTracker>);
+            render(<ObservedElement onExit={onExit}>child</ObservedElement>);
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
             act(() => obs.trigger([{ isIntersecting: false }]));
@@ -326,7 +248,7 @@ describe('VisibilityTracker', () => {
 
         it('does NOT fire onExit if the element has never entered', () => {
             const onExit = vi.fn();
-            render(<VisibilityTracker onExit={onExit}>child</VisibilityTracker>);
+            render(<ObservedElement onExit={onExit}>child</ObservedElement>);
             act(() => latestObserver().trigger([{ isIntersecting: false }]));
             expect(onExit).not.toHaveBeenCalled();
         });
@@ -334,9 +256,9 @@ describe('VisibilityTracker', () => {
         it('fires onExit at most once in one-shot mode (once=true)', () => {
             const onExit = vi.fn();
             render(
-                <VisibilityTracker onExit={onExit} once={true}>
+                <ObservedElement onExit={onExit} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -349,9 +271,9 @@ describe('VisibilityTracker', () => {
         it('fires onExit multiple times when once=false', () => {
             const onExit = vi.fn();
             render(
-                <VisibilityTracker onExit={onExit} once={false}>
+                <ObservedElement onExit={onExit} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -366,17 +288,17 @@ describe('VisibilityTracker', () => {
             const secondExit = vi.fn();
 
             const { rerender } = render(
-                <VisibilityTracker onExit={firstExit} once={false}>
+                <ObservedElement onExit={firstExit} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
 
             act(() => latestObserver().trigger([{ isIntersecting: true }]));
 
             rerender(
-                <VisibilityTracker onExit={secondExit} once={false}>
+                <ObservedElement onExit={secondExit} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
 
             act(() => latestObserver().trigger([{ isIntersecting: false }]));
@@ -386,23 +308,19 @@ describe('VisibilityTracker', () => {
         });
 
         it('does not throw when onExit is not provided', () => {
-            render(<VisibilityTracker>child</VisibilityTracker>);
+            render(<ObservedElement>child</ObservedElement>);
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
             expect(() => act(() => obs.trigger([{ isIntersecting: false }]))).not.toThrow();
         });
     });
 
-    // ===========================================================================
-    // 7. One-shot mode — combined onEnter + onExit
-    // ===========================================================================
-
     describe('one-shot mode (once=true)', () => {
         it('calls unobserve after both onEnter and onExit have fired', () => {
             render(
-                <VisibilityTracker onEnter={vi.fn()} onExit={vi.fn()} once={true}>
+                <ObservedElement onEnter={vi.fn()} onExit={vi.fn()} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -413,9 +331,9 @@ describe('VisibilityTracker', () => {
 
         it('does not call unobserve if only onEnter has fired (no exit yet)', () => {
             render(
-                <VisibilityTracker onEnter={vi.fn()} onExit={vi.fn()} once={true}>
+                <ObservedElement onEnter={vi.fn()} onExit={vi.fn()} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -425,18 +343,18 @@ describe('VisibilityTracker', () => {
         it('resets one-shot flags when observer options change', () => {
             const onEnter = vi.fn();
             const { rerender } = render(
-                <VisibilityTracker onEnter={onEnter} threshold="any" once={true}>
+                <ObservedElement onEnter={onEnter} threshold="any" once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs1 = latestObserver();
             act(() => obs1.trigger([{ isIntersecting: true }]));
             expect(onEnter).toHaveBeenCalledTimes(1);
 
             rerender(
-                <VisibilityTracker onEnter={onEnter} threshold="full" once={true}>
+                <ObservedElement onEnter={onEnter} threshold="full" once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs2 = latestObserver();
             act(() => obs2.trigger([{ isIntersecting: true }]));
@@ -444,17 +362,13 @@ describe('VisibilityTracker', () => {
         });
     });
 
-    // ===========================================================================
-    // 8. Multiple IntersectionObserverEntry items in one callback batch
-    // ===========================================================================
-
     describe('multiple entries in one callback', () => {
         it('processes all entries in a batch (once=false)', () => {
             const onEnter = vi.fn();
             const { container } = render(
-                <VisibilityTracker onEnter={onEnter} once={false}>
+                <ObservedElement onEnter={onEnter} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const target = container.firstChild as Element;
             const obs = latestObserver();
@@ -474,17 +388,13 @@ describe('VisibilityTracker', () => {
         });
     });
 
-    // ===========================================================================
-    // 9. Entry / exit counts
-    // ===========================================================================
-
     describe('counts', () => {
         it('passes count=1 to onEnter on first entry (once=true)', () => {
             const onEnter = vi.fn();
             render(
-                <VisibilityTracker onEnter={onEnter} once={true}>
+                <ObservedElement onEnter={onEnter} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             act(() => latestObserver().trigger([{ isIntersecting: true }]));
             expect(onEnter).toHaveBeenCalledWith(1);
@@ -493,9 +403,9 @@ describe('VisibilityTracker', () => {
         it('passes count=1 to onExit on first exit (once=true)', () => {
             const onExit = vi.fn();
             render(
-                <VisibilityTracker onExit={onExit} once={true}>
+                <ObservedElement onExit={onExit} once={true}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -506,9 +416,9 @@ describe('VisibilityTracker', () => {
         it('increments enter count on each entry (once=false)', () => {
             const onEnter = vi.fn();
             render(
-                <VisibilityTracker onEnter={onEnter} once={false}>
+                <ObservedElement onEnter={onEnter} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -524,9 +434,9 @@ describe('VisibilityTracker', () => {
         it('increments exit count on each exit (once=false)', () => {
             const onExit = vi.fn();
             render(
-                <VisibilityTracker onExit={onExit} once={false}>
+                <ObservedElement onExit={onExit} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -541,9 +451,9 @@ describe('VisibilityTracker', () => {
             const onEnter = vi.fn();
             const onExit = vi.fn();
             render(
-                <VisibilityTracker onEnter={onEnter} onExit={onExit} once={false}>
+                <ObservedElement onEnter={onEnter} onExit={onExit} once={false}>
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs = latestObserver();
             act(() => obs.trigger([{ isIntersecting: true }]));
@@ -556,9 +466,9 @@ describe('VisibilityTracker', () => {
         it('resets counts when observer is re-created (options change)', () => {
             const onEnter = vi.fn();
             const { rerender } = render(
-                <VisibilityTracker onEnter={onEnter} once={false} threshold="any">
+                <ObservedElement onEnter={onEnter} once={false} threshold="any">
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs1 = latestObserver();
             act(() => obs1.trigger([{ isIntersecting: true }]));
@@ -568,9 +478,9 @@ describe('VisibilityTracker', () => {
 
             // Changing threshold re-creates the observer and resets counts
             rerender(
-                <VisibilityTracker onEnter={onEnter} once={false} threshold="full">
+                <ObservedElement onEnter={onEnter} once={false} threshold="full">
                     child
-                </VisibilityTracker>
+                </ObservedElement>
             );
             const obs2 = latestObserver();
             act(() => obs2.trigger([{ isIntersecting: true }]));
@@ -578,10 +488,6 @@ describe('VisibilityTracker', () => {
             expect(onEnter).toHaveBeenLastCalledWith(1);
         });
     });
-
-    // ===========================================================================
-    // 10. useVisibilityTracker hook (headless)
-    // ===========================================================================
 
     describe('useVisibilityTracker hook', () => {
         function renderHook(options: VisibilityTrackerOptions) {
@@ -628,33 +534,22 @@ describe('VisibilityTracker', () => {
         });
     });
 
-    // ===========================================================================
-    // 11. All props together (integration)
-    // ===========================================================================
-
     describe('integration', () => {
         it('handles all props simultaneously', () => {
             const onEnter = vi.fn();
             const onExit = vi.fn();
 
             render(
-                <VisibilityTracker
-                    as="article"
+                <ObservedElement
                     threshold="full"
                     marginAroundTarget="50px"
                     once={false}
                     onEnter={onEnter}
                     onExit={onExit}
-                    className="tracker"
-                    data-testid="tracker"
                 >
                     <p>content</p>
-                </VisibilityTracker>
+                </ObservedElement>
             );
-
-            const el = screen.getByTestId('tracker');
-            expect(el.tagName).toBe('ARTICLE');
-            expect(el).toHaveClass('tracker');
 
             const obs = latestObserver();
             expect(obs.options?.threshold).toBe(1);
@@ -674,12 +569,12 @@ describe('VisibilityTracker', () => {
 
             render(
                 <>
-                    <VisibilityTracker onEnter={enterA} once={false}>
+                    <ObservedElement onEnter={enterA} once={false}>
                         A
-                    </VisibilityTracker>
-                    <VisibilityTracker onEnter={enterB} once={false}>
+                    </ObservedElement>
+                    <ObservedElement onEnter={enterB} once={false}>
                         B
-                    </VisibilityTracker>
+                    </ObservedElement>
                 </>
             );
 

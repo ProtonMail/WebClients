@@ -28,7 +28,8 @@
         "./useStateRef": "./useStateRef.ts",
         "./useSynchronizingState": "./useSynchronizingState.ts",
         "./useToggle": "./useToggle.ts",
-        "./useToolbarRovingFocus": "./useToolbarRovingFocus.ts"
+        "./useToolbarRovingFocus": "./useToolbarRovingFocus.ts",
+        "./useVisibilityTracker": "./useVisibilityTracker.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
