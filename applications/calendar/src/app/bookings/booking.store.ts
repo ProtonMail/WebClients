@@ -6,7 +6,6 @@ import { getTimezone } from '@proton/shared/lib/date/timezone';
 import uniqueBy from '@proton/utils/uniqueBy';
 
 import { fromTimestampToUTCDate } from '../containers/bookings/utils/timeHelpers';
-import { getDateKey } from './utils/bookingsHelpers';
 
 export type BookingTimeslot = {
     id: string;
@@ -55,7 +54,6 @@ interface BookingStore {
     nextAvailableSlot: BookingTimeslot | null;
     latestAvailableSlot: BookingTimeslot | null;
     setNextAvailableSlot: (slot: Omit<BookingTimeslot, 'tzDate'> | null) => void;
-    getDateKeySet: () => Set<string>;
 
     loadedRanges: { start: number; end: number }[];
     setLoadedRanges: (newRange: { start: number; end: number }[]) => void;
@@ -133,11 +131,6 @@ export const useBookingStore = create<BookingStore>((set, get) => ({
             // Recurring events have the same ID, so we need to check both id and startTime to remove duplicates
             bookingSlots: dedupedSlots,
         });
-    },
-
-    getDateKeySet: () => {
-        const dates = get().bookingSlots.map((slot) => getDateKey(slot.startTime));
-        return new Set(dates);
     },
 
     setSelectedDate: (date: Date) => {

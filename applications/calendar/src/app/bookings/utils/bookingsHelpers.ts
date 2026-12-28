@@ -3,8 +3,6 @@ import {
     differenceInCalendarWeeks,
     endOfDay,
     endOfWeek,
-    format,
-    fromUnixTime,
     getUnixTime,
     startOfDay,
     startOfWeek,
@@ -12,7 +10,6 @@ import {
 import type { Day } from 'date-fns';
 
 import type { ExternalBookingPagePayload } from '@proton/calendar/interfaces/Bookings';
-import { dateLocale } from '@proton/shared/lib/i18n';
 
 import type { BookingTimeslot } from '../booking.store';
 import { WEEKS_IN_MINI_CALENDAR } from '../constants';
@@ -69,11 +66,4 @@ export const generateWeeklyRangeSimple = (startDate: Date, endDate?: Date, weekS
     }
 
     return weekRangeSimple;
-};
-
-/**
- * Converts a timestamp to YYYY-MM-DD string in local timezone
- */
-export const getDateKey = (timestamp: number): string => {
-    return format(fromUnixTime(timestamp), 'yyyy-MM-dd', { locale: dateLocale });
 };
