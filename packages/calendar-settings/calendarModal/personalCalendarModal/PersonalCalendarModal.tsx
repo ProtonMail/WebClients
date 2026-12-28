@@ -11,7 +11,6 @@ import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults'
 import { getSharedCalendarSubHeaderText } from '@proton/calendar/sharing/shareProton/shareProton';
 import Form from '@proton/components/components/form/Form';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
-import TextArea from '@proton/components/components/input/TextArea';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -20,6 +19,7 @@ import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import TruncatedText from '@proton/components/components/truncatedText/TruncatedText';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useLoading from '@proton/hooks/useLoading';
@@ -217,7 +217,7 @@ export const PersonalCalendarModal = ({
 
     const descriptionRow = (
         <InputFieldTwo
-            as={TextArea}
+            as={TextAreaTwo}
             label={c('Label').t`Description`}
             autoGrow
             id="calendar-description-textarea"
@@ -227,7 +227,6 @@ export const PersonalCalendarModal = ({
                 setModel({ ...model, description: target.value })
             }
             maxLength={MAX_CHARS_API.CALENDAR_DESCRIPTION}
-            isSubmitted={isSubmitted}
             error={errors.description}
         />
     );
