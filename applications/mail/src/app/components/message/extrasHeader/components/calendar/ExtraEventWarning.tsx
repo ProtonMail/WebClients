@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
-import Alert from '@proton/components/components/alert/Alert';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import { CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
@@ -21,7 +21,7 @@ const ExtraEventWarning = ({ model }: Props) => {
         isFromFuture,
     } = model;
 
-    const alertClassName = 'my-2 text-break';
+    const bannerClassName = 'my-2 text-break';
 
     if ((isOutdated || isFromFuture) && method !== ICAL_METHOD.REFRESH) {
         return null;
@@ -33,9 +33,9 @@ const ExtraEventWarning = ({ model }: Props) => {
         }
         if (method === ICAL_METHOD.REFRESH) {
             return (
-                <Alert className={alertClassName} type="warning">
+                <Banner className={bannerClassName} variant="warning-outline">
                     {c('Calendar invite info').t`Event refreshing is not supported for the moment`}
-                </Alert>
+                </Banner>
             );
         }
         const singleAnswersNotSupported = getHasRecurrenceId(veventIcs) && !getHasRecurrenceId(invitationApi?.vevent);
@@ -43,32 +43,32 @@ const ExtraEventWarning = ({ model }: Props) => {
             return (
                 <>
                     {singleAnswersNotSupported && (
-                        <Alert className={alertClassName} type="warning">
+                        <Banner className={bannerClassName} variant="warning-outline">
                             {c('Calendar invite info')
                                 .t`This answer cannot be added to ${CALENDAR_APP_NAME} as we only support answers to all events of a series for the moment`}
-                        </Alert>
+                        </Banner>
                     )}
-                    <Alert className={alertClassName} type="warning">
+                    <Banner className={bannerClassName} variant="warning-outline">
                         {c('Calendar invite info').t`Event rescheduling is not supported for the moment`}
-                    </Alert>
+                    </Banner>
                 </>
             );
         }
         if (method === ICAL_METHOD.REPLY && singleAnswersNotSupported) {
             return (
-                <Alert className={alertClassName} type="warning">
+                <Banner className={bannerClassName} variant="warning-outline">
                     {c('Calendar invite info')
                         .t`This answer cannot be added to ${CALENDAR_APP_NAME} as we only support answers to all events of a series for the moment`}
-                </Alert>
+                </Banner>
             );
         }
     }
 
     if (method === ICAL_METHOD.ADD && invitationApi) {
         return (
-            <Alert className={alertClassName} type="warning">
+            <Banner className={bannerClassName} variant="warning-outline">
                 {c('Calendar invite info').t`Adding occurrences to an event is not supported for the moment`}
-            </Alert>
+            </Banner>
         );
     }
 

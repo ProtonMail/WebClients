@@ -489,6 +489,7 @@ END:VCALENDAR`;
                     `${dummySenderEmailAddress} accepted your invitation and proposed a new time for this event.`
                 )
             ).toBeInTheDocument();
+            expect(screen.getByText('Event rescheduling is not supported for the moment')).toBeVisible();
         });
 
         it('no event in db already exists', async () => {
@@ -596,6 +597,7 @@ END:VCALENDAR`;
                     `${dummySenderEmailAddress} asked for the latest updates to an event which doesn't match your invitation details. Please verify the invitation details in your calendar.`
                 )
             ).toBeInTheDocument();
+            expect(screen.getByText('Event refreshing is not supported for the moment')).toBeVisible();
         });
 
         it('method=reply outdated', async () => {
