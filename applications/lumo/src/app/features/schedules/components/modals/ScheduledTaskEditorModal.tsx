@@ -8,6 +8,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -15,7 +16,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 
@@ -188,7 +188,7 @@ export const ScheduledTaskEditorModal = ({
                         {/* Instructions input field */}
                         <InputField
                             dir="auto"
-                            as={TextAreaTwo}
+                            as={TextArea}
                             assistContainerClassName={fieldErrors.instructions ? undefined : 'hidden'}
                             className="block px-3 lumo-border radius-8"
                             error={fieldErrors.instructions}

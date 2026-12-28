@@ -9,6 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircledNumber } from '@proton/atoms/CircledNumber/CircledNumber';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
@@ -25,7 +26,6 @@ import ModalHeader from '../../../../components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '../../../../components/modalTwo/useModalTwo';
 import Option from '../../../../components/option/Option';
 import SelectTwo from '../../../../components/selectTwo/SelectTwo';
-import TextAreaTwo from '../../../../components/v2/input/TextArea';
 import useFormErrors from '../../../../components/v2/useFormErrors';
 import { getCharacterCountText } from '../../../../helpers/getCharacterCountText';
 import { useFeedbackFirstEligibility } from '../cancellationFlowFeedbackFirst/hooks/useFeedbackFirstEligibility';
@@ -202,7 +202,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
             content: (
                 <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.MISSING_FEATURE}
-                    as={TextAreaTwo}
+                    as={TextArea}
                     rows={2}
                     label={c('Label').t`Could you please specify?`}
                     error={validator(
@@ -221,7 +221,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
             content: (
                 <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.QUALITY_ISSUE}
-                    as={TextAreaTwo}
+                    as={TextArea}
                     rows={2}
                     label={c('Label').t`Could you please specify?`}
                     error={validator(
@@ -240,7 +240,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
             content: (
                 <InputField
                     id={SUBSCRIPTION_CANCELLATION_REASONS.STREAMING_SERVICE_UNSUPPORTED}
-                    as={TextAreaTwo}
+                    as={TextArea}
                     rows={2}
                     label={c('Label').t`Could you please specify which streaming service?`}
                     error={validator(
@@ -396,7 +396,7 @@ const FeedbackDowngradeContent = ({ onResolve, onClose, user, subscription }: Fe
                 <div className="mb-4">
                     <InputField
                         id="feedback"
-                        as={TextAreaTwo}
+                        as={TextArea}
                         rootClassName="mt-2"
                         rows={10}
                         inputContainerClassName="pl-6"

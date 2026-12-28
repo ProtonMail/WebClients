@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { dismissNps, submitNps } from '@proton/shared/lib/api/netPromoterScore';
 
@@ -12,7 +13,6 @@ import Modal from '../../components/modalTwo/Modal';
 import ModalContent from '../../components/modalTwo/ModalContent';
 import ModalFooter from '../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../components/modalTwo/ModalHeader';
-import TextAreaTwo from '../../components/v2/input/TextArea';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import { ScaleLadder } from './ScaleLadder';
 import type { NetPromoterScoreModalProps } from './interface';
@@ -66,7 +66,7 @@ const NetPromoterScoreModal = ({ open, onClose, config, updateFeatureValue }: Ne
                 />
 
                 <InputField
-                    as={TextAreaTwo}
+                    as={TextArea}
                     id="feedback-input"
                     maxLength={250}
                     label={c('Label').t`Tell us more about your experience`}

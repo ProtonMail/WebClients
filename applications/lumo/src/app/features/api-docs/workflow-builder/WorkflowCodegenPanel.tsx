@@ -5,9 +5,9 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LumoApiClient } from '@proton/lumo-api-client/core/client';
 import { createSystemTurn, createUserTurn } from '@proton/lumo-api-client/utils';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
@@ -202,7 +202,7 @@ export const WorkflowCodegenPanel = ({ isGuest }: WorkflowCodegenPanelProps) => 
                         </Button>
                     ))}
                 </div>
-                <TextAreaTwo
+                <TextArea
                     id="workflow-codegen-prompt"
                     className="mb-4 border radius-12"
                     placeholder={c('collider_2025:Placeholder')

@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import Form from '@proton/components/components/form/Form';
 import QRCode from '@proton/components/components/image/QRCode';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -12,7 +13,6 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 
 interface WireGuardCreationModalProps extends ModalProps {
     text?: string;
@@ -59,7 +59,7 @@ const WireGuardCreationModal = ({
                                 content: (
                                     <div className="text-center">
                                         <p>{text}</p>
-                                        <TextAreaTwo className="block mt-2" value={config} readOnly rows={14} />
+                                        <TextArea className="block mt-2" value={config} readOnly rows={14} />
                                     </div>
                                 ),
                             },

@@ -1,9 +1,9 @@
 import { render } from '@testing-library/react';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 
 import Form from '../../form/Form';
-import TextArea from '../input/TextArea';
 
 describe('InputField integration', () => {
     it('associates a textarea with its label and validation message', () => {

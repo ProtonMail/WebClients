@@ -15,6 +15,7 @@ import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
@@ -24,7 +25,6 @@ import { useModalTwoPromise, useModalTwoStatic } from '@proton/components/compon
 import Option from '@proton/components/components/option/Option';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
@@ -680,7 +680,7 @@ const WireGuardConfigurationSection = () => {
                                     )}
                                     <label className="block my-2">
                                         {c('Label').t`Config to connect to ${serverName}`}
-                                        <TextAreaTwo
+                                        <TextArea
                                             className="block mt-2"
                                             value={certificate?.config}
                                             readOnly

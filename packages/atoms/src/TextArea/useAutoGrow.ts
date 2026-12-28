@@ -18,7 +18,7 @@ const getTextAreaRows = ({ el, minRows, maxRows }: { el: HTMLTextAreaElement; mi
     return currentRows;
 };
 
-const useAutoGrow = ({ maxRows = 5, minRows = 1, autoGrow = false }) => {
+export const useAutoGrow = ({ maxRows = 5, minRows = 1, autoGrow = false }) => {
     const [rows, setRows] = useState(minRows);
 
     const updateTextArea = useCallback(
@@ -36,5 +36,3 @@ const useAutoGrow = ({ maxRows = 5, minRows = 1, autoGrow = false }) => {
 
     return { rows, updateTextArea };
 };
-
-export default useAutoGrow;

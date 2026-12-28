@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useNativeComposerVisibilityApi } from '../../../components/Composer/hooks/useNativeComposerVisibilityApi';
@@ -51,7 +51,7 @@ export const ProjectInstructionsModal = ({
         <ModalTwo {...modalProps} onClose={handleCancel} size="large">
             <ModalTwoHeader title={c('collider_2025:Title').t`Edit Instructions`} />
             <ModalTwoContent>
-                <TextAreaTwo
+                <TextArea
                     dir="auto"
                     {...instructions.bind}
                     id="project-instructions"

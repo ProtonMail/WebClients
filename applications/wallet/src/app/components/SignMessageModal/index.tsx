@@ -8,10 +8,10 @@ import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
@@ -88,7 +88,7 @@ export const SignMessageModal = ({ account, address, ...modalProps }: Props) => 
                     ) : (
                         <Input
                             autoFocus
-                            as={TextAreaTwo}
+                            as={TextArea}
                             label={c('Sign message').t`Message`}
                             value={message}
                             onValue={(v: string) => {

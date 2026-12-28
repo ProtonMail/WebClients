@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { TruncatedText } from '@proton/atoms/TruncatedText/TruncatedText';
 import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
 import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/calendar/calendar';
@@ -19,7 +20,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useLoading from '@proton/hooks/useLoading';
@@ -217,7 +217,7 @@ export const PersonalCalendarModal = ({
 
     const descriptionRow = (
         <InputField
-            as={TextAreaTwo}
+            as={TextArea}
             label={c('Label').t`Description`}
             autoGrow
             id="calendar-description-textarea"

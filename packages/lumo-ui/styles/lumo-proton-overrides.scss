@@ -431,7 +431,7 @@
 			box-shadow: inset 0 0 0 var(--border-width-1, 1px) var(--lumo-signal-danger);
 		}
 
-		// TextAreaTwo passes the native attribute without Proton's .disabled class.
+		// TextArea passes the native attribute without Proton's .disabled class.
 		&.textarea:where(:not(.unstyled)):disabled {
 			border-color: var(--lumo-border-mid);
 			background-color: var(--lumo-control-fill);

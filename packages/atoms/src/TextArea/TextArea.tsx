@@ -4,9 +4,9 @@ import { forwardRef, useEffect, useRef } from 'react';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import clsx from '@proton/utils/clsx';
 
-import useAutoGrow from '../../../hooks/useAutoGrow';
+import { useAutoGrow } from './useAutoGrow';
 
-export interface TextAreaTwoProps extends Omit<ComponentPropsWithRef<'textarea'>, 'prefix'> {
+export interface TextAreaProps extends Omit<ComponentPropsWithRef<'textarea'>, 'prefix'> {
     error?: ReactNode | boolean;
     disableChange?: boolean;
     rows?: number;
@@ -16,7 +16,7 @@ export interface TextAreaTwoProps extends Omit<ComponentPropsWithRef<'textarea'>
     onValue?: (value: string) => void;
 }
 
-const TextAreaTwo = (props: TextAreaTwoProps, ref: Ref<HTMLTextAreaElement>) => {
+const TextAreaBase = (props: TextAreaProps, ref: Ref<HTMLTextAreaElement>) => {
     const textAreaRef = useRef<HTMLTextAreaElement>(null);
     const {
         error,
@@ -67,4 +67,4 @@ const TextAreaTwo = (props: TextAreaTwoProps, ref: Ref<HTMLTextAreaElement>) => 
     );
 };
 
-export default forwardRef<HTMLTextAreaElement, TextAreaTwoProps>(TextAreaTwo);
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(TextAreaBase);

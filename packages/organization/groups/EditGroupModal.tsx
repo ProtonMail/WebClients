@@ -11,6 +11,7 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -18,7 +19,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
 import { IcLock } from '@proton/icons/icons/IcLock';
@@ -150,7 +150,7 @@ const EditGroupModal = () => {
                             <InputField
                                 data-protonpass-ignore={true}
                                 className="rounded-none p-0 resize-none"
-                                as={TextAreaTwo}
+                                as={TextArea}
                                 label={c('Label').t`Purpose`}
                                 unstyled
                                 autoGrow

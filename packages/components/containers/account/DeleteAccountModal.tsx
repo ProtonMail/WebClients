@@ -14,6 +14,7 @@ import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { leaveOrganisation } from '@proton/shared/lib/api/organization';
@@ -34,7 +35,6 @@ import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import useModalState from '../../components/modalTwo/useModalState';
 import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
-import TextAreaTwo from '../../components/v2/input/TextArea';
 import useFormErrors from '../../components/v2/useFormErrors';
 import useEventManager from '../../hooks/useEventManager';
 import AuthModal from '../password/AuthModal';
@@ -183,7 +183,7 @@ const DeleteAccountModal = (props: Props) => {
                         {includeFeedback && (
                             <InputField
                                 id="feedback"
-                                as={TextAreaTwo}
+                                as={TextArea}
                                 rows={3}
                                 label={c('Label').t`To help us improve, please explain why you are leaving.`}
                                 placeholder={c('Placeholder').t`Feedback`}

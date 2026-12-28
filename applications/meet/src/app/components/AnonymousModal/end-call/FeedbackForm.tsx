@@ -7,7 +7,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import useLoading from '@proton/hooks/useLoading';
 import { IcMinus } from '@proton/icons/icons/IcMinus';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
@@ -204,7 +204,7 @@ export const FeedbackForm = ({ onClose }: Props) => {
                             <div className="mt-4 grid-row-full-width">
                                 <InputField
                                     className="feedback-comment w-full p-6"
-                                    as={TextAreaTwo}
+                                    as={TextArea}
                                     rows={3}
                                     value={comment}
                                     onValue={setComment}

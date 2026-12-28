@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react';
 
-import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { getAllFieldLabels } from '@proton/shared/lib/helpers/contacts';
 import type { VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';
 
@@ -19,7 +19,7 @@ const ContactFieldNote = ({ vCardProperty, onChange, ...rest }: Props) => {
 
     const value = vCardProperty.value || '';
 
-    return <TextAreaTwo value={value} placeholder={label} onChange={handleChange} data-testid={label} {...rest} />;
+    return <TextArea value={value} placeholder={label} onChange={handleChange} data-testid={label} {...rest} />;
 };
 
 export default ContactFieldNote;

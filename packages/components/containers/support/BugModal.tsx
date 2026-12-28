@@ -13,6 +13,7 @@ import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { reportBug } from '@proton/shared/lib/api/reports';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -33,7 +34,6 @@ import ModalFooter from '../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../components/modalTwo/ModalHeader';
 import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
-import TextAreaTwo from '../../components/v2/input/TextArea';
 import useFormErrors from '../../components/v2/useFormErrors';
 import { getCharacterCountText } from '../../helpers/getCharacterCountText';
 import { getClientName, getReportInfo } from '../../helpers/report';
@@ -309,7 +309,7 @@ const BugModal = ({
                     </InputField>
                 )}
                 <InputField
-                    as={TextAreaTwo}
+                    as={TextArea}
                     id="Description"
                     label={c('Label').t`What happened?`}
                     placeholder={c('Placeholder').t`Please describe the problem and include any error messages`}
