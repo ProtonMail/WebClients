@@ -562,6 +562,16 @@ button {
 		}
 	}
 
+	&.button:is([disabled], .is-disabled):not(
+			[aria-busy='true'],
+			.no-disabled-styles,
+			.participant-list-button-background,
+			.icon-rotating,
+			[class*='button-ghost']
+		) {
+		background-color: var(--interaction-weak-minor-1);
+	}
+
 	&.primary {
 		background-color: var(--interaction-norm);
 		color: var(--text-invert);
