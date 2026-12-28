@@ -9,6 +9,7 @@ import { getLocaleTermsURL } from '../../../helper';
 import { SignupFooter } from './SignupFooter';
 import { SignupHeader } from './SignupHeader';
 import { SignupLayout } from './SignupLayout';
+import { SignupMain } from './SignupMain';
 
 vi.mock('../../../layout/LanguageSelect', () => ({ default: () => null }));
 vi.mock('../../../signup/SignupSupportDropdown', () => ({ default: () => null }));
@@ -81,5 +82,27 @@ describe('SignupFooter', () => {
 
         expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', getPrivacyPolicyURL());
         expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', getLocaleTermsURL(undefined));
+    });
+});
+
+describe('SignupMain', () => {
+    it('uses the standard width by default', () => {
+        render(<SignupMain>content</SignupMain>);
+
+        const main = screen.getByRole('main');
+        expect(main.style.getPropertyValue('--max-w-custom')).toBe('29rem');
+        expect(main).toHaveClass('max-w-custom');
+    });
+
+    it('applies the width and class names given by the flow', () => {
+        render(
+            <SignupMain maxWidth="28rem" className="z-1">
+                content
+            </SignupMain>
+        );
+
+        const main = screen.getByRole('main');
+        expect(main.style.getPropertyValue('--max-w-custom')).toBe('28rem');
+        expect(main).toHaveClass('z-1', 'max-w-custom');
     });
 });

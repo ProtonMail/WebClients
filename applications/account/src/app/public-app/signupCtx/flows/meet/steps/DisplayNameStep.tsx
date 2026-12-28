@@ -11,7 +11,7 @@ import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
 import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import MeetLayout from '../components/MeetLayout';
 import { MeetSignupIntent, getMeetSignupIntentFromSearchParams } from '../helpers/path';
 import displayNameIcon from './display-name-icon.svg';
 
@@ -34,7 +34,7 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
     };
 
     return (
-        <Layout>
+        <MeetLayout>
             <Header />
 
             <div
@@ -92,7 +92,7 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
                     </div>
                 </div>
             </div>
-        </Layout>
+        </MeetLayout>
     );
 };
 
