@@ -163,7 +163,7 @@ $profile-colors:
 	color: var(--text-hint);
 
 	&:hover {
-		color: var(--color-norm);
+		color: var(--text-norm);
 		background-color: var(--interaction-default) !important;
 	}
 }
@@ -396,7 +396,7 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 .meet-tooltip {
 	--meet-tooltip-bg: var(--interaction-weak-minor-3);
 
-	color: var(--color-norm);
+	color: var(--text-norm);
 	background-color: var(--meet-tooltip-bg);
 }
 
