@@ -8,7 +8,7 @@ export class Version {
     private getSemanticVersion(version: string): number[] {
         const array = version.split('.').map(Number);
         // remove trailing .0 if any
-        while (array.at(-1) === 0) {
+        while (array[array.length - 1] === 0) {
             array.pop();
         }
         return array;
