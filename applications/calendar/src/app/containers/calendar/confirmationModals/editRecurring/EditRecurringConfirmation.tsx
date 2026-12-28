@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
 
@@ -116,14 +116,14 @@ const EditRecurringConfirmModal = ({
                 />
             ) : null}
             {recurringWarningText ? (
-                <Alert className="mb-4" type="warning">
-                    {recurringWarningText}
-                </Alert>
+                <Banner className="mb-4" variant="warning-outline">
+                    <output>{recurringWarningText}</output>
+                </Banner>
             ) : null}
             {rruleWarningText ? (
-                <Alert className="mb-4" type="warning">
-                    {rruleWarningText}
-                </Alert>
+                <Banner className="mb-4" variant="warning-outline">
+                    <output>{rruleWarningText}</output>
+                </Banner>
             ) : null}
         </Prompt>
     );

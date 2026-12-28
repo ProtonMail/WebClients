@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
 
@@ -152,9 +152,9 @@ const DeleteRecurringConfirmModal = ({
         >
             <div className="mb-4">{alertText}</div>
             {warningText && (
-                <Alert className="mb-4" type="warning">
-                    {warningText}
-                </Alert>
+                <Banner className="mb-4" variant="warning-outline">
+                    <output>{warningText}</output>
+                </Banner>
             )}
             {types.length > 1 ? (
                 <SelectRecurringType

@@ -2,10 +2,10 @@ import { memo, useMemo } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import useBusySlotsAvailable from '@proton/calendar-settings/hooks/useBusySlotsAvailable';
 import { emailToAttendee } from '@proton/calendar/attendees';
-import Alert from '@proton/components/components/alert/Alert';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
 import AddressesAutocompleteTwo from '@proton/components/components/v2/addressesAutocomplete/AddressesAutocomplete';
@@ -183,9 +183,9 @@ const ParticipantsInput = ({
                 }}
             />
             {error && (
-                <Alert className="mb-4 mt-2" type="error">
+                <Banner className="mb-4 mt-2" variant="danger-outline" role="alert">
                     {error}
-                </Alert>
+                </Banner>
             )}
             {numberOfAttendees > 0 &&
                 (collapsible ? (
