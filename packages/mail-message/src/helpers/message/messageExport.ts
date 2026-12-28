@@ -154,7 +154,11 @@ export const updateMessage = async (
         silence: true,
     });
 
-    return restorePasswordFromResults(updatedMessage, message.data);
+    // The response still has the MIMEType the draft had before this request, while the server saved the one sent
+    return restorePasswordFromResults(
+        { ...updatedMessage, MIMEType: message.data.MIMEType ?? updatedMessage.MIMEType },
+        message.data
+    );
 };
 
 /**

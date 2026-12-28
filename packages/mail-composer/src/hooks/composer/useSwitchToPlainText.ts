@@ -105,6 +105,13 @@ export const useSwitchToPlainText = ({
         if (pendingSwitch.isPending) {
             return;
         }
+        // With nothing to delete on the server, the switch doesn't wait for a pending save: a composer closed before
+        // that save ends would never run it
+        if (getEmbeddedAttachments(getModelMessage()).length === 0) {
+            onChange(getSwitchToPlainTextChange(getModelMessage(), getEditorContent()));
+            setBlockquoteExpanded(true);
+            return;
+        }
         getEditorContentRef.current = getEditorContent;
         pendingSwitch.renew();
         setIsRequested(true);
