@@ -11,9 +11,10 @@ import { APPS } from '@proton/shared/lib/constants';
 
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
+import { SignupRecoveryPhraseStep } from '../../shared/steps/SignupRecoveryPhraseStep';
+import MailLayout from './components/MailLayout';
 import useMailSignupVariant from './hooks/useMailSignupVariant';
 import DisplayNameStep from './steps/DisplayNameStep';
-import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
 import AccountDetailsStep from './steps/accountDetails/AccountDetailsStep';
 
 type Step = 'account-details' | 'recovery' | 'display-name' | 'creating-account';
@@ -49,7 +50,10 @@ const MailSignupInner = () => {
             )}
 
             {step === 'recovery' && (
-                <RecoveryPhraseStep
+                <SignupRecoveryPhraseStep
+                    layout={MailLayout}
+                    app={APPS.PROTONMAIL}
+                    minHeight="calc(100vh - 9rem)"
                     onContinue={async () => {
                         setStep('display-name');
                     }}

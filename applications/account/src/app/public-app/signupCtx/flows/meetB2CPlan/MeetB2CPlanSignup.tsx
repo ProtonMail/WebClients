@@ -14,9 +14,10 @@ import { APPS } from '@proton/shared/lib/constants';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
+import { SignupRecoveryPhraseStep } from '../../shared/steps/SignupRecoveryPhraseStep';
+import MeetB2CPlanLayout from './components/MeetB2CPlanLayout';
 import DisplayNameStep from './steps/DisplayNameStep';
 import PaymentStep from './steps/PaymentStep';
-import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
 import AccountDetailsStep from './steps/accountDetails/AccountDetailsStep';
 
 type Step = 'account-details' | 'payment' | 'recovery' | 'display-name' | 'creating-account';
@@ -90,7 +91,9 @@ const MeetB2CPlanSignupInner = () => {
             )}
 
             {step === 'recovery' && (
-                <RecoveryPhraseStep
+                <SignupRecoveryPhraseStep
+                    layout={MeetB2CPlanLayout}
+                    minHeight="calc(100vh - 9rem)"
                     onContinue={async () => {
                         setStep('display-name');
                     }}

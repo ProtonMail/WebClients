@@ -8,8 +8,9 @@ import { CYCLE } from '@proton/payments/core/constants';
 
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
+import { SignupRecoveryPhraseStep } from '../../shared/steps/SignupRecoveryPhraseStep';
+import GenericStartLayout from './components/GenericStartLayout';
 import DisplayNameStep from './steps/DisplayNameStep';
-import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
 import AccountDetailsStep from './steps/accountDetails/AccountDetailsStep';
 
 type Step = 'account-details' | 'recovery' | 'display-name' | 'creating-account';
@@ -48,7 +49,9 @@ const GenericStartSignupInner = () => {
             )}
 
             {step === 'recovery' && (
-                <RecoveryPhraseStep
+                <SignupRecoveryPhraseStep
+                    layout={GenericStartLayout}
+                    minHeight="calc(100vh - 9rem)"
                     onContinue={async () => {
                         setStep('display-name');
                     }}
