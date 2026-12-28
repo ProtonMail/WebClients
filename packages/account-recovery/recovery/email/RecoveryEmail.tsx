@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { Input } from '@proton/atoms/Input/Input';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
@@ -102,7 +102,7 @@ const RecoveryEmail = ({
                     onSubmit(input);
                 },
                 input: (
-                    <InputFieldTwo
+                    <InputField
                         type="email"
                         autoComplete="email"
                         title={emailData.value}

@@ -22,8 +22,8 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { updateExpires } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
@@ -194,7 +194,7 @@ const ComposerExpirationModal = ({ message, onClose, onChange }: Props) => {
 
                 <div className="flex gap-2 flex-row">
                     <div className="flex-1">
-                        <InputFieldTwo
+                        <InputField
                             as={DateInputTwo}
                             id="expiration-date"
                             label={c('Label attach to date input to select a date').t`Date`}
@@ -210,7 +210,7 @@ const ComposerExpirationModal = ({ message, onClose, onChange }: Props) => {
                         />
                     </div>
                     <div className="flex-1">
-                        <InputFieldTwo
+                        <InputField
                             as={TimeInput}
                             id="expiration-time"
                             label={c('Label attach to time input to select hours').t`Time`}

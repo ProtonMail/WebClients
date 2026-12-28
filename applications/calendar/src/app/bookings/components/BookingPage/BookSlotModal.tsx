@@ -7,13 +7,13 @@ import { c } from 'ttag';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { getTimezoneAndOffset } from '@proton/shared/lib/date/timezone';
@@ -194,7 +194,7 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
                             </Banner>
                         )}
                         <div className={showEmailMismatch ? 'mt-4' : 'mt-8 pt-4'}>
-                            <InputFieldTwo
+                            <InputField
                                 autoFocus
                                 label={c('Label').t`Full name`}
                                 placeholder={c('Placeholder').t`Name of attendee`}
@@ -206,7 +206,7 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
                                 maxLength={NAME_MAX_LENGTH}
                                 error={validator([requiredValidator(name)])}
                             />
-                            <InputFieldTwo
+                            <InputField
                                 label={c('Label').t`Email address`}
                                 placeholder={c('Placeholder').t`Email for booking confirmation`}
                                 type="email"

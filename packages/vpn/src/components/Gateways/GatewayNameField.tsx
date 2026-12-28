@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { maxLengthValidator, minLengthValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
 import type { GatewayDto } from '../../types/Gateway';
@@ -26,7 +26,7 @@ export const GatewayNameField = ({ model, changeModel, validator }: Props) => {
 
     return (
         <>
-            <InputFieldTwo
+            <InputField
                 autoFocus
                 label={c('Label').t`Gateway name`}
                 placeholder="MY-COMPANY-OFFICE"

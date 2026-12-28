@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { TelemetryMeetDashboardEvents, sendMeetDashboardEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { MEET_APP_NAME } from '@proton/shared/lib/constants';
 import { parseMeetingLink } from '@proton/shared/lib/meet/parseMeetingLink';
@@ -90,7 +90,7 @@ export const JoinWithLinkModal = ({ open, onClose, onJoin }: JoinWithLinkModalPr
                             className="w-custom h-custom"
                             style={{ '--w-custom': '2rem', '--h-custom': '2rem' }}
                         />
-                        <InputFieldTwo
+                        <InputField
                             rootClassName="flex-1"
                             assistContainerClassName="meeting-link-input-error text-left"
                             className="meeting-link-input rounded-full p-2"

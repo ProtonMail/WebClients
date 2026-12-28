@@ -6,7 +6,7 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import OnboardingStep from '@proton/components/containers/onboarding/OnboardingStep';
 import type { OnboardingStepRenderCallback } from '@proton/components/containers/onboarding/interface';
@@ -82,7 +82,7 @@ const DisplayNameStep = ({ onNext }: OnboardingStepRenderCallback) => {
                     style={{ '--h-custom': '25.625rem' }}
                     titleBlockClassName="mb-4"
                 >
-                    <InputFieldTwo
+                    <InputField
                         id="displayName"
                         label={c('Signup label').t`Display name`}
                         error={validator([requiredValidator(value)])}

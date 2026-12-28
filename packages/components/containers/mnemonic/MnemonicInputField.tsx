@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { validateMnemonic } from '@proton/shared/lib/mnemonic/bip39Wrapper';
 
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
-import type { InputFieldProps } from '../../components/v2/field/InputField';
 import TextAreaTwo from '../../components/v2/input/TextArea';
 
 export const useMnemonicInputValidation = (
@@ -45,7 +45,7 @@ const MnemonicInputField = ({
     ...rest
 }: Props) => {
     return (
-        <InputFieldTwo
+        <InputField
             id={id}
             bigger={bigger}
             as={TextAreaTwo}

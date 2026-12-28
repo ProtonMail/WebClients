@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 interface SharedServersNameStepProps {
     policyName: string;
@@ -19,7 +19,7 @@ const NameStep = ({ policyName, onChangePolicyName }: SharedServersNameStepProps
 
     return (
         <div>
-            <InputFieldTwo
+            <InputField
                 id="policyName"
                 autoFocus
                 value={policyName}

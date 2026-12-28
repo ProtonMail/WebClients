@@ -2,12 +2,12 @@ import type { ComponentPropsWithRef, KeyboardEvent, ReactElement, ReactNode } fr
 import { forwardRef } from 'react';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import type { NodeOrBoolean } from '@proton/atoms/InputField/InputField';
 import useInstance from '@proton/hooks/useInstance';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
 import DropdownCaret from '../dropdown/DropdownCaret';
-import type { NodeOrBoolean } from '../v2/field/InputField';
 
 interface SelectButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'value'> {
     unstyled?: boolean;
@@ -22,7 +22,7 @@ interface SelectButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'value
     prefixIcon?: ReactNode;
     /**
      * Text of the selected value. It names the button when no `aria-label` or `aria-labelledby` is passed. With
-     * `aria-labelledby` (passed by `InputFieldTwo` and `SettingsSelectRow`), the name is the label followed by the
+     * `aria-labelledby` (passed by `InputField` and `SettingsSelectRow`), the name is the label followed by the
      * displayed value; with `aria-label`, the displayed value describes the button. Don't label a select only with
      * `<label htmlFor>`, which the value would override.
      */

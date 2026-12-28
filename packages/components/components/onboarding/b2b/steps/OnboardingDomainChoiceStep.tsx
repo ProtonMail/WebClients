@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { createDomain } from '@proton/account/domains/actions';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
@@ -18,7 +19,6 @@ import useSettingsLink from '../../../link/useSettingsLink';
 import ModalTwoContent from '../../../modalTwo/ModalContent';
 import ModalTwoFooter from '../../../modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '../../../v2/field/InputField';
 
 interface Props {
     /** Open the Proton subdomain claim step. */
@@ -79,7 +79,7 @@ const OnboardingDomainChoiceStep = ({ onClaimSubdomain, onNextStep, onExit }: Pr
                     }}
                 >
                     <InputFieldStacked icon={<IcGlobe />}>
-                        <InputFieldTwo
+                        <InputField
                             id="onboarding-domain-name"
                             unstyled
                             inputClassName="rounded-none"

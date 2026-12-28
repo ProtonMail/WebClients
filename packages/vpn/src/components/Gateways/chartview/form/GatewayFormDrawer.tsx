@@ -3,11 +3,11 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { SideDrawer } from '@proton/components/components/sideDrawer/SideDrawer';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 import type { Gateway, GatewayDto } from '../../../../types/Gateway';
 import { GatewayCountrySelection } from '../../GatewayCountrySelection';
@@ -122,7 +122,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
                     <div className="flex flex-column flex-nowrap gap-4">
                         <div className="flex flex-column flex-nowrap gap-2">
                             <InputFieldStacked classname="bg-norm">
-                                <InputFieldTwo
+                                <InputField
                                     ref={nameInputRef}
                                     unstyled
                                     data-focus-trap-fallback={isEditing ? undefined : true}

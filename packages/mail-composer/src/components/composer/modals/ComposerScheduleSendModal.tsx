@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getMinScheduleTime } from '@proton/mail-message/helpers/schedule';
 import useFutureTimeDate from '@proton/mail-message/hooks/message/useFutureTimeDate';
@@ -91,7 +91,7 @@ const ComposerScheduleSendModal = ({ message, onClose, onSubmit }: Props) => {
                     .t`Learn more`}</Href>
             </div>
             <div className="flex gap-2 flex-row flex-nowrap">
-                <InputFieldTwo
+                <InputField
                     as={DateInputTwo}
                     id={`composer-schedule-date-${uid}`}
                     label={c('Label').t`Date`}
@@ -105,7 +105,7 @@ const ComposerScheduleSendModal = ({ message, onClose, onSubmit }: Props) => {
                     error={errorDate}
                     data-testid="composer:schedule-date-input"
                 />
-                <InputFieldTwo
+                <InputField
                     as={TimeInput}
                     id={`composer-schedule-time-${uid}`}
                     label={c('Label').t`Time`}

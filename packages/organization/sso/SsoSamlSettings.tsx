@@ -2,13 +2,13 @@ import { c } from 'ttag';
 
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Info from '@proton/components/components/link/Info';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
@@ -109,7 +109,7 @@ const ConfigureSamlContent = ({
                     {(() => {
                         if (domains.length === 1 && !onAddDomain) {
                             return (
-                                <InputFieldTwo
+                                <InputField
                                     id="domainName"
                                     value={domain.DomainName}
                                     readOnly
@@ -157,7 +157,7 @@ const ConfigureSamlContent = ({
                         ];
 
                         return (
-                            <InputFieldTwo
+                            <InputField
                                 as={SelectTwo<Domain | typeof addDomainKey>}
                                 id="domainName"
                                 // The label sits outside the field, so pass it explicitly: the select is then named
@@ -186,7 +186,7 @@ const ConfigureSamlContent = ({
                                 }}
                             >
                                 {children}
-                            </InputFieldTwo>
+                            </InputField>
                         );
                     })()}
                     {!ssoConfigForDomain && (

@@ -2,10 +2,10 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
@@ -167,7 +167,7 @@ export const PassPermissionsPolicies: FC<Props> = ({
                     </label>
                 </SettingsLayoutLeft>
                 <SettingsLayoutRight>
-                    <InputFieldTwo
+                    <InputField
                         as={SelectTwo<number>}
                         id="pass-vault-creation"
                         placeholder={c('Label').t`Yes`}
@@ -178,7 +178,7 @@ export const PassPermissionsPolicies: FC<Props> = ({
                         {getVaultCreateOptions().map(({ title, value }) => (
                             <Option key={value} title={title} value={value} />
                         ))}
-                    </InputFieldTwo>
+                    </InputField>
                 </SettingsLayoutRight>
             </SettingsLayout>
             <SettingsLayout className="pb-4">

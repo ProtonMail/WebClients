@@ -4,11 +4,11 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 import Option from '@proton/components/components/option/Option';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { isValidHttpUrl } from '@proton/shared/lib/helpers/url';
 import type { EduGainOrganization } from '@proton/shared/lib/interfaces/SSO';
@@ -72,7 +72,7 @@ const EduGainAutocomplete = ({ organizationData, organizationValue, setOrganizat
 
     return (
         <>
-            <InputFieldTwo
+            <InputField
                 {...inputProps}
                 autoFocus
                 placeholder="https://"

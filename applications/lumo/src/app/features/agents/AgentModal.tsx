@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -124,7 +124,7 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
                     <div className="flex flex-column gap-4">
                         <div className="flex flex-nowrap items-center p-1 border radius-12">
                             <IconPicker selectedIcon={selectedIcon} onSelectIcon={handleIconSelect} />
-                            <InputFieldTwo
+                            <InputField
                                 dir="auto"
                                 id="agent-name"
                                 placeholder={c('collider_2025:Placeholder').t`Fluffy McFluff Face`}
@@ -141,7 +141,7 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
                             <label htmlFor="agent-description" className="block mb-2 lumo-label-small lumo-color-glyph">
                                 {c('collider_2025:Label').t`Description (optional)`}
                             </label>
-                            <InputFieldTwo
+                            <InputField
                                 dir="auto"
                                 id="agent-description"
                                 placeholder={c('collider_2025:Placeholder')
@@ -186,7 +186,7 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
                                     const isFilled = index < conversationStarters.length;
                                     return (
                                         <div key={index} className="flex flex-nowrap items-center gap-2">
-                                            <InputFieldTwo
+                                            <InputField
                                                 dir="auto"
                                                 placeholder={c('collider_2025:Placeholder')
                                                     .t`Add a conversation starter`}

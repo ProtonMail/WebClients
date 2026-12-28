@@ -2,11 +2,11 @@ import { useMemo, useRef, useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import Option from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcBrandChrome } from '@proton/icons/icons/IcBrandChrome';
@@ -19,7 +19,7 @@ const meta: Meta<typeof SelectTwo> = {
         docs: {
             description: {
                 component:
-                    'A custom select dropdown component. Supports single and multiple selection, searchable options, rich option content, controlled open state, and integration with InputFieldTwo.',
+                    'A custom select dropdown component. Supports single and multiple selection, searchable options, rich option content, controlled open state, and integration with InputField.',
             },
         },
     },
@@ -211,10 +211,10 @@ export const WithComplexValues: Story = {
 
 export const AsInputField: Story = {
     render: () => (
-        <InputFieldTwo as={SelectTwo} label="Select" placeholder="Placeholder">
+        <InputField as={SelectTwo} label="Select" placeholder="Placeholder">
             <Option title="one" value="one" />
             <Option title="two" value="two" />
             <Option title="three" value="three" />
-        </InputFieldTwo>
+        </InputField>
     ),
 };

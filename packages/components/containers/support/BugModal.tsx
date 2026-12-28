@@ -12,6 +12,7 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { reportBug } from '@proton/shared/lib/api/reports';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -32,7 +33,6 @@ import ModalFooter from '../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../components/modalTwo/ModalHeader';
 import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import TextAreaTwo from '../../components/v2/input/TextArea';
 import useFormErrors from '../../components/v2/useFormErrors';
 import { getCharacterCountText } from '../../helpers/getCharacterCountText';
@@ -216,14 +216,14 @@ const BugModal = ({
 
     const OSAndOSVersionFields = (
         <>
-            <InputFieldTwo
+            <InputField
                 id="OS"
                 label={c('Label').t`Operating system`}
                 value={model.OS}
                 onValue={handleChange('OS')}
                 disabled={loading}
             />
-            <InputFieldTwo
+            <InputField
                 id="OSVersion"
                 label={c('Label').t`Operating system version`}
                 value={model.OSVersion}
@@ -267,7 +267,7 @@ const BugModal = ({
             <ModalContent>
                 {modeAlert}
                 {Username ? null : (
-                    <InputFieldTwo
+                    <InputField
                         autoFocus
                         id="Username"
                         label={c('Label').t`${BRAND_NAME} username`}
@@ -276,7 +276,7 @@ const BugModal = ({
                         disabled={loading}
                     />
                 )}
-                <InputFieldTwo
+                <InputField
                     id="Email"
                     label={c('Label').t`Email address`}
                     placeholder={c('Placeholder').t`A way to contact you`}
@@ -286,7 +286,7 @@ const BugModal = ({
                     disabled={loading}
                 />
                 {showCategory && (
-                    <InputFieldTwo
+                    <InputField
                         as={SelectTwo<OptionItem>}
                         label={c('Label').t`Category`}
                         placeholder={c('Placeholder').t`Select`}
@@ -306,9 +306,9 @@ const BugModal = ({
                         }}
                     >
                         {categoryOptions}
-                    </InputFieldTwo>
+                    </InputField>
                 )}
-                <InputFieldTwo
+                <InputField
                     as={TextAreaTwo}
                     id="Description"
                     label={c('Label').t`What happened?`}
@@ -364,14 +364,14 @@ const BugModal = ({
                     <CollapsibleContent className="mt-4">
                         {!model.OSArtificial && OSAndOSVersionFields}
 
-                        <InputFieldTwo
+                        <InputField
                             id="Browser"
                             label={isElectronApp ? c('Label').t`Client` : c('Label').t`Browser`}
                             value={model.Browser}
                             onValue={handleChange('Browser')}
                             disabled={loading}
                         />
-                        <InputFieldTwo
+                        <InputField
                             id="BrowserVersion"
                             label={isElectronApp ? c('Label').t`Client version` : c('Label').t`Browser version`}
                             value={model.BrowserVersion}

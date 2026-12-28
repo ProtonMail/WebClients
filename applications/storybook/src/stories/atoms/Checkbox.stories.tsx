@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
@@ -109,6 +109,6 @@ export const AsInputField: Story = {
     render: () => {
         const [checked, setChecked] = useState(false);
 
-        return <InputFieldTwo as={Checkbox} label="Checkbox" checked={checked} onChange={() => setChecked(!checked)} />;
+        return <InputField as={Checkbox} label="Checkbox" checked={checked} onChange={() => setChecked(!checked)} />;
     },
 };

@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { PLAN_NAMES } from '@proton/payments/core/constants';
@@ -53,7 +53,7 @@ export const SetupOrganizationNameModal = ({ onClose, onSubmit, organization, ..
             />
 
             <ModalContent className="px-4">
-                <InputFieldTwo
+                <InputField
                     id="organization-name"
                     label={c('Input title').t`What is your organization's name?`}
                     placeholder={c('Placeholder').t`Enter name`}

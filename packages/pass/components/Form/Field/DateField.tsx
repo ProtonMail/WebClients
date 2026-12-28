@@ -5,8 +5,8 @@ import { type Locale, parse } from 'date-fns';
 import type { FieldProps } from 'formik';
 
 import type { Input } from '@proton/atoms/Input/Input';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import clsx from '@proton/utils/clsx';
 
@@ -48,7 +48,7 @@ const DateFieldRender: ForwardRefRenderFunction<HTMLInputElement, Props> = (
     };
 
     return (
-        <InputFieldTwo
+        <InputField
             as={DateInputTwo}
             unstyled
             placeholder={placeholder ?? formattedPlaceholder}

@@ -3,8 +3,8 @@ import { c } from 'ttag';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { CountriesWithCustomVatName } from '@proton/payments/core/billing-address/vat-helpers';
 import { getVatNumberName } from '@proton/payments/core/billing-address/vat-helpers';
 import { type BillingAddressFieldStatus, backendBillingAddressFieldError } from '@proton/payments/core/errors';
@@ -157,7 +157,7 @@ export const VatNumberInput = ({
 
     const inputs = (
         <>
-            <InputFieldTwo
+            <InputField
                 label={getVatNumberName(taxCountry.selectedCountryCode)}
                 hint={optionalHint}
                 onValue={setVatNumber}
@@ -169,7 +169,7 @@ export const VatNumberInput = ({
                     getVatIdBackendError(billingAddressValidationResult?.VatId, taxCountry.selectedCountryCode)
                 }
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Company`}
                 hint={vatNumber ? undefined : optionalHint}
                 onValue={setCompany}
@@ -180,7 +180,7 @@ export const VatNumberInput = ({
                     errorMessages.Company || backendBillingAddressFieldError(billingAddressValidationResult?.Company)
                 }
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`City`}
                 hint={vatNumber ? undefined : optionalHint}
                 onValue={setCity}
@@ -189,7 +189,7 @@ export const VatNumberInput = ({
                 data-testid="city-input"
                 error={errorMessages.City || backendBillingAddressFieldError(billingAddressValidationResult?.City)}
             />
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Street address`}
                 hint={vatNumber ? undefined : optionalHint}
                 onValue={setAddress}
@@ -201,7 +201,7 @@ export const VatNumberInput = ({
                 }
             />
             <div className="flex gap-4">
-                <InputFieldTwo
+                <InputField
                     label={c('Label').t`First name`}
                     hint={vatNumber ? undefined : optionalHint}
                     onValue={setFirstName}
@@ -214,7 +214,7 @@ export const VatNumberInput = ({
                     }
                     rootClassName="flex-1"
                 />
-                <InputFieldTwo
+                <InputField
                     label={c('Label').t`Last name`}
                     hint={vatNumber ? undefined : optionalHint}
                     onValue={setLastName}

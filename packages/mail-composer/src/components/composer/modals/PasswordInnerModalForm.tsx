@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Copy from '@proton/components/components/button/Copy';
 import Info from '@proton/components/components/link/Info';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import { minLengthValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import generateUID from '@proton/utils/generateUID';
@@ -39,7 +39,7 @@ const PasswordInnerModalForm = ({ password, setPassword, passwordHint, setPasswo
     );
 
     const passwordInput = (
-        <InputFieldTwo
+        <InputField
             id={`composer-password-${uid}`}
             label={passwordLabel}
             data-testid="encryption-modal:password-input"
@@ -69,7 +69,7 @@ const PasswordInnerModalForm = ({ password, setPassword, passwordHint, setPasswo
                 </span>
             </div>
 
-            <InputFieldTwo
+            <InputField
                 id={`composer-password-hint-${uid}`}
                 label={c('Label').t`Password hint`}
                 hint={c('info').t`Optional`}

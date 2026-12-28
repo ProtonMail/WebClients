@@ -9,7 +9,7 @@
 	// *computed value*, resolved once where it's declared — body's own `color: var(--text-norm)`
 	// resolved using the light-theme value before this scope existed, so without redeclaring it
 	// here, anything that doesn't set its own color (e.g. a shared component's label, like
-	// InputFieldTwo's `.field-two-label`) still inherits that stale light value.
+	// InputField's `.field-two-label`) still inherits that stale light value.
 	// Matches single-signup-v2's dark text palette (Storefront theme's .ui-prominent values)
 	// exactly, so text looks the same whether or not a given subtree also has .ui-prominent
 	// applied locally (e.g. for field backgrounds — see CheckoutForm.tsx).

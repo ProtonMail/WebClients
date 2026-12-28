@@ -12,7 +12,7 @@ Render `Challenge` anywhere and point `observeRef` at the input to watch:
 const usernameRef = useRef<HTMLInputElement>(null);
 const challengeRef = useRef<ChallengeRef>();
 
-<InputFieldTwo ref={usernameRef} id="username" value={username} onValue={setUsername} />
+<InputField ref={usernameRef} id="username" value={username} onValue={setUsername} />
 <Challenge challengeRef={challengeRef} observeRef={usernameRef} getSrc={getSrc} onError={onError} />
 
 // On submit:

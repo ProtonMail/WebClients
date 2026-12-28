@@ -9,6 +9,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { lockSensitiveSettings, unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -35,7 +36,6 @@ import { usePasswordPolicyValidation } from '../../components/passwordPolicy/use
 import PasswordStrengthIndicator, {
     useLoadPasswordStrengthIndicatorWasm,
 } from '../../components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import PasswordInputTwo from '../../components/v2/input/PasswordInput';
 import useFormErrors from '../../components/v2/useFormErrors';
 import useBeforeUnload from '../../hooks/useBeforeUnload';
@@ -417,7 +417,7 @@ const ChangePasswordModal = ({
                             <div className="mb-4">{c('Info').t`This will remove any enabled 2FA methods.`}</div>
                         ) : null}
 
-                        <InputFieldTwo
+                        <InputField
                             id="password"
                             label={labels.newPassword}
                             placeholder={c('Placeholder').t`Password`}
@@ -451,7 +451,7 @@ const ChangePasswordModal = ({
                             </div>
                         )}
 
-                        <InputFieldTwo
+                        <InputField
                             key={`${isSecondPhase}${labels.confirmPassword}`}
                             id="password-repeat"
                             label={labels.confirmPassword}

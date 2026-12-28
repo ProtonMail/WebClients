@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import {
@@ -13,7 +14,6 @@ import {
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { isNumber } from '@proton/shared/lib/helpers/validators';
 
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import AmountButton from './AmountButton';
 import CurrencySelector from './CurrencySelector';
 import { getAmountButtonProps } from './getAmountButtonProps';
@@ -89,7 +89,7 @@ const PaymentSelector = ({
             <div className="flex gap-4 justify-space-between flex-column md:flex-row">
                 <div className="md:flex-1 mb-2 md:mb-0">
                     <Label htmlFor="otherAmount" className="sr-only">{c('Label').t`Other amount`}</Label>
-                    <InputFieldTwo
+                    <InputField
                         className="w-full"
                         onChange={({ target }) => {
                             setInputValue(target.value);

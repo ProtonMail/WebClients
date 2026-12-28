@@ -3,8 +3,8 @@ import type { SetStateAction } from 'react';
 import type { FormikErrors } from 'formik';
 import { c, msgid } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { RetentionRuleAction, RetentionRuleProduct } from '@proton/shared/lib/interfaces/RetentionRule';
 
 import type { RetentionRuleFormData } from './types';
@@ -97,7 +97,7 @@ const RetentionDurationSetting = ({ values, setValues }: Props) => {
             {lifetime !== null && (
                 <div className="pl-8">
                     <div style={{ width: '128px' }}>
-                        <InputFieldTwo
+                        <InputField
                             id="policy-duration"
                             type="number"
                             min={30}

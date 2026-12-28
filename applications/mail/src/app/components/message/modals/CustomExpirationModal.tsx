@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import DateInput from '@proton/components/components/input/DateInput';
 import TimeInput from '@proton/components/components/input/TimeInput';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -12,7 +13,6 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { getChooseDateText } from '@proton/mail-composer/components/composer/modals/helper';
 import { getMinExpirationTime } from '@proton/mail-message/helpers/expiration';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
@@ -100,7 +100,7 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
             <ModalTwoContent>
                 <div className="mb-4">{c('Info').t`When do you want your message to self-destruct?`}</div>
                 <div className="flex gap-2 flex-row flex-nowrap">
-                    <InputFieldTwo
+                    <InputField
                         as={DateInput}
                         id="expiration-date"
                         label={c('Label attach to date input to select a date').t`Date`}
@@ -114,7 +114,7 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
                         data-testid="message:expiration-date-input"
                         required
                     />
-                    <InputFieldTwo
+                    <InputField
                         as={TimeInput}
                         id="expiration-time"
                         label={c('Label attach to time input to select hours').t`Time`}

@@ -3,8 +3,8 @@ import { Children, type FC, type ReactElement, type ReactNode, cloneElement } fr
 import type { FieldProps } from 'formik';
 
 import { InputButton } from '@proton/atoms/InputButton/InputButton';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { IconComponent } from '@proton/icons/component';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import clsx from '@proton/utils/clsx';
@@ -111,7 +111,7 @@ export const RadioButtonGroupField: FC<RadioButtonGroupFieldProps> = ({ field, f
     const { error } = useFieldControl({ field, form, meta });
 
     return (
-        <InputFieldTwo<typeof RadioButtonGroup>
+        <InputField<typeof RadioButtonGroup>
             as={RadioButtonGroup}
             assistContainerClassName="empty:hidden"
             error={error}

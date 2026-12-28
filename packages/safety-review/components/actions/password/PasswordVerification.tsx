@@ -11,6 +11,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import Modal, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -18,7 +19,6 @@ import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { TwoFactorAuth } from '@proton/components/containers/password/TwoFactorAuth';
 import { getReAuthTwoFactorTypes } from '@proton/components/containers/password/getReAuthTwoFactorTypes';
@@ -163,7 +163,7 @@ export const PasswordVerification = (props: Props) => {
                     void withSubmitting(handleSubmit().catch(handleError));
                 }}
             >
-                <InputFieldTwo
+                <InputField
                     autoFocus
                     id="password-reminder"
                     as={PasswordReminderInput}

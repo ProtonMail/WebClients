@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 
 export const PasswordField = ({
@@ -20,7 +20,7 @@ export const PasswordField = ({
     autoFocus?: boolean;
     onChange: () => void;
 }) => (
-    <InputFieldTwo
+    <InputField
         id="password"
         bigger
         label={label}

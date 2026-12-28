@@ -5,13 +5,13 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 import { useRequest } from '../../../hooks/useRequest';
 import type { PatUiGrantRole, PatVaultGrant } from '../../../lib/access-token/access-token.grants';
@@ -144,7 +144,7 @@ export const CreateTokenModal: FC<Props> = ({ onClose, onCreated }) => {
         <PassModal open onClose={onClose} onReset={onClose} size="large">
             <ModalTwoHeader title={c('Title').t`Create new access token`} />
             <ModalTwoContent className="pt-2">
-                <InputFieldTwo
+                <InputField
                     id="pat-name"
                     label={c('Label').t`Token name`}
                     placeholder={c('Placeholder').t`e.g. My automation script`}
@@ -160,7 +160,7 @@ export const CreateTokenModal: FC<Props> = ({ onClose, onCreated }) => {
                     autoFocus
                 />
 
-                <InputFieldTwo
+                <InputField
                     as={SelectTwo<ExpirationPreset>}
                     id="pat-expiry-preset"
                     label={c('Label').t`Expires in`}
@@ -174,10 +174,10 @@ export const CreateTokenModal: FC<Props> = ({ onClose, onCreated }) => {
                     {EXPIRATION_PRESET_OPTIONS.map((preset) => (
                         <Option key={preset} title={EXPIRATION_PRESETS[preset].label()} value={preset} />
                     ))}
-                </InputFieldTwo>
+                </InputField>
 
                 {expirationPreset === 'custom' && (
-                    <InputFieldTwo
+                    <InputField
                         id="pat-expiry-minutes"
                         type="number"
                         min={MIN_EXPIRATION_MINUTES}

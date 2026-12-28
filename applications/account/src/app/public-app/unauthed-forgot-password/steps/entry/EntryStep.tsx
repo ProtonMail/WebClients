@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -60,7 +60,7 @@ export const EntryStep = ({ onBack }: ForgotPasswordStepProps) => {
                         send({ type: 'username.submitted', payload: { username } });
                     }}
                 >
-                    <InputFieldTwo
+                    <InputField
                         id="username"
                         bigger
                         label={c('Label').t`Email or username`}

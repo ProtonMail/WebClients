@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import Option from '@proton/components/components/option/Option';
 import type { OptionProps } from '@proton/components/components/select/Select';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { useFolders } from '@proton/mail/store/labels/hooks';
 import { ROOT_FOLDER } from '@proton/shared/lib/constants';
 import { buildTreeview, formatFolderName } from '@proton/shared/lib/helpers/folder';
@@ -78,7 +78,7 @@ const ParentFolderSelector = ({ id, value, label, onChange, className, disableOp
     }
 
     return (
-        <InputFieldTwo
+        <InputField
             as={SearchableSelect<string | number>}
             className={className}
             data-testid="parent-folder-select"
@@ -96,7 +96,7 @@ const ParentFolderSelector = ({ id, value, label, onChange, className, disableOp
                     disabled={option.disabled}
                 />
             ))}
-        </InputFieldTwo>
+        </InputField>
     );
 };
 

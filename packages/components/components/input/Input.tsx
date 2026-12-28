@@ -26,7 +26,7 @@ export interface Props extends DetailedHTMLProps<InputHTMLAttributes<HTMLInputEl
 }
 
 /**
- * @deprecated please use Input from @proton/atoms or InputFieldTwo instead
+ * @deprecated Use Input from @proton/atoms/Input/Input or InputField from @proton/atoms/InputField/InputField instead.
  */
 const Input = forwardRef<HTMLInputElement, Props>(
     (

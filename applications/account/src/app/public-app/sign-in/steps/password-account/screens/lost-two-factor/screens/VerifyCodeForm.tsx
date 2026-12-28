@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TotpInput from '@proton/components/components/v2/input/TotpInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { numberValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -69,7 +69,7 @@ export const VerifyCodeForm = ({ method }: { method: VerificationMethod }) => {
                     ? getEmailVerificationCodeText(destinationElement)
                     : getSMSVerificationCodeText(destinationElement)}
             </div>
-            <InputFieldTwo
+            <InputField
                 label={
                     method === 'email'
                         ? // translator: 'code' here refers to a 6 digit code sent to the users recovery email inbox

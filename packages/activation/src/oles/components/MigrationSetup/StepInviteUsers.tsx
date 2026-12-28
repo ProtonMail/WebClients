@@ -7,9 +7,9 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Copy from '@proton/components/components/button/Copy';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 import { IcArrowsToCenter } from '@proton/icons/icons/IcArrowsToCenter';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -95,7 +95,7 @@ Then, when everyone has made the move, we will retire ${mailAppName}. We'll remi
                 <label htmlFor="invitation-link" className="block text-semibold mb-2">{c('Label')
                     .t`Invitation link`}</label>
                 <div className="relative">
-                    <InputFieldTwo
+                    <InputField
                         id="invitation-link"
                         value={activationLink}
                         className="bg-weak flex-1 border-weak color-weak"

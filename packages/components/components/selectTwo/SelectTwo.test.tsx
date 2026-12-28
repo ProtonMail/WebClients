@@ -1,8 +1,9 @@
 import type { RenderResult } from '@testing-library/react';
 import { fireEvent, render, within } from '@testing-library/react';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
+
 import Option from '../option/Option';
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 import SelectTwo from './SelectTwo';
 
 function renderBasicSelect() {
@@ -347,9 +348,9 @@ describe('SelectTwo component', () => {
 
         it('is named by its field label followed by its selected value', () => {
             const output = render(
-                <InputFieldTwo as={SelectTwo} label="Language" value="two" assistiveText="Pick one">
+                <InputField as={SelectTwo} label="Language" value="two" assistiveText="Pick one">
                     {options}
-                </InputFieldTwo>
+                </InputField>
             );
 
             const button = output.getByRole('button', { name: 'Language two' });
@@ -358,9 +359,9 @@ describe('SelectTwo component', () => {
 
         it('uses the selected value as the name in a field without a label', () => {
             const output = render(
-                <InputFieldTwo as={SelectTwo} value="two" data-testid="dropdown-button">
+                <InputField as={SelectTwo} value="two" data-testid="dropdown-button">
                     {options}
-                </InputFieldTwo>
+                </InputField>
             );
 
             expect(output.getByTestId('dropdown-button')).toHaveAccessibleName('two');
@@ -393,9 +394,9 @@ describe('SelectTwo component', () => {
 
         it('names it by its label and placeholder when nothing is selected', () => {
             const output = render(
-                <InputFieldTwo as={SelectTwo} label="Language" placeholder="Choose a language" assistiveText="Pick one">
+                <InputField as={SelectTwo} label="Language" placeholder="Choose a language" assistiveText="Pick one">
                     {options}
-                </InputFieldTwo>
+                </InputField>
             );
 
             const button = output.getByRole('button', { name: 'Language Choose a language' });

@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 
 interface Props {
@@ -22,7 +22,7 @@ const SearchField = (
     ref: React.Ref<HTMLInputElement>
 ) => (
     <div className="relative flex-1">
-        <InputFieldTwo
+        <InputField
             id="search-keyword"
             unstyled={unstyled}
             title={c('Label').t`Keyword`}

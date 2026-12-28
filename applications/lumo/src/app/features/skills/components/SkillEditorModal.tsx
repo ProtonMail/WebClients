@@ -6,13 +6,13 @@ import { c, msgid } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
@@ -617,7 +617,7 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
     const editStep = (
         <>
             <ModalTwoContent className="flex flex-column flex-nowrap gap-3">
-                <InputFieldTwo
+                <InputField
                     dir="auto"
                     label={
                         isSkillSet ? c('collider_2025:Label').t`Skill set name` : c('collider_2025:Label').t`Skill name`
@@ -644,7 +644,7 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
                     maxLength={SKILL_NAME_MAX_LENGTH}
                     dense
                 />
-                <InputFieldTwo
+                <InputField
                     dir="auto"
                     as={TextAreaTwo}
                     rows={2}

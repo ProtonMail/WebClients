@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { reactivateKeysByPasswordThunk } from '@proton/account/addressKeys/reactivateKeysActions';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -53,7 +53,7 @@ export const PasswordForm = ({ keyReactivationStates, loading, onLoading, onClos
             }}
         >
             <div className="mb-4">{c('Info').t`This is the password you used before the password reset.`}</div>
-            <InputFieldTwo
+            <InputField
                 id="password"
                 label={c('Label').t`Previous password`}
                 as={PasswordInputTwo}

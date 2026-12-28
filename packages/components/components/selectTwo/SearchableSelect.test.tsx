@@ -1,7 +1,8 @@
 import { render } from '@testing-library/react';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
+
 import Option from '../option/Option';
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 import SearchableSelect from './SearchableSelect';
 
 describe('SearchableSelect accessible name', () => {
@@ -19,9 +20,9 @@ describe('SearchableSelect accessible name', () => {
 
     it('is named by its field label followed by its selected value', () => {
         const { getByRole } = render(
-            <InputFieldTwo as={SearchableSelect} label="Country" value="two" assistiveText="Pick one">
+            <InputField as={SearchableSelect} label="Country" value="two" assistiveText="Pick one">
                 {options}
-            </InputFieldTwo>
+            </InputField>
         );
 
         expect(getByRole('button', { name: 'Country two' })).toHaveAccessibleDescription('Pick one');

@@ -3,10 +3,10 @@ import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';
 import { IcCheckmarkCircle } from '@proton/icons/icons/IcCheckmarkCircle';
 import { useTheme } from '@proton/theme/ThemeProvider';
@@ -109,7 +109,7 @@ const useEmailInput = ({
                         )}
                     >
                         {state.signupType === SignupType.External && (
-                            <InputFieldTwo
+                            <InputField
                                 bigger={bigger}
                                 ref={refs.email}
                                 id="email"
@@ -172,7 +172,7 @@ const useEmailInput = ({
                         )}
 
                         {state.signupType === SignupType.Proton && (
-                            <InputFieldTwo
+                            <InputField
                                 bigger={bigger}
                                 ref={refs.username}
                                 id="username"

@@ -1,8 +1,7 @@
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
-
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 
 interface Props {
     /** Unique per entry point, because both shells can be mounted in the same document. */
@@ -33,7 +32,7 @@ const ProtonSubdomainCreateContent = ({ id, apex, name, onName, nameError, locke
                         .t`Your email addresses will end in @yoursubdomain.${apex}. Enter a unique name for your organization below.`
                 }
             </p>
-            <InputFieldTwo
+            <InputField
                 id={id}
                 label={c('Label').t`Subdomain name`}
                 placeholder={c('Placeholder').t`your-organization`}

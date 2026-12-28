@@ -4,7 +4,7 @@ import { useHistory } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 
 import { ScheduleBreadcrumbs } from '../../../features/schedules/components/ScheduleBreadcrumbs';
 import { useConversationStar } from '../../../hooks/useConversationStar';
@@ -262,7 +262,7 @@ const ConversationHeaderComponent = ({ conversation, messageChain }: Props) => {
     const RenderTitle = ({ isEditing }: { isEditing: boolean }) => {
         if (isEditing) {
             return (
-                <InputFieldTwo
+                <InputField
                     dir="auto"
                     key={`title-edit-${id}`}
                     type="text"

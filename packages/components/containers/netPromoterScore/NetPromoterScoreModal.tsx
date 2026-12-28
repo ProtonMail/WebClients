@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { dismissNps, submitNps } from '@proton/shared/lib/api/netPromoterScore';
 
@@ -11,7 +12,6 @@ import Modal from '../../components/modalTwo/Modal';
 import ModalContent from '../../components/modalTwo/ModalContent';
 import ModalFooter from '../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import TextAreaTwo from '../../components/v2/input/TextArea';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import { ScaleLadder } from './ScaleLadder';
@@ -65,7 +65,7 @@ const NetPromoterScoreModal = ({ open, onClose, config, updateFeatureValue }: Ne
                     className="mb-8"
                 />
 
-                <InputFieldTwo
+                <InputField
                     as={TextAreaTwo}
                     id="feedback-input"
                     maxLength={250}

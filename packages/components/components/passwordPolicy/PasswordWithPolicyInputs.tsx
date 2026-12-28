@@ -1,12 +1,12 @@
 import { type ComponentProps, useRef } from 'react';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import {
     confirmPasswordValidator,
     passwordLengthValidator,
     requiredValidator,
 } from '@proton/shared/lib/helpers/formValidators';
 
-import { InputField as InputFieldTwo } from '../v2/field/InputField';
 import PasswordInputTwo from '../v2/input/PasswordInput';
 import type { FormErrorsHook } from '../v2/useFormErrors';
 import { PasswordPolicySpotlight } from './PasswordPolicy';
@@ -19,7 +19,7 @@ interface Props {
     formErrors: FormErrorsHook;
     formLabels: { password: string; confirmPassword: string };
     passwordPolicyValidation: PasswordPolicyValidationHookResult;
-    bigger?: ComponentProps<typeof InputFieldTwo>['bigger'];
+    bigger?: ComponentProps<typeof InputField>['bigger'];
     confirmRootClassName?: string;
     isAboveModal?: ComponentProps<typeof PasswordPolicySpotlight>['isAboveModal'];
     autoFocus?: boolean;
@@ -49,7 +49,7 @@ const PasswordWithPolicyInputs = ({
                 password={newPassword}
                 isAboveModal={isAboveModal}
             >
-                <InputFieldTwo
+                <InputField
                     containerRef={passwordContainerRef}
                     as={PasswordInputTwo}
                     id="password"
@@ -69,7 +69,7 @@ const PasswordWithPolicyInputs = ({
                     onBlur={passwordPolicyValidation.handlers.onInputBlur}
                 />
             </PasswordPolicySpotlight>
-            <InputFieldTwo
+            <InputField
                 as={PasswordInputTwo}
                 id="password-repeat"
                 bigger={bigger}

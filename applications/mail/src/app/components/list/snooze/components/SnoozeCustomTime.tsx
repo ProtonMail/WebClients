@@ -6,8 +6,8 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getMinScheduleTime } from '@proton/mail-message/helpers/schedule';
 import useFutureTimeDate from '@proton/mail-message/hooks/message/useFutureTimeDate';
@@ -66,7 +66,7 @@ const SnoozeCustomTime = ({ onClose, onLock, handleSnooze, element }: Props) => 
         <div className="p-6" data-testid="snooze-custom-duration-form">
             <SnoozeHeader headerClasses="mb-4" />
             <div className="flex gap-2 flex-row flex-nowrap mb-6">
-                <InputFieldTwo
+                <InputField
                     as={DateInputTwo}
                     id={`snooze-message-${uid}`}
                     label={c('Label').t`Date`}
@@ -79,7 +79,7 @@ const SnoozeCustomTime = ({ onClose, onLock, handleSnooze, element }: Props) => 
                     error={errorDate}
                     data-testid="snooze-date-input"
                 />
-                <InputFieldTwo
+                <InputField
                     as={TimeInput}
                     id={`snooze-message-${uid}`}
                     label={c('Label').t`Time`}

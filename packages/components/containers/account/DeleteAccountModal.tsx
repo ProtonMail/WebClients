@@ -11,6 +11,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import useLoading from '@proton/hooks/useLoading';
@@ -33,7 +34,6 @@ import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import useModalState from '../../components/modalTwo/useModalState';
 import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '../../components/v2/field/InputField';
 import TextAreaTwo from '../../components/v2/input/TextArea';
 import useFormErrors from '../../components/v2/useFormErrors';
 import useEventManager from '../../hooks/useEventManager';
@@ -166,7 +166,7 @@ const DeleteAccountModal = (props: Props) => {
                 },
                 content: (
                     <>
-                        <InputFieldTwo
+                        <InputField
                             as={SelectTwo}
                             label={c('Label').t`What is the main reason you are deleting your account?`}
                             placeholder={c('Placeholder').t`Select a reason`}
@@ -178,10 +178,10 @@ const DeleteAccountModal = (props: Props) => {
                             disabled={loading}
                         >
                             {reasons}
-                        </InputFieldTwo>
+                        </InputField>
 
                         {includeFeedback && (
-                            <InputFieldTwo
+                            <InputField
                                 id="feedback"
                                 as={TextAreaTwo}
                                 rows={3}
@@ -234,7 +234,7 @@ const DeleteAccountModal = (props: Props) => {
                                 .t`This will remove your access to all connected services and delete all of your data, including contacts, attachments, events, passwords, and files.`}
                         </div>
 
-                        <InputFieldTwo
+                        <InputField
                             className="mt-4"
                             id="check"
                             as={Checkbox}
@@ -246,10 +246,10 @@ const DeleteAccountModal = (props: Props) => {
                             disabled={loading}
                         >
                             {c('Label').t`Yes, I want to permanently delete this account and all its data.`}
-                        </InputFieldTwo>
+                        </InputField>
 
                         {model.reason === MERGE_ACCOUNT && (
-                            <InputFieldTwo
+                            <InputField
                                 id="check"
                                 as={Checkbox}
                                 error={validator([!model.mergeUnderstanding ? requiredValidator(undefined) : ''])}
@@ -261,7 +261,7 @@ const DeleteAccountModal = (props: Props) => {
                             >
                                 {c('Label')
                                     .t`I understand that I'll need to add this email address to the other account immediately, to avoid losing this address permanently.`}
-                            </InputFieldTwo>
+                            </InputField>
                         )}
                     </>
                 ),

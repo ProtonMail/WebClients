@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
-import { errorClassName } from '../v2/field/InputField';
+import { errorClassName } from '@proton/atoms/InputField/InputField';
 
 export type FormFieldValidator = (validations: string[]) => string;
 

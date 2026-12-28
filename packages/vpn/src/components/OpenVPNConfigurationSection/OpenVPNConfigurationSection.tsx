@@ -9,11 +9,11 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import Info from '@proton/components/components/link/Info';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import useSortedList from '@proton/components/hooks/useSortedList';
@@ -453,7 +453,7 @@ const OpenVPNConfigurationSection = ({
                             .t`Some servers may not appear in the list above. Search by server name (e.g., AT#62) to find them.`}
                     </p>
                     <div className="flex gap-2 items-end">
-                        <InputFieldTwo
+                        <InputField
                             id="server-lookup"
                             label={c('Label').t`Server name`}
                             placeholder={c('Placeholder').t`e.g., AT#62`}

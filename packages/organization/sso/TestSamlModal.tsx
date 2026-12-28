@@ -6,12 +6,12 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -270,7 +270,7 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                                         .t`Enter the email address of a user provided by your identity provider for **${domainName}**`
                                 )}
                             </div>
-                            <InputFieldTwo
+                            <InputField
                                 autoFocus
                                 id="username"
                                 label={c('saml: Label').t`Email`}

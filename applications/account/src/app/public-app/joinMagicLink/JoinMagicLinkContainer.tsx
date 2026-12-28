@@ -8,7 +8,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Href } from '@proton/atoms/Href/Href';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import GenericError, { GenericErrorDisplay } from '@proton/components/containers/error/GenericError';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -184,7 +184,7 @@ const JoinMagicLinkContainer = () => {
                     submitting={snapshot.matches({ joining: 'settingUp' })}
                     type="create"
                 >
-                    <InputFieldTwo
+                    <InputField
                         id="username"
                         bigger
                         label={c('Label').t`Username`}

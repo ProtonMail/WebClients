@@ -3,8 +3,8 @@ import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import type { InputFieldProps } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
@@ -98,7 +98,7 @@ const RecoveryPhone = ({
                 onVerify: () => onVerify(),
                 onRemove: () => onSubmit(''),
                 input: (
-                    <InputFieldTwo
+                    <InputField
                         as={PhoneInput}
                         id="phoneInput"
                         disableChange={loading}

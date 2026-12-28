@@ -8,6 +8,7 @@ import { userSettingsThunk } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -25,7 +26,6 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import useFormErrors from '../../../components/v2/useFormErrors';
 import useErrorHandler from '../../../hooks/useErrorHandler';
 import AuthModal from '../../password/AuthModal';
@@ -168,7 +168,7 @@ const AddSecurityKeyModal = ({ onClose, ...rest }: ModalProps) => {
                         awaitingTouch={awaitingTouch}
                         error={fidoError}
                         checkbox={
-                            <InputFieldTwo
+                            <InputField
                                 as={Checkbox}
                                 id="allow-platform-keys"
                                 checked={allowPlatformKeys}
@@ -177,13 +177,13 @@ const AddSecurityKeyModal = ({ onClose, ...rest }: ModalProps) => {
                                     .t`Use this device's fingerprint, face, PIN or screen lock`}
                             >
                                 {c('fido2: Info').t`Allow platform keys`}
-                            </InputFieldTwo>
+                            </InputField>
                         }
                     />
                 )}
                 {step === Steps.Name && (
                     <>
-                        <InputFieldTwo
+                        <InputField
                             autoFocus
                             maxLength={maxSecurityKeyNameLength}
                             label={c('fido2: Label').t`Key name`}

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 
 export interface IdealAccountHolderInputProps {
@@ -9,7 +9,7 @@ export interface IdealAccountHolderInputProps {
 
 export const IdealAccountHolderInput = ({ chargebeeIdeal }: IdealAccountHolderInputProps) => {
     return (
-        <InputFieldTwo
+        <InputField
             label={c('Label').t`Account holder name`}
             value={chargebeeIdeal.accountHolderName}
             onValue={chargebeeIdeal.setAccountHolderName}

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { MAX_CHARS_API } from '@proton/account/organization';
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { APPS } from '@proton/shared/lib/constants';
@@ -49,7 +49,7 @@ const OrgNameStep = ({ onSubmit }: { onSubmit: (orgName: string) => Promise<void
                                 autoComplete="off"
                                 noValidate
                             >
-                                <InputFieldTwo
+                                <InputField
                                     id="orgName"
                                     bigger
                                     label={c('Signup label').t`Organization name`}

@@ -1,6 +1,6 @@
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 import type { CardBodyProps } from '../types';
 
@@ -28,7 +28,7 @@ const PickerFieldBody = ({ params, onChange, field, label, options }: Props) => 
     }
 
     return (
-        <InputFieldTwo
+        <InputField
             dense
             as={SelectTwo<string>}
             label={label}
@@ -38,7 +38,7 @@ const PickerFieldBody = ({ params, onChange, field, label, options }: Props) => 
             {options.map((option) => (
                 <Option key={option.value} value={option.value} title={option.label} />
             ))}
-        </InputFieldTwo>
+        </InputField>
     );
 };
 

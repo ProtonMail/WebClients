@@ -6,7 +6,7 @@ import { updateRecoveryPhoneValue } from '@proton/account/recovery/accountRecove
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
@@ -65,7 +65,7 @@ export const SetRecoveryPhone = (props: Props) => {
                 </SafetyReviewCardHeader.Description>
             </SafetyReviewCardHeader>
 
-            <InputFieldTwo
+            <InputField
                 label={c('label').t`Set recovery phone number`}
                 disableChange={loading}
                 as={PhoneInput}

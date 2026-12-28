@@ -6,6 +6,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Copy from '@proton/components/components/button/Copy';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -15,7 +16,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { createToken } from '@proton/shared/lib/api/smtptokens';
@@ -94,7 +94,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                 <>
                     <p>{c('Info')
                         .t`Give the token a descriptive name, such as the service you plan to use it with, and select one of your active custom domain addresses. Only this address will be able to send emails with this token.`}</p>
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Token name`}
                         id="token-name"
                         autoFocus
@@ -106,7 +106,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                         disabled={loading}
                         required
                     />
-                    <InputFieldTwo
+                    <InputField
                         as={SelectTwo}
                         id="token-address"
                         label={c('Label').t`Email address`}
@@ -117,7 +117,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                         {customAddresses.map(({ ID, Email }) => (
                             <Option key={ID} value={ID} title={Email} />
                         ))}
-                    </InputFieldTwo>
+                    </InputField>
                 </>
             );
         }
@@ -130,7 +130,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                     <Href href={getKnowledgeBaseUrl('/smtp-submission')}>{c('Link').t`Learn more`}</Href>
                 </p>
                 <div className="flex items-center flex-nowrap mb-4">
-                    <InputFieldTwo
+                    <InputField
                         id="smtp-username"
                         label={c('Label').t`SMTP username`}
                         readOnly
@@ -147,7 +147,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                     />
                 </div>
                 <div className="flex items-center flex-nowrap mb-4">
-                    <InputFieldTwo
+                    <InputField
                         id="smtp-token"
                         label={c('Label').t`SMTP token`}
                         readOnly
@@ -166,7 +166,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                 <p className="color-danger">{c('Info')
                     .t`This token won’t be available after you close this window, and you should not share it with anyone.`}</p>
                 <div className="flex items-center flex-nowrap mb-4">
-                    <InputFieldTwo
+                    <InputField
                         id="server"
                         label={c('Label').t`SMTP server`}
                         readOnly
@@ -183,7 +183,7 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
                     />
                 </div>
                 <div className="flex items-center flex-nowrap mb-4">
-                    <InputFieldTwo
+                    <InputField
                         id="port"
                         label={c('Label').t`SMTP port`}
                         readOnly

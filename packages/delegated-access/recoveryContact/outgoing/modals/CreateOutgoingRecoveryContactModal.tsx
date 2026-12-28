@@ -8,11 +8,11 @@ import { addDelegatedAccessThunk } from '@proton/account/delegatedAccess/outgoin
 import { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outgoing/useAddContactInputs';
 import { useDispatch } from '@proton/account/store/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -119,7 +119,7 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
                         .t`Choose someone you trust to help you recover your data in case of password reset. Recovery contacts must already have a ${BRAND_NAME} Account.`}
                 </div>
                 <div>
-                    <InputFieldTwo
+                    <InputField
                         as={ContactEmailInput}
                         protonDomains={addContactInputs.createOutgoingDelegatedAccessData.domains}
                         addresses={addContactInputs.createOutgoingDelegatedAccessData.addresses}

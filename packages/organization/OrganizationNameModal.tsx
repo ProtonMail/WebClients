@@ -6,13 +6,13 @@ import { organizationThunk } from '@proton/account/organization';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -71,7 +71,7 @@ const OrganizationNameModal = ({ onClose, organization, ...rest }: Props) => {
         >
             <ModalHeader title={header} />
             <ModalContent>
-                <InputFieldTwo
+                <InputField
                     id="organization-name"
                     label={label}
                     placeholder={c('Placeholder').t`Choose a name`}

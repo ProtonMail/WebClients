@@ -6,13 +6,13 @@ import { setupExternalUserForProton } from '@proton/account/addresses/actions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -151,7 +151,7 @@ const BYOEClaimProtonAddressModal = ({
                 <p className="text-center color-weak">{description}</p>
 
                 <InputFieldStacked classname="mb-2 relative">
-                    <InputFieldTwo
+                    <InputField
                         type="text"
                         label={<span className="expand-click-area">{c('Label').t`Username`}</span>}
                         inputClassName="rounded-none"

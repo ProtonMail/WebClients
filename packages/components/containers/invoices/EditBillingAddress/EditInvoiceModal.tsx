@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { useVatPrefixSync } from '@proton/payments-hooks/ui/billing-address/hooks/useVatPrefixSync';
@@ -23,7 +24,6 @@ import ModalTwoContent from '../../../components/modalTwo/ModalContent';
 import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '../../../components/modalTwo/useModalTwo';
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import useFormErrors from '../../../components/v2/useFormErrors';
 
 export type EditInvoiceModalInputs = {
@@ -107,7 +107,7 @@ export const EditInvoiceModal = (props: Props) => {
                 </p>
                 <div>
                     {showPostalCode && (
-                        <InputFieldTwo
+                        <InputField
                             label={
                                 invoiceBillingAddress.BillingAddress.CountryCode === 'US'
                                     ? c('Label').t`ZIP code`
@@ -133,7 +133,7 @@ export const EditInvoiceModal = (props: Props) => {
                     {
                         // if user already has VAT number, then we don't let them edit it on the invoices
                         canEditVatNumber && (
-                            <InputFieldTwo
+                            <InputField
                                 label={getVatNumberName(invoiceBillingAddress.BillingAddress.CountryCode)}
                                 placeholder={c('Placeholder').t`VAT number`}
                                 name="vat"
@@ -153,7 +153,7 @@ export const EditInvoiceModal = (props: Props) => {
                             />
                         )
                     }
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Company`}
                         placeholder={c('Placeholder').t`Company name`}
                         name="company"
@@ -170,7 +170,7 @@ export const EditInvoiceModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.Company)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`City`}
                         placeholder={c('Placeholder').t`Anytown`}
                         name="city"
@@ -187,7 +187,7 @@ export const EditInvoiceModal = (props: Props) => {
                             backendBillingAddressFieldError(backendErrors?.City)
                         }
                     />
-                    <InputFieldTwo
+                    <InputField
                         label={c('Label').t`Street address`}
                         placeholder={c('Placeholder').t`Main street 12`}
                         name="address"
@@ -205,7 +205,7 @@ export const EditInvoiceModal = (props: Props) => {
                         }
                     />
                     <div className="flex gap-4">
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`First name`}
                             placeholder={c('Placeholder').t`Thomas`}
                             name="firstname"
@@ -223,7 +223,7 @@ export const EditInvoiceModal = (props: Props) => {
                             }
                             rootClassName="flex-1"
                         />
-                        <InputFieldTwo
+                        <InputField
                             label={c('Label').t`Last name`}
                             placeholder={c('Placeholder').t`Anderson`}
                             name="lastname"

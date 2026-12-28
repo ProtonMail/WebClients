@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { TruncatedText } from '@proton/atoms/TruncatedText/TruncatedText';
 import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
@@ -18,7 +19,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -182,7 +182,7 @@ export const PersonalCalendarModal = ({
     );
 
     const getFakeInputTwo = ({ content, label }: { content: React.ReactNode; label: string }) => {
-        // classes taken from InputFieldTwo
+        // classes taken from InputField
         return (
             <div className="field-two-container w-full">
                 {getFakeLabel(label)}
@@ -192,7 +192,7 @@ export const PersonalCalendarModal = ({
     };
 
     const calendarNameRow = (
-        <InputFieldTwo
+        <InputField
             id="calendar-name-input"
             label={c('Label').t`Name`}
             value={model.name}
@@ -206,7 +206,7 @@ export const PersonalCalendarModal = ({
     );
 
     const colorRow = (
-        <InputFieldTwo
+        <InputField
             as={ColorPicker}
             label={c('Label').t`Color`}
             id="calendar-color"
@@ -216,7 +216,7 @@ export const PersonalCalendarModal = ({
     );
 
     const descriptionRow = (
-        <InputFieldTwo
+        <InputField
             as={TextAreaTwo}
             label={c('Label').t`Description`}
             autoGrow
@@ -234,7 +234,7 @@ export const PersonalCalendarModal = ({
     const addressRow = model.calendarID ? (
         getFakeInputTwo({ content: addressText, label: c('Label').t`Email address` })
     ) : (
-        <InputFieldTwo
+        <InputField
             as={SelectTwo}
             id="calendar-address-select"
             value={model.addressID}
@@ -245,12 +245,12 @@ export const PersonalCalendarModal = ({
             {model.addressOptions.map(({ value, text }) => (
                 <Option key={value} value={value} title={text} />
             ))}
-        </InputFieldTwo>
+        </InputField>
     );
 
     const eventDuration = getCalendarEventDefaultDuration();
     const defaultEventDurationRow = showDuration ? (
-        <InputFieldTwo
+        <InputField
             as={SelectTwo}
             label={c('Label').t`Event duration`}
             id="duration-select"
@@ -262,12 +262,12 @@ export const PersonalCalendarModal = ({
             {eventDuration.map(({ value, text }) => (
                 <Option key={value} value={value} title={text} />
             ))}
-        </InputFieldTwo>
+        </InputField>
     ) : null;
 
     const defaultNotificationsRow = (
         <>
-            <InputFieldTwo
+            <InputField
                 id="default-notification"
                 as={Notifications}
                 label={c('Label').t`Event notifications`}
@@ -284,7 +284,7 @@ export const PersonalCalendarModal = ({
                 }}
             />
 
-            <InputFieldTwo
+            <InputField
                 id="default-full-day-notification"
                 as={Notifications}
                 label={c('Label').t`All-day event notifications`}

@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -126,7 +126,7 @@ const RecoveryVerificationCode = ({
                     <p className="color-weak text-center mt-2 mb-0 text-lg">{subtitle}</p>
 
                     <div className="mt-6">
-                        <InputFieldTwo
+                        <InputField
                             id="recovery-token"
                             bigger
                             label={c('Label').t`Verification code`}

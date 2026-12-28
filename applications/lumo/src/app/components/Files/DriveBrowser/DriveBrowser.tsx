@@ -6,12 +6,12 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { NodeType } from '@proton/drive/sdk';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
@@ -825,7 +825,7 @@ export const DriveBrowser = forwardRef<DriveBrowserHandle, DriveBrowserProps>(
                 <ModalTwo open={createFolderModalOpen} onClose={() => setCreateFolderModalOpen(false)} size="small">
                     <ModalTwoHeader title={c('collider_2025:Title').t`Create folder`} />
                     <ModalTwoContent>
-                        <InputFieldTwo
+                        <InputField
                             label={c('collider_2025:Label').t`Folder name`}
                             placeholder={c('collider_2025:Placeholder').t`Enter folder name`}
                             value={newFolderName}

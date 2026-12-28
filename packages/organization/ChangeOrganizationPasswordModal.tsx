@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { organizationKeyThunk } from '@proton/account/organizationKey';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Alert from '@proton/components/components/alert/Alert';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -14,7 +15,6 @@ import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AuthModal from '@proton/components/containers/password/AuthModal';
@@ -99,7 +99,7 @@ const ChangeOrganizationPasswordModal = ({ hasOtherAdmins, organizationKey, onCl
                         {c('Info').t`Save your password somewhere safe.`}
                     </Alert>
 
-                    <InputFieldTwo
+                    <InputField
                         id="organizationPassword"
                         as={PasswordInputTwo}
                         label={c('Label').t`New organization password`}
@@ -111,7 +111,7 @@ const ChangeOrganizationPasswordModal = ({ hasOtherAdmins, organizationKey, onCl
                         autoFocus
                     />
 
-                    <InputFieldTwo
+                    <InputField
                         id="confirmPassword"
                         as={PasswordInputTwo}
                         label={c('Label').t`Confirm organization password`}

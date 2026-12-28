@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import type { FormFieldValidator } from '@proton/components/components/v2/useFormErrors';
 import {
     type BillingAddress,
@@ -62,14 +62,14 @@ export const CountryStateSelector = ({
     if (fullsize) {
         return (
             <>
-                <InputFieldTwo
+                <InputField
                     as={CountriesDropdown}
                     {...countriesDropdownProps}
                     label={c('Label').t`Country`}
                     error={validator?.([billingCountryValidator(billingAddress)])}
                 />
                 {showStateCode ? (
-                    <InputFieldTwo
+                    <InputField
                         as={StateSelector}
                         {...stateDropdownProps}
                         label={c('Label').t`State`}

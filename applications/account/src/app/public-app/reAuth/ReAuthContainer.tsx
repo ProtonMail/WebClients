@@ -7,9 +7,9 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import SSOAuthModal from '@proton/components/containers/password/SSOAuthModal';
@@ -75,7 +75,7 @@ const SrpForm = ({ label, info, onSubmit, submitting, below, error, onChange }: 
             method="post"
         >
             {info && <div className="mt-2 mb-4 text-left">{info}</div>}
-            <InputFieldTwo
+            <InputField
                 id="password"
                 bigger
                 label={label}

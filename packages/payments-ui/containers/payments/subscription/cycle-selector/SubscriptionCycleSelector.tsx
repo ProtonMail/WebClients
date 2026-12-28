@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import Option from '@proton/components/components/option/Option';
 import Price from '@proton/components/components/price/Price';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField } from '@proton/components/components/v2/field/InputField';
 import CycleItemView from '@proton/components/containers/payments/subscription/cycle-selector/CycleItemView';
 import { getDiscountPrice } from '@proton/components/containers/payments/subscription/helpers/getDiscountPrice';
 import { getShortBillingText } from '@proton/components/containers/payments/subscription/helpers/getTotalBillingText';

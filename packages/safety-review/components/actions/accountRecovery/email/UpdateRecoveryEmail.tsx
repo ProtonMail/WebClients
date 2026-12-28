@@ -6,7 +6,7 @@ import { updateRecoveryEmailValue } from '@proton/account/recovery/accountRecove
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -61,7 +61,7 @@ export const UpdateRecoveryEmail = (props: Props) => {
                     .t`Update recovery email`}</SafetyReviewCardHeader.Title>
             </SafetyReviewCardHeader>
 
-            <InputFieldTwo
+            <InputField
                 label={c('Label').t`Recovery email address`}
                 disableChange={loading}
                 type="email"

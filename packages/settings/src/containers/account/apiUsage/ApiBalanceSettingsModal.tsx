@@ -3,13 +3,13 @@ import { type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import {
     type ApiBalanceSettings,
     getBalanceSettingsSaveErrorMessage,
@@ -61,7 +61,7 @@ const AmountField = ({
     onValue: (value: string) => void;
     error: string | undefined;
 }) => (
-    <InputFieldTwo
+    <InputField
         id={id}
         label={label}
         type="number"

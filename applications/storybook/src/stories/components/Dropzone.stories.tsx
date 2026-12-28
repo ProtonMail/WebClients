@@ -4,10 +4,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import type { DropzoneShape, DropzoneSize } from '@proton/components/components/dropzone/Dropzone';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
 const sizes: DropzoneSize[] = ['small', 'medium', 'large'];
 const shapes: DropzoneShape[] = ['norm', 'transparent', 'flashy', 'invisible'];
@@ -179,7 +179,7 @@ export const Playground: Story = {
                             Custom content
                         </Checkbox>
                         {isCustomContent ? (
-                            <InputFieldTwo
+                            <InputField
                                 name="content"
                                 id="content"
                                 label="Content"
@@ -192,7 +192,7 @@ export const Playground: Story = {
                         ) : (
                             <>
                                 {selectedSize === 'large' && (
-                                    <InputFieldTwo
+                                    <InputField
                                         name="content-title"
                                         id="content-title"
                                         label="Content title"
@@ -203,7 +203,7 @@ export const Playground: Story = {
                                         placeholder="Set a custom content title"
                                     />
                                 )}
-                                <InputFieldTwo
+                                <InputField
                                     name="content-subtext"
                                     id="content-subtext"
                                     label="Content subtext"

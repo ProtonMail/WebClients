@@ -1,17 +1,12 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { createContext } from 'react';
 
-interface FormOwnProps {
-    dense?: boolean;
-}
+import { InputFieldContext } from '@proton/atoms/InputField/InputFieldContext';
 
-export const FormContext = createContext<FormOwnProps>({});
-
-type FormProps = ComponentPropsWithoutRef<'form'> & FormOwnProps;
+type FormProps = ComponentPropsWithoutRef<'form'> & { dense?: boolean };
 
 const Form = ({ dense, ...props }: FormProps) => {
     return (
-        <FormContext.Provider value={{ dense }}>
+        <InputFieldContext.Provider value={{ dense }}>
             <form
                 method="post"
                 {...props}
@@ -20,7 +15,7 @@ const Form = ({ dense, ...props }: FormProps) => {
                     props.onSubmit?.(event);
                 }}
             />
-        </FormContext.Provider>
+        </InputFieldContext.Provider>
     );
 };
 

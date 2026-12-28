@@ -7,6 +7,7 @@ import { userSettingsThunk } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -19,7 +20,6 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import { InputField as InputFieldTwo } from '../../../components/v2/field/InputField';
 import useFormErrors from '../../../components/v2/useFormErrors';
 import useErrorHandler from '../../../hooks/useErrorHandler';
 import { maxSecurityKeyNameLength } from './constants';
@@ -71,7 +71,7 @@ const EditSecurityKeyModal = ({ id, name, onClose, ...rest }: Props) => {
         >
             <ModalHeader title={c('fido2: Title').t`Name your security key`} />
             <ModalContent>
-                <InputFieldTwo
+                <InputField
                     autoFocus
                     maxLength={maxSecurityKeyNameLength}
                     label={c('fido2: Label').t`Key name`}

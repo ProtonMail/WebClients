@@ -7,7 +7,7 @@ import type { SafetyReviewAllProps } from '@proton/account/safetyReview/componen
 import { useCodeInput } from '@proton/account/safetyReview/verification/useCodeInput';
 import type { VerificationMethod } from '@proton/account/safetyReview/verification/verification';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import TotpInput from '@proton/components/components/v2/input/TotpInput';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import type { WithLoading } from '@proton/hooks/useLoading';
@@ -101,7 +101,7 @@ export const VerifyRecoveryMethod = (
             }}
         >
             {props.header}
-            <InputFieldTwo
+            <InputField
                 as={TotpInput}
                 autoFocus
                 length={6}

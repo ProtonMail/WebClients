@@ -5,8 +5,8 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Href } from '@proton/atoms/Href/Href';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import clsx from '@proton/utils/clsx';
 
 import { SIMPLELOGIN_DOMAIN_SETTINGS_URL } from '../../../../constants';
@@ -139,7 +139,7 @@ export const DomainDetailsInfo = ({ domainID }: Props) => {
 
             <div className="flex gap-3 mt-2">
                 <div>
-                    <InputFieldTwo
+                    <InputField
                         value={displayName}
                         onValue={setDisplayName}
                         onKeyUp={(e: KeyboardEvent) => e.key === 'Enter' && handleSubmitDisplayName()}

@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import Form from '@proton/components/components/form/Form';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 
 import { usePasswordForm } from '../../hooks/auth/usePasswordForm';
@@ -39,7 +39,7 @@ export const PasswordForm: FC<Props> = ({
             className="flex gap-2"
             style={{ '--border-radius-xl': '2em' }}
         >
-            <InputFieldTwo
+            <InputField
                 as={PasswordInputTwo}
                 autoComplete="current-password"
                 autoFocus={!disabled}

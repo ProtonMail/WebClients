@@ -9,6 +9,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
@@ -20,7 +21,6 @@ import withPermissionGuard from '@proton/components/components/orgPermissions/wi
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import AddressesAutocompleteTwo from '@proton/components/components/v2/addressesAutocomplete/AddressesAutocomplete';
-import { InputField } from '@proton/components/components/v2/field/InputField';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';

@@ -1,6 +1,8 @@
 import type { JSX, MutableRefObject, ReactNode } from 'react';
 import { useRef } from 'react';
 
+import type { InputFieldOwnProps } from '@proton/atoms/InputField/InputField';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import Option from '@proton/components/components/option/Option';
@@ -8,8 +10,6 @@ import type { SearcheableSelectProps as _CoreSearchableSelectProps } from '@prot
 import CoreSearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type { InputFieldOwnProps } from '@proton/components/components/v2/field/InputField';
-import { InputField } from '@proton/components/components/v2/field/InputField';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import clsx from '@proton/utils/clsx';
 

@@ -23,6 +23,7 @@ import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -31,7 +32,6 @@ import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AssistantUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/assistant/AssistantUpdateSubscriptionButton';
 import LumoUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/lumo/LumoUpdateSubscriptionButton';
@@ -296,7 +296,7 @@ const SubUserEditModal = ({
 
     const generalTabContent = (
         <>
-            <InputFieldTwo
+            <InputField
                 id="name"
                 data-protonpass-ignore={true}
                 value={model.name}

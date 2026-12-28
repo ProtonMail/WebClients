@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -278,7 +278,7 @@ const PersonalizationPanel = () => {
                         <div className="flex flex-column gap-4">
                             {/* Nickname */}
                             <div className="personalization-field">
-                                <InputFieldTwo
+                                <InputField
                                     dir="auto"
                                     label={c('Label').t`What should ${LUMO_SHORT_APP_NAME} call you?`}
                                     placeholder={nicknamePlaceholders[placeholderIndices.nickname]}
@@ -290,7 +290,7 @@ const PersonalizationPanel = () => {
 
                             {/* Job/Role */}
                             <div className="personalization-field">
-                                <InputFieldTwo
+                                <InputField
                                     dir="auto"
                                     label={c('Label').t`What do you do?`}
                                     placeholder={jobPlaceholders[placeholderIndices.job]}
@@ -303,7 +303,7 @@ const PersonalizationPanel = () => {
                             {/* Additional Context */}
                             <div className="personalization-field">
                                 <div className="flex flex-column gap-2">
-                                    <InputFieldTwo
+                                    <InputField
                                         dir="auto"
                                         as={TextAreaTwo}
                                         label={c('Label')
@@ -320,7 +320,7 @@ const PersonalizationPanel = () => {
                             {/* Traits */}
                             <div className="personalization-field">
                                 {/* Lumo Traits Text Area - shows selected traits */}
-                                <InputFieldTwo
+                                <InputField
                                     dir="auto"
                                     as={TextAreaTwo}
                                     label={c('Label').t`How should ${LUMO_SHORT_APP_NAME} behave?`}

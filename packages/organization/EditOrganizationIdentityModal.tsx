@@ -11,6 +11,7 @@ import {
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { InputField } from '@proton/atoms/InputField/InputField';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
@@ -19,7 +20,6 @@ import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -90,7 +90,7 @@ const EditOrganizationIdentityModal = ({ signatureAddress: initialSignatureAddre
                         return null;
                     }
                     return (
-                        <InputFieldTwo
+                        <InputField
                             id="organizationIdentity"
                             as={SelectTwo<string | null>}
                             error={validator([requiredValidator(addressID)])}
@@ -105,7 +105,7 @@ const EditOrganizationIdentityModal = ({ signatureAddress: initialSignatureAddre
                             {eligibleAddresses.map((address) => (
                                 <Option title={address.Email} key={address.ID} value={address.ID} />
                             ))}
-                        </InputFieldTwo>
+                        </InputField>
                     );
                 })()}
             </ModalContent>
