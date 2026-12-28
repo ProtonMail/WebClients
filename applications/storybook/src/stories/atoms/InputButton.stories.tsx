@@ -2,17 +2,16 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import InputButton from '@proton/components/components/input/InputButton';
+import { InputButton } from '@proton/atoms/InputButton/InputButton';
 import remove from '@proton/utils/remove';
 
 const meta: Meta<typeof InputButton> = {
-    title: 'Components/Input Button',
+    title: 'Atoms/InputButton',
     component: InputButton,
     parameters: {
         docs: {
             description: {
-                component:
-                    'InputButton provides checkbox or radio functionality represented as a circular button. Supports both single-select (radio) and multi-select (checkbox) modes.',
+                component: 'InputButton renders a native checkbox or radio input as a circular button.',
             },
         },
     },
@@ -37,6 +36,15 @@ export const Default: Story = {
                 A
             </InputButton>
         );
+    },
+};
+
+export const Disabled: Story = {
+    args: {
+        id: 'disabled-checkbox',
+        children: 'B',
+        defaultChecked: true,
+        disabled: true,
     },
 };
 
@@ -83,6 +91,7 @@ export const RadioExclusive: Story = {
                         id={`radio-${n}`}
                         title="radio"
                         type="radio"
+                        name="radio-options"
                         value={n}
                         checked={n === checkedId}
                         onChange={(e) => setCheckedId(e.target.value)}
