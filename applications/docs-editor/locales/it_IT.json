@@ -63,10 +63,10 @@
         "Elenco di controllo"
       ],
       "Clear contents": [
-        "Cancella il contenuto"
+        "Pulisci il contenuto"
       ],
       "Clear formatting": [
-        "Cancella formattazione"
+        "Pulisci formattazione"
       ],
       "Click to open column menu": [
         "Clicca per aprire il menu della colonna"
@@ -78,7 +78,7 @@
         "Chiudi"
       ],
       "Close outline": [
-        "Chiudi il contorno"
+        "Chiudi indice"
       ],
       "Code block": [
         "Blocco di codice"
@@ -108,7 +108,7 @@
         "Elimina riga"
       ],
       "Delete thread": [
-        "Elimina la conversazione"
+        "Elimina Thread"
       ],
       "Dismiss notification": [
         "Ignora notifica"
@@ -123,7 +123,7 @@
         "Modifica"
       ],
       "Edit link": [
-        "Modifica collegamento"
+        "Modifica link"
       ],
       "Fit table to page width": [
         "Adatta la tabella alla larghezza della pagina"
@@ -156,7 +156,7 @@
         "Inserisci immagini"
       ],
       "Insert left": [
-        "Inserire a sinistra"
+        "Inserisci a sinistra"
       ],
       "Insert link": [
         "Inserisci link"
@@ -189,7 +189,7 @@
         "OK"
       ],
       "Open outline": [
-        "Apri il contorno"
+        "Apri indice"
       ],
       "Options": [
         "Opzioni"
@@ -207,7 +207,7 @@
         "Riapri"
       ],
       "Re-open thread": [
-        "Riapri la conversazione"
+        "Riapri Thread"
       ],
       "Redo": [
         "Ripeti"
@@ -216,7 +216,7 @@
         "Aggiorna la pagina"
       ],
       "Remove link": [
-        "Rimuovi collegamento"
+        "Rimuovi link"
       ],
       "Reply": [
         "Rispondi"
@@ -234,7 +234,7 @@
         "Salva"
       ],
       "Show thread": [
-        "Mostra conversazione"
+        "Mostra thread"
       ],
       "Signature could not be verified": [
         "Impossibile verificare la firma"
@@ -295,7 +295,7 @@
     },
     "Confirm": {
       "Discard comment?": [
-        "Vuoi scartare il commento?"
+        "Rimuovere il commento?"
       ]
     },
     "Description": {
@@ -421,10 +421,10 @@
         "${ usersTranslation } stanno scrivendo..."
       ],
       "Are you sure you want to delete this comment?": [
-        "Sei sicuro di voler eliminare questo commento?"
+        "Vuoi davvero eliminare questo commento?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Sei sicuro di voler eliminare questa conversazione?"
+        "Vuoi davvero eliminare questo thread?"
       ],
       "Comments": [
         "Commenti"
@@ -433,10 +433,10 @@
         "Copiato da ${ name }"
       ],
       "Copied from another document. Only the person who copied it vouches for its author and time.": [
-        "Copiato da un altro documento. Solo chi lo ha copiato può garantire l’identità dell’autore e la data di redazione."
+        "Copiato da un altro documento. Solo chi lo ha copiato può garantire l'autore e l'ora."
       ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
-        "Più riposante per gli occhi di notte. Attivalo nel menu File, alla voce Tema."
+        "Più riposante per gli occhi di notte. Attivala nel menu del documento, alla voce Tema."
       ],
       "Editing": [
         "Modifica"
@@ -490,7 +490,7 @@
         "Nessun titolo"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Apri il link per scaricare l'immagine, quindi utilizza la funzione “Inserisci immagine” per aggiungerla a questo documento."
+        "Apri il link per scaricare l'immagine, quindi utilizza la funzione \"Inserisci immagine\" per aggiungerla a questo documento."
       ],
       "Remote image blocked": [
         "Immagine remota bloccata"
@@ -499,7 +499,7 @@
         "Qualcosa è andato storto:"
       ],
       "Suggesting": [
-        "Suggerendo"
+        "Suggerimento"
       ],
       "Text color": [
         "Colore del testo"
@@ -508,10 +508,10 @@
         "Il contenuto che stai tentando di incollare è troppo grande per essere incollato in una sola volta. Riprova incollando pezzi più piccoli alla volta."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "La lingua attiva non è attualmente supportata nella modalità suggerimento. Cambia la modalità di modifica o la lingua."
+        "La lingua attiva non è attualmente supportata nella modalità suggerimento. Passa alla modalità di modifica o cambia la lingua."
       ],
       "This paste was blocked because the text contains invalid characters.": [
-        "Incollo bloccato: il testo contiene caratteri non validi"
+        "Incollaggio bloccato: il testo contiene caratteri non validi."
       ],
       "Viewing": [
         "Visualizzazione"
@@ -534,7 +534,7 @@
         "Colore del testo ${ name } senza sfondo"
       ],
       "Add link": [
-        "Aggiungi collegamento"
+        "Aggiungi link"
       ],
       "Align": [
         "Allinea"
@@ -554,7 +554,7 @@
         "caratteri di"
       ],
       "Clear formatting": [
-        "Cancella formattazione"
+        "Pulisci formattazione"
       ],
       "Comments": [
         "Commenti"
@@ -566,10 +566,10 @@
         "Elimina il divisore"
       ],
       "Delete image": [
-        "Cancella immagine"
+        "Elimina immagine"
       ],
       "Delete link": [
-        "Elimina collegamento"
+        "Elimina link"
       ],
       "Delete paragraph": [
         "Elimina paragrafo"
@@ -623,10 +623,10 @@
         "Scorciatoia da tastiera: ${ shortcut }"
       ],
       "Link text": [
-        "Testo del collegamento"
+        "Testo del link"
       ],
       "Link URL": [
-        "URL del collegamento"
+        "URL del link"
       ],
       "More options": [
         "Altre opzioni"
@@ -641,7 +641,7 @@
         "Sostituisci"
       ],
       "Replace link": [
-        "Sostituisci collegamento"
+        "Sostituisci link"
       ],
       "Resize outline": [
         "Contorno di ridimensionamento"
@@ -681,13 +681,13 @@
         "Modifica il commento..."
       ],
       "Paste link": [
-        "Incolla il collegamento"
+        "Incolla link"
       ],
       "Reply...": [
         "Rispondi..."
       ],
       "Text": [
-        "di testo"
+        "Testo"
       ]
     },
     "sheets_2025:Bottom bar": {
@@ -764,16 +764,16 @@
         "Esiste già un foglio con questo nome"
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "Cronologia è un nome riservato e non può essere utilizzato per un foglio"
+        "Cronologia è un nome riservato e non può essere utilizzato per un foglio."
       ],
       "Sheet names can't be longer than 31 characters": [
-        "I nomi dei fogli non possono essere più lunghi di 31 caratteri"
+        "I nomi dei fogli non possono essere più lunghi di 31 caratteri."
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
         "I nomi dei fogli non possono contenere \\ / ? * [ ] o :"
       ],
       "Sheet names can't start or end with an apostrophe": [
-        "I nomi dei fogli non possono iniziare o terminare con un apostrofo"
+        "I nomi dei fogli non possono iniziare o terminare con un apostrofo."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -884,7 +884,7 @@
         "Il numero viene utilizzato per la visualizzazione generale dei numeri."
       ],
       "Overflow": [
-        "Sovraccarico"
+        "Traboccamento"
       ],
       "Percentage": [
         "Percentuale"
@@ -899,10 +899,10 @@
         "Testo"
       ],
       "Time": [
-        "Tempo"
+        "Ora"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "I formati di ora visualizzano i numeri seriali di data e ora come valori di data."
+        "I formati di tipo ora visualizzano i numeri seriali di data e ora come valori di data."
       ],
       "Top": [
         "In alto"
@@ -916,7 +916,7 @@
         "Media"
       ],
       "Count": [
-        "Quantità"
+        "Conteggio"
       ],
       "Max": [
         "Massimo"
@@ -941,7 +941,7 @@
         "Torta 2D"
       ],
       "Clustered Column": [
-        "Istogramma Raggruppato"
+        "Istogramma raggruppato"
       ],
       "Column": [
         "Colonna"
@@ -968,7 +968,7 @@
         "Linea sovrapposta"
       ],
       "Sunburst": [
-        "Esplosione Solare"
+        "A raggiera"
       ],
       "Treemap": [
         "Mappa ad albero"
@@ -994,7 +994,7 @@
         "Ultimi N elementi"
       ],
       "Bottom N percent": [
-        "N-esimo percentile inferiore"
+        "N% inferiore"
       ],
       "Checkbox": [
         "Checkbox"
@@ -1030,7 +1030,7 @@
         "La data è valida"
       ],
       "December": [
-        "Dicembre"
+        "dicembre"
       ],
       "Dropdown": [
         "Menu a tendina"
@@ -1066,7 +1066,7 @@
         "Non è vuoto"
       ],
       "January": [
-        "Gennaio"
+        "gennaio"
       ],
       "July": [
         "Luglio"
@@ -1102,7 +1102,7 @@
         "Meno rispetto a prima"
       ],
       "March": [
-        "Marzo"
+        "marzo"
       ],
       "May": [
         "Maggio"
@@ -1114,7 +1114,7 @@
         "Prossimo trimestre"
       ],
       "Next week": [
-        "Prossima Settimana"
+        "Prossima settimana"
       ],
       "Next year": [
         "Anno successivo"
@@ -1129,25 +1129,25 @@
         "Non uguale a"
       ],
       "November": [
-        "Novembre"
+        "novembre"
       ],
       "October": [
-        "Ottobre"
+        "ottobre"
       ],
       "Quarter 1": [
-        "1° quarto"
+        "1º trimestre"
       ],
       "Quarter 2": [
-        "2° quarto"
+        "2º trimestre"
       ],
       "Quarter 3": [
-        "3° quarto"
+        "3º trimestre"
       ],
       "Quarter 4": [
-        "4° quarto"
+        "4º trimestre"
       ],
       "September": [
-        "Settembre"
+        "settembre"
       ],
       "Text contains": [
         "Il testo contiene"
@@ -1159,7 +1159,7 @@
         "Il testo termina con"
       ],
       "Text is email": [
-        "Il testo è un'e-mail"
+        "Il testo è un'email"
       ],
       "Text is exactly": [
         "Il testo è esattamente"
@@ -1195,7 +1195,7 @@
         "I primi N elementi"
       ],
       "Top N percent": [
-        "N% superiore"
+        "Primi N%"
       ],
       "Year to date": [
         "Da inizio anno"
@@ -1218,13 +1218,13 @@
         "Valore cella"
       ],
       "Clear": [
-        "Cancella"
+        "Pulisci"
       ],
       "Clear content": [
-        "Cancella contenuto"
+        "Pulisci contenuto"
       ],
       "Clear formatting": [
-        "Cancella formattazione"
+        "Pulisci formattazione"
       ],
       "Comma": [
         "Virgola"
@@ -1269,10 +1269,10 @@
         "Elimina riga"
       ],
       "Delete table column": [
-        "Elimina colonna tabella"
+        "Elimina colonna della tabella"
       ],
       "Delete table row": [
-        "Elimina riga tabella"
+        "Elimina riga della tabella"
       ],
       "Edit table": [
         "Modifica tabella"
@@ -1332,7 +1332,7 @@
         "Incolla speciale"
       ],
       "Period": [
-        "Punto"
+        "Periodo"
       ],
       "Pipe": [
         "Barra verticale"
@@ -1424,10 +1424,10 @@
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
-        "Applicare"
+        "Applica"
       ],
       "Cancel": [
-        "Cancella"
+        "Annulla"
       ],
       "Custom date and time formats": [
         "Formati personalizzati di data e ora"
@@ -1498,7 +1498,7 @@
         "Prima lettera del mese"
       ],
       "Full": [
-        "Al massimo"
+        "Completo"
       ],
       "Full numeric year": [
         "Anno completo in formato numerico"
@@ -1549,7 +1549,7 @@
         "Precisione al millesimo di secondo"
       ],
       "Second": [
-        "Secondi"
+        "Secondo"
       ],
       "Second with leading zero": [
         "Secondo con zero iniziale"
@@ -1558,7 +1558,7 @@
         "Secondo senza zero iniziale"
       ],
       "Time": [
-        "Tempo"
+        "Ora"
       ],
       "Two digit year": [
         "Anno a due cifre"
@@ -1577,7 +1577,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Sei sicuro di voler eliminare ${ sheetName }?"
+        "Vuoi davvero eliminare ${ sheetName }?"
       ],
       "Cancel": [
         "Annulla"
@@ -1597,7 +1597,7 @@
         "Schermo troppo piccolo per la modifica"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Siamo al lavoro per rendere presto disponibile questa funzionalità. Per ora, i fogli possono essere modificati solo su desktop"
+        "Siamo al lavoro per rendere presto disponibile questa funzionalità. Per ora, i fogli possono essere modificati solo su desktop."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
         "Il tuo schermo è troppo piccolo per modificare questo foglio di calcolo. Ti trovi in modalità di sola visualizzazione. Per apportare modifiche, apri questo foglio di calcolo su uno schermo più grande o espandi la finestra del browser."
@@ -1702,7 +1702,7 @@
         "Incolla speciale"
       ],
       "Redo": [
-        "Ripristina"
+        "Ripeti"
       ],
       "Transposed": [
         "Trasposto"
@@ -1758,7 +1758,7 @@
         "Stampa"
       ],
       "See version history": [
-        "Visualizza cronologia delle versioni"
+        "Visualizza cronologia versioni"
       ],
       "Settings": [
         "Impostazioni"
@@ -1801,13 +1801,13 @@
         "Stili di cella"
       ],
       "Clear": [
-        "Cancella"
+        "Pulisci"
       ],
       "Clear content": [
-        "Cancella contenuto"
+        "Pulisci contenuto"
       ],
       "Clear formatting": [
-        "Cancella formattazione"
+        "Pulisci formattazione"
       ],
       "Conditional formatting": [
         "Formattazione condizionale"
@@ -1865,7 +1865,7 @@
         "Ritaglia"
       ],
       "Overflow": [
-        "Troppo lungo"
+        "Testo in eccesso"
       ],
       "Wrap": [
         "A capo"
@@ -1965,7 +1965,7 @@
         "Blocca"
       ],
       "Gridlines": [
-        "Griglia"
+        "Linee della griglia"
       ],
       "Show": [
         "Mostra"
@@ -2095,7 +2095,7 @@
         "Impostazioni per questo foglio di calcolo"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Questo influisce sui dettagli di formattazione come funzioni, date e valuta"
+        "Questo influisce sui dettagli di formattazione come funzioni, date e valuta."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -2124,7 +2124,7 @@
         "Scegli il colore del testo"
       ],
       "Clear formatting": [
-        "Cancella formattazione"
+        "Pulisci formattazione"
       ],
       "Create a filter": [
         "Crea un filtro"
@@ -2133,7 +2133,7 @@
         "Riduci decimali"
       ],
       "Decrease font size": [
-        "Riduci dimensioni del carattere"
+        "Riduci dimensione del carattere"
       ],
       "Default (${ defaultFont })": [
         "Predefinito (${ defaultFont })"
@@ -2163,7 +2163,7 @@
         "Aumenta decimali"
       ],
       "Increase font size": [
-        "Aumenta dimensioni del carattere"
+        "Aumenta la dimensione del carattere"
       ],
       "Insert chart": [
         "Inserisci grafico"
@@ -2193,7 +2193,7 @@
         "Copia formato"
       ],
       "Redo": [
-        "Ripristina"
+        "Ripeti"
       ],
       "Remove filter": [
         "Rimuovi filtro"
@@ -2234,7 +2234,7 @@
         "Annulla"
       ],
       "Clear": [
-        "Cancella"
+        "Pulisci"
       ],
       "Copy": [
         "Copia"
@@ -2291,7 +2291,7 @@
         "Rimuovi"
       ],
       "View": [
-        "Mostra"
+        "Visualizza"
       ]
     },
     "sheets_2025:Spreadsheet gridFooter": {
@@ -2355,10 +2355,10 @@
         "Modifica le dimensioni della riga ${ title }"
       ],
       "Specify column width (px)": [
-        "Specificare la larghezza della colonna (px)"
+        "Specifica la larghezza della colonna (px)"
       ],
       "Specify row height (px)": [
-        "Specificare l'altezza della riga (px)"
+        "Specifica l'altezza della riga (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -2387,7 +2387,7 @@
         "Conta i numeri"
       ],
       "Detach from selection": [
-        "Separare dalla selezione"
+        "Separa dalla selezione"
       ],
       "Max": [
         "Max"
@@ -2482,7 +2482,7 @@
         "Numero"
       ],
       "Overflow": [
-        "Troppo lungo"
+        "Trabocco"
       ],
       "Preview": [
         "Anteprima"
@@ -2526,13 +2526,13 @@
         "Annulla"
       ],
       "Chart data range": [
-        "Intervallo dati grafico"
+        "Intervallo dati del grafico"
       ],
       "Chart editor": [
         "Editor di grafici"
       ],
       "Chart title": [
-        "Titolo grafico"
+        "Titolo del grafico"
       ],
       "Chart type": [
         "Tipo di grafico"
@@ -2562,7 +2562,7 @@
         "Intervallo"
       ],
       "Remove level ${ level }": [
-        "Rimuovi etichetta ${ level }"
+        "Rimuovi livello ${ level }"
       ],
       "Save": [
         "Salva"
@@ -2592,7 +2592,7 @@
         "Dimensione"
       ],
       "Use first row as headers": [
-        "Utilizzare la prima riga come intestazione"
+        "Usa la prima riga come intestazione"
       ],
       "Value": [
         "Valore"
@@ -2879,7 +2879,7 @@
     },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
-        "1 Colonna"
+        "1 colonna"
       ],
       "1 row": [
         "1 riga"
@@ -2911,28 +2911,28 @@
         "Chiudi"
       ],
       "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
-        "Più riposante per gli occhi di notte. Attivalo nel menu File, alla voce Tema."
+        "Più riposante per gli occhi di notte. Attivala nel menu File, alla voce Tema."
       ],
       "Got it": [
         "Ho capito"
       ],
       "New in Sheets": [
-        "Nuovo in Fogli"
+        "Novità in Fogli"
       ],
       "Next": [
         "Successivo"
       ],
       "Quick stats for your selection": [
-        "Statistiche rapide per la tua selezione"
+        "Statistiche rapide per la selezione"
       ],
       "Select cells to see their sum, average, and count at the bottom of the sheet.": [
         "Seleziona le celle per visualizzarne la somma, la media e il conteggio in fondo al foglio."
       ],
       "Sheets now has dark mode": [
-        "Ora Sheets dispone della modalità scura"
+        "Ora Fogli dispone della modalità scura"
       ],
       "Turn your data into a table": [
-        "Trasforma i tuoi dati in una tabella"
+        "Trasforma i dati in una tabella"
       ]
     },
     "Title": {
@@ -2940,7 +2940,7 @@
         "Elimina commento"
       ],
       "Delete thread": [
-        "Elimina conversazione"
+        "Elimina thread"
       ],
       "Docs now has dark mode": [
         "Ora Docs dispone della modalità scura"
@@ -2949,7 +2949,7 @@
         "Lingua non supportata"
       ],
       "Outline": [
-        "Struttura"
+        "Indice"
       ],
       "Superscript, subscript, and page breaks": [
         "Apice, pedice e interruzioni di pagina"
@@ -2957,10 +2957,10 @@
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Non è supportato fornire suggerimenti all'interno di blocchi di codice"
+        "Non è possibile aggiungere suggerimenti all'interno dei blocchi di codice."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "L'inserimento di immagini da remoto non è supportato. Scarica l'immagine e utilizza invece la funzione “Inserisci immagine”."
+        "Non è possibile incollare immagini da remoto. Scarica l'immagine e utilizza invece la funzione \"Inserisci immagine\"."
       ]
     }
   }
