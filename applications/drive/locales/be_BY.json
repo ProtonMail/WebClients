@@ -5733,7 +5733,7 @@
     },
     "Import instructions": {
       "Depending on your email service provider, you may need to generate an ${ knowledgeBaseLink } first before you can import to ${ BRAND_NAME }.": [
-        "У залежнасці ад вашага пастаўшчыка паслуг электроннай пошты спачатку вам можа спатрэбіцца згенераваць ${ knowledgeBaseLink } перад імпартаваннем у ${ BRAND_NAME }."
+        "У залежнасці ад вашага пастаўшчыка паслуг электроннай пошты спачатку вам можа спатрэбіцца згенерыраваць ${ knowledgeBaseLink } перад тым, як вы зможаце імпартаваць лісты ў ${ BRAND_NAME }."
       ],
       "Expand the dropdown menu by clicking on the 3 dots (...).": [
         "Разгарніце выпадное меню, націснуўшы на 3 кропкі (...)."
@@ -11437,7 +11437,7 @@
         "Абараніце сваю сям'ю ад шкодных вэб-сайтаў і атрымайце доступ да нашых высакахуткасных сервераў VPN для прагляду любімага змесціва."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "Абараніце свой сапраўдны адрас электроннай пошты ад раскрыцця або ўцечкі з дапамогай псеўданімаў (выпадкова згенераваных адрасоў электроннай пошты, якія перасылаюць лісты ў вашу асноўную паштовую скрыню)."
+        "Абараніце свой сапраўдны адрас электроннай пошты ад раскрыцця або ўцечкі з дапамогай псеўданімаў (выпадкова згенерыраваных адрасоў электроннай пошты, якія перасылаюць лісты ў вашу асноўную паштовую скрыню)."
       ],
       "Provides the highest level of account security protection and specialist support": [
         "Забяспечвае найвышэйшы ўзровень абароны ўліковага запісу і падтрымку спецыялістаў."
@@ -12457,6 +12457,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Змянілі сваё меркаванне пасля пробнага перыяду?** Вы можаце скасаваць падпіску на працягу 30 дзён з моманту першага плацяжу, і вам будуць вернуты грошы за нявыкарыстаны час."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Ваш пробны перыяд ${ planTitle } заканчваецца ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -17464,6 +17467,14 @@
         "${ itemCount } элементы",
         "${ itemCount } элементаў",
         "${ itemCount } элемента"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Пачынаючы са студзеня 2027 года, ${ BRAND_NAME } будзе патрабаваць iOS або iPadOS ${ nextMinimum } або больш новую версію. Абнавіце сваю прыладу або скарыстайцеся іншай прыладай. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Пачынаючы са студзеня 2027 года, ${ BRAND_NAME } будзе патрабаваць Safari ${ nextMinimum } або больш новую версію. Абнавіце Safari або перайдзіце на іншы браўзер, які сумяшчальны з нашым сэрвісам. ${ learnMore }"
       ]
     }
   }

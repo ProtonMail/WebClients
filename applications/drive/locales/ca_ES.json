@@ -12103,6 +12103,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Heu canviat d'opinió després de la prova?** Si cancel·leu dins dels 30 dies següents al primer pagament, us reemborsarem el temps no utilitzat."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "La prova del pla ${ planTitle } finalitza el ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -16966,6 +16969,14 @@
       "${ itemCount } item": [
         "${ itemCount } element",
         "${ itemCount } elements"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partir de gener del 2027, ${ BRAND_NAME } requerirà iOS o iPadOS ${ nextMinimum } o una versió posterior. Actualitzeu el dispositiu o feu-ne servir un altre. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partir de gener del 2027, ${ BRAND_NAME } requerirà Safari ${ nextMinimum } o una versió posterior. Actualitzeu Safari o canvieu a un navegador compatible. ${ learnMore }"
       ]
     }
   }

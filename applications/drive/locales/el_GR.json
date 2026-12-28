@@ -12043,6 +12043,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Αλλάξατε γνώμη μετά τη δοκιμαστική έκδοση;** Ακυρώστε εντός 30 ημερών από την πρώτη σας πληρωμή και θα σας επιστρέψουμε το αντίτιμο για το διάστημα που δεν χρησιμοποιήσατε."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Η δοκιμή του ${ planTitle } λήγει στις ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -16892,6 +16895,14 @@
       "${ itemCount } item": [
         "${ itemCount } στοιχείο",
         "${ itemCount } στοιχεία"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Από τον Ιανουάριο του 2027, το ${ BRAND_NAME } θα απαιτεί iOS ή iPadOS ${ nextMinimum } ή νεότερη έκδοση. Ενημερώστε τη συσκευή σας ή χρησιμοποιήστε άλλη συσκευή. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Από τον Ιανουάριο του 2027, το ${ BRAND_NAME } θα απαιτεί Safari ${ nextMinimum } ή μεταγενέστερο. Ενημερώστε το Safari ή μεταβείτε σε ένα υποστηριζόμενο πρόγραμμα περιήγησης. ${ learnMore }"
       ]
     }
   }

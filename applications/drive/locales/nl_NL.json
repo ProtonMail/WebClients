@@ -11945,6 +11945,9 @@
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "kunt u binnen 30 dagen opzeggen en ontvangt u een evenredige terugbetaling."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Uw proefversie van ${ planTitle } eindigt op ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -16781,6 +16784,14 @@
     "Action to disable subtitles": {
       "Off": [
         "Uit"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Vanaf januari 2027 vereist ${ BRAND_NAME } iOS of iPadOS ${ nextMinimum } of hoger. Werk uw apparaat bij of gebruik een ander apparaat. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Vanaf januari 2027 vereist ${ BRAND_NAME } Safari ${ nextMinimum } of hoger. Werk Safari bij of schakel over naar een ondersteunde browser. ${ learnMore }"
       ]
     }
   }

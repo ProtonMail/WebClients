@@ -12221,6 +12221,9 @@
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "můžete do 30 dnů zrušit a získat zpět poměrnou částku."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Vaše zkušební verze ${ planTitle } skončí ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -17101,6 +17104,14 @@
       ],
       "VPN devices at once": [
         "Zařízení VPN současně"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Od ledna 2027 bude ${ BRAND_NAME } vyžadovat iOS nebo iPadOS verze ${ nextMinimum } nebo novější. Aktualizujte své zařízení nebo použijte jiné zařízení. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Od ledna 2027 bude ${ BRAND_NAME } vyžadovat prohlížeč Safari verze ${ nextMinimum } nebo novější. Aktualizujte prohlížeč Safari nebo přejděte na podporovaný prohlížeč. ${ learnMore }"
       ]
     }
   }

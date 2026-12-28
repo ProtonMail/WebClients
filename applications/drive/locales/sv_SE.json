@@ -7173,7 +7173,7 @@
         "Prenumerationen avslutas: för att behålla dina ${ planName }-förmåner, starta om din prenumeration i Apple App Store senast ${ byDate }. ${ reactivateLink }"
       ],
       "Subscription ending: To keep your ${ planName } benefits, restart your subscription in the Google Play Store by ${ byDate }. ${ reactivateLink }": [
-        "Prenumerationen avslutas: för att behålla dina ${ planName }-förmåner, starta om din prenumeration i Google Play-butiken senast ${ byDate }. ${ reactivateLink }"
+        "Prenumerationen avslutas: för att behålla dina ${ planName }-förmåner, starta om din prenumeration i Google Play Butik senast ${ byDate }. ${ reactivateLink }"
       ],
       "Surveillance": [
         "Övervakning"
@@ -11287,8 +11287,8 @@
         "${ numberOfItems } objekt har tagits bort permanent"
       ],
       "${ numberOfItems } item deleted permanently from trash": [
-        "${ numberOfItems } objekt har tagits bort permanent från papperskorg",
-        "${ numberOfItems } objekt har tagits bort permanent från papperskorg"
+        "${ numberOfItems } objekt har tagits bort permanent från Papperskorg",
+        "${ numberOfItems } objekt har tagits bort permanent från Papperskorg"
       ],
       "${ numberOfItems } item failed to be deleted": [
         "${ numberOfItems } objekt misslyckades att tas bort",
@@ -11991,6 +11991,9 @@
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Din provperiod för ${ planTitle } slutar den ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -16858,6 +16861,14 @@
       "${ itemCount } item": [
         "${ itemCount } objekt",
         "${ itemCount } objekt"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Med början i januari 2027, ${ BRAND_NAME } kommer att kräva iOS eller iPadOS ${ nextMinimum } eller senare. Uppdatera din enhet eller använd en annan enhet. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Med början i januari 2027, ${ BRAND_NAME } kommer att kräva Safari ${ nextMinimum } eller senare. Uppdatera Safari eller byt till en webbläsare som stöds. ${ learnMore }"
       ]
     }
   }

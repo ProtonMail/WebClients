@@ -12062,6 +12062,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Vous avez changé d'avis après la version d'essai ?** Annulez votre abonnement dans les 30 jours suivant votre premier paiement et nous vous rembourserons la période non utilisée."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Votre version d'essai ${ planTitle } se termine le ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -17005,6 +17008,14 @@
       "${ itemCount } item": [
         "${ itemCount } élément",
         "${ itemCount } éléments"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "À partir de janvier 2027, ${ BRAND_NAME } nécessitera iOS ou iPadOS ${ nextMinimum } ou une version ultérieure. Mettez à jour votre appareil ou utilisez-en un autre. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "À partir de janvier 2027, ${ BRAND_NAME } nécessitera Safari ${ nextMinimum } ou une version ultérieure. Mettez à jour Safari ou passez à un navigateur pris en charge. ${ learnMore }"
       ]
     }
   }

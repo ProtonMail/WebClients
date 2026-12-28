@@ -12043,6 +12043,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Denemeden sonra fikrinizi değiştirdiniz mi?** İlk ödemenizden itibaren 30 gün içinde iptal edin ve kullanılmayan sürenin ücretini iade ederiz."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sona eriyor."
       ]
     },
     "Option": {
@@ -17002,6 +17005,14 @@
       "${ itemCount } item": [
         "${ itemCount } öge",
         "${ itemCount } öge"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "${ BRAND_NAME } için Ocak 2027'den itibaren iOS veya iPadOS ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Aygıtınızı güncelleyin veya başka bir aygıt kullanın. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "${ BRAND_NAME } için Ocak 2027’den itibaren Safari ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Safari’yi güncelleyin veya desteklenen bir tarayıcıya geçin. ${ learnMore }"
       ]
     }
   }
