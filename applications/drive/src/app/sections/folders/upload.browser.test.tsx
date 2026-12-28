@@ -86,6 +86,26 @@ describe('Upload', () => {
     });
 });
 
+describe('Upload with storage full', () => {
+    // One byte less than the 500-byte file: the backend refuses its draft.
+    test.scoped({ availableSpace: 499 });
+
+    // Error guessing: backend refusal 200002 (insufficient space) on upload. No e2e test covers it.
+    test('fails the upload and offers more storage when the file does not fit', async ({
+        myFilesPage,
+        fileBrowser,
+        transferManager,
+    }) => {
+        const file = textFile('too-big.txt');
+
+        await myFilesPage.uploadItems([file], { waitForTransferCompletion: false });
+
+        await transferManager.verifyUploadFailed(file.name, 'Storage quota exceeded');
+        await transferManager.verifyStorageFullBanner();
+        await fileBrowser.verifyItemsNotExist(file.name);
+    });
+});
+
 describe('Upload by drag and drop', () => {
     // Same check as e2e drag-and-drop.test.ts "multiple text files".
     test('uploads several files dropped on the file list', async ({ myFilesPage, fileBrowser, transferManager }) => {

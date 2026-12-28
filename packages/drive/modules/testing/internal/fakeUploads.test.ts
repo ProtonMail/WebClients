@@ -1,7 +1,7 @@
 import type { FileUploader } from '@protontech/drive-sdk';
 import { describe, expect, it } from 'vitest';
 
-import { NodeType, NodeWithSameNameExistsValidationError } from '../../../sdk';
+import { NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '../../../sdk';
 import { createFakeDriveVolume } from './fakeDriveVolume';
 
 const createVolume = () =>
@@ -59,6 +59,18 @@ describe('serveUploads', () => {
 
         await expect(completion).rejects.toBeInstanceOf(NodeWithSameNameExistsValidationError);
         await expect(completion).rejects.toMatchObject({ ...sameNameError, existingNodeUid: 'volume~file' });
+    });
+
+    it('fails an upload larger than the space left, as the backend, before reading it', async () => {
+        const { drive } = createFakeDriveVolume({}, { availableSpace: 7 });
+
+        const first = await upload(await drive.getFileUploader('volume~root', 'fits.txt', metadata));
+        await first.completion;
+        const second = await upload(await drive.getFileUploader('volume~root', 'too-big.txt', metadata));
+
+        await expect(second.completion).rejects.toBeInstanceOf(ValidationError);
+        await expect(second.completion).rejects.toMatchObject({ message: 'Storage quota exceeded', code: 200002 });
+        expect(second.progress).toEqual([]);
     });
 
     it('uploads a new revision of a file', async () => {

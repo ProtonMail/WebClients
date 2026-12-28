@@ -157,6 +157,24 @@ export class TransferManager {
         });
     }
 
+    /** A failed upload shows the reason next to its status, as "Upload Failed · Storage quota exceeded". */
+    async verifyUploadFailed(transferName: string, reason: string) {
+        await this.verifyTransferStatus(transferName, TransferStatus.uploadFailed);
+        await this.driver.expect.text(this.getTransferRowData(transferName).transferRowData, reason, {
+            message: `Transfer item "${transferName}" should show why it failed: "${reason}"`,
+        });
+    }
+
+    /** The banner below the transfers when an upload failed for lack of space, with its upgrade button. */
+    async verifyStorageFullBanner() {
+        await this.driver.expect.visible(this.transferManagerList.getByText('Out of storage space'), {
+            message: 'The storage full banner should be shown',
+        });
+        await this.driver.expect.visible(this.transferManagerList.getByRole('button', { name: 'Add storage' }), {
+            message: 'The storage full banner should offer to add storage',
+        });
+    }
+
     async verifyReportButton(transferName: string) {
         await this.driver.expect.count(
             this.getTransferRow(transferName).getByRole('button').filter({ hasText: /^$/ }),

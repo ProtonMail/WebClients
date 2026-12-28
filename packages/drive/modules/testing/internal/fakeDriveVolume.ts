@@ -84,7 +84,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
  * Moves, copies, trash and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
- * public links are served as the SDK does, uploads as `serveUploads` says.
+ * public links are served as the SDK does, uploads as `serveUploads` says, within `availableSpace` when set.
  * The role of a `sharedWithMe` folder is not enforced on writes, and created or copied nodes don't take it.
  * `photos` serves an empty Photos root, which the app loads on start.
  * Downloads serve zero-filled files of the configured size.
@@ -92,7 +92,14 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  */
 export const createFakeDriveVolume = (
     config: FakeVolumeConfig = {},
-    { author = 'user@example.com' }: { author?: string } = {}
+    {
+        author = 'user@example.com',
+        availableSpace,
+    }: {
+        author?: string;
+        /** Bytes the user can still upload, as the backend's quota; unlimited by default. */
+        availableSpace?: number;
+    } = {}
 ) => {
     const signedByAuthor: NodeEntity['keyAuthor'] = { ok: true, value: author };
     const createFolderNode = (fields: Partial<NodeEntity>) =>
@@ -458,6 +465,7 @@ export const createFakeDriveVolume = (
         hasNode: (uid) => nodes.has(uid),
         setNode: (node) => nodes.set(node.uid, node),
         createFileNode,
+        availableSpace,
     });
 
     return { drive, photos, root, downloads };

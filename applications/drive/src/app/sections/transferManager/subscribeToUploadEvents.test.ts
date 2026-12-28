@@ -1,8 +1,9 @@
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
 import { uploadManager } from '@proton/drive/modules/upload';
+import { ValidationError } from '@proton/drive/sdk';
 
 import { subscribeToUploadEvents } from './subscribeToUploadEvents';
-import { useTransferManagerStore } from './transferManager.store';
+import { TransferManagerBannerType, useTransferManagerStore } from './transferManager.store';
 
 vi.mock('@proton/drive/modules/busDriver', async () => ({
     ...(await vi.importActual('@proton/drive/modules/busDriver')),
@@ -37,5 +38,28 @@ describe('subscribeToUploadEvents', () => {
             { type: BusDriverEventName.CREATED_NODES, items: [{ uid: 'node1', parentUid: 'parent1' }] },
             driveClient
         );
+    });
+
+    // Decision table: error class x code. Only the backend's insufficient space (200002) is a full storage.
+    it.each([
+        {
+            label: 'insufficient space',
+            error: new ValidationError('Storage quota exceeded', 200002),
+            banner: TransferManagerBannerType.StorageFull,
+        },
+        { label: 'another validation error', error: new ValidationError('Name taken', 2500), banner: undefined },
+        {
+            label: 'not a validation error',
+            error: Object.assign(new Error('Storage quota exceeded'), { code: 200002 }),
+            banner: undefined,
+        },
+    ])('should set the banner to $banner for $label', async ({ error, banner }) => {
+        useTransferManagerStore.getState().setBannerType(undefined);
+        subscribeToUploadEvents();
+        const [[, callback]] = vi.mocked(uploadManager.subscribeToEvents).mock.calls.slice(-1);
+
+        await callback({ type: 'file:error', uploadId: 'upload1', error, isForPhotos: false }, {} as any);
+
+        expect(useTransferManagerStore.getState().bannerType).toBe(banner);
     });
 });

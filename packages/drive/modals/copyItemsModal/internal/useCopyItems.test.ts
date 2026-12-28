@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 
 import { BusDriverEventName } from '../../../modules/busDriver';
-import { NodeType, NodeWithSameNameExistsValidationError, generateNodeUid } from '../../../sdk';
+import { NodeType, NodeWithSameNameExistsValidationError, ValidationError, generateNodeUid } from '../../../sdk';
 import { useCopyItems } from './useCopyItems';
 
 const mockCopyNodes = vi.fn();
@@ -86,6 +86,26 @@ describe('useCopyItems', () => {
         expect(mockShowCopiedItemsNotifications).toHaveBeenCalledWith(
             [copyOf(item2)],
             [{ error: 'Something went wrong, please try again later' }],
+            expect.any(Function)
+        );
+    });
+
+    // Error guessing: backend refusal 200002 (insufficient space) on copy. The SDK's message is meant for the user.
+    it('shows the storage quota error of an item as is, and copies the next item', async () => {
+        mockCopyNodes.mockImplementation(async function* (items: (typeof item1)[]) {
+            for (const { uid, name } of items) {
+                yield name === item1.name
+                    ? { uid, ok: false, error: new ValidationError('Storage quota exceeded', 200002) }
+                    : { uid, ok: true, newUid: copyUidOf(uid) };
+            }
+        });
+
+        await copyItems();
+
+        expect(mockGetAvailableName).not.toHaveBeenCalled();
+        expect(mockShowCopiedItemsNotifications).toHaveBeenCalledWith(
+            [copyOf(item2)],
+            [{ error: 'Storage quota exceeded' }],
             expect.any(Function)
         );
     });

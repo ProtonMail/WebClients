@@ -1,6 +1,6 @@
 import type { NodeEntity, NodeOrUid, UploadMetadata } from '@protontech/drive-sdk';
 
-import { NodeType, NodeWithSameNameExistsValidationError } from '../../../sdk';
+import { NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '../../../sdk';
 import type { FakeDriveClient } from './fakeDriveClients';
 
 const uidOf = (node: NodeOrUid) => (typeof node === 'string' ? node : node.uid);
@@ -14,11 +14,18 @@ export type FakeUploadsVolume = {
     hasNode: (uid: string) => boolean;
     setNode: (node: NodeEntity) => void;
     createFileNode: (fields: Partial<NodeEntity>, size: number) => NodeEntity;
+    /** Bytes the user can still upload; unlimited when undefined. */
+    availableSpace?: number;
 };
 
 // As the backend (422, 2500, `ConflictException::LINK_EXISTS_MESSAGE`) and the SDK, which adds the existing node.
 const sameNameError = (existing: NodeEntity) =>
     new NodeWithSameNameExistsValidationError('A file or folder with that name already exists', 2500, existing.uid);
+
+// As the backend (422, 200002 `INSUFFICIENT_SPACE`, "Storage quota exceeded") and the SDK, which turns it into a
+// ValidationError.
+const INSUFFICIENT_SPACE = 200002;
+const quotaExceededError = () => new ValidationError('Storage quota exceeded', INSUFFICIENT_SPACE);
 
 // As the SDK's `splitExtension` and `joinNameAndExtension`.
 const splitExtension = (name: string) => {
@@ -30,11 +37,13 @@ const joinNameAndExtension = (name: string, index: number, extension: string) =>
 
 /**
  * Serves file uploads on `drive`, as the SDK and the backend do: a name taken by a live item in the
- * folder fails with the same-name error, a new file gets the uid `<volume>~upload-<n>`,
- * and a new revision replaces the active one. The uploader reads the whole stream, then completes.
+ * folder fails with the same-name error, a file larger than `availableSpace` fails with the quota error before
+ * any byte is read, a new file gets the uid `<volume>~upload-<n>`, and a new revision replaces the active one.
+ * Each upload takes its size from `availableSpace`. The uploader reads the whole stream, then completes.
  */
 export const serveUploads = (drive: FakeDriveClient, volume: FakeUploadsVolume) => {
     let createdNodes = 0;
+    let availableSpace = volume.availableSpace ?? Infinity;
     const nextUid = (kind: string) => {
         let uid: string;
         do {
@@ -44,13 +53,17 @@ export const serveUploads = (drive: FakeDriveClient, volume: FakeUploadsVolume) 
     };
 
     // The SDK starts the upload in the background: a conflict or an error comes out of `completion()`.
-    const createUploader = (upload: (size: number) => Promise<NodeEntity>) => {
+    // The backend checks the quota when the upload creates its draft, from the size the SDK announces.
+    const createUploader = (expectedSize: number | null, upload: (size: number) => Promise<NodeEntity>) => {
         const uploadFromStream = async (
             stream: ReadableStream,
             _thumbnails: unknown,
             onProgress?: (n: number) => void
         ) => {
             const promise = (async () => {
+                if ((expectedSize ?? 0) > availableSpace) {
+                    throw quotaExceededError();
+                }
                 const reader = stream.getReader();
                 let uploadedBytes = 0;
                 for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
@@ -58,6 +71,7 @@ export const serveUploads = (drive: FakeDriveClient, volume: FakeUploadsVolume) 
                     onProgress?.(uploadedBytes);
                 }
                 const node = await upload(uploadedBytes);
+                availableSpace -= uploadedBytes;
                 return { nodeUid: node.uid, nodeRevisionUid: node.activeRevision?.uid ?? '' };
             })();
             // Handled by `completion()`: not an unhandled rejection before the app awaits it.
@@ -80,7 +94,7 @@ export const serveUploads = (drive: FakeDriveClient, volume: FakeUploadsVolume) 
     // The backend checks the name when the upload creates its draft.
     drive.getFileUploader = async (parent, name, metadata) => {
         const parentUid = uidOf(parent);
-        return createUploader(async (size) => {
+        return createUploader(metadata.expectedSize, async (size) => {
             const existing = volume.findChild(parentUid, name);
             if (existing) {
                 throw sameNameError(existing);
@@ -96,7 +110,7 @@ export const serveUploads = (drive: FakeDriveClient, volume: FakeUploadsVolume) 
 
     drive.getFileRevisionUploader = async (nodeOrUid, metadata) => {
         const uid = uidOf(nodeOrUid);
-        return createUploader(async (size) => {
+        return createUploader(metadata.expectedSize, async (size) => {
             const file = volume.createFileNode(withMetadata(await volume.getNode(uid), metadata), size);
             const revised = file.activeRevision
                 ? { ...file, activeRevision: { ...file.activeRevision, uid: nextUid('revision') } }
