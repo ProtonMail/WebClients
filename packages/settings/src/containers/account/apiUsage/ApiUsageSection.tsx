@@ -93,15 +93,11 @@ const getMetrics = (app: ApiUsageApp, totals: ReturnType<typeof sumUsage>) => {
 
 /** The page's description: whose calls to which API the page shows */
 export const getApiUsageIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
-    // Translate's pricing card says where its credits come from
-    if (app === APPS.PROTONTRANSLATE) {
-        return isOrganizationAdmin
-            ? c('Info').t`Calls to the ${TRANSLATE_APP_NAME} API by your organization.`
-            : c('Info').t`Your calls to the ${TRANSLATE_APP_NAME} API.`;
-    }
+    // A single variable for both apps: the same msgid with two different variable names would fail i18n validation
+    const appName = app === APPS.PROTONTRANSLATE ? TRANSLATE_APP_NAME : LUMO_APP_NAME;
     return isOrganizationAdmin
-        ? c('Info').t`Calls to the ${LUMO_APP_NAME} API by your organization.`
-        : c('Info').t`Your calls to the ${LUMO_APP_NAME} API.`;
+        ? c('Info').t`Calls to the ${appName} API by your organization.`
+        : c('Info').t`Your calls to the ${appName} API.`;
 };
 
 /**
