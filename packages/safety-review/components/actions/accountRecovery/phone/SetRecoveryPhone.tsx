@@ -6,9 +6,9 @@ import { updateRecoveryPhoneValue } from '@proton/account/recovery/accountRecove
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';

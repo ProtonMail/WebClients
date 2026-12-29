@@ -5,11 +5,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
+import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
-import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

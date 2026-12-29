@@ -7,6 +7,8 @@ import { userSettingsThunk } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -14,13 +16,11 @@ import { CacheType } from '@proton/redux-utilities/interface';
 import { renameSecurityKey } from '@proton/shared/lib/api/settings';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
-import Form from '../../../components/form/Form';
 import type { ModalProps } from '../../../components/modalTwo/Modal';
 import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import useFormErrors from '../../../components/v2/useFormErrors';
 import useErrorHandler from '../../../hooks/useErrorHandler';
 import { maxSecurityKeyNameLength } from './constants';
 

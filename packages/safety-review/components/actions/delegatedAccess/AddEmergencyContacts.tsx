@@ -6,7 +6,7 @@ import { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outg
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { AddContactInputs } from '@proton/delegated-access/shared/outgoing/AddContactInputs';
 import useLoading from '@proton/hooks/useLoading';

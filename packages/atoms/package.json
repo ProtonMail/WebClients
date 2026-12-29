@@ -33,6 +33,8 @@
         "./helpers/inertProps": "./src/helpers/inertProps.ts",
         "./helpers/isFocusable": "./src/helpers/isFocusable.ts",
         "./helpers/useSvgId": "./src/helpers/useSvgId.ts",
+        "./Form/Form": "./src/Form/Form.tsx",
+        "./Form/useFormErrors": "./src/Form/useFormErrors.ts",
         "./Href/Href": "./src/Href/Href.tsx",
         "./InlineLinkButton/InlineLinkButton": "./src/InlineLinkButton/InlineLinkButton.tsx",
         "./Input/Input": "./src/Input/Input.tsx",

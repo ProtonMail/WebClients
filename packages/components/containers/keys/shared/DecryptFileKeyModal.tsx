@@ -6,6 +6,7 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -19,7 +20,6 @@ import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import PasswordInputTwo from '../../../components/v2/input/PasswordInput';
-import useFormErrors from '../../../components/v2/useFormErrors';
 
 interface Props extends ModalProps {
     privateKeyInfo: ArmoredKeyWithInfo;

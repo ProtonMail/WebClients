@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { FormFieldValidator } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import type { FormFieldValidator } from '@proton/components/components/v2/useFormErrors';
 import {
     type BillingAddress,
     billingCountryValidator,

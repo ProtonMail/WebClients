@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
 import { useNewCodeLinks, useNotifyCodeSent } from '../hooks/useNewCodeLinks';

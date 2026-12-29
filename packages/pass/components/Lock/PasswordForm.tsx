@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Form from '@proton/components/components/form/Form';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 
 import { usePasswordForm } from '../../hooks/auth/usePasswordForm';

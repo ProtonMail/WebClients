@@ -9,6 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import useLoading from '@proton/hooks/useLoading';
@@ -23,7 +24,6 @@ import noop from '@proton/utils/noop';
 
 import { Tabs } from '../../components/tabs/Tabs';
 import PasswordInputTwo from '../../components/v2/input/PasswordInput';
-import useFormErrors from '../../components/v2/useFormErrors';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import useLocalState from '../../hooks/useLocalState';
 import AuthSecurityKeyContent from '../account/fido/AuthSecurityKeyContent';

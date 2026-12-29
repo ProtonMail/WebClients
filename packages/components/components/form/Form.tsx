@@ -1,22 +1,2 @@
-import type { ComponentPropsWithoutRef } from 'react';
-
-import { InputFieldContext } from '@proton/atoms/InputField/InputFieldContext';
-
-type FormProps = ComponentPropsWithoutRef<'form'> & { dense?: boolean };
-
-const Form = ({ dense, ...props }: FormProps) => {
-    return (
-        <InputFieldContext.Provider value={{ dense }}>
-            <form
-                method="post"
-                {...props}
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    props.onSubmit?.(event);
-                }}
-            />
-        </InputFieldContext.Provider>
-    );
-};
-
-export default Form;
+// TODO(INWEB-1887): remove once Drive and Docs import Form from Atoms.
+export { Form as default } from '@proton/atoms/Form/Form';

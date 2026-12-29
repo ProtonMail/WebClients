@@ -9,6 +9,8 @@ import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -24,7 +26,6 @@ import { getIsAccountRecoveryAvailable } from '@proton/shared/lib/helpers/recove
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
-import Form from '../../components/form/Form';
 import SettingsLink from '../../components/link/SettingsLink';
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import Modal from '../../components/modalTwo/Modal';
@@ -37,7 +38,6 @@ import PasswordStrengthIndicator, {
     useLoadPasswordStrengthIndicatorWasm,
 } from '../../components/passwordStrengthIndicator/PasswordStrengthIndicator';
 import PasswordInputTwo from '../../components/v2/input/PasswordInput';
-import useFormErrors from '../../components/v2/useFormErrors';
 import useBeforeUnload from '../../hooks/useBeforeUnload';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import GenericError from '../error/GenericError';

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { TotpInputField } from '@proton/components/containers/account/totp/TotpInputs';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 

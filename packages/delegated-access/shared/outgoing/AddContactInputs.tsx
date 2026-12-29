@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import type { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outgoing/useAddContactInputs';
+import type { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';

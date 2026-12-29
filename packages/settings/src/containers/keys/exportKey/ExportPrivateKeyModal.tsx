@@ -5,8 +5,9 @@ import { CryptoProxy } from '@protontech/crypto';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
@@ -14,7 +15,6 @@ import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
 import useLoading from '@proton/hooks/useLoading';
 import { queryUnlock } from '@proton/shared/lib/api/user';

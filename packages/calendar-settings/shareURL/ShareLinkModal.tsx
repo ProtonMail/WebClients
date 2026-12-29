@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { getPrimaryCalendarKey } from '@proton/calendar/crypto/keys/helpers';
 import {
@@ -13,7 +14,6 @@ import {
     getCreatePublicLinkPayload,
     transformLinksFromAPI,
 } from '@proton/calendar/sharing/shareUrl/shareUrl';
-import Form from '@proton/components/components/form/Form';
 import type { BasicModalProps } from '@proton/components/components/modalTwo/BasicModal';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import Option from '@proton/components/components/option/Option';

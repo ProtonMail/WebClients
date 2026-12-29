@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 
 import ProtonSubdomainClaimContent, {
     getProtonSubdomainClaimTitle,
 } from '../../../../containers/organization/protonSubdomain/ProtonSubdomainClaimContent';
 import useProtonSubdomainClaim from '../../../../containers/organization/protonSubdomain/useProtonSubdomainClaim';
-import Form from '../../../form/Form';
 import ModalTwoContent from '../../../modalTwo/ModalContent';
 import ModalTwoFooter from '../../../modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../modalTwo/ModalHeader';

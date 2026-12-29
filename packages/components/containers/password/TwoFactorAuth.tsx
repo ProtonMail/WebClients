@@ -3,6 +3,8 @@ import { type MutableRefObject, useEffect, useImperativeHandle, useRef, useState
 import { c } from 'ttag';
 
 import { useFido2Action } from '@proton/account/fido/useFido2Action';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import type { TwoFactorCredentials } from '@proton/shared/lib/api/auth';
 import type { Fido2Response } from '@proton/shared/lib/authentication/interface';
@@ -11,9 +13,7 @@ import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { type AuthenticationCredentialsPayload, getAuthentication } from '@proton/shared/lib/webauthn/get';
 import isTruthy from '@proton/utils/isTruthy';
 
-import Form from '../../components/form/Form';
 import { Tabs } from '../../components/tabs/Tabs';
-import useFormErrors from '../../components/v2/useFormErrors';
 import AuthSecurityKeyContent from '../account/fido/AuthSecurityKeyContent';
 import { TotpInputField, TotpRecoveryCodeInputField } from '../account/totp/TotpInputs';
 

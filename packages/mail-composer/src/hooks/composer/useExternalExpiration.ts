@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 
 export const useExternalExpiration = (message?: MessageState) => {
