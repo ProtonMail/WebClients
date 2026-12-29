@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TimeInput from '@proton/components/components/input/TimeInput';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getMinScheduleTime } from '@proton/mail-message/helpers/schedule';
 import useFutureTimeDate from '@proton/mail-message/hooks/message/useFutureTimeDate';

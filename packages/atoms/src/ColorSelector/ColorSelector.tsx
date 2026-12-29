@@ -16,7 +16,7 @@ interface Props {
     autoFocus?: boolean;
 }
 
-const ColorSelector = ({ selected, onChange, className, colors, inline = false, autoFocus }: Props) => {
+export const ColorSelector = ({ selected, onChange, className, colors, inline = false, autoFocus }: Props) => {
     const uid = useInstance(() => generateUID('color-selector'));
 
     return (
@@ -62,5 +62,3 @@ const ColorSelector = ({ selected, onChange, className, colors, inline = false, 
         </ul>
     );
 };
-
-export default ColorSelector;

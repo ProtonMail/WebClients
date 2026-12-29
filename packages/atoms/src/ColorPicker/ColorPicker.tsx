@@ -3,18 +3,18 @@ import { useState } from 'react';
 import tinycolor from 'tinycolor2';
 import { c } from 'ttag';
 
-import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
-import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
-import type { DropdownButtonProps } from '@proton/atoms/Dropdown/DropdownButton';
-import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
 import { ACCENT_COLORS_MAP, getColorName } from '@proton/shared/lib/colors';
 import { omit } from '@proton/shared/lib/helpers/object';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
-import ColorSelector from '../color/ColorSelector';
+import { ColorSelector } from '../ColorSelector/ColorSelector';
+import { Dropdown } from '../Dropdown/Dropdown';
+import { DropdownButton } from '../Dropdown/DropdownButton';
+import type { DropdownButtonProps } from '../Dropdown/DropdownButton';
+import { DropdownSizeUnit } from '../Dropdown/utils';
+import { usePopperAnchor } from '../Popper/usePopperAnchor';
 
 interface OwnProps {
     color?: string;
@@ -33,7 +33,13 @@ const getOptions = () => {
     return Object.values(ACCENT_COLORS_MAP).map(({ color, getName }) => ({ value: color, label: getName() }));
 };
 
-const ColorPicker = ({ color = '#5252CC', onChange, displayColorName = true, onClickColorPicker, ...rest }: Props) => {
+export const ColorPicker = ({
+    color = '#5252CC',
+    onChange,
+    displayColorName = true,
+    onClickColorPicker,
+    ...rest
+}: Props) => {
     const options = getOptions();
     const [uid] = useState(generateUID('dropdown'));
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
@@ -94,5 +100,3 @@ const ColorPicker = ({ color = '#5252CC', onChange, displayColorName = true, onC
         </>
     );
 };
-
-export default ColorPicker;

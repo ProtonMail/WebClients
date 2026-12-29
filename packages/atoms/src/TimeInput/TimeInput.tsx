@@ -5,18 +5,19 @@ import type { Locale } from 'date-fns';
 import { addMinutes, format, parse, startOfDay } from 'date-fns';
 import { c, msgid } from 'ttag';
 
-import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
-import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
-import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import type { InputProps } from '@proton/atoms/Input/Input';
-import { Input } from '@proton/atoms/Input/Input';
-import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import { findLongestMatchingIndex } from '@proton/shared/lib/helpers/string';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import generateUID from '@proton/utils/generateUID';
 import noop from '@proton/utils/noop';
 import withDecimalPrecision from '@proton/utils/withDecimalPrecision';
+
+import { Dropdown } from '../Dropdown/Dropdown';
+import { DropdownMenu } from '../Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '../Dropdown/DropdownMenuButton';
+import type { InputProps } from '../Input/Input';
+import { Input } from '../Input/Input';
+import { usePopperAnchor } from '../Popper/usePopperAnchor';
 
 const toFormatted = (value: Date, locale: Locale) => {
     return format(value, 'p', { locale });
@@ -26,7 +27,7 @@ const fromFormatted = (value: string, locale: Locale) => {
     return parse(value, 'p', new Date(), { locale });
 };
 
-const formatDuration = (label: string, minutes: number) => {
+const formatDuration = (minutes: number) => {
     const hours = withDecimalPrecision(minutes / 60, 1);
     const hoursInt = Math.floor(hours);
 
@@ -79,8 +80,8 @@ const formatDuration = (label: string, minutes: number) => {
     };
 };
 
-const getDurationOptionDisplay = (label: string, minutes: number) => {
-    const { shortText, longText } = formatDuration(label, minutes);
+const getDurationOptionDisplay = (minutes: number) => {
+    const { shortText, longText } = formatDuration(minutes);
 
     return (
         <>
@@ -117,7 +118,7 @@ interface Props extends Omit<InputProps, 'onChange' | 'min' | 'max' | 'value'> {
     preventNextDayOverflow?: boolean; // If we have a min hour, we may want to avoid having calculated options overflowing on the next day
 }
 
-const TimeInput = ({
+export const TimeInput = ({
     onChange,
     value,
     interval = 30,
@@ -155,7 +156,7 @@ const TimeInput = ({
                 label,
                 display: displayDuration ? (
                     <>
-                        {label} ({getDurationOptionDisplay(label, minutes)})
+                        {label} ({getDurationOptionDisplay(minutes)})
                     </>
                 ) : (
                     label
@@ -360,5 +361,3 @@ const TimeInput = ({
         </>
     );
 };
-
-export default TimeInput;

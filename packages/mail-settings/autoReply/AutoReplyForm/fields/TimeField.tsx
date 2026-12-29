@@ -1,4 +1,4 @@
-import TimeInput from '@proton/components/components/input/TimeInput';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 
 import AutoReplyField from './AutoReplyField';
 
