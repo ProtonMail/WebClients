@@ -5,9 +5,8 @@ import { c, msgid } from 'ttag';
 
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import type { OptionProps } from '@proton/atoms/Option/Option';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
-
-import type { OptionProps } from '../option/Option';
 
 interface Props<V> {
     id: string;

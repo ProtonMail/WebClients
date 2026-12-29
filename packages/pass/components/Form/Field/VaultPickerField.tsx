@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import clsx from '@proton/utils/clsx';
 

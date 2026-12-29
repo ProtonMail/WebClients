@@ -3,9 +3,9 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Option } from '@proton/atoms/Option/Option';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { RetentionRuleProduct, RetentionRuleScopeType } from '@proton/shared/lib/interfaces/RetentionRule';

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
 import { SettingsSelectRow } from '@proton/components/containers/account/SettingsSelectRow';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';

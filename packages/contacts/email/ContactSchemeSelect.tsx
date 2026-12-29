@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
 import type { CONTACT_PGP_SCHEMES } from '@proton/shared/lib/constants';

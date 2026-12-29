@@ -5,6 +5,7 @@ import type { Input } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { Marks } from '@proton/atoms/Marks/Marks';
+import { Option } from '@proton/atoms/Option/Option';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
 import { canonicalizeEmail } from '@proton/shared/lib/helpers/email';
@@ -25,7 +26,6 @@ import {
 } from '../../addressesAutocomplete/helper';
 import AutocompleteList from '../../autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '../../autocomplete/useAutocomplete';
-import Option from '../../option/Option';
 
 interface Props extends Omit<InputFieldProps<typeof Input>, 'value' | 'onChange'> {
     id: string;

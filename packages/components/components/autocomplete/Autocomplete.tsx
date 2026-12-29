@@ -3,9 +3,9 @@ import { useRef } from 'react';
 
 import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
+import { Option } from '@proton/atoms/Option/Option';
 import type { MatchChunk } from '@proton/shared/lib/helpers/regex';
 
-import Option from '../option/Option';
 import AutocompleteList from './AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from './useAutocomplete';
 

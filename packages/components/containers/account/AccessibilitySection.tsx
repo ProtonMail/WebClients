@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Option } from '@proton/atoms/Option/Option';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcChevronUpDown } from '@proton/icons/icons/IcChevronUpDown';
 import { IcPauseAnimation } from '@proton/icons/icons/IcPauseAnimation';
@@ -14,7 +15,6 @@ import { MotionModeSetting, ThemeFeatureSetting, ThemeFontFaceSetting } from '@p
 import { ThemeFontSizeSettingMap, getThemeFontFaceEntries, getThemeFontSizeEntries } from '@proton/theme/themes';
 import clsx from '@proton/utils/clsx';
 
-import Option from '../../components/option/Option';
 import { SettingsIconRow } from './SettingsIconRow';
 import { SettingsSelectRow } from './SettingsSelectRow';
 import { SettingsToggleRow } from './SettingsToggleRow';

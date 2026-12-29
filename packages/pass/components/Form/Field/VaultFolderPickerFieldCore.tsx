@@ -3,8 +3,8 @@ import { type FC, useMemo } from 'react';
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { resolveFolderPath } from '../../../lib/folders/folder.utils';

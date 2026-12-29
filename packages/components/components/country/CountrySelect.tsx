@@ -4,10 +4,10 @@ import { useCallback, useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { OptionProps } from '@proton/atoms/Option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import generateUID from '@proton/utils/generateUID';
 
-import type { OptionProps } from '../option/Option';
-import Option from '../option/Option';
 import type { SearcheableSelectProps } from '../selectTwo/SearchableSelect';
 import SearchableSelect from '../selectTwo/SearchableSelect';
 import { defaultFilterFunction } from '../selectTwo/helpers';

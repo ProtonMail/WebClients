@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { Input } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
+import { Option } from '@proton/atoms/Option/Option';
 import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
-import Option from '@proton/components/components/option/Option';
 import {
     getIsSectionAvailable,
     getIsSubrouteAvailable,

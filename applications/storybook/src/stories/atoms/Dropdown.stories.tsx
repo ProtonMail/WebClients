@@ -14,9 +14,9 @@ import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import { Option } from '@proton/atoms/Option/Option';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 

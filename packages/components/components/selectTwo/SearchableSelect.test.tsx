@@ -1,8 +1,8 @@
 import { render } from '@testing-library/react';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 
-import Option from '../option/Option';
 import SearchableSelect from './SearchableSelect';
 
 describe('SearchableSelect accessible name', () => {

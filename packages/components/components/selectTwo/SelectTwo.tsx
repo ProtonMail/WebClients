@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import { Option } from '@proton/atoms/Option/Option';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { normalize } from '@proton/shared/lib/helpers/string';
 import clsx from '@proton/utils/clsx';
 
-import Option from '../option/Option';
 import SelectButton from './SelectButton';
 import { SelectDisplayValue } from './SelectDisplayValue';
 import SelectOptions from './SelectOptions';

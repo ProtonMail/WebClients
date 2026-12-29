@@ -25,9 +25,8 @@ vi.mock('../../selectTwo/SelectTwo', () => ({
     __esModule: true,
     default: ({ children }: { children: ReactNode }) => <ul>{children}</ul>,
 }));
-vi.mock('../../option/Option', () => ({
-    __esModule: true,
-    default: ({ value }: { value: Plan }) => <li data-testid="plan-option">{value.Name}</li>,
+vi.mock('@proton/atoms/Option/Option', () => ({
+    Option: ({ value }: { value: Plan }) => <li data-testid="plan-option">{value.Name}</li>,
 }));
 vi.mock('../config/useUpsellConfig', () => ({
     __esModule: true,

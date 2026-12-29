@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';
 import { IcCheckmarkCircle } from '@proton/icons/icons/IcCheckmarkCircle';

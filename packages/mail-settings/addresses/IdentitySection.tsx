@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import { SettingsSelectRow } from '@proton/components/containers/account/SettingsSelectRow';

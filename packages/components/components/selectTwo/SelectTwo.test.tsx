@@ -2,8 +2,8 @@ import type { RenderResult } from '@testing-library/react';
 import { fireEvent, render, within } from '@testing-library/react';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 
-import Option from '../option/Option';
 import SelectTwo from './SelectTwo';
 
 function renderBasicSelect() {

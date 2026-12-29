@@ -3,9 +3,9 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Option } from '@proton/atoms/Option/Option';
 import type { Tab } from '@proton/atoms/Tabs/Tabs';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcFire } from '@proton/icons/icons/IcFire';

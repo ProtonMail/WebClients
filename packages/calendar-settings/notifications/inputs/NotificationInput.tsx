@@ -1,7 +1,7 @@
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
+import { Option } from '@proton/atoms/Option/Option';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import {
     NOTIFICATION_INPUT_ID,

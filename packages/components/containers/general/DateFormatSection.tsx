@@ -4,6 +4,7 @@ import { userSettingsActions } from '@proton/account/userSettings';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Option } from '@proton/atoms/Option/Option';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCalendarToday } from '@proton/icons/icons/IcCalendarToday';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -14,7 +15,6 @@ import { loadDateLocale } from '@proton/shared/lib/i18n/loadLocale';
 import { SETTINGS_DATE_FORMAT, type UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import { getDefaultDateFormat } from '@proton/shared/lib/settings/helper';
 
-import Option from '../../components/option/Option';
 import { SettingsIconRow } from '../account/SettingsIconRow';
 import { SettingsSelectRow } from '../account/SettingsSelectRow';
 import { getAutomaticText } from './helper';
