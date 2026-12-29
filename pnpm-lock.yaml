@@ -7573,9 +7573,6 @@ importers:
       react-virtualized:
         specifier: 'catalog:'
         version: 9.22.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      tabbable:
-        specifier: 'catalog:'
-        version: 6.5.3
       tinycolor2:
         specifier: 'catalog:'
         version: 1.6.0
@@ -7652,6 +7649,9 @@ importers:
       react-redux:
         specifier: 'catalog:'
         version: 9.3.1(@types/react@18.3.33)(react@18.3.1)(redux@5.0.1)
+      tabbable:
+        specifier: 'catalog:'
+        version: 6.5.3
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'

@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import type { PopperPlacement, PopperPosition } from '@proton/atoms/Popper/interface';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { allPopperPlacements } from '@proton/atoms/Popper/utils';
@@ -25,7 +26,6 @@ import noop from '@proton/utils/noop';
 
 import useDropdownArrowNavigation from '../../hooks/useDropdownArrowNavigation';
 import { useIsNgc } from '../../hooks/useIsNgc';
-import useFocusTrap from '../focus/useFocusTrap';
 import type { DropdownSize } from './utils';
 import { DropdownSizeUnit, getHeightValue, getMaxSizeValue, getProp, getWidthValue } from './utils';
 

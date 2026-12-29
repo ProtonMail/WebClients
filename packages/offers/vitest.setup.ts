@@ -25,11 +25,11 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
 }));
 
 // Due to a JSDom issue `dialog` tag is not understood correctly: https://github.com/jsdom/jsdom/issues/3294
-vi.mock('@proton/components/components/dialog/Dialog', async () => {
+vi.mock('@proton/atoms/Dialog/Dialog', async () => {
     const { forwardRef, createElement } = await vi.importActual<any>('react');
     return {
         __esModule: true,
-        default: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
+        Dialog: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
     };
 });
 

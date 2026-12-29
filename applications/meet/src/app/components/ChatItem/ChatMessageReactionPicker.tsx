@@ -5,9 +5,9 @@ import type { VirtualElement } from '@floating-ui/dom';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { Popper } from '@proton/atoms/Popper/Popper';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { useFlag } from '@proton/unleash/useFlag';

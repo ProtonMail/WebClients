@@ -1,5 +1,7 @@
 import { type ElementType, createContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { Dialog } from '@proton/atoms/Dialog/Dialog';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { Portal } from '@proton/atoms/Portal/Portal';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
@@ -10,8 +12,6 @@ import { modalTwoRootClassName } from '@proton/shared/lib/busy/busy';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
-import Dialog from '../dialog/Dialog';
-import useFocusTrap from '../focus/useFocusTrap';
 import { useModalPosition } from './modalPositions';
 
 import './Modal.scss';

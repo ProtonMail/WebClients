@@ -3,8 +3,8 @@ import { Suspense, lazy, memo, useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';

@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 
 import InnerModalContent from './InnerModal/InnerModalContent';
