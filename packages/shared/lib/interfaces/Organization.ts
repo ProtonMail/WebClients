@@ -16,7 +16,7 @@ export interface Organization {
     ID: string;
     Name: string;
     DisplayName: string; // DEPRECATED
-    /** @deprecated An organization can hold several subscriptions, so it has no single plan. See .agents/skills/subscriptions-and-entitlements/SKILL.md. */
+    /** @deprecated An organization can hold several subscriptions, so it has no single plan. See .flanders/skills/payments-review/access.md. */
     PlanName: PLANS;
     VPNPlanName: string;
     TwoFactorRequired: ORGANIZATION_TWOFA_SETTING; // If 0, 2FA not required, if 1, 2FA required for admins only, if 2, 2FA required for all
