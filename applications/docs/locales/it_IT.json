@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Sono state rilevate potenziali fughe di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "Sono state rilevate potenziali perdite di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } e 1 altra potenziale fuga di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "${ name } e 1 altra potenziale perdita di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "È stata rilevata una potenziale fuga di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "È stata rilevata una potenziale perdita di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "È stata rilevata una potenziale fuga di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "È stata rilevata una potenziale perdita di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "È stata rilevata una potenziale fuga di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "È stata rilevata una potenziale perdita di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Le tue informazioni sono state trovate in almeno una fuga di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "Le tue informazioni sono state trovate in almeno una perdita di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ]
     },
     "Action": {
@@ -38,7 +38,7 @@
         "Azioni"
       ],
       "Activate recovery": [
-        "Attiva il ripristino"
+        "Attiva il recupero"
       ],
       "Add": [
         "Aggiungi"
@@ -69,7 +69,7 @@
         "Allega screenshot"
       ],
       "Attention required": [
-        "Attenzione"
+        "Attenzione richiesta"
       ],
       "Authenticate": [
         "Autentica"
@@ -93,16 +93,16 @@
         "Cambia la password"
       ],
       "Change sort order": [
-        "Cambia l'ordine"
+        "Cambia l'ordinamento"
       ],
       "Chat with us": [
         "Chatta con noi"
       ],
       "Clear": [
-        "Cancella"
+        "Pulisci"
       ],
       "Clear all": [
-        "Cancella tutto"
+        "Pulisci tutto"
       ],
       "Close": [
         "Chiudi"
@@ -147,7 +147,7 @@
         "Copia l'indirizzo"
       ],
       "Copy as markdown": [
-        "Copia come markdown"
+        "Copia come Markdown"
       ],
       "Copy invite link": [
         "Copia il link di invito"
@@ -165,7 +165,7 @@
         "Crea una copia"
       ],
       "Create new ${ SHEETS_APP_NAME }": [
-        "Crea nuova ${ SHEETS_APP_NAME }"
+        "Crea nuovo ${ SHEETS_APP_NAME }"
       ],
       "Create new password": [
         "Crea una nuova password"
@@ -225,7 +225,7 @@
         "Modifica i dettagli di accesso"
       ],
       "enable desktop notifications": [
-        "abilitare le notifiche desktop"
+        "attivare le notifiche desktop"
       ],
       "Encrypted": [
         "Crittografato"
@@ -261,7 +261,7 @@
         "Ottieni ${ planName } per ${ priceCoupon }"
       ],
       "Get ${ planOrAppName }": [
-        "Scegli ${ planOrAppName }"
+        "Ottieni ${ planOrAppName }"
       ],
       "Get the apps": [
         "Ottieni le app"
@@ -294,16 +294,16 @@
         "Aiuto e feedback"
       ],
       "Help and resources": [
-        "Aiuto e risorse utili"
+        "Aiuto e risorse"
       ],
       "Hide": [
         "Nascondi"
       ],
       "Hide more benefits": [
-        "Nascondi maggiori benefici"
+        "Nascondi più vantaggi"
       ],
       "Hide selected files": [
-        "Nascondi i file selezionati."
+        "Nascondi i file selezionati"
       ],
       "Import": [
         "Importa"
@@ -327,7 +327,7 @@
         "Scopri di più"
       ],
       "Make a copy": [
-        "Fare una copia"
+        "Crea una copia"
       ],
       "Manage advanced account protections": [
         "Gestisci le protezioni avanzate dell'account"
@@ -402,7 +402,7 @@
         "OK"
       ],
       "Okay": [
-        "Ok"
+        "OK"
       ],
       "Open": [
         "Apri"
@@ -423,10 +423,10 @@
         "PDF (.pdf)"
       ],
       "Plain Text (.txt)": [
-        "Testo semplice (.txt)"
+        "Testo normale (.txt)"
       ],
       "Preview logs": [
-        "Mostra anteprima log."
+        "Mostra anteprima log"
       ],
       "Previous month": [
         "Mese precedente"
@@ -498,13 +498,13 @@
         "Ripristina"
       ],
       "Restore from trash": [
-        "Ripristina dal cestino"
+        "Ripristina dal Cestino"
       ],
       "Restore this version": [
         "Ripristina questa versione"
       ],
       "Restore this version?": [
-        "Ripristina questa versione?"
+        "Vuoi ripristinare questa versione?"
       ],
       "Restoring...": [
         "Ripristino..."
@@ -543,10 +543,10 @@
         "Scopri come"
       ],
       "See plan features": [
-        "Visualizza le caratteristiche del piano"
+        "Visualizza le funzionalità del piano"
       ],
       "See version history": [
-        "Visualizza la cronologia delle versioni"
+        "Visualizza la cronologia versioni"
       ],
       "Select ${ planOrAppName }": [
         "Seleziona ${ planOrAppName }"
@@ -561,7 +561,7 @@
         "Imposta frase di recupero"
       ],
       "Set up 2FA": [
-        "Configura 2FA"
+        "Configura la 2FA"
       ],
       "Set up a custom domain": [
         "Configura un dominio personalizzato"
@@ -576,7 +576,7 @@
         "Condividi"
       ],
       "Share your calendar with your team": [
-        "Condividi il tuo calendario con il tuo team"
+        "Condividi il calendario con il team"
       ],
       "Shared": [
         "Condiviso"
@@ -588,13 +588,13 @@
         "Mostra di più"
       ],
       "Show more benefits": [
-        "Mostra maggiori benefici"
+        "Mostra più vantaggi"
       ],
       "Show options": [
         "Mostra opzioni"
       ],
       "Sign out": [
-        "Esci dall'account"
+        "Esci"
       ],
       "Sign out of all accounts": [
         "Esci da tutti gli account"
@@ -603,7 +603,7 @@
         "Registrati"
       ],
       "Skip": [
-        "Salta"
+        "Ignora"
       ],
       "Skip to main content": [
         "Passa direttamente al contenuto principale"
@@ -618,7 +618,7 @@
         "Interrompi condivisione"
       ],
       "Stop uploading": [
-        "Interrompi il caricamento."
+        "Interrompi il caricamento"
       ],
       "Submit": [
         "Invia"
@@ -642,7 +642,7 @@
         "Attiva/Disattiva modalità debug"
       ],
       "Toggle subfolders of ${ itemName }": [
-        "Mostra/nascondi le sottocartelle di ${ itemName }"
+        "Mostra/Nascondi le sottocartelle di ${ itemName }"
       ],
       "Trashing...": [
         "Spostamento nel cestino..."
@@ -675,7 +675,7 @@
         "Effettua l'upgrade"
       ],
       "Upgrade for 200GB": [
-        "Effettua l'upgrade per 200GB"
+        "Effettua l'upgrade per 200 GB"
       ],
       "Upgrade now": [
         "Effettua l'upgrade ora"
@@ -753,8 +753,8 @@
         "${ LUMO_APP_NAME } assistente IA"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
-        "${ LUMO_APP_NAME } assistente AI (per ${ quantity } utente)",
-        "${ LUMO_APP_NAME } assistente AI (per ${ quantity } utenti)"
+        "Assistente AI ${ LUMO_APP_NAME } (per ${ quantity } utente)",
+        "Assistente AI ${ LUMO_APP_NAME } (per ${ quantity } utenti)"
       ],
       "${ LUMO_APP_NAME } AI license": [
         "Licenza AI di ${ LUMO_APP_NAME }"
@@ -776,7 +776,7 @@
         "${ price } per dominio"
       ],
       "${ price } per seat": [
-        "${ price } per posto"
+        "${ price } per licenza"
       ],
       "${ price } per user": [
         "${ price } per utente"
@@ -786,8 +786,8 @@
         "${ quantity } domini personalizzati"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licenza AI ${ LUMO_APP_NAME }",
-        "${ seats } licenze AI ${ LUMO_APP_NAME }"
+        "${ seats } licenza ${ LUMO_APP_NAME } AI",
+        "${ seats } licenze ${ LUMO_APP_NAME } AI"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } licenza ${ LUMO_APP_NAME }",
@@ -802,8 +802,8 @@
         "${ seats } licenze ${ MEET_APP_NAME }"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } posto dell'assistente alla scrittura",
-        "${ seats } posti dell'assistente alla scrittura"
+        "${ seats } licenza dell'assistente alla scrittura",
+        "${ seats } licenze dell'assistente alla scrittura"
       ],
       "${ users } user": [
         "${ users } utente",
@@ -819,7 +819,7 @@
         "Fornitore di servizi gestiti"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Le organizzazioni che dispongono dell'estensione “Managed Service Provider” possono creare e gestire organizzazioni affiliate."
+        "Le organizzazioni che dispongono del componente aggiuntivo Fornitore di servizi gestiti possono creare e gestire organizzazioni affiliate."
       ],
       "Servers": [
         "Server"
@@ -831,7 +831,7 @@
         "Assistente per la scrittura"
       ],
       "Writing assistant seats": [
-        "Posti dell'assistente alla scrittura"
+        "Licenze dell'assistente alla scrittura"
       ]
     },
     "Admin role name": {
@@ -841,7 +841,7 @@
     },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
-        "${ BRAND_NAME } applicazioni"
+        "Applicazioni ${ BRAND_NAME }"
       ]
     },
     "Assistant toggle": {
@@ -860,13 +860,13 @@
     },
     "b2b_trials_2025_Info": {
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews every ${ renewCycle } months. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Al termine del periodo di prova il ${ formattedDate1 }, diventerà un abbonamento a pagamento che si rinnova automaticamente ogni ${ renewCycle } mesi. Non ti verrà addebitato alcun costo se annulli prima del ${ formattedDate2 }."
+        "Al termine del periodo di prova, il ${ formattedDate1 }, diventerà un abbonamento a pagamento che si rinnova automaticamente ogni ${ renewCycle } mesi. Non ti verrà addebitato alcun costo se annulli prima del ${ formattedDate2 }."
       ],
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews monthly. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Al termine del periodo di prova il ${ formattedDate1 }, diventerà un abbonamento a pagamento che si rinnova automaticamente ogni mese. Non ti verrà addebitato alcun costo se annulli prima del ${ formattedDate2 }."
+        "Al termine del periodo di prova, il ${ formattedDate1 }, diventerà un abbonamento a pagamento che si rinnova automaticamente ogni mese. Non ti verrà addebitato alcun costo se annulli prima del ${ formattedDate2 }."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
-        "Puoi avere fino a ${ TRIAL_MAX_DEDICATED_IPS } server dedicati durante il periodo di prova."
+        "Puoi avere fino a ${ TRIAL_MAX_DEDICATED_IPS } server dedicato durante il periodo di prova."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "Puoi avere fino a ${ TRIAL_MAX_LUMO_SEATS } licenze ${ LUMO_SHORT_APP_NAME } durante il periodo di prova."
@@ -904,26 +904,26 @@
     },
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Garanzia di rimborso entro 30 giorni: annulla l'ordine entro 30 giorni dall'acquisto e contatta il nostro servizio clienti ${ customerSupportLink } per ottenere un rimborso."
+        "Garanzia di rimborso entro 30 giorni: annulla l'ordine entro 30 giorni dall'acquisto e contatta il nostro ${ customerSupportLink } per ottenere un rimborso."
       ]
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Applicazione desktop di ${ MAIL_APP_NAME }"
+        "App desktop di ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
-        "${ storageSize } di spazio d'archiviazione"
+        "${ storageSize } di spazio di archiviazione"
       ],
       "Unlimited folders, labels and filters": [
         "Cartelle, etichette e filtri illimitati"
       ],
       "Use your own email domain": [
-        "Usa il tuo dominio di posta personalizzato"
+        "Usa il tuo dominio email"
       ]
     },
     "BF2024: Offers": {
       "Billed at ${ amount } once": [
-        "Addebito di ${ amount } una volta"
+        "Addebitato una volta a ${ amount }"
       ]
     },
     "BF2024: Tooltip": {
@@ -934,6 +934,14 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } Applicazione desktop"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partire da gennaio 2027, ${ BRAND_NAME } richiederà iOS o iPadOS ${ nextMinimum } o versioni successive. Aggiorna il tuo dispositivo o usane un altro. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partire da gennaio 2027, ${ BRAND_NAME } richiederà Safari ${ nextMinimum } o versioni successive. Aggiorna Safari o passa a un browser supportato. ${ learnMore }"
       ]
     },
     "Bug category": {
@@ -947,7 +955,7 @@
         "Problema con l'applicazione"
       ],
       "Authenticator problem": [
-        "Problema con l'autenticatore"
+        "Problema con Authenticator"
       ],
       "Bridge problem": [
         "Problema con Bridge"
@@ -971,7 +979,7 @@
         "Problema con Drive"
       ],
       "Feature request": [
-        "Richiedi una funzionalità"
+        "Richiesta di funzionalità"
       ],
       "Import / export problem": [
         "Problema di importazione/esportazione"
@@ -986,7 +994,7 @@
         "Problema di configurazione manuale"
       ],
       "Meet problem": [
-        "Si è verificato un problema"
+        "Problema con Meet"
       ],
       "Other": [
         "Altro"
@@ -998,7 +1006,7 @@
         "Problema con i pagamenti"
       ],
       "Sheets problem": [
-        "Problema fogli"
+        "Problema Sheets"
       ],
       "Sign in problem": [
         "Problema di accesso"
@@ -1022,7 +1030,7 @@
         "Problema con l'aggiornamento"
       ],
       "VPN problem": [
-        "Problema con VPN"
+        "Problema con la VPN"
       ],
       "Website access problem": [
         "Problema di accesso al sito web"
@@ -1044,7 +1052,7 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB } di spazio d'archiviazione"
+        "${ maxSpaceTB } di spazio di archiviazione"
       ],
       "${ numberOfUsers } user": [
         "${ numberOfUsers } utente",
@@ -1060,7 +1068,7 @@
         "Tutte le funzionalità premium di ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Annulla ed effettua il downgrade"
+        "Annulla ed esegui il downgrade"
       ],
       "Cloud storage and sharing for large files": [
         "Archiviazione e condivisione nel cloud per file di grandi dimensioni"
@@ -1072,7 +1080,7 @@
         "Gestore di password crittografato"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Il nostro semplice, piano gratuito con email e spazio d'archiviazione crittografati end-to-end. Escluse le funzionalità premium."
+        "Il nostro piano Free di base con email e archiviazione crittografate end-to-end. Nessuna funzionalità premium inclusa."
       ],
       "Save ${ upsellSavings }": [
         "Risparmia ${ upsellSavings }"
@@ -1118,7 +1126,7 @@
         "Conformità con le normative sulla protezione dei dati"
       ],
       "Data never used for AI training": [
-        "I dati non vengono mai utilizzati per l’addestramento dell’IA"
+        "I dati non vengono mai utilizzati per l'addestramento dell'IA"
       ],
       "Full chat history with search": [
         "Cronologia chat completa con ricerca"
@@ -1133,10 +1141,10 @@
         "Più chat quotidiane"
       ],
       "Strict no-logs policy": [
-        "Rigida politica contro i registri"
+        "Rigida politica di non conservazione dei log"
       ],
       "Unlimited favorites for quick access": [
-        "Preferiti senza limiti per consultazione rapida"
+        "Preferiti senza limiti per un accesso rapido"
       ],
       "Upload and query multiple large files": [
         "Carica e consulta più file grandi"
@@ -1145,7 +1153,7 @@
         "Carica e consulta file piccoli"
       ],
       "Web search access": [
-        "Accesso alla Ricerca Web"
+        "Accesso alla ricerca web"
       ],
       "Zero-access encryption": [
         "Crittografia ad accesso zero"
@@ -1156,7 +1164,7 @@
         "Sicurezza avanzata dell'account e della rete in un unico piano"
       ],
       "High-speed chats and advanced AI features.": [
-        "Chat veloci e funzioni AI avanzate."
+        "Chat veloci e funzionalità AI avanzate."
       ],
       "Private video calls for the conversations that matter.": [
         "Videochiamate private per le conversazioni importanti."
@@ -1325,13 +1333,13 @@
         "Brasile"
       ],
       "British Indian Ocean Territory": [
-        "Territori Britannici dell'Oceano Indiano"
+        "Territorio britannico dell'Oceano Indiano"
       ],
       "British Virgin Islands": [
         "Isole Vergini Britanniche"
       ],
       "Brunei Darussalam": [
-        "Sultanato del Brunei"
+        "Brunei Darussalam"
       ],
       "Bulgaria": [
         "Bulgaria"
@@ -1388,7 +1396,7 @@
         "Congo"
       ],
       "Congo (The Democratic Republic of the)": [
-        "Congo (Repubblica Democratica del)"
+        "Congo (Repubblica Democratica del Congo)"
       ],
       "Congo, Democratic Republic of the": [
         "Repubblica democratica del Congo"
@@ -1478,10 +1486,10 @@
         "Francia"
       ],
       "French Guiana": [
-        "Guyana Francese"
+        "Guyana francese"
       ],
       "French Polynesia": [
-        "Polinesia Francese"
+        "Polinesia francese"
       ],
       "French Southern Territories": [
         "Territori australi francesi"
@@ -1514,7 +1522,7 @@
         "Grenada"
       ],
       "Guadeloupe": [
-        "Guadalupe"
+        "Guadalupa"
       ],
       "Guam": [
         "Guam"
@@ -1538,7 +1546,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Isola Heard e Isole McDonald"
+        "Isole Heard e McDonald"
       ],
       "Holy See (Vatican City State)": [
         "Città del Vaticano"
@@ -1574,7 +1582,7 @@
         "Irlanda"
       ],
       "Islamic Republic of Iran": [
-        "Iran"
+        "Repubblica Islamica dell'Iran"
       ],
       "Isle of Man": [
         "Isola di Man"
@@ -1607,10 +1615,10 @@
         "Kiribati"
       ],
       "Korea (Democratic People's Republic of)": [
-        "Corea (Repubblica Democratica Popolare di)"
+        "Corea (Repubblica Popolare Democratica di Corea)"
       ],
       "Korea (Republic of)": [
-        "Corea (Repubblica di)"
+        "Corea (Repubblica di Corea)"
       ],
       "Kosovo": [
         "Kosovo"
@@ -1634,7 +1642,7 @@
         "Libano"
       ],
       "Lesotho": [
-        "Lesoto"
+        "Lesotho"
       ],
       "Liberia": [
         "Liberia"
@@ -1643,7 +1651,7 @@
         "Libia"
       ],
       "Libyan Arab Jamahiriya": [
-        "Libia"
+        "Jamahiriya araba libica"
       ],
       "Liechtenstein": [
         "Liechtenstein"
@@ -1808,7 +1816,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Riunione"
+        "Réunion"
       ],
       "Romania": [
         "Romania"
@@ -1838,7 +1846,7 @@
         "Saint Pierre e Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
-        "Saint Vincent e Grenadines"
+        "Saint Vincent e Grenadine"
       ],
       "Samoa": [
         "Samoa"
@@ -1895,7 +1903,7 @@
         "Ossezia del Sud"
       ],
       "South Sudan": [
-        "Sudan Del Sud"
+        "Sudan del Sud"
       ],
       "Spain": [
         "Spagna"
@@ -1913,7 +1921,7 @@
         "Svalbard e Jan Mayen"
       ],
       "Swaziland": [
-        "eSwatini"
+        "Swaziland"
       ],
       "Sweden": [
         "Svezia"
@@ -1925,7 +1933,7 @@
         "Siria"
       ],
       "Syrian Arab Republic": [
-        "Siria"
+        "Repubblica araba siriana"
       ],
       "Taiwan": [
         "Taiwan"
@@ -2012,7 +2020,7 @@
         "Isole Vergini Britanniche"
       ],
       "Virgin Islands, U.S.": [
-        "Isole Vergini Americane."
+        "Isole Vergini Americane"
       ],
       "Wallis and Futuna": [
         "Wallis e Futuna"
@@ -2076,7 +2084,7 @@
         "${ PROTON_SENTINEL_NAME } protegge il tuo account con un monitoraggio dedicato 24 ore su 24, 7 giorni su 7, delle attività sospette, incluso l'inoltro agli specialisti della sicurezza."
       ],
       "2FA adds an extra security layer, preventing unauthorized access.": [
-        "2FA aggiunge un ulteriore livello di sicurezza, impedendo l'accesso non autorizzato."
+        "La 2FA aggiunge un ulteriore livello di sicurezza, impedendo l'accesso non autorizzato."
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Aggiungi cartelle e file a ${ DRIVE_APP_NAME } e invita i membri del team a visualizzare o modificare."
@@ -2100,10 +2108,10 @@
         "Crea gruppi a cui puoi inviare email con un singolo indirizzo."
       ],
       "Easily access your email and calendar on desktop and mobile.": [
-        "Accedi facilmente al tuo indirizzo email e calendario su computer e dispositivo mobile."
+        "Accedi facilmente alla tua email e al tuo calendario su computer e dispositivo mobile."
       ],
       "Easily sync files to the cloud from your desktop and access them from your mobile device.": [
-        "Sincronizza facilmente i file sul cloud dal tuo desktop e accedi dal tuo dispositivo mobile."
+        "Sincronizza facilmente i file sul cloud dal tuo desktop e accedivi dal tuo dispositivo mobile."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Incoraggia l'uso dell'autenticazione a due fattori nella tua organizzazione per una maggiore sicurezza."
@@ -2121,13 +2129,13 @@
         "Per un onboarding senza problemi del tuo team a ${ BRAND_NAME }, importa i tuoi dati da Google, Outlook e altri."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Ricevi una notifica se la tua password o altri dati vengono resi pubblici da un servizio di terze parti."
+        "Ricevi una notifica se la tua password o altri dati sono trapelati da un servizio di terze parti."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Aiuta il tuo team ad archiviare in modo sicuro le password relative a informazioni aziendali e dei clienti sensibili."
+        "Aiuta il tuo team ad archiviare in modo sicuro le password relative a informazioni sensibili dell'azienda e dei clienti."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
-        "Ti consente di aggiungere immediatamente i link per le riunioni ai tuoi inviti a un evento."
+        "Ti consente di aggiungere immediatamente i link per le riunioni ai tuoi inviti agli eventi."
       ],
       "Set a data recovery method to prevent data loss.": [
         "Imposta un metodo di recupero dei dati per evitare la perdita dei dati."
@@ -2136,7 +2144,7 @@
         "Imposta un metodo di recupero per evitare di perdere l'accesso al tuo account."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Configura gli account per tutti gli user e invitali a partecipare a ${ BRAND_NAME }."
+        "Configura gli account per tutti gli utenti e invitali a partecipare a ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Semplifica la sincronizzazione e la pianificazione con i calendari condivisi."
@@ -2157,13 +2165,13 @@
         "Siamo spiacenti di vederti andare via. Se hai un momento, apprezzeremmo molto sapere perché vorresti annullare. Il tuo feedback ci aiuta a rendere ${ BRAND_NAME } migliore per tutti."
       ],
       "Your account and data recovery methods are set and 2FA is enabled.": [
-        "Il tuoi metodi di recupero dell'account e dei dati sono impostati e 2FA è abilitato."
+        "I tuoi metodi di recupero dell'account e dei dati sono impostati e la 2FA è abilitata."
       ],
       "Your account and data recovery methods are set.": [
         "I tuoi metodi di recupero dell'account e dei dati sono impostati."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "Gli indirizzi email del tuo team lo useranno, come tu@iltuodominio.com."
+        "Gli indirizzi email del tuo team lo useranno, come tu@tuodominio.it."
       ]
     },
     "Downgrade account reason": {
@@ -2171,7 +2179,7 @@
         "Bug o problemi di qualità"
       ],
       "I do not wish to share": [
-        "Preferisco non dirlo"
+        "Preferisco non condividere"
       ],
       "I found a cheaper VPN": [
         "Ho trovato una VPN più economica"
@@ -2180,7 +2188,7 @@
         "Ho trovato una VPN con funzionalità migliori"
       ],
       "I have not managed to connect": [
-        "Non sono riuscito a connettermi"
+        "Non ho potuto connettermi"
       ],
       "I only needed a VPN short-term": [
         "Avevo bisogno di una VPN solo per un breve periodo"
@@ -2192,10 +2200,10 @@
         "Non fa quello di cui ho bisogno"
       ],
       "Missing feature(s)": [
-        "Funzionalità mancante(i)"
+        "Funzionalità mancanti"
       ],
       "Other reason (please comment)": [
-        "Altro motivo (per favore commenta)"
+        "Altro motivo (commenta)"
       ],
       "Subscription is too expensive": [
         "Abbonamento troppo costoso"
@@ -2223,7 +2231,7 @@
         "Rimuovi sconto"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "Il tuo abbonamento ${ PLAN_NAMES[PLANS.PASS] } ha un prezzo speciale di ${ price } all'anno. Effettuando il downgrade a un piano gratuito, perderai definitivamente lo sconto, anche se eseguirai nuovamente l'upgrade in futuro."
+        "Il tuo abbonamento ${ PLAN_NAMES[PLANS.PASS] } ha un prezzo speciale di ${ price } all'anno. Effettuando il downgrade a un piano Free, perderai definitivamente lo sconto, anche se effettuerai nuovamente l'upgrade in futuro."
       ]
     },
     "Drawer tab, Action": {
@@ -2257,7 +2265,7 @@
     },
     "driveplus2024: Deal details": {
       "Extended version history": [
-        "Cronologia estesa della versione"
+        "Cronologia versioni estesa"
       ],
       "Priority support": [
         "Supporto prioritario"
@@ -2298,7 +2306,7 @@
     },
     "emergency_access": {
       "Trusted contact": [
-        "Contatti sicuri"
+        "Contatto attendibile"
       ]
     },
     "Error": {
@@ -2306,10 +2314,10 @@
         "I sottodomini ${ BRAND_NAME } non sono disponibili al momento. Riprova più tardi o collega un dominio di tua proprietà."
       ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
-        "${ DRIVE_APP_NAME } è stato aggiornato. Aggiorna la pagina."
+        "${ DRIVE_APP_NAME } ha ricevuto un aggiornamento. Aggiorna la pagina."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
-        "${ errorMessage }. Puoi anche controllare il nostro ${ statusPageLink }"
+        "${ errorMessage }. Puoi anche controllare la nostra ${ statusPageLink }"
       ],
       "${ failureItems.length } item failed to be moved": [
         "Spostamento di ${ failureItems.length } elemento non riuscito",
@@ -2322,7 +2330,7 @@
         "${ name } è stato caricato, ma non è stato possibile aggiungerlo all'elenco."
       ],
       "A message is required when reporting copyright infringement or stolen data": [
-        "É richiesto inserire un messaggio quando si segnala una violazione del copyright o di dati rubati"
+        "È richiesto inserire un messaggio quando si segnala una violazione del copyright o di dati rubati"
       ],
       "Already a member of this share": [
         "Già membro di questa condivisione"
@@ -2337,10 +2345,10 @@
         "Si è verificato un errore durante la duplicazione del documento. Riprova."
       ],
       "An error occurred while attempting to restore the document. Please try again.": [
-        "Si è verificato un errore durante il tentativo di ripristinare il documento. Per favore riprova."
+        "Si è verificato un errore durante il tentativo di ripristinare il documento. Riprova."
       ],
       "An error occurred while attempting to trash the document. Please try again.": [
-        "Si è verificato un errore durante il tentativo di eliminare il documento. Per favore riprova."
+        "Si è verificato un errore durante il tentativo di spostare il documento nel cestino. Riprova."
       ],
       "An error occurred while creating a new document. Please try again.": [
         "Si è verificato un errore durante la creazione del documento. Riprova."
@@ -2352,7 +2360,7 @@
         "La password dell'elemento preferito non è disponibile"
       ],
       "Cannot add photo to album without a valid name": [
-        "Impossibile aggiungere una foto all'album senza un nome valido"
+        "Impossibile aggiungere una foto all'album senza un nome valido."
       ],
       "Cannot download a folder": [
         "Non è possibile scaricare una cartella"
@@ -2361,10 +2369,10 @@
         "Impossibile trovare la destinazione dello spostamento"
       ],
       "Cannot move item without a valid name, please rename the item first": [
-        "Non è possibile spostare un elemento senza un nome valido, rinomina l'elemento prima di continuare"
+        "Impossibile spostare un elemento senza un nome valido. Rinomina prima l'elemento."
       ],
       "Cannot share root folder": [
-        "Impossibile condividere cartella principale"
+        "Impossibile condividere la cartella principale"
       ],
       "Cannot verify the author of this file": [
         "Impossibile verificare l'autore di questo file"
@@ -2394,7 +2402,7 @@
         "Impossibile leggere parte di questo file: ${ message }"
       ],
       "Could not unlock the parent folder": [
-        "Impossibile sbloccare la cartella principale."
+        "Impossibile sbloccare la cartella genitore."
       ],
       "Could not unlock this item": [
         "Impossibile sbloccare questo elemento."
@@ -2403,13 +2411,13 @@
         "Impossibile caricare questa cartella."
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
-        "Impossibile leggere questo file dal tuo dispositivo. Potrebbe essere stato spostato o eliminato, oppure il browser potrebbe aver perso l'accesso a esso. Trascinalo di nuovo o caricalo utilizzando sul pulsante Carica."
+        "Impossibile leggere questo file dal tuo dispositivo. Potrebbe essere stato spostato o eliminato, oppure il browser potrebbe aver perso l'accesso a esso. Trascinalo di nuovo o caricalo utilizzando il pulsante Carica."
       ],
       "Creating documents in non-folders is not allowed": [
         "Non è permesso creare documenti al di fuori delle cartelle"
       ],
       "Creating files in non-folders is not allowed": [
-        "Creare file al di fuori delle cartelle non è consentito"
+        "Creare file al di fuori delle cartelle non è consentito."
       ],
       "Creating folders in non-folders is not allowed": [
         "Non è possibile creare cartelle all'interno di elementi che non sono cartelle"
@@ -2445,19 +2453,19 @@
         "Impossibile creare il nodo di condivisione pubblico"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
-        "Impossibile decifrare chiave preferita: ${ message }"
+        "Impossibile decriptare la chiave del segnalibro: ${ message }"
       ],
       "Failed to decrypt bookmark name: ${ message }": [
         "Impossibile decriptare il nome dell'elemento preferito: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Impossibile decrittografare la password del segnalibro: ${ message }"
+        "Impossibile decriptare la password del segnalibro: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
-        "Impossibile decrittografare la chiave del contenuto: ${ message }"
+        "Impossibile decriptare la chiave del contenuto: ${ message }"
       ],
       "Failed to decrypt item name: ${ message }": [
-        "Impossibile decifrare nome elemento: ${ message }"
+        "Impossibile decriptare il nome dell'elemento: ${ message }"
       ],
       "Failed to decrypt node key: ${ message }": [
         "Impossibile decriptare la chiave del nodo: ${ message }"
@@ -2478,7 +2486,7 @@
         "Impossibile ottenere le chiavi dell'invitato"
       ],
       "Failed to get inviter keys": [
-        "Impossibile ottenere le chiavi dell'invitante"
+        "Impossibile ottenere le chiavi dell'invitante."
       ],
       "Failed to import document due to unsupported file format.": [
         "Impossibile importare il documento a causa di un formato di file non supportato."
@@ -2502,7 +2510,7 @@
         "Impossibile aprire la cartella"
       ],
       "Failed to remove older revisions": [
-        "Il sistema non è riuscito a eliminare versioni precedenti"
+        "Impossibile rimuovere le versioni precedenti."
       ],
       "Failed to rename document. Please try again later.": [
         "Impossibile rinominare il documento. Riprova più tardi."
@@ -2535,7 +2543,7 @@
         "Impossibile verificare l'iscrizione"
       ],
       "File download failed due to empty response": [
-        "Download del file non riuscito a causa di una risposta vuota."
+        "Scaricamento del file non riuscito a causa di una risposta vuota."
       ],
       "File has no revision": [
         "Il file non ha revisioni"
@@ -2547,10 +2555,10 @@
         "Password di backup errata. Riprova."
       ],
       "Incorrect password. Please try again.": [
-        "Password errata. Per favore riprova."
+        "Password errata. Riprova."
       ],
       "Incorrect second password. Please try again.": [
-        "Password secondaria errata. Riprova."
+        "Seconda password non corretta. Riprova."
       ],
       "Invalid coupon": [
         "Coupon non valido"
@@ -2568,7 +2576,7 @@
         "Elemento non trovato"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Il vecchio link pubblico non può essere aggiornato. Crea un nuovo link pubblico."
+        "Il link pubblico di eredità non può essere aggiornato. Crea un nuovo link pubblico."
       ],
       "Missing inviter email": [
         "Manca l'indirizzo email dell'invitante"
@@ -2586,14 +2594,14 @@
         "Impossibile spostare l'elemento: la destinazione non è una cartella."
       ],
       "Moving root item is not allowed": [
-        "Non è consentito spostare un elemento principale"
+        "Non è consentito spostare un elemento principale."
       ],
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
-        "Il nome deve contenere al massimo ${ MAX_NODE_NAME_LENGTH } caratteri.",
+        "Il nome deve contenere al massimo ${ MAX_NODE_NAME_LENGTH } carattere.",
         "Il nome deve contenere al massimo ${ MAX_NODE_NAME_LENGTH } caratteri."
       ],
       "Name must not be empty": [
-        "Il campo \"nome\" non può essere vuoto"
+        "Il campo \"nome\" non può essere vuoto."
       ],
       "No file data was received. Please try again.": [
         "Non sono stati ricevuti dati del file. Riprova."
@@ -2605,7 +2613,7 @@
         "Numero non valido"
       ],
       "Only admins can convert external invitations": [
-        "Solo gli admin possono convertire inviti esterni"
+        "Solo gli amministratori possono convertire gli inviti esterni"
       ],
       "Operation aborted": [
         "Operazione interrotta"
@@ -2626,29 +2634,29 @@
         "Foto non trovata"
       ],
       "Please enter a valid postal code": [
-        "Si prega di inserire un codice postale valido"
+        "Inserisci un codice postale valido"
       ],
       "Please enter a valid ZIP code": [
-        "Per favore, inserisci un codice postale valido"
+        "Inserisci un codice postale valido"
       ],
       "Please enter postal code": [
-        "Per favore inserisci il codice postale"
+        "Inserisci il codice postale"
       ],
       "Please enter ZIP code": [
-        "Inserisci codice postale"
+        "Inserisci il codice ZIP"
       ],
       "Please select a country": [
         "Seleziona un paese"
       ],
       "Please select a state": [
-        "Per favore seleziona uno stato"
+        "Seleziona uno stato"
       ],
       "Removed duplicate invitee: ${ joinedInvitee }": [
         "Invitato duplicato rimosso: ${ joinedInvitee }",
         "Invitati duplicati rimossi: ${ joinedInvitee }"
       ],
       "Renaming root item is not allowed": [
-        "Non è consentito rinominare un elemento chiave"
+        "Non è consentito rinominare un elemento principale."
       ],
       "Request aborted": [
         "Richiesta annullata"
@@ -2678,16 +2686,16 @@
         "Non è stato possibile caricare alcuni documenti"
       ],
       "Some file data failed to upload. Please try again.": [
-        "L'upload di alcuni file è fallito. Prova di nuovo."
+        "Impossibile caricare alcuni dati del file. Riprova."
       ],
       "Some file parts failed to upload. Please try again.": [
-        "L'upload di alcune parti del file non è stato completato. Riprova."
+        "Impossibile caricare alcune parti del file. Riprova."
       ],
       "Some invitations could not be loaded": [
         "Impossibile caricare alcuni inviti"
       ],
       "Some items could not be loaded": [
-        "Alcuni elementi non sono stati caricati"
+        "Alcuni elementi non sono stati caricati."
       ],
       "Some of the document could not be read, so your changes can't be saved.": [
         "Una parte del documento non è stata letta, pertanto non è possibile salvare le modifiche apportate."
@@ -2702,7 +2710,7 @@
         "Qualcosa è andato storto"
       ],
       "Something went wrong, please try again later": [
-        "Si è verificato un errore, si prega di riprovare più tardi."
+        "Si è verificato un errore. Riprova più tardi."
       ],
       "Something went wrong. Please try again.": [
         "Qualcosa è andato storto. Riprova."
@@ -2717,22 +2725,22 @@
         "Quel sottodominio è già in uso. Scegline un altro."
       ],
       "The address might be misspelled": [
-        "L'indirizzo potrebbe esser errato"
+        "L'indirizzo potrebbe essere errato"
       ],
       "The comment thread wasn't deleted.": [
-        "Eliminazione della conversazione non riuscita."
+        "Eliminazione del Thread del commento non riuscita."
       ],
       "The comment thread wasn't reopened.": [
-        "Riapertura della conversazione non riuscita."
+        "Riapertura del Thread del commento non riuscita."
       ],
       "The comment thread wasn't reopened: it was deleted.": [
-        "Riapertura della conversazione non riuscita: è stata eliminata."
+        "Riapertura del thread non riuscita: è stato eliminato."
       ],
       "The comment thread wasn't resolved.": [
-        "Risoluzione della conversazione non riuscita."
+        "Risoluzione del Thread del commento non riuscita."
       ],
       "The comment thread wasn't resolved: it was deleted.": [
-        "Risoluzione della conversazione non riuscita: è stata eliminata."
+        "Risoluzione del thread non riuscita: è stato eliminato."
       ],
       "The comment wasn't deleted.": [
         "Eliminazione del commento non riuscita."
@@ -2753,19 +2761,19 @@
         "Accettazione del suggerimento non riuscita."
       ],
       "The suggestion wasn't accepted: its thread was deleted.": [
-        "Accettazione del suggerimento non riuscita: la relativa conversazione è stata eliminata."
+        "Accettazione del suggerimento non riuscita: il relativo Thread è stato eliminato."
       ],
       "The suggestion wasn't rejected.": [
         "Rifiuto del suggerimento non riuscito."
       ],
       "The suggestion wasn't rejected: its thread was deleted.": [
-        "Rifiuto del suggerimento non riuscito: la relativa conversazione è stata eliminata."
+        "Rifiuto del suggerimento non riuscito: il relativo Thread è stato eliminato."
       ],
       "The suggestion wasn't restored.": [
         "Ripristino del suggerimento non riuscito."
       ],
       "The suggestion wasn't restored: its thread was deleted.": [
-        "Ripristino del suggerimento non riuscito: la relativa conversazione è stata eliminata."
+        "Ripristino del suggerimento non riuscito: il relativo Thread è stato eliminato."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Il file caricato non corrisponde all'originale. Riprova."
@@ -2801,7 +2809,7 @@
         "Questa versione del file non può essere caricata."
       ],
       "This item has no image preview": [
-        "Questo elemento non ha un'immagine di anteprima"
+        "Questo elemento non ha un'immagine di anteprima."
       ],
       "This item is no longer shared": [
         "Questo elemento non è più condiviso"
@@ -2810,13 +2818,13 @@
         "Questo elemento non è condiviso"
       ],
       "This version could not be loaded. Close the history and try again.": [
-        "Impossibile caricare questa versione. Chiudere la cronologia e riprovare."
+        "Impossibile caricare questa versione. Chiudi la cronologia, poi riprova."
       ],
       "Too many server errors, please try again later": [
-        "Troppi errori del server, riprova più tardi"
+        "Troppi errori del server, riprova più tardi."
       ],
       "Too many server requests, please try again later": [
-        "Troppe richieste. Riprova più tardi"
+        "Troppe richieste al server. Riprova più tardi."
       ],
       "Try using only letters, numerals, and _.-": [
         "Prova ad usare solo lettere, numeri e _.-"
@@ -2849,7 +2857,7 @@
         "Il nome utente deve iniziare con una lettera o un numero."
       ],
       "Username must end with a letter or digit": [
-        "Il nome utente deve terminare con una lettera o un numero/"
+        "Il nome utente deve terminare con una lettera o un numero."
       ],
       "Validation error": [
         "Errore nella convalida"
@@ -2867,7 +2875,7 @@
         "Stiamo riscontrando problemi nella sincronizzazione del tuo documento. Aggiorna la pagina."
       ],
       "We couldn't check whether you can take it out of trash.": [
-        "Impossibile verificare se è possibile recuperarlo dal cestino."
+        "Impossibile verificare se è possibile recuperarlo dal Cestino."
       ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "Non è stato possibile importare questo file in ${ SHEETS_APP_NAME }. Prova a copiare e incollare il contenuto in un nuovo ${ SHEETS_APP_NAME }."
@@ -2888,10 +2896,10 @@
         "Puoi creare link pubblici solo per i tuoi file."
       ],
       "You can only leave items that are shared with you": [
-        "Puoi lasciare soltanto gli oggetti che sono stati condivisi con te"
+        "Puoi lasciare soltanto gli elementi condivisi con te"
       ],
       "You can only upload a new version to a file": [
-        "È possibile caricare solo nuove versioni ad un file"
+        "Puoi caricare solo una nuova versione di un file"
       ],
       "You can update a public link for your own files only": [
         "Puoi aggiornare un link pubblico solo per i tuoi file."
@@ -2900,16 +2908,16 @@
         "Non hai accesso a questo elemento"
       ],
       "You do not have access to this shared item": [
-        "Accesso non consentito a questo elemento condiviso"
+        "Accesso non consentito a questo elemento condiviso."
       ],
       "Your comment wasn't saved.": [
         "Salvataggio del commento non riuscito."
       ],
       "Your edit to a comment wasn't saved.": [
-        "Salvataggio della modifica a un commento non riuscita."
+        "Salvataggio della modifica a un commento non riuscito."
       ],
       "Your edit wasn't saved: the comment or its thread was deleted.": [
-        "Salvataggio della modifica non riuscito: il commento o la relativa conversazione sono stati eliminati."
+        "Salvataggio della modifica non riuscito: il commento o il relativo Thread sono stati eliminati."
       ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "L'ultima modifica apportata è troppo grande per essere salvata, quindi la modifica è disabilitata. Copia il lavoro che ti serve, quindi ricarica la pagina."
@@ -2918,7 +2926,7 @@
         "Salvataggio della risposta non riuscito."
       ],
       "Your reply wasn't saved: the comment thread was deleted.": [
-        "Salvataggio della risposta non riuscito: la conversazione è stata eliminata."
+        "Salvataggio della risposta non riuscito: il thread è stato eliminato."
       ],
       "Your suggestion wasn't saved, so no one can accept or reject it.": [
         "Salvataggio del suggerimento non riuscito, quindi nessuno può accettarlo o rifiutarlo."
@@ -2953,7 +2961,7 @@
         "Per utilizzare ${ MAIL_APP_NAME } o ${ CALENDAR_APP_NAME }, passa alla versione web."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Non è stato possibile caricare questa pagina. Aggiornar questa pagina o controlla la connessione internet."
+        "Non è stato possibile caricare questa pagina. Aggiorna questa pagina o controlla la connessione internet."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -2963,13 +2971,13 @@
     },
     "Feature": {
       "Encrypted cloud storage for files, photos and documents": [
-        "Archiviazione cloud crittografata per foto e documenti"
+        "Archiviazione cloud crittografata per file, foto e documenti"
       ],
       "More premium features": [
-        "Altre  funzionalità premium"
+        "Altre funzionalità premium"
       ],
       "Unlimited hide-my-email aliases": [
-        "Alias Hide-my-email illimitati"
+        "Alias hide-my-email illimitati"
       ]
     },
     "Features": {
@@ -2979,13 +2987,13 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Si è verificato un errore durante l'autenticazione con la tua chiave di sicurezza. Per favore riprova."
+        "Si è verificato un errore durante l'autenticazione con la tua chiave di sicurezza. Riprova."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "La richiesta della chiave di sicurezza è stata annullata o è scaduta. Riprova."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Questo browser non supporta le chiavi di sicurezza. Provare con un altro browser."
+        "Questo browser non supporta le chiavi di sicurezza. Prova con un altro browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Il tuo dispositivo non è riuscito a completare la richiesta della chiave di sicurezza. Riprova oppure utilizza un altro metodo di accesso."
@@ -3080,7 +3088,7 @@
         "Account"
       ],
       "Apps": [
-        "Applicazioni"
+        "App"
       ],
       "Network": [
         "Rete"
@@ -3109,7 +3117,7 @@
         "Ora"
       ],
       "Username": [
-        "Utente"
+        "Nome utente"
       ]
     },
     "Hint": {
@@ -3158,8 +3166,8 @@
         "La tecnologia di crittografia di ${ BRAND_NAME } implica che nessuno può accedere alla tua password - nemmeno noi."
       ],
       "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
-        "${ count } Non è stato possibile copiare 1 commento o suggerimento, che è stato escluso dalla copia.",
-        "${ count } Non è stato possibile copiare $ commenti o suggerimenti, che sono stati esclusi dalla copia."
+        "Non è stato possibile copiare ${ count } commento o suggerimento, che è stato escluso dalla copia.",
+        "Non è stato possibile copiare ${ count } commenti o suggerimenti, che sono stati esclusi dalla copia."
       ],
       "${ daysRemaining } day": [
         "${ daysRemaining } giorno",
@@ -3175,14 +3183,14 @@
         "Assistente alla scrittura ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso illimitato a ${ PASS_SHORT_APP_NAME }."
+        "L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso a vita a ${ PASS_SHORT_APP_NAME }."
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }. Your ${ planTitle } subscription renewal price and date remain unchanged.": [
-        "L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso illimitato a ${ PASS_SHORT_APP_NAME }. Il prezzo e la data di rinnovo dell'abbonamento ${ planTitle } rimangono invariati."
+        "L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso a vita a ${ PASS_SHORT_APP_NAME }. Il prezzo e la data di rinnovo dell'abbonamento ${ planTitle } rimangono invariati."
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } scade tra ${ daysLeft } giorno",
-        "${ planName } scade tra ${ daysLeft } giorni"
+        "${ planName } scade tra ${ daysLeft } giorno.",
+        "${ planName } scade tra ${ daysLeft } giorni."
       ],
       "${ planName } expires today.": [
         "${ planName } scade oggi."
@@ -3196,13 +3204,13 @@
         "${ selectedCount } selezionati"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
-        "${ subdomain } è tuo. Usalo per creare indirizzi di team. Puoi collegare il tuo dominio in seguito, quando sarai pronto."
+        "${ subdomain } è tuo. Usalo per creare indirizzi di team. Puoi collegare il tuo dominio in seguito, quando vuoi."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
-        "Rimangono ${ timeRemaining } del periodo di prova. Clicca su ${ addPaymentMethodLink } per evitare di perdere l'accesso. ${ learnMoreLink }"
+        "Rimangono ${ timeRemaining } del periodo di prova. ${ addPaymentMethodLink } per evitare di perdere l'accesso. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Rimangono ${ timeRemaining } del periodo di prova. Clicca su ${ addPaymentMethodLink } per mantenere l'abbonamento. ${ learnMoreLink }"
+        "Rimangono ${ timeRemaining } del periodo di prova. ${ addPaymentMethodLink } per mantenere l'abbonamento. ${ learnMoreLink }"
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } sta mascherando il tuo indirizzo IP, così i siti web non possono identificarti."
@@ -3218,7 +3226,7 @@
         "**Invita i tuoi amici** a ${ BRAND_NAME } con il tuo link di affiliazione."
       ],
       "**Kill switch**: Stops data leaks by blocking your internet if the VPN drops unexpectedly.": [
-        "**Kill switch**: blocca la fuga di dati bloccando la connessione Internet in caso di interruzione imprevista della VPN."
+        "**Kill switch**: impedisce la perdita di dati bloccando la connessione internet in caso di interruzione imprevista della VPN."
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
         "**Loro ottengono ${ refereeRewardAmount }** in crediti se si abbonano."
@@ -3236,7 +3244,7 @@
         "È disponibile una nuova versione di ${ DOCS_APP_NAME }. Aggiorna la pagina per aprire il documento."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }"
+        "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una connessione sicura è essenziale quando si lavora da remoto. Una VPN protegge i dati aziendali dalle minacce informatiche e mantiene il tuo lavoro privato."
@@ -3245,7 +3253,7 @@
         "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Un utente è un account associato a un unico nome utente, una sola casella di posta e una sola persona"
+        "Un utente è un account associato a un unico nome utente, una sola casella email e una sola persona."
       ],
       "A VPN encrypts your connection and hides your IP address, making it much harder for anyone to track or monitor your browsing.": [
         "Una VPN crittografa la tua connessione e nasconde il tuo indirizzo IP, rendendo molto più difficile per chiunque tracciare o monitorare la tua navigazione."
@@ -3254,10 +3262,10 @@
         "Una VPN nasconde il tuo indirizzo IP e crittografa la tua attività di navigazione, rendendo più difficile per siti web, inserzionisti e ISP tracciarti nel tempo."
       ],
       "A VPN is a secure tunnel between your device and the internet. It hides your location and activity from your internet service provider (ISP) and the websites you visit.": [
-        "Una VPN è un tunnel sicuro tra il tuo dispositivo e Internet. Nasconde la tua posizione e attività al tuo provider di servizi Internet (ISP) e ai siti Web che visiti."
+        "Una VPN è un tunnel sicuro tra il tuo dispositivo e internet. Nasconde la tua posizione e attività al tuo fornitore di servizi internet (ISP) e ai siti web che visiti."
       ],
       "Accept/decline": [
-        "Accetta/rifiuta"
+        "Accetta/Rifiuta"
       ],
       "Accepting invitation…": [
         "Accettazione dell'invito in corso..."
@@ -3272,22 +3280,22 @@
         "Tutto"
       ],
       "Already in this folder": [
-        "Questa cartella è già piena"
+        "Già in questa cartella"
       ],
       "Are you sure you want to permanently delete \"${ itemName }\" from trash?": [
-        "Sei sicuro di voler eliminare definitivamente \"${ itemName }\" dal cestino?"
+        "Vuoi davvero eliminare definitivamente \"${ itemName }\" dal cestino?"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Almeno ${ BETTER_PASSWORD_LENGTH } caratteri"
       ],
       "At the end of your trial ${ boldCancelDate }, you’ll be downgraded to ${ boldProtonFree }. All user accounts will be removed from your organization.": [
-        "Alla fine della tua prova ${ boldCancelDate }, ti verrà eseguito il downgrade a ${ boldProtonFree }. Tutti gli account utente verranno rimossi dalla tua organizzazione."
+        "Alla fine della tua prova ${ boldCancelDate }, verrà effettuato il downgrade a ${ boldProtonFree }. Tutti gli account utente verranno rimossi dalla tua organizzazione."
       ],
       "Attention required": [
-        "Attenzione"
+        "Richiede attenzione"
       ],
       "Author is not provided on public link": [
-        "L’autore non è indicato nel link pubblico."
+        "L'autore non è indicato nel link pubblico."
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
@@ -3332,7 +3340,7 @@
         "caratteri senza spazi"
       ],
       "Checking if you can upload into this folder": [
-        "Verifica se puoi caricare file in questa cartella."
+        "Verifica della possibilità di caricare in questa cartella"
       ],
       "Checking invitations…": [
         "Verifica degli inviti in corso..."
@@ -3359,7 +3367,7 @@
         "Copiato negli appunti"
       ],
       "Copy your referral link": [
-        "Copia il tuo link di riferimento"
+        "Copia il tuo link di invito"
       ],
       "Copy “${ version }” to clipboard": [
         "Copia \"${ version }\" negli appunti"
@@ -3399,7 +3407,7 @@
         "Domini email personalizzati"
       ],
       "Decrypting document…": [
-        "Decriptazione del documento in corso..."
+        "Decrittografia del documento in corso..."
       ],
       "Decrypting your document": [
         "Decrittografia del tuo documento in corso"
@@ -3408,7 +3416,7 @@
         "Visualizza il conteggio delle parole"
       ],
       "Do you remember your password?": [
-        "Ti ricordi la tua password?"
+        "Ti ricordi la password?"
       ],
       "Document is in trash": [
         "Il documento è nel cestino"
@@ -3423,7 +3431,7 @@
         "Documenti"
       ],
       "Downgrade": [
-        "Effettua il downgrade"
+        "Downgrade"
       ],
       "Download current logs": [
         "Scarica i log correnti"
@@ -3444,7 +3452,7 @@
         "Crittografato end-to-end"
       ],
       "End-to-end encrypted.": [
-        "Con crittografia end-to-end."
+        "Crittografato end-to-end."
       ],
       "Enter code": [
         "Inserisci il codice"
@@ -3471,7 +3479,7 @@
         "Errore durante la conversione del documento: ${ errorMessage }"
       ],
       "Error loading document: ${ errorDetail }": [
-        "Errore durante caricamento del documento: ${ errorDetail }"
+        "Errore durante il caricamento del documento: ${ errorDetail }"
       ],
       "Error syncing": [
         "Errore durante la sincronizzazione"
@@ -3525,7 +3533,7 @@
         "Aiutaci a migliorare questa esperienza segnalando il problema. Se desideri condividere il contenuto del foglio di calcolo, allega le informazioni di debug qui sotto alla tua segnalazione."
       ],
       "Help us improve this experience by reporting the issue. Please attach the debug information below to your report.": [
-        "Aiutaci a migliorare questa esperienza segnalando il problema. Ti preghiamo di allegare alla segnalazione le informazioni di debug riportate di seguito."
+        "Aiutaci a migliorare questa esperienza segnalando il problema. Allega alla segnalazione le informazioni di debug riportate di seguito."
       ],
       "Hide table of contents": [
         "Nascondi sommario"
@@ -3540,10 +3548,10 @@
         "Se annulli, il tuo abbonamento ${ planTitle } non verrà rinnovato alla scadenza del ${ expiryDate }."
       ],
       "If you change your mind, you can subscribe again at any time. Sorry to see you go!": [
-        "Se cambi idea, puoi abbonarti di nuovo in qualsiasi momento. Ci dispiace vederti andare via!"
+        "Se cambi idea, puoi abbonarti di nuovo in qualsiasi momento. Ci dispiace vederti andare via."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Se non trovi l'email nella casella di posta, controlla la cartella spam."
+        "Se non trovi l'email nella posta in arrivo, controlla la cartella spam."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Se hai perso l'accesso alla tua app di autenticazione, puoi usare 1 dei 16 codici di recupero forniti durante la configurazione dell'autenticazione a due fattori. ${ learnMoreLink }"
@@ -3555,7 +3563,7 @@
         "Nota importante"
       ],
       "Importing ODS files is currently in beta": [
-        "L’importazione di file ODS è attualmente in fase beta"
+        "L'importazione di file ODS è attualmente in beta."
       ],
       "In restrictive countries": [
         "Nei paesi con restrizioni"
@@ -3609,7 +3617,7 @@
         "Caricamento di ${ appName } in corso"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Caricamento del calendario in corso. Verrai reindirizzato alla nostra piattaforma di pianificazione Calendly in una nuova scheda."
+        "Caricamento del calendario in corso. Ti reindirizzeremo alla nostra piattaforma di pianificazione Calendly in una nuova scheda."
       ],
       "Loading document...": [
         "Caricamento del documento..."
@@ -3624,7 +3632,7 @@
         "Sembra che tu sia offline. Il documento non può essere modificato mentre sei offline. Controlla la connettività del tuo dispositivo."
       ],
       "Looks like you're offline. You can keep editing: your changes are saved once you are back online.": [
-        "Sembra che tu non sia in linea. Puoi continuare a modificare: le tue modifiche verranno salvate non appena tornerai in linea."
+        "Sembra che tu sia offline. Puoi continuare a modificare: le modifiche verranno salvate non appena sarai di nuovo online."
       ],
       "Low Priority": [
         "Priorità bassa"
@@ -3646,13 +3654,13 @@
         "Membro"
       ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
-        "La maggior parte delle reti WiFi pubbliche sono sicure, ma alcune sono carenti di sicurezza, esponendoti a minacce informatiche. Una VPN crittografa il tuo traffico, mantenendoti protetto."
+        "La maggior parte delle reti WiFi pubbliche sono sicure, ma alcune sono carenti di sicurezza, esponendoti a minacce informatiche. Una VPN crittografa il tuo traffico, mantenendoti al sicuro."
       ],
       "New": [
         "Nuovo"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
+        "Per questo accesso non sono disponibili dettagli sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Nessun documento fornito nell'URL. Torna a ${ DRIVE_APP_NAME } e selezionane uno."
@@ -3670,10 +3678,10 @@
         "Nessun risultato trovato"
       ],
       "No version history available": [
-        "Nessuna cronologia delle versioni disponibile"
+        "Nessuna cronologia versioni disponibile"
       ],
       "Not connected": [
-        "Non connesso"
+        "Non connessa"
       ],
       "Not supported": [
         "Non supportato"
@@ -3685,10 +3693,10 @@
         "Offline"
       ],
       "On public WiFi networks": [
-        "Sulle reti Wi-Fi pubbliche"
+        "Sulle reti WiFi pubbliche"
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
-        "Oops! Questo foglio di calcolo non può salvare le tue modifiche più recenti, quindi abbiamo messo in pausa le modifiche per evitare che tu perda il tuo lavoro."
+        "Oops! Questo foglio di calcolo non può salvare le tue modifiche più recenti, quindi abbiamo messo in pausa la modifica per evitare che tu perda il lavoro."
       ],
       "Open a folder first": [
         "Apri prima una cartella"
@@ -3739,19 +3747,19 @@
         "Inviti in attesa"
       ],
       "Please enter the password to decrypt and view content.": [
-        "Inserisci la password per decrittografare e visualizzare il contenuto."
+        "Inserisci la password per decriptare e visualizzare il contenuto."
       ],
       "Please export a copy of your current changes from the main menu and reload the page.": [
         "Esporta una copia delle modifiche attuali dal menu principale e ricarica la pagina."
       ],
       "Please try again in a few moments": [
-        "Riprova tra qualche istante"
+        "Riprova tra qualche istante."
       ],
       "Preparing editor…": [
         "Preparazione dell'editor in corso..."
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
-        "La navigazione privata (o modalità \"incognito\") è utile solo per tenere nascosta la tua attività sul tuo dispositivo. Impedisce al tuo browser di salvare cronologia e cookie, ma non ti rende invisibile. Il tuo ISP, l'amministratore di rete e i siti Web che visiti possono comunque vedere cosa fai online."
+        "La navigazione privata (o modalità \"incognito\") è utile solo per tenere nascosta la tua attività sul tuo dispositivo. Impedisce al tuo browser di salvare cronologia e cookie, ma non ti rende invisibile. Il tuo ISP, l'amministratore di rete e i siti web che visiti possono comunque vedere cosa fai online."
       ],
       "Read-only": [
         "Sola lettura"
@@ -3766,7 +3774,7 @@
         "Recenti"
       ],
       "Reconnecting…": [
-        "Riconessione in corso..."
+        "Riconnessione in corso…"
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "Le informazioni di recupero rimarranno su questo dispositivo a meno che tu non decida di eliminarle."
@@ -3775,7 +3783,7 @@
         "Reindirizzamento in corso..."
       ],
       "Referral link copied to your clipboard": [
-        "Link di riferimento copiato negli appunti"
+        "Link di invito copiato negli appunti"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Aggiornare la pagina o ${ link } risolverà automaticamente la maggior parte dei problemi."
@@ -3815,7 +3823,7 @@
         "Seleziona fino a ${ maxItems } file"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "I server sono irraggiungibili. Riprova tra qualche minuto"
+        "I server sono irraggiungibili. Riprova tra qualche minuto."
       ],
       "Session timed out": [
         "Sessione scaduta"
@@ -3851,7 +3859,7 @@
         "Alcuni governi bloccano o limitano l'accesso a determinati siti web. Una VPN aiuta a bypassare la censura mantenendo private la tua attività e la tua identità."
       ],
       "Some of the document could not be read, so it can't be edited.": [
-        "Una parte del documento non è stata letta, quindi non è possibile modificarlo."
+        "Non è stato possibile leggere una parte del documento, quindi non è possibile modificarlo."
       ],
       "Some of the document's content could not be read.": [
         "Non è stato possibile leggere parte del contenuto del documento."
@@ -3863,10 +3871,10 @@
         "Qualcosa è andato storto"
       ],
       "Spreadsheets": [
-        "Spreadsheet"
+        "Fogli di calcolo"
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
-        "Rimani connesso senza sforzo abilitando le seguenti impostazioni VPN:"
+        "Mantieni la connessione senza sforzo abilitando le seguenti impostazioni VPN:"
       ],
       "Subdomains can't be changed after creation.": [
         "I sottodomini non possono essere modificati dopo la creazione."
@@ -3882,10 +3890,10 @@
         "Termine dell'abbonamento: riattivalo entro ${ byDate } per mantenere i vantaggi del tuo piano ${ planName }. ${ reactivateLink }"
       ],
       "Subscription ending: To keep your ${ planName } benefits, restart your subscription in the Apple App Store by ${ byDate }. ${ reactivateLink }": [
-        "Abbonamento in scadenza: Per mantenere i vantaggi del tuo ${ planName }, riavvia il tuo abbonamento nell'Apple App Store entro il ${ byDate }. ${ reactivateLink }"
+        "Abbonamento in scadenza: per mantenere i vantaggi del tuo ${ planName }, riavvia il tuo abbonamento nell'Apple App Store entro il ${ byDate }. ${ reactivateLink }"
       ],
       "Subscription ending: To keep your ${ planName } benefits, restart your subscription in the Google Play Store by ${ byDate }. ${ reactivateLink }": [
-        "Abbonamento in scadenza: Per mantenere i vantaggi del tuo abbonamento ${ planName }, riavvia il tuo abbonamento nel Google Play Store entro il ${ byDate }. ${ reactivateLink }"
+        "Abbonamento in scadenza: per mantenere i vantaggi del tuo ${ planName }, riavvia il tuo abbonamento nel Google Play Store entro il ${ byDate }. ${ reactivateLink }"
       ],
       "Surveillance": [
         "Sorveglianza"
@@ -3897,7 +3905,7 @@
         "Sincronizzazione delle ultime modifiche in corso..."
       ],
       "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
-        "L'autenticità del documento non può essere verificata. Vuoi contrassegnarlo come verificato? Potrai ignorare o decidere più tardi."
+        "La paternità delle modifiche nel documento non può essere verificata. Vuoi segnare questo documento come verificato? Puoi scegliere Ignora per decidere più tardi."
       ],
       "The Beginning": [
         "L'inizio"
@@ -3921,19 +3929,19 @@
         "Impossibile caricare l'editor."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "I dati crittografati sono leggermente più grandi a causa della crittografia e delle firme, che garantiscono la sicurezza dei dati."
+        "I dati crittografati sono leggermente più grandi a causa dello spazio aggiuntivo richiesto dalla crittografia e dalle firme, che garantiscono la sicurezza dei dati."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Le informazioni sono state rese pubbliche da un servizio di terze parti. Quelle relative al tuo account ${ BRAND_NAME } rimangono sicure e crittografate. ${ learnMoreLink }"
+        "Le informazioni esposte sono trapelate da un servizio di terze parti. Quelle relative al tuo account ${ BRAND_NAME } rimangono sicure e crittografate. ${ learnMoreLink }"
       ],
       "The file could not be loaded.": [
         "Impossibile caricare il file."
       ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
-        "L'URL inserito non sembra essere stato copiato correttamente. Quando copi link lunghi da Slack, usa tasto destro e \"Copia link\" invece di copiarlo direttamente."
+        "L'URL inserito non sembra essere stato copiato correttamente da Slack. Quando copi link lunghi da Slack, fai clic con il tasto destro sul link e scegli \"Copia link\" invece di copiare direttamente il testo dell'URL troncato."
       ],
       "There are no documents in the trash.": [
-        "Non ci sono documenti nel cestino."
+        "Non ci sono documenti nel Cestino."
       ],
       "This action will delete the link and revoke access for all users.": [
         "Questa azione eliminerà il link e revocherà l'accesso a tutti gli utenti."
@@ -3942,19 +3950,19 @@
         "Al momento non è possibile modificare questo documento."
       ],
       "This document does not exist, or it was deleted.": [
-        "Il documento richiesto non esiste o è stato rimosso."
+        "Questo documento non esiste o è stato eliminato."
       ],
       "This document has grown too large to edit. You can remove older revisions to continue editing.": [
         "Questo documento è diventato troppo grande per essere modificato. Puoi rimuovere le versioni precedenti per continuare a modificare."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Copy any work you need to keep it.": [
-        "Il documento ha superato le dimensioni massime e non è possibile salvare le ultime modifiche. Scaricane una copia per conservarla."
+        "Il documento ha superato le dimensioni massime e non è stato possibile salvare le ultime modifiche. Copia tutto il lavoro che devi conservare."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Download a copy to keep your work.": [
         "Questo documento è diventato troppo grande e non è stato possibile salvare le tue ultime modifiche. Scarica una copia per conservare il tuo lavoro."
       ],
       "This document has lots of activity. Some features may be temporarily unavailable.": [
-        "Questo documento contiene molte attività. Alcune funzionalità potrebbero essere temporaneamente non disponibili."
+        "In questo documento c'è molta attività. Alcune funzionalità potrebbero essere temporaneamente non disponibili."
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Questo documento ha molti collaboratori attivi. La modifica in tempo reale è temporaneamente non disponibile. Aggiorna per visualizzare gli ultimi aggiornamenti."
@@ -3981,10 +3989,10 @@
         "Questo è un nome o un nickname per la tua organizzazione che sarà visualizzato dai tuoi utenti. Puoi modificarlo in qualsiasi momento."
       ],
       "This link is not supported on this page.": [
-        "Questo link non è supportato in questa pagina."
+        "Questo link non è disponibile in questa pagina."
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
-        "Ciò significa che il tuo ISP e i siti web che visiti non possono collegare le tue informazioni personali alla tua attività online."
+        "Ciò significa che il tuo ISP e i siti web che visiti non possono connettere le tue informazioni personali con la tua attività online."
       ],
       "This message will be presented again later": [
         "Questo messaggio sarà mostrato nuovamente più avanti"
@@ -3996,10 +4004,10 @@
         "Questa richiesta di accesso non è più in sospeso"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
-        "Questo codice univoco può essere utilizzato dai siti Web e dagli ISP (fornitori di servizi Internet) per collegare la tua posizione e la cronologia di navigazione al tuo dispositivo"
+        "Questo codice univoco può essere utilizzato dai siti web e dagli ISP (fornitori di servizi internet) per collegare la tua posizione e la cronologia di navigazione al tuo dispositivo"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Verrai disconnesso da tutti gli account attualmente connessi."
+        "Questa operazione ti farà uscire da tutti gli account attualmente connessi."
       ],
       "To fight spam and abuse, please verify you are human.": [
         "Completa la verifica umana. Questa è necessaria per contrastare spam e abusi."
@@ -4008,19 +4016,19 @@
         "Per contribuire a mantenere il tuo account al sicuro, conferma di essere davvero tu prima di continuare."
       ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
-        "Per aiutarci a risolvere il problema, le informazioni di debug verranno caricate sul tuo Drive e condivise in modo sicuro con il team di assistenza di ${ BRAND_NAME }. Potrebbero includere il contenuto dei file. Puoi interrompere la condivisione in qualsiasi momento e i dati condivisi verranno eliminati al termine della revisione."
+        "Per aiutarci a risolvere il problema, le informazioni di debug verranno caricate sul tuo Drive e condivise in modo sicuro con il team di supporto di ${ BRAND_NAME }. Potrebbero includere il contenuto dei file. Puoi interrompere la condivisione in qualsiasi momento e i dati condivisi verranno eliminati al termine della revisione."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Per aiutarti a ricordare la tua password, ti chiederemo di inserirla periodicamente. Con il tempo te lo chiederemo sempre meno."
       ],
       "Tracking": [
-        "Monitoraggio"
+        "Tracciamento"
       ],
       "Trash": [
         "Cestino"
       ],
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
-        "Prova nuove funzionalità, aggiornamenti e prodotti di ${ BRAND_NAME } prima che vengano rilasciati al pubblico. Questo ricaricherà l'applicazione"
+        "Prova nuove funzionalità, aggiornamenti e prodotti di ${ BRAND_NAME } prima che vengano rilasciati al pubblico. Questo ricaricherà l'applicazione."
       ],
       "Undo successful": [
         "Annullamento riuscito"
@@ -4042,13 +4050,13 @@
         "Effettua l'upgrade adesso per ottenere funzionalità premium, prodotti e spazio di archiviazione a un prezzo speciale"
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
-        "Effettua l'upgrade per mantenere i tuoi ${ planTitle } vantaggi."
+        "Effettua l'upgrade per mantenere i vantaggi di ${ planTitle }."
       ],
       "Uploaded": [
         "Caricato"
       ],
       "Uploading ${ progress }%": [
-        "Caricamento in corso:${ progress }%"
+        "Caricamento in corso: ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "Lettere maiuscole e minuscole"
@@ -4072,7 +4080,7 @@
         "IP della VPN"
       ],
       "Warning": [
-        "Spazio esaurito"
+        "Avviso"
       ],
       "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
         "Impossibile raggiungere il server in questo momento, quindi il documento non può essere modificato. Verrà effettuato un tentativo di riconnessione quando tornerai su questa pagina."
@@ -4129,7 +4137,7 @@
         "Assistente alla scrittura"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Le licenze per assistenti alla scrittura non sono più in vendita."
+        "Le licenze per l'assistente alla scrittura non sono più in vendita."
       ],
       "you": [
         "tu"
@@ -4141,7 +4149,7 @@
         "Al momento hai effettuato l'accesso come ${ username } per ${ organizationName }."
       ],
       "You are currently signed in as ${ username }.": [
-        "Sei attualmente connesso come ${ username }."
+        "Attualmente hai effettuato l'accesso come ${ username }."
       ],
       "You are currently viewing this document in view-only mode. Reach out to the owner to request access to edit and comment.": [
         "Attualmente stai visualizzando questo documento in modalità di sola visualizzazione. Contatta il proprietario per richiedere l'accesso per modificare e commentare."
@@ -4153,7 +4161,7 @@
         "Puoi aggiungere un dominio o sottodominio più tardi nelle impostazioni."
       ],
       "You can now return to the application to continue": [
-        "Ora puoi tornare all'applicazione per continuare"
+        "Ora puoi tornare all'applicazione per continuare."
       ],
       "You can't upload into this folder": [
         "Non puoi caricare file in questa cartella."
@@ -4174,7 +4182,7 @@
         "Potresti non avere le autorizzazioni necessarie per visualizzarlo con l'account selezionato. Prova un account diverso o contatta il proprietario per l'accesso."
       ],
       "You must control this domain's DNS settings to verify ownership.": [
-        "Devi controllare le impostazioni DNS di questo dominio per verificarne la proprietà."
+        "Devi avere il controllo delle impostazioni DNS di questo dominio per verificarne la proprietà."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Perderai l'accesso alle funzionalità del piano ${ planTitle } a partire da questa data."
@@ -4186,14 +4194,14 @@
         "Non ti verrà addebitato nulla se annulli prima del ${ trialEndsOnFormatted }."
       ],
       "You won’t be able to share \"${ fileName }\" after changing your access to viewer. The owner or an editor with sharing access can restore your edit access. You can’t undo this change yourself.": [
-        "Non potrai più condividere \"${ fileName }\" dopo aver modificato il tuo accesso in \"Visualizzatore\". Il proprietario o un amministratore con permessi di condivisione potrà ripristinare il tuo accesso di modifica. Non potrai annullare questa modifica autonomamente."
+        "Non potrai più condividere \"${ fileName }\" dopo aver modificato il tuo accesso in \"Visualizzatore\". Il proprietario o un editor con permessi di condivisione potrà ripristinare il tuo accesso di modifica. Non potrai annullare questa modifica autonomamente."
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Riceverai il premio in crediti 1 mese dopo che il tuo amico si sarà abbonato a un piano annuale e 2 mesi dopo che si sarà abbonato a un piano mensile."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Ti verrà addebitato ${ renewAmountStr } ogni ${ renewCycle } mese. Puoi annullare in qualsiasi momento.",
-        "Ti verrà addebitato ${ renewAmountStr } ogni ${ renewCycle } mese. Puoi annullare in qualsiasi momento."
+        "Ti verrà addebitato ${ renewAmountStr } ogni ${ renewCycle } mesi. Puoi annullare in qualsiasi momento."
       ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Stai per rifiutare l'invito a unirti all'elemento ${ invitationName }. Se procedi, non potrai accedervi a meno che il proprietario non ti inviti di nuovo. Vuoi continuare?"
@@ -4202,13 +4210,13 @@
         "Il tuo account ${ BRAND_NAME } è attualmente sospeso. Trascorsi 28 giorni, le email non verranno più consegnate alla tua posta in arrivo, i tuoi link di condivisione di Drive verranno bloccati e non potrai caricare nuovi file. Per ripristinare il normale servizio, paga tutte le fatture scadute."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "Il tuo abbonamento a ${ plan } verrà sostituito con ${ PASS_SHORT_APP_NAME } a vita. Il saldo rimanente del tuo abbonamento verrà aggiunto al tuo account. L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso illimitato a ${ PASS_SHORT_APP_NAME }."
+        "Il tuo abbonamento a ${ plan } verrà sostituito con ${ PASS_SHORT_APP_NAME } a vita. Il saldo rimanente del tuo abbonamento verrà aggiunto al tuo account. L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso a vita a ${ PASS_SHORT_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
+        "Il tuo accesso verrà presto limitato. ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
-        "Il tuo account ha una fattura scaduta. Il tuo accesso sarà presto limitato. ${ payInvoiceLink }"
+        "Il tuo account ha almeno una fattura scaduta. Il tuo accesso sarà presto limitato. ${ payInvoiceLink }"
       ],
       "Your browser's Print dialog will now open, where you can export your document to PDF.": [
         "Si aprirà ora la finestra di dialogo Stampa del tuo browser, dove potrai esportare il tuo documento in PDF."
@@ -4223,10 +4231,10 @@
         "Il tuo documento attuale verrà sostituito con questa versione. Commenti e suggerimenti verranno rimossi dal documento ma rimarranno accessibili nella cronologia dei commenti."
       ],
       "Your email address and password were leaked:": [
-        "Il tuo indirizzo email e la tua password sono stati resi pubblici:"
+        "Il tuo indirizzo email e la tua password sono trapelati:"
       ],
       "Your email address was exposed:": [
-        "Il tuo indirizzo email è stato reso pubblico:"
+        "Il tuo indirizzo email è stato esposto:"
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
         "I tuoi indirizzi email termineranno con @iltuosottodominio.${ apex }. Inserisci un nome unico per la tua organizzazione qui sotto."
@@ -4235,16 +4243,16 @@
         "Questo indirizzo email verrà utilizzato esclusivamente per questa unica verifica."
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
-        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Le tue informazioni sono state trovate il ${ displayedDate }"
       ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
-        "Il tuo fornitore di servizi Internet può monitorare e talvolta vendere i tuoi dati o addirittura limitare i siti web a cui puoi accedere."
+        "Il tuo fornitore di servizi internet può monitorare e talvolta vendere i tuoi dati o addirittura limitare i siti web a cui puoi accedere."
       ],
       "Your IP": [
-        "Il tuo IP"
+        "IP"
       ],
       "Your IP address is visible and can be used to track your online activity.": [
         "Il tuo indirizzo IP è visibile e può essere utilizzato per tracciare la tua attività online."
@@ -4259,17 +4267,17 @@
         "La tua attività online è protetta"
       ],
       "Your password was leaked:": [
-        "La tua password è stata resa pubblica:"
+        "La tua password è trapelata:"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Questo numero di telefono verrà utilizzato esclusivamente per questa unica verifica."
       ],
       "Your physical location is visible and can be used to restrict your access to the internet.": [
-        "La tua posizione fisica è visibile e può essere utilizzata per limitare il tuo accesso a Internet."
+        "La tua posizione fisica è visibile e può essere utilizzata per limitare il tuo accesso a internet."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "Il tuo piano programmato inizia il ${ renewalTime } e si rinnoverà automaticamente ogni ${ cycle } mese.",
-        "Il tuo piano programmato inizia il ${ renewalTime } e si rinnoverà automaticamente ogni ${ cycle } mese."
+        "Il tuo piano programmato inizia il ${ renewalTime } e si rinnoverà automaticamente ogni ${ cycle } mesi."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Il tuo piano programmato inizia il ${ renewalTime } e si rinnoverà automaticamente ogni mese."
@@ -4337,7 +4345,7 @@
         "Accesso beta"
       ],
       "Breadcrumb": [
-        "Nome del prodotto"
+        "Percorso di navigazione"
       ],
       "Browser": [
         "Browser"
@@ -4346,13 +4354,13 @@
         "Versione del browser"
       ],
       "Built-in 2FA authenticator": [
-        "Autenticazione 2FA integrata"
+        "Autenticatore 2FA integrato"
       ],
       "can edit": [
         "può modificare"
       ],
       "can view": [
-        "posso vedere"
+        "può visualizzare"
       ],
       "Category": [
         "Categoria"
@@ -4361,7 +4369,7 @@
         "Client"
       ],
       "Client version": [
-        "Versione Client"
+        "Versione client"
       ],
       "Code is 6 digits without spaces": [
         "Codice a 6 cifre senza spazi"
@@ -4406,7 +4414,7 @@
         "Documento"
       ],
       "Domain name": [
-        "Nome dominio"
+        "Nome di dominio"
       ],
       "Don't show this again": [
         "Non mostrare più"
@@ -4463,10 +4471,10 @@
         "Caricamento in corso"
       ],
       "Location ${ locationLabel }": [
-        "Località ${ locationLabel }"
+        "Posizione ${ locationLabel }"
       ],
       "Log in or sign up ": [
-        "Accedi o iscriviti"
+        "Accedi o registrati "
       ],
       "Main": [
         "Principale"
@@ -4475,7 +4483,7 @@
         "Motivo principale dell'annullamento"
       ],
       "Mark as verified": [
-        "Contrassegna come verificato"
+        "Segna come verificato"
       ],
       "Modified": [
         "Modificato"
@@ -4562,7 +4570,7 @@
         "Interrompi la condivisione"
       ],
       "Strong": [
-        "Sicura"
+        "Forte"
       ],
       "Strong password": [
         "Password complessa"
@@ -4610,22 +4618,22 @@
         "Perché vorresti annullare?"
       ],
       "Your IP": [
-        "Il tuo IP"
+        "IP"
       ],
       "Your ISP": [
-        "Il tuo ISP"
+        "ISP"
       ],
       "Your location": [
-        "La tua posizione"
+        "Posizione"
       ],
       "Your password (admin)": [
-        "La tua password (admin)"
+        "La tua password (amministratore)"
       ],
       "Your password (trusted contact)": [
         "La tua password (contatto attendibile)"
       ],
       "⚠️ Undecryptable name": [
-        "⚠️ Nome non decifrabile"
+        "⚠️ Nome non decrittografabile"
       ]
     },
     "Link": {
@@ -4636,7 +4644,7 @@
         "Assistenza clienti"
       ],
       "Enforcing 2FA for organizations": [
-        "Imporre l'autenticazione a 2 fattori (2FA) per le organizzazioni"
+        "Imposizione della 2FA per le organizzazioni"
       ],
       "How to add users": [
         "Come aggiungere degli utenti"
@@ -4648,7 +4656,7 @@
         "Come collaborare in ${ DOCS_SHORT_APP_NAME }"
       ],
       "How to enable ${ PROTON_SENTINEL_NAME }": [
-        "Come abilitare ${ PROTON_SENTINEL_NAME }"
+        "Come attivare ${ PROTON_SENTINEL_NAME }"
       ],
       "How to migrate to ${ BRAND_NAME }": [
         "Come migrare a ${ BRAND_NAME }"
@@ -4660,7 +4668,7 @@
         "Come configurare un dominio personalizzato"
       ],
       "How to set up SMTP": [
-        "Come configurare un SMTP"
+        "Come configurare SMTP"
       ],
       "How to share a calendar": [
         "Come condividere un calendario"
@@ -4687,7 +4695,7 @@
         "Scopri di più"
       ],
       "Pay invoice": [
-        "Pagamento della fattura"
+        "Paga la fattura"
       ],
       "Pay it": [
         "Paga"
@@ -4716,15 +4724,15 @@
     },
     "List title": {
       "Also included:": [
-        "Incluso anche:"
+        "Inclusi anche:"
       ]
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Approfondimenti"
+        "Scopri di più"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Per continuare a utilizzare ${ BRAND_NAME }, assicurati di non avere più in uso le funzionalità premium oppure esegui l’upgrade del tuo piano"
+        "Per continuare a utilizzare ${ BRAND_NAME }, assicurati che le funzionalità premium non siano più in uso oppure effettua l'upgrade del tuo piano."
       ],
       "upgrade for more storage": [
         "effettua l'upgrade per ottenere più spazio di archiviazione"
@@ -4739,10 +4747,10 @@
         "Il tuo ${ mailStorage } è pieno. Per inviare o ricevere email, libera spazio o ${ cta }."
       ],
       "Your account is at risk of deletion. To avoid data loss, ask your admin to upgrade. ${ cta }": [
-        "Il tuo account è a rischio di cancellazione. Per evitare la perdita di dati, chiedi al tuo amministratore di eseguire l'aggiornamento. ${ cta }"
+        "Il tuo account è a rischio di cancellazione. Per evitare la perdita di dati, chiedi al tuo amministratore di effettuare l'upgrade. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "La memoria è piena. Per continuare a usare i prodotti ${ BRAND_NAME }, liberare spazio o ${ cta }."
+        "Lo spazio di archiviazione è pieno. Per continuare a usare i prodotti ${ BRAND_NAME }, libera spazio o ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Il tuo abbonamento è terminato. ${ cta } ed evitare la perdita di dati."
@@ -4750,18 +4758,18 @@
     },
     "Log preference": {
       "Enable ${ reason }": [
-        "Abilita ${ reason }"
+        "Attiva ${ reason }"
       ]
     },
     "lumo_2026: feature": {
       "${ LUMO_SHORT_APP_NAME } Code": [
-        "Codice ${ LUMO_SHORT_APP_NAME }"
+        "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2x Utilizzo di base"
+        "2x utilizzo di Basic"
       ],
       "5x Plus usage": [
-        "Utilizzo 5x Plus"
+        "Utilizzo 5x di Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accesso all'API, con ${ credits } credito al mese",
@@ -4772,13 +4780,13 @@
         "Accesso all'API, con ${ credits } crediti al mese per utente"
       ],
       "Everything in Basic, and:": [
-        "Tutte le funzionalità del piano base, più:"
+        "Tutte le funzionalità di Basic, più:"
       ],
       "Everything in Free, and:": [
-        "Tutte le funzionalità del Piano Gratuito, più:"
+        "Tutte le funzionalità del piano Free, più:"
       ],
       "Everything in Plus, and:": [
-        "Tutte le funzionalità del Piano Plus, più:"
+        "Tutte le funzionalità di Plus, più:"
       ],
       "Extended image generation": [
         "Generazione di immagini estesa"
@@ -4799,7 +4807,7 @@
         "Generazione massima di immagini"
       ],
       "Maximum Skills and Projects": [
-        "Competenze e progetti al massimo livello"
+        "Competenze e progetti al massimo"
       ],
       "More image generation": [
         "Generazione di ulteriori immagini"
@@ -4845,7 +4853,7 @@
         "Licenze ${ MEET_APP_NAME }"
       ],
       "${ price } per seat": [
-        "${ price } per utente"
+        "${ price } per licenza"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } licenza ${ MEET_APP_NAME }",
@@ -4858,7 +4866,7 @@
       ],
       "${ n } active meeting at a time": [
         "${ n } riunione attiva alla volta",
-        "${ n } riunioni attive contemporaneamente"
+        "${ n } riunioni attive alla volta"
       ],
       "${ n } participant": [
         "${ n } partecipante",
@@ -4883,7 +4891,7 @@
         "Condivisione dello schermo con crittografia end-to-end e chat effimera durante la chiamata"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Gli host possono registrare le riunioni localmente sui propri computer"
+        "Gli host possono registrare le riunioni localmente sui propri computer."
       ],
       "Meeting recording": [
         "Registrazione riunione"
@@ -4917,15 +4925,15 @@
     },
     "Message": {
       "Your free trial has ended. ${ nonAutoRenewalAction }": [
-        "La tua prova gratuita termina tra ${ nonAutoRenewalAction }."
+        "La tua prova gratuita è terminata. ${ nonAutoRenewalAction }"
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
-        "La tua prova gratuita è terminata. L'accesso al tuo profilo sarà presto disabilitato. ${ action }"
+        "La tua prova gratuita è terminata. L'accesso al tuo account sarà presto disabilitato. ${ action }"
       ]
     },
     "Message display when a new app version is available": {
       "A new version of ${ appName } is available. ${ reloadButton }.": [
-        "È disponibile una nuova versione di ${ appName } . ${ reloadButton }."
+        "È disponibile una nuova versione di ${ appName }. ${ reloadButton }."
       ]
     },
     "new_plans": {
@@ -5002,8 +5010,8 @@
         "${ n } cartelle ed etichette"
       ],
       "${ n } hide-my-email alias": [
-        "${ n } alias Hide-my-email",
-        "${ n } alias Hide-my-email"
+        "${ n } alias hide-my-email",
+        "${ n } alias hide-my-email"
       ],
       "${ n } label": [
         "${ n } etichetta",
@@ -5014,8 +5022,8 @@
         "${ n } messaggi al giorno"
       ],
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
-        "${ n } ${ PASS_SHORT_APP_NAME } cassaforte condivisa per utente",
-        "${ n } ${ PASS_SHORT_APP_NAME } casseforti condivise per utente"
+        "${ n } cassaforte ${ PASS_SHORT_APP_NAME } condivisa per utente",
+        "${ n } casseforti ${ PASS_SHORT_APP_NAME } condivise per utente"
       ],
       "${ n } vault": [
         "${ n } cassaforte",
@@ -5026,24 +5034,24 @@
         "${ n } connessioni VPN"
       ],
       "${ options }-day file version history": [
-        "Cronologia delle versioni dei file di ${ options } giorno",
-        "Cronologia delle versioni dei file di ${ options } giorni"
+        "Cronologia versioni dei file di ${ options } giorno",
+        "Cronologia versioni dei file di ${ options } giorni"
       ],
       "${ PASS_APP_NAME } + SimpleLogin lifetime": [
         "${ PASS_APP_NAME } + SimpleLogin a vita"
       ],
       "${ PASS_APP_NAME } with ${ n } hide-my-email alias": [
-        "${ PASS_APP_NAME } con ${ n } alias Hide-my-email",
-        "${ PASS_APP_NAME } con ${ n } alias Hide-my-email"
+        "${ PASS_APP_NAME } con ${ n } alias hide-my-email",
+        "${ PASS_APP_NAME } con ${ n } alias hide-my-email"
       ],
       "${ PASS_APP_NAME } with unlimited hide-my-email aliases": [
-        "${ PASS_APP_NAME } con alias Hide-my-email illimitati"
+        "${ PASS_APP_NAME } con alias hide-my-email illimitati"
       ],
       "${ PROTON_SENTINEL_NAME } program": [
         "Programma ${ PROTON_SENTINEL_NAME }"
       ],
       "${ size } attachment size": [
-        "Dimensioni allegato ${ size }"
+        "Dimensione allegato: ${ size }"
       ],
       "${ size } of secure storage per user": [
         "${ size } di spazio di archiviazione sicuro per utente"
@@ -5082,7 +5090,7 @@
         "SLA del 99,95%"
       ],
       "Access all countries": [
-        "Accedi a tutti i Paesi"
+        "Accedi a tutti i paesi"
       ],
       "Ad-blocker and malware protection": [
         "Ad-blocker e protezione da malware"
@@ -5091,7 +5099,7 @@
         "Console di amministratore"
       ],
       "Administration Panel": [
-        "Pannello di controllo"
+        "Pannello di amministrazione"
       ],
       "Advanced account protection": [
         "Protezione avanzata dell'account"
@@ -5109,11 +5117,11 @@
         "Pianificazione degli appuntamenti"
       ],
       "Appointment scheduling with ${ n } booking page": [
-        "Pianificazione appuntamenti con ${ n } pagina di prenotazione",
-        "Pianificazione di appuntamenti con ${ n } pagine di prenotazione"
+        "Pianificazione degli appuntamenti con ${ n } pagina di prenotazione",
+        "Pianificazione degli appuntamenti con ${ n } pagine di prenotazione"
       ],
       "Auto-delete Spam and Trash": [
-        "Eliminazione automatica dello spam e dal cestino"
+        "Eliminazione automatica di spam e Cestino"
       ],
       "Auto-reply": [
         "Risposta automatica"
@@ -5152,7 +5160,7 @@
         "Campi personalizzati"
       ],
       "Custom workspace branding": [
-        "Branding personalizzato dello spazio di lavoro"
+        "Branding personalizzato del Workspace"
       ],
       "Data breach monitoring": [
         "Monitoraggio di violazioni di dati"
@@ -5164,13 +5172,13 @@
         "Server dedicati ottimizzati per la velocità"
       ],
       "Desktop app": [
-        "Applicazione desktop"
+        "App desktop"
       ],
       "DNS leak prevention": [
         "Prevenzione perdite DNS"
       ],
       "Double hop": [
-        "Double hop"
+        "Doppio hop"
       ],
       "Easy Switch import assistant": [
         "Assistente di importazione Easy Switch"
@@ -5200,7 +5208,7 @@
         "Scaricamenti P2P/BitTorrent veloci"
       ],
       "Free features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and ${ DRIVE_SHORT_APP_NAME }": [
-        "Funzioni gratuite da ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } e ${ DRIVE_SHORT_APP_NAME }"
+        "Funzionalità gratuite da ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } e ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Fully refundable for 30 days": [
         "Completamente rimborsabile per 30 giorni"
@@ -5221,13 +5229,13 @@
         "Kill switch/VPN sempre attiva"
       ],
       "Limited support": [
-        "Assistenza limitata"
+        "Supporto limitato"
       ],
       "Manage user permissions and access": [
         "Gestione di autorizzazioni e accesso degli utenti"
       ],
       "Multiple admin roles": [
-        "Ruoli di amministratore multipli"
+        "Più ruoli di amministratore"
       ],
       "No streaming support": [
         "Nessun supporto streaming"
@@ -5239,16 +5247,16 @@
         "Organizza gli elementi con più casseforti"
       ],
       "Passkeys supported": [
-        "La passkey sono supportate"
+        "Chiavi di accesso supportate"
       ],
       "Password health": [
-        "Stato delle password"
+        "Stato di integrità della password"
       ],
       "Password manager": [
-        "Gestore password"
+        "Gestore di password"
       ],
       "Password manager to secure credentials": [
-        "Gestore password per la protezione delle credenziali"
+        "Gestore di password per la protezione delle credenziali"
       ],
       "Password-protected Emails": [
         "Email protette da password"
@@ -5257,10 +5265,10 @@
         "Supporto telefonico (${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT }+ utenti)"
       ],
       "Priority email support": [
-        "Assistenza email prioritaria"
+        "Supporto prioritario via email"
       ],
       "Priority support": [
-        "Assistenza prioritaria"
+        "Supporto prioritario"
       ],
       "Priority support & live chat": [
         "Supporto prioritario e chat dal vivo"
@@ -5272,7 +5280,7 @@
         "Backup privato delle foto"
       ],
       "Proofread and refine your emails": [
-        "Correggi e affina le tue email"
+        "Correggi e affina le email"
       ],
       "Quickly craft replies": [
         "Crea velocemente risposte"
@@ -5287,7 +5295,7 @@
         "Richiedi 2FA per l'organizzazione"
       ],
       "Router support": [
-        "Assistenza router"
+        "Supporto router"
       ],
       "Save time emailing": [
         "Risparmia tempo mentre scrivi le email"
@@ -5320,7 +5328,7 @@
         "Accedi come utente"
       ],
       "SMTP submission": [
-        "Inoltro tramite SMTP"
+        "Invio tramite SMTP"
       ],
       "Split tunneling (Android and Windows)": [
         "Split tunneling (Android e Windows)"
@@ -5338,7 +5346,7 @@
         "Sincronizza ed effettua il backup dei file su tutti i tuoi dispositivi"
       ],
       "Tor over VPN": [
-        "TOR su VPN"
+        "Tor su VPN"
       ],
       "Two-factor authentication": [
         "Autenticazione a due fattori"
@@ -5365,7 +5373,7 @@
         "Etichette illimitate"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Accessi, note e carte di credito illimitati"
+        "Login, note e carte di credito illimitati"
       ],
       "Unlimited messages per day": [
         "Messaggi illimitati al giorno"
@@ -5374,19 +5382,19 @@
         "Casseforti ${ PASS_SHORT_APP_NAME } condivise illimitate per utente"
       ],
       "Unlimited vault sharing": [
-        "Casseforti condivise illimitate"
+        "Condivisione illimitata di casseforti"
       ],
       "Unlimited vaults": [
         "Casseforti illimitate"
       ],
       "Unlimited volume/bandwidth": [
-        "Larghezza di banda/volume illimitati"
+        "Volume/banda illimitati"
       ],
       "Unlock streaming": [
         "Sblocca streaming"
       ],
       "Up to ${ n } user": [
-        "${ n } utente",
+        "Fino a ${ n } utente",
         "Fino a ${ n } utenti"
       ],
       "Up to ${ n } user (${ adminsText }, ${ usersText })": [
@@ -5421,7 +5429,7 @@
         "VPN con ad-blocker e protezione da malware"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
-        "Monitoriamo il dark web per verificare se i tuoi indirizzi o alias ${ BRAND_NAME } vengono diffusi e ti avvisiamo immediatamente se troviamo qualcosa."
+        "Monitoriamo il dark web per verificare se i tuoi indirizzi o alias di ${ BRAND_NAME } sono stati divulgati e ti avvisiamo immediatamente se troviamo qualcosa."
       ]
     },
     "new_plans: feature highlight": {
@@ -5447,7 +5455,7 @@
     },
     "new_plans: heading": {
       "Support": [
-        "Assistenza"
+        "Supporto"
       ],
       "Team management": [
         "Gestione del team"
@@ -5455,16 +5463,16 @@
     },
     "new_plans: info": {
       "1 TB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
-        "1 TB di archiviazione cloud che ti consente di archiviare, sincronizzare e condividere i file facilmente. Protetto da crittografia end-to-end."
+        "1 TB di archiviazione cloud che ti consente di archiviare, sincronizzare e condividere i file facilmente. Protetta da crittografia end-to-end."
       ],
       "200 GB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
-        "200 GB di archiviazione cloud che ti consente di archiviare, sincronizzare e condividere i file facilmente. Protetto da crittografia end-to-end."
+        "200 GB di archiviazione cloud che ti consente di archiviare, sincronizzare e condividere i file facilmente. Protetta da crittografia end-to-end."
       ],
       "Advanced network security and access management with dedicated secure Gateways": [
         "Sicurezza avanzata della rete e gestione degli accessi con gateway sicuri dedicati"
       ],
       "Advanced protection for teams that goes beyond industry standards.": [
-        "Protezione avanzata per i team che va oltre gli standard aziendali."
+        "Protezione avanzata per i team che va oltre gli standard di settore."
       ],
       "All ${ BRAND_NAME } apps and their premium features": [
         "Tutte le app di ${ BRAND_NAME } e le loro funzionalità premium"
@@ -5491,7 +5499,7 @@
         "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
       ],
       "Pay once, secure your passwords and identity forever.": [
-        "Paga solo una volta, e metti in sicuro le tue password e identità per sempre."
+        "Paga una sola volta e proteggi per sempre password e identità."
       ],
       "Popular": [
         "Popolare"
@@ -5509,13 +5517,13 @@
         "Accedi in sicurezza a Internet da qualsiasi luogo con il monitoraggio essenziale della rete"
       ],
       "Secure email with advanced features for your everyday communications.": [
-        "Email sicura con funzioni avanzate per le tue comunicazioni quotidiane."
+        "Posta elettronica sicura con funzionalità avanzate per le tue comunicazioni quotidiane."
       ],
       "The dedicated VPN solution that provides secure, unrestricted, high-speed access to the internet.": [
         "La soluzione VPN dedicata che fornisce un accesso sicuro, senza restrizioni e ad alta velocità a Internet."
       ],
       "The no-cost starter account designed to empower everyone with privacy by default.": [
-        "L'account di base gratuito che offre privacy assicurata a ogni utente."
+        "L'account iniziale gratuito progettato per offrire a tutti la privacy per impostazione predefinita."
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacy illimitata e più spazio di archiviazione fino a 2 persone."
@@ -5529,7 +5537,7 @@
         "Il prezzo scontato di ${ priceCoupon } è valido per il primo mese. Successivamente verrà rinnovato automaticamente a ${ priceLine }. Puoi annullare in qualsiasi momento."
       ],
       "Unlock all ${ BRAND_NAME } premium products and features for just ${ priceLine }. Cancel anytime.": [
-        "Sblocca tutti i prodotti premium e funzionalità di ${ BRAND_NAME } per soli ${ priceLine }. Cancellazione in qualsiasi momento."
+        "Sblocca tutti i prodotti premium e funzionalità di ${ BRAND_NAME } per soli ${ priceLine }. Puoi annullare in qualsiasi momento."
       ]
     },
     "new_plans: tooltip": {
@@ -5549,22 +5557,22 @@
         "${ SHEETS_APP_NAME }: Crea, modifica e collabora su fogli crittografati end-to-end."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
-        "${ VPN_APP_NAME }: Accedi a contenuti bloccati e naviga privatamente. Include ${ serversAndCountries }, VPN ad altissima velocità, l'accesso a servizi di streaming in tutto il mondo, blocco di malware e annunci, download BitTorrent veloci e molto altro."
+        "${ VPN_APP_NAME }: Accedi a contenuti bloccati e naviga privatamente. Include ${ serversAndCountries }, VPN ad altissima velocità, l'accesso a servizi di streaming in tutto il mondo, malware e ad-blocker, download BitTorrent veloci e molto altro."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Accedi a ${ MAIL_APP_NAME } e ${ CALENDAR_APP_NAME } comodamente dal tuo desktop"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
-        "Accedi ai contenuti dei servizi di streaming, tra cui Netflix, Disney+ e Prime Video, ovunque"
+        "Accedi ai contenuti dei servizi di streaming, tra cui Netflix, Disney+ e Prime Video, ovunque."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Gli indirizzi hanno piena capacità di invio e ricezione. Un utente può avere più indirizzi assegnati; tuttavia, un singolo indirizzo non può essere assegnato a più utenti."
       ],
       "Allows you to access more than one network at the same time, e.g., stream a film from another country while still getting local search results": [
-        "Ti consente di accedere a più di una rete allo stesso tempo, ad esempio, guarda un film in streaming da un altro paese mentre ottieni ancora risultati di ricerca locali"
+        "Ti consente di accedere a più di una rete allo stesso tempo, ad esempio per guardare un film in streaming da un altro paese mentre ottieni ancora risultati di ricerca locali."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Ti permette di impostare risposte automatiche per i messaggi in arrivo"
+        "Ti permette di configurare risposte automatiche per i messaggi in arrivo."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Cancella automaticamente i messaggi più vecchi di 30 giorni dal Cestino e dallo Spam"
@@ -5579,59 +5587,59 @@
         "Scegli orari personalizzati per ricevere un promemoria di un'email o per l'arrivo del tuo messaggio"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Crea più indirizzi email per le tue identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping, LuigiNotizie@${ domain } per gli abbonamenti alle notizie"
+        "Crea più indirizzi email per le tue identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping, LuigiNotizie@${ domain } per un abbonamento alle notizie."
       ],
       "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
-        "Crea fino a ${ n } calendario o aggiungi calendari di amici, famigliari, colleghi e organizzazioni",
-        "Crea fino a ${ n } calendari o aggiungi calendari di amici, famigliari, colleghi e organizzazioni"
+        "Crea fino a ${ n } calendario o aggiungi calendari di amici, famigliari, colleghi e organizzazioni.",
+        "Crea fino a ${ n } calendari o aggiungi calendari di amici, famigliari, colleghi e organizzazioni."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "Crea fino a ${ n } indirizzi email/alias che puoi assegnare ai membri della famiglia. Utilizzali per le identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Domini personalizzati per alias, caselle di posta aggiuntive, possibilità di inviare email da alias e altro ancora"
+        "Domini personalizzati per alias, caselle email aggiuntive, possibilità di inviare email da alias e altro ancora"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "È possibile aggiungere server dedicati con indirizzi IP dedicati ai gateway privati ​​per consentire un controllo degli accessi ottimizzato"
+        "È possibile aggiungere server dedicati con indirizzi IP dedicati ai Gateway privati per consentire un controllo degli accessi ottimizzato."
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
-        "Difenditi dalle minacce alla privacy VPN inviando il traffico Internet attraverso più server"
+        "Protegge dalla minaccia alla privacy della VPN instradando il traffico internet attraverso più server."
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers.": [
         "Difenditi dalle minacce alla privacy VPN inviando il traffico Internet attraverso più server."
       ],
       "Easily share your calendars with your family, friends, or colleagues": [
-        "Condividi facilmente i tuoi calendari con famigliari, amici o colleghi"
+        "Condividi facilmente i tuoi calendari con famigliari, amici o colleghi."
       ],
       "Email everyone in a group with a single email address": [
         "Invia un'email a tutti i membri di un gruppo con un unico indirizzo email"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Ti assicura la ricezione di tutte le email inviate al tuo dominio, anche se l'indirizzo email non esiste, non esiste più o ha un errore di battitura"
+        "Ti assicura la ricezione di tutte le email inviate al tuo dominio, anche se l'indirizzo email non esiste, non esiste più o ha un errore di battitura."
       ],
       "Force sign-out of user sessions when user credentials are believed to be compromised": [
-        "Forza l'uscita dalle sessioni utente quando le credenziali dell'utente sembrano essere compromesse"
+        "Forza l'uscita dalle sessioni utente quando le credenziali dell'utente sembrano essere compromesse."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "Il supporto IMAP è limitato all'uso di applicazioni desktop (ad esempio, Outlook, Apple Mail, Thunderbird) tramite ${ MAIL_APP_NAME } Bridge. Le integrazioni IMAP basate sul cloud non sono attualmente supportate."
+        "Il supporto IMAP è limitato all'uso di app desktop (ad esempio Outlook, Apple Mail e Thunderbird) tramite ${ MAIL_APP_NAME } Bridge. Le integrazioni IMAP basate sul cloud non sono attualmente supportate."
       ],
       "Increase or reallocate storage for a user": [
-        "Aumenta o riassegna lo spazio di archiviazione di un utente"
+        "Aumenta o riassegna lo spazio di archiviazione di un utente."
       ],
       "Keep your plans private to you and your family with an encrypted calendar": [
         "Mantieni privati i tuoi piani e quelli della tua famiglia con un calendario crittografato"
       ],
       "Keeps you protected by blocking all network connections when you are unexpectedly disconnected from our VPN server.": [
-        "Ti mantiene protetto bloccando tutte le connessioni di rete quando sei inaspettatamente disconnesso dal nostro server VPN."
+        "Ti protegge bloccando tutte le connessioni di rete quando la connessione al nostro server VPN si interrompe inaspettatamente."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Le etichette sono semplici tag che puoi aggiungere ai messaggi per renderli più facili da trovare o per applicare filtri"
+        "Le etichette sono semplici tag che puoi aggiungere ai messaggi per renderli più facili da trovare o per applicarvi filtri."
       ],
       "Lifetime access to ${ PASS_APP_NAME } + SimpleLogin premium features.": [
-        "Accesso illimitato a ${ PASS_APP_NAME } + funzionalità premium di SimpleLogin."
+        "Accesso a vita a ${ PASS_APP_NAME } + funzionalità premium di SimpleLogin."
       ],
       "Like a folder, a vault is a convenient way to organize your items": [
-        "Come una cartella, una cassaforte è un modo conveniente per organizzare i tuoi elementi"
+        "Come una cartella, una cassaforte è un modo conveniente per organizzare i tuoi elementi."
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
         "Proteggi le risorse della tua azienda dalla rete Internet pubblica e rendile accessibili solo tramite i tuoi gateway privati"
@@ -5640,58 +5648,58 @@
         "Gestisci il tuo abbonamento, compresa la personalizzazione del tuo piano. I metodi di pagamento accettati sono carta di credito, PayPal, criptovaluta e bonifico bancario."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
-        "Nei giorni lavorativi, ricevi assistenza dal team di assistenza clienti di ${ BRAND_NAME } entro 24 ore dalle richieste"
+        "Nei giorni lavorativi, ricevi supporto dal team di assistenza clienti di ${ BRAND_NAME } entro 24 ore dalla richiesta."
       ],
       "One VPN connection allows one device to connect to ${ VPN_APP_NAME } at any given time. For instance, to connect a phone and a laptop to ${ VPN_APP_NAME } at the same time, you need two VPN connections.": [
-        "Una connessione VPN consente, in qualsiasi momento, la connessione di un singolo dispositivo a ${ VPN_APP_NAME } VPN. Ad esempio, per connettere nello stesso momento un telefono e un computer portatile a ${ VPN_APP_NAME } VPN, sono necessarie due connessioni VPN."
+        "Una connessione VPN consente, in qualsiasi momento, la connessione di un singolo dispositivo a ${ VPN_APP_NAME }. Ad esempio, per connettere nello stesso momento un telefono e un computer portatile a ${ VPN_APP_NAME }, sono necessarie due connessioni VPN."
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
-        "Opzione di visualizzare le caselle di posta degli utenti non privati come farebbe l'utente, compresi i dettagli completi dei messaggi e dei contatti"
+        "Opzione di visualizzare la posta in arrivo non privata degli utenti come farebbe l'utente, compresi i dettagli completi dei messaggi e dei contatti"
       ],
       "Organization management tool that lets admins add and remove users, manage their access to ${ BRAND_NAME } services, and perform other tasks.": [
         "Strumento di gestione dell'organizzazione che consente agli amministratori di aggiungere e rimuovere utenti, gestire il loro accesso ai servizi ${ BRAND_NAME } ed eseguire altre attività."
       ],
       "Our robust infrastructure ensures you will be able to access your account when you need it": [
-        "La nostra solida infrastruttura ti assicura che sarai in grado di accedere al tuo account quando ne hai bisogno"
+        "La nostra solida infrastruttura ti assicura che sarai in grado di accedere al tuo account quando ne hai bisogno."
       ],
       "Our servers’ hard disks are fully encrypted with multiple password layers so your data is protected even if our hardware is compromised": [
-        "Gli hard disk dei nostri server sono completamente crittografati con più livelli di password, in tal modo i tuoi dati rimarrebbero protetti anche se il nostro hardware dovesse essere compromesso"
+        "Gli hard disk dei nostri server sono completamente crittografati con più livelli di password, in modo che i tuoi dati siano protetti anche se il nostro hardware dovesse essere compromesso."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personalizza la tua firma email con loghi, immagini, icone di social media, link ai tuoi dettagli di contatto e molto altro"
+        "Personalizza la tua firma email con loghi, immagini, icone di social media, link ai tuoi dettagli di contatto e molto altro."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
         "Il supporto telefonico è disponibile dal team di assistenza clienti di ${ BRAND_NAME } durante l'orario lavorativo europeo, per i clienti con ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o più utenti"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Impedisce l'accesso ai messaggi da parte di ${ BRAND_NAME } o di terzi. Le uniche persone che possono leggere i messaggi sono il mittente e il destinatario."
+        "Impedisce l'accesso ai messaggi da parte di ${ BRAND_NAME } o di terzi. Le uniche persone che possono leggere i messaggi sono il mittente e il destinatario previsto."
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
         "Proteggi ogni dispositivo connesso alla tua rete WiFi. È anche utile se hai dispositivi che non supportano direttamente le impostazioni VPN."
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
-        "Proteggi la tua famiglia da siti web dannosi e accedi alla nostra VPN ad alta velocità per guardare i tuoi contenuti preferiti"
+        "Proteggi la tua famiglia da siti web dannosi e accedi ai nostri server VPN ad alta velocità per guardare in streaming i tuoi contenuti preferiti."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "Proteggi il tuo vero indirizzo email dalla divulgazione o dalla fuga di dati con gli alias (un indirizzo email generato casualmente che inoltra le email alla tua casella di posta principale)."
+        "Proteggi il tuo vero indirizzo email dalla divulgazione o dalla fuga di dati con gli alias (un indirizzo email generato casualmente che inoltra le email alla tua posta in arrivo principale)."
       ],
       "Provides the highest level of account security protection and specialist support": [
-        "Fornisce il più alto livello di protezione della sicurezza dell'account e supporto specializzato"
+        "Fornisce il più alto livello di protezione della sicurezza dell'account e supporto specializzato."
       ],
       "Quickly set up out-of-office messages": [
-        "Imposta rapidamente i messaggi \"non sono in ufficio\""
+        "Configura rapidamente i messaggi di assenza."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "Trasferisci rapidamente le email, i calendari o i contatti da qualsiasi fornitore"
+        "Trasferisci rapidamente le email, i calendari o i contatti da qualsiasi fornitore."
       ],
       "Requires a code sent to a mobile phone to sign in. This ensures even if a password is compromised, the account stays secure.": [
         "Richiede un codice inviato a un telefono cellulare per accedere. Questo assicura che anche se una password viene compromessa, l'account rimane sicuro."
       ],
       "Reset user passwords and reset two-factor authentication on users": [
-        "Reimposta le password degli utenti e l'autenticazione a due fattori sugli utenti"
+        "Reimposta le password degli utenti e l'autenticazione a due fattori sugli utenti."
       ],
       "Route your internet traffic through the Tor network with a single click": [
-        "Indirizza il tuo traffico Internet attraverso la rete Tor con un solo click"
+        "Indirizza il tuo traffico internet attraverso la rete Tor con un solo click."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Proteggi i tuoi file con l'archiviazione su cloud crittografata. Include la sincronizzazione automatica, la condivisione crittografata dei file e molto altro."
@@ -5703,28 +5711,28 @@
         "Archivia in modo sicuro i dettagli dei tuoi contatti, come numero di telefono, indirizzo, compleanno e note personali. La crittografia ad accesso zero assicura che nemmeno ${ BRAND_NAME } possa accedervi."
       ],
       "See the availability of meeting participants and save time scheduling meetings": [
-        "Visualizza la disponibilità dei partecipanti alla riunione e risparmia tempo nella pianificazione"
+        "Visualizza la disponibilità dei partecipanti alla riunione e risparmia tempo nella pianificazione delle riunioni."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Invia email a grandi gruppi rapidamente e facilmente creando tanti gruppi di contatti quanti ne hai bisogno (fino a 100 contatti per gruppo)"
+        "Invia email a grandi gruppi rapidamente e facilmente creando tutti i gruppi di contatti che ti servono (fino a 100 contatti per gruppo)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Imposta i filtri per rispondere automaticamente, ordinare e/o etichettare le tue email"
+        "Configura i filtri per rispondere automaticamente, ordinare e/o etichettare le tue email."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Condividi i tuoi file o cartelle con chiunque usando link sicuri e condivisibili"
+        "Condividi i tuoi file o cartelle con chiunque usando link sicuri e condivisibili."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP consente a servizi o dispositivi di terze parti di inviare email tramite ${ MAIL_APP_NAME }."
       ],
       "Specially designed NetShield protects your device and speeds up your browsing by blocking ads, trackers, and malware": [
-        "NetShield, appositamente progettato, protegge il dispositivo e velocizza la navigazione bloccando annunci, tracker e malware"
+        "NetShield, appositamente progettato, protegge il dispositivo e velocizza la navigazione bloccando annunci, tracker e malware."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }. Gli amministratori possono assegnare quantità di spazio di archiviazione differenti agli utenti nella loro organizzazione"
+        "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }. Gli amministratori possono assegnare quantità di spazio di archiviazione differenti agli utenti nella loro organizzazione."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Lo spazio di archiviazione è condiviso tra gli utenti su ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e ${ PASS_APP_NAME }"
@@ -5733,19 +5741,19 @@
         "Supporto per protocolli di condivisione dei file come BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Carica il logo della tua azienda per personalizzare l'esperienza del tuo team sulle app web ${ BRAND_NAME }"
+        "Carica il logo della tua azienda per personalizzare l'esperienza del tuo team sulle app web ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Usa gli indirizzi del tuo dominio email personalizzato, ad esempio tu@il-tuo-nome.it"
+        "Usa gli indirizzi del tuo dominio email personalizzato, ad esempio tu@il-tuo-nome.it."
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "Non conserviamo alcun log di utilizzo delle sessioni di ciò che fai online, e non registriamo metadati che possono compromettere la tua privacy"
+        "Non conserviamo alcun log di utilizzo delle sessioni di ciò che fai online, e non registriamo metadati che possono compromettere la tua privacy."
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "Ci impegniamo ad aiutare i clienti soggetti alle normative HIPAA/HITECH a salvaguardare i dati sanitari protetti (PHI). I BAA firmati sono disponibili per tutti i clienti ${ BRAND_NAME } for Business."
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
-        "Quando sei connesso alla nostra VPN, il tuo DNS effettua query attraverso il nostro tunnel VPN crittografato, migliorando la tua privacy e la tua sicurezza online"
+        "Quando la connessione alla nostra VPN è attiva, le tue query DNS passano attraverso il nostro tunnel VPN crittografato, migliorando la privacy e la sicurezza online."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Quando si invia ad altri utenti ${ MAIL_APP_NAME }, la crittografia è automatica. L'invio a utenti che non utilizzano ${ MAIL_APP_NAME_TWO } richiede l'impostazione di una password prima dell'invio."
@@ -5778,7 +5786,7 @@
         "Pannello di controllo centrale"
       ],
       "Dedicated server locations in ${ numberOfCountries }+ countries": [
-        "Locazioni server dedicati in ${ numberOfCountries }+ paesi"
+        "Posizioni dei server dedicati in ${ numberOfCountries }+ paesi"
       ],
       "Multi-platform support": [
         "Supporto multi-piattaforma"
@@ -5798,7 +5806,7 @@
     },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
-        "Ora hai accesso al nuovo ${ CALENDAR_APP_NAME }.${ link }"
+        "Ora hai accesso al nuovo ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     },
     "Notification": {
@@ -5815,29 +5823,29 @@
         "\"${ newName }\" è stato rinominato correttamente"
       ],
       "${ count } item could not be moved to trash": [
-        "Impossibile spostare ${ count } l'elemento nel cestino",
-        "Impossibile spostare ${ count } gli elementi nel cestino"
+        "Impossibile spostare ${ count } elemento nel Cestino",
+        "Impossibile spostare ${ count } elementi nel Cestino"
       ],
       "${ numberOfItems } item moved": [
-        "${ numberOfItems } oggetto spostato",
-        "${ numberOfItems } oggetti spostati"
+        "${ numberOfItems } elemento spostato",
+        "${ numberOfItems } elementi spostati"
       ],
       "${ numberOfItems } item moved to trash": [
-        "${ numberOfItems } oggetto spostato nel cestino",
-        "${ numberOfItems } oggetti spostati nel cestino"
+        "${ numberOfItems } elemento spostato nel cestino",
+        "${ numberOfItems } elementi spostati nel cestino"
       ],
       "${ numberOfItems } item restored from trash": [
-        "${ numberOfItems } oggetto ripristinato dal cestino",
-        "${ numberOfItems } oggetti ripristinati dal cestino"
+        "${ numberOfItems } elemento ripristinato dal cestino",
+        "${ numberOfItems } elementi ripristinati dal cestino"
       ],
       "${ reason } has been disabled": [
-        "${ reason } è stato disabilitato"
+        "${ reason } è stato disattivato"
       ],
       "${ reason } has been enabled": [
-        "${ reason } è stato abilitato"
+        "${ reason } è stato attivato"
       ],
       "Access for the member removed": [
-        "Accesso per il membro rimosso"
+        "Accesso rimosso per il membro"
       ],
       "Access updated": [
         "Accesso aggiornato"
@@ -5855,7 +5863,7 @@
         "Documento ripristinato dal cestino"
       ],
       "Failed to apply file. Check the file and try again.": [
-        "Impossibile applicare il file. Controllare il file e riprovare."
+        "Impossibile applicare il file. Controlla il file e riprova."
       ],
       "Failed to delete document": [
         "Impossibile eliminare il documento"
@@ -5885,7 +5893,7 @@
         "Impossibile spostare il documento nel cestino"
       ],
       "Invitation's email was sent again": [
-        "L'email di invito è stata inviata nuovamente"
+        "L'email di invito è stata inviata nuovamente."
       ],
       "Move ${ n } file": [
         "Sposta ${ n } file",
@@ -5900,7 +5908,7 @@
         "Sposta ${ n } elementi"
       ],
       "Public link access updated": [
-        "Accesso al collegamento pubblico aggiornato"
+        "Accesso al link pubblico aggiornato"
       ],
       "Recent documents updated": [
         "Documenti recenti aggiornati"
@@ -5955,10 +5963,10 @@
         "Ottieni ${ BRAND_NAME } Unlimited"
       ],
       "Get the deal": [
-        "Scegli"
+        "Ottieni l'offerta"
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
-        "Ultima chance per approfittare dell'80% di sconto sul tuo primo mese di ${ plan }."
+        "Ultima occasione per approfittare dell'80% di sconto sul tuo primo mese di ${ plan }."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
         "È l'ultima occasione per ottenere il primo mese di ${ plan } a questo prezzo."
@@ -5985,7 +5993,7 @@
         "Risparmia"
       ],
       "Save big when you pay annually": [
-        "Risparmia di più pagando annualmente"
+        "Risparmia molto pagando annualmente"
       ],
       "Special offer": [
         "Offerta speciale"
@@ -5994,10 +6002,10 @@
         "Questa offerta non verrà più mostrata."
       ],
       "Upgrade your productivity for just ${ pricingTitle } with ${ planName }": [
-        "Effettua l\"upgrade per la tua produttività per soli ${ pricingTitle } con ${ planName }"
+        "Effettua l'upgrade della tua produttività a soli ${ pricingTitle } con ${ planName }"
       ],
       "Upgrade your storage for just ${ pricingTitle } with ${ planName }": [
-        "Effettua l\"upgrade della tua archiviazione a soli ${ pricingTitle } con ${ planName }"
+        "Effettua l'upgrade della tua archiviazione a soli ${ pricingTitle } con ${ planName }"
       ],
       "When you switch from a monthly to annual subscription.": [
         "Quando si passa da un abbonamento mensile a uno annuale."
@@ -6037,7 +6045,7 @@
         "Indirizzi email"
       ],
       "File version history (over 1 week)": [
-        "Cronologia delle versioni del file (oltre 1 settimana)"
+        "Cronologia versioni del file (oltre 1 settimana)"
       ],
       "Free": [
         "Free"
@@ -6066,13 +6074,13 @@
         "**Aggiungi un metodo di pagamento** per continuare a utilizzare tutte le funzionalità al termine del periodo di prova."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
-        "**Puoi disdire in qualsiasi momento prima di allora.** Potrai utilizzare ${ planTitle } gratuitamente fino al termine del periodo di prova."
+        "**Puoi annullare in qualsiasi momento prima di allora.** Potrai utilizzare ${ planTitle } gratuitamente fino al termine del periodo di prova."
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Hai cambiato idea dopo il periodo di prova? **Annulla entro 30 giorni dal primo pagamento e ti rimborseremo il periodo non utilizzato."
+        "**Hai cambiato idea dopo il periodo di prova?** Annulla entro 30 giorni dal primo pagamento e ti rimborseremo il periodo non utilizzato."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**Una volta che l'abbonamento completo avrà inizio...** Potrai comunque disdirlo entro 30 giorni e ottenere un rimborso proporzionale."
+        "**Una volta che l'abbonamento completo avrà inizio...** Potrai comunque annullarlo entro 30 giorni e ottenere un rimborso proporzionale."
       ],
       "Add a payment method": [
         "Aggiungi un metodo di pagamento"
@@ -6081,7 +6089,7 @@
         "Annulla in qualsiasi momento prima del ${ cancelDate }."
       ],
       "contact our support team": [
-        "contatta il nostro team di supporto."
+        "contatta il nostro team di supporto"
       ],
       "Continue": [
         "Continua"
@@ -6105,7 +6113,7 @@
         "per continuare a utilizzare tutte le funzionalità al termine del periodo di prova."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
-        "È possibile recedere dal contratto entro 30 giorni e ottenere un rimborso proporzionale."
+        "puoi annullare entro 30 giorni e ottenere un rimborso proporzionale."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Puoi ancora annullare entro 30 giorni e ottenere un rimborso proporzionale."
@@ -6113,8 +6121,11 @@
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Puoi usare ${ planTitle } fino al termine del periodo di prova e non ti verrà addebitato nulla."
       ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Il tuo periodo di prova di ${ planTitle } termina il ${ boldEndDate }."
+      ],
       "Your free trial has started": [
-        "La tua prova gratuita è iniziata."
+        "La tua prova gratuita è iniziata"
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Il tuo abbonamento completo a ${ planTitle } inizia il ${ boldEndDate }."
@@ -6136,7 +6147,7 @@
         "Condivisione sicura della cassaforte"
       ],
       "Secure vault, item and link sharing": [
-        "Cassaforte sicura, oggetti e condivisione dei link"
+        "Condivisione sicura di cassaforte, elementi e link"
       ]
     },
     "pass_signup_2024: Action": {
@@ -6165,7 +6176,7 @@
         "${ PASS_BASIC_VAULTS } casseforti per utente"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le password, le chiavi di accesso e le note sono al sicuro nella cassaforte e pronte per il riempimento automatico."
       ],
       "Activity log": [
         "Registro delle attività"
@@ -6177,19 +6188,19 @@
         "Protezione avanzata dell'account"
       ],
       "File attachments (up to 10GB)": [
-        "Allegati di file (fino a 10 GB)"
+        "Allegati (fino a 10 GB)"
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "Nessun ${ DARK_WEB_MONITORING_NAME }"
       ],
       "No policy management": [
-        "Nessuna gestione delle politiche"
+        "Nessuna gestione delle policy"
       ],
       "No reporting": [
         "Nessuna segnalazione"
       ],
       "Team policies": [
-        "Politiche del Team"
+        "Politiche del team"
       ],
       "Unlimited devices": [
         "Dispositivi illimitati"
@@ -6211,7 +6222,7 @@
     },
     "PassFamilyPlan2024": {
       "All premium features. 6 users. 1 easy subscription.": [
-        "Tutte le funzionalità premium. 6 utenti. 1 abbonamento."
+        "Tutte le funzionalità premium. 6 utenti. 1 abbonamento semplice."
       ],
       "Billed yearly at ${ yearlyPrice }. Save ${ yearlySavedPrice } with ${ passFamilyPlanName } (vs 6 individual ${ passPlusPlanName } subscriptions).": [
         "Fatturato annualmente a ${ yearlyPrice }. Risparmia ${ yearlySavedPrice } con ${ passFamilyPlanName } (rispetto a 6 abbonamenti individuali a ${ passPlusPlanName })."
@@ -6226,12 +6237,12 @@
         "Ti presentiamo ${ passFamilyPlanName }"
       ],
       "Limited-time deal.": [
-        "Offerta a tempo limitato"
+        "Offerta a tempo limitato."
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Gli utenti non privati possono essere promossi ad amministratore quando dispongono delle chiavi di configurazione"
+        "Gli utenti non privati possono essere promossi ad amministratore quando hanno configurato le chiavi"
       ],
       "Organization key does not exist.": [
         "Chiave dell'organizzazione non esistente."
@@ -6249,10 +6260,10 @@
         "La chiave dell'organizzazione deve essere prima attivata."
       ],
       "You must delete all groups before generating a new organization key": [
-        "È necessario eliminare tutti i gruppi prima di generare una nuova chiave di organizzazione"
+        "È necessario eliminare tutti i gruppi prima di generare una nuova chiave di organizzazione."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Devi rendere privati tutti gli utenti prima di poter generare una nuova chiave dell’organizzazione"
+        "Devi rendere privati tutti gli utenti prima di poter generare una nuova chiave dell'organizzazione"
       ],
       "You need access to the organization key to perform this operation.": [
         "Devi avere accesso alla chiave dell'organizzazione per eseguire questa operazione."
@@ -6272,10 +6283,10 @@
         "I prezzi di rinnovo sono soggetti a modifiche in base a ${ termsAndConditionsLink }."
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "Rinnova a ${ renewPriceStr }, annulla in qualsiasi momento."
+        "Si rinnova a ${ renewPriceStr }, annulla in qualsiasi momento."
       ],
       "terms and conditions": [
-        "Termini e Condizioni"
+        "termini e condizioni"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
         "Lo sconto è valido per ${ renewalsWithCoupon } rinnovo.",
@@ -6287,7 +6298,7 @@
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Il prezzo con sconto speciale è valido per il primo ${ subscriptionLength } mese.",
-        "Il prezzo scontato è valido per i primi ${ subscriptionLength } mesi."
+        "Il prezzo con sconto speciale è valido per i primi ${ subscriptionLength } mesi."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Il prezzo scontato speciale è valido per il primo mese. Successivamente, verrà rinnovato automaticamente a ${ renewPriceStr } ogni mese. Puoi annullare in qualsiasi momento."
@@ -6301,7 +6312,7 @@
         "Il prezzo scontato di ${ priceWithDiscount } è valido per i primi ${ subscriptionLength } mesi."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "La tariffa scontata, con prezzo speciale di ${ priceWithDiscount } è valida per il primo mese. Il piano si rinnoverà poi automaticamente al prezzo di ${ renewPriceStr } per mese. Puoi disdire quando vuoi."
+        "La tariffa scontata, con prezzo speciale di ${ priceWithDiscount }, è valida per il primo mese. Il piano si rinnoverà poi automaticamente al prezzo di ${ renewPriceStr } per mese. Puoi annullare in qualsiasi momento."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
         "Poi verrà rinnovato automaticamente a ${ renewPriceStr } per ${ renewalLength } mese. Puoi annullare in qualsiasi momento.",
@@ -6319,7 +6330,7 @@
         "Scegli una password"
       ],
       "E.g., ": [
-        "Ad es "
+        "Ad es. "
       ],
       "Email": [
         "Email"
@@ -6328,7 +6339,7 @@
         "Inserisci un nome"
       ],
       "Enter a new folder name": [
-        "Inserisci un nuovo nome del file"
+        "Inserisci un nuovo nome di cartella"
       ],
       "Message": [
         "Messaggio"
@@ -6364,7 +6375,7 @@
         "la-tua-organizzazione"
       ],
       "yourdomain.com": [
-        "tuodominio.com"
+        "tuodominio.it"
       ]
     },
     "Plan description": {
@@ -6380,7 +6391,7 @@
         "Attributi"
       ],
       "content key": [
-        "Chiave del contenuto"
+        "chiave del contenuto"
       ],
       "hash key": [
         "chiave hash"
@@ -6423,10 +6434,10 @@
         "Eliminato"
       ],
       "Earlier": [
-        "Precedente"
+        "Precedenti"
       ],
       "Location": [
-        "Localizzazione"
+        "Posizione"
       ],
       "Modified": [
         "Modificato"
@@ -6455,7 +6466,7 @@
     },
     "Referral": {
       "${ referrerRewardAmount } per referral": [
-        "${ referrerRewardAmount } per ogni affiliazione"
+        "${ referrerRewardAmount } per ogni referral"
       ],
       "**If you cancel before this date,** you will be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends.": [
         "**Se annulli prima di questa data,** ti verrà **eseguito il downgrade** al ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } quando termina la prova."
@@ -6502,7 +6513,7 @@
         "Una volta che il tuo abbonamento completo inizia, puoi ancora annullare entro 30 giorni e ottenere un rimborso proporzionale."
       ],
       "Refer friends": [
-        "Segnala amici"
+        "Invita amici"
       ],
       "Start earning credits": [
         "Inizia a guadagnare crediti"
@@ -6515,12 +6526,12 @@
         "Ti restano **${ daysRemaining } giorni** per esplorare tutte le potenti funzionalità che **${ planTitle }** ha da offrire."
       ],
       "your subscription": [
-        "il tuo abbonamento"
+        "tuo abbonamento"
       ]
     },
     "Role": {
       "Organization Admin": [
-        "Organizzazione Amministratore"
+        "Amministratore dell'organizzazione"
       ],
       "Security Admin": [
         "Amministratore sicurezza"
@@ -6551,16 +6562,16 @@
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Sono state rilevate potenziali fughe di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "Sono state rilevate potenziali perdite di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } e 1 altra potenziale fuga di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "${ name } e 1 altra potenziale perdita di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "È stata rilevata una potenziale fuga di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "È stata rilevata una potenziale perdita di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "Get notified if your password or other data was leaked from a third-party service. ${ learnMoreLink }": [
-        "Ricevi una notifica se la tua password o altri dati vengono resi pubblici da un servizio di terze parti. ${ learnMoreLink }"
+        "Ricevi una notifica se la tua password o altri dati sono stati divulgati da un servizio di terze parti. ${ learnMoreLink }"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
         "La nostra soluzione di sicurezza all'avanguardia basata sull'intelligenza artificiale progettata per gli utenti che cercano una maggiore protezione per i propri account. ${ learnMoreLink }"
@@ -6569,7 +6580,7 @@
         "Sentinel è **attivo** e sta proteggendo il tuo account."
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Le tue informazioni sono state trovate in almeno una fuga di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e le azioni da seguire. ${ link }"
+        "Le tue informazioni sono state trovate in almeno una perdita di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ]
     },
     "session_recovery:available:action": {
@@ -6582,7 +6593,7 @@
     },
     "session_recovery:available:error": {
       "Account recovery not available for legacy address keys": [
-        "Il recupero dell'account non è disponibile per le chiavi di indirizzo tradizionali"
+        "Il recupero dell'account non è disponibile per le chiavi di indirizzo di eredità."
       ]
     },
     "session_recovery:available:info": {
@@ -6598,7 +6609,7 @@
         "Richiesta di reimpostazione della password approvata (${ user.Email })."
       ],
       "Please go to the signed-in device (in the session where the request was initiated) to change your password.": [
-        "Per modificare la password, utilizza il dispositivo in cui hai effettuato precedentemente l'accesso (nella sessione in cui è stata inviata la richiesta)."
+        "Per modificare la password, vai sul dispositivo in cui hai effettuato l'accesso (nella sessione in cui è stata avviata la richiesta)."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
         "Questa autorizzazione scade tra ${ timeRemaining.inDays } giorno",
@@ -6609,7 +6620,7 @@
         "Questa autorizzazione scade tra ${ timeRemaining.inHours } ore"
       ],
       "This permission expires soon": [
-        "Questa autorizzazione scadrà a breve"
+        "Questa autorizzazione scadrà a breve."
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Ora puoi cambiare liberamente la password per il tuo account ${ boldEmail } per ${ boldDaysRemaining }."
@@ -6646,12 +6657,12 @@
     },
     "session_recovery:available:title": {
       "Reset your password": [
-        "Reimposta la tua password"
+        "Reimposta la password"
       ]
     },
     "session_recovery:cancellation:action": {
       "Cancel password reset": [
-        "Blocca"
+        "Annulla reimpostazione password"
       ]
     },
     "session_recovery:cancellation:info": {
@@ -6666,7 +6677,7 @@
     },
     "session_recovery:cancellation:title": {
       "Cancel password reset?": [
-        "Blocca la richiesta"
+        "Vuoi annullare la reimpostazione della password?"
       ]
     },
     "session_recovery:cancelled:info": {
@@ -6681,19 +6692,19 @@
     },
     "session_recovery:in_progress:action": {
       "Cancel request": [
-        "Blocca"
+        "Annulla richiesta"
       ],
       "Got it": [
         "Tutto chiaro"
       ],
       "Learn more": [
-        "Approfondimenti"
+        "Scopri di più"
       ]
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "${ gracePeriodHoursRemaining } ora ancora",
-        "${ gracePeriodHoursRemaining } ore ancora"
+        "ancora ${ gracePeriodHoursRemaining } ora",
+        "ancora ${ gracePeriodHoursRemaining } ore"
       ],
       "If you didn’t ask to reset your password, cancel this request now.": [
         "Se non hai chiesto tu di reimpostare la password, annulla questa richiesta adesso."
@@ -6703,7 +6714,7 @@
         "È richiesta la reimpostazione della password (${ user.Email }). Puoi modificare la password tra ${ hoursRemaining } ore."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
-        "Per assicurarci che sia davvero tu a cercare di reimpostare la password, aspettiamo 72 ore prima di approvare le richieste. Puoi cambiare la password entro ${ boldTimeLeft }. ${ viewRequest }"
+        "Per assicurarci che sia davvero tu a cercare di reimpostare la password, aspettiamo 72 ore prima di approvare le richieste. Puoi cambiare la password tra ${ boldTimeLeft }. ${ viewRequest }"
       ],
       "We received a password reset request for ${ boldEmail }.": [
         "Abbiamo ricevuto una richiesta di reimpostazione della password per ${ boldEmail }."
@@ -6716,15 +6727,15 @@
     },
     "session_recovery:in_progress:title": {
       "Password reset requested": [
-        "Reimpostazione richiesta"
+        "Richiesta di reimpostazione della password"
       ]
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "Disconnetti"
+        "Esci"
       ],
       "Stay signed in": [
-        "Rimani connesso"
+        "Mantieni l'accesso"
       ]
     },
     "session_recovery:sign_out:info": {
@@ -6747,12 +6758,12 @@
     },
     "session_recovery:sign_out:link": {
       "Password reset": [
-        "Reimpostazione della password"
+        "reimpostazione della password"
       ]
     },
     "session_recovery:sign_out:title": {
       "Sign out without password reset?": [
-        "Vuoi uscire dall'account senza reimpostare la password?"
+        "Vuoi uscire senza reimpostare la password?"
       ]
     },
     "sheets_2025:Action": {
@@ -6777,7 +6788,7 @@
     },
     "sheets_2025:Info": {
       "Creating new spreadsheet...": [
-        "Creazione di un nuovo foglio di calcolo"
+        "Creazione di un nuovo foglio di calcolo..."
       ],
       "Detect automatically": [
         "Rileva automaticamente"
@@ -6828,7 +6839,7 @@
         "Prima gli ultimi visti"
       ],
       "Location": [
-        "Localizzazione"
+        "Posizione"
       ],
       "Name": [
         "Nome"
@@ -6870,7 +6881,7 @@
     },
     "specialoffer: Deal details": {
       "All paid Mail and Calendar features": [
-        "Tutte le funzioni a pagamento di Mail e Calendar"
+        "Tutte le funzionalità a pagamento di Mail e Calendar"
       ],
       "High speed VPN": [
         "VPN a velocità elevata"
@@ -6901,7 +6912,7 @@
         "Naviga in sicurezza"
       ],
       "Do more with ${ BRAND_NAME }": [
-        "Supera i tuoi limiti grazie a ${ BRAND_NAME }"
+        "Fai di più con ${ BRAND_NAME }"
       ],
       "Get unlimited aliases": [
         "Ottieni alias illimitati"
@@ -6916,10 +6927,10 @@
         "Aumenta il tuo spazio di archiviazione"
       ],
       "Keep passwords safe": [
-        "Tieni le tue password al sicuro"
+        "Tieni le password al sicuro"
       ],
       "Unblock streaming content": [
-        "Goditi lo streaming senza limiti"
+        "Sblocca i contenuti in streaming"
       ],
       "Upgrade": [
         "Effettua l'upgrade"
@@ -6937,7 +6948,7 @@
         "/mese"
       ],
       "/month": [
-        "/ mese"
+        "/mese"
       ],
       "1 year": [
         "1 anno"
@@ -7001,7 +7012,7 @@
     },
     "specialoffer: Tooltip": {
       "Access blocked content and browse privately. Includes 1700 servers in 60+ countries, highest VPN speed, 10 VPN connections, worldwide streaming services, malware and ad-blocker, and more.": [
-        "Accedi a contenuti bloccati e naviga in modalità privata. Include 1700 server in più di 60 Paesi, le più elevate velocità VPN, 10 connessioni VPN, servizi di streaming in tutto il mondo, blocco di malware e annunci, e molto altro."
+        "Accedi a contenuti bloccati e naviga in modalità privata. Include 1.700 server in più di 60 paesi, la massima velocità VPN, 10 connessioni VPN, servizi di streaming in tutto il mondo, malware e ad-blocker, e molto altro."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
         "Include il supporto per 3 domini email personalizzati, 15 indirizzi email, alias Hide-my-email illimitati, condivisione del calendario e molto altro."
@@ -7012,7 +7023,7 @@
     },
     "Spotlight": {
       "A link to this item has been saved in your drive. You can access it later in the 'Shared with me' section.": [
-        "Un collegamento a questo elemento è stato salvato nel tuo spazio. Potrai accedervi in ​​seguito nella sezione \"Condivisi con me\"."
+        "Un link a questo elemento è stato salvato nel tuo drive. Potrai accedervi in seguito nella sezione \"Condivisi con me\"."
       ],
       "To edit this document, create a copy that you can modify.": [
         "Per modificare questo documento, crea una copia che puoi modificare."
@@ -7026,12 +7037,12 @@
         "Accedi alla tua organizzazione"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Verrai reindirizzato al tuo provider SSO di terze parti."
+        "Ti reindirizzeremo al tuo provider SSO di terze parti."
       ]
     },
     "State": {
       "Canceling your subscription, please wait": [
-        "Annullamento dell'abbonamento in corso, attendere prego"
+        "Annullamento dell'abbonamento in corso, attendi."
       ]
     },
     "Status": {
@@ -7044,10 +7055,10 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Aumenta lo spazio disponibile"
+        "Effettua l'upgrade dell'archiviazione"
       ],
       "Your current storage:": [
-        "La tua memoria attuale:"
+        "Archiviazione attuale:"
       ]
     },
     "storage_split: action": {
@@ -7071,13 +7082,13 @@
         "Spazio di archiviazione di ${ app }"
       ],
       "${ app } storage used": [
-        "${ app } archiviazione utilizzata"
+        "Archiviazione ${ app } utilizzata"
       ],
       "${ storage } ${ percentage }% full": [
         "${ storage } pieno al ${ percentage }%"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Se effettui il downgrade perderai i seguenti vantaggi. Sei sicuro di voler procedere?"
+        "Se effettui il downgrade perderai i seguenti vantaggi. Vuoi davvero procedere?"
       ],
       "contact your administrator": [
         "contatta il tuo amministratore"
@@ -7086,13 +7097,13 @@
         "Per tutti i servizi ${ BRAND_NAME }"
       ],
       "Storage used": [
-        "Memoria utilizzata"
+        "Archiviazione utilizzata"
       ],
       "To continue using ${ BRAND_NAME } products, free up space or ${ upgrade }": [
-        "Per continuare a utilizzare i prodotti ${ BRAND_NAME }, libera spazio o esegui l'${ upgrade }"
+        "Per continuare a utilizzare i prodotti ${ BRAND_NAME }, libera spazio o ${ upgrade }."
       ],
       "To send or receive emails, free up space or ${ upgrade }": [
-        "Per inviare o ricevere e-mail, liberare spazio o ${ upgrade }"
+        "Per inviare o ricevere email, libera spazio o ${ upgrade }"
       ],
       "To upload or sync files, free up space or ${ upgrade }": [
         "Per caricare o sincronizzare i file, libera spazio o ${ upgrade }"
@@ -7129,10 +7140,10 @@
         "Perderai l'accesso allo spazio di archiviazione di ${ gb } e al supporto prioritario."
       ],
       "You’ll lose access to additional storage, email addresses, aliases, calendars, as well as priority support.": [
-        "Perderai l'accesso allo spazio di archiviazione, agli indirizzi email, agli alias e ai calendari aggiuntivi, oltre che al supporto prioritario."
+        "Perderai l'accesso allo spazio di archiviazione aggiuntivo, agli indirizzi email, agli alias e ai calendari, oltre che al supporto prioritario."
       ],
       "You’ll lose access to the highest VPN speed, protection for 10 devices, high-speed streaming, ad-blocker and malware protection, as well as priority support.": [
-        "Perderai l'accesso alla VPN alla massima velocità, alla protezione per 10 dispositivi, allo streaming ad alta velocità, al blocco degli annunci pubblicitari e alla protezione da malware, oltre che al supporto prioritario."
+        "Perderai l'accesso alla massima velocità della VPN, alla protezione per 10 dispositivi, allo streaming ad alta velocità, all'ad-blocker e alla protezione da malware, oltre che al supporto prioritario."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
         "Perderai l'accesso a login, note e alias hide-my-email illimitati, 20 casseforti e al supporto prioritario."
@@ -7140,8 +7151,8 @@
     },
     "Subscription attribute": {
       "${ n } free VPN connection per user": [
-        "${ n } connessione VPN gratuita per utente",
-        "${ n } connessioni VPN gratuite per utente"
+        "${ n } connessione VPN gratis per utente",
+        "${ n } connessioni VPN gratis per utente"
       ],
       "${ n } high-speed VPN connection": [
         "${ n } connessione VPN ad alta velocità",
@@ -7171,25 +7182,25 @@
         "Ho capito"
       ],
       "Just sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "Accedi al tuo account Apple nell'App Store e seleziona ${ subscriptions }."
+        "Accedi al tuo account Apple App Store e seleziona ${ subscriptions }."
       ],
       "Just sign in to your Play Store account, then press ${ subscriptions }.": [
         "Accedi al tuo account Play Store e clicca ${ subscriptions }."
       ],
       "Manage your subscription on ${ subscriptionManager }": [
-        "Gestisci il tuo abbonamento su ${ subscriptionManager }"
+        "Gestisci l'abbonamento su ${ subscriptionManager }"
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
-        "Gestisci i tuoi abbonamenti su Google Play e sull'App Store di Apple"
+        "Gestisci gli abbonamenti su Google Play e sull'App Store di Apple"
       ],
       "Subscriptions": [
         "Abbonamenti"
       ],
       "Your plan was purchased using an Android app. So to make changes to your plan or update your payment details, you’ll need to go to the Google Play Store.": [
-        "Il piano è stato acquistato dall'app per Android. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso il Play Store di Google."
+        "Il piano è stato acquistato dall'app per Android. Per modificare il piano o aggiornare i dettagli di pagamento devi farlo attraverso Google Play Store."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso l'Apple App Store."
+        "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare i dettagli di pagamento devi farlo attraverso l'Apple App Store."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "I tuoi piani sono stati acquistati tramite le app per Android e iOS. Pertanto, per modificare i tuoi piani o aggiornare i dati di pagamento, dovrai accedere allo store che hai utilizzato per ciascun piano."
@@ -7214,7 +7225,7 @@
         "Avvisi sulle violazioni di dati ${ strongArgument }"
       ],
       "Desktop app": [
-        "Applicazione desktop"
+        "App desktop"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
         "Aiutaci a mantenere Internet sicuro e privato per tutti. Passa a un piano a pagamento."
@@ -7229,7 +7240,7 @@
         "Sostieni la nostra missione"
       ],
       "Upgrade": [
-        "Aggiorna"
+        "Effettua l'upgrade"
       ],
       "Upgrade your productivity": [
         "Migliora la tua produttività"
@@ -7257,7 +7268,7 @@
         "${ planNumberOfEmails } indirizzi email"
       ],
       "Folders, labels, and custom filters": [
-        "Cartelle, etichette, e filtri personalizzati"
+        "Cartelle, etichette e filtri personalizzati"
       ],
       "Priority support": [
         "Supporto prioritario"
@@ -7293,13 +7304,13 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Crea dati di accesso sicuri su tutti i tuoi dispositivi. Include alias illimitati, 20 casseforti, autenticazione a due fattori integrata, compilazione automatica dei dati delle carte di credito, e molto altro."
+        "Crea dettagli di login sicuri su tutti i tuoi dispositivi. Include alias illimitati, 20 casseforti, 2FA integrata, compilazione automatica dei dati delle carte di credito e molto altro."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
-        "Include 2950 server in più di 65 Paesi, possibilità di connettere fino a 10 dispositivi, accesso a servizi di streaming in tutto il mondo, blocco di malware e annunci, e molto altro."
+        "Include 2950+ server in 65+ Paesi, connessione fino a 10 dispositivi, accesso a servizi di streaming in tutto il mondo, blocco di malware e ad-blocker e molto altro."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Proteggi i tuoi file con l'archiviazione in cloud crittografata. Sono incluse la cronologia delle versioni, la sincronizzazione automatica, la condivisione di file crittografati e altre funzioni ancora."
+        "Proteggi i tuoi file con l'archiviazione cloud crittografata. Include cronologia versioni, condivisione dei file crittografati e altro ancora."
       ]
     },
     "Theme option": {
@@ -7363,7 +7374,7 @@
         "Tutte le impostazioni"
       ],
       "Are you sure?": [
-        "Sei sicuro?"
+        "Vuoi davvero?"
       ],
       "Are you trying to sign in?": [
         "Stai cercando di accedere?"
@@ -7378,7 +7389,7 @@
         "Captcha"
       ],
       "Change access to viewer?": [
-        "Modificare l'accesso in visualizzatore?"
+        "Vuoi modificare l'accesso come visualizzatore?"
       ],
       "Change password": [
         "Modifica la password"
@@ -7396,10 +7407,10 @@
         "Connetti app e dispositivi"
       ],
       "Connect to video conferencing": [
-        "Connettiti alla videoconferenza"
+        "Connetti alle videoconferenze"
       ],
       "Connect your custom domain": [
-        "Connetti il tuo dominio personalizzato"
+        "Connetti il dominio personalizzato"
       ],
       "Contact us": [
         "Contattaci"
@@ -7426,7 +7437,7 @@
         "Vuoi rifiutare l'invito?"
       ],
       "Delete older revisions?": [
-        "Eliminare le revisioni precedenti?"
+        "Vuoi eliminare le revisioni precedenti?"
       ],
       "Delete permanently": [
         "Elimina definitivamente"
@@ -7438,10 +7449,10 @@
         "Dispositivi"
       ],
       "Discard": [
-        "Scarta"
+        "Rimuovi"
       ],
       "Discard changes?": [
-        "Annullare le modifiche?"
+        "Vuoi rimuovere le modifiche?"
       ],
       "Do you already own a domain?": [
         "Possiedi già un dominio?"
@@ -7450,7 +7461,7 @@
         "Limite di dimensione del documento superato"
       ],
       "Document Size Limit Reached": [
-        "Limite di dimensione del documento superato"
+        "Limite di dimensione del documento raggiunto"
       ],
       "Document verification failed": [
         "Verifica del documento non riuscita"
@@ -7465,16 +7476,16 @@
         "Modifica in pausa"
       ],
       "Enable 2FA": [
-        "Abilita 2FA"
+        "Attiva 2FA"
       ],
       "Enable advanced account protection": [
         "Attiva la protezione avanzata dell'account"
       ],
       "End-to-end encrypted": [
-        "Crittografia end-to-end"
+        "Crittografato end-to-end"
       ],
       "Enhance security with 2FA": [
-        "Migliora la sicurezza con l'autenticazione a due fattori 2FA"
+        "Migliora la sicurezza con la 2FA"
       ],
       "Error syncing": [
         "Errore durante la sincronizzazione"
@@ -7507,13 +7518,13 @@
         "Come funziona?"
       ],
       "How your free trial works": [
-        "Come funziona la tua prova gratuita"
+        "Come funziona la prova gratuita"
       ],
       "Human verification": [
         "Verifica umana"
       ],
       "Information exposed in breach": [
-        "Informazioni esposte in caso di violazioni"
+        "Informazioni esposte in caso di violazione"
       ],
       "Invalid verification code": [
         "Codice di verifica non valido"
@@ -7525,10 +7536,10 @@
         "Copia"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
-        "Crea una copia sul tuo ${ DRIVE_APP_NAME }"
+        "Crea una copia su ${ DRIVE_APP_NAME }"
       ],
       "Make a secure connection your default": [
-        "Rendi la connessione sicura la tua connessione predefinita"
+        "Imposta una connessione sicura come predefinita"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migra la tua organizzazione su ${ BRAND_NAME }"
@@ -7595,7 +7606,7 @@
         "Azioni consigliate"
       ],
       "Remove your access?": [
-        "Rimuovere il tuo accesso?"
+        "Vuoi rimuovere il tuo accesso?"
       ],
       "Report a problem": [
         "Segnala un problema"
@@ -7622,7 +7633,7 @@
         "Seleziona la data di scadenza del link"
       ],
       "Set recovery methods": [
-        "Imposta i metodi di ripristino"
+        "Imposta i metodi di recupero"
       ],
       "Set recovery phrase": [
         "Imposta una frase di recupero"
@@ -7634,7 +7645,7 @@
         "Configura il tuo dominio email"
       ],
       "Set up your organization": [
-        "Configura la tua organizzazione"
+        "Configura l'organizzazione"
       ],
       "Settings": [
         "Impostazioni"
@@ -7646,7 +7657,7 @@
         "Condividi \"${ fileName }\""
       ],
       "Share your calendar with your team": [
-        "Condividi il tuo calendario con il tuo team"
+        "Condividi il calendario con il team"
       ],
       "Share your link": [
         "Condividi il tuo link"
@@ -7655,7 +7666,7 @@
         "Condiviso con me"
       ],
       "Sign out": [
-        "Esci dall'account"
+        "Esci"
       ],
       "Sign-in blocked": [
         "Accesso bloccato"
@@ -7676,7 +7687,7 @@
         "Vuoi interrompere la condivisione?"
       ],
       "Stop uploading?": [
-        "Interrompere il caricamento?"
+        "Vuoi interrompere il caricamento?"
       ],
       "Subscription canceled": [
         "Abbonamento annullato"
@@ -7709,10 +7720,10 @@
         "Effettua l'upgrade per mantenere i tuoi vantaggi premium."
       ],
       "Upgrade your productivity for ${ formattedPrice } with ${ planName }": [
-        "Effettua l\"upgrade per la tua produttività per ${ formattedPrice } con ${ planName }"
+        "Effettua l'upgrade della tua produttività a ${ formattedPrice } con ${ planName }"
       ],
       "Upgrade your storage for ${ formattedPrice } with ${ planName }": [
-        "Effettua l\"upgrade della tua archiviazione per ${ formattedPrice } con ${ planName }"
+        "Effettua l'upgrade della tua archiviazione a ${ formattedPrice } con ${ planName }"
       ],
       "Upload and share files": [
         "Carica e condividi file"
@@ -7724,13 +7735,13 @@
         "Verifica che sia tu"
       ],
       "Verify your password": [
-        "Verifica la tua password"
+        "Verifica la password"
       ],
       "VPN explained": [
-        "VPN explained"
+        "Spiegazione della VPN"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Benvenuto in ${ BRAND_NAME } for Business"
+        "Ti diamo il benvenuto in ${ BRAND_NAME } for Business"
       ],
       "What can a VPN protect you from?": [
         "Da cosa può proteggerti una VPN?"
@@ -7745,13 +7756,13 @@
         "La tua prova gratuita di ${ planName } termina il giorno ${ textDate }"
       ],
       "Your account is protected": [
-        "Il tuo account è protetto"
+        "L'account è protetto"
       ],
       "Your document cannot be loaded": [
         "Non è possibile caricare il tuo documento"
       ],
       "Your exposed information": [
-        "Le tue informazioni rese pubbliche"
+        "Informazioni esposte"
       ],
       "Your subdomain is ready": [
         "Il tuo sottodominio è pronto"
@@ -7788,7 +7799,7 @@
         "Assistenza IA istantanea, esperto umano a tua disposizione!"
       ],
       "Message and file name are stored with zero access encryption when included in the email": [
-        "Il messaggio e il nome del file vengono archiviati con crittografia ad accesso zero quando inclusi nell'email"
+        "Il messaggio e il nome del file vengono archiviati con crittografia ad accesso zero quando inclusi nell'email."
       ],
       "Not all information listed here was exposed for all users.": [
         "Non tutte le informazioni elencate qui sono state esposte per tutti gli utenti."
@@ -7800,24 +7811,24 @@
         "Alcuni dei tuoi dati sono bloccati. Utilizza un metodo di recupero per sbloccarli."
       ],
       "This link has expired. Please extend expiration date": [
-        "Questo link è scaduto. Si prega di prorogare la data di scadenza"
+        "Questo link è scaduto. Proroga la data di scadenza."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "A meno che non vengano decifrate, le password crittografate rimangono sicure anche se vengono esposte."
       ],
       "We have sent them an invite to access the item.": [
-        "Abbiamo spedito un invito per accedere all'elemento."
+        "Abbiamo inviato loro un invito per accedere all'elemento."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Il tuo file di ripristino non è aggiornato. Scaricane uno nuovo per poter recuperare i tuoi dati."
+        "Il tuo file di recupero non è aggiornato. Scaricane uno nuovo per poter recuperare i tuoi dati."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
-        "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
+        "La tua frase di recupero non è aggiornata. Ottienine una nuova per poter ancora recuperare i tuoi dati."
       ]
     },
     "tooltip": {
       "${ LUMO_APP_NAME }: AI assistant that respects your privacy": [
-        "${ LUMO_APP_NAME }: Assistente AI che tutela la tua privacy"
+        "${ LUMO_APP_NAME }: assistente AI che rispetta la tua privacy"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
         "${ PASS_APP_NAME }: Login sicuri su tutti i tuoi dispositivi. Include alias illimitati, condivisione, 2FA integrata e molto altro."
@@ -7855,7 +7866,7 @@
     },
     "Unlimited offer": {
       "/month": [
-        "/ mese"
+        "/mese"
       ],
       "Only": [
         "Solo"
@@ -7863,16 +7874,16 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Gli amministratori non possono accedere ai dati degli utenti privati ​​e non possono reimpostare la loro password."
+        "Gli amministratori non possono accedere ai dati degli utenti privati e non possono reimpostare la loro password."
       ],
       "Member activation incomplete": [
         "Attivazione membro incompleta"
       ],
       "Organization key must be activated to request data access": [
-        "La chiave dell'organizzazione deve essere attivata per richiedere l'accesso ai dati"
+        "La chiave dell'organizzazione deve essere attivata per richiedere l'accesso ai dati."
       ],
       "The user must have an address to request data access": [
-        "L'utente deve avere un indirizzo per richiedere l'accesso ai dati"
+        "L'utente deve avere un indirizzo per richiedere l'accesso ai dati."
       ]
     },
     "user_modal": {
@@ -7880,7 +7891,10 @@
         "Questo utente otterrà i diritti di amministratore al prossimo accesso."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Passa a un piano supportato per utilizzare i ruoli amministratore"
+        "Effettua l'upgrade a un piano supportato per utilizzare i ruoli amministratore."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Non puoi modificare il ruolo di amministratore dell'organizzazione mentre hai effettuato l'accesso come un altro utente. Accedi al tuo account per modificarlo."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Non puoi modificare i tuoi ruoli. Chiedi a un altro amministratore di modificarli."
@@ -7916,7 +7930,7 @@
         "Ho trovato un altro servizio che mi piace di più"
       ],
       "It’s missing a key feature": [
-        "Manca una caratteristica chiave"
+        "Manca una funzionalità chiave"
       ],
       "It’s too expensive": [
         "È troppo caro"
@@ -7944,7 +7958,7 @@
       ],
       "${ numberOfServers } across ${ numberOfCountries } country": [
         "${ numberOfServers } in ${ numberOfCountries } paese",
-        "${ numberOfServers } in oltre ${ numberOfCountries } paesi"
+        "${ numberOfServers } in ${ numberOfCountries }+ paesi"
       ],
       "${ numberOfServers } in ${ numberOfCountries } country": [
         "${ numberOfServers } in ${ numberOfCountries } paese",
@@ -7989,10 +8003,10 @@
         "Bitcoin via email"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
-        "Indirizzo email ${ MAIL_APP_NAME } criptato e sicuro. Puoi facilmente inviare Bitcoin a chiunque semplicemente usando il loro nome ${ BRAND_NAME }."
+        "Indirizzo email ${ MAIL_APP_NAME } crittografato e sicuro. Puoi facilmente inviare Bitcoin a chiunque semplicemente usando il loro nome ${ BRAND_NAME }."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "Scambia Bitcoin in modo sicuro tramite email invece di complesse indirizzi Bitcoin di 26 caratteri soggetti a errori."
+        "Scambia Bitcoin in modo sicuro tramite email invece di complessi indirizzi Bitcoin di 26 caratteri soggetti a errori."
       ]
     },
     "wallet_signup_2024:app-switcher": {
@@ -8007,10 +8021,10 @@
     },
     "Warning": {
       "A change from another editor could not be read and is missing from this page.": [
-        "Una modifica apportata da un altro editore non è stata letta e risulta mancante in questa pagina."
+        "Non è stato possibile leggere una modifica apportata da un altro editor, che manca in questa pagina."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Le segnalazioni non sono crittografate end-to-end, non inviare alcuna informazione sensibile."
+        "Le segnalazioni non sono crittografate end-to-end. Non inviare alcuna informazione sensibile."
       ],
       "Some of the document could not be read, so editing is disabled.": [
         "Una parte del documento non è stata letta, pertanto la modifica è disabilitata."
@@ -8019,10 +8033,10 @@
         "Le impostazioni di data e ora sul dispositivo non sono sincronizzate. ${ learnMore }"
       ],
       "This will replace all the data in the spreadsheet": [
-        "Questo sostituirà tutti i dati nel foglio di calcolo"
+        "Questo sostituirà tutti i dati nel foglio di calcolo."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Sfortunatamente, al momento non sei online. Per favore completa il modulo sotto per descrivere il problema, lo esamineremo e ti contatteremo quando quando saremo di nuovo online."
+        "Sfortunatamente, al momento non siamo online. Completa il modulo sotto per descrivere il problema, lo esamineremo e ti contatteremo quando saremo di nuovo online."
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "La tua prova gratuita termina il ${ textDate }. ${ action }"
