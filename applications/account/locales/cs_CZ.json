@@ -735,7 +735,7 @@
         "Získejte bezplatnou adresu ${ BRAND_NAME }"
       ],
       "Clear all formatting": [
-        "Zrušit veškeré formátování"
+        "Vymazat veškeré formátování"
       ],
       "Close": [
         "Zavřít"
@@ -2595,7 +2595,7 @@
         "Zobrazit detaily plánů"
       ],
       "View recovery setup details": [
-        "Zobrazit detaily instalace obnovy"
+        "Zobrazit detaily nastavení obnovy"
       ],
       "View request": [
         "Zobrazit požadavek"
@@ -12269,7 +12269,7 @@
         "Požádejte je, aby se v prohlížeči přihlásili ke svému účtu ${ ACCOUNT_APP_NAME } a přešli do části **Nastavení → Všechna nastavení → Obnovení → Nouzový přístup → Lidé, kteří mi důvěřují**."
       ],
       "Ask your organization admin to setup Gateways.": [
-        "Požádejte správce organizace o instalaci bran."
+        "Požádejte správce organizace o nastavení bran."
       ],
       "Assign this role to groups by name or email.": [
         "Přiřaďte tuto roli skupinám podle jména nebo e-mailu."
@@ -12433,12 +12433,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Zapnutím této možnosti se budete moci přihlásit pouze pomocí uživatelského jména **${ username }**, nebo e-mailu **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Volání vaší organizace na API ${ LUMO_APP_NAME }."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Volání API ${ TRANSLATE_APP_NAME } provedená vaší organizací. Hradí se ze stejných kreditů jako API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Máte přístup ke své aktivní relaci?"
       ],
@@ -12471,12 +12465,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Změny výchozího jazyka a času se projeví na webu. Chcete-li změnit výchozí hodnoty pro mobilní aplikace, přejděte do nastavení zařízení."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Znaky se odhadují z naúčtovaných tokenů, při ${ ESTIMATED_CHARACTERS_PER_TOKEN } znacích na token. Využité kredity jsou přesné."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Kolik znaků jednotliví členové přeložili a kolik kreditů použili za posledních 30 dní a kdo může používat API. Znaky se odhadují z účtovaných tokenů."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Zkontrolujte, zda lze obnovovací frázi použít k úplnému obnovení účtu."
@@ -14161,9 +14149,6 @@
       "Password verified": [
         "Heslo ověřeno"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Platíte pouze za znaky, které odešlete k překladu. Ceny v kreditech za 1 milion znaků."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Platby jsou chráněny šifrováním TLS a švýcarskými zákony o ochraně soukromí."
       ],
@@ -15029,7 +15014,7 @@
         "Tento token nebude po zavření tohoto okna k dispozici a neměli byste jej s nikým sdílet."
       ],
       "This unsubscribe link has expired. Please open a more recent email from this mailing list.": [
-        "Platnost tohoto odkazu pro zrušení předplatného vypršela. Otevřete novější e-mail z tohoto e-mailového seznamu."
+        "Platnost tohoto odkazu pro odhlášení odběru vypršela. Otevřete novější e-mail z tohoto e-mailového seznamu."
       ],
       "This user can not be migrated because their email address is not available on ${ BRAND_NAME }.": [
         "Tohoto uživatele nelze migrovat, protože jeho e-mailová adresa není na ${ BRAND_NAME } dostupná."
@@ -15244,9 +15229,6 @@
       "Today": [
         "Dnes"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokeny a kredity využité jednotlivými členy za posledních 30 dní a kdo může API používat."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Doplňte zůstatek API v aplikaci ${ LUMO_SHORT_APP_NAME }. Využití API se odečítá z tohoto zůstatku."
       ],
@@ -15326,7 +15308,7 @@
         "Neuložené změny"
       ],
       "Unsubscribe link expired": [
-        "Platnost odkazu pro zrušení předplatného vypršela"
+        "Platnost odkazu pro odhlášení odběru vypršela"
       ],
       "Unsupported file": [
         "Nepodporovaný soubor"
@@ -16146,12 +16128,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Váš prohlížeč zablokoval novou záložku."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Vaše volání API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Vaše volání API ${ TRANSLATE_APP_NAME }. Hradí se ze stejných kreditů jako API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaše data jsou připravena k importu z ${ importedEmailAddressStrong } do vašeho účtu ${ BRAND_NAME }."
@@ -17389,15 +17365,6 @@
       "Category": [
         "Kategorie"
       ],
-      "Characters": [
-        "Znaky"
-      ],
-      "Characters in": [
-        "Vstupní znaky"
-      ],
-      "Characters out": [
-        "Výstupní znaky"
-      ],
       "Choose a name for the generated certificate file": [
         "Zvolte název vygenerovaného souboru certifikátu"
       ],
@@ -17504,7 +17471,7 @@
         "Kopírovat"
       ],
       "Copy fingerprint": [
-        "Kopírovat otisk prstu"
+        "Kopírovat otisk"
       ],
       "Copy IP address to clipboard": [
         "Kopírovat IP adresu do schránky"
@@ -17907,9 +17874,6 @@
       ],
       "Inherit color from parent folder": [
         "Zdědit barvu z nadřazené složky"
-      ],
-      "Input": [
-        "Vstup"
       ],
       "Input tokens": [
         "Vstupní tokeny"
@@ -18699,9 +18663,6 @@
       ],
       "Token name": [
         "Název tokenu"
-      ],
-      "Tokens": [
-        "Tokeny"
       ],
       "Total": [
         "Celkem"
@@ -22314,7 +22275,7 @@
         "Odeslat všem"
       ],
       "Setup incomplete": [
-        "Instalace nedokončena"
+        "Nastavení nedokončeno"
       ],
       "Spam": [
         "Spam"
@@ -23686,7 +23647,7 @@
         "Servisní účty"
       ],
       "Setup incomplete": [
-        "Instalace nedokončena"
+        "Nastavení nedokončeno"
       ],
       "Shared servers": [
         "Sdílené servery"
@@ -25456,7 +25417,7 @@
         "Soukromý uživatel"
       ],
       "Review users and groups before finishing setup": [
-        "Před dokončením instalace zkontrolujte uživatele a skupiny"
+        "Před dokončením nastavení zkontrolujte uživatele a skupiny"
       ],
       "This approval prompt will **appear every time you update** groups through your identity provider": [
         "Tento dialog pro potvrzení se **zobrazí pokaždé, když budete aktualizovat** skupiny prostřednictvím poskytovatele identity."
@@ -25465,7 +25426,7 @@
         "Aktualizováno"
       ],
       "Users set to private need to accept the invite to finish setup. We'll send them an invite once you approve.": [
-        "Uživatelé nastavení jako soukromí musí pro dokončení instalace přijmout pozvánku. Jakmile provedete schválení, odešleme jim pozvánku."
+        "Uživatelé nastaveni jako soukromí musí pro dokončení nastavení přijmout pozvánku. Jakmile provedete schválení, odešleme jim pozvánku."
       ],
       "What to expect now that group sync is enabled": [
         "Co očekávat, když je synchronizace skupin aktivní"
@@ -28393,7 +28354,7 @@
         "E-mail byl aktualizován"
       ],
       "Fingerprint copied to clipboard": [
-        "Otisk prstu byl zkopírován do schránky"
+        "Otisk byl zkopírován do schránky"
       ],
       "Funds added": [
         "Prostředky byly přidány."
@@ -30514,9 +30475,6 @@
       "Pause list": [
         "Seznam pozastavení"
       ],
-      "Pay as you go": [
-        "Platba podle spotřeby"
-      ],
       "Pay invoice": [
         "Zaplatit fakturu"
       ],
@@ -31421,7 +31379,7 @@
         "Datum vytvoření"
       ],
       "Fingerprint": [
-        "Otisk prstu"
+        "Otisk"
       ],
       "Function": [
         "Funkce"

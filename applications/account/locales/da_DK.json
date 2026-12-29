@@ -12144,12 +12144,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ved at slå dette til vil du kun kunne logge ind med dit brugernavn, **${ username }**, eller med **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Kald til ${ LUMO_APP_NAME } API'et fra din organisation."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Kald til ${ TRANSLATE_APP_NAME } API'et fra din organisation. De betales fra de samme kreditter som ${ LUMO_SHORT_APP_NAME } API'et."
-      ],
       "Can you access your active session?": [
         "Kan du få adgang til din aktive session?"
       ],
@@ -12182,12 +12176,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Ændringer til dit standardsprog og din standardtid afspejles på web. Vil du ændre standarden for mobilapps, skal du gå til indstillingerne på din enhed."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Tegnene er estimeret ud fra de fakturerede tokens, med ${ ESTIMATED_CHARACTERS_PER_TOKEN } tegn pr. token. De brugte kreditter er præcise."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Tegn oversat og kreditter brugt af hvert medlem i de sidste 30 dage, og hvem der kan bruge API'et. Tegnene er estimeret ud fra de fakturerede tokens."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Tjek om din gendannelsessætning kan bruges til helt at gendanne din konto."
@@ -13850,9 +13838,6 @@
       "Password verified": [
         "Adgangskode bekræftet"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Betal kun for de tegn, du sender til oversættelse. Priser i kreditter pr. 1 mio. tegn."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Betalinger er beskyttet af TLS-kryptering og schweizisk lovgivning om beskyttelse af privatlivets fred."
       ],
@@ -14915,9 +14900,6 @@
       "Today": [
         "I dag"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokens og kreditter, som hvert medlem har brugt i de seneste 30 dage, og hvem der kan bruge API'et."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Tank din ${ LUMO_SHORT_APP_NAME } API-saldo op. API-forbrug fratrækkes denne saldo."
       ],
@@ -15793,12 +15775,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Din browser blokerede den nye fane."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Dine kald til ${ LUMO_APP_NAME } API'et."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Dine kald til ${ TRANSLATE_APP_NAME } API'et. De betales med de samme kreditter som ${ LUMO_SHORT_APP_NAME } API'et."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dine data er klar til at blive importeret fra ${ importedEmailAddressStrong } til din ${ BRAND_NAME }-konto."
@@ -17018,15 +16994,6 @@
       "Category": [
         "Kategori"
       ],
-      "Characters": [
-        "Tegn"
-      ],
-      "Characters in": [
-        "Inputtegn"
-      ],
-      "Characters out": [
-        "Outputtegn"
-      ],
       "Choose a name for the generated certificate file": [
         "Vælg et navn til den genererede certifikatfil"
       ],
@@ -17534,9 +17501,6 @@
       ],
       "Inherit color from parent folder": [
         "Nedarv farve fra overordnet mappe"
-      ],
-      "Input": [
-        "Input"
       ],
       "Input tokens": [
         "Inputtokens"
@@ -18324,9 +18288,6 @@
       ],
       "Token name": [
         "Tokennavn"
-      ],
-      "Tokens": [
-        "Tokens"
       ],
       "Total": [
         "I alt"
@@ -29761,9 +29722,6 @@
       ],
       "Pause list": [
         "Pauseliste"
-      ],
-      "Pay as you go": [
-        "Betal efter forbrug"
       ],
       "Pay invoice": [
         "Betal faktura"

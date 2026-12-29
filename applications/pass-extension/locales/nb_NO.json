@@ -59,10 +59,10 @@
         "Legg til felt"
       ],
       "Add forwarding mailbox": [
-        "Legg til videresendingsinnboks"
+        "Legg til videresendingspostboks"
       ],
       "Add mailbox": [
-        "Legg til innboks"
+        "Legg til postboks"
       ],
       "Add more": [
         "Legg til flere"
@@ -299,7 +299,7 @@
         "Slett det, jeg kommer aldri til å trenge det"
       ],
       "Delete mailbox": [
-        "Slett innboks"
+        "Slett postboks"
       ],
       "Delete password": [
         "Slett passord"
@@ -801,7 +801,7 @@
         "Synkroniser aliaser"
       ],
       "To mailbox": [
-        "Til innboks"
+        "Til postboks"
       ],
       "Toggle section": [
         "Vis/skjul seksjon"
@@ -810,7 +810,7 @@
         "Overfør aliaser"
       ],
       "Transfer and delete mailbox": [
-        "Overfør og slett innboks"
+        "Overfør og slett postboks"
       ],
       "Transfer ownership": [
         "Overfør eierskap"
@@ -1260,10 +1260,10 @@
         "Kunne ikke blokkere kontakten"
       ],
       "Failed to cancel mailbox change": [
-        "Kunne ikke avbryte endring av innboksen."
+        "Kunne ikke avbryte endring av postboksen."
       ],
       "Failed to change mailbox": [
-        "Kunne ikke endre innboksen."
+        "Kunne ikke endre postboksen."
       ],
       "Failed to create access token": [
         "Kunne ikke opprette tilgangstoken"
@@ -1275,7 +1275,7 @@
         "Kunne ikke opprette mappe."
       ],
       "Failed to create new mailbox": [
-        "Kunne ikke opprette ny innboks"
+        "Kunne ikke opprette ny postboks"
       ],
       "Failed to create the contact": [
         "Kunne ikke opprette kontakten"
@@ -1300,7 +1300,7 @@
         "Kunne ikke slette kontakten"
       ],
       "Failed to delete the mailbox": [
-        "Kunne ikke slette innboksen"
+        "Kunne ikke slette postboksen"
       ],
       "Failed to edit user's access.": [
         "Kunne ikke redigere brukerens tilgang."
@@ -1354,7 +1354,7 @@
         "Kunne ikke gjenopprette elementer fra papirkurven"
       ],
       "Failed to set default mailbox": [
-        "Kunne ikke angi standard innboks"
+        "Kunne ikke angi standardpostboks"
       ],
       "Failed to sync aliases": [
         "Kunne ikke synkronisere aliaser"
@@ -1372,7 +1372,7 @@
         "Kunne ikke oppdatere standarddomenet"
       ],
       "Failed to update domain mailboxes.": [
-        "Kunne ikke oppdatere domenets innbokser."
+        "Kunne ikke oppdatere domenets postbokser."
       ],
       "Failed to update domain name.": [
         "Kunne ikke oppdatere domenenavnet."
@@ -2157,7 +2157,7 @@
         "Aliaser med egendefinerte domener overvåkes ikke. Vennligst legg dem til som en tilpasset e-post for overvåking."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
-        "Alle aliaser som bruker innboksen ${ emailJSX } vil også bli slettet."
+        "Alle aliaser som bruker postboksen ${ emailJSX } vil også bli slettet."
       ],
       "All breaches for this address were resolved": [
         "Alle brudd for denne adressen ble løst"
@@ -2184,13 +2184,13 @@
         "Et element som tidligere er delt med deg, ble fjernet."
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
-        "Er du sikker på at du vil fjerne ${ emailJSX } fra innboksene dine?"
+        "Er du sikker på at du vil fjerne ${ emailJSX } fra postboksene dine?"
       ],
       "Are you sure you want to remove the link?": [
         "Er du sikker på at du vil fjerne denne lenken?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
-        "Automatisk opprettede aliaser eies automatisk av følgende innboks(er):"
+        "Automatisk opprettede aliaser eies automatisk av følgende postboks(er):"
       ],
       "Auto-lock successfully disabled.": [
         "Autolås er deaktivert."
@@ -2400,7 +2400,7 @@
         "Send en e-post til denne adressen, og den vil se ut til å være sendt fra ${ exampleEmail } for eksempel."
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "E-poster som sendes til aliasene dine videresendes til innboksene dine. Et alias kan ha mer enn én innboks: nyttig for å dele et alias mellom deg og vennene dine."
+        "E-poster som sendes til aliasene dine videresendes til postboksene dine. Et alias kan ha mer enn én postboks: nyttig for å dele et alias mellom deg og vennene dine."
       ],
       "Emptying trash...": [
         "Tømmer papirkurven..."
@@ -2962,7 +2962,7 @@
         "Vær oppmerksom på at aliaset ikke kan gjenopprettes når det er slettet. Kanskje du vil deaktivere aliaset i stedet?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Vær oppmerksom på at aliaset ikke kan gjenopprettes når det er slettet. Aliaset er allerede deaktivert og videresender ikke e-post til innboksen din"
+        "Vær oppmerksom på at aliaset ikke kan gjenopprettes når det er slettet. Aliaset er allerede deaktivert og videresender ikke e-post til postboksen din"
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "Vennligst bruk hele domenet, for eksempel mitt-domene.no eller mitt-underdomene.mitt-domene.no hvis du bruker et underdomene."
@@ -3085,7 +3085,7 @@
         "Innstillinger oppdatert"
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
-        "Del aliaser med andre ved å legge til innboksen deres som en videresendingsinnboks."
+        "Del aliaser med andre ved å legge til innboksen deres som en videresendingspostboks."
       ],
       "Share your logins and secure notes, with up to 10 people": [
         "Del pålogginger og sikre notater med opptil 10 personer"
@@ -3212,7 +3212,7 @@
         "Dette elementet er for øyeblikket ikke delt med noen. Inviter folk til å dele det med andre."
       ],
       "This mailbox will use your previous email.": [
-        "Denne innboksen vil bruke din forrige e-post."
+        "Denne postboksen vil bruke din forrige e-post."
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
         "Dette gjelder bare for visningsbrukere. Redaktører og administratorer kan alltid se passord."
@@ -3248,7 +3248,7 @@
         "For å konfigurere snarveier, gå til about:addons i Firefox og velg «Administrer utvidelsessnarveier»."
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
-        "Hvis du vil fortsette å motta e-post, flytter du disse aliasene til en annen innboks:"
+        "Hvis du vil fortsette å motta e-post, flytter du disse aliasene til en annen postboks:"
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
         "Hvis du vil holde den personlige e-postadressen din skjult, kan du opprette en aliaskontakt som maskerer adressen din."
@@ -3434,7 +3434,7 @@
         "Du kan konfigurere frakoblet tilgang når som helst i innstillingene for ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
-        "Du kan ikke endre innboksene for dette aliaset."
+        "Du kan ikke endre postboksene for dette aliaset."
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
         "Du har ${ aliasCount } alias som er til stede i SimpleLogin, men mangler i ${ PASS_APP_NAME }. Vil du synkronisere det?",
@@ -4240,7 +4240,7 @@
         "macOS"
       ],
       "Mailboxes": [
-        "Innbokser"
+        "Postbokser"
       ],
       "Make all admins": [
         "Gjør alle til administratorer"
@@ -5349,7 +5349,7 @@
         "Elementer kan ikke inneholde mer enn ${ share.targetMaxMembers } brukere."
       ],
       "Mailbox change successfully cancelled": [
-        "Innboksendringen ble avbrutt"
+        "Postboksendringen ble avbrutt"
       ],
       "Mailbox successfully deleted": [
         "Postboksen ble slettet."
@@ -5358,7 +5358,7 @@
         "Postboksen er bekreftet"
       ],
       "Mailboxes successfully updated": [
-        "Innbokser ble oppdatert"
+        "Postbokser ble oppdatert"
       ],
       "Random prefix generation successfully disabled": [
         "Generering av tilfeldige prefikser er deaktivert"
@@ -5371,7 +5371,7 @@
         "Hvelv kan ikke inneholde mer enn ${ targetMaxMembers } brukere."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Bekreftelses-e-post er sendt. Vennligst sjekk innboksen for å bekrefte postkassen din."
+        "Bekreftelses-e-post er sendt. Vennligst sjekk innboksen for å bekrefte postboksen din."
       ]
     },
     "Theme": {
@@ -5451,7 +5451,7 @@
         "Legg til egendefinert domene"
       ],
       "Add mailbox": [
-        "Legg til innboks"
+        "Legg til postboks"
       ],
       "Add one account": [
         "Legg til en konto"
@@ -5499,7 +5499,7 @@
         "Vil du avbryte endringen av e-post?"
       ],
       "Change mailbox email": [
-        "Endre e-post for innboksen"
+        "Endre e-post for postboksen"
       ],
       "Change your lock method": [
         "Endre låsemetoden"
@@ -5584,7 +5584,7 @@
         "Slette mappe «${ name }»?"
       ],
       "Delete mailbox": [
-        "Slett innboks"
+        "Slett postboks"
       ],
       "Delete this item?": [
         "Slette dette elementet?"
@@ -5761,7 +5761,7 @@
         "Lite diskplass"
       ],
       "Mailbox": [
-        "Innboks"
+        "Postboks"
       ],
       "Manage vault access": [
         "Administrer hvelvtilgang"
@@ -6264,7 +6264,7 @@
         "Kan ikke inneholde en prikk ved slutten"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "Kan ikke hente innbokser for dette aliaset akkurat nå."
+        "Kan ikke hente postbokser for dette aliaset akkurat nå."
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
         "Forsiktig: du får ikke tilgang til ${ PASS_APP_NAME }-kontoen din hvis du mister dette passordet."
@@ -6487,7 +6487,7 @@
         "Du har ulagrede endringer."
       ],
       "You must select at least one mailbox": [
-        "Du må velge minst én innboks."
+        "Du må velge minst én postboks."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "Du mister tilgangen til dette elementet og dets detaljer. Vil du fortsette?"

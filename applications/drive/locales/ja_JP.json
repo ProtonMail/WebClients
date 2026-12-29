@@ -3337,10 +3337,10 @@
         "注意："
       ],
       "This event occurrence was canceled.": [
-        "この予定の繰り返し1回分がキャンセルされました。"
+        "この個別の予定がキャンセルされました。"
       ],
       "This event occurrence was updated.": [
-        "この予定の繰り返しは更新されました。"
+        "この個別の予定は更新されました。"
       ],
       "This event was updated.": [
         "この予定は更新されました。"
@@ -6316,7 +6316,7 @@
         "PGP/Inline はプレーンテキスト形式のみと互換性があります。"
       ],
       "PGP/MIME automatically sends the message using the current composer mode.": [
-        "PGP/MIME は、現在の作成者のモードを使用して自動的にメッセージを送信します。"
+        "PGP/MIME は、現在のメール作成画面のモードを使用して自動的にメッセージを送信します。"
       ],
       "Photo is not saved to your library": [
         "写真はライブラリに保存されていません"
@@ -13600,7 +13600,7 @@
         "この共有ファイルを${ DRIVE_APP_NAME }に追加して、後で簡単にアクセスできるようにしましょう。"
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
-        "「自動」はこのユーザーに送信する際に作成者の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
+        "「自動」はこのユーザーに送信する際にメール作成画面の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "システムの昼夜モードに同期して、昼と夜の好みのテーマを自動的に切り替えます"

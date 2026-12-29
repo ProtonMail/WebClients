@@ -12140,12 +12140,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ukiwasha hii, utaweza kuingia tu kwa jina lako la mtumiaji, **${ username }**, au kwa **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Miito kwa API ya ${ LUMO_APP_NAME } inayofanywa na shirika lako."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Miito kwa API ya ${ TRANSLATE_APP_NAME } inayofanywa na shirika lako. Inalipwa kutoka kwenye salio lile lile kama API ya ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Je, unaweza kufikia kipindi chako hai?"
       ],
@@ -12178,12 +12172,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Mabadiliko ya lugha yako na muda wako wa chaguo-msingi yataonekana kwenye wavuti. Ili kubadilisha chaguo-msingi kwa programu za mkononi, nenda kwenye mipangilio ya kifaa chako."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Idadi ya herufi inakadiriwa kutoka kwa tokeni zilizotozwa, kwa herufi ${ ESTIMATED_CHARACTERS_PER_TOKEN } kwa kila tokeni. Salio lililotumika ni sahihi."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Herufi zilizotafsiriwa na salio lililotumika kwa kila mwanachama katika siku 30 zilizopita, na nani anaweza kutumia API. Herufi hukadiriwa kutoka kwa tokeni zilizotozwa."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Angalia kama kifungu chako cha urejeshaji kinaweza kutumika kurejesha akaunti yako kikamilifu."
@@ -13842,9 +13830,6 @@
       "Password verified": [
         "Nenosiri limethibitishwa."
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Lipia tu herufi unazotuma kwa tafsiri. Bei ni kwa salio kwa herufi milioni 1."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Malipo yanalindwa kwa usimbaji fiche wa TLS na sheria za faragha za Uswisi."
       ],
@@ -14907,9 +14892,6 @@
       "Today": [
         "Leo"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokeni na salio vilivyotumika na kila mwanachama katika siku 30 zilizopita, na ni nani anayeweza kutumia API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Ongeza fedha kwenye salio lako la API ya ${ LUMO_SHORT_APP_NAME }. Matumizi ya API yanakatwa kutoka kwenye salio hili."
       ],
@@ -15785,12 +15767,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Kivinjari chako kimezuia kichupo kipya."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Miito yako kwa API ya ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Miito yako kwa API ya ${ TRANSLATE_APP_NAME }. Inalipwa kutoka kwenye salio lile lile kama API ya ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Data yako iko tayari kuletwa kutoka ${ importedEmailAddressStrong } hadi akaunti yako ya ${ BRAND_NAME }."
@@ -17010,15 +16986,6 @@
       "Category": [
         "Aina"
       ],
-      "Characters": [
-        "Herufi"
-      ],
-      "Characters in": [
-        "Herufi zinazoingizwa"
-      ],
-      "Characters out": [
-        "Herufi za matokeo"
-      ],
       "Choose a name for the generated certificate file": [
         "Chagua jina kwa faili la cheti litakalotengenezwa"
       ],
@@ -17526,9 +17493,6 @@
       ],
       "Inherit color from parent folder": [
         "Rithi rangi kutoka folda kuu"
-      ],
-      "Input": [
-        "Uingizaji"
       ],
       "Input tokens": [
         "Tokeni za ingizo"
@@ -18316,9 +18280,6 @@
       ],
       "Token name": [
         "Jina la tokeni"
-      ],
-      "Tokens": [
-        "Tokeni"
       ],
       "Total": [
         "Jumla"
@@ -29727,9 +29688,6 @@
       ],
       "Pause list": [
         "Orodha ya kusitisha"
-      ],
-      "Pay as you go": [
-        "Lipia kadri unavyotumia"
       ],
       "Pay invoice": [
         "Lipa ankara"

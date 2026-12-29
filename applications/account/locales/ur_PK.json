@@ -3009,7 +3009,7 @@
     },
     "app-switcher_2025": {
       "Bitcoin wallet": [
-        "Bitcoin والٹ"
+        "Bitcoin والیٹ"
       ],
       "Confidential video calls": [
         "خفیہ ویڈیو کالز"
@@ -12120,12 +12120,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "اسے آن کرنے سے آپ صرف اپنے صارف نام **${ username }** سے، یا **${ firstEmail }** سے سائن ان کر سکیں گے۔"
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "آپ کی تنظیم کی ${ LUMO_APP_NAME } API پر کالیں۔"
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "آپ کی تنظیم کی ${ TRANSLATE_APP_NAME } API پر کالیں۔ ان کی ادائیگی انہی کریڈٹس سے ہوتی ہے جو ${ LUMO_SHORT_APP_NAME } API کے لیے استعمال ہوتے ہیں۔"
-      ],
       "Can you access your active session?": [
         "کیا آپ اپنے فعال سیشن تک رسائی حاصل کر سکتے ہیں؟"
       ],
@@ -12158,12 +12152,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "آپ کی ڈیفالٹ زبان اور وقت میں تبدیلیاں ویب پر ظاہر ہوتی ہیں۔ موبائل ایپس کے لیے ڈیفالٹ تبدیل کرنے کے لیے اپنی ڈیوائس کی سیٹنگز میں جائیں۔"
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "حروف کا تخمینہ بل شدہ ٹوکنز سے لگایا جاتا ہے، فی ٹوکن ${ ESTIMATED_CHARACTERS_PER_TOKEN } حروف کے حساب سے۔ استعمال شدہ کریڈٹس درست ہیں۔"
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "گزشتہ 30 دنوں میں ہر ممبر کے ترجمہ کردہ حروف اور استعمال کردہ کریڈٹس، اور یہ کہ کون API استعمال کر سکتا ہے۔ حروف کا تخمینہ بل شدہ ٹوکنز سے لگایا جاتا ہے۔"
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "چیک کریں کہ ریکوری کا فقرہ آپ کے اکاؤنٹ کی مکمل بازیابی کے لیے استعمال کیا جا سکتا ہے یا نہیں۔"
@@ -13826,9 +13814,6 @@
       "Password verified": [
         "پاس ورڈ کی تصدیق ہو گئی۔"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "صرف ان حروف کی ادائیگی کریں جو آپ ترجمے کے لیے بھیجیں۔ قیمتیں فی 1M حروف کریڈٹ میں ہیں۔"
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "ادائیگیاں TLS انکرپشن اور سوئٹزرلینڈ کے رازداری قوانین سے محفوظ ہیں۔"
       ],
@@ -14168,7 +14153,7 @@
         "درآمد کرنے کے لیے کیلنڈرز منتخب کریں۔ آپ کے پلان میں دستیاب کیلنڈرز کی تعداد کے مطابق درآمد کیے گئے ہر کیلنڈر کے لیے ایک نیا کیلنڈر بنایا جائے گا۔"
       ],
       "Self-custodial crypto wallet": [
-        "خود-تحویلی کرپٹو والٹ"
+        "خود-تحویلی کرپٹو والیٹ"
       ],
       "Send emails to encourage your members to protect their accounts with 2FA.": [
         "اپنے ممبرز کو ای میل بھیجیں اور انہیں اپنے اکاؤنٹس کو 2FA سے محفوظ بنانے کی ترغیب دیں۔"
@@ -14890,9 +14875,6 @@
       ],
       "Today": [
         "آج"
-      ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "پچھلے 30 دنوں میں ہر رکن کے استعمال کردہ ٹوکنز اور کریڈٹس، اور یہ کہ API کون استعمال کر سکتا ہے۔"
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "اپنے ${ LUMO_SHORT_APP_NAME } API بیلنس میں رقم شامل کریں۔ API کے استعمال کی رقم اسی بیلنس سے کٹ جاتی ہے۔"
@@ -15769,12 +15751,6 @@
       ],
       "Your browser blocked the new tab.": [
         "آپ کے براؤزر نے نیا ٹیب بلاک کر دیا۔"
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "آپ کی ${ LUMO_APP_NAME } API پر کالیں۔"
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "آپ کی ${ TRANSLATE_APP_NAME } API پر کالیں۔ ان کی ادائیگی انہی کریڈٹس سے ہوتی ہے جو ${ LUMO_SHORT_APP_NAME } API کے لیے استعمال ہوتے ہیں۔"
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "آپ کا ڈیٹا ${ importedEmailAddressStrong } سے آپ کے ${ BRAND_NAME } اکاؤنٹ میں درآمد کرنے کے لیے تیار ہے۔"
@@ -16994,15 +16970,6 @@
       "Category": [
         "زمرہ"
       ],
-      "Characters": [
-        "حروف"
-      ],
-      "Characters in": [
-        "ان پٹ حروف"
-      ],
-      "Characters out": [
-        "آؤٹ پٹ حروف"
-      ],
       "Choose a name for the generated certificate file": [
         "بنائی جانے والی سرٹیفکیٹ فائل کا نام منتخب کریں"
       ],
@@ -17510,9 +17477,6 @@
       ],
       "Inherit color from parent folder": [
         "پیرنٹ فولڈر سے رنگ لیں"
-      ],
-      "Input": [
-        "ان پٹ"
       ],
       "Input tokens": [
         "ان پٹ ٹوکنز"
@@ -18300,9 +18264,6 @@
       ],
       "Token name": [
         "ٹوکن کا نام"
-      ],
-      "Tokens": [
-        "ٹوکنز"
       ],
       "Total": [
         "کل"
@@ -20962,7 +20923,7 @@
         "اپنے حسب ضرورت ای میل ڈومین کے پتے، مثلاً aap@aapkanam.pk، استعمال کریں۔"
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "ہم آپ کی آن لائن سرگرمیوں کے سیشن کے استعمال کا کوئی لاگ نہیں رکھتے اور نہ ہی ایسا میٹا ڈیٹا لاگ کرتے ہیں جو آپ کی رازداری سے سمجھوتہ کر سکے۔"
+        "ہم آپ کی آن لائن سرگرمیوں کے سیشن کے استعمال کا کوئی لاگ نہیں رکھتے اور نہ ہی ایسا میٹا ڈیٹا لاگ کرتے ہیں جو آپ کی رازداری کو خطرے میں ڈال سکے۔"
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "ہم HIPAA/HITECH ضوابط کے تابع صارفین کو محفوظ صحت کی معلومات (PHI) کی حفاظت میں مدد فراہم کرنے کے لیے پرعزم ہیں۔ تمام ${ BRAND_NAME } for Business صارفین کے لیے دستخط شدہ BAA دستیاب ہیں۔"
@@ -26055,7 +26016,7 @@
         "سوئس رازداری کے قوانین سے محفوظ"
       ],
       "Self-custody — only you have access to your wallet keys": [
-        "سیلف کسٹڈی: اپنی والٹ کی چابیوں تک صرف آپ کی رسائی ہوتی ہے۔"
+        "خود-تحویلی: اپنے والیٹ کی چابیوں تک صرف آپ کو رسائی حاصل ہے۔"
       ],
       "The only business solution that is:": [
         "وہ واحد کاروباری حل جو:"
@@ -29714,9 +29675,6 @@
       "Pause list": [
         "وقفے کی فہرست"
       ],
-      "Pay as you go": [
-        "استعمال کے مطابق ادائیگی"
-      ],
       "Pay invoice": [
         "انوائس کی ادائیگی کریں"
       ],
@@ -31932,12 +31890,12 @@
         "${ n } ${ BRAND_NAME } ای میل پتے"
       ],
       "${ n } account per wallet": [
-        "فی والٹ ${ n } اکاؤنٹ",
-        "فی والٹ ${ n } اکاؤنٹس"
+        "فی والیٹ ${ n } اکاؤنٹ",
+        "فی والیٹ ${ n } اکاؤنٹس"
       ],
       "${ n } wallet": [
-        "${ n } والٹ",
-        "${ n } والٹس"
+        "${ n } والیٹ",
+        "${ n } والیٹس"
       ],
       "${ PROTON_SENTINEL_NAME } program": [
         "${ PROTON_SENTINEL_NAME } پروگرام"
@@ -31973,7 +31931,7 @@
         "Bitcoin کو محفوظ طریقے سے رکھیں اور مفت لین دین کریں۔"
       ],
       "Self-custodial wallet": [
-        "خود-تحویلی والٹ"
+        "خود-تحویلی والیٹ"
       ],
       "Take control of all your data with premium ${ BRAND_NAME } services.": [
         "${ BRAND_NAME } کی پریمیم سروسز کے ساتھ اپنے تمام ڈیٹا پر کنٹرول حاصل کریں۔"
@@ -31992,12 +31950,12 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "والٹ کا مسئلہ"
+        "والیٹ کا مسئلہ"
       ]
     },
     "wallet_signup_2024:Navigation": {
       "Back to wallet": [
-        "والٹ پر واپس جائیں"
+        "والیٹ پر واپس جائیں"
       ]
     },
     "wallet_signup_2024:Wallet Settings": {

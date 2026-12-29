@@ -137,7 +137,7 @@
         "प्लान रद्द करें"
       ],
       "Catch-all": [
-        "सब एक-साथ करें"
+        "कैच-ऑल"
       ],
       "Close account": [
         "खाता बंद करें"
@@ -2178,7 +2178,7 @@
         "डिफॉल्ट सेट करें"
       ],
       "Set catch-all": [
-        "सब एक-साथ सेट करें"
+        "कैच-ऑल सेट करें"
       ],
       "Set invoice email": [
         "इनवॉइस ईमेल सेट करें"
@@ -12116,12 +12116,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "इसे चालू करने पर साइन-इन केवल अपने यूज़रनेम, **${ username }**, या **${ firstEmail }** से किया जा सकेगा।"
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "${ LUMO_APP_NAME } API पर आपके संगठन के कॉल।"
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "${ TRANSLATE_APP_NAME } API पर आपके संगठन के कॉल। इनका भुगतान उन्हीं क्रेडिट से होता है जिनसे ${ LUMO_SHORT_APP_NAME } API का भुगतान होता है।"
-      ],
       "Can you access your active session?": [
         "क्या अपने सक्रिय सत्र तक एक्सेस संभव है?"
       ],
@@ -12154,12 +12148,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "आपकी डिफॉल्ट भाषा और समय में किए गए बदलाव वेब पे दिखते हैं। मोबाइल ऐप्स के लिए डिफॉल्ट बदलने के लिए अपने डिवाइस की सेटिंग में जाएं।"
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "अक्षरों का अनुमान बिल किए गए टोकन से लगाया जाता है, हर टोकन पर ${ ESTIMATED_CHARACTERS_PER_TOKEN } अक्षर। इस्तेमाल किए गए क्रेडिट सटीक हैं।"
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "पिछले 30 दिनों में हर सदस्य द्वारा ट्रांसलेट किए गए अक्षर और इस्तेमाल किए गए क्रेडिट, और किसे API इस्तेमाल करने की अनुमति है। बिल किए गए टोकन के आधार पर अक्षरों का अनुमान लगाया जाता है।"
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "चेक करें कि आपकी रिकवरी फ्रेज़ का इस्तेमाल आपके खाते को पूरी तरह रिकवर करने के लिए किया जा सकता है या नहीं।"
@@ -13092,7 +13080,7 @@
         "यदि आपके इनबॉक्स में ईमेल नहीं मिलता है, तो कृपया अपने स्पैम फोल्डर की जांच करें।"
       ],
       "If you have a custom domain with ${ MAIL_APP_NAME }, you can set a catch-all email address to receive messages sent to your domain but to an invalid email address (e.g., because of typos).": [
-        "अगर आपके पास ${ MAIL_APP_NAME } का कस्टम डोमेन है, तो सब एक-साथ करने वाला ईमेल पता सेट किया जा सकता है। इस पते पर आपके डोमेन पर भेजे गए वे संदेश मिलेंगे जिनका ईमेल पता गलत है, जैसे कि टाइपिंग की गलती से।"
+        "अगर आपके पास ${ MAIL_APP_NAME } का कस्टम डोमेन है, तो कैच-ऑल ईमेल पता सेट किया जा सकता है। इस पते पर आपके डोमेन पर भेजे गए वे संदेश मिलेंगे जिनका ईमेल पता गलत है, जैसे कि टाइपिंग की गलती से।"
       ],
       "If you have a gift code, enter it below to apply your discount.": [
         "यदि आपके पास कोई गिफ्ट कोड है, तो अपनी छूट लागू करने के लिए उसे नीचे दर्ज करें।"
@@ -13821,9 +13809,6 @@
       ],
       "Password verified": [
         "पासवर्ड सत्यापित किया गया"
-      ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "सिर्फ ट्रांसलेट करने के लिए भेजे गए अक्षरों का ही भुगतान करें। कीमतें हर 1 मिलियन अक्षर के लिए क्रेडिट में हैं।"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "भुगतान TLS एन्क्रिप्शन और स्विस प्राइवेसी कानूनों के साथ सुरक्षित हैं।"
@@ -14887,9 +14872,6 @@
       "Today": [
         "आज"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "पिछले 30 दिनों में हर सदस्य द्वारा इस्तेमाल किए गए टोकन और क्रेडिट, और यह कि API कौन इस्तेमाल कर सकता है।"
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "${ LUMO_SHORT_APP_NAME } API बैलेंस में फंड जोड़ें। API इस्तेमाल की रकम इसी बैलेंस से कटती है।"
       ],
@@ -15761,12 +15743,6 @@
       ],
       "Your browser blocked the new tab.": [
         "आपके ब्राउज़र ने नया टैब ब्लॉक किया।"
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "${ LUMO_APP_NAME } API पर आपकी कॉल।"
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "${ TRANSLATE_APP_NAME } API पर आपके कॉल। इनका भुगतान उन्हीं क्रेडिट से होता है जिनसे ${ LUMO_SHORT_APP_NAME } API का होता है।"
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "आपका डेटा ${ importedEmailAddressStrong } से आपके ${ BRAND_NAME } खाते पे आयात करने के लिए तैयार है।"
@@ -16974,22 +16950,13 @@
         "नकद"
       ],
       "Catch-all email address": [
-        "सब एक-साथ करने वाला ईमेल पता"
+        "कैच-ऑल ईमेल पता"
       ],
       "Categories": [
         "श्रेणियां"
       ],
       "Category": [
         "कैटेगरी"
-      ],
-      "Characters": [
-        "अक्षर"
-      ],
-      "Characters in": [
-        "इनपुट अक्षर"
-      ],
-      "Characters out": [
-        "आउटपुट अक्षर"
       ],
       "Choose a name for the generated certificate file": [
         "बनाई गई सर्टिफिकेट फाइल के लिए नाम चुनें"
@@ -17498,9 +17465,6 @@
       ],
       "Inherit color from parent folder": [
         "मुख्य फोल्डर से रंग इनहेरिट करें"
-      ],
-      "Input": [
-        "इनपुट"
       ],
       "Input tokens": [
         "इनपुट टोकन"
@@ -18288,9 +18252,6 @@
       ],
       "Token name": [
         "टोकन नाम"
-      ],
-      "Tokens": [
-        "टोकन"
       ],
       "Total": [
         "कुल"
@@ -20213,7 +20174,7 @@
         "कैलेंडर शेयर"
       ],
       "Catch-all": [
-        "सब एक-साथ करें"
+        "कैच-ऑल"
       ],
       "Centralized billing": [
         "केंद्रीकृत बिलिंग"
@@ -20950,7 +20911,7 @@
         "अपने खुद के कस्टम ईमेल डोमेन के पते इस्तेमाल करें, जैसे aap@aapkanaam.in"
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "आपकी ऑनलाइन गतिविधि के सत्र उपयोग का कोई लॉग हम नहीं रखते, और ऐसा मेटाडाटा भी लॉग नहीं करते जो आपकी प्राइवेसी से समझौता कर सकता है।"
+        "आपकी ऑनलाइन गतिविधि के सत्र उपयोग का कोई लॉग हम नहीं रखते, और ऐसा मेटाडाटा भी लॉग नहीं करते जो आपकी प्राइवेसी को खतरे में डाल सकता है।"
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "हम HIPAA/HITECH नियमों के अधीन ग्राहकों को सुरक्षित स्वास्थ्य जानकारी (PHI) की सुरक्षा में मदद करने के लिए प्रतिबद्ध हैं। सभी ${ BRAND_NAME } for Business ग्राहकों के लिए हस्ताक्षरित BAA उपलब्ध हैं।"
@@ -23126,7 +23087,7 @@
     },
     "Permission description": {
       "Add and verify domains, set a catch-all address": [
-        "डोमेन जोड़ें और सत्यापित करें, सब एक-साथ करने वाला पता सेट करें"
+        "डोमेन जोड़ें और सत्यापित करें, कैच-ऑल पता सेट करें"
       ],
       "Choose which apps and features can be used": [
         "चुनें कि किन ऐप और खासियतों का इस्तेमाल किया जा सकता है"
@@ -29678,9 +29639,6 @@
       "Pause list": [
         "पॉज़ सूची"
       ],
-      "Pay as you go": [
-        "जितना इस्तेमाल, उतना भुगतान"
-      ],
       "Pay invoice": [
         "इनवॉइस का भुगतान करें"
       ],
@@ -30569,7 +30527,7 @@
         "पता"
       ],
       "Catch-All": [
-        "सब एक-साथ करें"
+        "कैच-ऑल"
       ],
       "Status": [
         "स्थिति"

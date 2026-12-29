@@ -12141,12 +12141,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Kapag i-on mo ito, makakapag-sign in ka lang gamit ang username mo, **${ username }**, o gamit ang **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Mga call sa ${ LUMO_APP_NAME } API ng organisasyon mo."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Ginagawa ng organisasyon mo ang mga call sa ${ TRANSLATE_APP_NAME } API. Binabayaran ang mga ito mula sa parehong credit gaya ng ${ LUMO_SHORT_APP_NAME } API."
-      ],
       "Can you access your active session?": [
         "Maaari mo bang i-access ang iyong aktibong session?"
       ],
@@ -12179,12 +12173,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Makikita sa web ang mga pagbabago sa default na wika at oras mo. Para baguhin ang default para sa mga mobile app, pumunta sa mga setting sa device mo."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Tinatantya ang mga character mula sa mga token na sinisingil, sa ${ ESTIMATED_CHARACTERS_PER_TOKEN } character bawat token. Eksakto ang mga credit na ginamit."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Mga character na na-translate at mga credit na ginamit ng bawat miyembro sa nakaraang 30 araw, at kung sino ang makakagamit ng API. Tinatantya ang mga character mula sa mga token na sinisingil."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Tingnan kung magagamit ang iyong parirala ng pag-recover para ganap na ma-recover ang account mo."
@@ -13847,9 +13835,6 @@
       "Password verified": [
         "Na-verify ang password"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Magbayad lamang para sa mga character na ipinapadala mo para i-translate. Mga presyo sa credit kada 1M character."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Protektado ang mga pagbabayad gamit ang TLS encryption at mga batas sa privacy ng Swiss."
       ],
@@ -14912,9 +14897,6 @@
       "Today": [
         "Ngayon"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Mga token at credit na ginamit ng bawat miyembro sa huling 30 araw, at kung sino ang makakagamit ng API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Dagdagan ang ${ LUMO_SHORT_APP_NAME } API balance mo. Nababawas sa balance na ito ang paggamit ng API."
       ],
@@ -15790,12 +15772,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Hinarangan ng browser mo ang bagong tab."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Ang mga call mo sa ${ LUMO_APP_NAME } API."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Ang mga call mo sa ${ TRANSLATE_APP_NAME } API. Binabayaran ang mga ito mula sa parehong credit gaya ng ${ LUMO_SHORT_APP_NAME } API."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Handa nang i-import ang data mula sa ${ importedEmailAddressStrong } papunta sa ${ BRAND_NAME } account."
@@ -17015,15 +16991,6 @@
       "Category": [
         "Kategorya"
       ],
-      "Characters": [
-        "Mga character"
-      ],
-      "Characters in": [
-        "Mga character na input"
-      ],
-      "Characters out": [
-        "Mga character na output"
-      ],
       "Choose a name for the generated certificate file": [
         "Pumili ng pangalan para sa nabuong file ng sertipiko"
       ],
@@ -17531,9 +17498,6 @@
       ],
       "Inherit color from parent folder": [
         "Manahin ang kulay mula sa parent na folder"
-      ],
-      "Input": [
-        "Input"
       ],
       "Input tokens": [
         "Mga input token"
@@ -18321,9 +18285,6 @@
       ],
       "Token name": [
         "Pangalan ng token"
-      ],
-      "Tokens": [
-        "Mga token"
       ],
       "Total": [
         "Kabuuan"
@@ -29758,9 +29719,6 @@
       ],
       "Pause list": [
         "Listahan ng naka-pause"
-      ],
-      "Pay as you go": [
-        "Magbayad ayon sa gamit"
       ],
       "Pay invoice": [
         "Bayaran ang invoice"

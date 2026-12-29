@@ -2495,10 +2495,10 @@
     },
     "Browser support notice": {
       "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
-        "${ BRAND_NAME } için Ocak 2027'den itibaren iOS veya iPadOS ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Aygıtınızı güncelleyin veya başka bir aygıt kullanın. ${ learnMore }"
+        "${ BRAND_NAME } için Ocak 2027 tarihinden başlayarak iOS veya iPadOS ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Aygıtınızı güncelleyin veya başka bir aygıt kullanın. ${ learnMore }"
       ],
       "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
-        "${ BRAND_NAME } için Ocak 2027’den itibaren Safari ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Safari’yi güncelleyin veya desteklenen bir tarayıcıya geçin. ${ learnMore }"
+        "${ BRAND_NAME } için Ocak 2027 tarihinden başlayarak Safari ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Safari sürümünüzü güncelleyin veya desteklenen bir tarayıcıya geçin. ${ learnMore }"
       ]
     },
     "Bug category": {
@@ -2679,7 +2679,7 @@
         "${ upsellPlanName } tarifesini deneyin ve tüm ücretli e-posta ve takvim özelliklerine erişmeye devam edin."
       ],
       "Ultra fast and private VPN": [
-        "Çok hızlı ve güvenli VPN"
+        "Çok hızlı ve gizli VPN"
       ]
     },
     "Checkout row": {
@@ -2725,10 +2725,10 @@
         "${ boldClaimedEmail } adresi talep edildi ve artık bu hesap için kullanılamaz. Verileriniz güvende ve kimseyle paylaşılmadı. Verilerinizin yeni bir hesaba aktarılması için yeni bir ${ BRAND_NAME } e-posta adresi oluşturun."
       ],
       "The address ${ boldClaimedEmail } has been claimed and can no longer be used for this account. Your data was migrated to the address below and remains private.": [
-        "${ boldClaimedEmail } adresi talep edildi ve artık bu hesap için kullanılamaz. Verileriniz aşağıdaki adrese aktarıldı ve güvenli kalmaya devam ediyor."
+        "${ boldClaimedEmail } adresi talep edildi ve artık bu hesap için kullanılamaz. Verileriniz aşağıdaki adrese aktarıldı ve gizli kalmaya devam ediyor."
       ],
       "The address ${ boldClaimedEmail } has been claimed by another organization and can no longer be used for this account. Your data is safe and remains private.": [
-        "${ boldClaimedEmail } adresi başka bir kuruluş tarafından talep edildi ve artık bu hesap için kullanılamaz. Verileriniz güvende ve güvenli kalmaya devam ediyor."
+        "${ boldClaimedEmail } adresi başka bir kuruluş tarafından talep edildi ve artık bu hesap için kullanılamaz. Verileriniz güvende ve gizli kalmaya devam ediyor."
       ],
       "Verify it's you": [
         "Kimliğinizi doğrulayın"
@@ -2749,7 +2749,7 @@
         "Yöneticiniz size yeni bir adres verebilir."
       ],
       "Your data was migrated to the address below and remains private.": [
-        "Verileriniz aşağıdaki adrese aktarıldı ve güvenli kalmaya devam ediyor."
+        "Verileriniz aşağıdaki adrese aktarıldı ve gizli kalmaya devam ediyor."
       ],
       "Your new address": [
         "Yeni adresiniz"
@@ -2833,7 +2833,7 @@
         "Gizlilik odaklı yapay zeka yardımcısı"
       ],
       "Private video calls for the conversations that matter.": [
-        "Önemli görüşmeler için güvenli görüntülü çağrılar."
+        "Önemli görüşmeler için gizli görüntülü çağrılar."
       ]
     },
     "color": {
@@ -4019,7 +4019,7 @@
         "${ MAIL_APP_NAME } kurumsal verilerinizi güvende tutar ve herkese şifrelenmiş e-postalar göndermenizi sağlar."
       ],
       "Add extra addresses to your account or use Hide My Email aliases to keep your inbox private.": [
-        "Hesabınıza ek adresler ekleyin veya gelen kutunuzu güvenli tutmak için Hide My Email takma adlarını kullanın."
+        "Hesabınıza ek adresler ekleyin veya gelen kutunuzu gizli tutmak için Hide My Email takma adlarını kullanın."
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "${ DRIVE_APP_NAME } üzerine klasörler ve dosyalar ekleyerek bunları görüntülemeleri veya düzenlemeleri için ekip arkadaşlarınızı davet edin."
@@ -5766,7 +5766,7 @@
         "Beklenmeyen bir hata oluştu. Kişiler içe aktarılamadı"
       ],
       "Unexpected error, we can't import the files": [
-        "Beklenmeyen bir hata oluştu. Dosyalar içe aktarılamadı."
+        "Beklenmeyen bir sorun çıktı. Dosyalar içe aktarılamadı"
       ],
       "Unknown error": [
         "Bilinmeyen hata"
@@ -6731,10 +6731,10 @@
         "Kimlik temelli erişim denetimi uygulayın"
       ],
       "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
-        "Gerçek zamanlı bağlantı içgörüleri alın, şüpheli etkinlikleri izleyin ve güvenli ağ geçitleriniz için verileri SIEM araçlarına dışa aktarın."
+        "Gerçek zamanlı bağlantı içgörüleri alın, şüpheli etkinlikleri izleyin ve gizli ağ geçitleriniz için verileri SIEM araçlarına dışa aktarın."
       ],
       "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
-        "Bağlantı izlemeye ek olarak, tüm sabit IP adresli özel sunucularda çalışan güvenli ağ geçitleri, kullanıcıya veya gruba erişim izni vermenizi sağlar."
+        "Bağlantı izlemeye ek olarak, tüm sabit IP adresli özel sunucularda çalışan gizli ağ geçitleri, kullanıcıya veya gruba erişim izni vermenizi sağlar."
       ],
       "Monitor gateway connections with VPN Professional": [
         "VPN Professional ile ağ geçidi bağlantılarını izleyin"
@@ -8246,7 +8246,7 @@
         "Size ayrılmış sunucular"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control.": [
-        "Adanmış IP adreslerine sahip adanmış sunucular, ince ayarlı erişim denetimini açmak için güvenli ağ geçitlerine eklenebilir."
+        "Adanmış IP adreslerine sahip adanmış sunucular, ince ayarlı erişim denetimini açmak için gizli ağ geçitlerine eklenebilir."
       ],
       "Dedicated VPN servers": [
         "Size ayrılmış VPN sunucuları"
@@ -8476,7 +8476,7 @@
         "Ağ güvenliğinizi artırın"
       ],
       "Ensure fully private and encrypted communication. Claim your free ${ BRAND_NAME } email address now.": [
-        "Tümüyle güvenli ve şifrelenmiş iletişim sağlayın. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
+        "Tümüyle gizli ve şifrelenmiş iletişim sağlayın. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
       ],
       "Ensure your organization is always protected": [
         "Kuruluşunuzun her zaman güvende kalmasını sağlayın"
@@ -9307,7 +9307,7 @@
         "Ücrete, hesabınızda kayıtlı tüm geçerli dönemsel indirimler ve geçerlilik süresi dolmamış kuponlar katılmıştır."
       ],
       "Private AI assistant": [
-        "Güvenli yapay zeka yardımcısı"
+        "Gizli yapay zeka yardımcısı"
       ],
       "Product reviews, rankings, or guides": [
         "Ürün incelemeleri, değerlendirmeler veya rehberler"
@@ -10280,7 +10280,7 @@
         "Gruplar sayesinde belirli bir gruptaki tüm kişilere hızlıca ve kolayca e-posta gönderebilirsiniz."
       ],
       "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
-        "VPN Professional ile yöneticiler, güvenli ağ geçitleri, erişim ilkeleri ve izlemenin yanı sıra tüm kuruluş üyeleri için her zaman açık VPN'i zorunlu kılabilir."
+        "VPN Professional ile yöneticiler, gizli ağ geçitleri, erişim ilkeleri ve izlemenin yanı sıra tüm kuruluş üyeleri için her zaman açık VPN'i zorunlu kılabilir."
       ],
       "Without activation you will not be able to create new users, add addresses to existing users, or access non-private user accounts.": [
         "Etkinleştirme olmadan yeni kullanıcı oluşturamaz, var olan kullanıcılara adres ekleyemez veya güvenli olmayan kullanıcı hesaplarına erişemezsiniz."
@@ -12643,7 +12643,7 @@
         "Ekip kasaları ile parola yöneticisi"
       ],
       "Private AI Chat (${ LUMO_SHORT_APP_NAME })": [
-        "Güvenli yapay zeka sohbeti (${ LUMO_SHORT_APP_NAME })"
+        "Gizli yapay zeka sohbeti (${ LUMO_SHORT_APP_NAME })"
       ],
       "Screen-sharing": [
         "Ekran paylaşımı"
@@ -13372,10 +13372,10 @@
         "Öncelikli destek ve canlı sohbet"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
-        "Güvenli yapay zeka sohbeti (${ LUMO_APP_NAME })"
+        "Gizli yapay zeka sohbeti (${ LUMO_APP_NAME })"
       ],
       "Private photo backup": [
-        "Güvenli fotoğraf yedekleme"
+        "Gizli fotoğraf yedekleme"
       ],
       "Proofread and refine your emails": [
         "E-postalarınızı düzeltin ve düzenleyin"
@@ -13837,7 +13837,7 @@
         "Bir klasör gibi kasalar da ögelerinizi düzenlemeye yardımcı olur"
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Kuruluş kaynaklarınızın herkese açık internet üzerinde olmasını engelleyin ve yalnızca güvenli ağ geçitleriniz üzerinden erişime açın"
+        "Kuruluş kaynaklarınızın herkese açık internet üzerinde olmasını engelleyin ve yalnızca gizli ağ geçitleriniz üzerinden erişime açın"
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
         "Tarifenizin özelleştirilmesi ile birlikte aboneliğinizi yönetin. Kredi kartı, PayPal, kripto para ve banka havalesi ile ödeme yapabilirsiniz."
@@ -13995,7 +13995,7 @@
         "Çoklu platform desteği"
       ],
       "Private gateways": [
-        "Güvenli ağ geçitleri"
+        "Gizli ağ geçitleri"
       ],
       "Support for ${ n } custom email domain": [
         "${ n } özel e-posta etki alanı desteği",
@@ -14394,7 +14394,7 @@
         "Deneme süresinin sonuna kadar ${ planTitle } tarifesini ücret ödemeden kullanabilirsiniz."
       ],
       "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
-        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sona eriyor."
+        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sonra erecek."
       ],
       "Your free trial has started": [
         "Ücretsiz deneme süreniz başladı"
@@ -14574,7 +14574,7 @@
         "Diğer yöneticilere ulaşabilir misiniz?"
       ],
       "Converting users to private": [
-        "Kullanıcılar güvenli kullanıcılara dönüştürülüyor"
+        "Kullanıcılar gizli kullanıcılara dönüştürülüyor"
       ],
       "Copy email list": [
         "E-posta listesini kopyala"
@@ -14624,7 +14624,7 @@
         "Güvenli olmayan kullanıcı olma istekleri gönder"
       ],
       "The non-private users are converted to private": [
-        "Güvenli olmayan kullanıcılar güvenli kullanıcılara dönüştürülür"
+        "Gizli olmayan kullanıcılar gizli kullanıcılara dönüştürülür"
       ],
       "The organization key is reset": [
         "Kuruluş anahtarı sıfırlanır"
@@ -14644,11 +14644,11 @@
         "Yeniden güvenli olmayan bir kullanıcı olmaları için hesap ayarlarından yönetici erişimini açma isteğini kabul etmeleri gerekir. Bu adımı beklemenize gerek yok."
       ],
       "To reset the organization key and restore your administrator privileges, **${ n } non-private user must be temporarily converted to private.**": [
-        "Kuruluş anahtarını sıfırlamak ve yönetici yetkilerinizi geri yüklemek için **${ n } güvenli olmayan kullanıcının geçici olarak güvenli hale getirilmesi gerekir.**",
-        "Kuruluş anahtarını sıfırlamak ve yönetici yetkilerinizi geri yüklemek için **${ n } güvenli olmayan kullanıcının geçici olarak güvenli hale getirilmesi gerekir.**"
+        "Kuruluş anahtarını sıfırlamak ve yönetici yetkilerinizi geri yüklemek için **${ n } gizli olmayan kullanıcının geçici olarak gizli hale getirilmesi gerekir.**",
+        "Kuruluş anahtarını sıfırlamak ve yönetici yetkilerinizi geri yüklemek için **${ n } gizli olmayan kullanıcının geçici olarak gizli hale getirilmesi gerekir.**"
       ],
       "To reset the organization key, the users will be converted to private, and will receive an email invitation to become non-private again.": [
-        "Kuruluş anahtarını sıfırlamak için kullanıcılar güvenli kullanıcıya dönüştürülür ve yeniden güvenli olmayan kullanıcı olmaları için bir e-posta daveti alırlar."
+        "Kuruluş anahtarını sıfırlamak için kullanıcılar gizli kullanıcıya dönüştürülür ve yeniden gizli olmayan kullanıcı olmaları için bir e-posta daveti alırlar."
       ],
       "To restore your privileges, use a data recovery method.": [
         "Yetkilerinizi geri yüklemek için bir veri kurtarma yöntemi kullanın."
@@ -14947,7 +14947,7 @@
         "Lütfen etkin bir adresleri olduğundan emin olun ve onları daha sonra ayrı ayrı davet edin."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Güvenli kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir."
+        "Gizli kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir."
       ],
       "Reset organization key": [
         "Kuruluş anahtarını sıfırla"
@@ -16827,7 +16827,7 @@
         "Onaylandıktan sonra tüm ${ BRAND_NAME } hizmetlerine erişebilir ve güvenli paylaşım yapabilirler."
       ],
       "Private user": [
-        "Güvenli kullanıcı"
+        "Gizli kullanıcı"
       ],
       "Review users and groups before finishing setup": [
         "Kurulumu tamamlamadan önce kullanıcıları ve grupları inceleyin"
@@ -16836,7 +16836,7 @@
         "Güncellenmiş"
       ],
       "Users set to private need to accept the invite to finish setup. We'll send them an invite once you approve.": [
-        "Güvenli olarak ayarlanan kullanıcıların kurulumlarını tamamlamaları için daveti kabul etmeleri gerekir. Onayladığınızda onlara davet gönderilecek."
+        "Gizli olarak ayarlanan kullanıcıların kurulumlarını tamamlamaları için daveti kabul etmeleri gerekir. Onayladığınızda onlara davet gönderilecek."
       ]
     },
     "scim: Action": {
@@ -20044,7 +20044,7 @@
         "Çok kullanıcı desteği"
       ],
       "Multiple accounts, 1 private inbox": [
-        "Birden çok hesap, 1 güvenli gelen kutusu"
+        "Birden çok hesap, 1 gizli gelen kutusu"
       ],
       "My account": [
         "Hesabım"
@@ -21238,7 +21238,7 @@
         "Verilere erişme isteğinde bulunmak için kuruluş anahtarı kullanıma alınmalıdır"
       ],
       "Private user": [
-        "Güvenli kullanıcı"
+        "Gizli kullanıcı"
       ],
       "Request to manage account sent, awaiting user approval": [
         "Hesap yönetme isteği gönderildi, kullanıcı onayı bekleniyor"
@@ -21460,7 +21460,7 @@
     },
     "Users table: badge": {
       "Administrators can't access the data of private users": [
-        "Yöneticiler güvenli kullanıcıların verilerine erişemez"
+        "Yöneticiler gizli kullanıcıların verilerine erişemez"
       ],
       "Inactive": [
         "Etkin değil"

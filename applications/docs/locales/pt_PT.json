@@ -195,7 +195,7 @@
         "Dispensar notificação"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "regredir para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "mudar para o plano inferior ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Transferir"
@@ -1060,7 +1060,7 @@
         "Todas as funcionalidades premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar e regredir"
+        "Cancelar e mudar para um plano inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Armazenamento na nuvem e partilha de ficheiros grandes"
@@ -2544,7 +2544,7 @@
         "Não foi encontrada a pré-visualização da imagem"
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
         "A palavra-passe está incorreta. Tente novamente."
@@ -3423,7 +3423,7 @@
         "Documentos"
       ],
       "Downgrade": [
-        "Regredir"
+        "Mudar para um plano inferior"
       ],
       "Download current logs": [
         "Transferir os registos atuais"
@@ -4147,7 +4147,7 @@
         "Atualmente, vê este documento apenas em modo de leitura. Peça ao proprietário para lhe conceder acesso para editar e comentar."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para regredir."
+        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para mudar para um plano inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas Definições."
@@ -6141,7 +6141,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar regressão"
+        "Confirmar a mudança para um plano inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Manter ${ passBusinessPlanTitle }"
@@ -6206,7 +6206,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Regredir para o ${ passBasicPlanTitle }"
+        "Mudar para o plano inferior ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7077,7 +7077,7 @@
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao regredir, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
+        "Ao mudar para um plano inferior, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
       ],
       "contact your administrator": [
         "contacte o seu administrador"

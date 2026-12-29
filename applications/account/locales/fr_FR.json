@@ -5803,7 +5803,7 @@
     },
     "Coupon": {
       "Coupon applied": [
-        "Code cadeau appliqué"
+        "Code promo appliqué"
       ]
     },
     "Create user accounts empty state": {
@@ -8361,7 +8361,7 @@
         "Le code n'est pas valide."
       ],
       "Invalid coupon": [
-        "Le code cadeau n'est pas valide."
+        "Le code promo n'est pas valide."
       ],
       "Invalid domain": [
         "Le domaine n'est pas valide."
@@ -12152,12 +12152,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "En activant cette fonctionnalité, vous pourrez uniquement vous connecter grâce à votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Appels à l'API ${ LUMO_APP_NAME } effectués par votre organisation."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Appels à l'API ${ TRANSLATE_APP_NAME } effectués par votre organisation. Ils sont payés avec les mêmes crédits que ceux de l'API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Pouvez-vous accéder à votre session active ?"
       ],
@@ -12190,12 +12184,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Les modifications apportées à la langue et au format d'heure par défaut sont prises en compte sur le site web. Pour modifier les paramètres par défaut des applications mobiles, accédez aux paramètres de votre appareil."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Le nombre de caractères est estimé à partir des jetons facturés, à raison de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caractères par jeton. Les crédits utilisés sont exacts."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Caractères traduits et crédits utilisés par chaque membre au cours des 30 derniers jours, et personnes autorisées à utiliser l'API. Les caractères sont estimés à partir des jetons facturés."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Vérifiez si votre phrase de récupération permet de récupérer entièrement votre compte."
@@ -13858,9 +13846,6 @@
       "Password verified": [
         "Mot de passe vérifié"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Payez uniquement les caractères que vous envoyez à traduire. Prix en crédits par million de caractères."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Les paiements sont protégés par le chiffrement TLS et par les lois suisses relatives au respect de la vie privée."
       ],
@@ -13990,7 +13975,7 @@
         "L'aperçu des documents n'est pas encore pris en charge."
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes cadeau non expirés enregistrés sur votre compte."
+        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes promo non expirés enregistrés sur votre compte."
       ],
       "Privacy and security starts here": [
         "Le respect de la vie privée et la sécurité commencent ici"
@@ -14923,9 +14908,6 @@
       "Today": [
         "Aujourd'hui"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Jetons et crédits utilisés par chaque membre au cours des 30 derniers jours, et personnes autorisées à utiliser l'API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Rechargez votre solde d'API ${ LUMO_SHORT_APP_NAME }. L'utilisation de l'API est déduite de ce solde."
       ],
@@ -15801,12 +15783,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Votre navigateur a bloqué l'ouverture du nouvel onglet."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Vos appels à l'API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Vos appels à l'API ${ TRANSLATE_APP_NAME }. Ils sont payés avec les mêmes crédits que l'API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vos données sont prêtes à être importées depuis ${ importedEmailAddressStrong } vers votre compte ${ BRAND_NAME }."
@@ -17026,15 +17002,6 @@
       "Category": [
         "Catégorie"
       ],
-      "Characters": [
-        "Caractères"
-      ],
-      "Characters in": [
-        "Caractères en entrée"
-      ],
-      "Characters out": [
-        "Caractères en sortie"
-      ],
       "Choose a name for the generated certificate file": [
         "Choisissez un nom pour le fichier de certificat à générer."
       ],
@@ -17542,9 +17509,6 @@
       ],
       "Inherit color from parent folder": [
         "Hériter de la couleur du dossier parent"
-      ],
-      "Input": [
-        "Entrée"
       ],
       "Input tokens": [
         "Jetons d'entrée"
@@ -18332,9 +18296,6 @@
       ],
       "Token name": [
         "Nom du jeton"
-      ],
-      "Tokens": [
-        "Jetons"
       ],
       "Total": [
         "Total"
@@ -25706,7 +25667,7 @@
         "Continuer avec ${ planName }"
       ],
       "Coupon": [
-        "Code cadeau"
+        "Code promo"
       ],
       "Create a ${ BRAND_NAME } Account": [
         "Créer un compte ${ BRAND_NAME }"
@@ -28786,7 +28747,7 @@
         "Impossible de récupérer votre compte"
       ],
       "Coupon": [
-        "Code cadeau"
+        "Code promo"
       ],
       "Create ${ selectedUserIds.length } user": [
         "Créer ${ selectedUserIds.length } utilisateur",
@@ -29775,9 +29736,6 @@
       ],
       "Pause list": [
         "Liste de suspension"
-      ],
-      "Pay as you go": [
-        "Payez à la consommation"
       ],
       "Pay invoice": [
         "Payer la facture"

@@ -7016,10 +7016,10 @@
         "注意："
       ],
       "This event occurrence was canceled.": [
-        "この予定の繰り返し1回分がキャンセルされました。"
+        "この個別の予定がキャンセルされました。"
       ],
       "This event occurrence was updated.": [
-        "この予定の繰り返しは更新されました。"
+        "この個別の予定は更新されました。"
       ],
       "This event was updated.": [
         "この予定は更新されました。"
@@ -11999,12 +11999,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "これをオンにすると、ユーザー名 **${ username }**、または **${ firstEmail }** でのみサインインできるようになります。"
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "組織による${ LUMO_APP_NAME } APIへの呼び出しです。"
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "組織による${ TRANSLATE_APP_NAME } APIへの呼び出しです。${ LUMO_SHORT_APP_NAME } APIと同じクレジットから支払われます。"
-      ],
       "Can you access your active session?": [
         "アクティブなセッションにアクセスすることは可能ですか？"
       ],
@@ -12037,12 +12031,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "デフォルトの言語と時刻の変更はウェブに反映されます。モバイルアプリのデフォルトを変更するには、デバイスの設定に移動してください。"
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "文字数は課金されたトークン数から、1トークンあたり${ ESTIMATED_CHARACTERS_PER_TOKEN }文字として推定しています。使用したクレジットは正確な値です。"
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "過去30日間に各メンバーが翻訳した文字数と使用したクレジット、およびAPIを使用できるメンバーを表示します。文字数は課金されたトークン数から推定されます。"
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "回復フレーズでアカウントを完全に回復できるか確認します。"
@@ -13694,9 +13682,6 @@
       "Password verified": [
         "パスワードを確認しました"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "翻訳のために送信した文字数のみお支払いいただけます。料金は100万文字あたりのクレジットです。"
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "支払いは TLS 暗号化とスイスのプライバシー法によって保護されています。"
       ],
@@ -14750,9 +14735,6 @@
       "Today": [
         "今日"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "過去30日間に各メンバーが使用したトークンとクレジット、およびAPIを使用できるメンバー。"
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "${ LUMO_SHORT_APP_NAME }のAPI残高をチャージします。APIの使用量はこの残高から差し引かれます。"
       ],
@@ -15617,12 +15599,6 @@
       "Your browser blocked the new tab.": [
         "ブラウザが新しいタブをブロックしました。"
       ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "${ LUMO_APP_NAME } APIへの呼び出しです。"
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "${ TRANSLATE_APP_NAME } APIへの呼び出しです。${ LUMO_SHORT_APP_NAME } APIと同じクレジットから支払われます。"
-      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "データは ${ importedEmailAddressStrong } から ${ BRAND_NAME } アカウントにインポートできる状態です。"
       ],
@@ -15955,7 +15931,7 @@
         "キャンセル"
       ],
       "Chargeback": [
-        "返金"
+        "チャージバック"
       ],
       "Credit": [
         "クレジット"
@@ -16110,7 +16086,7 @@
         "下書きを破棄"
       ],
       "Expand / contract composer": [
-        "作成者を拡大 / 縮小"
+        "メール作成画面を拡大 / 縮小"
       ],
       "Filter": [
         "フィルター"
@@ -16167,7 +16143,7 @@
         "未読にする"
       ],
       "Minimize / maximize composer": [
-        "作成者を最小化 / 最大化"
+        "メール作成画面を最小化 / 最大化"
       ],
       "Month view": [
         "月表示"
@@ -16293,7 +16269,7 @@
         "基本ナビゲーション"
       ],
       "Composer shortcuts": [
-        "作成者のショートカット"
+        "メール作成画面のショートカット"
       ],
       "Desktop app navigation": [
         "デスクトップアプリナビゲーション"
@@ -16832,15 +16808,6 @@
       "Category": [
         "カテゴリー"
       ],
-      "Characters": [
-        "文字数"
-      ],
-      "Characters in": [
-        "入力文字数"
-      ],
-      "Characters out": [
-        "出力文字数"
-      ],
       "Choose a name for the generated certificate file": [
         "生成する証明書ファイルの名前を選択"
       ],
@@ -16887,10 +16854,10 @@
         "メール作成"
       ],
       "Composer default font/size": [
-        "作成者のデフォルトフォント/サイズ"
+        "メール作成画面のデフォルトフォント/サイズ"
       ],
       "Composer mode": [
-        "作成者モード"
+        "メール作成画面モード"
       ],
       "Composer text direction": [
         "新規作成時のテキスト方向"
@@ -17347,9 +17314,6 @@
       ],
       "Inherit color from parent folder": [
         "親フォルダーの色を継承"
-      ],
-      "Input": [
-        "入力"
       ],
       "Input tokens": [
         "入力トークン"
@@ -18136,9 +18100,6 @@
       ],
       "Token name": [
         "トークン名"
-      ],
-      "Tokens": [
-        "トークン"
       ],
       "Total": [
         "合計"
@@ -29387,9 +29348,6 @@
       "Pause list": [
         "一時停止リスト"
       ],
-      "Pay as you go": [
-        "従量課金"
-      ],
       "Pay invoice": [
         "請求の支払い"
       ],
@@ -30836,7 +30794,7 @@
     },
     "Transaction state display as badge": {
       "Chargeback": [
-        "返金"
+        "チャージバック"
       ],
       "Failed": [
         "失敗"
@@ -30874,7 +30832,7 @@
         "現金"
       ],
       "Chargeback": [
-        "返金"
+        "チャージバック"
       ],
       "Credit": [
         "クレジット"

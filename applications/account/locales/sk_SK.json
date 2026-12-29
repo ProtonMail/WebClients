@@ -12425,12 +12425,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ak túto funkciu zapnete, budete sa môcť prihlásiť iba pomocou svojho používateľského mena, **${ username }**, alebo pomocou **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Volania API ${ LUMO_APP_NAME } z vašej organizácie."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Volania API ${ TRANSLATE_APP_NAME } z vašej organizácie. Platia sa z rovnakých kreditov ako API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Môžete pristupovať k svojej aktívnej relácii?"
       ],
@@ -12463,12 +12457,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Zmeny predvoleného jazyka a času sa prejavia na webe. Ak chcete zmeniť predvolené nastavenia v mobilných aplikáciách, prejdite do nastavení svojho zariadenia."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Počet znakov je odhadnutý z účtovaných tokenov (počet znakov na token: ${ ESTIMATED_CHARACTERS_PER_TOKEN }). Počet použitých kreditov je presný."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Preložené znaky a kredity, ktoré jednotliví členovia použili za posledných 30 dní, a prehľad toho, kto môže používať API. Počet znakov je odhadnutý z účtovaných tokenov."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Skontrolujte, či je možné pomocou vašej obnovovacej frázy úplne obnoviť váš účet."
@@ -14153,9 +14141,6 @@
       "Password verified": [
         "Heslo overené"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Plaťte iba za znaky, ktoré odošlete na preklad. Ceny sú v kreditoch za 1 milión znakov."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Platby sú chránené šifrovaním TLS a švajčiarskymi zákonmi o ochrane súkromia."
       ],
@@ -15236,9 +15221,6 @@
       "Today": [
         "Dnes"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokeny a kredity, ktoré jednotliví členovia použili za posledných 30 dní, a prehľad toho, kto môže používať API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Navýšte si zostatok API ${ LUMO_SHORT_APP_NAME }. Využitie API sa odpočítava z tohto zostatku."
       ],
@@ -16138,12 +16120,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Váš prehliadač zablokoval otvorenie novej karty."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Vaše volania API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Vaše volania API ${ TRANSLATE_APP_NAME }. Platia sa z rovnakých kreditov ako API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaše údaje sú pripravené na import z ${ importedEmailAddressStrong } do vášho účtu ${ BRAND_NAME }."
@@ -17381,15 +17357,6 @@
       "Category": [
         "Kategória"
       ],
-      "Characters": [
-        "Znaky"
-      ],
-      "Characters in": [
-        "Vstupné znaky"
-      ],
-      "Characters out": [
-        "Výstupné znaky"
-      ],
       "Choose a name for the generated certificate file": [
         "Vyberte názov vygenerovaného súboru certifikátu"
       ],
@@ -17899,9 +17866,6 @@
       ],
       "Inherit color from parent folder": [
         "Zdediť farbu nadradeného priečinka"
-      ],
-      "Input": [
-        "Vstup"
       ],
       "Input tokens": [
         "Vstupné tokeny"
@@ -18691,9 +18655,6 @@
       ],
       "Token name": [
         "Názov tokenu"
-      ],
-      "Tokens": [
-        "Tokeny"
       ],
       "Total": [
         "Celkom"
@@ -19850,7 +19811,7 @@
         "Asistent písania emailov"
       ],
       "End-to-end encrypted video calls": [
-        "End-to-end šifrovnané videohovory"
+        "End-to-end šifrované videohovory"
       ],
       "Includes these features:": [
         "Zahŕňa nasledujúce funkcie:"
@@ -21265,7 +21226,7 @@
         "${ CALENDAR_APP_NAME }: Zabezpečte svoj kalendár pomocou end-to-end šifrovania. Súčasťou je podpora vlastných kalendárov, zdieľanie kalendára a ďalšie funkcie."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané dokumenty a spolupracujte na nich."
+        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované dokumenty a spolupracujte na nich."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Obsahuje automatickú synchronizáciu, šifrované zdieľanie súborov a ďalšie funkcie."
@@ -21274,7 +21235,7 @@
         "${ MAIL_APP_NAME }: Zabezpečte svoje emaily pomocou end-to-end šifrovania. Zahŕňa podporu vlastných emailových domén, 15 emailových adries, neobmedzený počet hide-my-email aliasov a ďalšie."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané hárky a spolupracujte na nich."
+        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované hárky a spolupracujte na nich."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Získajte prístup k blokovanému obsahu a surfujte v súkromí. Obsahuje ${ serversAndCountries }, najvyššie rýchlosti VPN, prístup k celosvetovým streamovacím službám, ochranu pred malvérom a blokovač reklám, rýchle sťahovanie cez BitTorrent a ďalšie."
@@ -22700,7 +22661,7 @@
     },
     "pass_signup_2023: Feature": {
       "End-to-end encrypted": [
-        "end-to-end šifrovnané"
+        "end-to-end šifrované"
       ],
       "Open source": [
         "Otvorený zdrojový kód"
@@ -30502,9 +30463,6 @@
       ],
       "Pause list": [
         "Zoznam pozastavených"
-      ],
-      "Pay as you go": [
-        "Platba podľa používania"
       ],
       "Pay invoice": [
         "Zaplatiť faktúru"

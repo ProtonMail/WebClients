@@ -12002,12 +12002,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Tí ẹ bá tàn èyí, ẹ kò ní lè wọlé àyàfi pẹ̀lú orúkọ olùmúlò yín, **${ username }**, tàbí pẹ̀lú **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Àwọn ìpè sí API ${ LUMO_APP_NAME } láti ọ̀dọ̀ àjọ yín."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Àjọ yín ń pe API ${ TRANSLATE_APP_NAME }. A ń san àwọn ìpè náà láti inú àwọn krẹ́díìtì kan náà bí ti API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Ṣé ẹ lè ní ìráàyèsí sí sáà yín tí ó ń ṣiṣẹ́?"
       ],
@@ -12040,12 +12034,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Àyípadà tí ẹ bá ṣe sí èdè àti àkókò yín bí ó ti wà yóò hàn lórí wẹ́ẹ̀bù. Láti yí ètò bí ó ti wà fún àwọn áàpù alágbèéká padà, ẹ wọ àwọn ààtò irin iṣẹ́ yín."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "A ń ṣe ìṣirò àwọn àmì ọ̀rọ̀ láti inú àwọn àmì ìwọlé tí a gbà, ní àmì ọ̀rọ̀ ${ ESTIMATED_CHARACTERS_PER_TOKEN } fún àmì ìwọlé kọ̀ọ̀kan. Àwọn krẹ́díìtì tí a lò jẹ́ déédé."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Àwọn àmì tí a túmọ̀ àti àwọn krẹ́díìtì tí ọmọ ẹgbẹ́ kọ̀ọ̀kan lò ní àwọn ọjọ́ 30 tí ó kọjá, àti ẹni tí ó lè lo API. A fi àwọn tóòkùn tí a gbà owó fún ṣe ìdíye àwọn àmì."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Ṣàyẹ̀wò bóyá ègé ọ̀rọ̀ ìmúbọ̀sípò yín lè jẹ́ kí a gba àkántì yín padà pátápátá."
@@ -13697,9 +13685,6 @@
       "Password verified": [
         "A ti jẹ́rìí ọ̀rọ̀ ìgbaniwọlé náà."
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Ẹ sanwó fún àwọn àmì tí ẹ fi ránṣẹ́ láti túmọ̀ nìkan. Àwọn owó wà ní krẹ́díìtì fún 1M àmì."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Àwọn ìsanwó wà ní ààbò pẹ̀lú sísọ di àṣírí TLS àti àwọn òfin àṣírí tí orílẹ̀-èdè Súìṣì kọ́."
       ],
@@ -14753,9 +14738,6 @@
       "Today": [
         "Òní"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Àwọn àmì ìwọlé àti àwọn krẹ́díìtì tí ọmọ ẹgbẹ́ kọ̀ọ̀kan lò ní àwọn ọjọ́ 30 tí ó kọjá, àti ẹni tí ó lè lo API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Ẹ fi owó kún iye owó API ${ LUMO_SHORT_APP_NAME } yín. A ń yọ owó lílò API láti inú iye owó yìí."
       ],
@@ -15619,12 +15601,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Bráósà yín ti dẹ̀nà táàbù tuntun náà."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Àwọn ìpè yín sí API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Àwọn ìpè yín sí API ${ TRANSLATE_APP_NAME }. A ń san wọ́n láti inú àwọn krẹ́díìtì kan náà tí API ${ LUMO_SHORT_APP_NAME } ń lò."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dátà yín ti ṣetán kí a gbé e wọlé láti ${ importedEmailAddressStrong } sí àkántì ${ BRAND_NAME } yín."
@@ -16835,15 +16811,6 @@
       "Category": [
         "Ẹ̀ka"
       ],
-      "Characters": [
-        "Àmì"
-      ],
-      "Characters in": [
-        "Àwọn àmì ọ̀rọ̀ tí ó wọlé"
-      ],
-      "Characters out": [
-        "Àwọn àmì ọ̀rọ̀ tí ó jáde"
-      ],
       "Choose a name for the generated certificate file": [
         "Yàn orúkọ kan fún fáìlì ìjẹ́rìísí tí a ti ṣẹ̀dá"
       ],
@@ -17350,9 +17317,6 @@
       ],
       "Inherit color from parent folder": [
         "Gba àwọ̀ láti ọ̀dọ̀ olórí àwọn fóldà"
-      ],
-      "Input": [
-        "Tẹ dátà wọlé"
       ],
       "Input tokens": [
         "Àwọn àmì ìtẹ̀wọlé"
@@ -18139,9 +18103,6 @@
       ],
       "Token name": [
         "Orúkọ àmì ìwọlé"
-      ],
-      "Tokens": [
-        "Tóòkùn"
       ],
       "Total": [
         "Àpapọ̀"
@@ -29389,9 +29350,6 @@
       ],
       "Pause list": [
         "Dá àkójọ dúró"
-      ],
-      "Pay as you go": [
-        "Sanwó bí ẹ ṣe ń lò ó"
       ],
       "Pay invoice": [
         "San ìwé owó"

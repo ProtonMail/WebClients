@@ -12141,12 +12141,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ma tremdeḍ aya, ad tzemreḍ kan ad tkecmeḍ s yisem-ik·im n useqdac, **${ username }**, neɣ s **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Tiɣriwin n tuddsa-ik·im ɣer API n ${ LUMO_APP_NAME }."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Tiɣriwin n tuddsa-ik·im ɣer API n ${ TRANSLATE_APP_NAME }. Ttxellṣen seg yismaden nni n API n ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Tzemreḍ ad tkecmeḍ ɣer tiɣimit-ik·im tura?"
       ],
@@ -12179,12 +12173,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Ibeddilen deg tutlayt-ik·im tamezwart d wakud-ik·im amezwer ttbanen deg web. Akken ad tesbeddeḍ amezwer n yisnasen n uziraz, ddu ɣer yiɣewwaren deg yibenk-ik·im."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Isekkilen ttwaḥesben seg yijiṭunen i yettwaxelṣen s ${ ESTIMATED_CHARACTERS_PER_TOKEN } n yisekkilen i yal ajiṭun. Ismaden i yettwasqedcen d isriden."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Isekkilen yettwusuqelen d yismad yettwaseqdacen sɣur yal aɛeggal deg 30 n wussan ineggura, d wid zemren ad sqedcen API. Isekkilen ttwaqedren seg yijiṭunen yettwaxellṣen."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Senqed ma tezmer tanfalit-ik·im n terrir ad tettwaseqdec akken ad tessuɣel amiḍan-ik·im s ummid."
@@ -13847,9 +13835,6 @@
       "Password verified": [
         "Awal uffir yettwasenqed"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Xelleṣ kan i yisekkilen i tazeneḍ i usuqel. Isensen s yismad i yal 1M n yisekkilen"
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Lexlaṣ yemmesten s uwgelhen n TLS akked leqwanen n tbaḍnit n Swis."
       ],
@@ -14912,9 +14897,6 @@
       "Today": [
         "Ass-a"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Ijiṭunen d yismaden i yettwasqedcen s yal amedraw deg 30 n yessan ineggura, d wid izemren ad seqdcen API"
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Ččar aɣrud-ik·im n API (Tameẓla n usihel n usnas) n ${ LUMO_SHORT_APP_NAME }. Aseqdec n API yettwakkes seg uɣrud-a."
       ],
@@ -15790,12 +15772,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Iminig-ik·im yeḥbes accaren amaynu."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Iɣeḍmen-ik·im ɣer API n ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Tiɣriwin-ik·im ɣer API n ${ TRANSLATE_APP_NAME }. Ttxellṣen seg yismaden nni n API n ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Isefka-k·m wejden i usseṛeḥ seg ${ importedEmailAddressStrong } ɣer umiḍan-ik·im ${ BRAND_NAME }."
@@ -17015,15 +16991,6 @@
       "Category": [
         "Taggayt"
       ],
-      "Characters": [
-        "Isekkilen"
-      ],
-      "Characters in": [
-        "Isekkilen n usekcam"
-      ],
-      "Characters out": [
-        "Isekkilen n tuffɣa"
-      ],
       "Choose a name for the generated certificate file": [
         "Fren isem i ufaylu n uselkin yettusirwen"
       ],
@@ -17531,9 +17498,6 @@
       ],
       "Inherit color from parent folder": [
         "Ini yettwawer seg ukaram umaraw"
-      ],
-      "Input": [
-        "Asekcem"
       ],
       "Input tokens": [
         "Ijiṭunen n usekcam"
@@ -18321,9 +18285,6 @@
       ],
       "Token name": [
         "Isem n ujiṭun"
-      ],
-      "Tokens": [
-        "Ijiṭunen"
       ],
       "Total": [
         "Amgaru"
@@ -29758,9 +29719,6 @@
       ],
       "Pause list": [
         "Tabdart n terist"
-      ],
-      "Pay as you go": [
-        "Xelleṣ akken tesqedceḍ"
       ],
       "Pay invoice": [
         "Xelleṣ tafaturt"

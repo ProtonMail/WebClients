@@ -12141,12 +12141,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ha ezt bekapcsolja, csak a felhasználónevével, **${ username }**, vagy a **${ firstEmail }** címmel tud bejelentkezni."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "A szervezete hívásai a(z) ${ LUMO_APP_NAME } API-hoz."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "A szervezete által a(z) ${ TRANSLATE_APP_NAME } API-hoz intézett hívások. Ezeket ugyanazokból a kreditekből fizetik, mint a(z) ${ LUMO_SHORT_APP_NAME } API-t."
-      ],
       "Can you access your active session?": [
         "Hozzá tud férni az aktív munkamenetéhez?"
       ],
@@ -12179,12 +12173,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Az alapértelmezett nyelv és idő módosításai a weben jelennek meg. A mobilalkalmazások alapértelmezett beállításának módosításához nyissa meg az eszköz beállításait."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "A karakterszám a számlázott tokenek alapján becsült érték, tokenenként ${ ESTIMATED_CHARACTERS_PER_TOKEN } karakter. A felhasznált kreditek pontosak."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Az elmúlt 30 napban az egyes tagok által lefordított karakterek és felhasznált kreditek, valamint hogy ki használhatja az API-t. A karaktereket a kiszámlázott tokenekből becsülik."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Ellenőrizze, hogy a helyreállítási kifejezése használható-e a fiókja teljes helyreállítására."
@@ -13847,9 +13835,6 @@
       "Password verified": [
         "Jelszó ellenőrizve"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Csak a fordításra elküldött karakterekért fizet. Az árak kreditekben, 1 millió karakterenként."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "A fizetéseket TLS-titkosítás és svájci adatvédelmi törvények védik."
       ],
@@ -14912,9 +14897,6 @@
       "Today": [
         "Ma"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Az egyes tagok által az elmúlt 30 napban felhasznált tokenek és kreditek, valamint hogy ki használhatja az API-t."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Töltse fel a(z) ${ LUMO_SHORT_APP_NAME } API-egyenlegét. Az API-használat ezt az egyenleget csökkenti."
       ],
@@ -15791,12 +15773,6 @@
       "Your browser blocked the new tab.": [
         "A böngészője blokkolta az új fület."
       ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "A hívásai a(z) ${ LUMO_APP_NAME } API-hoz."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "A hívásai a(z) ${ TRANSLATE_APP_NAME } API-hoz. Ezekért ugyanazokból a kreditekből fizet, mint a(z) ${ LUMO_SHORT_APP_NAME } API hívásaiért."
-      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Az adatok a ${ BRAND_NAME } fiókjába importálásra készen állnak a(z) ${ importedEmailAddressStrong } címről."
       ],
@@ -16458,10 +16434,10 @@
     },
     "Keyboard shortcut section name": {
       "${ LUMO_SHORT_APP_NAME } shortcuts": [
-        "${ LUMO_SHORT_APP_NAME } parancsikonjai"
+        "${ LUMO_SHORT_APP_NAME } gyorsbillentyűi"
       ],
       "Action shortcuts": [
-        "Műveletparancsikonok"
+        "Műveletgyorsbillentyűk"
       ],
       "Basic actions": [
         "Alapműveletek"
@@ -16470,19 +16446,19 @@
         "Alapvető navigáció"
       ],
       "Composer shortcuts": [
-        "Szerkesztőparancsikonok"
+        "Szerkesztőgyorsbillentyűk"
       ],
       "Desktop app navigation": [
         "Asztali alkalmazás navigációja"
       ],
       "Folder shortcuts": [
-        "Mappaparancsikonok"
+        "Mappagyorsbillentyűk"
       ],
       "List shortcuts": [
-        "Listaparancsikonok"
+        "Listagyorsbillentyűk"
       ],
       "Message shortcuts": [
-        "Üzenetparancsikonok"
+        "Üzenetgyorsbillentyűk"
       ],
       "View options": [
         "Nézetbeállítások"
@@ -17015,15 +16991,6 @@
       "Category": [
         "Kategória"
       ],
-      "Characters": [
-        "Karakterek"
-      ],
-      "Characters in": [
-        "Bevitt karakterek"
-      ],
-      "Characters out": [
-        "Kimenő karakterek"
-      ],
       "Choose a name for the generated certificate file": [
         "Válasszon nevet a létrehozott tanúsítványfájlnak"
       ],
@@ -17531,9 +17498,6 @@
       ],
       "Inherit color from parent folder": [
         "Szín öröklése a szülőmappából"
-      ],
-      "Input": [
-        "Bemenet"
       ],
       "Input tokens": [
         "Bemeneti tokenek"
@@ -18321,9 +18285,6 @@
       ],
       "Token name": [
         "Token neve"
-      ],
-      "Tokens": [
-        "Tokenek"
       ],
       "Total": [
         "Végösszeg"
@@ -29758,9 +29719,6 @@
       ],
       "Pause list": [
         "Szüneteltetési lista"
-      ],
-      "Pay as you go": [
-        "Használat szerinti fizetés"
       ],
       "Pay invoice": [
         "Számla kifizetése"

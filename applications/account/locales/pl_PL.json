@@ -12425,12 +12425,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Po włączeniu tej opcji będzie można zalogować się wyłącznie przy użyciu nazwy użytkownika **${ username }** lub adresu e-mail **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Wywołania interfejsu API ${ LUMO_APP_NAME } wykonane przez organizację."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Wywołania interfejsu API ${ TRANSLATE_APP_NAME } wykonane przez organizację. Opłacane są z tych samych środków co interfejs API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Czy masz dostęp do aktywnej sesji?"
       ],
@@ -12463,12 +12457,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Zmiany domyślnego języka i czasu są odzwierciedlane w sieci. Aby zmienić ustawienie domyślne dla aplikacji mobilnych, przejdź do ustawień na urządzeniu."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Liczba znaków jest szacowana na podstawie rozliczonych tokenów, przy ${ ESTIMATED_CHARACTERS_PER_TOKEN } znakach na token. Wykorzystane środki są dokładne."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Znaki przetłumaczone i środki wykorzystane przez każdego członka w ciągu ostatnich 30 dni oraz informacja, kto może korzystać z interfejsu API. Liczba znaków jest szacowana na podstawie rozliczonych tokenów."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Sprawdź, czy hasło odzyskiwania pozwala na pełne odzyskanie konta."
@@ -14153,9 +14141,6 @@
       "Password verified": [
         "Hasło zweryfikowane"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Płacisz tylko za znaki wysyłane do tłumaczenia. Ceny w środkach za 1 mln znaków."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Płatności są chronione szyfrowaniem TLS i szwajcarskim prawem ochrony prywatności."
       ],
@@ -15236,9 +15221,6 @@
       "Today": [
         "Dzisiaj"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokeny i środki wykorzystane przez każdego członka w ciągu ostatnich 30 dni oraz kto może korzystać z interfejsu API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Doładuj saldo interfejsu API ${ LUMO_SHORT_APP_NAME }. Wykorzystanie interfejsu API jest potrącane z tego salda."
       ],
@@ -16138,12 +16120,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Przeglądarka zablokowała nową kartę."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Twoje wywołania interfejsu API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Twoje wywołania interfejsu API ${ TRANSLATE_APP_NAME }. Opłacane są z tych samych środków co interfejs API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dane z konta ${ importedEmailAddressStrong } są gotowe do zaimportowania do konta ${ BRAND_NAME }."
@@ -17381,15 +17357,6 @@
       "Category": [
         "Kategoria"
       ],
-      "Characters": [
-        "Znaki"
-      ],
-      "Characters in": [
-        "Znaki wejściowe"
-      ],
-      "Characters out": [
-        "Znaki wyjściowe"
-      ],
       "Choose a name for the generated certificate file": [
         "Wybierz nazwę pliku dla wygenerowanego certyfikatu"
       ],
@@ -17899,9 +17866,6 @@
       ],
       "Inherit color from parent folder": [
         "Zastosuj kolor folderu nadrzędnego"
-      ],
-      "Input": [
-        "Dane wejściowe"
       ],
       "Input tokens": [
         "Tokeny wejściowe"
@@ -18691,9 +18655,6 @@
       ],
       "Token name": [
         "Nazwa tokena"
-      ],
-      "Tokens": [
-        "Tokeny"
       ],
       "Total": [
         "Razem"
@@ -30502,9 +30463,6 @@
       ],
       "Pause list": [
         "Lista wstrzymanych"
-      ],
-      "Pay as you go": [
-        "Płatność za użycie"
       ],
       "Pay invoice": [
         "Zapłać fakturę"

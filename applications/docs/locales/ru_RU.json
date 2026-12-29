@@ -942,7 +942,7 @@
         "Приложение для настольных компьютеров ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
-        "${ storageSize } хранения"
+        "${ storageSize } хранилища"
       ],
       "Unlimited folders, labels and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
@@ -1074,7 +1074,7 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB } для хранения"
+        "${ maxSpaceTB } хранилища"
       ],
       "${ numberOfUsers } user": [
         "${ numberOfUsers } пользователь",
@@ -1083,7 +1083,7 @@
         "До ${ numberOfUsers } пользователя"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } для хранения писем"
+        "${ planMaxSpace } хранилища для писем"
       ],
       "Advanced account protection": [
         "Расширенная защита аккаунта"
@@ -1104,7 +1104,7 @@
         "Зашифрованный менеджер паролей"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранением. Платные функции не включены."
+        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранилища. Платные функции не включены."
       ],
       "Save ${ upsellSavings }": [
         "Сэкономьте ${ upsellSavings }"
@@ -2306,7 +2306,7 @@
         "/месяц"
       ],
       "2 TB of storage to share": [
-        "2 ТБ для хранения, которыми можно поделиться"
+        "2 ТБ хранилища, которыми можно поделиться"
       ],
       "2 user accounts": [
         "2 аккаунта пользователя"
@@ -2320,7 +2320,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Получить в 4 раза больше места для хранения"
+        "Получить в 4 раза больше места в хранилище"
       ],
       "Share your plan": [
         "Поделиться тарифом"
@@ -2328,7 +2328,7 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Получите в 4 раза больше места для хранения с ${ BRAND_NAME } Duo"
+        "Получите в 4 раза больше места в хранилище с ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
         "Поделитесь преимуществами своего тарифа с ${ BRAND_NAME } Duo"
@@ -3007,7 +3007,7 @@
     },
     "Feature": {
       "Encrypted cloud storage for files, photos and documents": [
-        "Зашифрованное облачное хранение для файлов, фотографий и документов"
+        "Зашифрованное облачное хранилище для файлов, фотографий и документов"
       ],
       "More premium features": [
         "Больше платных функций"
@@ -4119,7 +4119,7 @@
         "Обновить недавние документы"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
-        "Улучшите сейчас, чтобы получить платные функции, продукты и хранение по специальной цене."
+        "Улучшите сейчас, чтобы получить платные функции, продукты и хранилище по специальной цене."
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Улучшите тариф, чтобы сохранить преимущества ${ planTitle }."
@@ -4826,7 +4826,7 @@
         "Ваш аккаунт находится под угрозой удаления. Чтобы избежать потери данных, обратитесь к администратору с просьбой об улучшении тарифа. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "Хранение заполнено. Чтобы продолжить использование продуктов ${ BRAND_NAME }, освободите место или ${ cta }."
+        "Хранилище заполнено. Чтобы продолжить использование продуктов ${ BRAND_NAME }, освободите место или ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Ваша подписка закончилась. ${ cta } и избежать потери данных."
@@ -5185,13 +5185,13 @@
         "${ size } защищённого хранилища на пользователя"
       ],
       "${ size } storage": [
-        "${ size } хранения"
+        "${ size } хранилища"
       ],
       "${ size } storage per user": [
         "${ size } хранилища на пользователя"
       ],
       "1 TB secure storage": [
-        "1 ТБ защищённого хранения"
+        "1 ТБ защищённого хранилища"
       ],
       "1 user": [
         "1 пользователь"
@@ -5209,7 +5209,7 @@
         "15 ГБ хранилища"
       ],
       "200 GB of storage": [
-        "200 ГБ для хранения"
+        "200 ГБ хранилища"
       ],
       "24/7 account management support": [
         "Постоянная круглосуточная поддержка управления аккаунтом"
@@ -5437,7 +5437,7 @@
         "Серверы Secure Core"
       ],
       "Secure file storage and sharing": [
-        "Безопасное хранение и обмен файлами"
+        "Безопасное хранилище и обмен файлами"
       ],
       "Secure link sharing": [
         "Общий доступ по защищённой ссылке"
@@ -5536,7 +5536,7 @@
         "До ${ n } пользователей (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "До ${ totalStorageSize } хранения"
+        "До ${ totalStorageSize } хранилища"
       ],
       "Use on up to ${ n } device at once": [
         "Используйте одновременно до ${ n } устройства",
@@ -6169,7 +6169,7 @@
         "Повысьте продуктивность всего за ${ pricingTitle } с тарифом ${ planName }"
       ],
       "Upgrade your storage for just ${ pricingTitle } with ${ planName }": [
-        "Улучшите тариф на хранение до ${ planName } всего за ${ pricingTitle }"
+        "Улучшите тариф на хранилище до ${ planName } всего за ${ pricingTitle }"
       ],
       "When you switch from a monthly to annual subscription.": [
         "При переключении с ежемесячной на годовую подписку."
@@ -7141,7 +7141,7 @@
         "Защита от угроз"
       ],
       "Increase your storage": [
-        "Увеличить объём хранения"
+        "Увеличить объём хранилища"
       ],
       "Keep passwords safe": [
         "Хранить пароли в безопасности"
@@ -7274,7 +7274,7 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Улучшить хранение"
+        "Улучшить хранилище"
       ],
       "Your current storage:": [
         "Текущее хранилище:"
@@ -7485,7 +7485,7 @@
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } хранения на пользователя"
+        "${ planMaxSpace } хранилища на пользователя"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } предоставляет все приложения, все функции, ранний доступ к новым версиям и всё, что нужно для контроля над своими данными и их безопасностью."
@@ -8092,7 +8092,7 @@
         "/месяц"
       ],
       "2 TB of storage to share": [
-        "2 ТБ хранения для совместного использования"
+        "2 ТБ хранилища для совместного использования"
       ],
       "2 user accounts": [
         "2 пользовательских аккаунта"

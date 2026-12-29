@@ -1135,7 +1135,7 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB } для хранения"
+        "${ maxSpaceTB } хранилища"
       ],
       "${ numberOfUsers } user": [
         "${ numberOfUsers } пользователь",
@@ -1144,7 +1144,7 @@
         "До ${ numberOfUsers } пользователя"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } для хранения писем"
+        "${ planMaxSpace } хранилища для писем"
       ],
       "Advanced account protection": [
         "Расширенная защита аккаунта"
@@ -1165,7 +1165,7 @@
         "Зашифрованный менеджер паролей"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранением. Платные функции не включены."
+        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранилища. Платные функции не включены."
       ],
       "Save ${ upsellSavings }": [
         "Сэкономьте ${ upsellSavings }"
@@ -3261,7 +3261,7 @@
         "Всего адресов электронной почты"
       ],
       "Total storage": [
-        "Общий объём хранения"
+        "Общий объём хранилища"
       ],
       "Total supported domains": [
         "Всего поддерживаемых доменов"
@@ -4198,7 +4198,7 @@
         "${ size } защищённого хранилища на пользователя"
       ],
       "${ size } storage": [
-        "${ size } хранения"
+        "${ size } хранилища"
       ],
       "${ size } storage per user": [
         "${ size } хранилища на пользователя"
@@ -4507,7 +4507,7 @@
         "До ${ n } пользователей (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "До ${ totalStorageSize } хранения"
+        "До ${ totalStorageSize } хранилища"
       ],
       "Use on up to ${ n } device at once": [
         "Используйте одновременно до ${ n } устройства",
@@ -5699,7 +5699,7 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Улучшить хранение"
+        "Улучшить хранилище"
       ],
       "Your current storage:": [
         "Текущее хранилище:"
@@ -5852,7 +5852,7 @@
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } хранения на пользователя"
+        "${ planMaxSpace } хранилища на пользователя"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } предоставляет все приложения, все функции, ранний доступ к новым версиям и всё, что нужно для контроля над своими данными и их безопасностью."
@@ -6409,7 +6409,7 @@
         "Предыдущие версии"
       ],
       "Storage": [
-        "Хранение"
+        "Хранилище"
       ],
       "Subscribers only": [
         "Только для подписчиков"

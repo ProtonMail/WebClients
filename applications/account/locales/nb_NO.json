@@ -200,7 +200,7 @@
         "Eksporter meldinger"
       ],
       "External mailbox": [
-        "Ekstern innboks"
+        "Ekstern postboks"
       ],
       "Gateway logs": [
         "Porttjenerlogger"
@@ -6394,7 +6394,7 @@
         "Vi har begynt å importere e-postene dine fra Gmail. Vi gir deg beskjed når det er ferdig."
       ],
       "We’ll remind you before it ends": [
-        "Vi minner deg på før det avsluttes"
+        "Vi minner deg på det før det avsluttes"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Vi beklager at du forlater oss. Hvis du har et øyeblikk, setter vi stor pris på å høre hvorfor du ønsker å avbryte abonnementet. Tilbakemeldingen din hjelper oss med å gjøre ${ BRAND_NAME } bedre for alle."
@@ -11644,7 +11644,7 @@
         "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "En bruker er en konto knyttet til ett brukernavn, én innboks og én person"
+        "En bruker er en konto knyttet til ett brukernavn, én postboks og én person"
       ],
       "Access 6,500+ high-speed servers on up to 10 devices to keep your browsing data safe. Available on ${ ios }, ${ android }, ${ appleTV }, and ${ desktop }.": [
         "Få tilgang til over 6500 høyhastighetsservere på opptil 10 enheter for å beskytte nettleserdataene dine. Tilgjengelig på ${ ios }, ${ android }, ${ appleTV } og ${ desktop }."
@@ -12149,12 +12149,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ved å aktivere denne funksjonen vil du kun kunne logge på med brukernavnet ditt, **${ username }**, eller med **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Kall til ${ LUMO_APP_NAME }-API-et fra organisasjonen din."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Kall til ${ TRANSLATE_APP_NAME }-API-et fra organisasjonen din. De betales fra de samme kredittene som ${ LUMO_SHORT_APP_NAME }-API-et."
-      ],
       "Can you access your active session?": [
         "Har du tilgang til den aktive økten din?"
       ],
@@ -12187,12 +12181,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Endringer i standardspråk og -tid gjenspeiles på nettet. For å endre standardinnstillingene for mobilapper går du til innstillingene på enheten din."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Tegnene er estimert fra de fakturerte tokenene, med ${ ESTIMATED_CHARACTERS_PER_TOKEN } tegn per token. Kredittene som er brukt, er eksakte."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Tegn oversatt og kreditter brukt av hvert medlem de siste 30 dagene, og hvem som kan bruke API-et. Tegnene er estimert ut fra tokene som er fakturert."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Sjekk om gjenopprettingsfrasen din kan brukes til å gjenopprette kontoen fullstendig."
@@ -12270,7 +12258,7 @@
         "Koble til et domene for å legge til brukere."
       ],
       "Connect and manage your external mailboxes in ${ MAIL_APP_NAME }.": [
-        "Koble til og administrer de eksterne innboksene dine i ${ MAIL_APP_NAME }."
+        "Koble til og administrer de eksterne postboksene dine i ${ MAIL_APP_NAME }."
       ],
       "Connected": [
         "Tilkoblet"
@@ -13187,7 +13175,7 @@
         "Import pågår"
       ],
       "Import mailbox": [
-        "Importer innboks"
+        "Import av postboks"
       ],
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Import viser engangsoverføringer av e-post, kalendere, kontakter eller filer til ${ BRAND_NAME }-kontoen din."
@@ -13542,7 +13530,7 @@
         "Flere kort"
       ],
       "More storage for your import": [
-        "Mer lagring til importen"
+        "Mer lagringsplass til importen din"
       ],
       "Multi-user support not enabled.": [
         "Flerbrukerstøtte er ikke aktivert."
@@ -13854,9 +13842,6 @@
       ],
       "Password verified": [
         "Passord bekreftet"
-      ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Betal bare for tegnene du sender til oversettelse. Priser i kreditter per 1 million tegn."
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Betalinger er beskyttet med TLS-kryptering og sveitsiske personvernlover."
@@ -14920,9 +14905,6 @@
       "Today": [
         "I dag"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokener og kreditter brukt av hvert medlem de siste 30 dagene, og hvem som kan bruke API-et."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Fyll på ${ LUMO_SHORT_APP_NAME }-API-saldoen. API-bruk trekkes fra denne saldoen."
       ],
@@ -15799,12 +15781,6 @@
       "Your browser blocked the new tab.": [
         "Nettleseren blokkerte den nye fanen."
       ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Kallene dine til ${ LUMO_APP_NAME }-API-et."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Kallene dine til ${ TRANSLATE_APP_NAME }-API-et. De betales fra de samme kredittene som ${ LUMO_SHORT_APP_NAME }-API-et."
-      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dataene dine er klare til import fra ${ importedEmailAddressStrong } til din ${ BRAND_NAME }-konto."
       ],
@@ -15857,7 +15833,7 @@
         "Gmail-en din kobles til denne ${ MAIL_APP_NAME }-adressen"
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
-        "Gmail-innboksen din: ${ mailboxSize }"
+        "Gmail-postboksen din: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Drive kan være tom eller inneholde bare filer som ikke støttes."
@@ -17023,15 +16999,6 @@
       "Category": [
         "Kategori"
       ],
-      "Characters": [
-        "Tegn"
-      ],
-      "Characters in": [
-        "Tegn inn"
-      ],
-      "Characters out": [
-        "Tegn ut"
-      ],
       "Choose a name for the generated certificate file": [
         "Velg et navn for den genererte sertifikatfilen"
       ],
@@ -17540,9 +17507,6 @@
       "Inherit color from parent folder": [
         "Arv farge fra overordnet mappe"
       ],
-      "Input": [
-        "Inndata"
-      ],
       "Input tokens": [
         "Inndata-tokener"
       ],
@@ -17661,7 +17625,7 @@
         "E-posttjener (IMAP)"
       ],
       "Mailbox settings": [
-        "Innboksinnstillinger"
+        "Postboksinnstillinger"
       ],
       "Main": [
         "Hoved"
@@ -18329,9 +18293,6 @@
       ],
       "Token name": [
         "Tokennavn"
-      ],
-      "Tokens": [
-        "Tokener"
       ],
       "Total": [
         "Totalt"
@@ -20853,7 +20814,7 @@
         "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familiemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Egendefinerte domener for aliaser, ekstra innbokser, muligheten til å sende e-post fra aliaser og mer"
+        "Egendefinerte domener for aliaser, ekstra postbokser, muligheten til å sende e-post fra aliaser og mer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Dedikerte tjenere med dedikerte IP-adresser kan legges til private porttjenere for å muliggjøre finjustert tilgangskontroll"
@@ -24400,7 +24361,7 @@
     },
     "retention_policy_2025_Placeholder": {
       "E.g. Cleanup unused mailboxes": [
-        "F.eks. opprydding av ubrukte innbokser"
+        "F.eks. opprydding av ubrukte postbokser"
       ],
       "Enter duration": [
         "Angi varighet"
@@ -27192,7 +27153,7 @@
         "${ planName } går utover det grunnleggende for å hjelpe deg med å være mer produktiv, organisert og ha kontroll over innboksen, e-postidentiteten og mer."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er pålogget."
+        "${ planName } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er på nett."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } tilbyr ${ planMaxSpace } lagring for dine e-poster, vedlegg, hendelser, passord og filer. Du er også kvalifisert for årlige lagringsbonuser."
@@ -27558,7 +27519,7 @@
         "${ planTitle } går utover det grunnleggende for å hjelpe deg med å være mer produktiv, organisert og ha kontroll over innboksen, e-postidentiteten og mer."
       ],
       "${ planTitle } helps you ensure that each of your family members — and their data — are protected whenever they’re online.": [
-        "${ planTitle } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er pålogget."
+        "${ planTitle } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er på nett."
       ],
       "Compare the key differences that matter for your business.": [
         "Sammenlign de viktigste forskjellene som betyr noe for bedriften din."
@@ -29770,9 +29731,6 @@
       "Pause list": [
         "Pauseliste"
       ],
-      "Pay as you go": [
-        "Betal etter bruk"
-      ],
       "Pay invoice": [
         "Betal faktura"
       ],
@@ -30582,7 +30540,7 @@
         "Importen er ferdig!"
       ],
       "Your mailbox may stop receiving email": [
-        "Innboksen kan slutte å motta e-post"
+        "Postboksen kan slutte å motta e-post"
       ],
       "Your plan": [
         "Ditt abonnement"
@@ -32156,7 +32114,7 @@
         "For å fullføre migreringen, sørg for at du bare beholder ${ BRAND_NAME } MX-koder."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Dessverre er vi ikke pålogget for øyeblikket. Vennligst fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er pålogget igjen."
+        "Dessverre er vi ikke på nett for øyeblikket. Vennligst fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er på nett igjen."
       ],
       "Users who haven't claimed their account before the migration is finalized will need to request a password reset from their ${ BRAND_NAME } organization administrator.": [
         "Brukere som ikke har gjort krav på kontoen før overføringen er fullført, må be om en tilbakestilling av passordet fra administratoren for ${ BRAND_NAME }-organisasjonen."

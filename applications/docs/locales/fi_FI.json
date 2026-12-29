@@ -552,7 +552,7 @@
         "Valitse ${ planOrAppName }"
       ],
       "Set password or expiration date": [
-        "Aseta salasana tai erääntymispäivä"
+        "Aseta salasana tai vanhenemispäivä"
       ],
       "Set recovery methods": [
         "Aseta palautustavat"
@@ -2427,7 +2427,7 @@
         "Syötä käyttäjätunnuksesi ilman verkkotunnusta (@esimerkki.fi)."
       ],
       "Expiration date cannot be in the past": [
-        "Erääntymispäivä ei voi olla menneisyydessä."
+        "Vanhenemispäivä ei voi olla menneisyydessä."
       ],
       "External invitations are temporarily disabled.": [
         "Ulkoiset kutsut on tilapäisesti poistettu käytöstä."
@@ -3181,11 +3181,11 @@
         "Elinikäisessä ${ PASS_SHORT_APP_NAME } -tarjouksessa ei ole uudistushintaa, vaan se on kertaluonteinen maksu elinikäisestä käyttöoikeudesta ${ PASS_SHORT_APP_NAME } -sovellukseen. ${ planTitle } -tilauksesi uudistushinta ja -päivä pysyvät ennallaan."
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua.",
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua."
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua.",
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua."
       ],
       "${ planName } expires today.": [
-        "${ planName } erääntyy tänään."
+        "${ planName } vanhenee tänään."
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ requestCount } uusi kirjautuminen ${ BRAND_NAME } -tiliisi tarvitsee hyväksyntäsi.",
@@ -3435,7 +3435,7 @@
         "Muokkaa sähköpostiosoitetta"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa rekisterinpitäjän kautta."
+        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa verkkotunnusvälittäjän kautta."
       ],
       "Encrypted": [
         "Salattu"
@@ -5227,7 +5227,7 @@
         "Hallitse käyttäjien käyttöoikeuksia ja pääsyä"
       ],
       "Multiple admin roles": [
-        "Useita ylläpitäjätehtäviä"
+        "Useita ylläpitäjärooleja"
       ],
       "No streaming support": [
         "Ei suoratoiston tukea"
@@ -5976,7 +5976,7 @@
         "Ehkä myöhemmin"
       ],
       "Offer expires ${ formattedDate }.": [
-        "Tarjous erääntyy ${ formattedDate }."
+        "Tarjous vanhentuu ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
         "Maksa vuosittain, hyödynnä paras tarjouksemme"
@@ -6601,15 +6601,15 @@
         "Mene kirjautuneelle laitteelle ja vaihda salasanasi siinä istunnossa, jossa pyyntö käynnistettiin."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua.",
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua."
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua.",
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua."
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua.",
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua."
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua.",
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua."
       ],
       "This permission expires soon": [
-        "Tämä käyttöoikeus erääntyy pian."
+        "Tämä käyttöoikeus vanhentuu pian."
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Voit nyt vapaasti vaihtaa tilin ${ boldEmail } salasanan. Aikaa on ${ boldDaysRemaining }."
@@ -7619,7 +7619,7 @@
         "Suojauskeskus"
       ],
       "Select link expiration date": [
-        "Valitse linkin erääntymispäivä"
+        "Valitse linkin vanhenemispäivä"
       ],
       "Set recovery methods": [
         "Määritä palautustavat"
@@ -7800,7 +7800,7 @@
         "Osa tiedoistasi on lukittu. Avaa se palautusmenetelmällä."
       ],
       "This link has expired. Please extend expiration date": [
-        "Tämä linkki on erääntynyt. Pidennä erääntymispäivää."
+        "Tämä linkki on vanhentunut. Pidennä vanhenemispäivää."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Salatut salasanat pysyvät turvassa, vaikka ne paljastuisivat, ellei niiden salausta pureta."
@@ -7880,16 +7880,16 @@
         "Tämä käyttäjä saa ylläpitäjän oikeudet, kun hän kirjautuu seuraavan kerran sisään."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän tehtäviä."
+        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän rooleja."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "Et voi vaihtaa organisaation ylläpitäjän tehtävää, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
+        "Et voi vaihtaa organisaation ylläpitäjän roolia, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Et voi muuttaa omia tehtäviäsi. Pyydä toista ylläpitäjää muuttamaan ne."
+        "Et voi muuttaa omia roolejasi. Pyydä toista ylläpitäjää muuttamaan ne."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Voit määrittää tehtäviä, kun käyttäjä on hyväksynyt kutsun."
+        "Voit määrittää rooleja, kun käyttäjä on hyväksynyt kutsun."
       ]
     },
     "Validation": {

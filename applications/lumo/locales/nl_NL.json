@@ -46,7 +46,7 @@
         "Toepassen"
       ],
       "Are you sure you want to delete \"${ conversationName }\"?": [
-        "Weet u zeker dat u \"${ conversationName }\" wilt verwijderen?"
+        "Weet u zeker dat u “${ conversationName }” wilt verwijderen?"
       ],
       "Are you sure you want to delete all conversations?": [
         "Weet u zeker dat u alle gesprekken wilt verwijderen?"
@@ -5529,7 +5529,7 @@
         "Kan de skillbestanden niet laden."
       ],
       "Could not load this conversation.": [
-        "Dit gesprek kan niet worden geladen."
+        "Dit gesprek kon niet worden geladen."
       ],
       "Could not load your skills.": [
         "Kan uw skills niet laden."
@@ -8739,10 +8739,6 @@
         "${ urlCount } URL",
         "${ urlCount } URL's"
       ],
-      "Analysed a file": [
-        "Een bestand geanalyseerd",
-        "Bestanden geanalyseerd"
-      ],
       "Analysing a file": [
         "Bestand analyseren",
         "Bestanden analyseren"
@@ -8771,10 +8767,6 @@
       ],
       "Checked prices": [
         "Prijzen gecontroleerd"
-      ],
-      "Checked the weather": [
-        "Het weer bekeken",
-        "Weersvoorspellingen bekeken"
       ],
       "Checked the weather in ${ location }": [
         "Het weer in ${ location } gecontroleerd"
@@ -8911,10 +8903,6 @@
       ],
       "Licking the notes into shape": [
         "De notities in vorm likken"
-      ],
-      "Looked at your image": [
-        "Uw afbeelding bekeken",
-        "Uw afbeeldingen bekeken"
       ],
       "Looked things up online": [
         "Dingen online opgezocht"
@@ -9932,7 +9920,7 @@
         "Voorbeeld niet beschikbaar"
       ],
       "Some files could not be found. Choose Move to project from the affected chat’s menu to continue without the missing files.": [
-        "Sommige bestanden konden niet worden gevonden. Kies \"Verplaatsen naar project\" in het menu van de betreffende chat om door te gaan zonder de ontbrekende bestanden."
+        "Sommige bestanden konden niet worden gevonden. Kies “Verplaatsen naar project” in het menu van de betreffende chat om door te gaan zonder de ontbrekende bestanden."
       ],
       "This folder contains ${ result.totalFiles } indexable files. Only the first ${ MAX_INDEXABLE_FILES } files were indexed. ${ result.skippedFiles } files were skipped.": [
         "Deze map bevat ${ result.totalFiles } indexeerbare bestanden. Alleen de eerste ${ MAX_INDEXABLE_FILES } bestanden zijn geïndexeerd. ${ result.skippedFiles } bestanden zijn overgeslagen."
@@ -11812,7 +11800,7 @@
         "Een telefoonnummer kan alleen worden gebruikt om één ${ BRAND_NAME }-account te verifiëren."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, postvak IN en persoon"
+        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
       ],
       "Account successfully updated": [
         "Account bijgewerkt"
@@ -11954,7 +11942,7 @@
         "E-mailadres bewerken"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke domeinregistrar."
+        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke registrar."
       ],
       "emails": [
         "e-mails"
@@ -13526,7 +13514,7 @@
         "Maximaal aantal afbeeldingsgeneraties"
       ],
       "Maximum scheduled tasks": [
-        "Maximaal geplande taken"
+        "Maximaal aantal geplande taken"
       ],
       "Maximum Skills and Projects": [
         "Maximaal aantal skills en projecten"
@@ -14306,7 +14294,7 @@
         "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JanShopper@${ domain } voor shoppingaccounts."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Aangepaste domeinen voor aliassen, extra postvakken IN, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
+        "Aangepaste domeinen voor aliassen, extra mailboxen, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Toegewijde servers met toegewijde IP-adressen kunnen toegevoegd worden aan private gateways om nauwkeurige toegangscontrole mogelijk te maken"

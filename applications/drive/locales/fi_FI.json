@@ -1087,7 +1087,7 @@
         "Aseta kansikuvaksi"
       ],
       "Set password or expiration date": [
-        "Aseta salasana tai erääntymispäivä"
+        "Aseta salasana tai vanhenemispäivä"
       ],
       "Set recovery methods": [
         "Aseta palautustavat"
@@ -2132,7 +2132,7 @@
         "Kuva"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ],
       "Time zone": [
         "Aikavyöhyke"
@@ -3531,7 +3531,7 @@
         "Ei voida vahvistaa, kuka lähetti tämän tiedoston."
       ],
       "Checkout expired, please try again": [
-        "Maksutapahtuma erääntyi. Yritä uudelleen."
+        "Maksutapahtuma vanhentui. Yritä uudelleen."
       ],
       "Company name or personal name is required": [
         "Yrityksen tai henkilön nimi vaaditaan."
@@ -3650,7 +3650,7 @@
         "Odotettu rakenne liitetty"
       ],
       "Expiration date cannot be in the past": [
-        "Erääntymispäivä ei voi olla menneisyydessä."
+        "Vanhenemispäivä ei voi olla menneisyydessä."
       ],
       "External invitations are temporarily disabled.": [
         "Ulkoiset kutsut on tilapäisesti poistettu käytöstä."
@@ -5320,11 +5320,11 @@
         "${ plan.Title } vaatii ainakin yhden oman palvelimen ${ serverPricePerMonth }"
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua.",
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua."
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua.",
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua."
       ],
       "${ planName } expires today.": [
-        "${ planName } erääntyy tänään."
+        "${ planName } vanhenee tänään."
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } suojelee tiliäsi epäilyttävän toiminnan erityisvalvonnalla."
@@ -5836,7 +5836,7 @@
         "Muokkaa sähköpostiosoitetta"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa rekisterinpitäjän kautta."
+        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa verkkotunnusvälittäjän kautta."
       ],
       "Emails are automatically signed": [
         "Sähköpostiviestit allekirjoitetaan automaattisesti."
@@ -5890,7 +5890,7 @@
         "Kaikki ${ planOrAppName } -tilaukseen kuuluva ja lisäksi:"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Export diagnostic logs for technical support and troubleshooting": [
         "Vie diagnostiikkalokit tekniselle tuelle ja vianetsintään"
@@ -7539,7 +7539,7 @@
         "Vaarantunut"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Fallback": [
         "Varavaihtoehto"
@@ -7595,7 +7595,7 @@
         "${ nbYear } vuotta"
       ],
       "(Expired)": [
-        "(Erääntynyt)"
+        "(Vanhentunut)"
       ],
       "(Temporarily unavailable. Please check back later.)": [
         "(Tilapäisesti pois käytöstä. Yritä myöhemmin uudelleen.)"
@@ -7733,7 +7733,7 @@
         "Kortin tiedot"
       ],
       "Card holder": [
-        "Koritinhaltija"
+        "Kortinhaltija"
       ],
       "Card number": [
         "Kortin numero"
@@ -7935,13 +7935,13 @@
         "Arvioitu videon bittinopeus"
       ],
       "Expired on ${ formatted }": [
-        "Erääntynyt ${ formatted }"
+        "Vanhentunut ${ formatted }"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhentuu"
       ],
       "Expires ${ formatted }": [
-        "Erääntyy ${ formatted }"
+        "Vanhentuu ${ formatted }"
       ],
       "Expiry": [
         "Erääntyminen"
@@ -8112,7 +8112,7 @@
         "Ei koskaan"
       ],
       "Never expires": [
-        "Ei eräänny koskaan"
+        "Ei vanhennu koskaan"
       ],
       "New password": [
         "Uusi salasana"
@@ -9417,7 +9417,7 @@
         "Hallitse käyttäjien käyttöoikeuksia ja pääsyä"
       ],
       "Multiple admin roles": [
-        "Useita ylläpitäjätehtäviä"
+        "Useita ylläpitäjärooleja"
       ],
       "No streaming support": [
         "Ei suoratoiston tukea"
@@ -10212,7 +10212,7 @@
         "Kohteesi linkki poistettiin."
       ],
       "This secure link expired, please change expire date in sharing settings": [
-        "Tämä suojattu linkki on erääntynyt. Muuta erääntymispäivää jakoasetuksissa."
+        "Tämä suojattu linkki on vanhentunut. Muuta vanhenemispäivää jakoasetuksissa."
       ],
       "Trash failed to be emptied": [
         "Roskakorin tyhjennys epäonnistui."
@@ -10302,7 +10302,7 @@
         "Ehkä myöhemmin"
       ],
       "Offer expires ${ formattedDate }.": [
-        "Tarjous erääntyy ${ formattedDate }."
+        "Tarjous vanhentuu ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
         "Maksa vuosittain, hyödynnä paras tarjouksemme"
@@ -10951,7 +10951,7 @@
         "Virheellinen kortin numero"
       ],
       "Invalid expiration date": [
-        "Virheellinen erääntymispäivä"
+        "Virheellinen vanhenemispäivä"
       ],
       "Invalid security code": [
         "Virheellinen turvakoodi"
@@ -11555,15 +11555,15 @@
         "Mene kirjautuneelle laitteelle ja vaihda salasanasi siinä istunnossa, jossa pyyntö käynnistettiin."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua.",
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua."
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua.",
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua."
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua.",
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua."
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua.",
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua."
       ],
       "This permission expires soon": [
-        "Tämä käyttöoikeus erääntyy pian."
+        "Tämä käyttöoikeus vanhentuu pian."
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Voit nyt vapaasti vaihtaa tilin ${ boldEmail } salasanan. Aikaa on ${ boldDaysRemaining }."
@@ -12627,7 +12627,7 @@
         "Luotu"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhentuu"
       ],
       "Fingerprint": [
         "Sormenjälki"
@@ -13484,7 +13484,7 @@
         "Valitse yhteystietoryhmä"
       ],
       "Select link expiration date": [
-        "Valitse linkin erääntymispäivä"
+        "Valitse linkin vanhenemispäivä"
       ],
       "Set recovery methods": [
         "Määritä palautustavat"
@@ -13816,7 +13816,7 @@
         "Luotu"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhenee"
       ],
       "Fingerprint": [
         "Sormenjälki"
@@ -13934,7 +13934,7 @@
         "Uusi tilausjakso alkaa ${ formattedTime }."
       ],
       "This link has expired. Please extend expiration date": [
-        "Tämä linkki on erääntynyt. Pidennä erääntymispäivää."
+        "Tämä linkki on vanhentunut. Pidennä vanhenemispäivää."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Salatut salasanat pysyvät turvassa, vaikka ne paljastuisivat, ellei niiden salausta pureta."
@@ -14030,16 +14030,16 @@
         "Tämä käyttäjä saa ylläpitäjän oikeudet, kun hän kirjautuu seuraavan kerran sisään."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän tehtäviä."
+        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän rooleja."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "Et voi vaihtaa organisaation ylläpitäjän tehtävää, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
+        "Et voi vaihtaa organisaation ylläpitäjän roolia, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Et voi muuttaa omia tehtäviäsi. Pyydä toista ylläpitäjää muuttamaan ne."
+        "Et voi muuttaa omia roolejasi. Pyydä toista ylläpitäjää muuttamaan ne."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Voit määrittää tehtäviä, kun käyttäjä on hyväksynyt kutsun."
+        "Voit määrittää rooleja, kun käyttäjä on hyväksynyt kutsun."
       ]
     },
     "Validation": {

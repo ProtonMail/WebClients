@@ -389,7 +389,7 @@
         "Afegeix una adreça o un domini"
       ],
       "Add admin role": [
-        "Afegeix un càrrec d'administrador/a"
+        "Afegeix un rol d'administrador/a"
       ],
       "Add and verify": [
         "Afegeix i verifica"
@@ -2100,22 +2100,22 @@
     },
     "Admin roles onboarding": {
       "2 new admin roles": [
-        "2 càrrecs d'administrador nous"
+        "2 rols d'administrador nous"
       ],
       "3 new admin roles": [
-        "3 càrrecs d'administrador nous"
+        "3 rols d'administrador nous"
       ],
       "Assign admin roles to groups. Manage access for many users at once and update it automatically when people join or leave.": [
-        "Assigneu càrrecs d'administrador als grups. Gestioneu l'accés de molts usuaris alhora i actualitzeu-ho automàticament quan algú s'hi uneixi o marxi."
+        "Assigneu rols d'administrador/a als grups. Gestioneu l'accés de molts usuaris alhora i actualitzeu-ho automàticament quan algú s'hi uneixi o marxi."
       ],
       "Assign specific admin roles. Give each admin only the access they need to limit the impact of compromised accounts and accidental errors.": [
-        "Assigneu càrrecs d'administrador específics. Doneu a cada administrador només l'accés que necessiti per limitar l'impacte de comptes compromesos i errors accidentals."
+        "Assigneu rols d'administrador/a específics. Doneu a cada administrador/a només l'accés que necessiti per limitar l'impacte de comptes compromesos i errors accidentals."
       ],
       "Choose from three new admin roles. Each admin receives only the access they need.": [
-        "Escolliu entre tres càrrecs d'administrador nous. Cada administrador rebrà només l'accés que necessiti."
+        "Escolliu entre tres rols d'administrador/a nous. Cada administrador/a rebrà només l'accés que necessiti."
       ],
       "Choose from two new admin roles. Each admin receives only the access they need.": [
-        "Trieu entre dos nous càrrecs d'administrador. Cada administrador rebrà només l'accés que necessiti."
+        "Trieu entre dos nous rols d'administrador/a. Cada administrador/a rebrà només l'accés que necessiti."
       ],
       "Configure security policies, data retention, and VPN infrastructure, and manage audit logs.": [
         "Configureu les polítiques de seguretat, la conservació de dades i la infraestructura VPN, i gestioneu els registres d'auditoria."
@@ -2124,7 +2124,7 @@
         "Gestioneu tots els usuaris, grups, emmagatzematge, seguretat, facturació, registres d'auditoria i configuracions del sistema."
       ],
       "Manage users, groups, and storage for all members, assign roles, and allocate licenses.": [
-        "Gestioneu els usuaris, els grups i l'emmagatzematge de tots els membres, assigneu càrrecs i adjudiqueu llicències."
+        "Gestioneu els usuaris, els grups i l'emmagatzematge de tots els membres, assigneu rols i adjudiqueu llicències."
       ],
       "New: Control admin access for individual users": [
         "Nou: control de l'accés d'administrador per a usuaris individuals"
@@ -3004,7 +3004,7 @@
         "Foto"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ],
       "Time zone": [
         "Fus horari"
@@ -5580,22 +5580,22 @@
         "L'esquema d'inversió del subjecte passiu no és compatible amb aquest pla"
       ],
       "Role assignment could not be completed for ${ errors.length } member": [
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ errors.length } membre",
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ errors.length } membres"
+        "No s'ha pogut completar l'assignació de rols per a ${ errors.length } membre",
+        "No s'ha pogut completar l'assignació de rols per a ${ errors.length } membres"
       ],
       "Role assignment could not be completed for ${ failedCount } group": [
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ failedCount } grup",
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ failedCount } grups"
+        "No s'ha pogut completar l'assignació de rols per a ${ failedCount } grup",
+        "No s'ha pogut completar l'assignació de rols per a ${ failedCount } grups"
       ],
       "Role assignment could not be completed for ${ failedCount } user": [
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ failedCount } usuari",
-        "No s'ha pogut completar l'assignació de càrrecs per a ${ failedCount } usuaris"
+        "No s'ha pogut completar l'assignació de rols per a ${ failedCount } usuari",
+        "No s'ha pogut completar l'assignació de rols per a ${ failedCount } usuaris"
       ],
       "Role changes were not saved because the user's roles could not be loaded.": [
-        "Els canvis de càrrec no s'han desat perquè no s'han pogut carregar els càrrecs de l'usuari."
+        "Els canvis de rol no s'han desat perquè no s'han pogut carregar els rols de l'usuari."
       ],
       "Role name already taken": [
-        "El nom del càrrec ja està en ús"
+        "El nom del rol ja està en ús"
       ],
       "Select a user from your organization.": [
         "Seleccioneu un usuari de la vostra organització."
@@ -5673,10 +5673,10 @@
         "El nom de la política ha de tenir entre 3 i 40 caràcters."
       ],
       "The role could not be removed from ${ names }": [
-        "No s'ha pogut eliminar el càrrec de ${ names }"
+        "No s'ha pogut eliminar el rol de ${ names }"
       ],
       "The role could not be updated for ${ names }": [
-        "No s'ha pogut actualitzar el càrrec de ${ names }"
+        "No s'ha pogut actualitzar el rol de ${ names }"
       ],
       "The service account address is unavailable. Please try again.": [
         "L'adreça del compte de servei no està disponible. Torneu-ho a provar."
@@ -5739,7 +5739,7 @@
         "Aquest fitxer de recuperació no coincideix amb les dades de recuperació actuals del vostre compte. Potser està desactualitzat o pertany a un altre compte. Proveu un altre mètode de recuperació."
       ],
       "This role no longer exists": [
-        "Aquest càrrec ja no existeix"
+        "Aquest rol ja no existeix"
       ],
       "This service account no longer exists.": [
         "Aquest compte de servei ja no existeix."
@@ -6792,7 +6792,7 @@
         "Adreça del grup:"
       ],
       "Roles and permission:": [
-        "Permisos i càrrecs:"
+        "Permisos i rols:"
       ]
     },
     "Group member count": {
@@ -6803,22 +6803,22 @@
     },
     "group_modal": {
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
-        "Afegiu càrrecs delegats a un grup per concedir als seus membres només els permisos específics que necessitin; així, el poder d'administrador total queda separat i el vostre entorn, segur."
+        "Afegiu rols delegats a un grup per concedir als seus membres només els permisos específics que necessitin; així, el poder d'administrador total queda separat i el vostre entorn, segur."
       ],
       "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
-        "Els càrrecs de grup existents es mantenen actius fins que s'eliminen. Milloreu el pla per assignar càrrecs nous als grups."
+        "Els rols de grup existents es mantenen actius fins que s'eliminen. Milloreu el pla per assignar rols nous als grups."
       ],
       "General": [
         "General"
       ],
       "Manage users and groups, assign roles, and allocate licenses to members.": [
-        "Gestioneu usuaris i grups, assigneu càrrecs i distribuïu llicències als membres."
+        "Gestioneu usuaris i grups, assigneu rols i distribuïu llicències als membres."
       ],
       "Manages security settings and can view all event logs and user details.": [
         "Gestiona la configuració de seguretat i pot veure tots els registres d'esdeveniments i detalls dels usuaris."
       ],
       "Roles and permissions": [
-        "Càrrecs i permisos"
+        "Rols i permisos"
       ]
     },
     "Header": {
@@ -6886,7 +6886,7 @@
         "Protecció"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Gran estalvi en les millors ofertes de ${ VPN_APP_NAME }"
@@ -7612,7 +7612,7 @@
         "S'han seleccionat ${ userCount } usuaris"
       ],
       "${ userName } has this role through ${ groupName }": [
-        "${ userName } té aquest càrrec mitjançant ${ groupName }"
+        "${ userName } té aquest rol mitjançant ${ groupName }"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } amaga el trànsit. ${ PASS_SHORT_APP_NAME } amaga la identitat\n— **àlies de hide-my-email** il·limitats i **alertes del web fosc** si les vostres dades es filtren."
@@ -7894,7 +7894,7 @@
         "Import inferior al mínim (${ amount })."
       ],
       "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
-        "Un càrrec d'administrador/a és un grup de permisos d'administració que podeu assignar als membres de la vostra organització."
+        "Un rol d'administrador/a és un grup de permisos d'administrador/a que podeu assignar als membres de la vostra organització."
       ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Un administrador ha denegat el restabliment de la contrasenya. Poseu-vos en contacte amb l'administrador si el problema continua."
@@ -7915,7 +7915,7 @@
         "Segur que voleu cancel·lar l'edició d'aquest grup?"
       ],
       "Are you sure you want to delete the role ${ roleName }?": [
-        "Segur que voleu eliminar el càrrec ${ roleName }?"
+        "Segur que voleu eliminar el rol ${ roleName }?"
       ],
       "Are you sure you want to discard your changes?": [
         "Segur que voleu descartar els canvis?"
@@ -7945,10 +7945,10 @@
         "Demaneu a l'administrador de l'organització que configuri passarel·les."
       ],
       "Assign this role to groups by name or email.": [
-        "Assigneu aquest càrrec als grups per nom o correu electrònic."
+        "Assigneu aquest rol als grups per nom o correu electrònic."
       ],
       "Assign this role to users by name or email.": [
-        "Assigneu aquest càrrec als usuaris per nom o correu electrònic."
+        "Assigneu aquest rol als usuaris per nom o correu electrònic."
       ],
       "Assigned directly": [
         "Assignats directament"
@@ -8512,7 +8512,7 @@
         "Introduïu la contrasenya d'organització per restaurar els privilegis d'administrador. ${ learnMore }"
       ],
       "Enter the role name and description.": [
-        "Introduïu el nom i la descripció del càrrec."
+        "Introduïu el nom i la descripció del rol."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Introduïu el codi de verificació que s'ha enviat a ${ destinationText }."
@@ -8656,7 +8656,7 @@
         "S'ha eliminat el grup."
       ],
       "Group roles assigned": [
-        "S'han assignat els càrrecs de grup"
+        "S'han assignat els rols de grup"
       ],
       "Groups": [
         "Grups"
@@ -9283,7 +9283,7 @@
         "Podcast"
       ],
       "Predefined roles can't be deleted": [
-        "Els càrrecs predefinits no es poden eliminar"
+        "Els rols predefinits no es poden eliminar"
       ],
       "Preference saved": [
         "S'ha desat la preferència."
@@ -9684,8 +9684,8 @@
         "El nom serà visible per als vostres usuaris mentre tinguin la sessió iniciada."
       ],
       "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }. Click Continue to resume assigning roles.": [
-        "S'ha interromput el procés per a ${ pausedCount } ${ roleAssignmentSource }. Feu clic a Continua per reprendre l'assignació de càrrecs.",
-        "S'ha interromput el procés per a ${ pausedCount } ${ roleAssignmentSource }s. Feu clic a Continua per reprendre l'assignació de càrrecs."
+        "S'ha interromput el procés per a ${ pausedCount } ${ roleAssignmentSource }. Feu clic a Continua per reprendre l'assignació de rols.",
+        "S'ha interromput el procés per a ${ pausedCount } ${ roleAssignmentSource }s. Feu clic a Continua per reprendre l'assignació de rols."
       ],
       "The referral credit can be awarded up to 2 months after your friend's trial ended, only if your friend subscribed to a plan.": [
         "El crèdit per recomanació es pot concedir fins a dos mesos després que hagi finalitzat la prova del vostre amic, i només si aquest s'ha subscrit a un pla."
@@ -9772,10 +9772,10 @@
         "Aquesta contrasenya s'utilitza per iniciar la sessió al vostre compte de ${ BRAND_NAME }"
       ],
       "This role can't be edited": [
-        "Aquest càrrec no es pot editar"
+        "Aquest rol no es pot editar"
       ],
       "This role will have access to sensitive permissions.": [
-        "Aquest càrrec podrà accedir a permisos sensibles."
+        "Aquest rol podrà accedir a permisos sensibles."
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Aquest servei no està disponible per als usuaris que inicien la sessió amb l'inici de sessió únic."
@@ -10066,7 +10066,7 @@
         "S'ha activat l'usuari."
       ],
       "User roles assigned": [
-        "S'han assignat els càrrecs d'usuari"
+        "S'han assignat els rols d'usuari"
       ],
       "Username": [
         "Nom d'usuari"
@@ -10261,8 +10261,8 @@
         "Amb ${ AUTHENTICATOR_APP_NAME }, podeu:"
       ],
       "With ${ groupUserCount } user assigned to the role via a group": [
-        "Amb ${ groupUserCount } usuari assignat al càrrec mitjançant un grup",
-        "Amb ${ groupUserCount } usuaris assignats al càrrec mitjançant un grup"
+        "Amb ${ groupUserCount } usuari assignat al rol mitjançant un grup",
+        "Amb ${ groupUserCount } usuaris assignats al rol mitjançant un grup"
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Amb el pla ${ boldProfessionalPlan }, podeu comprar ${ boldDedicatedServers } per a la vostra organització i configurar ${ boldGateways } per controlar quins usuaris hi poden accedir."
@@ -11724,10 +11724,10 @@
         "Recompensa"
       ],
       "Role description": [
-        "Descripció del càrrec"
+        "Descripció del rol"
       ],
       "Role name": [
-        "Nom del càrrec"
+        "Nom del rol"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
@@ -12737,7 +12737,7 @@
         "Reenvia l'enllaç d'invitació"
       ],
       "Resume role assignment": [
-        "Reprèn l'assignació de càrrecs"
+        "Reprèn l'assignació de rols"
       ],
       "Revoke sessions": [
         "Revoca les sessions"
@@ -13330,7 +13330,7 @@
         "Gestió dels permisos i l'accés dels usuaris"
       ],
       "Multiple admin roles": [
-        "Varis càrrecs d'administrador"
+        "Varis rols d'administrador"
       ],
       "No streaming support": [
         "Sense suport d'estríming"
@@ -15356,7 +15356,7 @@
         "Monitor d'activitat - Compte"
       ],
       "Admin roles": [
-        "Càrrecs d'administrador"
+        "Rols d'administrador/a"
       ],
       "Customization": [
         "Personalització"
@@ -15471,7 +15471,7 @@
         "Controleu quant de temps es conserven els correus electrònics de la vostra organització"
       ],
       "Create, edit and assign admin roles": [
-        "Creeu, editeu i assigneu càrrecs d'administrador"
+        "Creeu, editeu i assigneu rols d'administrador/a"
       ],
       "Manage groups of your organization": [
         "Gestioneu els grups de la vostra organització"
@@ -17595,28 +17595,28 @@
     },
     "Spotlight": {
       "Assign delegated roles": [
-        "Assigneu càrrecs delegats"
+        "Assigneu rols delegats"
       ],
       "Assign roles": [
-        "Assignació de càrrecs"
+        "Assignació de rols"
       ],
       "Click a user's name to manage their role and permissions.": [
-        "Feu clic al nom d'un usuari per a gestionar-ne el càrrec i els permisos."
+        "Feu clic al nom d'un usuari per a gestionar-ne el rol i els permisos."
       ],
       "Click Edit to assign roles to this group and manage member access automatically.": [
-        "Feu clic a Edita per a assignar càrrecs a aquest grup i gestionar l'accés dels membres automàticament."
+        "Feu clic a Edita per a assignar rols a aquest grup i gestionar l'accés dels membres automàticament."
       ],
       "New: Roles and permissions tab": [
-        "Novetat: pestanya de càrrecs i permisos"
+        "Novetat: pestanya de rols i permisos"
       ],
       "Open this tab to grant specific permissions without full admin access.": [
         "Obriu aquesta pestanya per a concedir permisos específics sense accés d'administració total."
       ],
       "User roles available": [
-        "Càrrecs d'usuari disponibles"
+        "Rols d'usuari disponibles"
       ],
       "You can now assign roles to individual users from this tab.": [
-        "Ara podeu assignar càrrecs a usuaris individuals des d'aquesta pestanya."
+        "Ara podeu assignar rols a usuaris individuals des d'aquesta pestanya."
       ]
     },
     "sso": {
@@ -18832,13 +18832,13 @@
         "S'ha notificat el problema."
       ],
       "Role created": [
-        "S'ha creat el càrrec"
+        "S'ha creat el rol"
       ],
       "Role deleted": [
-        "S'ha eliminat el càrrec"
+        "S'ha eliminat el rol"
       ],
       "Role updated": [
-        "S'ha actualitzat el càrrec"
+        "S'ha actualitzat el rol"
       ],
       "Service account deleted": [
         "S'ha eliminat el compte de servei"
@@ -19068,7 +19068,7 @@
         "Contrasenya"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ],
       "Status": [
         "Estat"
@@ -19148,7 +19148,7 @@
         "Assistent d'escriptura ${ BRAND_NAME } Scribe"
       ],
       "${ capitalizedSource } role assignment paused": [
-        "S'ha pausat l'assignació de càrrecs de ${ capitalizedSource }"
+        "S'ha pausat l'assignació de rols de ${ capitalizedSource }"
       ],
       "${ feature } is now active": [
         "La característica ${ feature } està ara activa"
@@ -19316,7 +19316,7 @@
         "Afegeix usuaris a «${ policyName }»"
       ],
       "Admin roles": [
-        "Càrrecs d'administrador"
+        "Rols d'administrador/a"
       ],
       "Advanced configuration": [
         "Configuració avançada"
@@ -19466,7 +19466,7 @@
         "Voleu canviar de pla?"
       ],
       "Change role": [
-        "Canvia el càrrec"
+        "Canvia el rol"
       ],
       "Change second password": [
         "Canvia la segona contrasenya"
@@ -19551,7 +19551,7 @@
         "Crea una passarel·la nova"
       ],
       "Create admin role": [
-        "Crea un càrrec d'administrador/a"
+        "Crea un rol d'administrador/a"
       ],
       "Create Gateway": [
         "Crea una passarel·la"
@@ -19671,7 +19671,7 @@
         "Elimina el compte"
       ],
       "Delete admin role?": [
-        "Voleu eliminar el càrrec d'administrador?"
+        "Voleu eliminar el rol d'administrador/a?"
       ],
       "Delete from list?": [
         "Voleu eliminar-ho de la llista?"
@@ -19774,7 +19774,7 @@
         "Descàrregues"
       ],
       "Edit admin role": [
-        "Edita el càrrec d'administrador/a"
+        "Edita el rol d'administrador/a"
       ],
       "Edit billing address": [
         "Edita l'adreça de facturació"
@@ -20298,7 +20298,7 @@
         "Voleu revocar el certificat?"
       ],
       "Role details": [
-        "Detalls del càrrec"
+        "Detalls del rol"
       ],
       "SAML authentication": [
         "Autenticació SAML"
@@ -20768,7 +20768,7 @@
         "Nom"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ]
     },
     "Title subscription": {
@@ -21026,19 +21026,19 @@
         "${ PASS_APP_NAME }: Inicis de sessió segurs en tots els vostres dispositius. Inclou àlies il·limitats, compartició, 2FA integrada, etc."
       ],
       "Assigned by a group. Remove the user from the group to change this role": [
-        "Assignat per un grup. Esborreu l'usuari del grup per canviar aquest càrrec"
+        "Assignat per un grup. Esborreu l'usuari del grup per canviar aquest rol"
       ],
       "Disables end-to-end email encryption for this group": [
         "Desactiva el xifratge de correu electrònic d'extrem a extrem per a aquest grup"
       ],
       "External address - cannot be granted the roles and permissions assigned to this group.": [
-        "Adreça externa: no se li poden atorgar els càrrecs i permisos assignats a aquest grup."
+        "Adreça externa: no se li poden atorgar els rols i permisos assignats a aquest grup."
       ],
       "External address - disables end-to-end email encryption for this group, and no encrypted resources will be shared with this user.": [
         "Adreça externa: desactiva el xifratge d'extrem a extrem de correu electrònic per a aquest grup i no es compartirà cap recurs xifrat amb aquest usuari."
       ],
       "External address — No end-to-end encryption or resource sharing, and roles and permissions can't be assigned.": [
-        "Adreça externa: sense xifratge d'extrem a extrem ni compartició de recursos i no es poden assignar càrrecs ni permisos."
+        "Adreça externa: sense xifratge d'extrem a extrem ni compartició de recursos i no es poden assignar rols ni permisos."
       ],
       "Group membership paused": [
         "Pertinença al grup en pausa"
@@ -21047,10 +21047,10 @@
         "L'activació de l'usuari està pendent"
       ],
       "Resuming role assignment": [
-        "S'està reprenent l'assignació de càrrecs"
+        "S'està reprenent l'assignació de rols"
       ],
       "Role assignment paused": [
-        "S'ha pausat l'assignació de càrrecs"
+        "S'ha pausat l'assignació de rols"
       ],
       "Sending member invitation": [
         "S'està enviant l'invitació al membre."
@@ -21071,7 +21071,7 @@
         "S'està esperant que l'usuari accepti la invitació."
       ],
       "You don't have permission to assign this role": [
-        "No teniu permís per assignar aquest càrrec"
+        "No teniu permís per assignar aquest rol"
       ]
     },
     "Tooltip for members table": {
@@ -21142,7 +21142,7 @@
         "Conversió de moneda"
       ],
       "Gift card": [
-        "Regal"
+        "Targeta regal"
       ],
       "Migration": [
         "Migració"
@@ -21367,7 +21367,7 @@
         "(via grup)"
       ],
       "Add delegated roles to a user to grant them only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
-        "Assigneu càrrecs delegats a un usuari per concedir-li només els permisos específics que necessiti. D'aquesta manera, mantindreu separat el poder d'administració total i el vostre entorn serà segur."
+        "Assigneu rols delegats a un usuari per concedir-li només els permisos específics que necessiti. D'aquesta manera, mantindreu separat el poder d'administrador total i el vostre entorn serà segur."
       ],
       "Add multiple users": [
         "Afegeix diversos usuaris"
@@ -21397,7 +21397,7 @@
         "Correu electrònic"
       ],
       "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
-        "Els càrrecs existents es mantenen actius fins que s'eliminen. El vostre pla només us permet assignar el càrrec d'administrador/a de l'organització."
+        "Els rols existents es mantenen actius fins que s'eliminen. El vostre pla només us permet assignar el rol d'administrador/a de l'organització."
       ],
       "General": [
         "General"
@@ -21409,7 +21409,7 @@
         "Gestioneu tots els usuaris, grups, seguretat, facturació i configuracions del sistema."
       ],
       "Manage users and groups, assign roles, and allocate licenses to members.": [
-        "Gestioneu usuaris i grups, assigneu càrrecs i distribuïu llicències als membres."
+        "Gestioneu usuaris i grups, assigneu rols i distribuïu llicències als membres."
       ],
       "Manages security settings and can view all event logs and user details.": [
         "Gestiona la configuració de seguretat i pot veure tots els registres d'esdeveniments i detalls dels usuaris."
@@ -21427,7 +21427,7 @@
         "Recordeu compartir els detalls d'inici de sessió amb l'usuari."
       ],
       "Roles and permissions": [
-        "Càrrecs i permisos"
+        "Rols i permisos"
       ],
       "Save": [
         "Desa"
@@ -21442,7 +21442,7 @@
         "Això crearà una adreça nova de ${ MAIL_APP_NAME }."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per a utilitzar càrrecs d'administrador."
+        "Milloreu a un pla compatible per a utilitzar rols d'administrador."
       ],
       "User created": [
         "S'ha creat l'usuari"
@@ -21454,13 +21454,13 @@
         "Assistent d'escriptura"
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "No podeu canviar el càrrec d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
+        "No podeu canviar el rol d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "No podeu canviar els vostres propis càrrecs. Demaneu a un altre administrador que ho faci."
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Podreu assignar càrrecs un cop l'usuari hagi acceptat la invitació."
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ]
     },
     "Users table: badge": {

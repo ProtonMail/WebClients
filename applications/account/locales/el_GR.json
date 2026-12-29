@@ -12149,12 +12149,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ενεργοποιώντας αυτή τη ρύθμιση, θα μπορείτε να συνδεθείτε μόνο με το όνομα χρήστη σας, **${ username }**, ή με το **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Κλήσεις προς το API του ${ LUMO_APP_NAME } από τον οργανισμό σας."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Κλήσεις προς το API του ${ TRANSLATE_APP_NAME } από τον οργανισμό σας. Χρεώνονται από τις ίδιες πιστώσεις με το API του ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Μπορείτε να έχετε πρόσβαση στην ενεργή σας συνεδρία;"
       ],
@@ -12187,12 +12181,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Οι αλλαγές στην προεπιλεγμένη γλώσσα και ώρα αντικατοπτρίζονται στο web. Για να αλλάξετε την προεπιλογή για τις εφαρμογές για κινητά, μεταβείτε στις ρυθμίσεις της συσκευής σας."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Ο αριθμός των χαρακτήρων εκτιμάται από τα διακριτικά που χρεώνονται, με αναλογία ${ ESTIMATED_CHARACTERS_PER_TOKEN } χαρακτήρες ανά διακριτικό. Οι πιστώσεις που χρησιμοποιήθηκαν είναι ακριβείς."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Χαρακτήρες που μεταφράστηκαν και πιστώσεις που χρησιμοποιήθηκαν από κάθε μέλος τις τελευταίες 30 ημέρες, καθώς και ποιοι έχουν δικαίωμα χρήσης του API. Ο αριθμός των χαρακτήρων εκτιμάται βάσει των διακριτικών που χρεώθηκαν."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Ελέγξτε αν η φράση ανάκτησής σας μπορεί να χρησιμοποιηθεί για την πλήρη ανάκτηση του λογαριασμού σας."
@@ -13855,9 +13843,6 @@
       "Password verified": [
         "Ο κωδικός πρόσβασης επαληθεύτηκε."
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Πληρώνετε μόνο για τους χαρακτήρες που στέλνετε προς μετάφραση. Οι τιμές σε πιστώσεις ανά 1 εκατομμύριο χαρακτήρες."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Οι πληρωμές προστατεύονται με κρυπτογράφηση TLS και με Ελβετικούς νόμους περί απορρήτου."
       ],
@@ -14920,9 +14905,6 @@
       "Today": [
         "Σήμερα"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Διακριτικά και πιστώσεις που χρησιμοποιήθηκαν από κάθε μέλος τις τελευταίες 30 ημέρες, καθώς και ποιοι μπορούν να χρησιμοποιήσουν το API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Προσθέστε χρήματα στο υπόλοιπο του API σας στο ${ LUMO_SHORT_APP_NAME }. Η χρήση του API αφαιρείται από αυτό το υπόλοιπο."
       ],
@@ -15798,12 +15780,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Το πρόγραμμα περιήγησής σας απέκλεισε τη νέα καρτέλα."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Οι κλήσεις σας προς το API του ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Οι κλήσεις σας προς το API του ${ TRANSLATE_APP_NAME }. Πληρώνονται από τις ίδιες πιστώσεις με το API του ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Τα δεδομένα σας είναι έτοιμα για εισαγωγή από ${ importedEmailAddressStrong } στον λογαριασμό σας στο ${ BRAND_NAME }."
@@ -17023,15 +16999,6 @@
       "Category": [
         "Κατηγορία"
       ],
-      "Characters": [
-        "Χαρακτήρες"
-      ],
-      "Characters in": [
-        "Εισερχόμενοι χαρακτήρες"
-      ],
-      "Characters out": [
-        "Εξερχόμενοι χαρακτήρες"
-      ],
       "Choose a name for the generated certificate file": [
         "Επιλέξτε όνομα για το παραγόμενο αρχείο πιστοποιητικού"
       ],
@@ -17539,9 +17506,6 @@
       ],
       "Inherit color from parent folder": [
         "Κληρονόμηση χρώματος από τον γονικό φάκελο"
-      ],
-      "Input": [
-        "Εισαγωγή"
       ],
       "Input tokens": [
         "Διακριτικά εισόδου"
@@ -18329,9 +18293,6 @@
       ],
       "Token name": [
         "Όνομα διακριτικού"
-      ],
-      "Tokens": [
-        "Διακριτικά"
       ],
       "Total": [
         "Σύνολο"
@@ -29769,9 +29730,6 @@
       ],
       "Pause list": [
         "Λίστα παύσης"
-      ],
-      "Pay as you go": [
-        "Πληρώνετε με τη χρήση"
       ],
       "Pay invoice": [
         "Πληρωμή τιμολογίου"

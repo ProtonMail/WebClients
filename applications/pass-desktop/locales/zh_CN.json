@@ -1014,6 +1014,9 @@
       "A biometric unlock check is already in progress.": [
         "生物识别解锁检查正在进行中。"
       ],
+      "A desktop unlock check is already in progress.": [
+        "桌面解锁检查正在进行中。"
+      ],
       "A domain ownership must be verified first.": [
         "必须首先验证域名所有权。"
       ],
@@ -1028,6 +1031,9 @@
       ],
       "An error occurred while resuming your session": [
         "恢复会话时发生错误"
+      ],
+      "Authentication error": [
+        "认证错误"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
         "身份验证失败。请确认您的 ${ BRAND_NAME } 密码以继续导出"
@@ -1196,6 +1202,9 @@
       ],
       "Failed to delete the mailbox": [
         "删除邮箱失败"
+      ],
+      "Failed to edit user's access.": [
+        "修改用户权限失败。"
       ],
       "Failed to load access tokens": [
         "无法加载访问令牌"
@@ -1951,6 +1960,9 @@
       "Didn't receive the code?": [
         "没有收到验证码？"
       ],
+      "Disabling auto-lock": [
+        "禁用自动锁定"
+      ],
       "Disabling auto-lock failed": [
         "禁用自动锁定失败"
       ],
@@ -1989,6 +2001,9 @@
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
         "发送到别名的邮件会转发到您的邮箱。一个别名可以拥有多个邮箱：这对您和朋友共享一个别名非常有用。"
+      ],
+      "Emptying trash...": [
+        "正在清空回收站..."
       ],
       "Enable auto-locking to secure your data": [
         "启用自动锁定功能，确保数据安全"
@@ -2503,6 +2518,9 @@
       "Press Enter to copy": [
         "按回车键以复制"
       ],
+      "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
+        "由 ${ PROTON_SENTINEL_LINK }（我们的高级账户保护方案）提供保护"
+      ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
         "按字段排序（标题优先，然后是用户名或邮箱、网站、备注）和匹配精度（精确匹配、开头匹配、包含匹配）。"
       ],
@@ -2547,6 +2565,9 @@
       ],
       "Restoring items from trash": [
         "正在从回收站中恢复项目"
+      ],
+      "Restoring trashed items...": [
+        "正在还原回收站中的项目..."
       ],
       "Scan to download": [
         "扫描以下载"
@@ -2823,6 +2844,9 @@
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "升级您的套餐即可创建访问令牌并通过编程方式使用 ${ PASS_APP_NAME }。"
+      ],
+      "User's access removed": [
+        "用户权限已被撤销"
       ],
       "User's access successfully updated": [
         "用户访问权限成功更新"

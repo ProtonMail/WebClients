@@ -3416,10 +3416,10 @@
         "注意："
       ],
       "This event occurrence was canceled.": [
-        "この予定の繰り返し1回分がキャンセルされました。"
+        "この個別の予定がキャンセルされました。"
       ],
       "This event occurrence was updated.": [
-        "この予定の繰り返しは更新されました。"
+        "この個別の予定は更新されました。"
       ],
       "This event was updated.": [
         "この予定は更新されました。"
@@ -5794,10 +5794,10 @@
         "数字"
       ],
       "Occurrences previously updated by the organizer will be kept, but some of your answers will be lost.": [
-        "主催者が以前に更新した繰り返しは保持されますが、入力した回答の一部は失われます。"
+        "主催者が以前に更新した個別の予定は保持されますが、入力した回答の一部は失われます。"
       ],
       "Occurrences previously updated by the organizer will be kept.": [
-        "主催者が以前に更新した繰り返しは保持されます。"
+        "主催者が以前に更新した個別の予定は保持されます。"
       ],
       "On public WiFi networks": [
         "公衆Wi-Fiネットワークでは"
@@ -5845,7 +5845,7 @@
         "PGP/Inline はプレーンテキスト形式のみと互換性があります。"
       ],
       "PGP/MIME automatically sends the message using the current composer mode.": [
-        "PGP/MIME は、現在の作成者のモードを使用して自動的にメッセージを送信します。"
+        "PGP/MIME は、現在のメール作成画面のモードを使用して自動的にメッセージを送信します。"
       ],
       "Please authenticate your payment in the verification tab.": [
         "認証タブで支払いを認証してください。"
@@ -5995,7 +5995,7 @@
         "一部の政府は、特定のウェブサイトへのアクセスをブロックまたは制限します。VPNは、活動とユーザー情報をプライベートに保ちながら、検閲を回避するのに役立ちます。"
       ],
       "Some of your answers to occurrences previously updated by the organizer will be lost.": [
-        "主催者が以前に更新した繰り返しに対する回答の一部は失われます。"
+        "主催者が以前に更新した個別の予定に対する回答の一部は失われます。"
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "一部のウェブサイトやストリーミングサービスは、地域ごとにコンテンツをブロックします。VPNを通じると、制限を乗り越えて、自由にインターネットを利用できるようになります。"
@@ -6100,7 +6100,7 @@
         "このメールアドレスはサインインしているアカウントに紐付けられていません。このメールアドレスを使用するには、${ switchAccountButton }を押してください。"
       ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
-        "この予定は主催者が更新しました。このシリーズのこの繰り返しのみ、回答を変更してよろしいですか？"
+        "この予定は主催者が更新しました。このシリーズのこの個別の予定のみ、回答を変更してよろしいですか？"
       ],
       "This event has been updated by the organizer. Would you like to delete this event?": [
         "主催者がこの予定を更新しました。この予定を削除しますか？"
@@ -12387,7 +12387,7 @@
         "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
-        "「自動」はこのユーザーに送信する際に作成者の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
+        "「自動」はこのユーザーに送信する際にメール作成画面の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "システムの昼夜モードに同期して、昼と夜の好みのテーマを自動的に切り替えます"

@@ -1123,7 +1123,7 @@
         "Não foi possível concluir a autenticação. Confirme a sua palavra-passe do ${ BRAND_NAME } para poder prosseguir com a exportação."
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "Não foi possível autenticar. Confirme a sua palavra-passe de segurança para prosseguir com a exportação."
+        "Não foi possível autenticar. Confirme a sua palavra-passe de backup para prosseguir com a exportação."
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
         "Não foi possível autenticar. Confirme a sua palavra-passe adicional para prosseguir com a exportação."
@@ -1432,7 +1432,7 @@
         "Não foi possível remover as ligações seguras inativas."
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
         "A palavra-passe está incorreta. Tente novamente."
@@ -1627,7 +1627,7 @@
         "Ocorreu um problema ao iniciar o ${ PASS_SHORT_APP_NAME }. Se o problema persistir, contacte o nosso serviço de apoio ao cliente para obter assistência."
       ],
       "Wrong backup password": [
-        "A palavra-passe de segurança está incorreta."
+        "A palavra-passe de backup está incorreta."
       ],
       "Wrong extra password": [
         "A palavra-passe adicional está incorreta."
@@ -1876,7 +1876,7 @@
         "O acesso ao ${ PASS_APP_NAME } exigirá sempre a sua palavra-passe da ${ BRAND_NAME }."
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
-        "O acesso ao ${ PASS_APP_NAME } exigirá sempre a sua palavra-passe de segurança."
+        "O acesso ao ${ PASS_APP_NAME } exigirá sempre a sua palavra-passe de backup."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
         "O acesso ao ${ PASS_APP_NAME } exigirá sempre a sua palavra-passe adicional."
@@ -2600,25 +2600,25 @@
         "Confirme a sua palavra-passe do ${ BRAND_NAME } para exportar os seus dados do ${ PASS_APP_NAME }."
       ],
       "Please confirm your backup password": [
-        "Confirme a sua palavra-passe de segurança."
+        "Confirme a sua palavra-passe de backup."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Confirme a palavra-passe de segurança para o bloqueio automático com biometria."
+        "Confirme a palavra-passe de backup para o bloqueio automático com biometria."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Confirme a palavra-passe de segurança para o bloqueio automático com a sua palavra-passe."
+        "Confirme a palavra-passe de backup para o bloqueio automático com a sua palavra-passe."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Confirme a sua palavra-passe de segurança para ativar o modo offline."
+        "Confirme a sua palavra-passe de backup para ativar o modo offline."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Confirme a sua palavra-passe de segurança para exportar os seus dados do ${ PASS_APP_NAME }."
+        "Confirme a sua palavra-passe de backup para exportar os seus dados do ${ PASS_APP_NAME }."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
-        "Confirme a palavra-passe de segurança para cancelar o registo do bloqueio atual."
+        "Confirme a palavra-passe de backup para cancelar o registo do bloqueio atual."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Confirme a palavra-passe de segurança para atualizar o tempo de bloqueio automático."
+        "Confirme a palavra-passe de backup para atualizar o tempo de bloqueio automático."
       ],
       "Please confirm your extra password": [
         "Confirme a palavra-passe adicional."
@@ -2852,7 +2852,7 @@
         "Iniciar o ${ PASS_APP_NAME } offline irá requerer a sua palavra-passe ${ BRAND_NAME }."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
-        "Iniciar o ${ PASS_APP_NAME } offline exigirá a sua palavra-passe de segurança."
+        "Iniciar o ${ PASS_APP_NAME } offline exigirá a sua palavra-passe de backup."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
         "Iniciar o ${ PASS_APP_NAME } offline irá requerer a sua palavra-passe adicional."
@@ -3039,7 +3039,7 @@
         "Desbloqueie o ${ PASS_SHORT_APP_NAME } com a sua palavra-passe da ${ BRAND_NAME }"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "Desbloqueie o ${ PASS_SHORT_APP_NAME } com a palavra-passe de segurança."
+        "Desbloqueie o ${ PASS_SHORT_APP_NAME } com a palavra-passe de backup."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
         "Desbloqueie o ${ PASS_SHORT_APP_NAME } com a sua palavra-passe adicional"
@@ -3153,7 +3153,7 @@
         "Pode utilizar a sua palavra-passe da ${ BRAND_NAME } para aceder ao ${ PASS_SHORT_APP_NAME } offline."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Agora pode utilizar a sua palavra-passe de segurança para aceder ao ${ PASS_SHORT_APP_NAME } offline"
+        "Agora pode utilizar a sua palavra-passe de backup para aceder ao ${ PASS_SHORT_APP_NAME } offline"
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Agora pode utilizar a palavra-passe adicional para aceder ao ${ PASS_SHORT_APP_NAME } offline."
@@ -3494,7 +3494,7 @@
         "Bloqueio automático após"
       ],
       "Backup password": [
-        "Palavra-passe de segurança"
+        "Palavra-passe de backup"
       ],
       "Bank Account": [
         "Conta bancária"
@@ -5428,7 +5428,7 @@
         "Introduza a palavra-passe do ${ BRAND_NAME }"
       ],
       "Enter your backup password": [
-        "Introduza a sua palavra-passe de segurança"
+        "Introduza a sua palavra-passe de backup"
       ],
       "Enter your extra password": [
         "Introduza a palavra-passe adicional"

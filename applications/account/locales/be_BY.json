@@ -3460,7 +3460,7 @@
         "Стварайце і рэдагуйце з упэўненасцю"
       ],
       "Data breaches are on the rise. For businesses, a single breach can result in stolen customer data, regulatory penalties, lost revenue, and lasting reputational damage. Luckily, your team can prevent most breaches with the right mix of security practices, technology, and awareness.": [
-        "Колькасць парушэнняў даных павялічваецца. Для бізнесу аднаразовае парушэнне можа прывесці да выкрадання кліенцкіх даных, штрафаў з боку рэгулятара, страты даходу і доўгачасовага пашкоджання рэпутацыі. На шчасце, ваша каманда можа прадухіліць большасць парушэнняў з дапамогай правільнага спалучэння метадаў бяспекі, тэхналогій і ўсведамлення."
+        "Колькасць уцечак даных павялічваецца. Для бізнесу аднаразовая ўцечка можа прывесці да выкрадання кліенцкіх даных, штрафаў з боку рэгулятара, страты даходу і доўгачасовага пашкоджання рэпутацыі. На шчасце, ваша каманда можа прадухіліць большасць уцечак даных з дапамогай правільнага спалучэння метадаў бяспекі, тэхналогій і ўсведамлення."
       ],
       "DeGoogle your life": [
         "Ізалюйце сваё жыццё ад Google"
@@ -3511,7 +3511,7 @@
         "Як дасягнуць стану пустой паштовай скрыні: парады па арганізацыі паштовай скрыні з прыярытэтам прыватнасці"
       ],
       "How to prevent data breaches in your business": [
-        "Як прадухіліць парушэнні даных у вашым бізнесе"
+        "Як прадухіліць уцечкі даных у вашым бізнесе"
       ],
       "iCloud is not private by default. Here's what Apple can see in iCloud.": [
         "Прадвызначана iCloud не з'яўляецца прыватным. Вось што Apple можа бачыць у iCloud."
@@ -3577,7 +3577,7 @@
         "Абараніце свае дзелавыя зносіны"
       ],
       "Protect your company from data breaches and make remote work safer with an enterprise VPN.": [
-        "Абараніце сваю кампанію ад парушэнняў бяспекі даных і зрабіце аддаленую працу больш бяспечнай з карпаратыўным VPN."
+        "Абараніце сваю кампанію ад уцечак даных і зрабіце аддаленую працу больш бяспечнай з карпаратыўным VPN."
       ],
       "Protect your company with strong passwords and safe sharing.": [
         "Абараніце сваю кампанію надзейнымі паролямі і бяспечным абагульваннем."
@@ -3673,7 +3673,7 @@
         "Працуеце з канфідэнцыяльнымі данымі? Выкарыстоўвайце ${ MAIL_APP_NAME }, каб абараніць свае зносіны і ўмацаваць давер кліентаў."
       ],
       "Worried about data breaches?": [
-        "Вас турбуюць парушэнні даных?"
+        "Вас турбуюць уцечкі даных?"
       ],
       "Write, edit and collaborate on documents securely with ${ DOCS_APP_NAME }.": [
         "Пішыце, рэдагуйце і сумесна працуйце над дакументамі бяспечна з ${ DOCS_APP_NAME }."
@@ -12433,12 +12433,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Уключыўшы гэта, вы зможаце ўваходзіць толькі пад імем карыстальніка, **${ username }**, або праз **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Запыты вашай арганізацыі да API ${ LUMO_APP_NAME }."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Запыты вашай арганізацыі да API ${ TRANSLATE_APP_NAME }. Яны аплачваюцца з тых жа крэдытаў, што і API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Ці ёсць у вас доступ да актыўнага сеанса?"
       ],
@@ -12471,12 +12465,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Змены прадвызначанай мовы і часу адлюстроўваюцца ў вэбе. Каб змяніць прадвызначанае для мабільных праграм, перайдзіце ў налады на прыладзе."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Колькасць сімвалаў ацэньваецца па аплачаных токенах: ${ ESTIMATED_CHARACTERS_PER_TOKEN } сімвалы на токен. Выкарыстаныя крэдыты ўлічваюцца дакладна."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Перакладзеныя сімвалы і крэдыты, выкарыстаныя кожным удзельнікам за апошнія 30 дзён, а таксама хто можа карыстацца API. Колькасць сімвалаў ацэньваецца па аплачаных токенах."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Праверце, ці можа быць выкарыстана ваша фраза аднаўлення для поўнага аднаўлення вашага ўліковага запісу."
@@ -13322,7 +13310,7 @@
         "З'явіліся праблемы? ${ contactSupport }"
       ],
       "Help an organization protect sensitive data from breaches and surveillance": [
-        "Дапамажыце арганізацыі абараніць канфідэнцыйныя даныя ад парушэнняў і сачэння"
+        "Дапамажыце арганізацыі абараніць канфідэнцыйныя даныя ад уцечак даных і сачэння"
       ],
       "here": [
         "тут"
@@ -14161,9 +14149,6 @@
       "Password verified": [
         "Пароль спраўджаны."
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Плаціце толькі за сімвалы, якія адпраўляеце на пераклад. Цэны ў крэдытах за 1 млн сімвалаў."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Плацяжы абаронены шыфраваннем TLS і швейцарскімі законамі аб прыватнасці."
       ],
@@ -14864,7 +14849,7 @@
         "Спасылка для паведамлення пра тое, што вы не наладзілі ўліковы запіс ${ BRAND_NAME }, пратэрмінавана. Звяжыцеся з нашай камандай падтрымкі, каб вырашыць гэту праблему."
       ],
       "The most recent data update, excluding breaches.": [
-        "Апошняе абнаўленне даных без уліку парушэнняў."
+        "Апошняе абнаўленне даных без уліку ўцечак даных."
       ],
       "The most secure and private two-factor authentication app, that's free and open-source.": [
         "Самая бяспечная і прыватная праграма двухфактарнай аўтэнтыфікацыі, бясплатная і з адкрытым зыходным кодам."
@@ -15243,9 +15228,6 @@
       ],
       "Today": [
         "Сёння"
-      ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Токены і крэдыты, выкарыстаныя кожным членам за апошнія 30 дзён, а таксама інфармацыя пра тое, хто можа выкарыстоўваць API."
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Папоўніце баланс API ${ LUMO_SHORT_APP_NAME }. Выкарыстанне API спісваецца з гэтага балансу."
@@ -16146,12 +16128,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Ваш браўзер заблакіраваў новую ўкладку."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Вашы выклікі да API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Вашы выклікі да API ${ TRANSLATE_APP_NAME }. Яны аплачваюцца з тых жа крэдытаў, што і API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Вашы даныя з ${ importedEmailAddressStrong } гатовыя да імпартавання ў ваш уліковы запіс ${ BRAND_NAME }."
@@ -17389,15 +17365,6 @@
       "Category": [
         "Катэгорыя"
       ],
-      "Characters": [
-        "Сімвалы"
-      ],
-      "Characters in": [
-        "Сімвалы ўводу"
-      ],
-      "Characters out": [
-        "Сімвалы вываду"
-      ],
       "Choose a name for the generated certificate file": [
         "Выберыце назву для згенерыраванага файла сертыфіката"
       ],
@@ -17907,9 +17874,6 @@
       ],
       "Inherit color from parent folder": [
         "Унаследаваць колер ад бацькоўскай папкі"
-      ],
-      "Input": [
-        "Увод"
       ],
       "Input tokens": [
         "Токены ўводу"
@@ -18699,9 +18663,6 @@
       ],
       "Token name": [
         "Назва токена"
-      ],
-      "Tokens": [
-        "Токены"
       ],
       "Total": [
         "Агулам"
@@ -22772,7 +22733,7 @@
         "Абвесткі пра скампраметаваныя адрасы электроннай пошты і ўразлівыя паролі"
       ],
       "Aliases for email protection from breaches": [
-        "Псеўданімы для абароны электроннай пошты ад парушэнняў"
+        "Псеўданімы для абароны электроннай пошты ад уцечак даных"
       ],
       "But you can get ${ discountPercentString } off by upgrading to **${ upsellPlanTitle }** — it’s just ${ relativePrice } extra per month.": [
         "Але вы можаце палепшыць свой тарыфны план да **${ upsellPlanTitle }** і атрымаць зніжку ў памеры ${ discountPercentString }. Гэта ўсяго на ${ relativePrice } у месяц больш."
@@ -26669,7 +26630,7 @@
     },
     "Signup: Info": {
       "10 aliases for email protection from breaches": [
-        "10 псеўданімаў для абароны электроннай пошты ад парушэнняў"
+        "10 псеўданімаў для абароны электроннай пошты ад уцечак даных"
       ],
       "Advanced security features": [
         "Пашыраныя функцыі бяспекі"
@@ -27352,10 +27313,10 @@
         "${ count } актыўнага сеанса"
       ],
       "${ count } data breach": [
-        "${ count } парушэнне даных",
-        "${ count } парушэнні даных",
-        "${ count } парушэнняў даных",
-        "${ count } парушэння даных"
+        "${ count } уцечка даных",
+        "${ count } уцечкі даных",
+        "${ count } уцечак даных",
+        "${ count } уцечкі даных"
       ],
       "${ count } person": [
         "${ count } асоба",
@@ -29912,7 +29873,7 @@
         "Адрас электроннай пошты"
       ],
       "Email breaches": [
-        "Парушэнні электроннай пошты"
+        "Уцечкі даных электроннай пошты"
       ],
       "Email categories": [
         "Катэгорыі лістоў"
@@ -30410,7 +30371,7 @@
         "Начная тэма"
       ],
       "No account information was found in any data breaches": [
-        "Звесткі пра ўліковы запіс не знойдзены ні ў адным парушэнні даных."
+        "Звесткі пра ўліковы запіс не знойдзены ні ў адной уцечцы даных."
       ],
       "No events": [
         "Няма падзей"
@@ -30513,9 +30474,6 @@
       ],
       "Pause list": [
         "Спіс прыпыненых"
-      ],
-      "Pay as you go": [
-        "Аплата па меры выкарыстання"
       ],
       "Pay invoice": [
         "Аплаціць рахунак"
@@ -32265,10 +32223,10 @@
         "Набор прыватнасці з бяспечнай электроннай поштай, ${ VPN_SHORT_APP_NAME }, воблачным сховішчам і менеджарам пароляў у адным камплекце. Усяго на **${ priceString }** больш штомесяц."
       ],
       "Protect your organization from data breaches with ${ PLAN_NAMES[plan] }.": [
-        "Абараніце сваю арганізацыю ад парушэнняў даных з дапамогай ${ PLAN_NAMES[plan] }."
+        "Абараніце сваю арганізацыю ад уцечак даных з дапамогай ${ PLAN_NAMES[plan] }."
       ],
       "Protect your organization from data breaches with ${ VPN_APP_NAME } for Business.": [
-        "Абараніце сваю арганізацыю ад парушэнняў даных з дапамогай ${ VPN_APP_NAME } for Business."
+        "Абараніце сваю арганізацыю ад уцечак даных з дапамогай ${ VPN_APP_NAME } for Business."
       ],
       "Unlimited privacy for up to ${ FAMILY_MAX_USERS } people. From only ${ priceString }/month.": [
         "Неабмежаваная прыватнасць (да ${ FAMILY_MAX_USERS } асоб). Усяго ад ${ priceString }/месяц."

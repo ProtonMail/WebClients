@@ -1046,7 +1046,7 @@
         "SPF ${ WIKIPEDIA_LINK_SPF } este o metodă de autentificare a e-mailului concepută pentru a detecta falsificarea adreselor expeditorului în timpul livrării mesajelor. Configurarea SPF este foarte recomandată pentru a reduce șansele ca e-mailurile dumneavoastră să ajungă în folderul Spam al destinatarului."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Porniți monitorizarea încălcărilor de date legate de conturile create cu adresa de e-mail și aliasurile hide-my-email."
+        "Porniți monitorizarea breșelor de date legate de conturile create cu adresa de e-mail și aliasurile hide-my-email."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
         "Internetul ascuns este o parte ascunsă a internetului unde informațiile personale furate, cum ar fi identitățile, pot fi cumpărate și vândute."
@@ -1273,7 +1273,7 @@
         "Căsuța poștală nu a putut fi modificată."
       ],
       "Failed to create access token": [
-        "Codul de acces nu a putut fi creat."
+        "Tokenul de acces nu a putut fi creat."
       ],
       "Failed to create domain": [
         "Domeniul nu a putut fi creat."
@@ -1288,7 +1288,7 @@
         "Contactul nu s-a putut crea."
       ],
       "Failed to delete access token": [
-        "Codul de acces nu a putut fi șters."
+        "Tokenul de acces nu a putut fi șters."
       ],
       "Failed to delete domain": [
         "Domeniul nu a putut fi șters."
@@ -1314,13 +1314,13 @@
         "Accesul utilizatorului nu a putut fi editat."
       ],
       "Failed to load access tokens": [
-        "Nu s-au putut încărca codurile de acces."
+        "Nu s-au putut încărca tokenurile de acces."
       ],
       "Failed to load breaches for this address": [
-        "Încălcările pentru această adresă nu au putut fi încărcate."
+        "Breșele de date pentru această adresă nu au putut fi încărcate."
       ],
       "Failed to load breaches for this email alias": [
-        "Încălcările pentru acest alias e-mail nu au putut fi încărcate."
+        "Breșele de date pentru acest alias e-mail nu au putut fi încărcate."
       ],
       "Failed to load domain settings.": [
         "Setările domeniului nu au putut fi încărcate."
@@ -1356,7 +1356,7 @@
         "Verificarea pentru e-mailul personalizat nu a putut fi retrimisă."
       ],
       "Failed to resolve breaches for this address": [
-        "Nu s-au putut rezolva încălcările pentru această adresă."
+        "Nu s-au putut rezolva breșele de date pentru această adresă."
       ],
       "Failed to restore items from trash": [
         "Elementele nu au putut fi restaurate din gunoi."
@@ -1864,9 +1864,9 @@
         "Trimise: ${ repliedEmailsCount }"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } încălcare detectată",
-        "${ row.breachCount } încălcări detectate",
-        "${ row.breachCount } de încălcări detectate"
+        "${ row.breachCount } breșă de date detectată",
+        "${ row.breachCount } breșe de date detectate",
+        "${ row.breachCount } de breșe de date detectate"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } membru)",
@@ -1913,13 +1913,13 @@
         "Accesul la ${ PASS_APP_NAME } va necesita amprenta digitală sau codul PIN al dispozitivului."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Codul de acces „${ action.token.Name }” este deja expirat. Dacă este șters, nu va mai fi afișat."
+        "Tokenul de acces „${ action.token.Name }” este deja expirat. Dacă este șters, nu va mai fi afișat."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
-        "Codul de acces „${ action.token.Name }” va înceta să funcționeze imediat. Această acțiune nu poate fi anulată."
+        "Tokenul de acces „${ action.token.Name }” va înceta să funcționeze imediat. Această acțiune nu poate fi anulată."
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
-        "Codurile de acces, utilizate împreună cu ${ passCliLink }, vă permit să automatizați CI/CD sau să acordați agentului de inteligență artificială acces limitat la ceea ce are nevoie pentru a-și executa sarcina."
+        "Tokenurile de acces, utilizate împreună cu ${ passCliLink }, vă permit să automatizați CI/CD sau să acordați agentului de inteligență artificială acces limitat la ceea ce are nevoie pentru a-și executa sarcina."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Adăugați o metodă de plată pentru ca abonamentul să continue când se încheie versiunea de încercare."
@@ -1961,10 +1961,10 @@
         "Vor fi șterse și toate aliasurile care utilizează căsuța poștală ${ emailJSX }."
       ],
       "All breaches for this address were resolved": [
-        "Toate încălcările pentru această adresă au fost rezolvate."
+        "Toate breșele de date pentru această adresă au fost rezolvate."
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
-        "Toate încălcările actuale vor fi marcate ca rezolvate. În caz de viitoare încălcări ale datelor, veți primi o notificare."
+        "Toate breșele de date actuale vor fi marcate ca rezolvate. În caz de viitoare breșe de date, veți primi o notificare."
       ],
       "All inactive secure links were removed": [
         "Toate linkurile securizate inactive au fost eliminate."
@@ -2012,7 +2012,7 @@
         "Datele biometrice vor fi dezactivate și vor trebui reactivate."
       ],
       "Breaches detected": [
-        "Încălcări detectate"
+        "Breșe de date detectate"
       ],
       "Bring your existing passwords into ${ PASS_APP_NAME }.": [
         "Aduceți parolele existente în ${ PASS_APP_NAME }."
@@ -2075,7 +2075,7 @@
         "Felicitări, accesul v-a fost confirmat."
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Contactați-vă administratorul pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
+        "Contactați-vă administratorul pentru a crea tokenuri de acces și a folosi ${ PASS_APP_NAME } programatic."
       ],
       "Copied to clipboard": [
         "Copiat în clipboard."
@@ -2503,7 +2503,7 @@
         "Încă nu există activități înregistrate."
       ],
       "No breaches detected": [
-        "Nu s-au detectat încălcări"
+        "Nu s-au detectat breșe de date"
       ],
       "No network connection": [
         "Nu există conexiune la rețea."
@@ -3104,13 +3104,13 @@
         "Faceți upgrade pentru a debloca caracteristicile premium"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Faceți upgrade la ${ PASS_APP_NAME } Plus pentru a crea coduri de acces și a utiliza ${ PASS_APP_NAME } în mod programatic."
+        "Faceți upgrade la ${ PASS_APP_NAME } Plus pentru a crea tokenuri de acces și a utiliza ${ PASS_APP_NAME } în mod programatic."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Faceți upgrade la un plan cu plată pentru a crea seifuri multiple."
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Faceți upgrade planului pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
+        "Faceți upgrade planului pentru a crea tokenuri de acces și a folosi ${ PASS_APP_NAME } programatic."
       ],
       "User's access removed": [
         "Accesul utilizatorului a fost eliminat."
@@ -3256,16 +3256,16 @@
         "Contul se va deconecta și trebuie să vă reconectați pe toate celelalte dispozitive."
       ],
       "You will be notified of data breaches for these email addresses.": [
-        "Veți primi notificări despre încălcările de date pentru aceste adrese de e-mail."
+        "Veți primi notificări despre breșele de date pentru aceste adrese de e-mail."
       ],
       "You will be notified of data breaches for this email address.": [
-        "Veți primi notificări despre încălcările datelor pentru această adresă de e-mail."
+        "Veți primi notificări despre breșele de date pentru această adresă de e-mail."
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
-        "Nu veți mai primi notificări despre încălcările de date pentru aceste adrese de e-mail."
+        "Nu veți mai primi notificări despre breșele de date pentru aceste adrese de e-mail."
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "Nu veți mai primi notificări despre încălcările datelor pentru această adresă de e-mail."
+        "Nu veți mai primi notificări despre breșele de date pentru această adresă de e-mail."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
         "Nu veți mai avea acces la partajare, A2F și alte caracteristici avansate în ${ PASS_APP_NAME }."
@@ -3474,7 +3474,7 @@
         "Setări acces"
       ],
       "Access tokens": [
-        "Coduri de acces"
+        "Tokenuri de acces"
       ],
       "Account": [
         "Cont"
@@ -4780,7 +4780,7 @@
         "${ reason } a fost activat"
       ],
       "Access token deleted": [
-        "Codul de acces a fost șters."
+        "Tokenul de acces a fost șters."
       ]
     },
     "Option": {
@@ -5304,10 +5304,10 @@
         "Expirare acces"
       ],
       "Access tokens are not included in your plan": [
-        "Codurile de acces nu sunt incluse în planul actual"
+        "Tokenurile de acces nu sunt incluse în planul actual"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
-        "Codurile de acces necesită planul ${ PASS_APP_NAME } Plus"
+        "Tokenurile de acces necesită planul ${ PASS_APP_NAME } Plus"
       ],
       "Account protection": [
         "Protecție cont"
@@ -5355,10 +5355,10 @@
         "Încălcare detectată"
       ],
       "Breaches": [
-        "Încălcări"
+        "Breșe de date"
       ],
       "Breaches detected for": [
-        "Încălcări detectate pentru"
+        "Breșe de date detectate pentru"
       ],
       "Browser permission required": [
         "Necesită permisiunea browserului"
@@ -5409,7 +5409,7 @@
         "Creare folder în „${ vaultName }”"
       ],
       "Create new access token": [
-        "Creare cod de acces nou"
+        "Creare token de acces nou"
       ],
       "Create PIN code": [
         "Creare cod PIN"
@@ -5447,7 +5447,7 @@
         "Ștergeți ${ deletedItemsCount } de elemente?"
       ],
       "Delete access token?": [
-        "Ștergeți codul de acces?"
+        "Ștergeți tokenul de acces?"
       ],
       "Delete domain": [
         "Ștergere domeniu"
@@ -5573,7 +5573,7 @@
         "Părăsiți seiful?"
       ],
       "Loading breaches...": [
-        "Se încarcă încălcările..."
+        "Se încarcă breșele de date..."
       ],
       "Low disk space": [
         "Spațiu pe disc redus"
@@ -5631,7 +5631,7 @@
         "Următor"
       ],
       "No access tokens yet": [
-        "Încă nu există coduri de acces"
+        "Încă nu există tokenuri de acces"
       ],
       "No compromised passwords": [
         "Nicio parolă compromisă"
@@ -5732,7 +5732,7 @@
         "Resetați istoricul pentru acest element?"
       ],
       "Resolved breaches": [
-        "Încălcări rezolvate"
+        "Breșe de date rezolvate"
       ],
       "Restore this version?": [
         "Restaurați această versiune?"
@@ -5911,7 +5911,7 @@
         "Folderul este gol"
       ],
       "Your new access token": [
-        "Noul cod de acces"
+        "Noul token de acces"
       ],
       "Your vault is empty": [
         "Seiful este gol"
@@ -6028,7 +6028,7 @@
         "Este necesară o descriere a problemei."
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
-        "Codul de acces a fost creat, dar unele permisiuni pentru seif nu au putut fi aplicate. Utilizați opțiunea „Gestionare acces la seif” pentru a reîncerca."
+        "Tokenul de acces a fost creat, dar unele permisiuni pentru seif nu au putut fi aplicate. Utilizați opțiunea „Gestionare acces la seif” pentru a reîncerca."
       ],
       "Addresses already invited.": [
         "Adresele sunt deja invitate."
@@ -6122,7 +6122,7 @@
         "Nu s-a putut realiza autocompletarea. Asigurați-vă că ${ PASS_APP_NAME } are permisiunile necesare și reîncercați (${ error })."
       ],
       "Failed to load breaches.": [
-        "Încărcarea încălcărilor nu a reușit."
+        "Încărcarea breșelor de date nu a reușit."
       ],
       "Folder name is required": [
         "Numele folderului este obligatoriu"
@@ -6244,7 +6244,7 @@
         "Acest alias „${ aliasEmail }” este folosit în prezent în conectarea „${ relatedLoginName }”."
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "Această adresă de e-mail nu va mai fi monitorizată pentru încălcări ale datelor."
+        "Această adresă de e-mail nu va mai fi monitorizată pentru breșe de date."
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
         "Acest element nu poate fi sugerat pentru completare automată din cauza opțiunii „${ neverModeDescriptionStrong }”. Adăugați o altă adresă URL dacă doriți ca acest element să fie completat automat."
