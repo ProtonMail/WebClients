@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 
 import { usePasswordForm } from '../../hooks/auth/usePasswordForm';
 import type { Maybe, MaybePromise } from '../../types/utils';

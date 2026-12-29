@@ -5,12 +5,12 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { Row } from '@proton/atoms/Row/Row';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 
 import { EASY_SWITCH_EMAIL_PLACEHOLDER } from '../../../../../constants';
 import { IMPORT_ERROR, ImportProvider } from '../../../../../interface';
