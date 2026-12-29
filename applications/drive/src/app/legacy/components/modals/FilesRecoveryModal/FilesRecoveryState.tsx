@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -23,10 +23,10 @@ const FilesRecoveryState = ({ onRecovery, onClose, recovering }: Props) => {
                 <div className="p-4 flex w-full">
                     <img src={keyAndFileSvg} alt={title} className="w-1/2 m-auto" />
                 </div>
-                <Alert className="my-4">
+                <Banner variant="info" className="my-4">
                     <div>{c('Info').jt`Would you like to restore your files?`}</div>
                     <div>{c('Info').jt`Recovery process might take some time.`}</div>
-                </Alert>
+                </Banner>
             </ModalTwoContent>
             <ModalTwoFooter>
                 <div className="flex justify-space-between w-full flex-nowrap">

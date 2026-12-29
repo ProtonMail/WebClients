@@ -6,6 +6,7 @@ export default createOxlintConfig({
     // The shared @proton/drive fence is skipped for this app: it owns the drive code, so it may import any folder
     // EXCEPT public/ (the surface for other apps) and internal/ (package-private).
     restrictedImports: {
+        rollout: ['deprecated-alert'],
         patterns: [
             {
                 group: ['@proton/drive/public', '@proton/drive/public/*'],

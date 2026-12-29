@@ -2,8 +2,8 @@ import React from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -59,9 +59,9 @@ const SelectLinkToShareModalContent = ({
         >
             <ModalTwoHeader title={c('Action').t`Share item`} closeButtonProps={{ disabled: loading }} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Info').t`Select an uploaded file or folder and create a link to it.`}
-                </Alert>
+                </Banner>
                 <DirectoryTreeRoot
                     roots={treeRoots}
                     toggleExpand={toggleExpand}
