@@ -9,6 +9,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { Info } from '@proton/atoms/Info/Info';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
@@ -16,7 +17,6 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import AddressesInput, { AddressesInputItem } from '@proton/components/components/addressesInput/AddressesInput';
-import DateInput from '@proton/components/components/input/DateInput';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
@@ -288,7 +288,7 @@ const AuthenticationLogs = ({
                                             <Label className="text-semibold p-0 h-6 mb-1" htmlFor="begin-date">
                                                 {c('Label (begin date/advanced search)').t`From`}
                                             </Label>
-                                            <DateInput
+                                            <DateInputField
                                                 id="start"
                                                 placeholder={c('Placeholder').t`Start date`}
                                                 value={filter.start}
@@ -309,7 +309,7 @@ const AuthenticationLogs = ({
                                             <Label className="text-semibold p-0 h-6 mb-1" htmlFor="end-date">
                                                 {c('Label (end date/advanced search)').t`To`}
                                             </Label>
-                                            <DateInput
+                                            <DateInputField
                                                 id="end"
                                                 placeholder={c('Placeholder').t`End date`}
                                                 value={filter.end}

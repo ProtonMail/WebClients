@@ -3,9 +3,9 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import IconRow from '@proton/components/components/iconRow/IconRow';
-import DateInput from '@proton/components/components/input/DateInput';
 import { TimeZoneSelector } from '@proton/components/components/timezoneSelector/TimeZoneSelector';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcClock } from '@proton/icons/icons/IcClock';
@@ -108,7 +108,7 @@ export const DateTimeRow = ({ model, setModel, displayWeekNumbers, weekStartsOn,
                                 className="flex *:min-size-auto flex-1 grow-custom"
                                 style={{ '--grow-custom': '1.25' }}
                             >
-                                <DateInput
+                                <DateInputField
                                     id={DATE_INPUT_ID}
                                     className={clsx(['flex-1', viewportWidth['<=small'] && 'h-full'])}
                                     required
@@ -155,7 +155,7 @@ export const DateTimeRow = ({ model, setModel, displayWeekNumbers, weekStartsOn,
                                 className="flex *:min-size-auto flex-1 grow-custom"
                                 style={{ '--grow-custom': '1.25' }}
                             >
-                                <DateInput
+                                <DateInputField
                                     id="event-endDate"
                                     className={clsx(['flex-1', viewportWidth['<=small'] && 'h-full'])}
                                     required

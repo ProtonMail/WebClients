@@ -3,9 +3,9 @@ import { type ReactNode, useState } from 'react';
 import { isValid } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import DateInput from '@proton/components/components/input/DateInput';
 import { END_TYPE, FREQUENCY_COUNT_MAX, MAXIMUM_DATE } from '@proton/shared/lib/calendar/constants';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import type { DateTimeModel, EventModelErrors, FrequencyModel } from '@proton/shared/lib/interfaces/calendar/Event';
@@ -72,7 +72,7 @@ const EndsRow = ({ frequencyModel, start, displayWeekNumbers, weekStartsOn, erro
                         <div className="sm:flex-1 sm:ml-2 w-custom" style={{ '--w-custom': '10rem' }}>
                             <label htmlFor={UNTIL_ID} className="sr-only">{c('Title')
                                 .t`Select event's last date`}</label>
-                            <DateInput
+                            <DateInputField
                                 id={UNTIL_ID}
                                 value={frequencyModel.ends.until}
                                 min={start.date}

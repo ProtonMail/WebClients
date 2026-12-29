@@ -6,9 +6,9 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInput } from '@proton/atoms/DateInput/DateInput';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getMinScheduleTime } from '@proton/mail-message/helpers/schedule';
 import useFutureTimeDate from '@proton/mail-message/hooks/message/useFutureTimeDate';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
@@ -67,7 +67,7 @@ const SnoozeCustomTime = ({ onClose, onLock, handleSnooze, element }: Props) => 
             <SnoozeHeader headerClasses="mb-4" />
             <div className="flex gap-2 flex-row flex-nowrap mb-6">
                 <InputField
-                    as={DateInputTwo}
+                    as={DateInput}
                     id={`snooze-message-${uid}`}
                     label={c('Label').t`Date`}
                     onChange={handleChangeDate}

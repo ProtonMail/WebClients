@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import DateInput from '@proton/components/components/input/DateInput';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -101,7 +101,7 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
                 <div className="mb-4">{c('Info').t`When do you want your message to self-destruct?`}</div>
                 <div className="flex gap-2 flex-row flex-nowrap">
                     <InputField
-                        as={DateInput}
+                        as={DateInputField}
                         id="expiration-date"
                         label={c('Label attach to date input to select a date').t`Date`}
                         onChange={(newDate?: Date) => newDate && handleDate(newDate, true)}

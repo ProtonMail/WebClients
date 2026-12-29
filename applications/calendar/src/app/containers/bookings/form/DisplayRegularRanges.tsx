@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { isSameDay, startOfToday } from 'date-fns';
 import { c } from 'ttag';
 
-import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
+import { DateInput } from '@proton/atoms/DateInput/DateInput';
 
 import type { BookingFormData, BookingRange } from '../interface';
 import { wouldOverflowDay } from '../utils/form/formHelpers';
@@ -50,7 +50,7 @@ export const DisplayRegularRanges = ({
                     <label htmlFor={`range-date-input-${range.id}`} className="sr-only">{c('label')
                         .t`Date of the booking range`}</label>
                     <div className="grow-custom flex-1 flex" style={{ '--grow-custom': '1.5' }}>
-                        <DateInputTwo
+                        <DateInput
                             id={`range-date-input-${range.id}`}
                             value={range.start}
                             min={startOfToday()}

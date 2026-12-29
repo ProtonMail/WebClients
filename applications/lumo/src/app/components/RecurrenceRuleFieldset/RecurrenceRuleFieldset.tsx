@@ -5,10 +5,10 @@ import { startOfDay } from 'date-fns';
 import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { Option } from '@proton/atoms/Option/Option';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import DateInput from '@proton/components/components/input/DateInput';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
@@ -138,7 +138,7 @@ export const RecurrenceRuleFieldset = ({
                             // translator: Accessibility label for the date selector.
                             c('collider_2025:Label').t`Date`
                         }</span>
-                        <DateInput
+                        <DateInputField
                             aria-describedby={fieldErrors?.dateTime ? `${id}-date-time-error` : undefined}
                             aria-invalid={!!fieldErrors?.dateTime}
                             aria-labelledby={`${id}-date`}

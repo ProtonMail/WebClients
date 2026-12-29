@@ -3,10 +3,10 @@ import type { FormEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
-import DateInput from '@proton/components/components/input/DateInput';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
@@ -143,7 +143,7 @@ export const FilterAndSortEventsBlock = ({
                                 <Label className="text-semibold p-0 h-6 mb-1" htmlFor="begin-date">
                                     {c('Label (begin date/advanced search)').t`From`}
                                 </Label>
-                                <DateInput
+                                <DateInputField
                                     id="start"
                                     placeholder={c('Placeholder').t`Start date`}
                                     value={filter.start}
@@ -165,7 +165,7 @@ export const FilterAndSortEventsBlock = ({
                                 <Label className="text-semibold p-0 h-6 mb-1" htmlFor="end-date">
                                     {c('Label (end date/advanced search)').t`To`}
                                 </Label>
-                                <DateInput
+                                <DateInputField
                                     id="end"
                                     placeholder={c('Placeholder').t`End date`}
                                     value={filter.end}

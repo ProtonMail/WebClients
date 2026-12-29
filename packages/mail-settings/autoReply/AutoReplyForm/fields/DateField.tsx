@@ -1,6 +1,6 @@
 import { isValid } from 'date-fns';
 
-import DateInput from '@proton/components/components/input/DateInput';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 
 import AutoReplyField from './AutoReplyField';
 
@@ -17,7 +17,7 @@ interface Props {
 const DateField = ({ id, label, value = new Date(), onChange, min, max, fullWidth = true }: Props) => {
     return (
         <AutoReplyField label={label} htmlFor={id}>
-            <DateInput
+            <DateInputField
                 id={id}
                 className={fullWidth ? 'w-full' : ''}
                 min={min}

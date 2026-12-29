@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import IconRow from '@proton/components/components/iconRow/IconRow';
-import DateInput from '@proton/components/components/input/DateInput';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { DATE_INPUT_ID, MAXIMUM_DATE, MINIMUM_DATE } from '@proton/shared/lib/calendar/constants';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
@@ -42,7 +42,7 @@ export const MiniDateTimeRows = ({ model, setModel, displayWeekNumbers, weekStar
                         className="flex *:min-size-auto flex-1 flex-column grow-custom"
                         style={{ '--grow-custom': '1.35' }}
                     >
-                        <DateInput
+                        <DateInputField
                             id={DATE_INPUT_ID}
                             className="flex-1"
                             required
@@ -71,7 +71,7 @@ export const MiniDateTimeRows = ({ model, setModel, displayWeekNumbers, weekStar
                         className="flex *:min-size-auto flex-1 flex-column grow-custom"
                         style={{ '--grow-custom': '1.35' }}
                     >
-                        <DateInput
+                        <DateInputField
                             id="event-endDate"
                             className="flex-1"
                             required
