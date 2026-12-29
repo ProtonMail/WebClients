@@ -318,6 +318,8 @@ export type SkillContext = {
     instructions?: string;
     /** Enabled skills the model may load itself with the skill tool. */
     loadable: SkillCommand[];
+    /** Handles of skills the user invoked and the model may reload. */
+    invoked: string[];
     /** Handles of invoked skills that have files the model may read. */
     readable: string[];
 };
@@ -344,7 +346,7 @@ export const resolveSkillContext = createAsyncThunk<
     async ({ texts, listFiles, desktopConnectors, lookupPool, invokedSkillRefs = [] }, { dispatch, getState }) => {
         const { status, skills } = getState().skills;
         if (status !== 'ready') {
-            return { loadable: [], readable: [] };
+            return { loadable: [], invoked: [], readable: [] };
         }
         const commands = getSkillCommands(Object.values(skills)).filter(
             (command) => !lookupPool || lookupPool.includes(getSkillSelectionId(command))
@@ -368,6 +370,7 @@ export const resolveSkillContext = createAsyncThunk<
         return {
             instructions: formatSkillInstructions(resolved, listFiles ? READ_SKILL_FILE_TOOL_NAME : undefined),
             loadable: getLoadableCommands(commands, invoked),
+            invoked: resolved.map(({ handle }) => handle),
             readable: resolved.filter(({ files }) => files.length).map(({ handle }) => handle),
         };
     }

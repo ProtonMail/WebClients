@@ -707,7 +707,7 @@ async function resolveChainSkills(
     const lookupPool = getSkillLookupPool(Object.values(state.skills.skills), invokedSkillRefs);
     try {
         const desktopConnectors = offerSkillTools ? await loadDesktopConnectorState() : undefined;
-        const { instructions, loadable, readable } = await dispatch(
+        const { instructions, loadable, invoked, readable } = await dispatch(
             resolveSkillContext({ texts, listFiles: offerSkillTools, desktopConnectors, lookupPool, invokedSkillRefs })
         ).unwrap();
         const catalogue = offerSkillTools ? formatSkillCatalogue(loadable, USE_SKILL_TOOL_NAME) : undefined;
@@ -716,6 +716,7 @@ async function resolveChainSkills(
             tools: offerSkillTools
                 ? {
                       loadable: catalogue ? loadable.map(({ handle }) => handle) : [],
+                      invoked,
                       readable,
                       desktopConnectors,
                   }
