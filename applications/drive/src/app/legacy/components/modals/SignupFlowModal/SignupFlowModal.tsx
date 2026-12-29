@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Form from '@proton/components/components/form/Form';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
 import { getDeviceName } from '@proton/drive/modules/nodes';
@@ -10,9 +10,8 @@ import useLoading from '@proton/hooks/useLoading';
 import { getDeviceByUid } from '../../utils/sdk/getDeviceByUid';
 import { type UseRenameDeviceModalProps, useRenameDeviceModalState } from './useRenameDeviceModalState';
 
-vi.mock('@proton/components/components/v2/useFormErrors', () => ({
-    __esModule: true,
-    default: vi.fn(),
+vi.mock('@proton/atoms/Form/useFormErrors', () => ({
+    useFormErrors: vi.fn(),
 }));
 
 vi.mock('@proton/app-context/useNotifications', () => ({

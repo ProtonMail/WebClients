@@ -1,6 +1,6 @@
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState'
 import DriveLogo from '@proton/components/components/logo/DriveLogo'
-import Form from '@proton/components/components/form/Form'
+import { Form } from '@proton/atoms/Form/Form'
 import { InputField } from '@proton/atoms/InputField/InputField'
 import ModalTwo from '@proton/components/components/modalTwo/Modal'
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent'
