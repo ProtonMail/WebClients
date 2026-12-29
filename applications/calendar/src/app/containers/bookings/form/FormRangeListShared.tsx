@@ -4,8 +4,8 @@ import { addMinutes, isToday, startOfDay, subMinutes } from 'date-fns';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import TimeInput from '@proton/components/components/input/TimeInput';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { convertUTCDateTimeToZone, fromUTCDate, toLocalDate } from '@proton/shared/lib/date/timezone';

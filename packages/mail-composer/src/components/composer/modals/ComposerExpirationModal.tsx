@@ -23,7 +23,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TimeInput from '@proton/components/components/input/TimeInput';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { updateExpires } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';

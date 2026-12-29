@@ -1,8 +1,10 @@
+// @vitest-environment jsdom
+
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import noop from '@proton/utils/noop';
 
-import TimeInput from './TimeInput';
+import { TimeInput } from './TimeInput';
 
 describe('TimeInput component', () => {
     it('should display a time input of type text', () => {

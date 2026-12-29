@@ -4,7 +4,7 @@ import { getHours, getMinutes, isValid, parseISO, set } from 'date-fns';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TimeInput from '@proton/components/components/input/TimeInput';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
 

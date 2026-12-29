@@ -3,9 +3,9 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import IconRow from '@proton/components/components/iconRow/IconRow';
 import DateInput from '@proton/components/components/input/DateInput';
-import TimeInput from '@proton/components/components/input/TimeInput';
 import { TimeZoneSelector } from '@proton/components/components/timezoneSelector/TimeZoneSelector';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcClock } from '@proton/icons/icons/IcClock';
