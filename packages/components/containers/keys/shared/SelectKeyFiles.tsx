@@ -4,12 +4,11 @@ import { forwardRef, useEffect, useRef } from 'react';
 import { c } from 'ttag';
 
 import type { ButtonLikeShape } from '@proton/atoms/Button/ButtonLike';
+import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import type { ThemeColorUnion } from '@proton/colors/types';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
 import { parseKeyFiles } from '@proton/shared/lib/keys/keyImport';
-
-import FileInput from '../../../components/input/FileInput';
 
 interface Props {
     onUpload: (keys: ArmoredKeyWithInfo[]) => void;
@@ -45,6 +44,7 @@ const SelectKeyFiles = (
 
     return (
         <FileInput
+            id="fileInput"
             accept=".txt,.asc"
             ref={useCombinedRefs(fileRef, ref)}
             className={className}

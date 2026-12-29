@@ -2,6 +2,7 @@ import type { ChangeEvent } from 'react';
 
 import { c } from 'ttag';
 
+import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
@@ -9,7 +10,6 @@ import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
 import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
-import FileInput from '@proton/components/components/input/FileInput';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import {
     IMPORT_CALENDAR_FAQ_URL,

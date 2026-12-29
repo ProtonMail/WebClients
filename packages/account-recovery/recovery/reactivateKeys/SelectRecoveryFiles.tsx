@@ -5,7 +5,7 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
-import FileInput from '@proton/components/components/input/FileInput';
+import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { KEY_FILE_EXTENSION } from '@proton/shared/lib/constants';
 import { readFileAsString } from '@proton/shared/lib/helpers/file';

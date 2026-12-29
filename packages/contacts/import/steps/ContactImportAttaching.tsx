@@ -3,11 +3,11 @@ import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
 import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
-import FileInput from '@proton/components/components/input/FileInput';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';

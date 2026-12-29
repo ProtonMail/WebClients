@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-import SearchInput from './SearchInput';
+import { SearchInput } from './SearchInput';
 
 const Controlled = () => {
     const [search, setSearch] = useState('');
@@ -34,9 +34,27 @@ describe('<SearchInput />', () => {
         expect(screen.getByTestId('input-prefix')).toBeInTheDocument();
     });
 
+    it('updates the text immediately but waits to emit until typing stops', () => {
+        const onChange = vi.fn();
+        render(<SearchInput aria-label="Search" delay={200} onChange={onChange} />);
+        const input = screen.getByRole('searchbox', { name: 'Search' });
+        onChange.mockClear();
+
+        type(input, 'a');
+        act(() => vi.advanceTimersByTime(150));
+        type(input, 'ab');
+
+        act(() => vi.advanceTimersByTime(199));
+        expect(input).toHaveValue('ab');
+        expect(onChange).not.toHaveBeenCalled();
+
+        act(() => vi.advanceTimersByTime(1));
+        expect(onChange).toHaveBeenCalledExactlyOnceWith('ab');
+    });
+
     it('should not drop a character typed while the debounced value is echoed back by the parent', () => {
         render(<Controlled />);
-        const input = screen.getByLabelText('search') as HTMLInputElement;
+        const input = screen.getByRole('searchbox', { name: 'search' });
 
         type(input, 'Wil');
         // Debounce fires: the effect emits "Wil" to the parent, which will echo it back through `value`.
@@ -45,25 +63,25 @@ describe('<SearchInput />', () => {
             vi.advanceTimersByTime(200);
             type(input, 'Will');
         });
-        expect(input.value).toBe('Will');
+        expect(input).toHaveValue('Will');
 
         act(() => {
             vi.advanceTimersByTime(200);
         });
-        expect(input.value).toBe('Will');
+        expect(input).toHaveValue('Will');
     });
 
     it('should still apply a value changed by the parent', () => {
         render(<Controlled />);
-        const input = screen.getByLabelText('search') as HTMLInputElement;
+        const input = screen.getByRole('searchbox', { name: 'search' });
 
         type(input, 'William');
         act(() => {
             vi.advanceTimersByTime(200);
         });
-        expect(input.value).toBe('William');
+        expect(input).toHaveValue('William');
 
         fireEvent.click(screen.getByText('clear'));
-        expect(input.value).toBe('');
+        expect(input).toHaveValue('');
     });
 });

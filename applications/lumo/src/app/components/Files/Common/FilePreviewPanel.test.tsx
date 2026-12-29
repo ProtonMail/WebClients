@@ -24,6 +24,9 @@ vi.mock('../../../redux/hooks', () => ({
 }));
 vi.mock('../../Composer/hooks/useNativeComposerVisibilityApi', () => ({ useNativeComposerVisibilityApi: vi.fn() }));
 vi.mock('../../LumoIcon/LumoIcon', () => ({ LumoIcon: () => null }));
+vi.mock('../../LumoMarkdown/LazyMarkdownComponents', () => ({
+    LazyProgressiveMarkdownRenderer: ({ content }: { content: string }) => <p>{content}</p>,
+}));
 const panel = (attachment = image) => (
     <FilePreviewPanel attachment={attachment} spaceId="space" onBack={vi.fn()} onClose={vi.fn()} />
 );

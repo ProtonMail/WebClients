@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import SearchInput from '@proton/components/components/input/SearchInput';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';

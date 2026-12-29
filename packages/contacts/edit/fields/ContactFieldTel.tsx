@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react';
 
-import TelInput from '@proton/components/components/input/TelInput';
+import { Input } from '@proton/atoms/Input/Input';
 import { getAllFieldLabels } from '@proton/shared/lib/helpers/contacts';
 import type { VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';
 
@@ -19,7 +19,7 @@ const ContactFieldTel = ({ vCardProperty, onChange, ...rest }: Props) => {
 
     const value = vCardProperty.value || '';
 
-    return <TelInput value={value} placeholder={label} onChange={handleChange} data-testid={label} {...rest} />;
+    return <Input type="tel" value={value} placeholder={label} onChange={handleChange} data-testid={label} {...rest} />;
 };
 
 export default ContactFieldTel;

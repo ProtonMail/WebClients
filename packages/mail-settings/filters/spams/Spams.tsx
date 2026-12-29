@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import SearchInput from '@proton/components/components/input/SearchInput';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Pagination from '@proton/components/components/pagination/Pagination';
