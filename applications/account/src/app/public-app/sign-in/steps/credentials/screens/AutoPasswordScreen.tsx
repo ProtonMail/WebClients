@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
 import { LoginErrorBlock } from '../../../../components/LoginErrorBlock';

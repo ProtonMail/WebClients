@@ -7,6 +7,7 @@ import { c } from 'ttag';
 import { parseJoiningLinkConfig } from '@proton/account/orgJoiningLink/helpers';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Progress } from '@proton/atoms/Progress/Progress';
 import { PasswordPolicySpotlight } from '@proton/components/components/passwordPolicy/PasswordPolicy';
@@ -14,7 +15,6 @@ import { usePasswordPolicyValidation } from '@proton/components/components/passw
 import PasswordStrengthIndicator from '@proton/components/components/passwordStrengthIndicator/PasswordStrengthIndicator';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import TotpInput from '@proton/components/components/v2/input/TotpInput';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 import useDocumentTitle from '@proton/components/hooks/useDocumentTitle';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

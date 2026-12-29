@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { createDomain } from '@proton/account/domains/actions';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
@@ -13,7 +14,6 @@ import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelpe
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import globeImg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-globe.svg';
 
-import Form from '../../../form/Form';
 import InputFieldStacked from '../../../inputFieldStacked/InputFieldStacked';
 import useSettingsLink from '../../../link/useSettingsLink';
 import ModalTwoContent from '../../../modalTwo/ModalContent';

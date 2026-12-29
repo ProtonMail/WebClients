@@ -10,6 +10,8 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
@@ -26,7 +28,6 @@ import { getOrganizationDenomination } from '@proton/shared/lib/organization/hel
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
-import Form from '../../components/form/Form';
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import ModalTwo from '../../components/modalTwo/Modal';
 import ModalTwoContent from '../../components/modalTwo/ModalContent';
@@ -35,7 +36,6 @@ import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import useModalState from '../../components/modalTwo/useModalState';
 import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
-import useFormErrors from '../../components/v2/useFormErrors';
 import useEventManager from '../../hooks/useEventManager';
 import AuthModal from '../password/AuthModal';
 

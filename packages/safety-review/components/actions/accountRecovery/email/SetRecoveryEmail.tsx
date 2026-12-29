@@ -6,8 +6,8 @@ import { updateRecoveryEmailValue } from '@proton/account/recovery/accountRecove
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { useTheme } from '@proton/theme/ThemeProvider';

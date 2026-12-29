@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import useBusySlotsAvailable from '@proton/calendar-settings/hooks/useBusySlotsAvailable';
 import { getDisplayTitle } from '@proton/calendar/helper';
-import Form from '@proton/components/components/form/Form';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import type { VIEWS } from '@proton/shared/lib/calendar/constants';

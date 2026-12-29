@@ -6,12 +6,12 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { buyCredit, validateCredit } from '@proton/payments/core/api/api';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
-import useFormErrors from '../../components/v2/useFormErrors';
 import useEventManager from '../../hooks/useEventManager';
 import SettingsParagraph from '../account/SettingsParagraph';
 import SettingsSection from '../account/SettingsSection';

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { reactivateKeysByMnemonicThunk } from '@proton/account/addressKeys/reactivateKeysActions';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import MnemonicInputField, {
     useMnemonicInputValidation,
 } from '@proton/components/containers/mnemonic/MnemonicInputField';

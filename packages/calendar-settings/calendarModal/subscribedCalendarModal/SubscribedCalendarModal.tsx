@@ -3,10 +3,10 @@ import type { ChangeEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import Form from '@proton/components/components/form/Form';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

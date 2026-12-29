@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import isTruthy from '@proton/utils/isTruthy';
 

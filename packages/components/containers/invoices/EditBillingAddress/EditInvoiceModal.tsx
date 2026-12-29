@@ -4,6 +4,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
@@ -17,14 +19,12 @@ import type { BillingAddressValidationResult } from '@proton/payments/core/error
 import { WrongBillingAddressError, backendBillingAddressFieldError } from '@proton/payments/core/errors';
 import type { Invoice } from '@proton/payments/core/interface';
 
-import Form from '../../../components/form/Form';
 import type { ModalProps } from '../../../components/modalTwo/Modal';
 import ModalTwo from '../../../components/modalTwo/Modal';
 import ModalTwoContent from '../../../components/modalTwo/ModalContent';
 import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '../../../components/modalTwo/useModalTwo';
-import useFormErrors from '../../../components/v2/useFormErrors';
 
 export type EditInvoiceModalInputs = {
     initialFullBillingAddress: FullBillingAddress;

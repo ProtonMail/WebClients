@@ -7,11 +7,11 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import SSOAuthModal from '@proton/components/containers/password/SSOAuthModal';
 import { getAuthPasswordCopy } from '@proton/components/containers/password/getAuthPasswordCopy';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

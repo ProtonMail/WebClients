@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
@@ -12,7 +13,6 @@ import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proto
 import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/calendar/calendar';
 import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults';
 import { getSharedCalendarSubHeaderText } from '@proton/calendar/sharing/shareProton/shareProton';
-import Form from '@proton/components/components/form/Form';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

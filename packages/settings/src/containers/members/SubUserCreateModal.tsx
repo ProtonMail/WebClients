@@ -16,6 +16,7 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
@@ -29,7 +30,6 @@ import Option from '@proton/components/components/option/Option';
 import PasswordWithPolicyInputs from '@proton/components/components/passwordPolicy/PasswordWithPolicyInputs';
 import { usePasswordPolicyValidation } from '@proton/components/components/passwordPolicy/usePasswordPolicyValidation';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AssistantUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/assistant/AssistantUpdateSubscriptionButton';
 import LumoUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/lumo/LumoUpdateSubscriptionButton';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

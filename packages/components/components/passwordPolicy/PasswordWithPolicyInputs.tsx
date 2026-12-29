@@ -1,5 +1,6 @@
 import { type ComponentProps, useRef } from 'react';
 
+import type { FormErrorsHook } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import {
     confirmPasswordValidator,
@@ -8,7 +9,6 @@ import {
 } from '@proton/shared/lib/helpers/formValidators';
 
 import PasswordInputTwo from '../v2/input/PasswordInput';
-import type { FormErrorsHook } from '../v2/useFormErrors';
 import { PasswordPolicySpotlight } from './PasswordPolicy';
 import type { PasswordPolicyValidationHookResult } from './usePasswordPolicyValidation';
 

@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Mark } from '@proton/atoms/Mark/Mark';
@@ -13,7 +14,6 @@ import { normalize } from '@proton/shared/lib/helpers/string';
 import clsx from '@proton/utils/clsx';
 
 import DropdownMenuButton from '../dropdown/DropdownMenuButton';
-import Form from '../form/Form';
 import type { ModalProps } from '../modalTwo/Modal';
 import ModalTwo from '../modalTwo/Modal';
 

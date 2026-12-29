@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { reactivateKeysThunk } from '@proton/account/addressKeys/reactivateKeysActions';
 import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import type { ProcessedKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';

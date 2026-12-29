@@ -9,15 +9,15 @@ import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
-import Form from '@proton/components/components/form/Form';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { getMailRouteTitles } from '@proton/components/containers/account/constants/settingsRouteTitles';
 import MnemonicInputField, {
     useMnemonicInputValidation,
