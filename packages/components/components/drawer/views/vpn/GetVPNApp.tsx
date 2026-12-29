@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { VPN_APP_NAME } from '@proton/shared/lib/constants';
 import { isMac, isWindows } from '@proton/shared/lib/helpers/browser';
 import clsx from '@proton/utils/clsx';
 
 import { useIsNgc } from '../../../../hooks/useIsNgc';
-import { Tabs } from '../../../tabs/Tabs';
 import DrawerAppSection from '../shared/DrawerAppSection';
 import DrawerNgcInset from '../shared/DrawerNgcInset';
 import linuxDesktopImage from './proton-vpn-desktop-linux.png';

@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Info } from '@proton/atoms/Info/Info';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcArrowUpFromSquare } from '@proton/icons/icons/IcArrowUpFromSquare';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcDrive } from '@proton/icons/icons/IcDrive';
@@ -41,7 +42,6 @@ import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscript
 import { DASHBOARD_UPSELL_PATHS, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import isTruthy from '@proton/utils/isTruthy';
 
-import { Tabs } from '../../../../../../components/tabs/Tabs';
 import CycleSelector from '../../../../CycleSelector';
 import type { GetPlanUpsellArgs } from '../../../helpers/dashboard-upsells';
 import { type Upsell, getUpsell } from '../../../helpers/dashboard-upsells';

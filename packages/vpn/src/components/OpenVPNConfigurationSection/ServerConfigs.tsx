@@ -4,9 +4,9 @@ import groupBy from 'lodash/groupBy';
 import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
+import { Details } from '@proton/atoms/Details/Details';
+import { Summary } from '@proton/atoms/Details/Summary';
 import { Href } from '@proton/atoms/Href/Href';
-import Details from '@proton/components/components/container/Details';
-import Summary from '@proton/components/components/container/Summary';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { type CountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
 import type { Logical } from '@proton/shared/lib/vpn/Logical';

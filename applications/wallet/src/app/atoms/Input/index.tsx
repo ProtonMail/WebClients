@@ -3,7 +3,7 @@ import { forwardRef } from 'react';
 
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { InputField as CoreInput } from '@proton/atoms/InputField/InputField';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 
 import '../InputFieldStacked/InputFieldStacked.scss';
 

@@ -9,7 +9,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';

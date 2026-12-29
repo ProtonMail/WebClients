@@ -3,7 +3,7 @@ import { forwardRef, useRef } from 'react';
 
 type Props = ComponentPropsWithRef<'details'>;
 
-const Details = ({ children, className, onToggle, open, ...props }: Props, ref: Ref<HTMLDetailsElement>) => {
+const DetailsBase = ({ children, className, onToggle, open, ...props }: Props, ref: Ref<HTMLDetailsElement>) => {
     const initialToggle = useRef(true);
 
     return (
@@ -29,4 +29,4 @@ const Details = ({ children, className, onToggle, open, ...props }: Props, ref: 
     );
 };
 
-export default forwardRef<HTMLDetailsElement, Props>(Details);
+export const Details = forwardRef<HTMLDetailsElement, Props>(DetailsBase);

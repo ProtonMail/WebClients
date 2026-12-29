@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
@@ -11,13 +11,13 @@ import { IcArrowUpAndRightBig } from '@proton/icons/icons/IcArrowUpAndRightBig';
 import { IcNote } from '@proton/icons/icons/IcNote';
 
 const meta: Meta<typeof InputFieldStacked> = {
-    title: 'Components/Input Field Stacked',
+    title: 'Atoms/Input Field Stacked',
     component: InputFieldStacked,
     parameters: {
         docs: {
             description: {
                 component:
-                    'A wrapper around InputField that mimics Pass-like stacked inputs. Supports icons, bigger variant, and grouping multiple fields together.',
+                    'A field wrapper with optional icons and suffixes. Use the group to stack fields with shared borders.',
             },
         },
     },
@@ -52,6 +52,14 @@ export const Bigger: Story = {
                 placeholder="e.g., Amazon, eBay, Etsy"
                 unstyled
             />
+        </InputFieldStacked>
+    ),
+};
+
+export const WithErrorAndSuffix: Story = {
+    render: () => (
+        <InputFieldStacked hasError suffix={<span className="color-weak">.example.com</span>}>
+            <InputField label="Domain prefix" unstyled error="Enter a domain prefix" />
         </InputFieldStacked>
     ),
 };

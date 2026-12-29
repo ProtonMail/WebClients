@@ -1,4 +1,4 @@
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 
 import { TIMELINE_RANGES, TIMELINE_RANGE_CONFIG, type TimelineRange } from './timelineRange';
 

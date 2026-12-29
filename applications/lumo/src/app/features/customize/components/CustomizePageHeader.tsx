@@ -3,11 +3,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 
 import { type IconName, LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import type { CustomizeTab, SkillsView } from '../customizeTabs';

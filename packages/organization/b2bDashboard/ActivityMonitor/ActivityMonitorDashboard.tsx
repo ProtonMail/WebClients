@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import SettingsSectionExtraWide from '@proton/components/containers/account/SettingsSectionExtraWide';
 import type { EntitlementChecksForOrgAndUser } from '@proton/payments/core/entitlements/interface';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';

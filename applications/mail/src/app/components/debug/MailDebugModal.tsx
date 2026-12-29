@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import type { Tab } from '@proton/atoms/Tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { Tab } from '@proton/components/components/tabs/Tabs';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { LoggerLogsPanel } from '@proton/components/containers/logger/LoggerLogsPanel';
 // eslint-disable-next-line proton/restricted-imports
 import { useConversationCounts } from '@proton/mail/store/counts/conversationCountsSlice';

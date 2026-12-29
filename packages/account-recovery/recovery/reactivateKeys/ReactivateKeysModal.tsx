@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { OutgoingDelegatedAccessProvider } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import { Button } from '@proton/atoms/Button/Button';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';
 import type {

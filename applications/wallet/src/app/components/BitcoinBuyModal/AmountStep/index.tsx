@@ -13,9 +13,9 @@ import type {
     WasmQuote,
 } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import CountrySelect from '@proton/components/components/country/CountrySelect';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import type { IconComponent } from '@proton/icons/component';

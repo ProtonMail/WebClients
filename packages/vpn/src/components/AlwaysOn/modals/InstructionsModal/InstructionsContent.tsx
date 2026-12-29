@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import type { Tab } from '@proton/components/components/tabs/Tabs';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import type { Tab } from '@proton/atoms/Tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
 

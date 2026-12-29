@@ -1,8 +1,8 @@
 import { c, msgid } from 'ttag';
 
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 
 import { epochToRelativeDaysAgo } from '../../../../utils/time/format';
 import { PassModal } from '../../../Layout/Modal/PassModal';

@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Info } from '@proton/atoms/Info/Info';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { getAllFeatures } from '@proton/payments-hooks/features';
@@ -75,7 +76,6 @@ import WalletLogo from '../../../components/logo/WalletLogo';
 import Option from '../../../components/option/Option';
 import Price from '../../../components/price/Price';
 import SelectTwo from '../../../components/selectTwo/SelectTwo';
-import { Tabs } from '../../../components/tabs/Tabs';
 import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../../../components/upsell/UpsellModal/helpers/getUpsellModalOneDollarOfferConfig';
 import CurrencySelector from '../CurrencySelector';
 import CycleSelector, { getRestrictedCycle } from '../CycleSelector';

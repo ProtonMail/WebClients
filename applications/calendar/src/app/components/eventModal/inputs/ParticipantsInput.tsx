@@ -4,10 +4,10 @@ import { c, msgid } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { Details } from '@proton/atoms/Details/Details';
+import { Summary } from '@proton/atoms/Details/Summary';
 import useBusySlotsAvailable from '@proton/calendar-settings/hooks/useBusySlotsAvailable';
 import { emailToAttendee } from '@proton/calendar/attendees';
-import Details from '@proton/components/components/container/Details';
-import Summary from '@proton/components/components/container/Summary';
 import AddressesAutocompleteTwo from '@proton/components/components/v2/addressesAutocomplete/AddressesAutocomplete';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { IcCircleHalfFilled } from '@proton/icons/icons/IcCircleHalfFilled';

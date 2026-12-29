@@ -6,10 +6,10 @@ import type { ReactivateKeysContentProps } from '@proton/account-recovery/recove
 import { useReactivateKeysForms } from '@proton/account-recovery/recovery/reactivateKeys/useReactivateKeysForms';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';

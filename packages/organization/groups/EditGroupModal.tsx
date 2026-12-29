@@ -11,9 +11,9 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import useModalState from '@proton/components/components/modalTwo/useModalState';

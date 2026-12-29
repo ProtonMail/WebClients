@@ -1,4 +1,4 @@
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
 import type { SignupConfiguration } from './interface';

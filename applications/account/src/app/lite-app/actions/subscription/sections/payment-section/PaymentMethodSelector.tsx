@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import { IcChevronRightFilled } from '@proton/icons/icons/IcChevronRightFilled';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import type { ClientMethodsHook, ViewPaymentMethod } from '@proton/payments-ui/client-extensions/useMethods';

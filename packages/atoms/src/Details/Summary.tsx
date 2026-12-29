@@ -11,7 +11,7 @@ interface Props extends HTMLProps<HTMLElement> {
     useTriangle?: boolean;
 }
 
-const Summary = ({ children, className, classNameChildren, useTriangle = false, ...rest }: Props) => (
+export const Summary = ({ children, className, classNameChildren, useTriangle = false, ...rest }: Props) => (
     <summary
         className={clsx('flex flex-nowrap relative interactive-pseudo interactive--no-background rounded', className)}
         {...rest}
@@ -24,5 +24,3 @@ const Summary = ({ children, className, classNameChildren, useTriangle = false, 
         <div className={clsx('flex-1', classNameChildren)}>{children}</div>
     </summary>
 );
-
-export default Summary;
