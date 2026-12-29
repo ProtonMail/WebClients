@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { IcExclamationTriangleFilled } from '@proton/icons/icons/IcExclamationTriangleFilled';
 import type { MessageErrors, MessageState } from '@proton/mail-message/store/messages/messagesTypes';

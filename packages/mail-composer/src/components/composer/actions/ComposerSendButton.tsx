@@ -2,8 +2,8 @@ import type { ReactNode, Ref } from 'react';
 import { forwardRef } from 'react';
 
 import type { ButtonLikeShape } from '@proton/atoms/Button/ButtonLike';
-import type { Color } from '@proton/components/components/button/ButtonGroup';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
+import type { Color } from '@proton/atoms/ButtonGroup/ButtonGroup';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 
 interface Props {
     color: Color;

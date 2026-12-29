@@ -5,8 +5,8 @@ import { compareAsc } from 'date-fns';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useElementRect from '@proton/hooks/useElementRect';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
@@ -490,12 +490,12 @@ const TimeGrid = ({
                                     return null;
                                 }
                                 return (
-                                    // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
                                     <div
                                         data-testid="calendar-week-day-view:weekday-column"
                                         className="flex-1 relative calendar-grid-gridcell h-full"
                                         key={key}
                                         aria-label={dayFullDetail}
+                                        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Preserve the existing weekday column markup.
                                         role="region"
                                     >
                                         <DayEvents

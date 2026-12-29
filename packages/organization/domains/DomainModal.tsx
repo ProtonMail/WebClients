@@ -9,8 +9,8 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { getOlesProviderFromMxHosts } from '@proton/activation/src/oles/providers';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import Form from '@proton/components/components/form/Form';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';

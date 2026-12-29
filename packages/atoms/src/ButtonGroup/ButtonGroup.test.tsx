@@ -2,8 +2,7 @@ import { Fragment } from 'react';
 
 import { render } from '@testing-library/react';
 
-import { Button } from '@proton/atoms/Button/Button';
-
+import { Button } from '../Button/Button';
 import { ButtonGroup } from './ButtonGroup';
 
 describe('ButtonGroup', () => {

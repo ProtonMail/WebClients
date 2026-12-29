@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import type { MimeIconComponent } from '@proton/file-icons/component';
 import type { IconSize } from '@proton/icons/types';
 

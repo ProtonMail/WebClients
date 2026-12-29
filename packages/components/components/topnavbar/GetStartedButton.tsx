@@ -3,12 +3,12 @@ import { forwardRef } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import clsx from '@proton/utils/clsx';
 
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
-import { ButtonGroup } from '../button/ButtonGroup';
 import TopNavbarListItemButton from './TopNavbarListItemButton';
 
 type Props = {

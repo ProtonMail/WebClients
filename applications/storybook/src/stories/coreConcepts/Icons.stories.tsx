@@ -3,9 +3,9 @@ import { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Input } from '@proton/atoms/Input/Input';
 import { Mark } from '@proton/atoms/Mark/Mark';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import type { IconSize } from '@proton/icons/types';
 

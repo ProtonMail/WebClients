@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLikeShapeEnum, ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 
 const Buttons = ['One', 'Two', 'Three'].map((text) => <Button key={text}>{text}</Button>);
 
 const meta: Meta<typeof ButtonGroup> = {
-    title: 'Components/ButtonGroup',
+    title: 'Atoms/ButtonGroup',
     args: {
         children: Buttons,
         color: 'weak',
@@ -22,7 +22,7 @@ const meta: Meta<typeof ButtonGroup> = {
     parameters: {
         docs: {
             description: {
-                component: 'Generally used to display a group of buttons.',
+                component: 'Displays related buttons as one group with a consistent shape, size, and color.',
             },
         },
     },
@@ -39,6 +39,35 @@ export const AllPills: Story = {
     args: {
         pill: true,
     },
+};
+
+export const WithoutSeparators: Story = {
+    args: { separators: false },
+};
+
+export const WithoutGroupBackground: Story = {
+    args: { shape: 'solid', removeBackgroundColorOnGroup: true },
+};
+
+export const IndividualButtonColors: Story = {
+    args: {
+        individualButtonColor: true,
+        children: [
+            <Button key="normal" color="norm">
+                Normal
+            </Button>,
+            <Button key="weak" color="weak">
+                Weak
+            </Button>,
+            <Button key="danger" color="danger">
+                Danger
+            </Button>,
+        ],
+    },
+};
+
+export const NormalColor: Story = {
+    args: { color: 'norm' },
 };
 
 export const AllSizes: Story = {

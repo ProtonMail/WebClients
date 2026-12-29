@@ -3,8 +3,8 @@ import { Suspense, lazy } from 'react';
 
 import { c } from 'ttag';
 
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Vr } from '@proton/atoms/Vr/Vr';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcEraser } from '@proton/icons/icons/IcEraser';
