@@ -6,7 +6,7 @@ import { memberThunk } from '@proton/account/member';
 import { getPendingUnprivatizationRequest } from '@proton/account/member/actions';
 import type { ParsedUnprivatizationData } from '@proton/account/members/unprivatization';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { Member } from '@proton/shared/lib/interfaces/Member';

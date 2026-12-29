@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import VideoInstructions from '@proton/components/components/videoInstructions/VideoInstructions';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import oauthInstructionsMp4 from '@proton/styles/assets/videos/easySwitch/oauth-instructions.mp4';

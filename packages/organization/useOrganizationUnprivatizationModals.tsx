@@ -11,7 +11,7 @@ import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Prompt, { type PromptProps } from '@proton/components/components/prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';

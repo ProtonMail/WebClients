@@ -3,17 +3,16 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import isTruthy from '@proton/utils/isTruthy';
-
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 
 interface InAppPurchaseModalProps extends ModalProps {
     subscriptions: Subscription[];

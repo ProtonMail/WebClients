@@ -6,13 +6,13 @@ import { getPermissionCounts, getPermissionTotal } from '@proton/account/organiz
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import usePagination from '@proton/components/components/pagination/usePagination';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import SettingsPageTitle from '@proton/components/containers/account/SettingsPageTitle';

@@ -7,6 +7,7 @@ import { c } from 'ttag';
 import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeetProductAccess';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { BookingsLimitReached } from '@proton/calendar-settings/BookingsLimitReached';
 import { createNewBookingPage, editBookingPage, loadBookingPage } from '@proton/calendar/bookings/store/actions';
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
@@ -16,7 +17,6 @@ import { getPreferredActiveWritableCalendar } from '@proton/calendar/calendar';
 import { useReadCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useWriteableCalendars } from '@proton/calendar/calendars/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { splitTimeGridEventsPerDay } from '../../../components/calendar/splitTimeGridEventsPerDay';

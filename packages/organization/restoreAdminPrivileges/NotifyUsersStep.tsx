@@ -7,9 +7,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 
 import { getEstimatedResetMinutes } from './helper';

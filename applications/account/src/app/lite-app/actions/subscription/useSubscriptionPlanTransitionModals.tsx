@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import PlusToPlusUpsell from '@proton/components/containers/payments/subscription/PlusToPlusUpsell';
 import { useVisionaryDowngradeWarningModal } from '@proton/components/containers/payments/subscription/VisionaryDowngradeWarningModal';
 import { getAllowedCycles } from '@proton/components/containers/payments/subscription/helpers/getAllowedCycles';

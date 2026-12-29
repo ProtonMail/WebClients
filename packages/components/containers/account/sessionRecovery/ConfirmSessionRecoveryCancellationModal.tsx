@@ -11,6 +11,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
 import metrics from '@proton/metrics/metricsInstance';
@@ -21,12 +26,6 @@ import { abortSessionRecovery } from '@proton/shared/lib/api/sessionRecovery';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { srpAuth } from '@proton/shared/lib/srp';
 import noop from '@proton/utils/noop';
-
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalFooter from '../../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
 
 interface Props extends ModalProps {
     onBack?: () => void;

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -9,7 +10,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import type { AssistantSubscriptionStatus } from '../../../hooks/assistant/useAssistantSubscriptionStatus';
 import useAssistantSubscriptionStatus from '../../../hooks/assistant/useAssistantSubscriptionStatus';
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import ComposerAssistantB2CUpsellModal from './ComposerAssistantB2CUpsellModal';
 
 vi.mock('../UpsellModal/UpsellModal', () => ({

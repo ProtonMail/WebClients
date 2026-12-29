@@ -6,8 +6,8 @@ import type { PublicKeyReference } from '@protontech/crypto';
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import type { ContactEditProps } from '@proton/contacts/edit/ContactEditModal';
 import { IcCircleSlash } from '@proton/icons/icons/IcCircleSlash';
 import { IcEnvelopeMagnifyingGlass } from '@proton/icons/icons/IcEnvelopeMagnifyingGlass';

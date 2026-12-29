@@ -14,6 +14,11 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -28,11 +33,6 @@ import { getTOTPData } from '@proton/shared/lib/settings/twoFactor';
 import noop from '@proton/utils/noop';
 
 import QRCode from '../../../components/image/QRCode';
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalFooter from '../../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import useErrorHandler from '../../../hooks/useErrorHandler';
 import AuthModal from '../../password/AuthModal';
 

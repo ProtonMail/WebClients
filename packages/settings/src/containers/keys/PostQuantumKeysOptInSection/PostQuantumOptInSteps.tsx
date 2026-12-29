@@ -13,11 +13,11 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { getMailRouteTitles } from '@proton/components/containers/account/constants/settingsRouteTitles';
 import MnemonicInputField, {
     useMnemonicInputValidation,

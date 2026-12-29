@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import type { ContactFormatted, ContactMergeModel } from '@proton/shared/lib/interfaces/contacts/Contact';
 

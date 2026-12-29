@@ -4,11 +4,11 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal as ModalTwo, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import ContactImage from '@proton/components/containers/contacts/ContactImage';
 import { FeatureCode } from '@proton/features/interface';
 import useLoading from '@proton/hooks/useLoading';

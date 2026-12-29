@@ -3,8 +3,8 @@ import { type ReactElement, cloneElement } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import useUpsellConfig from '@proton/components/components/upsell/config/useUpsellConfig';
 import PmMeUpsellModal from '@proton/components/components/upsell/modals/PmMeUpsellModal';
 import useLoading from '@proton/hooks/useLoading';

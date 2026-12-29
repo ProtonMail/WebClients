@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { usePasswordReminder } from '@proton/account/passwordReminder/hooks';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import PasswordReminderModal from './PasswordReminderModal';
 

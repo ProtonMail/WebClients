@@ -1,7 +1,7 @@
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
 import type { OnLoginCallback } from '../authSession';

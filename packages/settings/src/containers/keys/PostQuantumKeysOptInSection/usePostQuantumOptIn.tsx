@@ -7,7 +7,7 @@ import {
     generateRecoveryKitData,
     keepRecoveryPhrase,
 } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useEffectOnce from '@proton/hooks/useEffectOnce';
 import { useActiveOutgoingE2EEForwardings } from '@proton/mail/store/forwarding/hooks';

@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import adminRolesImg from '@proton/styles/assets/img/onboarding/admin-roles/admin-roles.svg';
 import groupAdminRolesImg from '@proton/styles/assets/img/onboarding/admin-roles/group-roles.svg';
 import organizationAdminRoleImg from '@proton/styles/assets/img/onboarding/admin-roles/organization-admin-role.svg';

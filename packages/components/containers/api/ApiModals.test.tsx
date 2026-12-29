@@ -4,9 +4,9 @@ import { useEffect } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
 import type { ApiEvent, ApiListenerCallback, ApiWithListener } from '@proton/shared/lib/api/createApi';
 
-import type { ModalOwnProps } from '../../components/modalTwo/Modal';
 import ConfigProvider from '../config/Provider';
 import NotificationsProvider from '../notifications/Provider';
 import type { AuthModalProps } from '../password/AuthModal';

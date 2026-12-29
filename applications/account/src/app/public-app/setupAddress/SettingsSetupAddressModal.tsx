@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { useUser } from '@proton/account/user/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { type APP_NAMES, APPS, SETUP_ADDRESS_ACTION } from '@proton/shared/lib/constants';
 import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
 

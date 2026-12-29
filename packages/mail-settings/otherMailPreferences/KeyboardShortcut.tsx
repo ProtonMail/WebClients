@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import ShortcutsToggle from '@proton/components/containers/general/ShortcutsToggle';
 

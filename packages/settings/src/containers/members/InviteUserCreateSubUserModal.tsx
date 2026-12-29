@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { PLAN_NAMES } from '@proton/payments/core/constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';

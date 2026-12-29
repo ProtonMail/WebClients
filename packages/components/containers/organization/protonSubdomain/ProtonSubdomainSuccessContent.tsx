@@ -2,9 +2,8 @@ import { useContext } from 'react';
 
 import { c } from 'ttag';
 
+import { ModalContext } from '@proton/atoms/Modal/Modal';
 import subdomainReadyImg from '@proton/styles/assets/img/illustrations/proton-subdomain-ready.png';
-
-import { ModalContext } from '../../../components/modalTwo/Modal';
 
 interface Props {
     /** The label the admin claimed, without the apex. */

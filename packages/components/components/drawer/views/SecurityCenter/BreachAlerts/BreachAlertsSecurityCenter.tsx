@@ -15,6 +15,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
@@ -45,7 +46,6 @@ import { useBreaches } from '../../../../../containers/credentialLeak/useBreache
 import GenericError from '../../../../../containers/error/GenericError';
 import useErrorHandler from '../../../../../hooks/useErrorHandler';
 import { useIsNgc } from '../../../../../hooks/useIsNgc';
-import { useModalStateObject } from '../../../../modalTwo/useModalState';
 import DWMUpsellModal from '../../../../upsell/modals/DWMUpsellModal';
 import DrawerAppSection from '../../shared/DrawerAppSection';
 import BreachCard from './BreachCard';

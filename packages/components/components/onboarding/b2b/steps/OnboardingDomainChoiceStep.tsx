@@ -7,6 +7,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
@@ -16,9 +19,6 @@ import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import globeImg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-globe.svg';
 
 import useSettingsLink from '../../../link/useSettingsLink';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 interface Props {
     /** Open the Proton subdomain claim step. */

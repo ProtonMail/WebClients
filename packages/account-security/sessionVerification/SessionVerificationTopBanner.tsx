@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';

@@ -1,7 +1,7 @@
 import type { MutableRefObject } from 'react';
 import { useEffect, useState } from 'react';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
 import ThemesModal from '@proton/components/containers/themes/ThemesModal';
 import MailShortcutsModal from '@proton/mail-settings/mail/MailShortcutsModal';

@@ -2,7 +2,7 @@ import { useContext } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import { ModalContext } from '@proton/components/components/modalTwo/Modal';
+import { ModalContext } from '@proton/atoms/Modal/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 
 import { BYOE_FREE_TRIAL_DAYS } from './constants';

@@ -6,15 +6,15 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps, ModalSize } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState, useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import type { ModalProps, ModalSize } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState, { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
@@ -23,7 +23,7 @@ const loremIpsum =
     'Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium unde, blanditiis rem accusamus obcaecati enim amet, voluptatibus nemo facilis illum aut itaque in? Deleniti iure amet qui vero, blanditiis quos?';
 
 const meta: Meta<typeof ModalTwo> = {
-    title: 'Components/Modal',
+    title: 'Atoms/Modal',
     component: ModalTwo,
     subcomponents: {
         ModalTwoHeader: ModalTwoHeader as any,

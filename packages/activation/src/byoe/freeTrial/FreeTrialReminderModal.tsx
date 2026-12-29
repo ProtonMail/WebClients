@@ -4,8 +4,8 @@ import { format } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { ModalContext, type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal as ModalTwo, ModalContext, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';

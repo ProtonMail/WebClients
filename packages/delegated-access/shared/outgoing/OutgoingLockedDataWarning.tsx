@@ -5,7 +5,7 @@ import lockSvg from '@proton/account-recovery/recovery/recover-data-banner-lock.
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 

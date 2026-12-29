@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useUserKeys } from '@proton/account/userKeys/hooks';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { useGetContact } from '@proton/mail/store/contacts/contactHooks';

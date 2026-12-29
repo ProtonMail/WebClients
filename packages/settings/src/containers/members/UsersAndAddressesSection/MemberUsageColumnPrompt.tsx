@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import TogglingMonitoringModal from '@proton/organization/b2bDashboard/VPN/TogglingMonitoringModal';
 import { updateMonitoringSetting } from '@proton/organization/b2bDashboard/VPN/api';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';

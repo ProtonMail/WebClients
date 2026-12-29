@@ -1,9 +1,9 @@
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { isOrganization, isSuperAdmin } from '@proton/shared/lib/organization/helper';
 
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import ComposerAssistantB2BUpsellModal from './ComposerAssistantB2BUpsellModal';
 import ComposerAssistantB2CUpsellModal from './ComposerAssistantB2CUpsellModal';
 import { getIsB2CUserAbleToRunScribe } from './ComposerAssistantUpsellModal.helpers';

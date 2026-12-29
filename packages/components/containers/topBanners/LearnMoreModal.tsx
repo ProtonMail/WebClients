@@ -10,6 +10,11 @@ import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -19,11 +24,6 @@ import paymentMethodSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-p
 import clsx from '@proton/utils/clsx';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../components/modalTwo/useModalState';
 import TimeRemaining from '../../components/timeRemaining/TimeRemaining';
 import getBoldFormattedText from '../../helpers/getBoldFormattedText';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';

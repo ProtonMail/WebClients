@@ -1,14 +1,14 @@
 import { isValidElement, useState } from 'react';
 
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
+import type { ModalSize } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import clsx from '@proton/utils/clsx';
 import range from '@proton/utils/range';
 
-import type { ModalSize } from '../../components/modalTwo/Modal';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
 import type { OnboardingStepComponent, OnboardingStepProps } from './interface';
 import useGenericSteps from './useGenericSteps';
 

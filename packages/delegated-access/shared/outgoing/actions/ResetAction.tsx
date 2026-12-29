@@ -5,7 +5,7 @@ import type {
     RefuseAccessActionPayload,
     RevokeAccessActionPayload,
 } from '@proton/account/delegatedAccess/shared/outgoing/interface';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import { RefuseOutgoingEmergencyContactModal } from '../../../emergencyContact/outgoing/modals/RefuseOutgoingEmergencyContactModal';
 import { RevokeOutgoingEmergencyContactModal } from '../../../emergencyContact/outgoing/modals/RevokeOutgoingEmergencyContactModal';

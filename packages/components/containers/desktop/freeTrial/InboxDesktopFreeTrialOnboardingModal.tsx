@@ -1,6 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
 import {
     APPS,
     APP_UPSELL_REF_PATH,
@@ -11,10 +15,6 @@ import {
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import protonDesktop from '@proton/styles/assets/img/illustrations/proton-desktop.svg';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
 import { freeTrialUpgradeClick } from '../openExternalLink';
 import useInboxFreeTrial from './useInboxFreeTrial';
 

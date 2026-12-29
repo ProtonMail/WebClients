@@ -41,9 +41,9 @@ vi.mock('@proton/react-redux-store/ProtonStoreContext', () => {
     return { baseUseDispatch: () => dispatch };
 });
 vi.mock('@proton/hooks/useToggle', () => ({ __esModule: true, default: () => ({ state: false, toggle: vi.fn() }) }));
-vi.mock('@proton/components/components/modalTwo/useModalState', () => ({
+vi.mock('@proton/atoms/Modal/useModalState', () => ({
     __esModule: true,
-    default: () => [{}, vi.fn(), true],
+    useModalState: () => [{}, vi.fn(), true],
 }));
 
 describe('PMSignatureField', () => {

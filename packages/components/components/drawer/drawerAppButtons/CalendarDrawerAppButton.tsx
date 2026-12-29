@@ -3,14 +3,14 @@ import type { ComponentType } from 'react';
 import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { APPS, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 
 import useDrawer from '../../../hooks/drawer/useDrawer';
 import useDynamicMonthDay from '../../../hooks/useDynamicMonthDay';
-import type { ModalStateProps } from '../../modalTwo/useModalState';
-import useModalState from '../../modalTwo/useModalState';
 import CalendarDrawerLogo from '../drawerIcons/CalendarDrawerLogo';
 import type { Props } from './DrawerAppButton';
 import DrawerAppButton from './DrawerAppButton';

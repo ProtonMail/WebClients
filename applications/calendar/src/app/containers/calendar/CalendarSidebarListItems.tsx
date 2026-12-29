@@ -6,6 +6,7 @@ import { c, msgid } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import HolidaysCalendarModal from '@proton/calendar-settings/calendarModal/holidaysCalendarModal/HolidaysCalendarModal';
 import { CALENDAR_MODAL_TYPE } from '@proton/calendar-settings/calendarModal/interface';
 import { PersonalCalendarModal } from '@proton/calendar-settings/calendarModal/personalCalendarModal/PersonalCalendarModal';
@@ -16,7 +17,6 @@ import ShareLinkSuccessModal from '@proton/calendar-settings/shareURL/ShareLinkS
 import { getIsHolidaysCalendar, getIsOwnedCalendar } from '@proton/calendar/calendar';
 import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { useModalsMap } from '@proton/components/hooks/useModalsMap';
 import useLoading from '@proton/hooks/useLoading';

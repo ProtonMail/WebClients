@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { DOMAIN_STATE } from '@proton/shared/lib/interfaces/Domain';

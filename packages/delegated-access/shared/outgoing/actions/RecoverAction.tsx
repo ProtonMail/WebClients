@@ -14,7 +14,7 @@ import type {
 } from '@proton/account/delegatedAccess/shared/outgoing/interface';
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import noop from '@proton/utils/noop';
 

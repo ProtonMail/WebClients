@@ -2,17 +2,17 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ColorScheme, ThemeModeSetting } from '@proton/theme/constants';
 import { getThemes } from '@proton/theme/themes';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import ThemeCards from './ThemeCards';
 import ThemeSyncModeCard from './ThemeSyncModeCard';
 

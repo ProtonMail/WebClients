@@ -1,6 +1,6 @@
 import { useRecoveryState } from '@proton/account/safetyReview/recoveryState/useRecoveryState';
 import { useConfig } from '@proton/app-context/useConfig';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { APPS } from '@proton/shared/lib/constants';
 
 import RecoveryScoreModal from './RecoveryScoreModal';

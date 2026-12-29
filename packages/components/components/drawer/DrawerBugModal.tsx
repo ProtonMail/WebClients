@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { getIsDrawerPostMessage } from '@proton/shared/lib/drawer/helpers';
 import type { BugModalPrefill } from '@proton/shared/lib/drawer/interfaces';
 import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
 
 import AuthenticatedBugModal from '../../containers/support/AuthenticatedBugModal';
-import { useModalStateWithData } from '../modalTwo/useModalState';
 
 /**
  * Hosts the "Report a problem" modal for native drawer tabs, which render in this window and so cannot

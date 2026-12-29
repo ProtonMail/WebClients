@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { useUser } from '@proton/account/user/hooks';
 import { OAUTH_PROVIDER } from '@proton/activation/src/interface';
 import { useApi } from '@proton/app-context/useApi';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { createZoomMeeting } from '@proton/shared/lib/api/calendars';
 import { VIDEO_CONFERENCE_PROVIDER } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';
@@ -29,7 +29,7 @@ vi.mock('@proton/activation/src/logic/oauthToken/hooks', () => ({
     useOAuthToken: vi.fn(() => [[{ Provider: OAUTH_PROVIDER.ZOOM }], false]),
 }));
 
-vi.mock('@proton/components/components/modalTwo/useModalState', () => ({
+vi.mock('@proton/atoms/Modal/useModalState', () => ({
     useModalStateObject: vi.fn(() => ({})),
 }));
 

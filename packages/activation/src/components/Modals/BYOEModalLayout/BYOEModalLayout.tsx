@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 import './BYOEModalLayout.scss';

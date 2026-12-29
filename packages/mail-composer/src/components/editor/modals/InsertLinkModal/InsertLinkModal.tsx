@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { SelectionRangeTypes } from 'roosterjs-editor-types';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 
 import type { ModalLinkProps } from '../../hooks/interface';

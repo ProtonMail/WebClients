@@ -2,6 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -12,11 +17,6 @@ import { VPN_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import type { FreePlanDefault } from '@proton/shared/lib/payments/plan/interface';
 import clsx from '@proton/utils/clsx';
 
-import ModalTwo from '../../../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../../../../../components/modalTwo/useModalState';
 import Price from '../../../../../../components/price/Price';
 import { PlanOfferLogo } from './PlanOfferCard';
 import type { ComparisonValue, VisionaryUpsellSubscriberPlan } from './helpers';

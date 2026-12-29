@@ -5,11 +5,11 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import { inertProps } from '@proton/atoms/helpers/inertProps';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ComposerAssistantUpsellModal from '@proton/components/components/upsell/modals/ComposerAssistantUpsellModal';
 import { getWritingAssistantTitle } from '@proton/components/helpers/assistant';
 import useAssistantSubscriptionStatus from '@proton/components/hooks/assistant/useAssistantSubscriptionStatus';

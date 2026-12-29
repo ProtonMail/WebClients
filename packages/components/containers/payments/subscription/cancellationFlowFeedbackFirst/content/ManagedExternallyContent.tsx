@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { InAppText, getSubscriptionManagerName } from '../../InAppPurchaseModal';
 
 interface Props {

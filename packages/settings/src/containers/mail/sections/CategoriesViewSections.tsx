@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Info } from '@proton/atoms/Info/Info';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsCardBody } from '@proton/components/containers/account/SettingsCardSection';
 import { getCategoryTabFromLabel } from '@proton/mail/features/categoriesView/categoriesHelpers';

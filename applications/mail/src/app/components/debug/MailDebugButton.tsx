@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { c } from 'ttag';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useEarlyAccess from '@proton/components/hooks/useEarlyAccess';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { PROTON_LOCAL_DOMAIN } from '@proton/shared/lib/localDev';

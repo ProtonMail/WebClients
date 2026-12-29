@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -25,7 +26,6 @@ import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { FreePlanDefault } from '@proton/shared/lib/payments/plan/interface';
 
-import { useModalStateObject } from '../../../../../../components/modalTwo/useModalState';
 import { useSubscriptionPriceComparison } from '../helper';
 import type { PlanOfferFeature } from './PlanOfferCard';
 import PlanOfferCard from './PlanOfferCard';

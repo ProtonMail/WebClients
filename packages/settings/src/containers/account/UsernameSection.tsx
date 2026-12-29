@@ -20,8 +20,8 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { Info } from '@proton/atoms/Info/Info';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
 import { SettingsValueRow } from '@proton/components/containers/account/SettingsValueRow';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';

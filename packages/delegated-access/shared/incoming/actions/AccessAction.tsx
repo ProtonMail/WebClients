@@ -4,7 +4,7 @@ import { accessDelegatedAccessThunk } from '@proton/account/delegatedAccess/inco
 import { useIncomingController } from '@proton/account/delegatedAccess/shared/IncomingDelegatedAccessProvider';
 import type { EnrichedIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/interface';
 import { useDispatch } from '@proton/account/store/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';

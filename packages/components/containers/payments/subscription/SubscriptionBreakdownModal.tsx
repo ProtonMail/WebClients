@@ -1,12 +1,11 @@
 import { c } from 'ttag';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 
 interface Props extends ModalProps {
     subscription: Subscription;

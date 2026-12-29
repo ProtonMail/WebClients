@@ -5,8 +5,8 @@ import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ButtonLikeSize } from '@proton/atoms/Button/ButtonLike';
 import { ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ZoomUpsellModal from '@proton/components/components/upsell/modals/ZoomUpsellModal';
 import { IcUpgrade } from '@proton/icons/icons/IcUpgrade';
 

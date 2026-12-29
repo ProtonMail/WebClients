@@ -8,7 +8,7 @@ import { usePasswordReminderTelemetry } from '@proton/account/passwordReminder/p
 import { useDispatch } from '@proton/account/store/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

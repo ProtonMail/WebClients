@@ -1,13 +1,12 @@
 import { forwardRef } from 'react';
 import type { ComponentPropsWithoutRef, ElementType } from 'react';
 
+import type { ModalProps, ModalSize } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
-
-import type { ModalProps, ModalSize } from '../modalTwo/Modal';
-import ModalTwo from '../modalTwo/Modal';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
-import ModalTwoHeader from '../modalTwo/ModalHeader';
 
 import './SideDrawer.scss';
 

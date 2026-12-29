@@ -5,16 +5,16 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { openNewTab } from '@proton/shared/lib/helpers/browser';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 import { CONFIRM_LINK } from '@proton/shared/lib/mail/mailSettings';
 
-import type { ModalProps } from '../../modalTwo/Modal';
-import ModalTwo from '../../modalTwo/Modal';
-import ModalTwoContent from '../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../modalTwo/ModalHeader';
 import LinkConfirmationModalLink from './LinkConfirmationModalLink';
 import LinkConfirmationModalPhishing from './LinkConfirmationModalPhishing';
 

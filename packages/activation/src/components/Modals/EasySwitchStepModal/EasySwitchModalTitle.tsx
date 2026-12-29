@@ -1,6 +1,6 @@
 import { type ReactNode, useContext } from 'react';
 
-import { ModalContext } from '@proton/components/components/modalTwo/Modal';
+import { ModalContext } from '@proton/atoms/Modal/Modal';
 import clsx from '@proton/utils/clsx';
 
 interface Props {

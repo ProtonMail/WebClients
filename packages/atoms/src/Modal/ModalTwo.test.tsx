@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 
 import { fireEvent, queryByTestId, render, screen } from '@testing-library/react';
 
-import { Button } from '@proton/atoms/Button/Button';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 
-import ModalTwo from './Modal';
+import { Button } from '../Button/Button';
+import { Modal as ModalTwo } from './Modal';
+import { ModalPositionsProvider } from './modalPositions';
 
 // Mocked so that the modal renders in the same container
 vi.mock('react-dom', async () => {
@@ -84,6 +85,28 @@ const maybeTriggerOutAnimation = (div?: Element | null) => {
 };
 
 describe('ModalTwo rendering', () => {
+    it('returns the previous modal to the top of the stack once the second modal exits', () => {
+        const Stack = ({ secondOpen }: { secondOpen: boolean }) => (
+            <ModalPositionsProvider>
+                <ModalTwo open rootClassName="first-modal" />
+                <ModalTwo open={secondOpen} rootClassName="second-modal" />
+            </ModalPositionsProvider>
+        );
+
+        const { container, rerender } = render(<Stack secondOpen={false} />);
+        const first = container.querySelector('.first-modal');
+        expect(first).not.toHaveClass('modal-two--is-behind-backdrop');
+
+        rerender(<Stack secondOpen />);
+        expect(first).toHaveClass('modal-two--is-behind-backdrop');
+        expect(container.querySelector('.second-modal')).not.toHaveClass('modal-two--is-behind-backdrop');
+
+        rerender(<Stack secondOpen={false} />);
+        expect(first).toHaveClass('modal-two--is-behind-backdrop');
+        maybeTriggerOutAnimation(container.querySelector('.second-modal'));
+        expect(first).not.toHaveClass('modal-two--is-behind-backdrop');
+    });
+
     it('should not render children when closed', () => {
         const { queryByTestId } = render(
             <ModalTwo>

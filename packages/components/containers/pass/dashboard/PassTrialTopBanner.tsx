@@ -4,6 +4,7 @@ import { fromUnixTime, isBefore } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import useDateCountdown from '@proton/hooks/useDateCountdown';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
@@ -12,7 +13,6 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { DAY } from '@proton/shared/lib/constants';
 
-import useModalState from '../../../components/modalTwo/useModalState';
 import TopBanner from '../../topBanners/TopBanner';
 import PassSwitchToBasicConfirmModal from './PassSwitchToBasicConfirmModal';
 

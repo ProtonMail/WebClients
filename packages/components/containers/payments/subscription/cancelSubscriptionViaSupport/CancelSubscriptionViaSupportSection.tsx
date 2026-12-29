@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { isCancellableOnlyViaSupport } from '@proton/payments/core/subscription/helpers';
 
-import useModalState from '../../../../components/modalTwo/useModalState';
 import SettingsParagraph from '../../../account/SettingsParagraph';
 import SettingsSection from '../../../account/SettingsSection';
 import CancelSubscriptionViaSupportModal from './CancelSubscriptionViaSupportModal';

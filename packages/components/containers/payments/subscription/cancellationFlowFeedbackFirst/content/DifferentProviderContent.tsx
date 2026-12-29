@@ -6,12 +6,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { B2BStoryCards } from '../components/B2BStoryCards';
 import { B2CStoryCards } from '../components/B2CStoryCards';
 import { ComparisonTable } from '../components/ComparisonTable';

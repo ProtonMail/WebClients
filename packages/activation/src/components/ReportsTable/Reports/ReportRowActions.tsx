@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useAppLink from '@proton/components/components/link/useAppLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getDriveNodePath } from '@proton/drive/public/nodes';
 import useLoading from '@proton/hooks/useLoading';

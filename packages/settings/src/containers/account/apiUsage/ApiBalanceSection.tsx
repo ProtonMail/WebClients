@@ -7,7 +7,7 @@ import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { getBalanceEstimate, getSpendingLimitSummary } from '@proton/lumo-usage/apiKeysHelpers';
 import { formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import { getAverageDailySpend, getPeriodDates } from '@proton/lumo-usage/apiUsage';

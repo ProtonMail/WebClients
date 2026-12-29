@@ -16,6 +16,7 @@ import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/Dashboa
 import { Href } from '@proton/atoms/Href/Href';
 import { Info } from '@proton/atoms/Info/Info';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcLocks } from '@proton/icons/icons/IcLocks';
 import { IcPassword } from '@proton/icons/icons/IcPassword';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
@@ -24,7 +25,6 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { SETTINGS_PASSWORD_MODE } from '@proton/shared/lib/interfaces/UserSettings';
 import { getIsGlobalSSOAccount } from '@proton/shared/lib/keys/accountType';
 
-import useModalState from '../../components/modalTwo/useModalState';
 import useSearchParamsEffect from '../../hooks/useSearchParamsEffect';
 import ChangeBackupPasswordModal from './ChangeBackupPasswordModal';
 import ChangePasswordModal, { MODES } from './ChangePasswordModal';

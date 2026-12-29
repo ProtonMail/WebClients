@@ -1,13 +1,12 @@
 import type { ElementType, ReactNode } from 'react';
 
+import type { ModalOwnProps as MainModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { PolymorphicPropsWithoutRef } from '@proton/react-polymorphic-types';
-
-import type { ModalOwnProps as MainModalOwnProps } from './Modal';
-import ModalTwo from './Modal';
-import ModalTwoContent from './ModalContent';
-import ModalTwoFooter from './ModalFooter';
-import ModalTwoHeader from './ModalHeader';
-import useModalState from './useModalState';
 
 export interface BasicModalProps extends MainModalOwnProps {
     title?: string;

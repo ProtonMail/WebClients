@@ -4,7 +4,7 @@ import { c, msgid } from 'ttag';
 import { useSessionRecoveryGracePeriodHoursRemaining } from '@proton/account/recovery/sessionRecoveryHooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import ConfirmSessionRecoveryCancellationModal from '@proton/components/containers/account/sessionRecovery/ConfirmSessionRecoveryCancellationModal';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import clsx from '@proton/utils/clsx';

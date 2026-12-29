@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlanName, isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
 import { useCancelRenewal } from '../cancelSubscription/useCancelRenewal';
 import FeedbackDowngradeContent, {
     SUBSCRIPTION_CANCELLATION_REASONS,

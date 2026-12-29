@@ -9,9 +9,9 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { PanelHeader } from '@proton/atoms/Panel/PanelHeader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import clsx from '@proton/utils/clsx';
 
-import ModalTwo from '../../modalTwo/Modal';
-import ModalTwoContent from '../../modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '../../modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellModalDescription from './components/UpsellModalDescription';
 import UpsellModalUpgradeButton from './components/UpsellModalUpgradeButton';
 import useUpsellModalConfig from './hooks/useUpsellModalConfig';

@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import UpsellPriceV1 from '@proton/components/containers/payments/subscription/panels/components/UpsellPriceV1';

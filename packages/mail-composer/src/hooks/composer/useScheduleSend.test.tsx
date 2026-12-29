@@ -43,9 +43,9 @@ vi.mock('../../store/hooks', () => ({
     useComposerDispatch: () => mockDispatch,
 }));
 
-vi.mock('@proton/components/components/modalTwo/useModalState', () => ({
+vi.mock('@proton/atoms/Modal/useModalState', () => ({
     __esModule: true,
-    default: () => [
+    useModalState: () => [
         {
             open: false,
             onClose: vi.fn(),

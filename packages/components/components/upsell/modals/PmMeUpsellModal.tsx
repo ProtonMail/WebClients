@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { MAIL_UPSELL_PATHS } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 import pmMeImg from '@proton/styles/assets/img/illustrations/new-upsells-img/pm-me.svg';
 
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellFeatureList from '../UpsellFeatureList';
 import UpsellModal from '../UpsellModal/UpsellModal';
 

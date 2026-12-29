@@ -13,7 +13,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

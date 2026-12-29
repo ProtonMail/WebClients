@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
 
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import StartupModals from '@proton/components/components/startupModals/StartupModals';
 import { useLightLabellingFeatureModal } from '@proton/components/components/startupModals/startupModalHooks';
 import type { StartupModal } from '@proton/components/components/startupModals/types';

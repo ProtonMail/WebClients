@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
 import { FreeTrialBenefitsNote } from './FreeTrialBenefitsNote';

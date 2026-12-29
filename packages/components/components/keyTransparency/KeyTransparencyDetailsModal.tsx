@@ -5,6 +5,11 @@ import { useKTSelfAuditResult } from '@proton/account/kt/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle';
 import {
@@ -22,11 +27,6 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
 import AppLink from '../link/AppLink';
-import type { ModalProps } from '../modalTwo/Modal';
-import ModalTwo from '../modalTwo/Modal';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
-import ModalTwoHeader from '../modalTwo/ModalHeader';
 
 const uniqueByEmail = (failedAudits: LocalStorageAuditResult[]): LocalStorageAuditResult[] => {
     const seen = new Set<string>();

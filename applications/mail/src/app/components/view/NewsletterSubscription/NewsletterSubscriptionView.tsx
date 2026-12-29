@@ -3,7 +3,7 @@ import { Redirect } from 'react-router-dom';
 
 import { logger } from '@protontech/logger';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import StandardErrorPage from '@proton/components/containers/app/StandardErrorPage';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';

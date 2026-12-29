@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcExclamationTriangleFilled } from '@proton/icons/icons/IcExclamationTriangleFilled';
 import ContactResignModal from '@proton/mail-composer/components/message/modals/ContactResignModal';
 import { getContactEmail } from '@proton/mail-message/helpers/message/messageRecipients';

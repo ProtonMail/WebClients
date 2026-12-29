@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import { c, msgid } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { IcLightLightbulb } from '@proton/icons/icons/IcLightLightbulb';
 import { APPS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import byoeSpolightImg from '@proton/styles/assets/img/illustrations/byoe-spotlight.svg';

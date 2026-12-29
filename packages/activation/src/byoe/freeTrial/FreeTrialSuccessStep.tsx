@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContext } from '@proton/components/components/modalTwo/Modal';
+import { ModalContext } from '@proton/atoms/Modal/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
 

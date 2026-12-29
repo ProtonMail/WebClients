@@ -6,7 +6,7 @@ import { useUserInvitations } from '@proton/account/userInvitations/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useUid from '@proton/components/hooks/useUid';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';

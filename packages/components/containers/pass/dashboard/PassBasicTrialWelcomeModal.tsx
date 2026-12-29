@@ -4,6 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
@@ -13,9 +16,6 @@ import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { APPS } from '@proton/shared/lib/constants';
 
 import SettingsLink from '../../../components/link/SettingsLink';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
 
 import './PassBasicTrialWelcomeModal.scss';
 

@@ -1,15 +1,14 @@
 import type { JSX, ReactElement, ReactNode } from 'react';
 import React, { cloneElement, useContext } from 'react';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo, ModalContext } from '@proton/atoms/Modal/Modal';
+import type { ModalContentProps } from '@proton/atoms/Modal/ModalContent';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { KeyboardKey } from '@proton/shared/lib/interfaces/Hotkeys';
 import clsx from '@proton/utils/clsx';
-
-import type { ModalProps } from '../modalTwo/Modal';
-import ModalTwo, { ModalContext } from '../modalTwo/Modal';
-import type { ModalContentProps } from '../modalTwo/ModalContent';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
 
 import './Prompt.scss';
 

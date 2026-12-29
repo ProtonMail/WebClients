@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import UpsellIcon from '@proton/components/components/upsell/UpsellIcon';
 import AutoDeleteUpsellModal from '@proton/components/components/upsell/modals/AutoDeleteUpsellModal';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';

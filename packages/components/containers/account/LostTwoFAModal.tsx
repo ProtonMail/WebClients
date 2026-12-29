@@ -7,6 +7,7 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disable2FA } from '@proton/shared/lib/api/settings';
@@ -14,7 +15,6 @@ import { lockSensitiveSettings } from '@proton/shared/lib/api/user';
 import { getHasFIDO2SettingEnabled } from '@proton/shared/lib/settings/twoFactor';
 import noop from '@proton/utils/noop';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
 import Prompt from '../../components/prompt/Prompt';
 import ReauthUsingRecoveryModal from './ReauthUsingRecoveryModal';
 import { setSecurityKeyRequirePinFlag } from './fido/setSecurityKeyRequirePinFlag';

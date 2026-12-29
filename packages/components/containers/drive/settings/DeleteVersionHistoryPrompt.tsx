@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
-import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
 import { useModalTwoStatic } from '../../../components/modalTwo/useModalTwo';
 import Prompt from '../../../components/prompt/Prompt';
 

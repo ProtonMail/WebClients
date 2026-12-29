@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import {
     APP_UPSELL_REF_PATH,
     LUMO_SHORT_APP_NAME,
@@ -13,7 +14,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import useAssistantSubscriptionStatus from '../../../hooks/assistant/useAssistantSubscriptionStatus';
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellFeatureList from '../UpsellFeatureList';
 import UpsellModal from '../UpsellModal/UpsellModal';
 

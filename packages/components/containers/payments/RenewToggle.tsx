@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Autopay } from '@proton/payments/core/constants';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
 import { useModalTwo } from '../../components/modalTwo/useModalTwo';
 import Prompt from '../../components/prompt/Prompt';
 

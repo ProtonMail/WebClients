@@ -2,14 +2,14 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import ProtonSubdomainClaimContent, {
     getProtonSubdomainClaimTitle,
 } from '../../../../containers/organization/protonSubdomain/ProtonSubdomainClaimContent';
 import useProtonSubdomainClaim from '../../../../containers/organization/protonSubdomain/useProtonSubdomainClaim';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 /**
  * The step owns the form but its primary button lives in the modal footer, outside it, so the button is tied back

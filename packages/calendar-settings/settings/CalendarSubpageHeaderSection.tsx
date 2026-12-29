@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { CALENDAR_STATUS_TYPE, getCalendarStatusBadges } from '@proton/calendar/badges';
 import { getIsHolidaysCalendar } from '@proton/calendar/calendar';
@@ -11,7 +12,6 @@ import {
 } from '@proton/calendar/sharing/shareProton/shareProton';
 import { getCalendarHasSubscriptionParameters } from '@proton/calendar/subscribe/helpers';
 import Alert from '@proton/components/components/alert/Alert';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { IcPen } from '@proton/icons/icons/IcPen';

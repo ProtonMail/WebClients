@@ -6,7 +6,7 @@ import { useCustomDomains } from '@proton/account/domains/hooks';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
 import { Href } from '@proton/atoms/Href/Href';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import usePrevious from '@proton/hooks/usePrevious';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

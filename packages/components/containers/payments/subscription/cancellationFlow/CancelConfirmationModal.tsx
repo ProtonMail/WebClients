@@ -2,16 +2,16 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import type { ConfirmationModal } from './interface';

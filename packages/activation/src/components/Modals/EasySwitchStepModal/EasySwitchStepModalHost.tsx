@@ -1,6 +1,6 @@
 import { type ReactNode, createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import Modal from '@proton/components/components/modalTwo/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 
 interface EasySwitchStepModalHostValue {
     /** Called by the rendered step on every render, so the host always closes with the latest step's handler */

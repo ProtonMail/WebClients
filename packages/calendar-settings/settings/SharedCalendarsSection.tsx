@@ -7,6 +7,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Info } from '@proton/atoms/Info/Info';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
@@ -17,7 +18,6 @@ import { CALENDAR_STATUS_TYPE, getCalendarStatusBadges, getDisabledCalendarBadge
 import { ShareCalendarSignatureVerificationError } from '@proton/calendar/sharing/shareProton/ShareCalendarSignatureVerificationError';
 import { getCalendarNameSubline, getCalendarNameWithOwner } from '@proton/calendar/sharing/shareProton/shareProton';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import useEventManager from '@proton/components/hooks/useEventManager';

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';
 import { SHARED_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';

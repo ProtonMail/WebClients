@@ -6,6 +6,8 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { TelemetryB2BOnboardingEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
@@ -13,8 +15,6 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
 import useCanClaimProtonSubdomain from '../../../../containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 import B2BOnboardingFeatureItem from '../B2BOnboardingFeatureItem';
 import { getFeatures, getSections } from '../helpers';
 import type { B2BFeaturesID } from '../interface';

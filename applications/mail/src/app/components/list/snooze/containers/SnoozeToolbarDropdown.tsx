@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Vr } from '@proton/atoms/Vr/Vr';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { TelemetryMailEvents } from '@proton/shared/lib/api/telemetry';
 

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
-import ModalContent from '../../../modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '../../../modalTwo/ModalHeader';
 import type { FeatureTourStepProps } from '../../interface';
 
 interface FeatureTourStepsContentProps {

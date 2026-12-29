@@ -1,13 +1,13 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import lifeRing from '@proton/styles/assets/img/illustrations/life-ring.svg';
 import stethoscope from '@proton/styles/assets/img/illustrations/stethoscope.svg';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { CallToActionBanner } from '../components/CallToActionBanner';
 
 interface Props {

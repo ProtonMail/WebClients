@@ -3,6 +3,8 @@ import { c } from 'ttag';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { APPS } from '@proton/shared/lib/constants';
@@ -14,9 +16,6 @@ import playStoreSvg from '@proton/styles/assets/img/illustrations/play-store.svg
 import mailThanksSvg from '@proton/styles/assets/img/illustrations/thank-you-mail.svg';
 import vpnThanksSvg from '@proton/styles/assets/img/illustrations/thank-you-vpn.svg';
 import clsx from '@proton/utils/clsx';
-
-import ModalContent from '../../../../components/modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '../../../../components/modalTwo/ModalHeader';
 
 interface Props {
     onClose?: () => void;

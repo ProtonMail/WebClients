@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { BYOEAddressLimit } from '../helpers/byoeAddresses';
 import type { TIME_PERIOD } from '../interface';

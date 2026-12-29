@@ -3,8 +3,8 @@ import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 
 import AddSubdomainModal from './AddSubdomainModal';

@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import autoDeleteImg from '@proton/styles/assets/img/illustrations/new-upsells-img/auto-delete.svg';
 
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellModal from '../UpsellModal/UpsellModal';
 
 interface Props {

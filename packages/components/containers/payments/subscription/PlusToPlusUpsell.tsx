@@ -2,6 +2,9 @@ import { c } from 'ttag';
 
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getNormalizedPlanTitles } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlan } from '@proton/payments/core/subscription/helpers';
@@ -9,9 +12,6 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
-import ModalTwo, { type ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import PlusUnlimitedComparison from './PlusUnlimitedComparison';
 

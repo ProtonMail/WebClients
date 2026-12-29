@@ -6,6 +6,9 @@ import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Time } from '@proton/atoms/Time/Time';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
@@ -16,9 +19,6 @@ import paymentMethodSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-p
 import clsx from '@proton/utils/clsx';
 
 import useActiveBreakpoint from '../../../../hooks/useActiveBreakpoint';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 interface Props {
     onNext: () => void;

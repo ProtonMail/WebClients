@@ -1,6 +1,5 @@
 import { Loader } from '@proton/atoms/Loader/Loader';
-
-import ModalContent from '../modalTwo/ModalContent';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 
 const FeatureTourLoader = () => (
     <ModalContent

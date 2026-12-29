@@ -12,7 +12,7 @@ import { useCanUpdateBilling, useUserPermissions } from '@proton/account/userPer
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';

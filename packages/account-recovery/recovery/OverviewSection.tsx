@@ -4,7 +4,7 @@ import { checkHasLockedDataThunk } from '@proton/account/inactiveKeys/actions';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
 import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { userSettingsThunk } from '@proton/account/userSettings';
-import useModalState, { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalState, useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import useSearchParamsEffect from '@proton/components/hooks/useSearchParamsEffect';
 import { FeatureCode } from '@proton/features/interface';

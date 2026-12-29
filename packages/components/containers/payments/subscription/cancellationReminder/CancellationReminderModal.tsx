@@ -2,6 +2,11 @@ import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { dateLocale } from '@proton/shared/lib/i18n';
@@ -10,11 +15,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import { getReminderPageConfig } from '../cancellationFlow/reminderPageConfig';

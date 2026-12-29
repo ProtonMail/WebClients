@@ -1,7 +1,6 @@
+import { Backdrop } from '@proton/atoms/Modal/Backdrop';
+import { useModalPositions } from '@proton/atoms/Modal/modalPositions';
 import { Portal } from '@proton/atoms/Portal/Portal';
-
-import Backdrop from './Backdrop';
-import { useModalPositions } from './modalPositions';
 
 const BackdropContainer = () => {
     const [modalPositions] = useModalPositions();

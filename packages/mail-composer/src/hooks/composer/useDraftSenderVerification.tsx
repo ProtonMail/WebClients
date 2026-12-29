@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getAddressFromEmail, getFromAddress } from '@proton/mail-message/helpers/addresses';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
