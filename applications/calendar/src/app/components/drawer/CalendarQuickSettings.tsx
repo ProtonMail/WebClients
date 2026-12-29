@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useConfirmActionModal } from '@proton/atoms/ConfirmActionModal/ConfirmActionModal';
 import { Info } from '@proton/atoms/Info/Info';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
@@ -13,7 +14,6 @@ import ViewPreferenceSelector from '@proton/calendar-settings/settings/ViewPrefe
 import CalendarShortcutsModal from '@proton/calendar-settings/shortcutsModal/CalendarShortcutsModal';
 import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/calendar/calendar';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import DefaultQuickSettings from '@proton/components/components/drawer/views/quickSettings/DefaultQuickSettings';
 import DrawerAllSettingsView from '@proton/components/components/drawer/views/quickSettings/DrawerAllSettingsView';
 import DrawerDownloadApps from '@proton/components/components/drawer/views/quickSettings/DrawerDownloadApps';
