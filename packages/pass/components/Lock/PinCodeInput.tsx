@@ -1,7 +1,7 @@
 import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useEffect, useRef } from 'react';
 
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import clsx from '@proton/utils/clsx';
 

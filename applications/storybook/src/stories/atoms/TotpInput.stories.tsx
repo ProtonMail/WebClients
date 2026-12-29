@@ -5,10 +5,10 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Input } from '@proton/atoms/Input/Input';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 
 const meta: Meta<typeof TotpInput> = {
-    title: 'Components/Totp Input',
+    title: 'Atoms/TotpInput',
     component: TotpInput,
     parameters: {
         docs: {
@@ -26,11 +26,45 @@ export default meta;
 type Story = StoryObj<typeof TotpInput>;
 
 export const Default: Story = {
-    render: () => {
+    args: { length: 6, type: 'number' },
+    render: ({ length, type, inputType, disableChange, autoFocus, autoComplete, error, centerDivider }) => {
         const [value, setValue] = useState('');
 
-        return <TotpInput value={value} length={6} onValue={setValue} type="number" />;
+        return (
+            <TotpInput
+                value={value}
+                length={length}
+                onValue={setValue}
+                type={type}
+                inputType={inputType}
+                disableChange={disableChange}
+                autoFocus={autoFocus}
+                autoComplete={autoComplete}
+                error={error}
+                centerDivider={centerDivider}
+            />
+        );
     },
+};
+
+export const WithAutofill: Story = {
+    ...Default,
+    args: { ...Default.args, autoComplete: 'one-time-code', autoFocus: true },
+};
+
+export const WithError: Story = {
+    ...Default,
+    args: { ...Default.args, error: true },
+};
+
+export const Masked: Story = {
+    ...Default,
+    args: { ...Default.args, inputType: 'password', centerDivider: false },
+};
+
+export const WithoutKeyboardChanges: Story = {
+    ...Default,
+    args: { ...Default.args, disableChange: true },
 };
 
 export const DynamicLength: Story = {

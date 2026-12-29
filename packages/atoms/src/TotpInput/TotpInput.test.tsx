@@ -1,8 +1,25 @@
+// @vitest-environment jsdom
+
 import { useRef, useState } from 'react';
 
 import { fireEvent, render } from '@testing-library/react';
 
-import TotpInput from './TotpInput';
+import { TotpInput } from './TotpInput';
+
+beforeAll(() => {
+    vi.stubGlobal(
+        'ResizeObserver',
+        class {
+            observe = vi.fn();
+            unobserve = vi.fn();
+            disconnect = vi.fn();
+        }
+    );
+});
+
+afterAll(() => {
+    vi.unstubAllGlobals();
+});
 
 const EMPTY = ' ';
 

@@ -2,9 +2,8 @@ import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-
-import TotpInput from '../../../components/v2/input/TotpInput';
 
 interface TotpInputFieldProps {
     code: string;

@@ -12,8 +12,9 @@ import { Fragment, forwardRef, useEffect, useMemo, useRef } from 'react';
 
 import { c } from 'ttag';
 
-import { Input } from '@proton/atoms/Input/Input';
 import useElementRect from '@proton/hooks/useElementRect';
+
+import { Input } from '../Input/Input';
 
 // Japanese input methods type full-width digits and letters by default: NFKC turns １ into 1
 const getIsValidValue = (rawValue: string, type: TotpInputProps['type']) => {
@@ -71,7 +72,7 @@ const ratios = {
 
 const space = ' ';
 
-const TotpInput: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
+const TotpInputBase: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
     {
         value = '',
         length,
@@ -308,4 +309,4 @@ const TotpInput: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
     );
 };
 
-export default forwardRef(TotpInput);
+export const TotpInput = forwardRef(TotpInputBase);
