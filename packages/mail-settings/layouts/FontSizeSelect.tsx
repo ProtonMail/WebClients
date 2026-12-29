@@ -1,5 +1,5 @@
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { DEFAULT_FONT_SIZE, FONT_SIZES } from '@proton/shared/lib/mail/fontFace';
 
 interface Props {

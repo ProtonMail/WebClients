@@ -7,7 +7,7 @@ import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
+import type { SelectTwoProps } from '@proton/atoms/SelectTwo/SelectTwo';
 import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';

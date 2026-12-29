@@ -10,6 +10,7 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { reportCancelPlan } from '@proton/shared/lib/api/reports';
 import { getBrowser, getOS } from '@proton/shared/lib/helpers/browser';
@@ -22,7 +23,6 @@ import ModalContent from '../../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../../components/modalTwo/ModalHeader';
 import Prompt from '../../../../components/prompt/Prompt';
-import SelectTwo from '../../../../components/selectTwo/SelectTwo';
 import { getClientName } from '../../../../helpers/report';
 import useErrorHandler from '../../../../hooks/useErrorHandler';
 

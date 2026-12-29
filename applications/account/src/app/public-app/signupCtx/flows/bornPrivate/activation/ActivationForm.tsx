@@ -10,7 +10,7 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import useLoading from '@proton/hooks/useLoading';
 import { PASSWORD_WRONG_ERROR } from '@proton/shared/lib/api/auth';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';

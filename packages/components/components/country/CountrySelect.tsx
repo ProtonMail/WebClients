@@ -6,11 +6,11 @@ import { c } from 'ttag';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { OptionProps } from '@proton/atoms/Option/Option';
 import { Option } from '@proton/atoms/Option/Option';
+import type { SearcheableSelectProps } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { defaultFilterFunction } from '@proton/atoms/SelectTwo/helpers';
 import generateUID from '@proton/utils/generateUID';
 
-import type { SearcheableSelectProps } from '../selectTwo/SearchableSelect';
-import SearchableSelect from '../selectTwo/SearchableSelect';
-import { defaultFilterFunction } from '../selectTwo/helpers';
 import { getFlagSvg } from '../v2/phone/flagSvgs';
 import type { CountryOption } from './helpers';
 import {

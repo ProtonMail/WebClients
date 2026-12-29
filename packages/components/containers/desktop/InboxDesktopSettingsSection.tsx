@@ -10,6 +10,7 @@ import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/Dashboa
 import { Href } from '@proton/atoms/Href/Href';
 import { Option } from '@proton/atoms/Option/Option';
 import { Pill } from '@proton/atoms/Pill/Pill';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import type { DesktopVersion } from '@proton/desktop/DesktopVersion';
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
@@ -23,7 +24,6 @@ import { isFedoraOrRedHatBased } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
-import SelectTwo from '../../components/selectTwo/SelectTwo';
 import useInboxDesktopVersion from './useInboxDesktopVersion';
 
 interface DownloadSectionProps extends PropsWithChildren {

@@ -10,6 +10,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Info } from '@proton/atoms/Info/Info';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import DefaultQuickSettings from '@proton/components/components/drawer/views/quickSettings/DefaultQuickSettings';
 import DrawerAllSettingsView from '@proton/components/components/drawer/views/quickSettings/DrawerAllSettingsView';
@@ -24,7 +25,6 @@ import DrawerAppScrollContainer from '@proton/components/components/drawer/views
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
 import KeyTransparencyDetailsModal from '@proton/components/components/keyTransparency/KeyTransparencyDetailsModal';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { useElectronDefaultApp } from '@proton/components/containers/desktop/defaultApp/useElectronDefaultApp';
 import ShortcutsToggle from '@proton/components/containers/general/ShortcutsToggle';
 import ToggleAssistant from '@proton/components/containers/general/ToggleAssistant/ToggleAssistant';

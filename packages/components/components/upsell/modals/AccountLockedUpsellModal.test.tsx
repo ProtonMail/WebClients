@@ -21,9 +21,9 @@ vi.mock('./AccountLockedUpsellForm', () => ({
     __esModule: true,
     default: ({ renderPlanSelect }: { renderPlanSelect: () => ReactNode }) => renderPlanSelect(),
 }));
-vi.mock('../../selectTwo/SelectTwo', () => ({
+vi.mock('@proton/atoms/SelectTwo/SelectTwo', () => ({
     __esModule: true,
-    default: ({ children }: { children: ReactNode }) => <ul>{children}</ul>,
+    SelectTwo: ({ children }: { children: ReactNode }) => <ul>{children}</ul>,
 }));
 vi.mock('@proton/atoms/Option/Option', () => ({
     Option: ({ value }: { value: Plan }) => <li data-testid="plan-option">{value.Name}</li>,

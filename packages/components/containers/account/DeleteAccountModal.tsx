@@ -15,6 +15,7 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
@@ -35,7 +36,6 @@ import ModalTwoContent from '../../components/modalTwo/ModalContent';
 import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import useModalState from '../../components/modalTwo/useModalState';
-import SelectTwo from '../../components/selectTwo/SelectTwo';
 import useEventManager from '../../hooks/useEventManager';
 import AuthModal from '../password/AuthModal';
 

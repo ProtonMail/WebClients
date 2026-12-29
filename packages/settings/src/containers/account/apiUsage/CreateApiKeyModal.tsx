@@ -6,12 +6,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { EXPIRATION_OPTIONS } from '@proton/lumo-usage/apiKeysHelpers';
 import {
     MAX_API_KEY_NAME_LENGTH,

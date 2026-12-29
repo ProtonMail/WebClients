@@ -14,7 +14,7 @@ import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { contentIndexingProgress } from '@proton/encrypted-search/esIDB/indexingProgress';
 import type { ESIndexingState } from '@proton/encrypted-search/models/interfaces';

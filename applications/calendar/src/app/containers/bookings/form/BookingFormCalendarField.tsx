@@ -6,6 +6,7 @@ import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import {
     getIsCalendarDisabled,
     getIsHolidaysCalendar,
@@ -13,7 +14,6 @@ import {
     sortCalendars,
 } from '@proton/calendar/calendar';
 import { useCalendars, useWriteableCalendars } from '@proton/calendar/calendars/hooks';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import clsx from '@proton/utils/clsx';
 

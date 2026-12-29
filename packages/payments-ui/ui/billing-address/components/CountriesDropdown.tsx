@@ -3,11 +3,11 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
+import type { SearcheableSelectProps } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { defaultFilterFunction } from '@proton/atoms/SelectTwo/helpers';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import type { SearcheableSelectProps } from '@proton/components/components/selectTwo/SearchableSelect';
-import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import { defaultFilterFunction } from '@proton/components/components/selectTwo/helpers';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
 
 import { type CountryItem, DEFAULT_COUNTRIES_SEPARATOR, getFullList } from '../../helpers/countries-sorted';
 

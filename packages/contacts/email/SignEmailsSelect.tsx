@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 import { SIGN } from '@proton/shared/lib/mail/mailSettings';
 

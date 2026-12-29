@@ -1,9 +1,10 @@
+// @vitest-environment jsdom
+
 import { render } from '@testing-library/react';
 
-import { InputField } from '@proton/atoms/InputField/InputField';
-import { Option } from '@proton/atoms/Option/Option';
-
-import SearchableSelect from './SearchableSelect';
+import { InputField } from '../InputField/InputField';
+import { Option } from '../Option/Option';
+import { SearchableSelect } from './SearchableSelect';
 
 describe('SearchableSelect accessible name', () => {
     const options = [<Option title="one" value="one" key="one" />, <Option title="two" value="two" key="two" />];

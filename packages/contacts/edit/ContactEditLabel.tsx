@@ -1,7 +1,7 @@
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import { changeVCardPropertyField } from '@proton/shared/lib/contacts/properties';
 import { getAllTypes, getOtherInformationFields } from '@proton/shared/lib/helpers/contacts';
 import type { VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';

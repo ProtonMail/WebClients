@@ -7,12 +7,12 @@ import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 const meta: Meta = {
     title: 'CSS Utilities/Margin',

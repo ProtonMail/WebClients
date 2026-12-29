@@ -1,9 +1,8 @@
 import type { ComponentPropsWithoutRef, KeyboardEvent, ReactElement } from 'react';
 import { Children, cloneElement, isValidElement, useContext } from 'react';
 
-import type { OptionProps } from '@proton/atoms/Option/Option';
-import { Option } from '@proton/atoms/Option/Option';
-
+import type { OptionProps } from '../Option/Option';
+import { Option } from '../Option/Option';
 import type { SelectChangeEvent } from './select';
 import { SelectContext } from './useSelect';
 
@@ -14,7 +13,7 @@ interface SelectOptionsProps<V> extends Omit<ComponentPropsWithoutRef<'ul'>, 'on
     onChange: (e: SelectChangeEvent<V>) => void;
 }
 
-const SelectOptions = <V,>({
+export const SelectOptions = <V,>({
     children,
     disableFocusOnActive = false,
     selected,
@@ -77,10 +76,9 @@ const SelectOptions = <V,>({
     });
 
     return (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Keyboard events bubble from the focusable options.
         <ul className="unstyled m-0 p-0" onKeyDown={handleMenuKeydown} data-testid="select-list" {...rest}>
             {items}
         </ul>
     );
 };
-
-export default SelectOptions;
