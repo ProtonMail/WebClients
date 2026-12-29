@@ -1,8 +1,7 @@
 import type { MutableRefObject } from 'react';
 
+import { tabbable } from '@proton/atoms/helpers/tabbable';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
-
-import { tabbable } from '../components/focus/tabbableWrapper';
 
 interface Context {
     rootRef: MutableRefObject<HTMLDivElement | null>;

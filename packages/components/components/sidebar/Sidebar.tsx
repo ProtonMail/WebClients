@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { getMeterColor } from '@proton/atoms/Meter/Meter';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
@@ -30,7 +31,6 @@ import percentage from '@proton/utils/percentage';
 import UserDropdown from '../../containers/heading/UserDropdown';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import { useIsNgc } from '../../hooks/useIsNgc';
-import useFocusTrap from '../focus/useFocusTrap';
 import SettingsLink from '../link/SettingsLink';
 import Hamburger from './Hamburger';
 import SidebarStorageMeter from './SidebarStorageMeter';

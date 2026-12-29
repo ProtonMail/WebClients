@@ -10,11 +10,11 @@ import { SERVICE_ACCOUNT_NAME_SUGGESTIONS } from './suggestedServiceAccountNames
 
 const mockCreateNotification = vi.fn();
 // The DOM environment does not handle the `dialog` element correctly (https://github.com/jsdom/jsdom/issues/3294).
-vi.mock('@proton/components/components/dialog/Dialog', async () => {
+vi.mock('@proton/atoms/Dialog/Dialog', async () => {
     const { forwardRef, createElement } = await import('react');
     return {
         __esModule: true,
-        default: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
+        Dialog: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
     };
 });
 

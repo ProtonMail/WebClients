@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 
 import { useRightPanel } from '../providers/RightPanelProvider';
 

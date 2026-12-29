@@ -3,7 +3,7 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { CloseButton } from '../../../atoms/CloseButton/CloseButton';

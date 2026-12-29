@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import { useEffect, useRef } from 'react';
 
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import clsx from '@proton/utils/clsx';
 
 import { focusMeetingControlsToolbar } from '../../utils/focusMeetingControlsToolbar';

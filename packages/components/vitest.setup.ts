@@ -64,8 +64,8 @@ afterAll(() => {
 });
 
 // Make tabbable ignore layout, which jsdom does not compute
-vi.mock('tabbable', async () => {
-    const lib: any = await vi.importActual('tabbable');
+vi.mock(import('tabbable'), async (importOriginal) => {
+    const lib = await importOriginal();
     return {
         __esModule: true,
         ...lib,
@@ -83,11 +83,11 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
 }));
 
 // Due to a JSDom issue `dialog` tag is not understood correctly: https://github.com/jsdom/jsdom/issues/3294
-vi.mock('./components/dialog/Dialog.tsx', async () => {
+vi.mock('@proton/atoms/Dialog/Dialog', async () => {
     const { forwardRef, createElement } = await vi.importActual<any>('react');
     return {
         __esModule: true,
-        default: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
+        Dialog: forwardRef(({ children, ...rest }: any, ref: any) => createElement('div', { ...rest, ref }, children)),
     };
 });
 

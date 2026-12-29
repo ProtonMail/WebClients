@@ -62,7 +62,6 @@
         "./components/country/CountrySelect": "./components/country/CountrySelect.tsx",
         "./components/country/flag": "./components/country/flag.ts",
         "./components/country/helpers": "./components/country/helpers.ts",
-        "./components/dialog/Dialog": "./components/dialog/Dialog.tsx",
         "./components/dnd/SortableList": "./components/dnd/SortableList.tsx",
         "./components/downloadClientCard/DownloadClientCard": "./components/downloadClientCard/DownloadClientCard.tsx",
         "./components/dragMoveContainer/DragMoveContainer": "./components/dragMoveContainer/DragMoveContainer.tsx",
@@ -788,7 +787,6 @@
         "react-router": "catalog:",
         "react-router-dom": "catalog:",
         "react-virtualized": "catalog:",
-        "tabbable": "catalog:",
         "tinycolor2": "catalog:",
         "ttag": "catalog:"
     },
@@ -816,6 +814,7 @@
         "react": "catalog:",
         "react-dom": "catalog:",
         "react-redux": "catalog:",
+        "tabbable": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:"
     },

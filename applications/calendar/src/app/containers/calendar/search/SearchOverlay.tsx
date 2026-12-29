@@ -11,8 +11,8 @@ import { useLayoutEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import { Portal } from '@proton/atoms/Portal/Portal';
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import { getCustomSizingClasses } from '@proton/components/helpers/getCustomSizingClasses';
 import useDropdownArrowNavigation from '@proton/components/hooks/useDropdownArrowNavigation';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';

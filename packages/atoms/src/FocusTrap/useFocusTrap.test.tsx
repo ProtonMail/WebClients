@@ -1,9 +1,22 @@
+// @vitest-environment jsdom
+
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
 
 import { fireEvent, render, waitFor } from '@testing-library/react';
 
-import useFocusTrap from './useFocusTrap';
+import { useFocusTrap } from './useFocusTrap';
+
+vi.mock(import('tabbable'), async (importOriginal) => {
+    const actual = await importOriginal();
+    return {
+        ...actual,
+        tabbable: (node: Element, options?: Parameters<typeof actual.tabbable>[1]) =>
+            actual.tabbable(node, { ...options, displayCheck: 'none' }),
+        isFocusable: (node: Element, options?: Parameters<typeof actual.isFocusable>[1]) =>
+            actual.isFocusable(node, { ...options, displayCheck: 'none' }),
+    };
+});
 
 describe('FocusTrap', () => {
     let initialFocus: HTMLElement;

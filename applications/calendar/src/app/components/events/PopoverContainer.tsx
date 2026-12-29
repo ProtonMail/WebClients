@@ -2,7 +2,7 @@ import type { Ref } from 'react';
 import { forwardRef, useRef } from 'react';
 import * as React from 'react';
 
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import clsx from '@proton/utils/clsx';

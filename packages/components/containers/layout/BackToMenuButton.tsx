@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { tabbable } from '@proton/atoms/helpers/tabbable';
 import clsx from '@proton/utils/clsx';
 
-import { tabbable } from '../../components/focus/tabbableWrapper';
 import { SIDEBAR_SELECTOR } from './constants';
 
 const focus = (element: Element | null | undefined) => {
