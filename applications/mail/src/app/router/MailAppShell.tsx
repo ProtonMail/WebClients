@@ -1,6 +1,6 @@
 import { type Ref, forwardRef } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import MailShortcutsModal from '@proton/mail-settings/mail/MailShortcutsModal';
 
 import BootLayoutHints from '../BootLayoutHints';

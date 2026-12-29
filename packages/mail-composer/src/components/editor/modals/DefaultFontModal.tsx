@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import FontFaceSelect from '@proton/mail-settings/layouts/FontFaceSelect';
 import FontSizeSelect from '@proton/mail-settings/layouts/FontSizeSelect';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
@@ -49,9 +49,9 @@ const DefaultFontModal = ({ mailSettings, onChange, onClose, ...rest }: Props) =
     };
 
     return (
-        <ModalTwo onSubmit={onSubmit} onClose={onClose} as={Form} size="small" {...rest}>
-            <ModalTwoHeader title={c('Update font modal').t`Update default font and size`} />
-            <ModalTwoContent>
+        <Modal onSubmit={onSubmit} onClose={onClose} as={Form} size="small" {...rest}>
+            <ModalHeader title={c('Update font modal').t`Update default font and size`} />
+            <ModalContent>
                 <div>
                     <div className="flex flex-row">
                         <div className="mr-4">
@@ -81,12 +81,12 @@ const DefaultFontModal = ({ mailSettings, onChange, onClose, ...rest }: Props) =
                         ).t`Today is a good day to write an email`}</span>
                     </p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" disabled={!somethingChanged}>{c('Action').t`Update`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

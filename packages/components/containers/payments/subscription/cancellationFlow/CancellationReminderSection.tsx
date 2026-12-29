@@ -7,6 +7,7 @@ import { c } from 'ttag';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import useSubscriptionModalTelemetry from '@proton/payments-hooks/telemetry/useSubscriptionModalTelemetry';
@@ -19,7 +20,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
 import useSettingsLink from '../../../../components/link/useSettingsLink';
-import useModalState from '../../../../components/modalTwo/useModalState';
 import useAppTitle from '../../../../hooks/useAppTitle';
 import BackToMenuButton from '../../../layout/BackToMenuButton';
 import PrivateMainArea from '../../../layout/PrivateMainArea';

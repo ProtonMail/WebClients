@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
@@ -20,8 +20,8 @@ interface Props extends ModalProps {
 
 const CatchAllModal = ({ domain, domainAddresses, ...rest }: Props) => {
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader
+        <Modal {...rest}>
+            <ModalHeader
                 title={
                     <span className="inline-flex items-center">
                         {c('Title').t`Catch-All address`}
@@ -29,13 +29,13 @@ const CatchAllModal = ({ domain, domainAddresses, ...rest }: Props) => {
                     </span>
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <AddressesTable domain={domain} domainAddresses={domainAddresses} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

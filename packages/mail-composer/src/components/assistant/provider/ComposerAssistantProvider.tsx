@@ -1,8 +1,8 @@
 import type { ReactNode, RefObject } from 'react';
 import { createContext, useContext, useMemo } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import AssistantIncompatibleBrowserModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleBrowserModal';
 import AssistantIncompatibleHardwareModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleHardwareModal';
 import useAssistantTelemetry from '@proton/components/hooks/assistant/useAssistantTelemetry';
@@ -41,8 +41,8 @@ export const useComposerAssistantProvider = () => {
 export const ComposerAssistantProvider = ({ children }: { children: ReactNode }) => {
     const incompatibleHardwareModal = useModalStateObject();
     const incompatibleBrowserModal = useModalStateObject();
-    const [hardwareModalPromise, showHardwareModalPromise] = useModalTwoPromise();
-    const [browserModalPromise, showBrowserModalPromise] = useModalTwoPromise();
+    const [hardwareModalPromise, showHardwareModalPromise] = useModalPromise();
+    const [browserModalPromise, showBrowserModalPromise] = useModalPromise();
     const { sendIncompatibleAssistantReport } = useAssistantTelemetry();
 
     const displayAssistantModal = (modalType: 'incompatibleHardware' | 'incompatibleBrowser') => {

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 
 import { useCalendarGlobalModals } from './GlobalModalContext';

@@ -11,16 +11,16 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Input } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Progress } from '@proton/atoms/Progress/Progress';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import useLoading from '@proton/hooks/useLoading';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
@@ -593,11 +593,11 @@ const CreateUserAccountsModal = ({
     })();
 
     return (
-        <ModalTwo size={size} onClose={onClose} {...rest}>
-            <ModalTwoHeader title={title} additionalContent={additionalContent} />
-            <ModalTwoContent>{content}</ModalTwoContent>
-            <ModalTwoFooter className={footerClassName}>{footer}</ModalTwoFooter>
-        </ModalTwo>
+        <Modal size={size} onClose={onClose} {...rest}>
+            <ModalHeader title={title} additionalContent={additionalContent} />
+            <ModalContent>{content}</ModalContent>
+            <ModalFooter className={footerClassName}>{footer}</ModalFooter>
+        </Modal>
     );
 };
 

@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle';
 
 interface Props {
@@ -22,15 +22,15 @@ const ContactMergeErrorContent = ({ model, onClose }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Contact Details`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Contact Details`} />
+            <ModalContent>
                 <Banner variant="warning" icon={<IcExclamationCircle />}>
                     {error}
                 </Banner>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

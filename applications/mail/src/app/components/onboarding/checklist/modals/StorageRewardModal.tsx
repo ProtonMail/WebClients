@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { CHECKLIST_DISPLAY_TYPE } from '@proton/shared/lib/interfaces/Checklist';
 import storageUnlocked from '@proton/styles/assets/img/illustrations/checklist-storage-reward.svg';
@@ -21,8 +21,8 @@ const StorageRewardModal = ({ onClose, onExit, ...props }: ModalProps) => {
     };
 
     return (
-        <ModalTwo {...props} size="small" onClose={onClose} onExit={handleExit}>
-            <ModalTwoContent>
+        <Modal {...props} size="small" onClose={onClose} onExit={handleExit}>
+            <ModalContent>
                 <div className="flex items-center flex-column gap-4 text-center">
                     <img src={storageUnlocked} alt={c('Get started checklist instructions').t`Storage unlocked`} />
                     <h1 className="text-lg text-bold">
@@ -38,11 +38,11 @@ const StorageRewardModal = ({ onClose, onExit, ...props }: ModalProps) => {
                                   .t`Bravo for making your email even more secure, convenient, and relevant! We've upped your free storage to a total of 1 GB.`}
                     </p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button fullWidth onClick={onClose}>{c('Action').t`Got it`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

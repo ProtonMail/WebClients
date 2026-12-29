@@ -8,6 +8,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
@@ -20,7 +21,6 @@ import { PLAN_TYPES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 
 import DropdownActions from '../../components/dropdown/DropdownActions';
-import useModalState from '../../components/modalTwo/useModalState';
 import SubscriptionBreakdownModal from './subscription/SubscriptionBreakdownModal';
 import type { SubscriptionRow as SubscriptionRowType } from './subscription/helpers/getSubscriptionRows';
 import { getSubscriptionRows } from './subscription/helpers/getSubscriptionRows';

@@ -3,11 +3,11 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import Modal from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 
 import { EasySwitchModalTitle } from '../../Modals/EasySwitchStepModal/EasySwitchModalTitle';
 import { TransferDestinationErrorIllustration } from '../../Modals/OAuth/Drive/illustrations/TransferDestinationErrorIllustration';

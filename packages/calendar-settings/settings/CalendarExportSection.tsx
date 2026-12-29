@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import Alert from '@proton/components/components/alert/Alert';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

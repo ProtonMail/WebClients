@@ -4,11 +4,11 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { PASS_BASIC_DEVICES, PASS_BASIC_VAULTS } from '@proton/payments-hooks/features/pass';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 
-import useModalState from '../../../components/modalTwo/useModalState';
 import PassSwitchToBasicConfirmModal from './PassSwitchToBasicConfirmModal';
 import { isAutoAssignedPassProfessionalTrial } from './helpers';
 

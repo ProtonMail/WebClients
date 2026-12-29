@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import LinkConfirmationModal from '@proton/components/components/notifications/LinkConfirmationModal/LinkConfirmationModal';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import ContactImage from '@proton/components/containers/contacts/ContactImage';

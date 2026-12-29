@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { END_TYPE, FREQUENCY, type VIEWS } from '@proton/shared/lib/calendar/constants';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import type { DateTimeModel, FrequencyModel } from '@proton/shared/lib/interfaces/calendar/Event';
@@ -48,9 +48,9 @@ const CustomFrequencyModal = ({
     const isDrawerApp = getIsCalendarAppInDrawer(view);
 
     return (
-        <ModalTwo {...modalProps} size="small">
-            <ModalTwoHeader title={c('Header').t`Repeat event`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="small">
+            <ModalHeader title={c('Header').t`Repeat event`} />
+            <ModalContent>
                 <CustomFrequencySelector
                     frequencyModel={values}
                     start={start}
@@ -61,8 +61,8 @@ const CustomFrequencyModal = ({
                     onChange={setValues}
                     displayStacked={isDrawerApp}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -71,8 +71,8 @@ const CustomFrequencyModal = ({
                     }}
                     disabled={values.ends.type === END_TYPE.UNTIL && !values.ends.until}
                 >{c('Action').t`Done`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

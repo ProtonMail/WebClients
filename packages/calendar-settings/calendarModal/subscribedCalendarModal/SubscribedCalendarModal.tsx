@@ -7,7 +7,7 @@ import { Form } from '@proton/atoms/Form/Form';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import BasicModal from '@proton/components/components/modalTwo/BasicModal';
+import { BasicModal } from '@proton/atoms/Modal/BasicModal';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 

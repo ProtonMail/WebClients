@@ -5,6 +5,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { PLANS } from '@proton/payments/core/constants';
@@ -13,7 +14,6 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 
-import useModalState from '../../../components/modalTwo/useModalState';
 import SettingsSectionWide from '../../account/SettingsSectionWide';
 import PassBasicTrialWelcomeModal from './PassBasicTrialWelcomeModal';
 import PassOrgSetupChecklistSection from './PassOrgSetupChecklistSection';

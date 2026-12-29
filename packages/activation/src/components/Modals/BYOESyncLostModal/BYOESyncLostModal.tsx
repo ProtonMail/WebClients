@@ -2,12 +2,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import googleLogo from '@proton/styles/assets/img/import/providers/google.svg';
 
@@ -30,9 +30,9 @@ const BYOESyncLostModal = ({ disconnectedEmails, onCustomClose, onResolve, onRej
     const boldEmails = <strong key="bold-emails">{disconnectedEmails.join(', ')}</strong>;
 
     return (
-        <ModalTwo size="small" {...rest} onClose={handleClose}>
-            <ModalTwoHeader title={c('Title').t`Disconnected from Gmail`} />
-            <ModalTwoContent>
+        <Modal size="small" {...rest} onClose={handleClose}>
+            <ModalHeader title={c('Title').t`Disconnected from Gmail`} />
+            <ModalContent>
                 <div>{c('Description').jt`We can't access ${boldEmails} anymore.`}</div>
                 <div>{c('Description').t`This may happen if permissions were removed or your password changed.`}</div>
                 <div>
@@ -42,8 +42,8 @@ const BYOESyncLostModal = ({ disconnectedEmails, onCustomClose, onResolve, onRej
                         : c('Description')
                               .t`To continue receiving and sending Gmail messages in ${BRAND_NAME}, please reconnect your account.`}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button className="w-full" onClick={handleClose} shape="ghost">{c('Action').t`Cancel`}</Button>
                 <ButtonLike
                     as={SettingsLink}
@@ -55,8 +55,8 @@ const BYOESyncLostModal = ({ disconnectedEmails, onCustomClose, onResolve, onRej
                     <img src={googleLogo} alt="" />
                     <span>{c('Action').t`Reconnect to Gmail`}</span>
                 </ButtonLike>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

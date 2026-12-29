@@ -5,7 +5,7 @@ import { useGetUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useCache } from '@proton/app-context/useCache';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { MESSAGE_ACTIONS } from '@proton/mail-message/constants';
 import { cloneDraft, createNewDraft } from '@proton/mail-message/helpers/message/messageDraft';
 import { findSender } from '@proton/mail-message/helpers/message/messageRecipients';
@@ -31,7 +31,7 @@ const CACHE_KEY = 'Draft';
 const useDraftVerifications = () => {
     const getAddresses = useGetAddresses();
     const getUser = useGetUser();
-    const [sendingFromDefaultAddressModal, handleShowModal] = useModalTwo(SendingFromDefaultAddressModal);
+    const [sendingFromDefaultAddressModal, handleShowModal] = useModal(SendingFromDefaultAddressModal);
 
     const handleDraftVerifications = useCallback(
         async (action: MESSAGE_ACTIONS, referenceMessage?: PartialMessageState) => {

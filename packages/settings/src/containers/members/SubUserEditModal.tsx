@@ -25,13 +25,13 @@ import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { useModal } from '@proton/atoms/Modal/useModal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import Modal from '@proton/components/components/modalTwo/Modal';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import AssistantUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/assistant/AssistantUpdateSubscriptionButton';
 import LumoUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/lumo/LumoUpdateSubscriptionButton';
@@ -151,7 +151,7 @@ const SubUserEditModal = ({
         renderConfirmRemoveUnprivatization,
     ] = useModalState();
     const [confirmPrivatizationProps, setConfirmPrivatizationModal, renderConfirmPrivatization] = useModalState();
-    const [roleChangePrompt, showRoleChangePrompt] = useModalTwo(MemberRoleChangePrompt);
+    const [roleChangePrompt, showRoleChangePrompt] = useModal(MemberRoleChangePrompt);
     const passwordlessMode = getIsPasswordless(organizationKey?.Key);
 
     // We want to keep AI enabled if all seats are taken but the user already has a seat

@@ -2,6 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -12,11 +17,6 @@ import { VPN_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import type { FreePlanDefault } from '@proton/shared/lib/payments/plan/interface';
 import clsx from '@proton/utils/clsx';
 
-import ModalTwo from '../../../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../../../../../components/modalTwo/useModalState';
 import Price from '../../../../../../components/price/Price';
 import { PlanOfferLogo } from './PlanOfferCard';
 import type { ComparisonValue, VisionaryUpsellSubscriberPlan } from './helpers';
@@ -88,8 +88,8 @@ const PlanUpgradeModal = ({
     const upgradeLabel = c('Action').t`Upgrade to ${planTitle}`;
 
     return (
-        <ModalTwo size="large" {...rest} data-testid={`upgrade-window-${offeredPlanName}`}>
-            <ModalTwoHeader
+        <Modal size="large" {...rest} data-testid={`upgrade-window-${offeredPlanName}`}>
+            <ModalHeader
                 title={
                     <>
                         {isVisionary && (
@@ -102,7 +102,7 @@ const PlanUpgradeModal = ({
                 }
                 subline={description}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {price && (
                     <div className="flex flex-nowrap items-center gap-4 mb-6">
                         <PlanOfferLogo planName={offeredPlanName} />
@@ -176,16 +176,16 @@ const PlanUpgradeModal = ({
                         ))}
                     </tbody>
                 </table>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" shape="ghost" onClick={onComparePlans}>
                     {c('Action').t`Compare all plans`}
                 </Button>
                 <Button color="norm" onClick={onUpgrade}>
                     {upgradeLabel}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

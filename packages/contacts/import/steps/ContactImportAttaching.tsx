@@ -6,12 +6,12 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
@@ -169,8 +169,8 @@ const ContactImportAttaching = ({ model, setModel, onClose }: Props) => {
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Import contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Import contacts`} />
+            <ModalContent>
                 {model.failure ? (
                     <Banner className="mb-4" variant="danger">
                         {model.failure?.message}
@@ -199,8 +199,8 @@ const ContactImportAttaching = ({ model, setModel, onClose }: Props) => {
                         )}
                     </div>
                 </Dropzone>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -210,7 +210,7 @@ const ContactImportAttaching = ({ model, setModel, onClose }: Props) => {
                 >
                     {c('Action').t`Import`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </form>
     );
 };

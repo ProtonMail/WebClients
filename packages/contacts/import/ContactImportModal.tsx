@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ImportContactsModel } from '@proton/shared/lib/interfaces/contacts/Import';
 import { IMPORT_STEPS } from '@proton/shared/lib/interfaces/contacts/Import';
 
@@ -34,9 +34,9 @@ const ContactImportModal = ({ ...rest }: Props) => {
     }
 
     return (
-        <ModalTwo size="large" className="contacts-modal" {...rest}>
+        <Modal size="large" className="contacts-modal" {...rest}>
             <ModalContent model={model} setModel={setModel} onClose={rest.onClose} />
-        </ModalTwo>
+        </Modal>
     );
 };
 

@@ -6,6 +6,11 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircledNumber } from '@proton/atoms/CircledNumber/CircledNumber';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
@@ -17,11 +22,6 @@ import {
     BorderedContainer,
     BorderedContainerItem,
 } from '@proton/components/components/BorderedStackedGroup/BorderedContainer';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { APPS, BRAND_NAME, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
 import isTruthy from '@proton/utils/isTruthy';
@@ -124,7 +124,7 @@ export const ProductSelectionModal = ({ onClose, provider, source, onComplete, .
 
     return (
         <>
-            <ModalTwo onClose={onClose} {...rest} data-testid="EasySwitch:ImportModal">
+            <Modal onClose={onClose} {...rest} data-testid="EasySwitch:ImportModal">
                 <ModalHeader title={c('Title').t`Import your data to ${BRAND_NAME}`} />
                 <ModalContent>
                     <div className="flex flex-column gap-5">
@@ -245,7 +245,7 @@ export const ProductSelectionModal = ({ onClose, provider, source, onComplete, .
                         {c('Action').t`Continue`}
                     </Button>
                 </ModalFooter>
-            </ModalTwo>
+            </Modal>
 
             {renderClaimProtonAddressModal && (
                 <BYOEClaimProtonAddressModal

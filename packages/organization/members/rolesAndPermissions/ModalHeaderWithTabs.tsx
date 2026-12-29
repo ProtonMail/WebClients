@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 interface Tab {
     title: string;

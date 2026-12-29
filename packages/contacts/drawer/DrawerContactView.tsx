@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import type { SelectedDrawerOption } from '@proton/components/components/drawer/views/DrawerView';
 import DrawerView from '@proton/components/components/drawer/views/DrawerView';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import noop from '@proton/utils/noop';
 
@@ -40,7 +40,7 @@ const DrawerContactView = ({ onCompose, onMailTo = noop, customActions = [], imp
 
     const [tab, setTab] = useState<SelectedDrawerOption>(options[0]);
 
-    const [importModal, onImport] = useModalTwoStatic(ContactImportModal);
+    const [importModal, onImport] = useModalStatic(ContactImportModal);
     const onOpenImportModal = () => onImport({});
     const { modals: mergeModals, onMerge } = useContactMergeModals();
 

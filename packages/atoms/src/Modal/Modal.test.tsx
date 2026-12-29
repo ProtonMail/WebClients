@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 
 import { fireEvent, queryByTestId, render, screen } from '@testing-library/react';
 
-import { Button } from '@proton/atoms/Button/Button';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 
-import ModalTwo from './Modal';
+import { Button } from '../Button/Button';
+import { Modal } from './Modal';
+import { ModalPositionsProvider } from './modalPositions';
 
 // Mocked so that the modal renders in the same container
 vi.mock('react-dom', async () => {
@@ -39,10 +40,10 @@ const MyModal = ({
     hotkeys?: HotkeyTuple[];
 }) => {
     return (
-        <ModalTwo open={open} onClose={onClose} disableCloseOnEscape={disableCloseOnEscape} hotkeys={hotkeys}>
+        <Modal open={open} onClose={onClose} disableCloseOnEscape={disableCloseOnEscape} hotkeys={hotkeys}>
             {children}
             <Button data-testid="close-button" onClick={onClose} />
-        </ModalTwo>
+        </Modal>
     );
 };
 
@@ -83,21 +84,43 @@ const maybeTriggerOutAnimation = (div?: Element | null) => {
     fireEvent.animationEnd(div, { animationName: 'anime-modal-two-out' });
 };
 
-describe('ModalTwo rendering', () => {
+describe('Modal rendering', () => {
+    it('returns the previous modal to the top of the stack once the second modal exits', () => {
+        const Stack = ({ secondOpen }: { secondOpen: boolean }) => (
+            <ModalPositionsProvider>
+                <Modal open rootClassName="first-modal" />
+                <Modal open={secondOpen} rootClassName="second-modal" />
+            </ModalPositionsProvider>
+        );
+
+        const { container, rerender } = render(<Stack secondOpen={false} />);
+        const first = container.querySelector('.first-modal');
+        expect(first).not.toHaveClass('modal-two--is-behind-backdrop');
+
+        rerender(<Stack secondOpen />);
+        expect(first).toHaveClass('modal-two--is-behind-backdrop');
+        expect(container.querySelector('.second-modal')).not.toHaveClass('modal-two--is-behind-backdrop');
+
+        rerender(<Stack secondOpen={false} />);
+        expect(first).toHaveClass('modal-two--is-behind-backdrop');
+        maybeTriggerOutAnimation(container.querySelector('.second-modal'));
+        expect(first).not.toHaveClass('modal-two--is-behind-backdrop');
+    });
+
     it('should not render children when closed', () => {
         const { queryByTestId } = render(
-            <ModalTwo>
+            <Modal>
                 <div data-testid="inner">Not rendered</div>
-            </ModalTwo>
+            </Modal>
         );
         expect(queryByTestId('inner')).toBeNull();
     });
 
     it('should render children when open', () => {
         const { queryByTestId } = render(
-            <ModalTwo open>
+            <Modal open>
                 <div data-testid="inner">Rendered</div>
-            </ModalTwo>
+            </Modal>
         );
         expect(queryByTestId('inner')).toHaveTextContent('Rendered');
     });
@@ -185,7 +208,7 @@ describe('ModalTwo rendering', () => {
     });
 });
 
-describe('ModalTwo Hotkeys', () => {
+describe('Modal Escape key', () => {
     it('should close on esc', () => {
         const { container, getByTestId, queryByTestId } = render(
             <Container open={true}>
@@ -213,7 +236,7 @@ describe('ModalTwo Hotkeys', () => {
     });
 });
 
-describe('ModalTwo Hotkeys', () => {
+describe('Modal hotkeys', () => {
     it('should allow extra hotkeys', () => {
         const spy = vi.fn();
         const { container, getByTestId } = render(
@@ -244,12 +267,12 @@ describe('ModalTwo Hotkeys', () => {
  * - Issue: https://github.com/jsdom/jsdom/issues/3294
  * - Fix pull request: https://github.com/jsdom/jsdom/pull/3403
  */
-describe('ModalTwo GetByRole issue', () => {
+describe('Modal accessibility queries', () => {
     it('Content should be selectable by role', () => {
         render(
-            <ModalTwo open>
+            <Modal open>
                 <Button>Hello</Button>
-            </ModalTwo>
+            </Modal>
         );
 
         expect(screen.getByRole('button', { name: 'Hello' })).toBeVisible();

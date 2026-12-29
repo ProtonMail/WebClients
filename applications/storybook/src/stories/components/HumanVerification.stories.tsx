@@ -6,9 +6,9 @@ import SessionApprovalIllustration from '@proton/account-security/sessionVerific
 import SessionNotificationMethod from '@proton/account-security/sessionVerification/SessionNotificationMethod';
 import { ApiContext } from '@proton/app-context/apiContext';
 import { Button } from '@proton/atoms/Button/Button';
-import Modal from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import HumanVerificationModal from '@proton/components/containers/api/humanVerification/HumanVerificationModal';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { getAbuseURL } from '@proton/shared/lib/helpers/url';

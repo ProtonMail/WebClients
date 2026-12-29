@@ -1,17 +1,17 @@
 import { fireEvent, render } from '@testing-library/react';
 
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
-import ModalTwo from '../../../../../../components/modalTwo/Modal';
 import { ManagedExternallyContent } from '../ManagedExternallyContent';
 
 vi.mock('@proton/atoms/Portal/Portal');
 
 const renderContent = (subscription: any, onClose = () => {}) => {
     return render(
-        <ModalTwo open={true} onClose={onClose}>
+        <Modal open={true} onClose={onClose}>
             <ManagedExternallyContent subscription={subscription} onClose={onClose} />
-        </ModalTwo>
+        </Modal>
     );
 };
 

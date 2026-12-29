@@ -1,5 +1,10 @@
 import '@proton/vitest-config/setup';
 
+// Match the app's CSS reset so jsdom exposes closed-by-default dialog elements to accessibility queries.
+const dialogStyle = document.createElement('style');
+dialogStyle.textContent = 'dialog { display: block; }';
+document.head.append(dialogStyle);
+
 global.AnimationEvent = class AnimationEvent extends Event implements AnimationEvent {
     private _animationName: string;
 

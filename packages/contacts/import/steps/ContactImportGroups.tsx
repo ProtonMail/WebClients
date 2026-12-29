@@ -6,11 +6,11 @@ import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { FORBIDDEN_LABEL_NAMES } from '@proton/shared/lib/constants';
 import { omit } from '@proton/shared/lib/helpers/object';
@@ -239,20 +239,20 @@ const ContactImportGroups = ({ model, setModel, onClose }: Props) => {
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Import groups`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Import groups`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.`}
                 </Banner>
                 {rows}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" disabled={cannotSave} loading={model.loading} type="submit">
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </form>
     );
 };

@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
 import Price from '../../components/price/Price';
 import Prompt from '../../components/prompt/Prompt';
 

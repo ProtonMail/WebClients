@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import ContactImage from '@proton/components/containers/contacts/ContactImage';
 import type { NewsletterSubscription } from '@proton/shared/lib/interfaces/NewsletterSubscription';
 import clsx from '@proton/utils/clsx';

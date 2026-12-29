@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { selectMnemonicData } from '@proton/account/recovery/mnemonic';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import DisableMnemonicModal from '@proton/components/containers/mnemonic/DisableMnemonicModal';
 
 import { useRecoverySettingsTelemetry } from '../recoverySettingsTelemetry';

@@ -5,10 +5,10 @@ import { EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '@proton/activat
 import EasySwitchProvider from '@proton/activation/src/logic/StoreProvider';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import ImportModal from '@proton/calendar-settings/importModal/ImportModal';
 import { getProbablyActiveCalendars, getWritableCalendars } from '@proton/calendar/calendar';
 import Alert from '@proton/components/components/alert/Alert';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { IMPORT_CALENDAR_FAQ_URL } from '@proton/shared/lib/calendar/constants';

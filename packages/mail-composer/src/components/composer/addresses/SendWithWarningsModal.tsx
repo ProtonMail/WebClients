@@ -2,10 +2,10 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 interface Props {
@@ -21,9 +21,9 @@ const SendWithWarningsModal = ({ mapWarnings, onSubmit, onClose, ...rest }: Prop
         onClose();
     };
     return (
-        <ModalTwo size="large" as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Confirm recipient address?`} />
-            <ModalTwoContent>
+        <Modal size="large" as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
+            <ModalHeader title={c('Title').t`Confirm recipient address?`} />
+            <ModalContent>
                 <span>
                     {c('Send email with warnings').ngettext(
                         msgid`We have detected some warnings. The following email address may not receive emails:`,
@@ -39,12 +39,12 @@ const SendWithWarningsModal = ({ mapWarnings, onSubmit, onClose, ...rest }: Prop
                     ))}
                 </ul>
                 <span>{c('Send email with warnings').t`Do you want to send the email anyway?`}</span>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button type="submit" color="norm">{c('Action').t`Send anyway`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

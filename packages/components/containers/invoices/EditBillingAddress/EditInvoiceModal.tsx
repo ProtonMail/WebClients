@@ -7,6 +7,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { useVatPrefixSync } from '@proton/payments-hooks/ui/billing-address/hooks/useVatPrefixSync';
@@ -19,20 +25,13 @@ import type { BillingAddressValidationResult } from '@proton/payments/core/error
 import { WrongBillingAddressError, backendBillingAddressFieldError } from '@proton/payments/core/errors';
 import type { Invoice } from '@proton/payments/core/interface';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '../../../components/modalTwo/useModalTwo';
-
 export type EditInvoiceModalInputs = {
     initialFullBillingAddress: FullBillingAddress;
     initialInvoiceBillingAddress: FullBillingAddress;
     invoice: Invoice;
 };
 
-type Props = ModalProps & ModalTwoPromiseHandlers<void> & EditInvoiceModalInputs;
+type Props = ModalProps & ModalPromiseHandlers<void> & EditInvoiceModalInputs;
 
 export const EditInvoiceModal = (props: Props) => {
     const { initialInvoiceBillingAddress, initialFullBillingAddress, onReject, onResolve, ...rest } = props;
@@ -98,9 +97,9 @@ export const EditInvoiceModal = (props: Props) => {
     const showPostalCode = !hidePostalCode;
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} onClose={onReject} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Edit billing address`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} onClose={onReject} {...rest}>
+            <ModalHeader title={c('Title').t`Edit billing address`} />
+            <ModalContent>
                 <p className="mb-4">
                     {c('Edit billing address form note')
                         .t`Text fields are optional. The information you provide in this form will only change the invoice you have selected and not your future invoice details.`}
@@ -243,12 +242,12 @@ export const EditInvoiceModal = (props: Props) => {
                         />
                     </div>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button onClick={onReject}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" loading={loading}>{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

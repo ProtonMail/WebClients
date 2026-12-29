@@ -2,12 +2,12 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { APPS, BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import byoeSetupSuccess from '@proton/styles/assets/img/illustrations/byoe-setup-success.svg';
 
@@ -41,9 +41,9 @@ export const BYOESetupSuccessModal = ({ onClose, onComplete, connectedAddress, s
     };
 
     return (
-        <ModalTwo size="small" {...rest} onClose={handleClose}>
-            <ModalTwoHeader />
-            <ModalTwoContent className="flex">
+        <Modal size="small" {...rest} onClose={handleClose}>
+            <ModalHeader />
+            <ModalContent className="flex">
                 <div className="justify-center items-center text-center w-full">
                     <img src={byoeSetupSuccess} alt="" width={260} height={148} />
                     <div className="text-bold text-xl">{c('Title').t`You are all set`}</div>
@@ -61,8 +61,8 @@ export const BYOESetupSuccessModal = ({ onClose, onComplete, connectedAddress, s
                         </>
                     )}
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     color="norm"
                     className="w-full inline-flex items-center justify-center gap-2"
@@ -74,7 +74,7 @@ export const BYOESetupSuccessModal = ({ onClose, onComplete, connectedAddress, s
                     <Button className="w-full" onClick={handleManageAddresses}>{c('Action')
                         .t`Manage addresses`}</Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

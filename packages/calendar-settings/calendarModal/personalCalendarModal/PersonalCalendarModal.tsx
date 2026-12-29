@@ -8,6 +8,10 @@ import { ColorPicker } from '@proton/atoms/ColorPicker/ColorPicker';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
@@ -16,10 +20,6 @@ import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proto
 import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/calendar/calendar';
 import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults';
 import { getSharedCalendarSubHeaderText } from '@proton/calendar/sharing/shareProton/shareProton';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useLoading from '@proton/hooks/useLoading';
@@ -360,7 +360,7 @@ export const PersonalCalendarModal = ({
     };
 
     return (
-        <ModalTwo
+        <Modal
             size={getCalendarModalSize(type)}
             fullscreenOnMobile
             className="w-full"
@@ -379,11 +379,11 @@ export const PersonalCalendarModal = ({
                 <Loader />
             ) : (
                 <>
-                    <ModalTwoHeader title={getTitle(type)} subline={getSubline()} />
-                    <ModalTwoContent className="calendar-modal-content">
+                    <ModalHeader title={getTitle(type)} subline={getSubline()} />
+                    <ModalContent className="calendar-modal-content">
                         {hasError ? <GenericError /> : getContentRows(type)}
-                    </ModalTwoContent>
-                    <ModalTwoFooter>
+                    </ModalContent>
+                    <ModalFooter>
                         {hasError ? (
                             <Button onClick={() => window.location.reload()} className="ml-auto" color="norm">
                                 {c('Action').t`Close`}
@@ -398,9 +398,9 @@ export const PersonalCalendarModal = ({
                                 </Button>
                             </>
                         )}
-                    </ModalTwoFooter>
+                    </ModalFooter>
                 </>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };

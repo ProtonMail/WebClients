@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { ImportProvider, ImportType } from '../../../../interface';
 import { selectImapDraftProduct, selectImapDraftProvider } from '../../../../logic/draft/imapDraft/imapDraft.selector';
@@ -91,15 +91,15 @@ const InstructionsModal = ({ onSubmit, onClose }: Props) => {
     };
 
     return (
-        <ModalTwo key="easy-switch-instruction-modal" className="easy-switch-modal" open onClose={onClose}>
-            <ModalTwoHeader title={titleRenderer()} />
-            <ModalTwoContent>{instructionsRenderer()}</ModalTwoContent>
-            <ModalTwoFooter>
+        <Modal key="easy-switch-instruction-modal" className="easy-switch-modal" open onClose={onClose}>
+            <ModalHeader title={titleRenderer()} />
+            <ModalContent>{instructionsRenderer()}</ModalContent>
+            <ModalFooter>
                 <Button color="weak" onClick={onClose} data-testid="Instruction:close">{c('Action').t`Close`}</Button>
                 <Button color="norm" onClick={onSubmit} data-testid="Instruction:continue">{c('Action')
                     .t`Continue`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

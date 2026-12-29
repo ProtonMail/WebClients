@@ -34,8 +34,8 @@ vi.mock('@proton/account/delegatedAccess/shared/outgoing/useAddContactInputs', (
 }));
 vi.mock('@proton/account/store/hooks', () => ({ useDispatch: () => (action: typeof mockAddContact) => action() }));
 vi.mock('@proton/components/hooks/useErrorHandler', () => ({ default: () => mockHandleError }));
-vi.mock('@proton/components/components/modalTwo/Modal', () => ({
-    default: ({
+vi.mock('@proton/atoms/Modal/Modal', () => ({
+    Modal: ({
         as,
         children,
         onSubmit,
@@ -45,13 +45,13 @@ vi.mock('@proton/components/components/modalTwo/Modal', () => ({
         onSubmit?: FormEventHandler<HTMLFormElement>;
     }) => (as === 'form' ? <form onSubmit={onSubmit}>{children}</form> : children),
 }));
-vi.mock('@proton/components/components/modalTwo/ModalContent', () => ({
-    default: ({ children }: { children: ReactNode }) => children,
+vi.mock('@proton/atoms/Modal/ModalContent', () => ({
+    ModalContent: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock('@proton/components/components/modalTwo/ModalFooter', () => ({
-    default: ({ children }: { children: ReactNode }) => children,
+vi.mock('@proton/atoms/Modal/ModalFooter', () => ({
+    ModalFooter: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock('@proton/components/components/modalTwo/ModalHeader', () => ({ default: () => null }));
+vi.mock('@proton/atoms/Modal/ModalHeader', () => ({ ModalHeader: () => null }));
 vi.mock('@proton/atoms/InputField/InputField', () => ({ InputField: () => null }));
 vi.mock('../../../shared/outgoing/ContactEmailInput', () => ({ default: () => null }));
 

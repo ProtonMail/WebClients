@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
@@ -28,9 +28,9 @@ const SwitchModal = ({ onSwitchSession, user, sessions = [], ...rest }: Props) =
     const errorHandler = useErrorHandler();
     const [tmpUser, setTmpUser] = useState<LocalSessionResponse | null>(null);
     return (
-        <ModalTwo size="small" {...rest} onClose={tmpUser ? undefined : rest.onClose}>
-            <ModalTwoHeader title={c('Title').t`Switch account`} titleClassName="text-4xl mb-1" />
-            <ModalTwoContent>
+        <Modal size="small" {...rest} onClose={tmpUser ? undefined : rest.onClose}>
+            <ModalHeader title={c('Title').t`Switch account`} titleClassName="text-4xl mb-1" />
+            <ModalContent>
                 <div className="flex flex-column gap-1 pb-2">
                     {getOtherUserSessions(sessions, user?.ID).map((session) => {
                         const user = {
@@ -79,8 +79,8 @@ const SwitchModal = ({ onSwitchSession, user, sessions = [], ...rest }: Props) =
                         );
                     })}
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 import { memo, useImperativeHandle } from 'react';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Commander from '@proton/components/components/commander/Commander';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 
 import { useMailCommander } from '../../hooks/commander/useMailCommander';
 

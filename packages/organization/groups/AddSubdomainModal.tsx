@@ -9,11 +9,11 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { IcAt } from '@proton/icons/icons/IcAt';
@@ -56,7 +56,7 @@ const AddSubdomainModal = ({ prefilledDomainName, open, setSelectedDomain, onClo
     };
 
     return (
-        <ModalTwo
+        <Modal
             as="form"
             disableCloseOnEscape={loading}
             open={open}
@@ -64,8 +64,8 @@ const AddSubdomainModal = ({ prefilledDomainName, open, setSelectedDomain, onClo
             onSubmit={(e) => withLoading(handleSubmit(e)).catch(noop)}
             size="small"
         >
-            <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={c('Title').t`Add pm.me subdomain`} />
-            <ModalTwoContent>
+            <ModalHeader closeButtonProps={{ disabled: loading }} title={c('Title').t`Add pm.me subdomain`} />
+            <ModalContent>
                 <div className="mb-4">{c('Info')
                     .jt`A ${protonSubdomain} is hosted by ${BRAND_NAME}, which allows you to quickly set up a subdomain. ${learnMoreLink}`}</div>
                 <InputFieldStacked icon={<IcAt />}>
@@ -84,16 +84,16 @@ const AddSubdomainModal = ({ prefilledDomainName, open, setSelectedDomain, onClo
                         error={validator([requiredValidator(domainName)])}
                     />
                 </InputFieldStacked>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={onClose} disabled={loading}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" loading={loading} color="norm">
                     {c('Action').t`Create`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

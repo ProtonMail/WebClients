@@ -4,11 +4,11 @@ import { cloneElement, useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import noop from '@proton/utils/noop';
@@ -73,7 +73,7 @@ const DollarOfferModal = ({
     };
 
     return (
-        <ModalTwo {...rest} size="xlarge">
+        <Modal {...rest} size="xlarge">
             <Scroll>
                 <div className="flex flex-nowrap">
                     <div className="flex-1 hidden lg:flex">
@@ -86,7 +86,7 @@ const DollarOfferModal = ({
                     </div>
 
                     <div className="flex-1">
-                        <ModalTwoHeader />
+                        <ModalHeader />
                         <div className={'px-8'}>
                             <div className="flex flex-column gap-6">
                                 <div>
@@ -135,11 +135,11 @@ const DollarOfferModal = ({
                             </div>
                         </div>
 
-                        <ModalTwoFooter />
+                        <ModalFooter />
                     </div>
                 </div>
             </Scroll>
-        </ModalTwo>
+        </Modal>
     );
 };
 

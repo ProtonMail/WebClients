@@ -4,11 +4,11 @@ import { useGetSamlSSO } from '@proton/account/samlSSO/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useLoading from '@proton/hooks/useLoading';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -43,9 +43,9 @@ const RemoveSSOModal = ({ sso, ssoAppInfo, onClose, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo onClose={onClose} size="small" {...rest}>
-            <ModalTwoHeader title={c('sso').t`Remove single sign-on for your organization?`} />
-            <ModalTwoContent>
+        <Modal onClose={onClose} size="small" {...rest}>
+            <ModalHeader title={c('sso').t`Remove single sign-on for your organization?`} />
+            <ModalContent>
                 <div className="text-center mb-6">
                     <img className="m-auto w-custom" style={{ '--w-custom': '6rem' }} src={errorImg} alt="" />
                 </div>
@@ -68,14 +68,14 @@ const RemoveSSOModal = ({ sso, ssoAppInfo, onClose, ...rest }: Props) => {
                                   .t`Non-SSO users (created manually, not provided by your Identity Provider) can still log in to your organization.`}
                     </li>
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" onClick={() => withLoading(removeSSO)} loading={loading}>
                     {c('sso').t`Remove single sign-on`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

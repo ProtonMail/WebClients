@@ -2,9 +2,9 @@ import { useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import clsx from '@proton/utils/clsx';
 

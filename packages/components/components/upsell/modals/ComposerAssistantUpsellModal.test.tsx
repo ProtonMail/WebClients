@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 
-import type { ModalStateProps } from '../../modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+
 import ComposerAssistantUpsellModal from './ComposerAssistantUpsellModal';
 
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: () => [undefined, true] }));

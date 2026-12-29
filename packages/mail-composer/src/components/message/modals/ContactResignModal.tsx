@@ -9,11 +9,11 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useLoading from '@proton/hooks/useLoading';
 import { getContact, updateContact } from '@proton/shared/lib/api/contacts';
@@ -179,19 +179,19 @@ const ContactResignModal = ({
     );
 
     return (
-        <ModalTwo
+        <Modal
             size="large"
             as={Form}
             {...rest}
             onSubmit={() => withLoadingResign(handleSubmit())}
             onClose={handleClose}
         >
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>
                 {children}
                 {content}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -202,8 +202,8 @@ const ContactResignModal = ({
                 >
                     {submit}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

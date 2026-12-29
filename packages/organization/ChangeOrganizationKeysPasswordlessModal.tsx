@@ -11,11 +11,11 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -60,9 +60,9 @@ const ChangeOrganizationKeysPasswordlessModal = ({ onClose, mode, ...rest }: Cha
     const confirmText = c('passwordless').t`Are you sure you want to change your organization key?`;
 
     return (
-        <ModalTwo open {...rest} onClose={onClose}>
-            <ModalTwoHeader title={title} {...rest} />
-            <ModalTwoContent>
+        <Modal open {...rest} onClose={onClose}>
+            <ModalHeader title={title} {...rest} />
+            <ModalContent>
                 {(() => {
                     if (loadingInit) {
                         return (
@@ -86,8 +86,8 @@ const ChangeOrganizationKeysPasswordlessModal = ({ onClose, mode, ...rest }: Cha
                         </div>
                     );
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -102,8 +102,8 @@ const ChangeOrganizationKeysPasswordlessModal = ({ onClose, mode, ...rest }: Cha
                 >
                     {c('Action').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -8,18 +8,17 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
 import generateUID from '@proton/utils/generateUID';
 import noop from '@proton/utils/noop';
-
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalFooter from '../../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
 
 interface Props extends ModalProps {
     privateKeyInfo: ArmoredKeyWithInfo;

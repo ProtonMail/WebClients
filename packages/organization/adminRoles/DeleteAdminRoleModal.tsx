@@ -11,11 +11,11 @@ import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
@@ -173,9 +173,9 @@ const DeleteAdminRoleModal = ({ detail, onDelete, onClose, ...modalProps }: Prop
     };
 
     return (
-        <ModalTwo size="medium" onClose={onClose} {...modalProps}>
-            <ModalTwoHeader title={c('Title').t`Delete admin role?`} />
-            <ModalTwoContent>
+        <Modal size="medium" onClose={onClose} {...modalProps}>
+            <ModalHeader title={c('Title').t`Delete admin role?`} />
+            <ModalContent>
                 <p className="m-0 mb-4">{c('Info').jt`Are you sure you want to delete the role ${roleName}?`}</p>
                 {loadingHolders ? (
                     <div className="flex justify-center p-4">
@@ -211,14 +211,14 @@ const DeleteAdminRoleModal = ({ detail, onDelete, onClose, ...modalProps }: Prop
                         )}
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} disabled={deleting}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" onClick={handleDelete} loading={deleting} disabled={loadingHolders}>
                     {c('Action').t`Delete`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

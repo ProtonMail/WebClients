@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { InAppText, getSubscriptionManagerName } from '../../InAppPurchaseModal';
 
 interface Props {
@@ -21,15 +21,15 @@ export const ManagedExternallyContent = ({ subscription, onClose }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <InAppText subscription={subscription} />
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end">
+            </ModalContent>
+            <ModalFooter className="flex justify-end">
                 <Button color="norm" onClick={onClose} data-testid="ManagedExternallyContent/onClose">
                     {c('Subscription change warning').t`Got it`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

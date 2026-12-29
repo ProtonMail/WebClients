@@ -3,6 +3,10 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
@@ -16,10 +20,6 @@ import {
 import { useTheme } from '@proton/theme/ThemeProvider';
 import noop from '@proton/utils/noop';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import HumanVerificationForm, { type RenderSessionNotification } from './HumanVerificationForm';
 import { isVerifyAddressOwnership } from './helper';
 

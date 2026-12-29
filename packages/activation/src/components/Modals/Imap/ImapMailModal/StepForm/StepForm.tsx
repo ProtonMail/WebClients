@@ -5,12 +5,12 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { Row } from '@proton/atoms/Row/Row';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { EASY_SWITCH_EMAIL_PLACEHOLDER } from '../../../../../constants';
 import { IMPORT_ERROR, ImportProvider } from '../../../../../interface';
@@ -41,11 +41,11 @@ function StepForm() {
     } = useStepForm();
 
     return (
-        <ModalTwo onClose={handleCancel} size="xlarge" open as={Form} onSubmit={handleSubmit}>
-            <ModalTwoHeader
+        <Modal onClose={handleCancel} size="xlarge" open as={Form} onSubmit={handleSubmit}>
+            <ModalHeader
                 title={isReconnectStep ? c('Title').t`Reconnect your account` : c('Title').t`Start a new import`}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <ProviderWrapper isConnectingToProvider={isConnectingToProvider}>
                     <StepFormError isReconnect={isReconnectStep} errorCode={apiErrorCode} />
                     <div className="mb-8">
@@ -137,8 +137,8 @@ function StepForm() {
                         </>
                     )}
                 </ProviderWrapper>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button shape="outline" onClick={handleCancel} data-testid="StepForm:cancelButton">
                     {c('Action').t`Cancel`}
                 </Button>
@@ -159,8 +159,8 @@ function StepForm() {
                         return c('Action').t`Next`;
                     })()}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 }
 

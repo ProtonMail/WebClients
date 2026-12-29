@@ -5,14 +5,14 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { dismissNps, submitNps } from '@proton/shared/lib/api/netPromoterScore';
 
-import Modal from '../../components/modalTwo/Modal';
-import ModalContent from '../../components/modalTwo/ModalContent';
-import ModalFooter from '../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../components/modalTwo/ModalHeader';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import { ScaleLadder } from './ScaleLadder';
 import type { NetPromoterScoreModalProps } from './interface';

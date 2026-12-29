@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { c } from 'ttag';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { getMailPlusInboxFeatures } from '@proton/offers/helpers/offerCopies';
 import { PLANS } from '@proton/payments/core/constants';
 

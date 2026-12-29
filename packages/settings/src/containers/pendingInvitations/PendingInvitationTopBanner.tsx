@@ -1,8 +1,8 @@
 import { c, msgid } from 'ttag';
 
 import { useUserInvitations } from '@proton/account/userInvitations/hooks';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import useUid from '@proton/components/hooks/useUid';
 import { BRAND_NAME } from '@proton/shared/lib/constants';

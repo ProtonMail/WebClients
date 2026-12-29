@@ -1,8 +1,8 @@
 import { type ReactNode, createContext, useContext } from 'react';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import BYOEClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProtonAddressModal';
 import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { APPS } from '@proton/shared/lib/constants';
 
 import MobileAppModal from './modals/MobileAppModal';

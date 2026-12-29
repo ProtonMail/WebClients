@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import PlusUnlimitedComparison from '@proton/components/containers/payments/subscription/PlusUnlimitedComparison';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { getNormalizedPlanTitles } from '@proton/payments-hooks/subscription/plusToPlusHelper';
@@ -60,9 +60,9 @@ const UnlockModal = ({
         : undefined;
 
     return (
-        <ModalTwo {...rest} size="small" disableCloseOnEscape={true}>
-            <ModalTwoHeader title={title} className="text-center" hasClose={false} />
-            <ModalTwoContent className="text-center">
+        <Modal {...rest} size="small" disableCloseOnEscape={true}>
+            <ModalHeader title={title} className="text-center" hasClose={false} />
+            <ModalContent className="text-center">
                 <div className="mb-2 color-weak">
                     {getBoldFormattedText(
                         c('pass_signup_2023: Info')
@@ -130,8 +130,8 @@ const UnlockModal = ({
                         {c('pass_signup_2023: Action').t`Continue to ${appName} without upgrading`}
                     </Button>
                 </PlusUnlimitedComparison>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

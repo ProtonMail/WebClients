@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import {
     type ApiBalanceSettings,
     getBalanceSettingsSaveErrorMessage,
@@ -110,9 +110,9 @@ const ApiBalanceSettingsModal = ({ settings, balance, spent, canChargeAutoTopUp,
     };
 
     return (
-        <ModalTwo {...modalProps} size="medium">
-            <ModalTwoHeader title={c('collider_2025: Title').t`Balance settings`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="medium">
+            <ModalHeader title={c('collider_2025: Title').t`Balance settings`} />
+            <ModalContent>
                 <ToggledSetting
                     id="api-auto-top-up-enabled"
                     checked={fields.autoTopUpEnabled}
@@ -170,14 +170,14 @@ const ApiBalanceSettingsModal = ({ settings, balance, spent, canChargeAutoTopUp,
                 {saveError !== undefined && (
                     <p className="m-0 mt-4 text-sm color-danger">{getBalanceSettingsSaveErrorMessage(saveError)}</p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('collider_2025: Action').t`Cancel`}</Button>
                 <Button color="norm" disabled={!form.isValid} loading={saving} onClick={handleSave}>
                     {c('collider_2025: Action').t`Save settings`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

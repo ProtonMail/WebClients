@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 
 import DeleteLabelModal from './modals/DeleteLabelModal';

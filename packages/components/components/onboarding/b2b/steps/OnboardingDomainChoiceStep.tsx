@@ -7,6 +7,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
@@ -16,9 +19,6 @@ import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import globeImg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-globe.svg';
 
 import useSettingsLink from '../../../link/useSettingsLink';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 interface Props {
     /** Open the Proton subdomain claim step. */
@@ -59,7 +59,7 @@ const OnboardingDomainChoiceStep = ({ onClaimSubdomain, onNextStep, onExit }: Pr
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={
                     <div className="text-center w-full">
                         <img src={globeImg} alt="" width={72} height={72} />
@@ -71,7 +71,7 @@ const OnboardingDomainChoiceStep = ({ onClaimSubdomain, onNextStep, onExit }: Pr
                 sublineClassName="text-center color-weak mt-2"
                 hasClose={false}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <Form
                     className="mt-8"
                     onSubmit={() => {
@@ -103,8 +103,8 @@ const OnboardingDomainChoiceStep = ({ onClaimSubdomain, onNextStep, onExit }: Pr
                         {c('Action').t`Connect your domain`}
                     </Button>
                 </Form>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <div className="w-full">
                     <Button fullWidth onClick={onClaimSubdomain} disabled={loading}>
                         {c('Action').t`Use a ${BRAND_NAME} subdomain`}
@@ -124,7 +124,7 @@ const OnboardingDomainChoiceStep = ({ onClaimSubdomain, onNextStep, onExit }: Pr
                         <span>{c('Info').t`You can add a domain or subdomain later in Settings.`}</span>
                     </div>
                 </div>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

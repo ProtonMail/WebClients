@@ -3,9 +3,9 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
@@ -26,8 +26,8 @@ const ConvertUsersStep = ({ nonPrivateMembers, onShowUsers, onContinue, onClose 
 
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Reset organization key?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Reset organization key?`} />
+            <ModalContent>
                 <p className="mt-0">
                     {getBoldFormattedText(
                         c('organization key reset').ngettext(
@@ -55,11 +55,11 @@ const ConvertUsersStep = ({ nonPrivateMembers, onShowUsers, onContinue, onClose 
                     <Href href={getKnowledgeBaseUrl('/restore-administrator')}>{c('Link').t`Learn more`}</Href>
                 </p>
                 <p className="mb-0">{getBoldFormattedText(getResetOrganizationKeyDataText())}</p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" onClick={onContinue}>{c('Action').t`Continue`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

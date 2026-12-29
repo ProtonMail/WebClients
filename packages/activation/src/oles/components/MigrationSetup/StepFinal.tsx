@@ -4,15 +4,15 @@ import { c, msgid } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import {
     BorderedContainer,
     BorderedContainerItem,
 } from '@proton/components/components/BorderedStackedGroup/BorderedContainer';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -177,24 +177,21 @@ const StepFinal: FC<StepComponentProps> = ({ model: migrationConfiguration }) =>
             {loading && <MigratingModal provider={model.provider.id} variant="completing" />}
 
             {renderWarningModal && (
-                <ModalTwo {...warningModalProps} size="small" className="rounded-xxl">
-                    <ModalTwoHeader
-                        title={c('Confirm modal title').t`Some members weren't migrated`}
-                        hasClose={false}
-                    />
-                    <ModalTwoContent>
+                <Modal {...warningModalProps} size="small" className="rounded-xxl">
+                    <ModalHeader title={c('Confirm modal title').t`Some members weren't migrated`} hasClose={false} />
+                    <ModalContent>
                         <div className="color-weak">
                             <p className="mt-0 mb-2">{c('Info')
                                 .t`You will not be able to copy these users' data later.`}</p>
                             <p className="m-0">{warningSpecifics}</p>
                         </div>
-                    </ModalTwoContent>
-                    <ModalTwoFooter>
+                    </ModalContent>
+                    <ModalFooter>
                         <Button disabled={loading} onClick={warningModalProps.onClose}>{c('Action').t`Cancel`}</Button>
                         <Button color="norm" loading={loading} onClick={handleWarningConfirmation}>{c('Action')
                             .t`Confirm`}</Button>
-                    </ModalTwoFooter>
-                </ModalTwo>
+                    </ModalFooter>
+                </Modal>
             )}
         </div>
     );

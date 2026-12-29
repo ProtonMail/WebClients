@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { SessionNotificationMethodProps } from '@proton/components/containers/api/humanVerification/HumanVerificationForm';
 
 import { TroubleshootWithLumoModal } from './TroubleshootWithLumo';

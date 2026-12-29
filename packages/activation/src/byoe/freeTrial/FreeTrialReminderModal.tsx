@@ -4,8 +4,8 @@ import { format } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { ModalContext, type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal, ModalContext, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
@@ -136,7 +136,7 @@ export const FreeTrialReminderModal = ({
         : c('Info').t`Cancel anytime.`;
 
     return (
-        <ModalTwo open={open} onClose={onClose} onExit={onExit} className="overflow-auto" fullscreenOnMobile>
+        <Modal open={open} onClose={onClose} onExit={onExit} className="overflow-auto" fullscreenOnMobile>
             <ModalHeaderCloseButton buttonProps={{ className: 'absolute top-0 end-0 z-1 m-3 sm:m-4' }} />
             <div className="free-trial-hero flex flex-column gap-2 px-4 sm:px-8 pt-12">
                 <FreeTrialPlanCard
@@ -188,6 +188,6 @@ export const FreeTrialReminderModal = ({
                     )}
                 </p>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };

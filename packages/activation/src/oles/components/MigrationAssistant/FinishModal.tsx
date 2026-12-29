@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getDomainDnsRecords } from '@proton/shared/lib/domains/dnsRecords';
@@ -38,18 +38,18 @@ const FinishModal: FC<{
 
     const WarningContent = () => (
         <>
-            <ModalTwoHeader title={c('Title').t`Some accounts are not claimed`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Some accounts are not claimed`} />
+            <ModalContent>
                 <p className="mt-0 mb-4 color-weak">{c('Info')
                     .t`We've noticed some users have not claimed their ${BRAND_NAME} accounts.`}</p>
                 <p className="mt-0 mb-4 color-weak">{c('Info')
                     .t`Are you sure you want to proceed? Users who haven't claimed their account before the migration is finalized will need to request a password reset from their ${BRAND_NAME} organization administrator.`}</p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="justify-end">
+            </ModalContent>
+            <ModalFooter className="justify-end">
                 <Button loading={loading} color="norm" onClick={handleSaveAndExit}>
                     {c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 
@@ -65,8 +65,8 @@ const FinishModal: FC<{
 
         return (
             <>
-                <ModalTwoHeader title={c('Title').t`Update records for receiving`} />
-                <ModalTwoContent className="pb-8">
+                <ModalHeader title={c('Title').t`Update records for receiving`} />
+                <ModalContent className="pb-8">
                     <p className="mt-0 mb-4 color-weak">{c('Info')
                         .t`Once we have confirmed that emails are routed to ${BRAND_NAME} the migration will be finalized. You will receive a confirmation email to let you know when this happens. This process can take up to 24 hours.`}</p>
                     <p className="mt-0 mb-4 color-weak">
@@ -74,15 +74,15 @@ const FinishModal: FC<{
                     </p>
 
                     <DNSGroupRecords group={group} />
-                </ModalTwoContent>
+                </ModalContent>
             </>
         );
     };
 
     const DoneContent = () => (
         <>
-            <ModalTwoHeader />
-            <ModalTwoContent>
+            <ModalHeader />
+            <ModalContent>
                 <img
                     width={189}
                     height={189}
@@ -93,19 +93,19 @@ const FinishModal: FC<{
                 <h3 className="text-bold text-2xl text-center my-4">{c('Title').t`You're all set!`}</h3>
                 <p className="mt-0 mb-4 color-weak text-center">{c('Info')
                     .t`Once we have confirmed that emails are routed to ${BRAND_NAME} the migration will be finalized. You will receive a confirmation email to let you know when this happens. This process can take up to 24 hours.`}</p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="justify-end">
+            </ModalContent>
+            <ModalFooter className="justify-end">
                 <Button className="w-full" onClick={modalProps.onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 
     return (
-        <ModalTwo {...modalProps} size="small">
+        <Modal {...modalProps} size="small">
             {view === 'warning' && <WarningContent />}
             {view === 'instructions' && <InstructionsContent />}
             {view === 'all-set' && <DoneContent />}
-        </ModalTwo>
+        </Modal>
     );
 };
 

@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import importStartedSvg from '@proton/styles/assets/img/onboarding/import-assistant.svg';
 
 import { IA_PATHNAME_REGEX } from '../../../../constants';
@@ -70,8 +70,8 @@ const StepSuccess = () => {
     );
 
     return (
-        <ModalTwo {...modalProps} size="xlarge">
-            <ModalTwoContent>
+        <Modal {...modalProps} size="xlarge">
+            <ModalContent>
                 <div className="text-center mb-8" data-testid="StepSuccess:Modal">
                     <img src={importStartedSvg} alt="" className="max-w-4/5" />
                     <h3 className="mb-4">{c('Info').t`Import in progress`}</h3>
@@ -92,12 +92,12 @@ const StepSuccess = () => {
                         )}
                     </section>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
             <StepSuccessFooterAction
                 handleModalDisplay={handleModalDisplay}
                 isCurrentLocationImportPage={isCurrentLocationImportPage}
             />
-        </ModalTwo>
+        </Modal>
     );
 };
 

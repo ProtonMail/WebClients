@@ -5,9 +5,9 @@ import { c, msgid } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import { useGetContactGroups } from '@proton/mail/store/labels/hooks';
 import { getImportCategoriesModel, haveCategories } from '@proton/shared/lib/contacts/helpers/import';
@@ -108,8 +108,8 @@ const ContactImportSummary = ({ model, setModel, onClose }: Props) => {
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Import contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Import contacts`} />
+            <ModalContent>
                 <Banner className="mb-4" variant={bannerVariant}>
                     {alertMessage}
                 </Banner>
@@ -123,13 +123,13 @@ const ContactImportSummary = ({ model, setModel, onClose }: Props) => {
                     partialSuccess={isPartialSuccess}
                 />
                 <ContactImportWarningErrorDetails errors={model.errors} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {canImportGroups ? <Button onClick={onClose}>{c('Action').t`Close`}</Button> : null}
                 <Button color="norm" loading={model.loading} type="submit" className="ml-auto">
                     {canImportGroups ? c('Action').t`Next` : c('Action').t`Close`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </form>
     );
 };

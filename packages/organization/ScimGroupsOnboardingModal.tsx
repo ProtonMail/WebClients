@@ -5,13 +5,13 @@ import { c } from 'ttag';
 
 import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/selectors';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
@@ -61,8 +61,8 @@ const ScimGroupsOnboardingModal = ({ onClose, ...rest }: ModalProps) => {
     };
 
     return (
-        <ModalTwo className="p-4" {...rest} onClose={handleClose}>
-            <ModalTwoHeader
+        <Modal className="p-4" {...rest} onClose={handleClose}>
+            <ModalHeader
                 title={
                     step === 0
                         ? c('scim').t`New: Manage groups via your identity provider`
@@ -72,7 +72,7 @@ const ScimGroupsOnboardingModal = ({ onClose, ...rest }: ModalProps) => {
                 titleClassName="text-center text-4xl"
                 hasClose={false}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="flex flex-column gap-6">
                     {step === 0 && (
                         <>
@@ -126,8 +126,8 @@ const ScimGroupsOnboardingModal = ({ onClose, ...rest }: ModalProps) => {
                         </div>
                     )}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className={clsx('flex-column flex-nowrap', totalSteps > 1 ? 'mb-2' : 'mb-6')}>
+            </ModalContent>
+            <ModalFooter className={clsx('flex-column flex-nowrap', totalSteps > 1 ? 'mb-2' : 'mb-6')}>
                 <Button size="large" color="norm" fullWidth onClick={handleNext}>
                     {isLastStep ? c('Action').t`Got it` : c('Action').t`Next`}
                 </Button>
@@ -146,8 +146,8 @@ const ScimGroupsOnboardingModal = ({ onClose, ...rest }: ModalProps) => {
                         </StepDots>
                     </div>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

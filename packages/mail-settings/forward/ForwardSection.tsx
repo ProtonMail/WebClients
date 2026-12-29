@@ -7,9 +7,9 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import MailUpsellButton from '@proton/components/components/upsell/MailUpsellButton';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
@@ -54,7 +54,7 @@ const ForwardSection = () => {
     }, [incomingAddressForwardings, outgoingAddressForwardings, addresses]);
     const [activeTab, setActiveTab] = useState(0);
     const [upsellModalProps, handleUpsellModalDisplay, renderUpsellModal] = useModalState();
-    const [forwardModal, showForwardModal] = useModalTwoStatic(ForwardModal);
+    const [forwardModal, showForwardModal] = useModalStatic(ForwardModal);
 
     // Focus incoming tab if hash is #forward
     useEffect(() => {

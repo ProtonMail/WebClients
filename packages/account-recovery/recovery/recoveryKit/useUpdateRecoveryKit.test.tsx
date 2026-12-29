@@ -54,12 +54,12 @@ vi.mock('@proton/app-context/useNotifications', () => ({
 }));
 vi.mock('@proton/components/hooks/useErrorHandler', () => ({ default: () => mockHandleError }));
 vi.mock('@proton/components/containers/mnemonic/DisableMnemonicModal', () => ({ default: () => null }));
-vi.mock('@proton/components/components/modalTwo/Modal', () => ({
-    default: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
+vi.mock('@proton/atoms/Modal/Modal', () => ({
+    Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));
-vi.mock('@proton/components/components/modalTwo/ModalHeader', () => ({ default: () => null }));
-vi.mock('@proton/components/components/modalTwo/ModalContent', () => ({
-    default: ({ children }: { children: ReactNode }) => children,
+vi.mock('@proton/atoms/Modal/ModalHeader', () => ({ ModalHeader: () => null }));
+vi.mock('@proton/atoms/Modal/ModalContent', () => ({
+    ModalContent: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock('@proton/components/components/prompt/Prompt', () => ({
     default: ({ open, buttons }: PromptProps) => {

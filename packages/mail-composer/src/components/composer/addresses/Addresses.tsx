@@ -1,7 +1,7 @@
 import type { MouseEvent, MutableRefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { useContactModals } from '@proton/contacts/hooks/useContactModals';
 import ContactSelectorModal from '@proton/contacts/selector/ContactSelectorModal';
 import useToggle from '@proton/hooks/useToggle';
@@ -37,7 +37,7 @@ const Addresses = ({ messageSendInfo, disabled, addressesBlurRef, addressesFocus
     };
 
     const { onEdit, onGroupDetails, modals: contactModals } = useContactModals({ onMailTo: noop });
-    const [contactSelectorModal, showContactSelector] = useModalTwo(ContactSelectorModal);
+    const [contactSelectorModal, showContactSelector] = useModal(ContactSelectorModal);
 
     // Summary of selected addresses or addresses editor
     const { state: editor, set: setEditor } = useToggle(false);

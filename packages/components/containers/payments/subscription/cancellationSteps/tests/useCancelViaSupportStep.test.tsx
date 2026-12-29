@@ -1,15 +1,16 @@
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import { useCancelViaSupportStep } from '../useCancelViaSupportStep';
 
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModal');
 
 const mockShowModal = vi.fn();
 
 describe('useCancelViaSupportStep', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        vi.mocked(useModalTwoPromise).mockReturnValue([() => null, mockShowModal]);
+        vi.mocked(useModalPromise).mockReturnValue([() => null, mockShowModal]);
     });
 
     it('should call showModal when canShow returns true', async () => {

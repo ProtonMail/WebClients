@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import PlusUnlimitedComparison from '@proton/components/containers/payments/subscription/PlusUnlimitedComparison';
 import useLoading from '@proton/hooks/useLoading';
 import { getFreeTitle } from '@proton/payments/core/subscription/freePlans';
@@ -36,13 +36,13 @@ const SubUserModal = ({
     const free = getFreeTitle(appName);
     const [loading, withLoading] = useLoading();
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoHeader
+        <Modal {...rest} size="small">
+            <ModalHeader
                 title={c('pass_signup_2023: Title').t`Request your organization administrator to upgrade`}
                 className="text-center"
                 hasClose={false}
             />
-            <ModalTwoContent className="text-center">
+            <ModalContent className="text-center">
                 <div className="mb-4 color-weak">
                     {c('pass_signup_2023: Info')
                         .t`Your organization has access to ${free}. If you want to access premium ${appName} features, please ask your organization's administrator to upgrade.`}
@@ -77,8 +77,8 @@ const SubUserModal = ({
                         {c('pass_signup_2023: Action').t`Create another account instead`}
                     </Button>
                 </PlusUnlimitedComparison>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

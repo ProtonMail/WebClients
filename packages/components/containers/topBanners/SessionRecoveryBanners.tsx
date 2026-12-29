@@ -10,11 +10,11 @@ import { selectSessionRecoveryData } from '@proton/account/recovery/sessionRecov
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { APPS } from '@proton/shared/lib/constants';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import useModalState from '../../components/modalTwo/useModalState';
 import PasswordResetAvailableAccountModal from '../account/sessionRecovery/PasswordResetAvailableAccountModal';
 import SessionRecoveryInProgressModal from '../account/sessionRecovery/SessionRecoveryInProgressModal';
 import TopBanner from './TopBanner';

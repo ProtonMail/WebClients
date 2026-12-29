@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import {
     APP_UPSELL_REF_PATH,
     MAIL_UPSELL_PATHS,
@@ -9,7 +10,6 @@ import {
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import shieldImg from '@proton/styles/assets/img/illustrations/new-upsells-img/shield.svg';
 
-import type { ModalStateProps } from '../../../../../modalTwo/useModalState';
 import UpsellModal from '../../../../../upsell/UpsellModal/UpsellModal';
 
 interface Props {

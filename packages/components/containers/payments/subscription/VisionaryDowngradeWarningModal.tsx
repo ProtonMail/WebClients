@@ -4,17 +4,16 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { APPS } from '@proton/shared/lib/constants';
-
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
-import { useModalTwoPromise } from '../../../components/modalTwo/useModalTwo';
 
 const getVisionaryWarningTitle = () => {
     return c('Payments.ModificationWarning').t`Your plan includes this feature already.`;
@@ -44,21 +43,21 @@ const VisionaryDowngradeWarningModal = ({ onConfirm, subscription, ...rest }: Vi
     const planTitle = getPlanTitle(subscription);
 
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoHeader title={getVisionaryWarningTitle()} hasClose={false} />
-            <ModalTwoContent>
+        <Modal {...rest} size="small">
+            <ModalHeader title={getVisionaryWarningTitle()} hasClose={false} />
+            <ModalContent>
                 <div>
                     {getVisionaryWarningText(subscription)}{' '}
                     {c('Payments.ModificationWarning').t`Are you sure you want to proceed?`}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onConfirm} className="w-full">{c('Payments.ModificationWarning')
                     .t`Yes, I'm sure`}</Button>
                 <Button onClick={rest.onClose} color="norm" className="w-full">{c('Payments.ModificationWarning')
                     .t`Keep ${planTitle}`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 
@@ -69,7 +68,7 @@ export const useVisionaryDowngradeWarningModal = ({
 }) => {
     const { APP_NAME } = useConfig();
 
-    const [visionaryDowngradeModalPromise, showVisionaryDowngradeModal] = useModalTwoPromise();
+    const [visionaryDowngradeModalPromise, showVisionaryDowngradeModal] = useModalPromise();
     const [renderVisionaryDowngradeWarningText, setRenderVisionaryDowngradeWarningText] = useState(false);
 
     const [modalWasPreviouslyActivated, setModalWasPreviouslyActivated] = useState(false);

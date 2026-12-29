@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import useLoading from '@proton/hooks/useLoading';
@@ -63,14 +63,14 @@ export const GlobalCategoriesB2COnboarding = ({
     };
 
     return (
-        <ModalTwo {...modalProps} size="small" disableCloseOnEscape>
-            <ModalTwoHeader
+        <Modal {...modalProps} size="small" disableCloseOnEscape>
+            <ModalHeader
                 className="mt-2 mx-2"
                 hasClose={false}
                 titleClassName="text-center"
                 title={c('Title').t`Your inbox, automatically organized`}
             />
-            <ModalTwoContent className="m-6 lg:m-8 b2b-modal-content">
+            <ModalContent className="m-6 lg:m-8 b2b-modal-content">
                 <div className="h-custom" style={{ '--h-custom': '10rem' }}>
                     <img src={onboardingImage} className="categories-img w-custom h-custom" alt="" />
                 </div>
@@ -86,14 +86,14 @@ export const GlobalCategoriesB2COnboarding = ({
                         href={getKnowledgeBaseUrl('/mail-categories')}
                     >{c('Link').t`Learn more.`}</Href>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">
+            </ModalContent>
+            <ModalFooter className="flex-column">
                 <Button disabled={loading} color="norm" fullWidth onClick={() => withLoading(handleClick(true))}>
                     {c('Action').t`Yes, organize it`}
                 </Button>
                 <Button disabled={loading} fullWidth onClick={() => withLoading(handleClick(false))}>{c('Action')
                     .t`Keep inbox as before`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

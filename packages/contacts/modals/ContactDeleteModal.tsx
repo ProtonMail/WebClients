@@ -4,7 +4,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getDeleteText } from '@proton/components/containers/general/helper';
 import useEventManager from '@proton/components/hooks/useEventManager';

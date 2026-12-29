@@ -1,13 +1,12 @@
 import { forwardRef } from 'react';
 import type { ComponentPropsWithoutRef, ElementType } from 'react';
 
+import type { ModalProps, ModalSize } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
-
-import type { ModalProps, ModalSize } from '../modalTwo/Modal';
-import ModalTwo from '../modalTwo/Modal';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
-import ModalTwoHeader from '../modalTwo/ModalHeader';
 
 import './SideDrawer.scss';
 
@@ -37,7 +36,7 @@ const SideDrawerRoot = <E extends ElementType = 'div'>({
     onBackdropClick,
     ...rest
 }: SideDrawerProps<E>) => (
-    <ModalTwo
+    <Modal
         rootClassName={clsx(
             'side-drawer',
             `side-drawer--${slideFrom}`,
@@ -57,10 +56,10 @@ const SideDrawerRoot = <E extends ElementType = 'div'>({
 );
 
 // ModalTwoHeader spreads `rest` after its own className, so a passed className would replace its layout classes
-const SideDrawerHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof ModalTwoHeader>>(
+const SideDrawerHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof ModalHeader>>(
     ({ className, ...rest }, ref) => (
         <div ref={ref} className={className}>
-            <ModalTwoHeader {...rest} />
+            <ModalHeader {...rest} />
         </div>
     )
 );
@@ -68,6 +67,6 @@ SideDrawerHeader.displayName = 'SideDrawerHeader';
 
 export const SideDrawer = Object.assign(SideDrawerRoot, {
     Header: SideDrawerHeader,
-    Content: ModalTwoContent,
-    Footer: ModalTwoFooter,
+    Content: ModalContent,
+    Footer: ModalFooter,
 });

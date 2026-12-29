@@ -1,15 +1,15 @@
 import { c } from 'ttag';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '../../../components/modalTwo/useModalTwo';
 import { UpsellModalPanel } from './panels/UpsellModalPanel';
 import { useUpsellModal } from './useUpsellModal';
 
@@ -17,7 +17,7 @@ type UpsellResult = {
     status: 'cancelled' | 'kept' | 'upsold';
 };
 
-type PromiseHandlers = ModalTwoPromiseHandlers<UpsellResult>;
+type PromiseHandlers = ModalPromiseHandlers<UpsellResult>;
 
 export type PlanProps = {
     freePlan: FreePlanDefault;

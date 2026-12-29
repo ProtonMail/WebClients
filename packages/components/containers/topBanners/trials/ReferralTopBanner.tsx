@@ -10,6 +10,11 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Button, type ButtonProps } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
@@ -47,11 +52,6 @@ import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 
 import SettingsLink from '../../../components/link/SettingsLink';
 import Logo from '../../../components/logo/Logo';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
-import useModalState from '../../../components/modalTwo/useModalState';
 import StripedItem from '../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../components/stripedList/StripedList';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
@@ -291,9 +291,9 @@ const ContinueSubscriptionActionButton = ({ app, subscription }: { app: APP_NAME
     return (
         <>
             {renderModal && (
-                <ModalTwo {...modalProps} size="small">
-                    <ModalTwoHeader />
-                    <ModalTwoContent>
+                <Modal {...modalProps} size="small">
+                    <ModalHeader />
+                    <ModalContent>
                         <div className="text-center">
                             {appLogo}
                             <h1 className="text-xl mb-2 mt-0 text-bold px-16">{modalTitle}</h1>
@@ -302,8 +302,8 @@ const ContinueSubscriptionActionButton = ({ app, subscription }: { app: APP_NAME
                                 : c('Info').t`Choose a plan that works best for you.`}
                         </div>
                         {featuresList}
-                    </ModalTwoContent>
-                    <ModalTwoFooter className="flex flex-column flex-nowrap">
+                    </ModalContent>
+                    <ModalFooter className="flex flex-column flex-nowrap">
                         <ManageSubscriptionButton
                             subscription={subscription}
                             color="norm"
@@ -323,8 +323,8 @@ const ContinueSubscriptionActionButton = ({ app, subscription }: { app: APP_NAME
                         >
                             {c('Action').t`Explore other plans`}
                         </ManageSubscriptionButton>
-                    </ModalTwoFooter>
-                </ModalTwo>
+                    </ModalFooter>
+                </Modal>
             )}
             <InlineLinkButton className="color-inherit" onClick={() => setModalOpen(true)}>
                 {ctaText}

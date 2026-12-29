@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 import noop from '@proton/utils/noop';
 
@@ -56,9 +56,9 @@ export const AbstractAuthDevicesModal = ({
                     setRejectModalOpen(false);
                 }}
             />
-            <ModalTwo {...rest} size="small">
-                <ModalTwoHeader title={c('sso').t`Sign-in requested on another device. Was it you?`} />
-                <ModalTwoContent>
+            <Modal {...rest} size="small">
+                <ModalHeader title={c('sso').t`Sign-in requested on another device. Was it you?`} />
+                <ModalContent>
                     <div className="mb-2">{c('sso').t`Enter the confirmation code we sent on your other device.`}</div>
                     <div className="border border-weak rounded">
                         <AuthDeviceItem authDevice={pendingAuthDevice} />
@@ -73,8 +73,8 @@ export const AbstractAuthDevicesModal = ({
                         />
                     </div>
                     <div>{c('sso').t`If you didn't make this request, cancel it now.`}</div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button
                         onClick={() => {
                             setRejectModalOpen(true);
@@ -88,8 +88,8 @@ export const AbstractAuthDevicesModal = ({
                             handleAccept(confirmationCode);
                         }}
                     >{c('sso').t`Yes, it was me`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

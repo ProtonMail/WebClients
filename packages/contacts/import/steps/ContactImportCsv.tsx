@@ -6,10 +6,10 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Table } from '@proton/atoms/Table/Table';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { ImportFatalError } from '@proton/shared/lib/contacts/errors/ImportFatalError';
 import { toVCardContacts } from '@proton/shared/lib/contacts/helpers/csv';
 import { getHasPreVcardsContacts } from '@proton/shared/lib/contacts/helpers/import';
@@ -101,8 +101,8 @@ const ImportCsvModalContent = ({ model, setModel, onClose }: Props) => {
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Import contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Import contacts`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {c('Description of the purpose of the import CSV modal')
                         .t`We have detected the following fields in the CSV file you uploaded. Check the ones you want to import.`}
@@ -125,13 +125,13 @@ const ImportCsvModalContent = ({ model, setModel, onClose }: Props) => {
                         onChangeType={handleChangeType}
                     />
                 </Table>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" disabled={!model.preVcardsContacts?.length} type="submit">
                     {c('Action').t`Import`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </form>
     );
 };

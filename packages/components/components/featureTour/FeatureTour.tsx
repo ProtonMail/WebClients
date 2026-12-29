@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect } from 'react';
 
 import { type FeatureTourTelemetryFeature, featureTourActions, selectFeatureTour } from '@proton/account/featuresTour';
 import { remindMeLaterAboutFeatureTourAction } from '@proton/account/featuresTour/actions';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
@@ -9,8 +11,6 @@ import { TelemetryPostSubscriptionTourEvents } from '@proton/shared/lib/api/tele
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { usePostSubscriptionTourTelemetry } from '../../hooks/mail/usePostSubscriptionTourTelemetry';
-import Modal from '../modalTwo/Modal';
-import { useModalStateObject } from '../modalTwo/useModalState';
 import FeatureTourLoader from './FeatureTourLoader';
 
 const FeatureTourSteps = lazy(() => import(/* webpackChunkName: "FeatureTourSteps" */ './FeatureTourSteps'));

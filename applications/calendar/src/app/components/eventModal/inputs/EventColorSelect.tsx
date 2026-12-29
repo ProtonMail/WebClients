@@ -6,7 +6,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { ColorPicker } from '@proton/atoms/ColorPicker/ColorPicker';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';

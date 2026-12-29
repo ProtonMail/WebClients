@@ -3,6 +3,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
@@ -13,9 +16,6 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../../components/stripedList/StripedList';
 import { getPlanDisplayName } from '../helpers/getPlanDisplayName';
@@ -48,8 +48,8 @@ export const ConfirmCancellationContent = ({ subscription, onKeepPlan, onCancelS
 
     return (
         <>
-            <ModalTwoHeader title={c('Confirm cancellation').t`Confirm cancellation`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Confirm cancellation').t`Confirm cancellation`} />
+            <ModalContent>
                 <p>
                     {endText} <Href href={getKnowledgeBaseUrl('/free-plan-limits')}>{c('Link').t`Learn more`}</Href>
                 </p>
@@ -71,15 +71,15 @@ export const ConfirmCancellationContent = ({ subscription, onKeepPlan, onCancelS
                 <p className="color-weak mt-4">
                     {c('Confirm cancellation').t`Access is restored once usage is back within limits.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Confirm cancellation').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onCancelSubscription}>
                     {c('Confirm cancellation').t`Cancel subscription`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 
-import { ModalPositionsProvider } from '../../components/modalTwo/modalPositions';
+import { ModalPositionsProvider } from '@proton/atoms/Modal/modalPositions';
+
 import ModalsChildrenContext from './childrenContext';
 import type { Modal } from './interface';
 import createManager from './manager';

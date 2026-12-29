@@ -2,6 +2,7 @@ import { type MouseEvent, useCallback, useEffect, useMemo } from 'react';
 
 import { getLoginHref, getSwitchHref, handleSwitchAccountFork } from '@proton/account/accountSessions/sessionsHelper';
 import { selectSessionRecoveryData } from '@proton/account/recovery/sessionRecoverySelectors';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import {
     addIPCHostUpdateListener,
@@ -20,7 +21,6 @@ import ConfirmSignOutModal, {
     shouldShowConfirmSignOutModal,
 } from '../../components/confirmSignOutModal/ConfirmSignOutModal';
 import ConfirmSignOutAllModal from '../../components/confirmSignOutModal/ConfirmSignoutAllModal';
-import useModalState from '../../components/modalTwo/useModalState';
 import useAuthentication from '../../hooks/useAuthentication';
 import SessionRecoverySignOutConfirmPrompt from '../account/sessionRecovery/SessionRecoverySignOutConfirmPrompt';
 import AuthenticatedBugModal from '../support/AuthenticatedBugModal';

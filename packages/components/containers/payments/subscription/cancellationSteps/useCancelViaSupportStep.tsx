@@ -1,9 +1,10 @@
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+
 import CancelSubscriptionViaSupportModal from '../cancelSubscriptionViaSupport/CancelSubscriptionViaSupportModal';
 import type { CancellationStep, CancellationStepConfig } from './types';
 
 export const useCancelViaSupportStep = ({ canShow }: CancellationStepConfig): CancellationStep => {
-    const [cancelViaSupportModal, showCancelViaSupportModal] = useModalTwoPromise();
+    const [cancelViaSupportModal, showCancelViaSupportModal] = useModalPromise();
 
     const modal = cancelViaSupportModal(({ onResolve, onReject, ...props }) => {
         return <CancelSubscriptionViaSupportModal {...props} onClose={onResolve} />;

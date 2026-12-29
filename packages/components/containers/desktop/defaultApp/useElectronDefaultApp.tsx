@@ -4,6 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import {
     addIPCHostUpdateListener,
     getInboxDesktopInfo,
@@ -17,8 +19,6 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useFlag } from '@proton/unleash/useFlag';
 import { semver } from '@proton/utils/semver';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import useModalState from '../../../components/modalTwo/useModalState';
 import Prompt from '../../../components/prompt/Prompt';
 
 interface DefaultAppPromptProps extends ModalProps {

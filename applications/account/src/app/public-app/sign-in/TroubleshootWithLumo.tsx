@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { APPS, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
@@ -115,9 +115,9 @@ export const TroubleshootWithLumoModal = (props: ModalProps) => {
     const title = c('Title').t`Troubleshoot with ${LUMO_SHORT_APP_NAME}`;
 
     return (
-        <ModalTwo size="medium" fullscreenOnMobile {...props}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal size="medium" fullscreenOnMobile {...props}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <iframe
                     title={title}
                     src={src}
@@ -128,8 +128,8 @@ export const TroubleshootWithLumoModal = (props: ModalProps) => {
                     style={{ '--h-custom': 'min(70vh, 38rem)' }}
                     allow="clipboard-write"
                 />
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

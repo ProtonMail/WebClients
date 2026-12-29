@@ -6,6 +6,8 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { TelemetryB2BOnboardingEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
@@ -13,8 +15,6 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
 import useCanClaimProtonSubdomain from '../../../../containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 import B2BOnboardingFeatureItem from '../B2BOnboardingFeatureItem';
 import { getFeatures, getSections } from '../helpers';
 import type { B2BFeaturesID } from '../interface';
@@ -68,14 +68,14 @@ const OnboardingDiscoverFeaturesStep = ({ onClose }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={c('Title').t`Set up your organization`}
                 titleClassName="b2b-onboarding-modal-title text-center mt-4 mb-2"
                 subline={c('Description')
                     .t`Use this guide to get your organization promptly benefiting from ${BRAND_NAME}'s industry-leading encryption and privacy ecosystem.`}
                 sublineClassName="b2b-onboarding-modal-subline text-center text-xl my-3 text-wrap-balance"
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {filteredSections.length > 0 &&
                     filteredSections.map((section) => {
                         return (
@@ -109,7 +109,7 @@ const OnboardingDiscoverFeaturesStep = ({ onClose }: Props) => {
                         </Button>
                     </div>
                 )}
-            </ModalTwoContent>
+            </ModalContent>
         </>
     );
 };

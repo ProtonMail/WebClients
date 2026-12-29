@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { setItem } from '@proton/shared/lib/helpers/storage';
 

@@ -1,13 +1,13 @@
 import { usePlans } from '@proton/account/plans/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getTestPlansMap } from '@proton/payments/testing/data-plans';
 import { APPS } from '@proton/shared/lib/constants';
 
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import { useHighlightPlanDowngradeStep } from '../useHighlightPlanDowngradeStep';
 
@@ -15,7 +15,7 @@ vi.mock('@proton/account/plans/hooks');
 vi.mock('@proton/account/subscription/hooks');
 vi.mock('@proton/account/user/hooks');
 vi.mock('@proton/payments-hooks/ui/hooks/usePreferredPlansMap');
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModal');
 
 const mockShowModal = vi.fn();
 const mailSubscription = { ...buildSubscription(PLANS.MAIL), ID: 'sub-mail' };
@@ -24,7 +24,7 @@ const lumoSubscription = { ...buildSubscription(PLANS.LUMO), ID: 'sub-lumo' };
 describe('useHighlightPlanDowngradeStep', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        vi.mocked(useModalTwoPromise).mockReturnValue([() => null, mockShowModal]);
+        vi.mocked(useModalPromise).mockReturnValue([() => null, mockShowModal]);
         vi.mocked(useUser).mockReturnValue([{ ID: 'user-123' } as any, false]);
         vi.mocked(usePlans).mockReturnValue([undefined, false]);
         vi.mocked(usePreferredPlansMap).mockReturnValue({ plansMap: getTestPlansMap('USD') } as any);

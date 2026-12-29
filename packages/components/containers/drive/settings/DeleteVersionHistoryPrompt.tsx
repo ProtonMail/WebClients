@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
-import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
-import { useModalTwoStatic } from '../../../components/modalTwo/useModalTwo';
 import Prompt from '../../../components/prompt/Prompt';
 
 interface Props {
@@ -58,4 +58,4 @@ const DeleteVersionHistoryPrompt = ({
     );
 };
 
-export const useDeleteVersionHistoryPrompt = () => useModalTwoStatic(DeleteVersionHistoryPrompt);
+export const useDeleteVersionHistoryPrompt = () => useModalStatic(DeleteVersionHistoryPrompt);

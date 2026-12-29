@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -8,7 +9,6 @@ import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials'
 import { TelemetryAccountCancellationFlowFeedbackEvents } from '@proton/shared/lib/api/telemetry';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
-import useModalState from '../../../../components/modalTwo/useModalState';
 import InAppPurchaseModal from '../InAppPurchaseModal';
 import useCancellationFlow, { getCanUseCancellationReminder } from '../cancellationFlow/useCancellationFlow';
 import { useFeedbackFirstCancellationFlow } from '../cancellationFlowFeedbackFirst/hooks/useFeedbackFirstCancellationFlow';

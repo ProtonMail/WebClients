@@ -5,6 +5,11 @@ import { useKTSelfAuditResult } from '@proton/account/kt/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle';
 import {
@@ -22,11 +27,6 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
 import AppLink from '../link/AppLink';
-import type { ModalProps } from '../modalTwo/Modal';
-import ModalTwo from '../modalTwo/Modal';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
-import ModalTwoHeader from '../modalTwo/ModalHeader';
 
 const uniqueByEmail = (failedAudits: LocalStorageAuditResult[]): LocalStorageAuditResult[] => {
     const seen = new Set<string>();
@@ -256,9 +256,9 @@ const KeyTransparencyDetailsModal = (props: ModalProps) => {
         .t`${BRAND_NAME} automatically verifies your and your contacts’ encryption keys to ensure their authenticity. This ensures that only the owner of the email address can read messages sent to it.`;
 
     return (
-        <ModalTwo size="medium" data-testid="key-transparency-details:modal" {...props}>
-            <ModalTwoHeader title={c('loc_nightly: Key transparency details').t`Key verification (Beta)`} />
-            <ModalTwoContent>
+        <Modal size="medium" data-testid="key-transparency-details:modal" {...props}>
+            <ModalHeader title={c('loc_nightly: Key transparency details').t`Key verification (Beta)`} />
+            <ModalContent>
                 {auditTime && (
                     <div className="bg-weak p-3 rounded color-weak">{
                         // translator: the variable auditTime is a string that indicates how long ago last verification happened. E.g.: less than a minute ago, 14 minutes ago, about 2 hours ago
@@ -272,11 +272,11 @@ const KeyTransparencyDetailsModal = (props: ModalProps) => {
                 <hr />
                 {!!selfAuditResult && <SelfAuditResults selfAuditResult={selfAuditResult} />}
                 {!selfAuditResult && <NoResultFallback />}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button className="ml-auto" color="norm" onClick={onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

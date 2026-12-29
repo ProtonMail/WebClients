@@ -3,6 +3,11 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { Form } from '@proton/atoms/Form/Form';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
 import type { ShortPlan } from '@proton/payments-hooks/features/interface';
@@ -17,11 +22,6 @@ import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { FreePlanDefault, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { getSpace } from '@proton/shared/lib/user/storage';
 
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import Modal from '../../../components/modalTwo/Modal';
-import ModalContent from '../../../components/modalTwo/ModalContent';
-import ModalFooter from '../../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import SubscriptionCancelPlan from './SubscriptionCancelPlan';
 

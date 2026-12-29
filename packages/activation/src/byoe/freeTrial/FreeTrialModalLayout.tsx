@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 
 import BYOEModalLayout from '../../components/Modals/BYOEModalLayout/BYOEModalLayout';
 

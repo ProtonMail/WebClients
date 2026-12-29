@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { useIncomingController } from '@proton/account/delegatedAccess/shared/IncomingDelegatedAccessProvider';
 import type { EnrichedIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/interface';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import { RecoverIncomingRecoveryContactModal } from '../../../recoveryContact/incoming/modals/RecoverIncomingRecoveryContactModal';
 

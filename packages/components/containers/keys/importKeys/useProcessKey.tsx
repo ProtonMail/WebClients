@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useGetUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
 
-import useModalState from '../../../components/modalTwo/useModalState';
 import DecryptFileKeyModal from '../shared/DecryptFileKeyModal';
 
 const process = async (armoredKeyWithInfo: ArmoredKeyWithInfo, supportPgpV6Keys: boolean) => {

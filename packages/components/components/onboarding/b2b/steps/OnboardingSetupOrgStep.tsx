@@ -7,6 +7,10 @@ import { initOrganization } from '@proton/account/organization/actions';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -15,10 +19,6 @@ import b2bBuildings from '@proton/styles/assets/img/onboarding/b2b/img-b2b-build
 
 import AuthModal from '../../../../containers/password/AuthModal';
 import type { AuthModalResult } from '../../../../containers/password/interface';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
-import { useModalTwoPromise } from '../../../modalTwo/useModalTwo';
 
 interface Props {
     onNextStep: () => void;
@@ -32,7 +32,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
     const [orgName, setOrgName] = useState('');
     const [error, setError] = useState('');
 
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
         setOrgName(target.value);
@@ -59,7 +59,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={
                     <div className="text-center w-full">
                         <img src={b2bBuildings} alt="" />{' '}
@@ -71,7 +71,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
                 sublineClassName="text-center text-2xl color-weak mt-2"
                 hasClose={false}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="py-8">
                     <InputFieldStacked icon={<IcBuildings />} classname="mb-2">
                         <InputField
@@ -102,8 +102,8 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
                     <p className="color-weak mt-2">{c('Info')
                         .t`This is a name or nickname for your organization that your users will see. You can change it anytime.`}</p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     color="norm"
                     fullWidth
@@ -113,7 +113,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
                 >
                     {c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
             {authModal(({ onResolve, onReject, ...props }) => {
                 return (
                     <AuthModal

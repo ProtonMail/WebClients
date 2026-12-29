@@ -4,12 +4,12 @@ import { c, msgid } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { type ModalStateProps, useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { type ModalStateProps, useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { maxLengthValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -202,15 +202,15 @@ const RetentionPolicyModal = ({
     };
 
     return (
-        <ModalTwo size="medium" {...modalProps}>
-            <ModalTwoHeader
+        <Modal size="medium" {...modalProps}>
+            <ModalHeader
                 title={
                     retentionRule
                         ? c('retention_policy_2025_Title').t`Edit retention rule`
                         : c('retention_policy_2025_Title').t`Create retention rule`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID} className="flex flex-column gap-0" onSubmit={onFormSubmit}>
                         <ProductSelection
@@ -234,15 +234,15 @@ const RetentionPolicyModal = ({
                         <RetentionScopes products={products} value={scopes} onChange={setField('scopes')} />
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('retention_policy_2025_Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" form={FORM_ID} loading={loading} disabled={!dirty || !isValid}>
                     {retentionRule
                         ? c('retention_policy_2025_Action').t`Save changes`
                         : c('retention_policy_2025_Action').t`Create rule`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
             {renderConfirmModal && (
                 <Prompt
                     title={c('retention_policy_2025_Title').t`Confirm retention rule?`}
@@ -266,7 +266,7 @@ const RetentionPolicyModal = ({
                     {getConfirmationMessage(products, lifetime)}
                 </Prompt>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };
 

@@ -10,17 +10,17 @@ import { ColorPicker } from '@proton/atoms/ColorPicker/ColorPicker';
 import { Field } from '@proton/atoms/Field/Field';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import {
     type AddressesAutocompleteItem,
     getContactsAutocompleteItems,
 } from '@proton/components/components/addressesAutocomplete/helper';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getRandomAccentColor } from '@proton/shared/lib/colors';
@@ -167,9 +167,9 @@ const ContactGroupEditModal = ({ contactGroupID, selectedContactEmails = [], onD
     );
 
     return (
-        <ModalTwo size="large" className="contacts-modal" as="form" onSubmit={handleSubmit} {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal size="large" className="contacts-modal" as="form" onSubmit={handleSubmit} {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <Row>
                     <Label htmlFor="contactGroupName">{c('Label for contact group name').t`Name`}</Label>
                     <Field className="md:flex-1">
@@ -233,14 +233,14 @@ const ContactGroupEditModal = ({ contactGroupID, selectedContactEmails = [], onD
                         )}
                     </div>
                 ) : null}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" type="submit" disabled={loading} data-testid="create-group:save">
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

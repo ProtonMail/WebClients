@@ -10,12 +10,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Row } from '@proton/atoms/Row/Row';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
@@ -265,18 +265,18 @@ const ExtraUnsubscribe = ({ message }: Props) => {
             {descriptionText}
 
             {renderUnsubscribeModal && (
-                <ModalTwo className="pm-modal--shorterLabels" {...unsubscribeModalProps}>
-                    <ModalTwoHeader title={c('Title').t`Unsubscribe`} />
-                    <ModalTwoContent>{modalContent}</ModalTwoContent>
-                    <ModalTwoFooter>
+                <Modal className="pm-modal--shorterLabels" {...unsubscribeModalProps}>
+                    <ModalHeader title={c('Title').t`Unsubscribe`} />
+                    <ModalContent>{modalContent}</ModalContent>
+                    <ModalFooter>
                         <Button onClick={unsubscribeModalProps.onClose}>{c('Action').t`Cancel`}</Button>
                         <Button
                             color="norm"
                             onClick={() => withLoading(handleSubmit())}
                             data-testid="unsubscribe-banner:submit"
                         >{c('Action').t`Unsubscribe`}</Button>
-                    </ModalTwoFooter>
-                </ModalTwo>
+                    </ModalFooter>
+                </Modal>
             )}
 
             {renderUnsubscribedModal && (

@@ -9,8 +9,8 @@ import type {
 } from '@proton/account/organizationKey/resetOrganizationKey';
 import { Card } from '@proton/atoms/Card/Card';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import clsx from '@proton/utils/clsx';
@@ -53,8 +53,8 @@ const ResettingStep = ({ progress, affectedMemberCount }: { progress: ResetProgr
 
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Resetting organization key`} hasClose={false} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Resetting organization key`} hasClose={false} />
+            <ModalContent>
                 <Card rounded className="flex flex-nowrap items-start gap-3">
                     <img src={lockClock} alt="" className="shrink-0" />
                     <div>
@@ -78,7 +78,7 @@ const ResettingStep = ({ progress, affectedMemberCount }: { progress: ResetProgr
                         {c('organization key reset').t`Send unprivatization requests`}
                     </StepRow>
                 </ul>
-            </ModalTwoContent>
+            </ModalContent>
         </>
     );
 };

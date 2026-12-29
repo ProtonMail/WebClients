@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useReducer } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import DeleteLabelModal from '@proton/mail-settings/labels/modals/DeleteLabelModal';
 import EditLabelModal from '@proton/mail-settings/labels/modals/EditLabelModal';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';

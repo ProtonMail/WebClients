@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcBell } from '@proton/icons/icons/IcBell';
 import { IcFolderArrowIn } from '@proton/icons/icons/IcFolderArrowIn';
 import { IcTag } from '@proton/icons/icons/IcTag';

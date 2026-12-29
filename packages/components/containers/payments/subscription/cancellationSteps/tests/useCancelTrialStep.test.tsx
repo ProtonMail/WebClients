@@ -1,11 +1,11 @@
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import { useCancelTrialStep } from '../useCancelTrialStep';
 
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModal');
 
 const mockShowModal = vi.fn();
 const subscription = { ...buildSubscription(PLANS.BUNDLE_PRO_2024, { IsTrial: true }), ID: 'sub-trial' };
@@ -13,7 +13,7 @@ const subscription = { ...buildSubscription(PLANS.BUNDLE_PRO_2024, { IsTrial: tr
 describe('useCancelTrialStep', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        vi.mocked(useModalTwoPromise).mockReturnValue([() => null, mockShowModal]);
+        vi.mocked(useModalPromise).mockReturnValue([() => null, mockShowModal]);
     });
     it('should call showModal when canShow returns true', async () => {
         const { result } = componentsHookRenderer(() => useCancelTrialStep({ canShow: async () => true }));

@@ -1,14 +1,14 @@
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { sanitizeMessage } from '@proton/sanitize/purify';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import Modal from '../../components/modalTwo/Modal';
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import ModalContent from '../../components/modalTwo/ModalContent';
-import ModalFooter from '../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../components/modalTwo/ModalHeader';
 
 enum Code {
     ForcePasswordChange = 'ChangePassword',

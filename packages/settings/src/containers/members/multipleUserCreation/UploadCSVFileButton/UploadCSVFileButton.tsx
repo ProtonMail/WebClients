@@ -8,8 +8,8 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { MIN_PASSWORD_LENGTH } from '@proton/shared/lib/constants';
 import type { CreateMemberMode } from '@proton/shared/lib/interfaces/Member';
 

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { IcQrCode } from '@proton/icons/icons/IcQrCode';

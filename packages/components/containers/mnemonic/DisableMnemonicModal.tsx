@@ -3,12 +3,12 @@ import { c } from 'ttag';
 import { userThunk } from '@proton/account/user';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disableMnemonicPhrase } from '@proton/shared/lib/api/settingsMnemonic';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import useModalState from '../../components/modalTwo/useModalState';
 import Prompt from '../../components/prompt/Prompt';
 import AuthModal from '../password/AuthModal';
 

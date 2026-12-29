@@ -2,6 +2,9 @@ import { c } from 'ttag';
 
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getNormalizedPlanTitles } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlan } from '@proton/payments/core/subscription/helpers';
@@ -9,9 +12,6 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
-import ModalTwo, { type ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import PlusUnlimitedComparison from './PlusUnlimitedComparison';
 
@@ -36,13 +36,13 @@ const PlusToPlusUpsell = ({ plansMap, unlockPlan, onUpgrade, ...rest }: Props) =
     });
 
     return (
-        <ModalTwo {...rest} size="small" data-testid="plus-block">
-            <ModalTwoHeader
+        <Modal {...rest} size="small" data-testid="plus-block">
+            <ModalHeader
                 title={c('plus_block').jt`More ${BRAND_NAME} services.${br}One easy subscription.`}
                 className="text-center"
                 hasClose={false}
             />
-            <ModalTwoContent className="text-center">
+            <ModalContent className="text-center">
                 <div className="mb-4 color-weak">
                     {getBoldFormattedText(
                         c('plus_block')
@@ -63,8 +63,8 @@ const PlusToPlusUpsell = ({ plansMap, unlockPlan, onUpgrade, ...rest }: Props) =
                         {c('plus_block').t`Stay on ${currentPlanTitle}`}
                     </Button>
                 </PlusUnlimitedComparison>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

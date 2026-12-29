@@ -12,6 +12,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -28,11 +33,6 @@ import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import Modal from '../../components/modalTwo/Modal';
-import ModalContent from '../../components/modalTwo/ModalContent';
-import ModalFooter from '../../components/modalTwo/ModalFooter';
-import ModalHeader from '../../components/modalTwo/ModalHeader';
 import { PasswordPolicy } from '../../components/passwordPolicy/PasswordPolicy';
 import { usePasswordPolicyValidation } from '../../components/passwordPolicy/usePasswordPolicyValidation';
 import PasswordStrengthIndicator, {

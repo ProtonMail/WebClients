@@ -6,15 +6,15 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { BasicModal } from '@proton/atoms/Modal/BasicModal';
+import type { ModalProps, ModalSize } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState, useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import type { ModalProps, ModalSize } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState, { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
@@ -22,13 +22,13 @@ import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 const loremIpsum =
     'Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium unde, blanditiis rem accusamus obcaecati enim amet, voluptatibus nemo facilis illum aut itaque in? Deleniti iure amet qui vero, blanditiis quos?';
 
-const meta: Meta<typeof ModalTwo> = {
-    title: 'Components/Modal',
-    component: ModalTwo,
+const meta: Meta<typeof Modal> = {
+    title: 'Atoms/Modal',
+    component: Modal,
     subcomponents: {
-        ModalTwoHeader: ModalTwoHeader as any,
-        ModalTwoContent: ModalTwoContent as any,
-        ModalTwoFooter: ModalTwoFooter as any,
+        ModalHeader: ModalHeader as any,
+        ModalContent: ModalContent as any,
+        ModalFooter: ModalFooter as any,
         Prompt: Prompt as any,
         BasicModal: BasicModal as any,
     },
@@ -36,7 +36,7 @@ const meta: Meta<typeof ModalTwo> = {
         docs: {
             description: {
                 component:
-                    'A modal dialog component. Composed of ModalTwo, ModalTwoHeader, ModalTwoContent, and ModalTwoFooter. Supports multiple sizes, fullscreen on mobile, form integration, and Prompt/BasicModal variants.',
+                    'Use Modal with ModalHeader, ModalContent, and ModalFooter. Supports multiple sizes, fullscreen on mobile, form integration, and the Prompt and BasicModal variants.',
             },
         },
     },
@@ -45,7 +45,7 @@ const meta: Meta<typeof ModalTwo> = {
 
 export default meta;
 
-type Story = StoryObj<typeof ModalTwo>;
+type Story = StoryObj<typeof Modal>;
 
 export const Default: Story = {
     render: () => {
@@ -55,16 +55,16 @@ export const Default: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open modal</Button>
                 {render && (
-                    <ModalTwo {...modalProps}>
-                        <ModalTwoHeader title="Example Modal" />
-                        <ModalTwoContent>
+                    <Modal {...modalProps}>
+                        <ModalHeader title="Example Modal" />
+                        <ModalContent>
                             <p>{loremIpsum}</p>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -80,9 +80,9 @@ export const Sizes: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open size modal</Button>
                 {render && (
-                    <ModalTwo size={size} {...modalProps}>
-                        <ModalTwoHeader title="Size" />
-                        <ModalTwoContent>
+                    <Modal size={size} {...modalProps}>
+                        <ModalHeader title="Size" />
+                        <ModalContent>
                             <p>{loremIpsum}</p>
                             <div className="mr-8">
                                 <strong className="block mb-4">Size</strong>
@@ -95,12 +95,12 @@ export const Sizes: Story = {
                                     )}
                                 />
                             </div>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -110,17 +110,17 @@ export const Sizes: Story = {
 const WrappedFormModal = (props: ModalProps) => {
     const [name, setName] = useState('');
     return (
-        <ModalTwo {...props}>
-            <ModalTwoHeader title="Title in ModalHeader" subline="Subline in ModalHeader" />
-            <ModalTwoContent>
+        <Modal {...props}>
+            <ModalHeader title="Title in ModalHeader" subline="Subline in ModalHeader" />
+            <ModalContent>
                 <p>I will lose any local state of mine after closing.</p>
                 <InputField value={name} label="Name" placeholder="e.g. John Fitzgerald..." onValue={setName} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button>Secondary action</Button>
                 <Button color="norm">Primary action</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 
@@ -145,16 +145,16 @@ export const UsingModalStateObject: Story = {
             <div className="text-center">
                 <Button onClick={() => modal.openModal(true)}>Open modal</Button>
                 {modal.render && (
-                    <ModalTwo {...modal.modalProps}>
-                        <ModalTwoHeader title="Example Modal" />
-                        <ModalTwoContent>
+                    <Modal {...modal.modalProps}>
+                        <ModalHeader title="Example Modal" />
+                        <ModalContent>
                             <p>{loremIpsum}</p>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -169,16 +169,16 @@ export const WithHeaderSubline: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open modal with header extras</Button>
                 {render && (
-                    <ModalTwo {...modalProps}>
-                        <ModalTwoHeader title="Title in ModalHeader" subline="Subline in ModalHeader" />
-                        <ModalTwoContent>
+                    <Modal {...modalProps}>
+                        <ModalHeader title="Title in ModalHeader" subline="Subline in ModalHeader" />
+                        <ModalContent>
                             <p className="m-0">{loremIpsum}</p>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -193,8 +193,8 @@ export const WithHeaderActions: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open actions modal</Button>
                 {render && (
-                    <ModalTwo {...modalProps}>
-                        <ModalTwoHeader
+                    <Modal {...modalProps}>
+                        <ModalHeader
                             actions={[
                                 <Tooltip title="Get help" key="help">
                                     <Button icon shape="ghost">
@@ -208,14 +208,14 @@ export const WithHeaderActions: Story = {
                                 </Tooltip>,
                             ]}
                         />
-                        <ModalTwoContent>
+                        <ModalContent>
                             <p className="m-0">{loremIpsum}</p>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -230,18 +230,18 @@ export const ScrollableContent: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open modal with a lot of content</Button>
                 {render && (
-                    <ModalTwo {...modalProps}>
-                        <ModalTwoHeader title="Title in header" />
-                        <ModalTwoContent>
+                    <Modal {...modalProps}>
+                        <ModalHeader title="Title in header" />
+                        <ModalContent>
                             {Array.from({ length: 10 }, (_, i) => (
                                 <p key={i}>{loremIpsum}</p>
                             ))}
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -262,9 +262,9 @@ export const WithFormRoot: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open modal with form root</Button>
                 {render && (
-                    <ModalTwo {...modalProps} as={Form} onSubmit={handleSubmit}>
-                        <ModalTwoHeader title="Form Modal" />
-                        <ModalTwoContent>
+                    <Modal {...modalProps} as={Form} onSubmit={handleSubmit}>
+                        <ModalHeader title="Form Modal" />
+                        <ModalContent>
                             <p>{loremIpsum}</p>
                             <div className="mt-4">
                                 <InputField
@@ -274,14 +274,14 @@ export const WithFormRoot: Story = {
                                     placeholder="e.g. John Fitzgerald"
                                 />
                             </div>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button onClick={() => modalProps.onClose()}>Cancel</Button>
                             <Button type="submit" color="norm">
                                 Submit
                             </Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );
@@ -296,19 +296,19 @@ export const FullscreenOnMobile: Story = {
             <div className="text-center">
                 <Button onClick={() => handleSetOpen(true)}>Open full screen on mobile modal</Button>
                 {render && (
-                    <ModalTwo fullscreenOnMobile {...modalProps}>
-                        <ModalTwoHeader />
-                        <ModalTwoContent>
+                    <Modal fullscreenOnMobile {...modalProps}>
+                        <ModalHeader />
+                        <ModalContent>
                             <p>
                                 If I&apos;m not full screen you&apos;ll have to make your screen&apos;s width smaller.
                             </p>
                             <p>{loremIpsum}</p>
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             <Button>Secondary action</Button>
                             <Button color="norm">Primary action</Button>
-                        </ModalTwoFooter>
-                    </ModalTwo>
+                        </ModalFooter>
+                    </Modal>
                 )}
             </div>
         );

@@ -8,7 +8,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';
 import { FUTURE_MESSAGES_BUFFER } from '@proton/mail-message/constants';
 import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';

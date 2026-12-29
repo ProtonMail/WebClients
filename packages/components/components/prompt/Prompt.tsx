@@ -1,15 +1,14 @@
 import type { JSX, ReactElement, ReactNode } from 'react';
 import React, { cloneElement, useContext } from 'react';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import type { ModalContentProps } from '@proton/atoms/Modal/ModalContent';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { KeyboardKey } from '@proton/shared/lib/interfaces/Hotkeys';
 import clsx from '@proton/utils/clsx';
-
-import type { ModalProps } from '../modalTwo/Modal';
-import ModalTwo, { ModalContext } from '../modalTwo/Modal';
-import type { ModalContentProps } from '../modalTwo/ModalContent';
-import ModalTwoContent from '../modalTwo/ModalContent';
-import ModalTwoFooter from '../modalTwo/ModalFooter';
 
 import './Prompt.scss';
 
@@ -94,7 +93,7 @@ const Prompt = ({
     ];
 
     return (
-        <ModalTwo
+        <Modal
             size="small"
             {...rest}
             enableCloseWhenClickOutside={!disableCloseWhenClickOutside}
@@ -105,17 +104,17 @@ const Prompt = ({
                 <PromptTitle>{title}</PromptTitle>
                 {subline && <div className="color-weak text-break">{subline}</div>}
             </div>
-            <ModalTwoContent {...ModalContentProps}>{children}</ModalTwoContent>
+            <ModalContent {...ModalContentProps}>{children}</ModalContent>
             {actionsContent}
-            <ModalTwoFooter className="prompt-footer">
+            <ModalFooter className="prompt-footer">
                 <div className={clsx('flex gap-2', footnote && 'pb-2')}>
                     {firstButton}
                     {secondButton}
                     {thirdButton}
                 </div>
                 {footnote && <p className="color-weak text-break text-center text-sm">{footnote}</p>}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

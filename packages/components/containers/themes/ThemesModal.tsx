@@ -2,17 +2,17 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ColorScheme, ThemeModeSetting } from '@proton/theme/constants';
 import { getThemes } from '@proton/theme/themes';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import ThemeCards from './ThemeCards';
 import ThemeSyncModeCard from './ThemeSyncModeCard';
 
@@ -22,9 +22,9 @@ const ThemesModal = (props: ModalProps) => {
     const themes = getThemes();
 
     return (
-        <ModalTwo size="large" {...props}>
-            <ModalTwoHeader title={c('Title').t`Select a theme`} />
-            <ModalTwoContent>
+        <Modal size="large" {...props}>
+            <ModalHeader title={c('Title').t`Select a theme`} />
+            <ModalContent>
                 <p className="mb-4">{c('Info').t`Customize the look and feel of ${BRAND_NAME} applications.`}</p>
                 <div className="inline-flex mb-4">
                     <label htmlFor="themeSyncToggle" className="text-semibold">
@@ -75,11 +75,11 @@ const ThemesModal = (props: ModalProps) => {
                         }}
                     />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" className="ml-auto" onClick={props.onClose}>{c('Action').t`OK`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

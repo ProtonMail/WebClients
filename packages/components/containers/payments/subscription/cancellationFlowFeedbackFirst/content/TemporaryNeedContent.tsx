@@ -2,14 +2,14 @@ import { c } from 'ttag';
 
 import { usePlans } from '@proton/account/plans/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { getPlanName } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { B2BStoryCards } from '../components/B2BStoryCards';
 import { B2CStoryCards } from '../components/B2CStoryCards';
 import { ComparisonTable } from '../components/ComparisonTable';
@@ -45,11 +45,11 @@ export const TemporaryNeedContent = ({ subscription, onKeepPlan, onContinueCance
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={c('Title').t`What changes if you cancel ${planDisplayName}`}
                 titleClassName="text-4xl"
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <p className="mb-12">{config.subtitle}</p>
                 <ComparisonTable
                     leftHeader={config.currentPlanHeader}
@@ -73,15 +73,15 @@ export const TemporaryNeedContent = ({ subscription, onKeepPlan, onContinueCance
                         <B2CStoryCards />
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Temporary need').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Temporary need').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

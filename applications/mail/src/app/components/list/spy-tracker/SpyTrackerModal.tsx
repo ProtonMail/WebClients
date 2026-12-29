@@ -5,11 +5,11 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import type { Tracker } from '@proton/mail-message/helpers/message/trackers';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
@@ -50,9 +50,9 @@ const SpyTrackerModal = ({ message, ...rest }: Props) => {
     );
 
     return (
-        <ModalTwo data-testid="spyTrackerModal:trackers" {...rest}>
-            <ModalTwoHeader title={imageTrackerText} data-testid="trackersModal:title" />
-            <ModalTwoContent>
+        <Modal data-testid="spyTrackerModal:trackers" {...rest}>
+            <ModalHeader title={imageTrackerText} data-testid="trackersModal:title" />
+            <ModalContent>
                 <div className="border rounded-lg mb-4 p-4 flex flex-nowrap items-center">
                     <img src={trackersImg} alt={imageTrackerText} className="shrink-0" />
                     <p className="color-weak flex-1 pl-4 my-0" data-testid="trackersModal:description">
@@ -91,9 +91,9 @@ const SpyTrackerModal = ({ message, ...rest }: Props) => {
                         </Collapsible>
                     );
                 })}
-            </ModalTwoContent>
-            <ModalTwoFooter />
-        </ModalTwo>
+            </ModalContent>
+            <ModalFooter />
+        </Modal>
     );
 };
 

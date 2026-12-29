@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';

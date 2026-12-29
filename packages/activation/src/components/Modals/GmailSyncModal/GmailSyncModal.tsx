@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { getBYOEFailNotification, getSyncSuccessNotification } from '../../../constants';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
@@ -126,15 +126,15 @@ const GmailSyncModal = ({
     }
 
     return (
-        <ModalTwo
+        <Modal
             size="xlarge"
             fullscreenOnMobile
             {...rest}
             onClose={handleClose}
             data-testid="EasySwitch:AddForwardingModal"
         >
-            <ModalTwoHeader />
-            <ModalTwoContent className="m-8 mt-0 flex flex-row items-center flex-nowrap gap-7">
+            <ModalHeader />
+            <ModalContent className="m-8 mt-0 flex flex-row items-center flex-nowrap gap-7">
                 <div className="flex flex-column flex-1 gap-7">
                     <h1 className="text-break text-4xl">
                         <strong>{c('Gmail forwarding').t`Automatically forward`}</strong>
@@ -161,8 +161,8 @@ const GmailSyncModal = ({
                 <div className="hidden lg:block w-6/10">
                     <GmailSyncModalAnimation reduceHeight={reduceHeight} />
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

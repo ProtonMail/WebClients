@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import blockEmails from '@proton/styles/assets/img/illustrations/checklist-block-emails.svg';
 import fullyEncrypted from '@proton/styles/assets/img/illustrations/checklist-fully-encrypted.svg';
@@ -95,8 +95,8 @@ const ProtectInboxModal = (props: ModalStateProps) => {
     };
 
     return (
-        <ModalTwo {...props} size="small" onClose={handleClose}>
-            <ModalTwoHeader />
+        <Modal {...props} size="small" onClose={handleClose}>
+            <ModalHeader />
             <ModalContent>
                 <ProtectInboxStep {...protectedItems[step]} />
 
@@ -124,7 +124,7 @@ const ProtectInboxModal = (props: ModalStateProps) => {
                     </StepDots>
                 </div>
             </ModalContent>
-        </ModalTwo>
+        </Modal>
     );
 };
 

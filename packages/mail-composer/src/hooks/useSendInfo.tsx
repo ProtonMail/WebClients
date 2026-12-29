@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useKTActivation } from '@proton/account/kt/hooks';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import { getAddressFromEmail } from '@proton/mail-message/helpers/addresses';
@@ -118,9 +118,9 @@ export const useUpdateRecipientSendInfo = (
     const ktActivation = useKTActivation();
     const getAddresses = useGetAddresses();
 
-    const [askForKeyPinningModal, handleShowAskForKeyPinningModal] = useModalTwo(AskForKeyPinningModal);
+    const [askForKeyPinningModal, handleShowAskForKeyPinningModal] = useModal(AskForKeyPinningModal);
 
-    const [contactResignModal, handleContactResignModal] = useModalTwo(ContactResignModal);
+    const [contactResignModal, handleContactResignModal] = useModal(ContactResignModal);
 
     const handleRemove = () => {
         if (messageSendInfo) {
@@ -269,9 +269,9 @@ export const useUpdateGroupSendInfo = (
     const contactsMap = useContactsMap();
     const emailsInGroup = contacts.map(({ Email }) => Email);
 
-    const [askForKeyPinningModal, handleShowAskForKeyPinningModal] = useModalTwo(AskForKeyPinningModal);
+    const [askForKeyPinningModal, handleShowAskForKeyPinningModal] = useModal(AskForKeyPinningModal);
 
-    const [contactResignModal, handleContactResignModal] = useModalTwo(ContactResignModal);
+    const [contactResignModal, handleContactResignModal] = useModal(ContactResignModal);
 
     const handleRemove = () => {
         if (messageSendInfo) {

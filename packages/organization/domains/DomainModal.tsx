@@ -12,12 +12,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useStep from '@proton/components/hooks/useStep';
 import useLoading from '@proton/hooks/useLoading';
@@ -414,9 +414,9 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
     const breadcrumbs = getBreadcrumbs({ domain: domainModel, domainStepModel, domainAddresses, steps });
 
     return (
-        <ModalTwo as={Form} onSubmit={onSubmit} className="domain-modal" {...rest}>
-            <ModalTwoHeader title={domainModel?.ID ? c('Title').t`Edit domain` : c('Title').t`Add domain`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={onSubmit} className="domain-modal" {...rest}>
+            <ModalHeader title={domainModel?.ID ? c('Title').t`Edit domain` : c('Title').t`Add domain`} />
+            <ModalContent>
                 <div className="overflow-x-auto">
                     <ButtonGroup className="mb-4">
                         {breadcrumbs.map(({ step: breadcrumbStep, label, disabled, icon }) => (
@@ -448,8 +448,8 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                 ) : (
                     section
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
                 <Button
                     color="norm"
@@ -459,8 +459,8 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                 >
                     {submit || c('Action').t`Next`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

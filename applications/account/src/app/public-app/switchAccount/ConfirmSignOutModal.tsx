@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import ConfirmSignOutRecoveryModal from '@proton/components/components/confirmSignOutModal/ConfirmSignOutModal';
 import ConfirmSignOutAllModal from '@proton/components/components/confirmSignOutModal/ConfirmSignoutAllModal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
 
 export interface ConfirmSignoutModalProps extends Omit<ModalProps<'div'>, 'children' | 'buttons' | 'onSubmit'> {

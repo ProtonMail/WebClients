@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { OutgoingDelegatedAccessProvider } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';
 import type {
@@ -41,9 +41,9 @@ const InnerReactivateKeysModal = ({ keyReactivationRequests, entryPoint, ...rest
     const { forms, form, formIdx, onFormIdxChange } = useReactivateKeysForms(sharedProps);
 
     return (
-        <ModalTwo size="medium" {...rest}>
-            <ModalTwoHeader title={c('Title').t`Recover data`} />
-            <ModalTwoContent>
+        <Modal size="medium" {...rest}>
+            <ModalHeader title={c('Title').t`Recover data`} />
+            <ModalContent>
                 <p className="mt-0">
                     {c('Info')
                         .t`To decrypt and view your locked data after a password reset, select a recovery method.`}
@@ -59,14 +59,14 @@ const InnerReactivateKeysModal = ({ keyReactivationRequests, entryPoint, ...rest
                         onFormIdxChange(value);
                     }}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose} disabled={loading}>{c('Action').t`Cancel`}</Button>
                 <Button type="submit" color="norm" loading={loading} form={form.id}>
                     {form.cta ?? c('Action').t`Recover data`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

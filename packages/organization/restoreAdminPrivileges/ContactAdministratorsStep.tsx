@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import MemberRowList from './MemberRowList';
@@ -21,8 +21,8 @@ interface Props {
 const ContactAdministratorsStep = ({ administrators, onTryAnotherWay, onDone }: Props) => {
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Can you reach out to other administrators?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Can you reach out to other administrators?`} />
+            <ModalContent>
                 <p className="mt-0">
                     {c('organization key reset')
                         .t`Get in touch with your other administrators, to see if they can help. They will be able to restore your privileges after using a data recovery method.`}
@@ -34,11 +34,11 @@ const ContactAdministratorsStep = ({ administrators, onTryAnotherWay, onDone }: 
                     {c('organization key reset')
                         .t`Once your privileges have been restored, you'll be able to create non-private users and access their accounts.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onTryAnotherWay}>{c('organization key reset').t`Try another way`}</Button>
                 <Button color="norm" onClick={onDone}>{c('Action').t`Done`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

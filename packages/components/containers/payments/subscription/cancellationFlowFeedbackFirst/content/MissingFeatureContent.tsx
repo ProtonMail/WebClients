@@ -1,14 +1,14 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 import bell from '@proton/styles/assets/img/illustrations/bell.svg';
 import inkPen from '@proton/styles/assets/img/illustrations/ink-pen.svg';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { CallToActionBanner } from '../components/CallToActionBanner';
 
 interface Props {
@@ -37,8 +37,8 @@ export const MissingFeatureContent = ({ onKeepPlan, onContinueCancelling }: Prop
 
     return (
         <>
-            <ModalTwoHeader title={c('Missing feature').t`Make your voice heard`} titleClassName="text-4xl" />
-            <ModalTwoContent>
+            <ModalHeader title={c('Missing feature').t`Make your voice heard`} titleClassName="text-4xl" />
+            <ModalContent>
                 <p className="color-norm">
                     {c('Missing feature')
                         .t`Your feedback helps us improve. Whether you've spotted a bug, want a new feature, or think something could work differently, we'd love to hear from you.`}
@@ -59,15 +59,15 @@ export const MissingFeatureContent = ({ onKeepPlan, onContinueCancelling }: Prop
                         );
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Missing feature').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Missing feature').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

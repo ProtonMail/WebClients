@@ -6,6 +6,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { getIsCalendarWritable } from '@proton/calendar/calendar';
 import { useCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import {
@@ -17,7 +18,6 @@ import {
     getInviteLocale,
     getSecondaryTimezone,
 } from '@proton/calendar/getSettings';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useObserveDrawerIframeAppLocation from '@proton/components/hooks/drawer/useObserveDrawerIframeAppLocation';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useAppTitle from '@proton/components/hooks/useAppTitle';

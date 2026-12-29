@@ -6,10 +6,10 @@ import type { ReactivateKeysContentProps } from '@proton/account-recovery/recove
 import { useReactivateKeysForms } from '@proton/account-recovery/recovery/reactivateKeys/useReactivateKeysForms';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';
@@ -46,8 +46,8 @@ const DataRecoveryStep = ({ keyReactivationRequests, onTryAnotherWay, onRecovere
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Restore administrator privileges`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Restore administrator privileges`} />
+            <ModalContent>
                 <p className="mt-0">
                     {c('organization key reset')
                         .t`Because your organization key has changed, you lost some of your admin rights: You can no longer create non-private users and access their accounts.`}{' '}
@@ -65,15 +65,15 @@ const DataRecoveryStep = ({ keyReactivationRequests, onTryAnotherWay, onRecovere
                         onFormIdxChange(value);
                     }}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onTryAnotherWay} disabled={loading}>
                     {c('organization key reset').t`Try another way`}
                 </Button>
                 <Button type="submit" color="norm" loading={loading} form={form.id}>
                     {form.cta ?? c('Action').t`Recover data`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

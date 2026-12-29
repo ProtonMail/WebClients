@@ -6,12 +6,12 @@ import { createPremiumAddress } from '@proton/account/addresses/actions';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { queryUnlock } from '@proton/shared/lib/api/user';
 import type { User } from '@proton/shared/lib/interfaces/User';
 
-import { useModalTwoPromise } from '../../components/modalTwo/useModalTwo';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import AuthModal from '../password/AuthModal';
 import type { AuthModalResult } from '../password/interface';
@@ -27,7 +27,7 @@ const PmMeButton = ({ children }: { children: ReactNode }) => {
     const [domain = ''] = premiumDomains;
     const dispatch = useDispatch();
     const { createNotification } = useNotifications();
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
     const errorHandler = useErrorHandler();
 
     const createPremiumAddressHelper = async () => {

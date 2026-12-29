@@ -1,9 +1,9 @@
 import { useUser } from '@proton/account/user/hooks';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import Modal from '../../../../components/modalTwo/Modal';
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
 import FeedbackDowngradeContent, { isKeepSubscription } from '../content/FeedbackDowngradeContent';
 import type { FeedbackDowngradeFormData, FeedbackDowngradeResult } from '../content/interface';
 import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig } from './types';
@@ -23,7 +23,7 @@ export const useFeedbackStep = ({
     canShow,
 }: SubscriptionCancellationStepConfig): SubscriptionCancellationStep<FeedbackStepResult> => {
     const [user] = useUser();
-    const [feedbackModal, showFeedbackModal] = useModalTwoPromise<
+    const [feedbackModal, showFeedbackModal] = useModalPromise<
         { subscription: Subscription },
         FeedbackDowngradeResult
     >();

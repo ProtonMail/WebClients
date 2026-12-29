@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import BugModal from '@proton/components/containers/support/BugModal';
 import { IcBug } from '@proton/icons/icons/IcBug';
 import { IcSpeechBubble } from '@proton/icons/icons/IcSpeechBubble';

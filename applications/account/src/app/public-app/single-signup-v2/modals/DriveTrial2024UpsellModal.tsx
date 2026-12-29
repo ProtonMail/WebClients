@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { getTryDrivePlus2024Features } from '@proton/offers/helpers/offerCopies';
 import { PLANS } from '@proton/payments/core/constants';
 

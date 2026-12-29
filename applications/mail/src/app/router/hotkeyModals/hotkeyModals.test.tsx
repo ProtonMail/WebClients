@@ -9,43 +9,43 @@ import { HotkeyDeleteSelectionModal } from './HotkeyDeleteSelectionModal';
 import { HotkeyMarkAllModal } from './HotkeyMarkAllModal';
 import { HotkeySelectAllMoveModal } from './HotkeySelectAllMoveModal';
 
-// The action hooks keep the real modal state hooks (useModalTwoStatic / useModalState) and only swap the modal content
+// The action hooks keep the real modal state hooks (useModalStatic / useModalState) and only swap the modal content
 vi.mock('../../hooks/actions/markAs/useMarkAs', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalStatic } = await import('@proton/atoms/Modal/useModal');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         useMarkAs: () => {
-            const [selectAllMarkModal, markAs] = useModalTwoStatic(StubModal);
+            const [selectAllMarkModal, markAs] = useModalStatic(StubModal);
             return { markAs: () => markAs({ name: 'mark' }), selectAllMarkModal };
         },
     };
 });
 vi.mock('../../hooks/actions/move/useMoveAllToFolder', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalStatic } = await import('@proton/atoms/Modal/useModal');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         useMoveAllToFolder: () => {
-            const [selectAllMoveModal, moveAllToFolder] = useModalTwoStatic(StubModal);
+            const [selectAllMoveModal, moveAllToFolder] = useModalStatic(StubModal);
             return { moveAllToFolder: () => moveAllToFolder({ name: 'move' }), selectAllMoveModal };
         },
     };
 });
 vi.mock('../../hooks/actions/delete/usePermanentDeleteAll', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalStatic } = await import('@proton/atoms/Modal/useModal');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         usePermanentDeleteAll: () => {
-            const [deleteAllModal, handleDeleteAll] = useModalTwoStatic(StubModal);
+            const [deleteAllModal, handleDeleteAll] = useModalStatic(StubModal);
             return { handleDeleteAll: () => handleDeleteAll({ name: 'deleteAll' }), deleteAllModal };
         },
     };
 });
 vi.mock('../../hooks/actions/delete/usePermanentDeleteSelection', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalStatic } = await import('@proton/atoms/Modal/useModal');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         usePermanentDeleteSelection: () => {
-            const [deleteSelectionModal, handleDeleteSelection] = useModalTwoStatic(StubModal);
+            const [deleteSelectionModal, handleDeleteSelection] = useModalStatic(StubModal);
             return {
                 handleDeleteSelection: () => handleDeleteSelection({ name: 'deleteSelection' }),
                 deleteSelectionModal,

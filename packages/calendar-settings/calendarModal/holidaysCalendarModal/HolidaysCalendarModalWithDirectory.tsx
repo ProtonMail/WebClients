@@ -11,6 +11,11 @@ import { ColorPicker } from '@proton/atoms/ColorPicker/ColorPicker';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
@@ -21,11 +26,6 @@ import { updateCalendar } from '@proton/calendar/calendar';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import setupHolidaysCalendarHelper from '@proton/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import CountrySelect from '@proton/components/components/country/CountrySelect';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { removeHolidaysCalendar, updateCalendarSettings } from '@proton/shared/lib/api/calendars';
@@ -265,7 +265,7 @@ const HolidaysCalendarModalWithDirectory = ({
     const isComplete = type === CALENDAR_MODAL_TYPE.COMPLETE;
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             fullscreenOnMobile
             onSubmit={() => withLoading(handleSubmit())}
@@ -273,8 +273,8 @@ const HolidaysCalendarModalWithDirectory = ({
             className="w-full"
             {...rest}
         >
-            <ModalTwoHeader title={getModalTitle(isEdit)} subline={getModalSubline(isEdit)} />
-            <ModalTwoContent className="holidays-calendar-modal-content">
+            <ModalHeader title={getModalTitle(isEdit)} subline={getModalSubline(isEdit)} />
+            <ModalContent className="holidays-calendar-modal-content">
                 {isComplete && (
                     <CountrySelect
                         options={countryOptions}
@@ -333,8 +333,8 @@ const HolidaysCalendarModalWithDirectory = ({
                         />
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <>
                     <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                     <Button
@@ -347,8 +347,8 @@ const HolidaysCalendarModalWithDirectory = ({
                         {isEdit ? c('Action').t`Save` : c('Action').t`Add`}
                     </Button>
                 </>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -4,9 +4,9 @@ import { useAppName } from '@proton/account/appName';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
 import { getShouldCalendarPreventSubscripitionChange } from '@proton/calendar/plans';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import { changeDefaultPaymentMethodBeforePayment } from '@proton/components/containers/payments/DefaultPaymentMethodMessage';
 import { useCancelSubscriptionFlow } from '@proton/components/containers/payments/subscription/cancelSubscription/useCancelSubscriptionFlow';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -67,7 +67,7 @@ const useSubscriptionCheckout = ({ onStepChange, onSubscribed, onUnsubscribed }:
     const app = useAppName();
     const { createNotification } = useNotifications();
     const { cancelSubscriptionModals, cancelSubscription } = useCancelSubscriptionFlow({ app });
-    const [calendarDowngradeModal, showCalendarDowngradeModal] = useModalTwoPromise();
+    const [calendarDowngradeModal, showCalendarDowngradeModal] = useModalPromise();
     const eventManager = useEventManager();
 
     const availableCurrencies = useAvailableCurrenciesForPlan(plansMap[planName], multiSubscriptionContext);

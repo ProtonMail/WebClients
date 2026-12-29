@@ -9,10 +9,10 @@ import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { isValidHttpUrl } from '@proton/shared/lib/helpers/url';
 import generateUID from '@proton/utils/generateUID';
 
@@ -87,9 +87,9 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
     };
 
     return (
-        <ModalTwo size="large" as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
-            <ModalTwoHeader title={c('Info').t`Insert image`} onSubmit={handleSubmit} />
-            <ModalTwoContent>
+        <Modal size="large" as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
+            <ModalHeader title={c('Info').t`Insert image`} onSubmit={handleSubmit} />
+            <ModalContent>
                 <div className="mb-4">
                     <div className="flex flex-nowrap flex-column md:flex-row">
                         <Label htmlFor={`editor-image-address-${uid}`}>{c('Info').t`Add image URL`}</Label>
@@ -122,8 +122,8 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
                         </FileInput>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" data-testid="insert-image:cancel" onClick={onClose}>{c('Action')
                     .t`Cancel`}</Button>
                 <Button
@@ -135,8 +135,8 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
                 >
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

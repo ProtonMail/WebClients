@@ -1,6 +1,6 @@
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { useFolders } from '@proton/mail/store/labels/hooks';
 import { TelemetryMailSelectAllEvents } from '@proton/shared/lib/api/telemetry';
 import { MARK_AS_STATUS } from '@proton/shared/lib/mail/constants';
@@ -34,7 +34,7 @@ export const useMarkAllAs = () => {
     const [folders = []] = useFolders();
     const dispatch = useMailDispatch();
 
-    const [selectAllMarkModal, handleShowSelectAllMarkModal] = useModalTwo(SelectAllMarkModal);
+    const [selectAllMarkModal, handleShowSelectAllMarkModal] = useModal(SelectAllMarkModal);
 
     const { sendSimpleActionReport } = useListTelemetry();
 

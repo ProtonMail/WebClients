@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import {
     APP_UPSELL_REF_PATH,
     BRAND_NAME,
@@ -15,7 +16,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import useAssistantSubscriptionStatus from '../../../hooks/assistant/useAssistantSubscriptionStatus';
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellFeatureList from '../UpsellFeatureList';
 import UpsellModal from '../UpsellModal/UpsellModal';
 

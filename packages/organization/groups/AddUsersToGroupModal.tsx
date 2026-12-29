@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { ADDRESS_TYPE } from '@proton/shared/lib/constants';
 import type { Group } from '@proton/shared/lib/interfaces/Group';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
@@ -174,9 +174,9 @@ const AddUsersToGroupModal = ({
 
     return (
         <>
-            <ModalTwo {...modalProps} size="medium">
-                <ModalTwoHeader title={c('Title').t`Add users`} />
-                <ModalTwoContent>
+            <Modal {...modalProps} size="medium">
+                <ModalHeader title={c('Title').t`Add users`} />
+                <ModalContent>
                     <p className="mt-0 mb-4 color-weak">{c('Info').t`Add users by name or email to this group.`}</p>
                     <NewGroupMemberInput
                         newGroupMembers={newGroupMembers}
@@ -202,16 +202,16 @@ const AddUsersToGroupModal = ({
                             />
                         ))}
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button color="weak" onClick={modalProps.onClose}>
                         {c('Action').t`Cancel`}
                     </Button>
                     <Button color="norm" disabled={newGroupMembers.length === 0} onClick={handleConfirm}>
                         {c('Action').t`Add`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {renderWillDisableE2eeModal && (
                 <WillDisableE2eePrompt
                     onConfirm={handleWillDisableE2ee}

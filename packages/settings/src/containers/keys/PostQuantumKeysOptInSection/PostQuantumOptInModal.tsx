@@ -1,5 +1,5 @@
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import AuthModal from '@proton/components/containers/password/AuthModal';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
 import noop from '@proton/utils/noop';
@@ -29,7 +29,7 @@ const PostQuantumOptInModal = ({ resumeStages, ...rest }: Props) => {
     // Neither can the recovery kit: its new phrase is only saved when downloaded or copied, and the old one no longer works.
     return (
         <>
-            <ModalTwo
+            <Modal
                 size="medium"
                 {...rest}
                 disableCloseOnEscape={state.step === 'progress' || state.step === 'recoveryKit'}
@@ -64,7 +64,7 @@ const PostQuantumOptInModal = ({ resumeStages, ...rest }: Props) => {
                     <SuccessStep recoveryPhraseFailed={state.recoveryPhraseFailed} onClose={rest.onClose} />
                 )}
                 {state.step === 'error' && <ErrorStep failedStage={state.failedStage} onClose={rest.onClose} />}
-            </ModalTwo>
+            </Modal>
             {optIn.authModal.render && (
                 <AuthModal
                     {...optIn.authModal.props}

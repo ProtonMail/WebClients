@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { logger } from '@protontech/logger';
 
 import { useApi } from '@proton/app-context/useApi';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { getHumanLabelID, isCustomLabel } from '@proton/mail/helpers/location';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
@@ -23,7 +23,7 @@ export const useEmptyLabel = () => {
     const dispatch = useMailDispatch();
 
     const [labelID, setLabelID] = useState<string>('');
-    const [deleteAllModal, handleShowDeleteAllModal] = useModalTwo(SelectAllDeleteModal);
+    const [deleteAllModal, handleShowDeleteAllModal] = useModal(SelectAllDeleteModal);
 
     const isLabel = useMemo(() => {
         return isCustomLabel(labelID, labels);

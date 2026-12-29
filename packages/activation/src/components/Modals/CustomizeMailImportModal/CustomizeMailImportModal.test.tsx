@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/dom';
 import { vi } from 'vitest';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { ApiMailImporterFolder } from '../../../api/api.interface';
 import MailImportFoldersParser from '../../../helpers/MailImportFoldersParser/MailImportFoldersParser';

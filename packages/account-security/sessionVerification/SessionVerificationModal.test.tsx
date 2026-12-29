@@ -8,21 +8,21 @@ import SessionVerificationModal from './SessionVerificationModal';
 const createNotification = vi.fn();
 
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification }) }));
-vi.mock('@proton/components/components/modalTwo/Modal', () => ({
+vi.mock('@proton/atoms/Modal/Modal', () => ({
     __esModule: true,
-    default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+    Modal: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
-vi.mock('@proton/components/components/modalTwo/ModalHeader', () => ({
+vi.mock('@proton/atoms/Modal/ModalHeader', () => ({
     __esModule: true,
-    default: ({ title }: { title: string }) => <h1>{title}</h1>,
+    ModalHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
 }));
-vi.mock('@proton/components/components/modalTwo/ModalContent', () => ({
+vi.mock('@proton/atoms/Modal/ModalContent', () => ({
     __esModule: true,
-    default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+    ModalContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
-vi.mock('@proton/components/components/modalTwo/ModalFooter', () => ({
+vi.mock('@proton/atoms/Modal/ModalFooter', () => ({
     __esModule: true,
-    default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+    ModalFooter: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('./SessionVerificationDetails', () => ({ __esModule: true, default: () => null }));
 vi.mock('@proton/atoms/Button/Button', () => ({

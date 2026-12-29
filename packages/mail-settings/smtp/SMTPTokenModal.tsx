@@ -10,13 +10,13 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { createToken } from '@proton/shared/lib/api/smtptokens';
 import { ADDRESS_TYPE } from '@proton/shared/lib/constants';
@@ -224,11 +224,11 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo as={Form} onSubmit={() => withLoading(handleSubmit())} onClose={handleClose} {...rest}>
-            <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={title} />
-            <ModalTwoContent>{content()}</ModalTwoContent>
-            <ModalTwoFooter>{footer()}</ModalTwoFooter>
-        </ModalTwo>
+        <Modal as={Form} onSubmit={() => withLoading(handleSubmit())} onClose={handleClose} {...rest}>
+            <ModalHeader closeButtonProps={{ disabled: loading }} title={title} />
+            <ModalContent>{content()}</ModalContent>
+            <ModalFooter>{footer()}</ModalFooter>
+        </Modal>
     );
 };
 

@@ -1,4 +1,4 @@
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 
 import ContactMergeDetailsModal from '../merge/ContactMergeDetailsModal';
 import type { ContactMergeProps } from '../merge/ContactMergeModal';
@@ -7,11 +7,11 @@ import type { ContactMergePreviewModalProps } from '../merge/ContactMergePreview
 import ContactMergePreviewModal from '../merge/ContactMergePreviewModal';
 
 export const useContactMergeModals = () => {
-    const [contactMergeModal, handleShowContactMergeModal] = useModalTwoStatic(ContactMergeModal);
+    const [contactMergeModal, handleShowContactMergeModal] = useModalStatic(ContactMergeModal);
 
-    const [contactMergePreviewModal, handleShowContactMergePreviewModal] = useModalTwoStatic(ContactMergePreviewModal);
+    const [contactMergePreviewModal, handleShowContactMergePreviewModal] = useModalStatic(ContactMergePreviewModal);
 
-    const [contactMergeDetailsModal, handleShowContactMergeDetailsModal] = useModalTwoStatic(ContactMergeDetailsModal);
+    const [contactMergeDetailsModal, handleShowContactMergeDetailsModal] = useModalStatic(ContactMergeDetailsModal);
 
     const handleMergeDetails = (contactID: string) => {
         handleShowContactMergeDetailsModal({ contactID });

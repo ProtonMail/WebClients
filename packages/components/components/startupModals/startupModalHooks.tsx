@@ -1,3 +1,4 @@
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useFeature from '@proton/features/useFeature';
 import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 
@@ -9,7 +10,6 @@ import type { NPSApplication } from '../../containers/netPromoterScore/interface
 import LightLabellingFeatureModal from '../../containers/organization/logoUpload/LightLabellingFeatureModal';
 import { useShowLightLabellingFeatureModal } from '../../containers/organization/logoUpload/useShowLightLabellingFeatureModal';
 import CancellationReminderModal from '../../containers/payments/subscription/cancellationReminder/CancellationReminderModal';
-import useModalState from '../modalTwo/useModalState';
 import type { StartupModal } from './types';
 
 export const useLightLabellingFeatureModal: () => StartupModal = () => {

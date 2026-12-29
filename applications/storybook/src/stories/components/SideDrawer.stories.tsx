@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { SideDrawerProps } from '@proton/components/components/sideDrawer/SideDrawer';
 import { SideDrawer } from '@proton/components/components/sideDrawer/SideDrawer';
 

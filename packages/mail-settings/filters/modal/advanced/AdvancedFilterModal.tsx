@@ -7,12 +7,12 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Form } from '@proton/atoms/Form/Form';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { addFilter, updateFilter } from '@proton/mail/store/filters/actions';
 import { useFilters } from '@proton/mail/store/filters/hooks';
@@ -142,15 +142,15 @@ const AdvancedFilterModal = ({ filter, ...rest }: Props) => {
 
     return (
         <>
-            <ModalTwo
+            <Modal
                 as={Form}
                 onSubmit={(event: FormEvent<HTMLFormElement>) => withLoading(handleSubmit(event))}
                 {...rest}
                 onClose={handleClose}
                 className="advanced-filter-modal"
             >
-                <ModalTwoHeader title={title} />
-                <ModalTwoContent>
+                <ModalHeader title={title} />
+                <ModalContent>
                     <p className="mb-4">
                         {
                             // translator: full sentence is: To work properly, each filter must contain at least a name and a valid Sieve script. You can learn more about Sieve programming language
@@ -167,11 +167,11 @@ const AdvancedFilterModal = ({ filter, ...rest }: Props) => {
                         isSieveFilter
                     />
                     <SieveForm model={model} onChange={setModel} />
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <FooterAdvancedFilterModal errors={errors} onClose={handleClose} loading={loading} />
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             <CloseFilterModal {...closeFilterModalProps} handleDiscard={onClose} />
         </>
     );

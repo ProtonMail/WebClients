@@ -7,12 +7,12 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { getChooseDateText } from '@proton/mail-composer/components/composer/modals/helper';
 import { getMinExpirationTime } from '@proton/mail-message/helpers/expiration';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
@@ -88,7 +88,7 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo
+        <Modal
             size="small"
             as="form"
             onReset={onClose}
@@ -96,8 +96,8 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
             data-testid="message-expiration-time:modal"
             {...rest}
         >
-            <ModalTwoHeader title={c('Title').t`Self-destruct message`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Self-destruct message`} />
+            <ModalContent>
                 <div className="mb-4">{c('Info').t`When do you want your message to self-destruct?`}</div>
                 <div className="flex gap-2 flex-row flex-nowrap">
                     <InputField
@@ -126,13 +126,13 @@ const CustomExpirationModal = ({ onSubmit, message, ...rest }: Props) => {
                         required
                     />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset">{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" disabled={!!errorDate}>{c('Action')
                     .t`Self-destruct message`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

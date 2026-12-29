@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { APPS } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';

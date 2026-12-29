@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -63,13 +63,13 @@ const MigratingModal = ({ variant, provider }: { variant: ModalVariant; provider
     const { title, subtitle, getAnimationData, initialSegment } = variantConfigs[variant];
 
     return (
-        <ModalTwo
+        <Modal
             open
             size="small"
             className="rounded-xxl shadow-none bg-transparent"
             rootClassName="oles-migrating-modal"
         >
-            <ModalTwoContent className="mx-2">
+            <ModalContent className="mx-2">
                 <div className="text-center pt-12 pb-6">
                     <LazyLottie
                         getAnimationData={getAnimationData}
@@ -88,8 +88,8 @@ const MigratingModal = ({ variant, provider }: { variant: ModalVariant; provider
                         {c('Warning').t`Please don’t close or refresh this window.`}
                     </p>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

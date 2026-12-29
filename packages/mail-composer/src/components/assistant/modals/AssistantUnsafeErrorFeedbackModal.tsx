@@ -7,12 +7,12 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { useAssistant } from '@proton/llm/lib/hooks/useAssistant';
@@ -64,9 +64,9 @@ const AssistantUnsafeErrorFeedbackModal = ({ result, prompt, ...rest }: Props) =
     };
 
     return (
-        <ModalTwo as="form" onSubmit={(e) => withLoading(handleSubmit(e))} {...rest}>
-            <ModalTwoHeader title={c('Header').t`Report an issue`} />
-            <ModalTwoContent>
+        <Modal as="form" onSubmit={(e) => withLoading(handleSubmit(e))} {...rest}>
+            <ModalHeader title={c('Header').t`Report an issue`} />
+            <ModalContent>
                 <TextArea
                     required
                     rows={3}
@@ -81,15 +81,15 @@ const AssistantUnsafeErrorFeedbackModal = ({ result, prompt, ...rest }: Props) =
                     <span className="text-sm">{c('Assistant feedback')
                         .t`By submitting this feedback, the prompt and your comments will be visible to ${BRAND_NAME}'s moderation team.`}</span>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" className="mr-1" disabled={loading} onClick={() => rest.onClose()}>{c('Action')
                     .t`Cancel`}</Button>
                 <Button type="submit" disabled={loading || !body} loading={loading} color="norm" className="mr-1">{c(
                     'Action'
                 ).t`Submit`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

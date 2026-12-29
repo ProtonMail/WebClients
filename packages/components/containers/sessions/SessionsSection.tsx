@@ -9,6 +9,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
@@ -22,7 +23,6 @@ import { querySessions, revokeOtherSessions, revokeSession } from '@proton/share
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 
-import useModalState from '../../components/modalTwo/useModalState';
 import usePagination from '../../components/pagination/usePagination';
 import Prompt from '../../components/prompt/Prompt';
 import TableHeaderCell from '../../components/table/TableHeaderCell';

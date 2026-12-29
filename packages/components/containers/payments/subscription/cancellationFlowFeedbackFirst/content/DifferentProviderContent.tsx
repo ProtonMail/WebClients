@@ -6,12 +6,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import { B2BStoryCards } from '../components/B2BStoryCards';
 import { B2CStoryCards } from '../components/B2CStoryCards';
 import { ComparisonTable } from '../components/ComparisonTable';
@@ -111,8 +111,8 @@ export const DifferentProviderContent = ({ subscription, onKeepPlan, onContinueC
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`How ${MAIL_APP_NAME} is different`} titleClassName="text-4xl" />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`How ${MAIL_APP_NAME} is different`} titleClassName="text-4xl" />
+            <ModalContent>
                 {hasB2CAccess && (
                     <>
                         <p>
@@ -142,16 +142,16 @@ export const DifferentProviderContent = ({ subscription, onKeepPlan, onContinueC
                         <B2BStoryCards />
                     </>
                 )}
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter className="flex justify-end gap-2">
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Action').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Action').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import { Pill } from '@proton/atoms/Pill/Pill';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
 
 import { progressOf } from '../../../helpers/progressOf';
 import { EasySwitchModalTitle } from './EasySwitchModalTitle';

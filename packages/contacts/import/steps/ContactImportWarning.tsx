@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { CONTACTS_APP_NAME } from '@proton/shared/lib/constants';
 import type { ImportContactsModel } from '@proton/shared/lib/interfaces/contacts/Import';
 import { IMPORT_STEPS } from '@proton/shared/lib/interfaces/contacts/Import';
@@ -41,8 +41,8 @@ const ContactImportWarning = ({ model, setModel, onClose }: Props) => {
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Warning`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Warning`} />
+            <ModalContent>
                 <Banner className="mb-4" variant="warning">
                     <div>{c('Import contacts warning').jt`${CONTACTS_APP_NAME} does not support ${forNow}:`}</div>
                     <ul>
@@ -50,13 +50,13 @@ const ContactImportWarning = ({ model, setModel, onClose }: Props) => {
                     </ul>
                 </Banner>
                 <ErrorDetails summary={summary} errors={model.errors} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" disabled={!model.parsedVcardContacts?.length} type="submit">
                     {c('Action').t`Import`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </form>
     );
 };

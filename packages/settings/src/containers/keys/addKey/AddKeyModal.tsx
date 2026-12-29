@@ -9,11 +9,11 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -98,15 +98,15 @@ const AddKeyModal = ({ existingAlgorithms, target, ...rest }: Props) => {
     );
 
     return (
-        <ModalTwo size="medium" {...rest}>
-            <ModalTwoHeader
+        <Modal size="medium" {...rest}>
+            <ModalHeader
                 title={
                     model.step === Step.SUCCESS
                         ? c('Key generation').t`New key generated`
                         : c('Key generation').t`Generate key`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div>
                     {(() => {
                         if (target.type === 'user') {
@@ -176,8 +176,8 @@ const AddKeyModal = ({ existingAlgorithms, target, ...rest }: Props) => {
                         );
                     })()}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {model.step === Step.CONFIRMATION && (
                     <>
                         <Button onClick={rest.onClose} disabled={loading}>{c('Action').t`Cancel`}</Button>
@@ -198,8 +198,8 @@ const AddKeyModal = ({ existingAlgorithms, target, ...rest }: Props) => {
                         {c('pqc-optin: Action').t`Got it`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

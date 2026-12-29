@@ -7,11 +7,11 @@ import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import { useContacts } from '@proton/mail/store/contacts/hooks';
 import { exportContactsFromIds, exportContactsFromLabel } from '@proton/shared/lib/contacts/helpers/export';
@@ -145,9 +145,9 @@ const ContactExportingModal = ({ contactGroupID: LabelID, onSave = noop, inputCo
             : c('Progress bar description').t`No contacts exported.`;
 
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader title={c('Title').t`Exporting contacts`} />
-            <ModalTwoContent>
+        <Modal {...rest}>
+            <ModalHeader title={c('Title').t`Exporting contacts`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`Decrypting contacts… This may take a few minutes. When the process is completed, you will be able to download the file with all your contacts exported.`}
@@ -160,14 +160,14 @@ const ContactExportingModal = ({ contactGroupID: LabelID, onSave = noop, inputCo
                     success={success}
                     display={loadingContacts ? '' : display}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" disabled={loading} onClick={() => handleSave(contactsExported)}>
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

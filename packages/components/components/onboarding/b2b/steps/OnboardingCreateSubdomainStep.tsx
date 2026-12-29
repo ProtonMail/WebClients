@@ -2,14 +2,14 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import ProtonSubdomainClaimContent, {
     getProtonSubdomainClaimTitle,
 } from '../../../../containers/organization/protonSubdomain/ProtonSubdomainClaimContent';
 import useProtonSubdomainClaim from '../../../../containers/organization/protonSubdomain/useProtonSubdomainClaim';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 /**
  * The step owns the form but its primary button lives in the modal footer, outside it, so the button is tied back
@@ -97,13 +97,9 @@ const OnboardingCreateSubdomainStep = ({ onBack, onNextStep }: Props) => {
     return (
         <>
             {!isSuccess && (
-                <ModalTwoHeader
-                    title={getProtonSubdomainClaimTitle(claim)}
-                    titleClassName="text-4xl"
-                    hasClose={false}
-                />
+                <ModalHeader title={getProtonSubdomainClaimTitle(claim)} titleClassName="text-4xl" hasClose={false} />
             )}
-            <ModalTwoContent unstyled={isSuccess}>
+            <ModalContent unstyled={isSuccess}>
                 <Form id={FORM_ID} onSubmit={onSubmit}>
                     <ProtonSubdomainClaimContent
                         claim={claim}
@@ -111,8 +107,8 @@ const OnboardingCreateSubdomainStep = ({ onBack, onNextStep }: Props) => {
                         introClassName="mt-0 mb-6 color-weak"
                     />
                 </Form>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">{footer}</ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter className="flex-column">{footer}</ModalFooter>
         </>
     );
 };

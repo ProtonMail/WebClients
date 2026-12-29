@@ -8,11 +8,11 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { getContact, updateContact } from '@proton/shared/lib/api/contacts';
 import { processApiRequestsSafe } from '@proton/shared/lib/api/helpers/safeApiRequests';
@@ -90,15 +90,15 @@ const AskForKeyPinningModal = ({ contacts, onNotTrust, onError, onResolve, onRej
     };
 
     return (
-        <ModalTwo
+        <Modal
             size="large"
             as="form"
             {...rest}
             onClose={handleClose}
             onSubmit={(e: FormEvent) => withLoading(handleSubmit(e))}
         >
-            <ModalTwoHeader title={c('Title').ngettext(msgid`Trust new key?`, `Trust new keys?`, contacts.length)} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').ngettext(msgid`Trust new key?`, `Trust new keys?`, contacts.length)} />
+            <ModalContent>
                 {c('Key pinning').ngettext(
                     msgid`You have enabled Address Verification with Trusted Keys for this email address,
                         but no active encryption key has been trusted.
@@ -127,14 +127,14 @@ const AskForKeyPinningModal = ({ contacts, onNotTrust, onError, onResolve, onRej
                         })}
                     </ul>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" type="submit" loading={loading || loadingUserKeys}>
                     {c('Action Modal').ngettext(msgid`Trust key`, `Trust keys`, totalContacts)}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

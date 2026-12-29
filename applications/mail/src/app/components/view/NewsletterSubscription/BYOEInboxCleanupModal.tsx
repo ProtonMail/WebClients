@@ -4,11 +4,11 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import ContactImage from '@proton/components/containers/contacts/ContactImage';
 import { FeatureCode } from '@proton/features/interface';
 import useLoading from '@proton/hooks/useLoading';
@@ -209,15 +209,9 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm, onClose }: In
     };
 
     return (
-        <ModalTwo
-            {...modalProps}
-            onClose={handleDismiss}
-            size="large"
-            fullscreenOnMobile
-            disableCloseOnEscape={loading}
-        >
+        <Modal {...modalProps} onClose={handleDismiss} size="large" fullscreenOnMobile disableCloseOnEscape={loading}>
             <InboxCleanupHeader count={count} closeDisabled={loading} />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="border border-weak rounded-lg overflow-hidden">
                     {senderSections.map(({ section, subscriptions: sectionSubscriptions }, index) => {
                         const headingID = `byoe-inbox-cleanup-section-${section}`;
@@ -263,8 +257,8 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm, onClose }: In
                         );
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {/* A single child, so the footer's wrap-reverse and phone column-reverse can't put the tick box below the buttons */}
                 <div className="flex flex-column w-full">
                     <ModalCheckboxWithLabel
@@ -290,8 +284,8 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm, onClose }: In
                         </Button>
                     </div>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

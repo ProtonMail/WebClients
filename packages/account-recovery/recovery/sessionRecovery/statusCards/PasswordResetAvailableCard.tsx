@@ -3,7 +3,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import ConfirmSessionRecoveryCancellationModal from '@proton/components/containers/account/sessionRecovery/ConfirmSessionRecoveryCancellationModal';
 import PasswordResetAvailableAccountModal from '@proton/components/containers/account/sessionRecovery/PasswordResetAvailableAccountModal';
 import { dateLocale } from '@proton/shared/lib/i18n';

@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Href } from '@proton/atoms/Href/Href';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { APP_UPSELL_REF_PATH, MAIL_APP_NAME, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
@@ -9,7 +10,6 @@ import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 import useSettingsLink from '../../components/link/useSettingsLink';
-import useModalState from '../../components/modalTwo/useModalState';
 import MailUpsellButton from '../../components/upsell/MailUpsellButton';
 import PmMeUpsellModal from '../../components/upsell/modals/PmMeUpsellModal';
 import { SettingsCardSection } from '../account/SettingsCardSection';

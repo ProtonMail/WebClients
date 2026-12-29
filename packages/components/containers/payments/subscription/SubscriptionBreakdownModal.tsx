@@ -1,12 +1,11 @@
 import { c } from 'ttag';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-
-import type { ModalProps } from '../../../components/modalTwo/Modal';
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 
 interface Props extends ModalProps {
     subscription: Subscription;
@@ -24,9 +23,9 @@ const SubscriptionBreakdownModal = ({ subscription, ...modalProps }: Props) => {
     const title = planTitle ? c('Title').t`${planTitle} breakdown` : c('Title').t`Subscription breakdown`;
 
     return (
-        <ModalTwo size="small" {...modalProps}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal size="small" {...modalProps}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <ul className="unstyled m-0">
                     {mainPlan && <li className="py-2">{addonLineTitle(mainPlan.Title, mainPlan.Quantity)}</li>}
                     {addons.map((addon) => (
@@ -35,8 +34,8 @@ const SubscriptionBreakdownModal = ({ subscription, ...modalProps }: Props) => {
                         </li>
                     ))}
                 </ul>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

@@ -8,13 +8,13 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { IcThumbDown } from '@proton/icons/icons/IcThumbDown';
 import { IcThumbUp } from '@proton/icons/icons/IcThumbUp';
@@ -160,9 +160,9 @@ const AssistantFeedbackModal = ({ disabled, result, prompt, feedbackSubmitted, s
                     <IcThumbDown size={6} alt={c('Action').t`Report an issue`} />
                 </Button>
             </Tooltip>
-            <ModalTwo as="form" onSubmit={(e) => withLoading(handleSubmit(e))} {...feedbackModal.modalProps}>
-                <ModalTwoHeader title={c('Header').t`Tell us more`} />
-                <ModalTwoContent>
+            <Modal as="form" onSubmit={(e) => withLoading(handleSubmit(e))} {...feedbackModal.modalProps}>
+                <ModalHeader title={c('Header').t`Tell us more`} />
+                <ModalContent>
                     <ul className="unstyled m-0 mb-1">
                         {feedbackOptions.map(({ label, value }) => {
                             const isSelected = selectedOption === value;
@@ -198,8 +198,8 @@ const AssistantFeedbackModal = ({ disabled, result, prompt, feedbackSubmitted, s
                                 .t`Include your prompt and the response to help us improve accuracy.`}</span>
                         </label>
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button
                         type="button"
                         className="mr-1"
@@ -213,8 +213,8 @@ const AssistantFeedbackModal = ({ disabled, result, prompt, feedbackSubmitted, s
                         color="norm"
                         className="mr-1"
                     >{c('Action').t`Submit`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

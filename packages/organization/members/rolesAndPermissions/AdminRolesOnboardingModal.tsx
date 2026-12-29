@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import adminRolesImg from '@proton/styles/assets/img/onboarding/admin-roles/admin-roles.svg';
 import groupAdminRolesImg from '@proton/styles/assets/img/onboarding/admin-roles/group-roles.svg';
 import organizationAdminRoleImg from '@proton/styles/assets/img/onboarding/admin-roles/organization-admin-role.svg';
@@ -35,8 +35,8 @@ const AdminRolesOnboardingModal = ({ variant, ...props }: Props) => {
     };
 
     return (
-        <ModalTwo {...props} size="medium">
-            <ModalTwoContent className="mt-12 mx-12 mb-6">
+        <Modal {...props} size="medium">
+            <ModalContent className="mt-12 mx-12 mb-6">
                 <div
                     className="flex flex-column justify-space-between min-h-custom"
                     style={{ '--min-h-custom': '35rem' }}
@@ -151,8 +151,8 @@ const AdminRolesOnboardingModal = ({ variant, ...props }: Props) => {
                         </div>
                     </div>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

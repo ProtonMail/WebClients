@@ -6,11 +6,11 @@ import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useContacts } from '@proton/mail/store/contacts/hooks';
@@ -67,9 +67,9 @@ const ContactResignExecutionModal = ({ ...rest }: ModalProps) => {
     };
 
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader title={c('Title').t`Re-signing contacts`} />
-            <ModalTwoContent>
+        <Modal {...rest}>
+            <ModalHeader title={c('Title').t`Re-signing contacts`} />
+            <ModalContent>
                 <Banner className="mb-4" variant="info">{c('Info')
                     .t`Please wait while we look for contacts that can be re-signed with the primary encryption key.`}</Banner>
                 <DynamicProgress
@@ -87,12 +87,12 @@ const ContactResignExecutionModal = ({ ...rest }: ModalProps) => {
                     max={max}
                     loading={execution}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {execution ? <Button onClick={handleClose}>{c('Action').t`Cancel`}</Button> : null}
                 <Button color="norm" disabled={execution} onClick={rest.onClose}>{c('Action').t`Done`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

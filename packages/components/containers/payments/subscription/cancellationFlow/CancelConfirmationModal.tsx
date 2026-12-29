@@ -2,16 +2,16 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import type { ConfirmationModal } from './interface';
@@ -41,9 +41,9 @@ const CancelConfirmationModal = ({
     };
 
     return (
-        <ModalTwo {...modalProps} data-testid="cancellation-reminder-confirmation">
-            <ModalTwoHeader title={c('Subscription reminder').t`Cancel subscription?`} />
-            <ModalTwoContent className="mb-6">
+        <Modal {...modalProps} data-testid="cancellation-reminder-confirmation">
+            <ModalHeader title={c('Subscription reminder').t`Cancel subscription?`} />
+            <ModalContent className="mb-6">
                 <div className="flex flex-nowrap flex-row">
                     <div className="shrink-0 mr-2">
                         <IcExclamationCircleFilled className="color-danger" />
@@ -58,8 +58,8 @@ const CancelConfirmationModal = ({
                         </StripedItem>
                     ))}
                 </StripedList>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-space-between">
+            </ModalContent>
+            <ModalFooter className="flex justify-space-between">
                 <ButtonLike
                     as={SettingsLink}
                     onClick={handleKeepPlan}
@@ -73,8 +73,8 @@ const CancelConfirmationModal = ({
                 <Button color="danger" data-testid="confirm-cancellation-button" onClick={handleClick}>{c(
                     'Subscription reminder'
                 ).t`Cancel subscription`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import type { CompanyFormData, MspCompany } from '../../types';
@@ -51,9 +51,9 @@ const CompanyModalContent = ({ company, initialTab, canManageManagers, onClose }
     const tabIds: CompanyModalTab[] = showManagersTab ? ['general', 'managers'] : ['general'];
 
     return (
-        <ModalTwo open onClose={onClose}>
-            <ModalTwoHeader title={getTitle(isEditing, isMspV2)} />
-            <ModalTwoContent>
+        <Modal open onClose={onClose}>
+            <ModalHeader title={getTitle(isEditing, isMspV2)} />
+            <ModalContent>
                 {isMspV2 ? (
                     <Tabs
                         value={tabIds.indexOf(tab)}
@@ -74,8 +74,8 @@ const CompanyModalContent = ({ company, initialTab, canManageManagers, onClose }
                 ) : (
                     <GeneralSettings />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} disabled={isSubmitting}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -85,8 +85,8 @@ const CompanyModalContent = ({ company, initialTab, canManageManagers, onClose }
                 >
                     {isEditing || isMspV2 ? c('Action').t`Save` : c('Action').t`Add`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

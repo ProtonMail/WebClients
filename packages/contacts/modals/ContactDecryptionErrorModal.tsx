@@ -7,12 +7,12 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useContact } from '@proton/mail/store/contacts/contactHooks';
 import { APPS } from '@proton/shared/lib/constants';
 import { getKeyUsedForContact } from '@proton/shared/lib/contacts/keyVerifications';
@@ -59,9 +59,9 @@ const ContactDecryptionErrorModal = ({ contactID, onClearDataConfirm, ...rest }:
     };
 
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader title={c('Title').t`Recover data`} />
-            <ModalTwoContent>
+        <Modal {...rest}>
+            <ModalHeader title={c('Title').t`Recover data`} />
+            <ModalContent>
                 <Banner className="mb-4" variant="info">
                     {c('Info')
                         .t`To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.`}
@@ -85,12 +85,12 @@ const ContactDecryptionErrorModal = ({ contactID, onClearDataConfirm, ...rest }:
                         {c('Action').t`Click here.`}
                     </Button>
                 </Banner>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" onClick={handleSubmit}>{c('Action').t`Recover data`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

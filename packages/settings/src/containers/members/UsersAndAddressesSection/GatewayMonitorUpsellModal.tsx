@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcServers } from '@proton/icons/icons/IcServers';
 import { IcUser } from '@proton/icons/icons/IcUser';
@@ -75,8 +75,8 @@ const GatewayMonitorUpsellModal = ({ modalProps, onUpgrade, upgradeLoading }: Pr
     ];
 
     return (
-        <ModalTwo {...modalProps} size="large">
-            <ModalTwoContent unstyled>
+        <Modal {...modalProps} size="large">
+            <ModalContent unstyled>
                 <div className="relative">
                     <ModalHeaderCloseButton buttonProps={{ className: 'absolute right-0 top-0 mt-3 mr-3' }} />
                     <img src={gatewayMonitorUpsellHero} alt="" className="w-full" />
@@ -109,8 +109,8 @@ const GatewayMonitorUpsellModal = ({ modalProps, onUpgrade, upgradeLoading }: Pr
 
                     <GatewayMonitorPricing />
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

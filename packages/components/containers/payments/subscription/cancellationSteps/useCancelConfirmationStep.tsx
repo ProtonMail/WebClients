@@ -1,6 +1,6 @@
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
 import { CancelSubscriptionModal } from '../cancelSubscription/CancelSubscriptionModal';
 import type { CancelSubscriptionResult } from '../cancelSubscription/types';
 import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig } from './types';
@@ -8,7 +8,7 @@ import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig }
 export const useCancelConfirmationStep = ({
     canShow,
 }: SubscriptionCancellationStepConfig): SubscriptionCancellationStep<CancelSubscriptionResult> => {
-    const [cancelSubscriptionModal, showCancelSubscriptionModal] = useModalTwoPromise<
+    const [cancelSubscriptionModal, showCancelSubscriptionModal] = useModalPromise<
         { subscription: Subscription },
         CancelSubscriptionResult
     >();

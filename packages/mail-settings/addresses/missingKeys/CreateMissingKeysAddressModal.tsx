@@ -8,15 +8,15 @@ import { usePasswordPolicies } from '@proton/account/passwordPolicies/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import PasswordWithPolicyInputs from '@proton/components/components/passwordPolicy/PasswordWithPolicyInputs';
 import { usePasswordPolicyValidation } from '@proton/components/components/passwordPolicy/usePasswordPolicyValidation';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -107,7 +107,7 @@ const CreateMissingKeysAddressModal = ({ member, addressesToGenerate, ...rest }:
     };
 
     return (
-        <ModalTwo
+        <Modal
             {...rest}
             as="form"
             onSubmit={(event: FormEvent) => {
@@ -119,10 +119,10 @@ const CreateMissingKeysAddressModal = ({ member, addressesToGenerate, ...rest }:
                 withLoading(handleSubmit()).catch(handleError);
             }}
         >
-            <ModalTwoHeader
+            <ModalHeader
                 title={shouldSetupMemberKeys ? c('Title').t`Activate user` : c('Title').t`Generate missing keys`}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <p className="color-weak">
                     {shouldSetupMemberKeys
                         ? c('Info')
@@ -163,14 +163,14 @@ const CreateMissingKeysAddressModal = ({ member, addressesToGenerate, ...rest }:
                         </TableBody>
                     </Table>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose} disabled={loading}>{c('Action').t`Close`}</Button>
                 <Button color="norm" loading={loading} type="submit">
                     {c('Action').t`Submit`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

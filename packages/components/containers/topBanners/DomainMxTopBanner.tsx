@@ -4,6 +4,7 @@ import { c, msgid } from 'ttag';
 
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useDomainsAddresses } from '@proton/account/domainsAddresses/hooks';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -12,7 +13,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import useModalState from '../../components/modalTwo/useModalState';
 import DomainMxHideModal from './DomainMxHideModal';
 import TopBanner from './TopBanner';
 

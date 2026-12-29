@@ -13,12 +13,12 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
 import { IcLock } from '@proton/icons/icons/IcLock';
@@ -234,7 +234,7 @@ const EditGroupModal = () => {
 
     return (
         <>
-            <ModalTwo size="large" open onClose={onCancel}>
+            <Modal size="large" open onClose={onCancel}>
                 <ModalHeaderWithTabs
                     title={modalTitle}
                     tabIndex={activeTabIndex}
@@ -264,7 +264,7 @@ const EditGroupModal = () => {
                     ]}
                     style={{ minBlockSize: '22rem' }}
                 />
-                <ModalTwoFooter>
+                <ModalFooter>
                     <Button color="weak" onClick={onCancel}>
                         {c('Action').t`Cancel`}
                     </Button>
@@ -276,8 +276,8 @@ const EditGroupModal = () => {
                     >
                         {c('Action').t`Save`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {renderDiscardChangesModal && (
                 <DiscardGroupChangesPrompt onConfirm={actions.onDiscardChanges} {...discardChangesModalProps} />
             )}

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { Group } from '@proton/shared/lib/interfaces/Group';
 
 import GroupItemActionPrompt from './GroupItemActionPrompt';

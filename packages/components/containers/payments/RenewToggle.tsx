@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Autopay } from '@proton/payments/core/constants';
 
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import { useModalTwo } from '../../components/modalTwo/useModalTwo';
 import Prompt from '../../components/prompt/Prompt';
 
 type DisableRenewModalPromiseProps = { onResolve: (result: boolean) => void; onReject: () => void };
@@ -49,7 +49,7 @@ export interface UseRenewToggleResult {
 }
 
 export const useRenewToggle = ({ initialRenewState = Autopay.ENABLE }: UseRenewToggleOptions): UseRenewToggleResult => {
-    const [disableRenewModal, showDisableRenewModal] = useModalTwo(DisableRenewModal);
+    const [disableRenewModal, showDisableRenewModal] = useModal(DisableRenewModal);
 
     const [renewState, setRenewState] = useState(initialRenewState);
     const onChange = async (): Promise<Autopay | null> => {

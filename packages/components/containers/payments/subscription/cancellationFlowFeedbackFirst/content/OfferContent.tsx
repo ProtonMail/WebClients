@@ -1,15 +1,15 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 
-import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';
 import Price from '../../../../../components/price/Price';
 import FreePlanCard from '../components/FreePlanCard';
 import OfferPlanCard from '../components/OfferPlanCard';
@@ -91,8 +91,8 @@ export const OfferContent = ({ onKeepPlan, onContinueCancelling, offerData }: Pr
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Lower your cost without losing features`} titleClassName="text-4xl" />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Lower your cost without losing features`} titleClassName="text-4xl" />
+            <ModalContent>
                 <p className="mb-6 color-weak">{subtitle}</p>
                 <div className="flex gap-4 items-stretch">
                     <OfferPlanCard
@@ -112,15 +112,15 @@ export const OfferContent = ({ onKeepPlan, onContinueCancelling, offerData }: Pr
                         onSwitchToFree={onContinueCancelling}
                     />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Action').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Action').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

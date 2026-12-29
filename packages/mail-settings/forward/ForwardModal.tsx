@@ -10,14 +10,14 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
@@ -317,7 +317,7 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
     };
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             size={model.step === ForwardModalStep.SuccessNotification ? 'xsmall' : undefined}
             onClose={onClose}
@@ -333,11 +333,11 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
             }}
             {...rest}
         >
-            <ModalTwoHeader
+            <ModalHeader
                 title={getTitle(model)}
                 hasClose={model.step === ForwardModalStep.Setup || model.step === ForwardModalStep.UserConfirmation}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {model.step === ForwardModalStep.Setup && (
                     <>
                         <InputField
@@ -452,8 +452,8 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
                         </div>
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {model.step === ForwardModalStep.Setup && (
                     <>
                         <Button disabled={loading} type="reset">{c('email_forwarding_2023: Action').t`Cancel`}</Button>
@@ -479,8 +479,8 @@ const ForwardModal = ({ existingForwardingConfig, onClose, ...rest }: Props) => 
                         {c('email_forwarding_2023: Action').t`Got it`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

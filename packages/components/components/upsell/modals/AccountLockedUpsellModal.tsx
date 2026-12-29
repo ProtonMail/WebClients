@@ -5,6 +5,9 @@ import { c } from 'ttag';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
@@ -20,9 +23,6 @@ import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
-import ModalTwo, { type ModalProps } from '../../modalTwo/Modal';
-import ModalTwoContent from '../../modalTwo/ModalContent';
-import ModalTwoHeader from '../../modalTwo/ModalHeader';
 import Price from '../../price/Price';
 import useUpsellConfig from '../config/useUpsellConfig';
 import AccountLockedUpsellForm from './AccountLockedUpsellForm';
@@ -148,9 +148,9 @@ const AccountLockedUpsellModal = ({ onSubscribed, ...rest }: AccountLockedUpsell
     }, [selectedPlan === undefined, planOptions.length]);
 
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader hasClose={false} />
-            <ModalTwoContent className="mb-8">
+        <Modal {...rest}>
+            <ModalHeader hasClose={false} />
+            <ModalContent className="mb-8">
                 <AccountLockedUpsellForm
                     selectedPlan={selectedPlan}
                     handleUpgrade={handleUpgrade}
@@ -165,8 +165,8 @@ const AccountLockedUpsellModal = ({ onSubscribed, ...rest }: AccountLockedUpsell
                         />
                     )}
                 />
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

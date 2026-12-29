@@ -1,6 +1,6 @@
 import type { useFormik } from 'formik';
 
-import type { ModalStateReturnObj } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateReturnObj } from '@proton/atoms/Modal/useModalState';
 import type { EnhancedGroup, Group, GroupFlags, GroupPermissions } from '@proton/shared/lib/interfaces/Group';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';

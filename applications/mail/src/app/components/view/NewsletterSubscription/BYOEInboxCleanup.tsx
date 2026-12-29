@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';

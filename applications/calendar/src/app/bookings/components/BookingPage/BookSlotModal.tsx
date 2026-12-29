@@ -10,11 +10,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { getTimezoneAndOffset } from '@proton/shared/lib/date/timezone';
 import { findUserAddress } from '@proton/shared/lib/helpers/address';
@@ -168,14 +168,14 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
     );
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onSubmit={(e: React.FormEvent) => withLoading(handleSubmit(e))}
             {...rest}
             onClose={handleClose}
             className="booking-modal-slot p-5"
         >
-            <ModalTwoHeader
+            <ModalHeader
                 title={step === 'login' ? c('Form').t`Log in to confirm` : c('Form').t`Confirm your booking`}
                 titleClassName="text-4xl text-normal booking-color-title font-arizona booking-modal-slot-title"
                 subline={step === 'login' ? undefined : subtitle}
@@ -186,7 +186,7 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
                 <BookingLoginRedirectStep email={email} onLogin={redirectToLogin} onCancel={cancelLogin} />
             ) : (
                 <>
-                    <ModalTwoContent>
+                    <ModalContent>
                         {showEmailMismatch && (
                             <Banner variant={BannerVariants.WARNING} className="mt-4">
                                 {c('Info')
@@ -222,8 +222,8 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
                                 ])}
                             />
                         </div>
-                    </ModalTwoContent>
-                    <ModalTwoFooter className="sm:flex *:min-size-auto flex-column sm:flex-row sm:gap-5">
+                    </ModalContent>
+                    <ModalFooter className="sm:flex *:min-size-auto flex-column sm:flex-row sm:gap-5">
                         <div className="flex-1">
                             <Button size="large" fullWidth className="text-semibold" onClick={rest.onClose} pill>{c(
                                 'Action'
@@ -244,9 +244,9 @@ export const BookSlotModal = ({ timeslot, initialValues, ...rest }: BookingSlotM
                                     .t`Confirm booking`}</span>
                             </Button>
                         </div>
-                    </ModalTwoFooter>
+                    </ModalFooter>
                 </>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };

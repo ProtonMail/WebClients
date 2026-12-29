@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { useContext } from 'react';
 
-import { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import lumoHardHat from '@proton/styles/assets/img/lumo/lumo-hard-hat.svg';
 import clsx from '@proton/utils/clsx';
 

@@ -2,6 +2,11 @@ import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { dateLocale } from '@proton/shared/lib/i18n';
@@ -10,11 +15,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import { getReminderPageConfig } from '../cancellationFlow/reminderPageConfig';
@@ -40,9 +40,9 @@ const CancellationReminderModal = (props: ModalProps) => {
     const formattedEndDate = format(fromUnixTime(subscriptionToRemindAbout.PeriodEnd), 'PPP', { locale: dateLocale });
 
     return (
-        <ModalTwo {...props} onClose={markAsSeen}>
-            <ModalTwoHeader />
-            <ModalTwoContent>
+        <Modal {...props} onClose={markAsSeen}>
+            <ModalHeader />
+            <ModalContent>
                 <section className="flex justify-center mb-4">
                     <img src={subscriptionEnding} alt="" className="mb-4" />
                     <p className="m-0 text-2xl text-bold">{c('Cancellation reminder')
@@ -57,8 +57,8 @@ const CancellationReminderModal = (props: ModalProps) => {
                         </StripedItem>
                     ))}
                 </StripedList>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <ButtonLike
                     as={SettingsLink}
                     path={`/dashboard?source=${REACTIVATE_SOURCE.reminderModal}#your-subscriptions`}
@@ -67,8 +67,8 @@ const CancellationReminderModal = (props: ModalProps) => {
                     color="norm"
                     onClick={markAsSeen}
                 >{c('Cancellation reminder').t`Reactivate subscription`}</ButtonLike>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -7,6 +7,11 @@ import { useGetPlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
@@ -19,11 +24,6 @@ import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrappe
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import ModalTwo from '../../../components/modalTwo/Modal';
-import ModalTwoContent from '../../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
 import StripedItem from '../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../components/stripedList/StripedList';
 
@@ -112,18 +112,18 @@ const CancelTrialModal = ({ subscription, onConfirm, onClose, ...rest }: CancelT
     );
 
     return (
-        <ModalTwo onClose={onClose} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Cancel subscription?`} />
-            <ModalTwoContent>
+        <Modal onClose={onClose} {...rest}>
+            <ModalHeader title={c('Title').t`Cancel subscription?`} />
+            <ModalContent>
                 <p>{c('Info')
                     .jt`At the end of your trial ${boldCancelDate}, you’ll be downgraded to ${boldProtonFree}. All user accounts will be removed from your organization.`}</p>
                 <FeatureList subscription={subscription} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" onClick={onConfirm}>{c('Action').t`Continue`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

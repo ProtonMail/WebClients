@@ -6,12 +6,12 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import AuthModal from '@proton/components/containers/password/AuthModal';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -99,9 +99,9 @@ const MemberUnprivatizationModal = ({ member, orgName, parsedUnprivatizationData
                     }}
                 />
             )}
-            <ModalTwo {...rest}>
-                <ModalTwoHeader title={c('unprivatization').t`Enable admin access?`} />
-                <ModalTwoContent>
+            <Modal {...rest}>
+                <ModalHeader title={c('unprivatization').t`Enable admin access?`} />
+                <ModalContent>
                     <p className="text-break">
                         {getBoldFormattedText(
                             c('unprivatization')
@@ -120,8 +120,8 @@ const MemberUnprivatizationModal = ({ member, orgName, parsedUnprivatizationData
                     ) : (
                         <p>{c('unprivatization').jt`You can ${reject} this request if you do not wish to proceed.`}</p>
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={rest.onClose}>{c('unprivatization').t`Cancel`}</Button>
                     <Button
                         color="norm"
@@ -133,8 +133,8 @@ const MemberUnprivatizationModal = ({ member, orgName, parsedUnprivatizationData
                             setAuthModal(true);
                         }}
                     >{c('unprivatization').t`Enable administrator access`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { CYCLE } from '@proton/payments/core/constants';
 
-import type { ModalStateProps } from '../../modalTwo/useModalState';
 import UpsellModal from './UpsellModal';
 import useUpsellModalConfig from './hooks/useUpsellModalConfig';
 import type { UpsellModalConfig } from './interface';

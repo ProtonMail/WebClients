@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import { usePassAliasesContext } from '@proton/pass/components/Drawer/PassAliases/PassAliasesProvider';
 import CreatePassAliasesForm from '@proton/pass/components/Drawer/PassAliases/modals/CreatePassAliasesForm/CreatePassAliasesForm';

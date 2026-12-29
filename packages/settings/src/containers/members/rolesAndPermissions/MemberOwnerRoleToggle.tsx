@@ -9,9 +9,9 @@ import { canManageOwnerRole, hasUserSourcedOwnerRole } from '@proton/account/org
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { IcInfoCircleFilled } from '@proton/icons/icons/IcInfoCircleFilled';
@@ -38,7 +38,7 @@ const MemberOwnerRoleToggle = ({ member, disabled, hasToggledPrivate }: Props) =
     const { createNotification } = useNotifications();
     const errorHandler = useErrorHandler();
     const [loadingRole, withLoadingRole] = useLoading();
-    const [roleChangePrompt, showRoleChangePrompt] = useModalTwo(MemberRoleChangePrompt);
+    const [roleChangePrompt, showRoleChangePrompt] = useModal(MemberRoleChangePrompt);
 
     const passwordlessMode = getIsPasswordless(organizationKey?.Key);
     const unprivatization = getMemberUnprivatizationMode(member);

@@ -6,6 +6,9 @@ import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Time } from '@proton/atoms/Time/Time';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
@@ -16,9 +19,6 @@ import paymentMethodSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-p
 import clsx from '@proton/utils/clsx';
 
 import useActiveBreakpoint from '../../../../hooks/useActiveBreakpoint';
-import ModalTwoContent from '../../../modalTwo/ModalContent';
-import ModalTwoFooter from '../../../modalTwo/ModalFooter';
-import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 
 interface Props {
     onNext: () => void;
@@ -152,7 +152,7 @@ const OnboardingTrialStep = ({ onNext }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={c('Onboarding Trial').t`Your free trial has started`}
                 titleClassName="mb-2 text-2xl text-bold text-center"
                 subline={
@@ -162,18 +162,18 @@ const OnboardingTrialStep = ({ onNext }: Props) => {
                 sublineClassName="text-center color-weak mb-6"
                 hasClose={false}
             />
-            <ModalTwoContent className="mb-4">
+            <ModalContent className="mb-4">
                 <div className="flex flex-column gap-y-4 mt-12">
                     {trialElements.map(({ id, description, img }) => (
                         <TrialFeature key={id} imgSrc={img} description={description} />
                     ))}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button size="large" color="norm" fullWidth onClick={onNext}>
                     {c('Onboarding Trial').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

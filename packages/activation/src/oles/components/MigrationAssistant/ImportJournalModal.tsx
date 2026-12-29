@@ -4,12 +4,12 @@ import { c, msgid } from 'ttag';
 
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 
 import type {
     ApiImporterOrganizationProductReport,
@@ -132,9 +132,9 @@ const ImportJournalModal: FC<{
     }, []);
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoHeader title={c('Title').t`Import details`} subline={`${user.AdminSetName} (${user.Email})`} />
-            <ModalTwoContent>
+        <Modal {...modalProps}>
+            <ModalHeader title={c('Title').t`Import details`} subline={`${user.AdminSetName} (${user.Email})`} />
+            <ModalContent>
                 {transferErrors.length
                     ? transferErrors.map(({ error }, i) => (
                           <div key={i} className="mb-4">
@@ -144,11 +144,11 @@ const ImportJournalModal: FC<{
                     : importedProducts.map((p) => (
                           <ImportJournalSection key={p} className="mb-4" product={p} report={productReports?.[p]} />
                       ))}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

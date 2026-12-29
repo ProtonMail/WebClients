@@ -3,15 +3,15 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { updateBreachState } from '@proton/shared/lib/api/breaches';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import type { ModalProps } from '../../components/modalTwo/Modal';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import BreachInfo from './BreachInfo';
 import BreachInfoNote from './BreachInfoNote';
@@ -61,8 +61,8 @@ const BreachModal = ({ modalProps, breachData, securityCenter, onResolve }: Brea
     };
 
     return (
-        <ModalTwo fullscreenOnMobile {...modalProps}>
-            <ModalTwoHeader
+        <Modal fullscreenOnMobile {...modalProps}>
+            <ModalHeader
                 title={
                     <BreachTitle
                         name={name}
@@ -75,7 +75,7 @@ const BreachModal = ({ modalProps, breachData, securityCenter, onResolve }: Brea
                     />
                 }
             />
-            <ModalTwoContent className="pb-4">
+            <ModalContent className="pb-4">
                 <div className="flex flex-column flex-nowrap gap-2">
                     <BreachInfo exposedData={exposedData} inModal />
                     <UserBreachInfo exposedData={exposedData} breachedCombos={breachedCombos} inModal />
@@ -83,16 +83,16 @@ const BreachModal = ({ modalProps, breachData, securityCenter, onResolve }: Brea
 
                     <BreachInfoNote />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={markAsResolved} loading={buttonLoading}>{c('Action').t`Mark as resolved`}</Button>
 
                 {securityCenter && (
                     <ButtonLike as={SettingsLink} path="/security/breaches">{c('Action')
                         .t`View all reports`}</ButtonLike>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

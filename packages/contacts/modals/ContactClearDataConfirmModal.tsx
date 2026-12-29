@@ -5,12 +5,12 @@ import { c } from 'ttag';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { Key } from '@proton/shared/lib/interfaces/Key';
 
 import type { ContactClearDataExecutionProps } from './ContactClearDataExecutionModal';
@@ -37,9 +37,9 @@ const ContactClearDataConfirmModal = ({ errorKey, onClearData, ...rest }: Props)
     const boldDanger = <strong key="danger">{dangerWord}</strong>;
 
     return (
-        <ModalTwo {...rest}>
-            <ModalTwoHeader title={c('Title').t`Warning`} />
-            <ModalTwoContent>
+        <Modal {...rest}>
+            <ModalHeader title={c('Title').t`Warning`} />
+            <ModalContent>
                 <Banner className="mb-4" variant="info">{c('Warning')
                     .t`If you don’t remember your password, it is impossible to re-activate your key. We can help you dismiss the alert banner but in the process you will permanently lose access to all the data encrypted with that key.`}</Banner>
                 <Banner className="mb-4" variant="danger">
@@ -53,13 +53,13 @@ const ContactClearDataConfirmModal = ({ errorKey, onClearData, ...rest }: Props)
                         onChange={(event) => setDangerInput(event.target.value)}
                     />
                 </Row>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" disabled={dangerInput !== dangerWord} onClick={handleSubmit}>{c('Action')
                     .t`Clear data`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

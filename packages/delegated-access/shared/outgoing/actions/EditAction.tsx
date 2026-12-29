@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { useOutgoingController } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import type { EnrichedOutgoingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/interface';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import { EditOutgoingEmergencyContactModal } from '../../../emergencyContact/outgoing/modals/EditOutgoingEmergencyContactModal';
 

@@ -10,6 +10,11 @@ import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -19,11 +24,6 @@ import paymentMethodSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-p
 import clsx from '@proton/utils/clsx';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import ModalTwo from '../../components/modalTwo/Modal';
-import ModalTwoContent from '../../components/modalTwo/ModalContent';
-import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
-import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '../../components/modalTwo/useModalState';
 import TimeRemaining from '../../components/timeRemaining/TimeRemaining';
 import getBoldFormattedText from '../../helpers/getBoldFormattedText';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
@@ -151,9 +151,9 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
     return (
         <>
             {cancelSubscriptionModals}
-            <ModalTwo {...modalProps} rootClassName={clsx(!showModal && 'modal-two--out')}>
-                <ModalTwoHeader title={title} />
-                <ModalTwoContent>
+            <Modal {...modalProps} rootClassName={clsx(!showModal && 'modal-two--out')}>
+                <ModalHeader title={title} />
+                <ModalContent>
                     {hasPaymentMethod && (
                         <p>{c('Onboarding Trial').jt`Your full ${planTitle} subscription starts on ${boldEndDate}.`}</p>
                     )}
@@ -180,8 +180,8 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
                             {c('Action').t`Add payment method`}
                         </ButtonLike>
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter className={clsx(!hasPaymentMethod && 'border-top border-norm pt-4')}>
+                </ModalContent>
+                <ModalFooter className={clsx(!hasPaymentMethod && 'border-top border-norm pt-4')}>
                     {canUpdateBilling && (
                         <Button
                             shape={hasPaymentMethod ? undefined : 'ghost'}
@@ -201,8 +201,8 @@ const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { sub
                     )}
                     <Button color={hasPaymentMethod ? 'norm' : undefined} onClick={onClose}>{c('Action')
                         .t`Got it`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

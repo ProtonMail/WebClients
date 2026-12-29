@@ -10,7 +10,7 @@ interface Props {
     entering: boolean;
 }
 
-const Backdrop = ({ entering, exiting }: Props) => {
+export const Backdrop = ({ entering, exiting }: Props) => {
     const [hidden, setHidden] = useState(true);
 
     /**
@@ -59,5 +59,3 @@ const Backdrop = ({ entering, exiting }: Props) => {
         />
     );
 };
-
-export default Backdrop;

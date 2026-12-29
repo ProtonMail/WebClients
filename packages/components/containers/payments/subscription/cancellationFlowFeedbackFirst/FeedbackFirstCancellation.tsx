@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlanName, isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import type { ModalProps } from '../../../../components/modalTwo/Modal';
-import ModalTwo from '../../../../components/modalTwo/Modal';
 import { useCancelRenewal } from '../cancelSubscription/useCancelRenewal';
 import FeedbackDowngradeContent, {
     SUBSCRIPTION_CANCELLATION_REASONS,
@@ -120,7 +120,7 @@ export const FeedbackFirstCancellation = ({ subscription, onCancelled, ...modalP
     };
 
     return (
-        <ModalTwo className="feedback-first-cancellation-modal" size="xlarge" {...modalProps}>
+        <Modal className="feedback-first-cancellation-modal" size="xlarge" {...modalProps}>
             {step === CANCELLATION_STEPS.FEEDBACK && (
                 <FeedbackDowngradeContent user={user} subscription={subscription} onResolve={handleFeedbackResolve} />
             )}
@@ -165,6 +165,6 @@ export const FeedbackFirstCancellation = ({ subscription, onCancelled, ...modalP
             {step === CANCELLATION_STEPS.MANAGED_EXTERNALLY && (
                 <ManagedExternallyContent subscription={subscription} onClose={closeModal} />
             )}
-        </ModalTwo>
+        </Modal>
     );
 };

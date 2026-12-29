@@ -8,12 +8,12 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';
@@ -146,8 +146,8 @@ const ContactDetailsModal = ({
 
     return (
         // NB: actual modal size defined by custom CSS targeting `.contacts-modal`
-        <ModalTwo size="large" className="contacts-modal" data-testid="contact-details-modal" {...rest}>
-            <ModalTwoHeader
+        <Modal size="large" className="contacts-modal" data-testid="contact-details-modal" {...rest}>
+            <ModalHeader
                 actions={[
                     <Tooltip title={c('Action').t`Edit`}>
                         <Button
@@ -187,7 +187,7 @@ const ContactDetailsModal = ({
                     </Tooltip>,
                 ]}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <ErrorBoundary key={contactID} component={<GenericError className="pt-7 view-column-detail flex-1" />}>
                     <div ref={modalRef}>
                         {isLoading ? (
@@ -214,11 +214,11 @@ const ContactDetailsModal = ({
                     </div>
                     {linkModal}
                 </ErrorBoundary>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

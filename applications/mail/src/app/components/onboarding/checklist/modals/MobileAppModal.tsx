@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import QRCode from '@proton/components/components/image/QRCode';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import appStoreSvg from '@proton/styles/assets/img/illustrations/app-store.svg';
 import playStoreSvg from '@proton/styles/assets/img/illustrations/play-store.svg';
@@ -13,9 +13,9 @@ import playStoreSvg from '@proton/styles/assets/img/illustrations/play-store.svg
 import './MobileAppModal.scss';
 
 const MobileAppModal = ({ ...rest }: ModalStateProps) => (
-    <ModalTwo {...rest} size="small">
-        <ModalTwoHeader />
-        <ModalTwoContent className="modal-content text-center flex gap-4 mb-6">
+    <Modal {...rest} size="small">
+        <ModalHeader />
+        <ModalContent className="modal-content text-center flex gap-4 mb-6">
             <h1 className="text-bold w-full text-2xl">{c('Get started checklist instructions')
                 .t`Get the ${MAIL_APP_NAME} mobile app`}</h1>
             <div className="mobile-modal-gradient flex flex-column gap-4 p-8 rounded-lg items-center">
@@ -50,8 +50,8 @@ const MobileAppModal = ({ ...rest }: ModalStateProps) => (
                     'Get started checklist instructions'
                 ).t`Sign in to the mobile app to complete this step`}</span>
             </div>
-        </ModalTwoContent>
-    </ModalTwo>
+        </ModalContent>
+    </Modal>
 );
 
 export default MobileAppModal;

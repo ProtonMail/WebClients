@@ -2,10 +2,10 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { EncryptionPreferencesError } from '@proton/shared/lib/mail/encryptionPreferences';
 import { ENCRYPTION_PREFERENCES_ERROR_TYPES } from '@proton/shared/lib/mail/encryptionPreferences';
 import clsx from '@proton/utils/clsx';
@@ -37,9 +37,9 @@ const SendWithErrorsModal = ({ mapErrors, cannotSend, onSubmit, onClose, ...rest
 
     if (cannotSend) {
         return (
-            <ModalTwo size="large" onClose={onClose} {...rest}>
-                <ModalTwoHeader title={c('Title').t`Sending error`} />
-                <ModalTwoContent>
+            <Modal size="large" onClose={onClose} {...rest}>
+                <ModalHeader title={c('Title').t`Sending error`} />
+                <ModalContent>
                     <span>
                         {c('Send email with errors').ngettext(
                             msgid`We have detected errors. Your email cannot be sent to the email address entered due to the following reason:`,
@@ -54,15 +54,15 @@ const SendWithErrorsModal = ({ mapErrors, cannotSend, onSubmit, onClose, ...rest
                             </li>
                         ))}
                     </ul>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button color="norm" onClick={onClose}>{c('Action').t`Close`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
     return (
-        <ModalTwo
+        <Modal
             size="large"
             title={c('Title').t`Sending error`}
             as={Form}
@@ -70,8 +70,8 @@ const SendWithErrorsModal = ({ mapErrors, cannotSend, onSubmit, onClose, ...rest
             onClose={onClose}
             {...rest}
         >
-            <ModalTwoHeader />
-            <ModalTwoContent>
+            <ModalHeader />
+            <ModalContent>
                 <span>
                     {c('Send email with errors')
                         .t`We have detected some errors. Your email cannot be sent to one or more of the email addresses entered due to the following reasons:`}
@@ -84,12 +84,12 @@ const SendWithErrorsModal = ({ mapErrors, cannotSend, onSubmit, onClose, ...rest
                     ))}
                 </ul>
                 <span>{c('Send email with errors').t`Do you want to send the email anyway?`}</span>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button type="submit" color="norm">{c('Action').t`Send`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

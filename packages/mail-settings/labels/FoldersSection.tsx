@@ -9,9 +9,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Info } from '@proton/atoms/Info/Info';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import MailUpsellButton from '@proton/components/components/upsell/MailUpsellButton';
 import LabelsUpsellModal from '@proton/components/components/upsell/modals/LabelsUpsellModal';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
@@ -65,7 +65,7 @@ export default function FoldersSection({ showPromptOnAction = false, variant = S
     const canCreateFolder = !hasReachedFolderLimit(user, folders);
     const [editLabelModalProps, setEditLabelModalOpen, renderEditLabelModal] = useModalState();
     const [upsellModalProps, handleUpsellModalDisplay, renderUpsellModal] = useModalState();
-    const [confirmModal, showConfirmModal] = useModalTwoPromise();
+    const [confirmModal, showConfirmModal] = useModalPromise();
 
     const handleSortAllFolders = async () => {
         if (showPromptOnAction) {
