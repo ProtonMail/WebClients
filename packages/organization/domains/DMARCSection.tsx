@@ -8,11 +8,11 @@ import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import Alert from '@proton/components/components/alert/Alert';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableHeader from '@proton/components/components/table/TableHeader';
-import TableRow from '@proton/components/components/table/TableRow';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 

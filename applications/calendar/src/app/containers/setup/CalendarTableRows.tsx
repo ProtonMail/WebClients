@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableHeader from '@proton/components/components/table/TableHeader';
-import TableRow from '@proton/components/components/table/TableRow';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import CalendarIcon from '../../components/CalendarIcon';

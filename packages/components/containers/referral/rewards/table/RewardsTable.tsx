@@ -2,13 +2,13 @@ import { c } from 'ttag';
 
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import type { Referral } from '@proton/shared/lib/interfaces/Referrals';
 import { ReferralState } from '@proton/shared/lib/interfaces/Referrals';
 
-import Table from '../../../../components/table/Table';
-import TableBody from '../../../../components/table/TableBody';
-import TableHeader from '../../../../components/table/TableHeader';
-import TableRow from '../../../../components/table/TableRow';
 import { getHasCompletedReferral } from '../helpers';
 import ActivityCell from './ActivityCell';
 import DateCell from './DateCell';

@@ -1,6 +1,6 @@
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 
 const UserRowSkeleton = () => (
     <TableRow>

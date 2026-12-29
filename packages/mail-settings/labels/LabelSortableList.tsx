@@ -4,13 +4,13 @@ import { useSortable } from '@dnd-kit/react/sortable';
 import { c } from 'ttag';
 
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { SortableList } from '@proton/components/components/dnd/SortableList';
 import { Handle } from '@proton/components/components/table/Handle';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableHeader from '@proton/components/components/table/TableHeader';
-import TableRow from '@proton/components/components/table/TableRow';
 import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { IcArrowsCross } from '@proton/icons/icons/IcArrowsCross';

@@ -6,16 +6,16 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useGroupMemberships } from '@proton/account/groupMemberships/hooks';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
 import { GROUP_MEMBERSHIP_STATUS } from '@proton/shared/lib/interfaces/GroupMember';
 import type { GroupMembership } from '@proton/shared/lib/interfaces/GroupMember';
 
-import Table from '../../../components/table/Table';
-import TableBody from '../../../components/table/TableBody';
-import TableCell from '../../../components/table/TableCell';
-import TableHeader from '../../../components/table/TableHeader';
 import TableHeaderCell from '../../../components/table/TableHeaderCell';
-import TableRow from '../../../components/table/TableRow';
 import SettingsDescription from '../SettingsDescription';
 import GroupActions from './GroupActions';
 import GroupState from './GroupState';

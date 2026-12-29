@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
+import { TableBody } from '@proton/atoms/Table/TableBody';
 import { SortableList } from '@proton/components/components/dnd/SortableList';
-import TableBody from '@proton/components/components/table/TableBody';
 import type { ContactFormatted } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { VCardContact } from '@proton/shared/lib/interfaces/contacts/VCard';
 

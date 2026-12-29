@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Table from '@proton/components/components/table/Table';
-import TableCell from '@proton/components/components/table/TableCell';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableCell } from '@proton/atoms/Table/TableCell';
 import type { ContactFormatted } from '@proton/shared/lib/interfaces/contacts/Contact';
 
 import MergeTableBody from './MergeTableBody';

@@ -4,12 +4,12 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableHeader from '@proton/components/components/table/TableHeader';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
-import TableRow from '@proton/components/components/table/TableRow';
 
 type TableProps = ComponentProps<typeof Table>;
 
@@ -67,7 +67,7 @@ const Card = ({ children, flush }: { children: ReactNode; flush?: boolean }) => 
 );
 
 const meta: Meta<typeof Table> = {
-    title: 'Components/Table',
+    title: 'Atoms/Table',
     component: Table,
     subcomponents: {
         TableHeader: TableHeader as any,

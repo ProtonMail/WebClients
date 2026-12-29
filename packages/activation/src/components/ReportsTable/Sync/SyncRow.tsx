@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 
 import { ApiImportProvider } from '../../../api/api.interface';
 import type { Sync } from '../../../logic/sync/sync.interface';

@@ -1,13 +1,14 @@
 import { c } from 'ttag';
 
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
+
 import Pagination from '../../components/pagination/Pagination';
 import usePagination from '../../components/pagination/usePagination';
-import Table from '../../components/table/Table';
-import TableBody from '../../components/table/TableBody';
-import TableCell from '../../components/table/TableCell';
-import TableHeader from '../../components/table/TableHeader';
 import TableHeaderCell from '../../components/table/TableHeaderCell';
-import TableRow from '../../components/table/TableRow';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import type { FetchedBreaches } from './models';
 
