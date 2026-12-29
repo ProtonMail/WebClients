@@ -1,7 +1,7 @@
 import { isExtension } from '../../lib/apps/helper';
 import { getValidatedClientID } from '../../lib/authentication/fork/clientID';
 import { DesktopOnlyForkableApps, ForkableApps } from '../../lib/authentication/fork/constants';
-import { getDeepLinkHref } from '../../lib/authentication/fork/forkDestination';
+import { getDeepLinkHref, getForkDestination } from '../../lib/authentication/fork/forkDestination';
 import { getProduceForkParameters } from '../../lib/authentication/fork/produce';
 import { getValidatedApp, getValidatedDesktopApp } from '../../lib/authentication/fork/validation';
 import { APPS, APPS_CONFIGURATION, type APP_NAMES } from '../../lib/constants';
@@ -46,6 +46,22 @@ describe('forkable apps', () => {
                 }
             }
         }
+    });
+});
+
+describe('desktop callbacks', () => {
+    it('preserves the query while normalising the destination and dropping the fragment', () => {
+        const query = '?state=a%2Bb%26c&tag=one&tag=two';
+        const href = getDeepLinkHref(APPS.PROTONLUMO, `proton-lumo://other/path${query}#ignored`);
+        expect(href).toBe(`proton-lumo://login${query}`);
+        expect(getDeepLinkHref(APPS.PROTONLUMO, href)).toBe(href);
+    });
+
+    it('drops the query from the destination of a web fork, which brings its own', () => {
+        const redirectUrl = 'proton-lumo://login?state=abc#ignored';
+        const { url, consent } = getForkDestination({ app: APPS.PROTONLUMO, redirectUrl, returnUrl: undefined });
+        expect(url.href).toBe('proton-lumo://login');
+        expect(consent).toBe('desktop');
     });
 });
 

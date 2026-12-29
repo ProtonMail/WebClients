@@ -45,29 +45,32 @@ const getValidatedForkDestination = (app: APP_NAMES, candidates: (URL | undefine
 };
 
 /**
- * The app's deep link that `redirectUrl` asks for, a proton:// url. A fork pushed to a device opens it once done, and
- * needs no fork page, so an app without a web app can have one.
+ * The app's deep link that `redirectUrl` asks for, a proton:// url with its query, such as the state the app matches the
+ * callback on. A fork pushed to a device opens it once done, and needs no fork page, so an app without a web app can
+ * have one.
  */
 export const getDeepLinkHref = (app: APP_NAMES, redirectUrl: unknown) => {
-    const protocol = typeof redirectUrl === 'string' && getValidatedProtonProtocol(app, redirectUrl);
+    if (typeof redirectUrl !== 'string' || !URL.canParse(redirectUrl)) {
+        return;
+    }
+    const protocol = getValidatedProtonProtocol(app, redirectUrl);
     if (protocol) {
-        return `${protocol}//${FORK_PATH.slice(1)}`;
+        const url = new URL(`${protocol}//${FORK_PATH.slice(1)}`);
+        url.search = new URL(redirectUrl).search;
+        return url.href;
     }
 };
 
 /** What `redirectUrl` asks for: a proton:// app, or a host whose own fork page is meant when it has no path */
 const getRedirectUrlDestination = (value: string, app: APP_NAMES) => {
-    const deepLink = getDeepLinkHref(app, value);
-    if (deepLink) {
-        return new URL(deepLink);
-    }
     if (!URL.canParse(value)) {
         return;
     }
-    const url = new URL(value);
+    const url = new URL(getDeepLinkHref(app, value) ?? value);
     if (url.pathname === '/') {
         url.pathname = FORK_PATH;
     }
+    // Only says where the fork lands: the fork brings its own query and hash
     url.search = '';
     url.hash = '';
     return url;
