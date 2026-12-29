@@ -32,8 +32,11 @@ export type FakeVolumeItem = {
     state?: 'Trashed';
     /** File size, as quark takes it: `{ type: 'size', size: '15KB' }`. Without it, a file is 1 KB. */
     content?: { type: 'empty' } | { type: 'size'; size: string } | { type: 'text'; value: string };
-    /** Shared by public link, as quark takes it: `{ shareUrl: { permission: 'read' } }`. */
-    share?: { shareUrl: FakeShareUrl };
+    /**
+     * Shared by public link, as quark takes it: `{ shareUrl: { permission: 'read' } }`, and with members who accepted,
+     * as quark's `members` but by email (quark takes the invitee's user name and password).
+     */
+    share?: { shareUrl?: FakeShareUrl; members?: FakeShareMemberConfig[] };
     /** Shared by another user with this role: in Shared with me instead of My files. Top level only. */
     sharedWithMe?: 'read' | 'read_write';
     /**
@@ -44,6 +47,8 @@ export type FakeVolumeItem = {
     revisions?: readonly { creationTime: string; content?: FakeVolumeItem['content'] }[];
     children?: Record<string, FakeVolumeItem>;
 };
+/** A member of a share, as quark's `share.members` with `permissions`, by the email the sharing modal lists. */
+export type FakeShareMemberConfig = { email: string; permissions: 'read' | 'read_write' };
 /** A computer, at the top level of the config: quark's device with its synced folders (`folders`). */
 type FakeVolumeDevice = {
     type: 'windows' | 'mac' | 'linux';
@@ -92,6 +97,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * Moves, copies, trash and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
  * public links are served as the SDK does, uploads as `serveUploads` says, within `availableSpace` when set.
+ * The members of a share are served as the SDK does, with their role changes and removals.
  * The role of a `sharedWithMe` folder is not enforced on writes, and created or copied nodes don't take it.
  * `photos` serves an empty Photos root, which the app loads on start.
  * File versions (`revisions` of a file) are served as `serveRevisions` says.
@@ -136,8 +142,8 @@ export const createFakeDriveVolume = (
         deprecatedShareId: 'share',
     });
     const nodes = new Map<string, NodeEntity>([[root.uid, root]]);
-    const sharing = createFakeSharing();
-    const { setUrlAccess, withSharing } = sharing;
+    const sharing = createFakeSharing({ author });
+    const { setMembers, setUrlAccess, withSharing } = sharing;
 
     const drive = new FakeDriveClient();
     const revisions = serveRevisions(drive, nodes);
@@ -171,7 +177,16 @@ export const createFakeDriveVolume = (
                       sizeOf(item.content)
                   );
             nodes.set(node.uid, node);
-            if (item.share) {
+            if (item.share?.members) {
+                setMembers(
+                    node.uid,
+                    item.share.members.map(({ email, permissions }) => ({
+                        email,
+                        role: permissions === 'read_write' ? MemberRole.Editor : MemberRole.Viewer,
+                    }))
+                );
+            }
+            if (item.share?.shareUrl) {
                 const { permission, permissions, expiresIn, password } = item.share.shareUrl;
                 setUrlAccess(node.uid, {
                     role: (permission ?? permissions) === 'read_write' ? MemberRole.Editor : MemberRole.Viewer,

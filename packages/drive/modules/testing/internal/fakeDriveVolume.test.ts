@@ -135,6 +135,36 @@ describe('createFakeDriveVolume', () => {
         );
     });
 
+    it('changes the role of a member and removes members, then the share with its last member, as the SDK', async () => {
+        const { drive } = createFakeDriveVolume({
+            folder: {
+                name: 'Team',
+                children: {},
+                share: {
+                    members: [
+                        { email: 'viewer@example.com', permissions: 'read' },
+                        { email: 'editor@example.com', permissions: 'read_write' },
+                    ],
+                },
+            },
+        });
+
+        const updated = await drive.shareNode('volume~folder', {
+            users: [{ email: 'viewer@example.com', role: MemberRole.Editor }],
+        });
+        expect(updated.members.map(({ inviteeEmail, role }) => [inviteeEmail, role])).toEqual([
+            ['viewer@example.com', MemberRole.Editor],
+            ['editor@example.com', MemberRole.Editor],
+        ]);
+
+        const afterRemoval = await drive.unshareNode('volume~folder', { users: ['editor@example.com'] });
+        expect(afterRemoval?.members.map(({ inviteeEmail }) => inviteeEmail)).toEqual(['viewer@example.com']);
+
+        expect(await drive.unshareNode('volume~folder', { users: ['viewer@example.com'] })).toBeUndefined();
+        expect(await drive.getSharingInfo('volume~folder')).toBeUndefined();
+        expect((await drive.getNode('volume~folder')).isShared).toBe(false);
+    });
+
     it('lists no invitation, for Drive and Photos', async () => {
         const { drive, photos } = createVolume();
 
