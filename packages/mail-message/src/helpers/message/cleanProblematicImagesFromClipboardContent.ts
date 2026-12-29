@@ -52,21 +52,20 @@ export const cleanProblematicImagesFromClipboardContent = (
             updatedEvent.dataTransfer?.setData('text/plain', toText(updatedContent.body.innerHTML));
         }
     } else if (type === 'drag' && event.target && (event.target as HTMLElement).tagName === 'IMG') {
-        // When the user is doing a drag&drop on a single image, we cannot get a range, of course the range's content.
-        // In that case, we need to replace the proxy url manually
-        const updatedEvent = event as DragEvent;
-        const clonedImg = (event.target as HTMLImageElement).cloneNode(true) as HTMLImageElement;
-
-        const isProxyUrl = clonedImg.src.includes(PROXY_IMG_URL);
-        if (isProxyUrl) {
-            const originalUrl = new URL(clonedImg.src).searchParams.get('Url');
-
-            if (originalUrl) {
-                clonedImg.setAttribute('src', originalUrl);
-
-                updatedEvent.dataTransfer?.setData('text/html', clonedImg.outerHTML);
-                updatedEvent.dataTransfer?.setData('text/plain', toText(clonedImg.outerHTML));
-            }
+        const image = event.target as HTMLImageElement;
+        if (!image.src.includes(PROXY_IMG_URL)) {
+            return;
         }
+        const originalUrl = new URL(image.src).searchParams.get('Url');
+        if (originalUrl === null || originalUrl === '') {
+            return;
+        }
+
+        // Changing src on a clone owned by the live iframe can fetch the sender's image even before drop.
+        const imageDocument = parseStringToDOM(image.outerHTML);
+        const html = removeProxyUrlsFromContent(imageDocument).body.innerHTML;
+        const { dataTransfer } = event as DragEvent;
+        dataTransfer?.setData('text/html', html);
+        dataTransfer?.setData('text/plain', toText(html));
     }
 };
