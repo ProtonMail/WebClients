@@ -6,10 +6,10 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } og ${ remainingCount } andre potentielle lækager fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer og tage handling. ${ link }"
+        "${ name } og ${ remainingCount } andre potentielle lækager blev fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer og tage affære. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } og 1 anden potentiel lækage fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer og tage handling. ${ link }"
+        "${ name } og 1 anden potentiel lækage blev fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer og tage affære. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "En potentiel lækage på ${ name } blev fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer og tage handling. ${ link }"
@@ -77,7 +77,7 @@
         "Tilføj sektion"
       ],
       "Add username field": [
-        "Tilføj brugernavn-felt"
+        "Tilføj brugernavnfelt"
       ],
       "Admin panel": [
         "Admin-panel"
@@ -101,22 +101,22 @@
         "Bloker kontakt"
       ],
       "Bulk delete items from trash": [
-        "Slet elementer i papirkurven i massevis"
+        "Slet elementer fra papirkurven på én gang"
       ],
       "Bulk move items to another vault": [
-        "Flyt elementer til en anden boks i massevis"
+        "Flyt elementer til en anden boks på én gang"
       ],
       "Bulk move items to trash": [
-        "Flyt elementer til papirkurven i massevis"
+        "Flyt elementer til papirkurven på én gang"
       ],
       "Bulk restore items from trash": [
-        "Gendan elementer fra papirkurven i massevis"
+        "Genopret elementer fra papirkurven på én gang"
       ],
       "Bulk select items": [
-        "Vælg elementer i massevis"
+        "Vælg flere elementer"
       ],
       "Cancel": [
-        "Annullér"
+        "Annuller"
       ],
       "Cancel bulk selection": [
         "Annuller valg af flere"
@@ -128,13 +128,13 @@
         "Skift"
       ],
       "Change email": [
-        "Skift e-mail"
+        "Ændr e-mail"
       ],
       "Check DNS": [
         "Kontrollér DNS"
       ],
       "Check settings": [
-        "Kontroller indstillinger"
+        "Kontrollér indstillinger"
       ],
       "Choose a file or drag it here": [
         "Vælg en fil eller træk den hertil"
@@ -164,7 +164,7 @@
         "Fold sammen"
       ],
       "Collapse Pass Monitor alerts": [
-        "Skjul advarsler fra Pass Monitor"
+        "Fold advarsler fra Pass Monitor sammen"
       ],
       "Confirm": [
         "Bekræft"
@@ -275,7 +275,7 @@
         "Opretter boks"
       ],
       "Custom section": [
-        "Tilpas sektion"
+        "Brugerdefineret sektion"
       ],
       "Delete": [
         "Slet"
@@ -308,10 +308,10 @@
         "Deaktiver alias"
       ],
       "Disable instead": [
-        "Deaktiver i stedet for"
+        "Deaktiver i stedet"
       ],
       "Disable this alias to stop receiving emails sent to this alias": [
-        "Deaktiver dette alias for at stoppe modtagne mails sendt til dette alias"
+        "Deaktiver dette alias for at stoppe med at modtage e-mails sendt til dette alias."
       ],
       "Discard": [
         "Kassér"
@@ -320,7 +320,7 @@
         "Afvis"
       ],
       "Dismiss notification": [
-        "Luk notifikation"
+        "Afvis notifikation"
       ],
       "Do not show again": [
         "Vis ikke igen"
@@ -347,7 +347,7 @@
         "Duplikér"
       ],
       "Edit": [
-        "Redigér"
+        "Rediger"
       ],
       "Edit vault": [
         "Redigér boks"
@@ -356,16 +356,16 @@
         "Aktivér ${ DARK_WEB_MONITORING_NAME }"
       ],
       "Enable this alias to receive emails sent to this alias": [
-        "Aktiver dette alias for at modtage mails sendt til dette alias"
+        "Aktivér dette alias for at modtage e-mails sendt til dette alias."
       ],
       "Exclude from monitoring": [
-        "Undtag fra monitorering"
+        "Udeluk fra overvågning"
       ],
       "Expand": [
         "Udvid"
       ],
       "Expand Pass Monitor alerts": [
-        "Vis advarsler fra Pass Monitor"
+        "Fold advarsler fra Pass Monitor ud"
       ],
       "Export": [
         "Eksportér"
@@ -386,10 +386,10 @@
         "Genererede adgangskoder"
       ],
       "Generating secure link...": [
-        "Generer sikkert link..."
+        "Genererer sikkert link..."
       ],
       "Get ${ PASS_APP_NAME }": [
-        "Hent ${ PASS_APP_NAME }"
+        "Få ${ PASS_APP_NAME }"
       ],
       "Get mobile and desktop apps": [
         "Få mobil- og desktop-apps"
@@ -434,13 +434,13 @@
         "Importerer"
       ],
       "Include in monitoring": [
-        "Inkluder i monitorering"
+        "Inkluder i overvågning"
       ],
       "Install extension": [
-        "Installér udvidelse"
+        "Installer udvidelse"
       ],
       "Invite more...": [
-        "Inviter flere…..."
+        "Inviter flere..."
       ],
       "Invite others": [
         "Invitér andre"
@@ -485,7 +485,7 @@
         "Gør til redaktør"
       ],
       "Make manager": [
-        "Angiv som administrator"
+        "Gør til leder"
       ],
       "Make viewer": [
         "Gør til seer"
@@ -494,7 +494,7 @@
         "Administrer adgang"
       ],
       "Manage vault access": [
-        "Håndter adgang til boksen"
+        "Administrer boksadgang"
       ],
       "Manually sync your data": [
         "Synkronisér data manuelt"
@@ -533,7 +533,7 @@
         "Flyt til papirkurv"
       ],
       "Multiple select": [
-        "Markér flere"
+        "Vælg flere"
       ],
       "New token": [
         "Ny token"
@@ -551,7 +551,7 @@
         "Ikke nu"
       ],
       "OK": [
-        "Ok"
+        "OK"
       ],
       "Open item": [
         "Åbn element"
@@ -560,7 +560,7 @@
         "Åbn navigation"
       ],
       "Open platform selection dropdown": [
-        "Åbn platform-vælgeren"
+        "Åbn platformvælgeren"
       ],
       "Open the browser again": [
         "Åbn browseren igen"
@@ -572,7 +572,7 @@
         "Pass Monitor"
       ],
       "Pause monitoring": [
-        "Sæt monitorering på pause"
+        "Sæt overvågning på pause"
       ],
       "Pay once": [
         "Betal én gang"
@@ -590,7 +590,7 @@
         "Bekræft igen"
       ],
       "Reactivate now": [
-        "Genaktiver nu"
+        "Genaktivér"
       ],
       "Read More": [
         "Læs mere"
@@ -618,6 +618,9 @@
       ],
       "Remove all expired links (${ inactiveLinkCount })": [
         "Fjern alle udløbne links (${ inactiveLinkCount })"
+      ],
+      "Remove expiration date": [
+        "Fjern udløbsdato"
       ],
       "Remove link": [
         "Fjern link"
@@ -653,28 +656,31 @@
         "Nulstil historik"
       ],
       "Restore": [
-        "Gendan"
+        "Genopret"
       ],
       "Restore item": [
-        "Gendan element"
+        "Genopret element"
       ],
       "Restrict number of views": [
         "Begræns antallet af visninger"
       ],
       "Resume monitoring": [
-        "Genoptag monitorering"
+        "Genoptag overvågning"
       ],
       "Retry": [
         "Prøv igen"
       ],
       "Right click and download this CSV": [
-        "Højreklik og hent denne CSV"
+        "Højreklik og download denne CSV"
       ],
       "Save": [
         "Gem"
       ],
       "Saving": [
         "Gemmer"
+      ],
+      "Scan QR code from the current page": [
+        "Scan QR-kode fra den aktuelle side"
       ],
       "Section name": [
         "Sektionsnavn"
@@ -697,14 +703,20 @@
       "Set access level": [
         "Angiv adgangsniveau"
       ],
+      "Set expiration": [
+        "Indstil udløb"
+      ],
       "Set expiration time": [
         "Indstil udløbstidspunkt"
       ],
       "Set extra password": [
         "Indstil ekstra adgangskode"
       ],
+      "Set up offline access": [
+        "Konfigurer offlineadgang"
+      ],
       "Setup 2FA": [
-        "Indstil 2FA"
+        "Opsæt 2FA"
       ],
       "Share": [
         "Del"
@@ -735,6 +747,9 @@
       ],
       "Show more": [
         "Vis mere"
+      ],
+      "Show passwords": [
+        "Vis adgangskoder"
       ],
       "Sign in in the app instead": [
         "Log ind i appen i stedet"
@@ -777,7 +792,7 @@
         "Vis/skjul sektion"
       ],
       "Transfer aliases": [
-        "Overfør aliasser"
+        "Overfør aliaser"
       ],
       "Transfer and delete mailbox": [
         "Overfør og slet postkasse"
@@ -786,13 +801,13 @@
         "Overfør ejerskab"
       ],
       "Trash": [
-        "Flyt til papirkurv"
+        "Papirkurv"
       ],
       "Try again": [
         "Prøv igen"
       ],
       "Try again.": [
-        "Prøv igen."
+        "Prøv igen"
       ],
       "Try for free": [
         "Prøv gratis"
@@ -808,25 +823,25 @@
         "Lås op"
       ],
       "Unlock offline with password": [
-        "Lås offline op med adgangskode"
+        "Lås op offline med adgangskode"
       ],
       "Unpin item": [
         "Frigør element"
       ],
       "Update": [
-        "Opdatér"
+        "Opdater"
       ],
       "Upgrade": [
         "Opgradér"
       ],
       "Upgrade now": [
-        "Opgradér nu"
+        "Opgradér"
       ],
       "Upgrade now to share with more people": [
-        "Opgradér nu for at dele med flere"
+        "Opgradér for at dele med flere"
       ],
       "Use ${ label } theme": [
-        "Brug ${ label } tema"
+        "Brug temaet ${ label }"
       ],
       "Verify": [
         "Bekræft"
@@ -835,7 +850,7 @@
         "Via sikkert link"
       ],
       "View agent activity": [
-        "Se agent-aktivitet"
+        "Se agentaktivitet"
       ],
       "View details": [
         "Vis detaljer"
@@ -859,7 +874,7 @@
         "Ja"
       ],
       "Your password manager is not here? Request it.": [
-        "Er din adgangskodeadministrator her ikke? Anmod om den."
+        "Er din adgangskodeadministrator ikke her? Anmod om den."
       ]
     },
     "Activity": {
@@ -867,7 +882,7 @@
         "Aktivitet"
       ],
       "Activity details could not be loaded.": [
-        "Aktivitetsdetaljer kunne ikke indlæses"
+        "Aktivitetsdetaljerne kunne ikke indlæses."
       ],
       "Folder": [
         "Mappe"
@@ -885,6 +900,12 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } skrivebordsapp"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Når et element flyttes til en anden boks, slettes dets sikre links.",
+        "Når elementer flyttes til en anden boks, slettes deres sikre links."
       ]
     },
     "Button": {
@@ -917,23 +938,23 @@
         "${ DARK_WEB_MONITORING_NAME } er tilgængeligt med et betalt abonnement. Opgradér for øjeblikkelig adgang."
       ],
       "${ total } other login uses the same password": [
-        "${ total } andet login bruger samme adgangskode",
-        "${ total } andre logins bruger samme adgangskode"
+        "${ total } andet login bruger samme adgangskode.",
+        "${ total } andre login bruger samme adgangskode."
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
         "2FA tilføjer endnu et lag af sikkerhed til dine logins. ${ PASS_APP_NAME } gør 2FA nemmere ved at gemme og automatisk udfylde dine 2FA-koder."
       ],
       "Add the following CNAME DNS records to your domain.": [
-        "Tilføj følgende CNAME DNS-records til dit domæne."
+        "Tilføj følgende CNAME DNS-poster til dit domæne."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "Tilføj følgende MX DNS record til dit domæne. Bemærk, at der er en punktum (.) i slutningen af måladresserne. Hvis din domæneregistrator ikke tillader dette afsluttende punktum, skal du fjerne det, når du tilføjer DNS-record."
+        "Tilføj følgende MX DNS-post til dit domæne. Bemærk, at der er et punktum (.) i slutningen af måladresserne. Hvis din domæneregistrator ikke tillader dette afsluttende punktum, skal du fjerne det, når du tilføjer DNS-posten."
       ],
       "Add the following TXT DNS record to your domain.": [
-        "Tilføj følgende TXT DNS-record til dit domæne."
+        "Tilføj følgende TXT DNS-post til dit domæne."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
-        "Et e-mailalias fungerer som en e-mailadresse, men reducerer spam og holder din faktiske e-mailadresse og identitet skjult."
+        "Et e-mail-alias fungerer som en e-mailadresse, men reducerer spam og holder din faktiske e-mailadresse og identitet skjult."
       ],
       "Change these passwords immediately": [
         "Skift disse adgangskoder med det samme"
@@ -954,10 +975,10 @@
         "Opret unikke adgangskoder"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM } er en e-mail-godkendelsesmetode, der er designet til at undgå e-mail-spoofing. Det anbefales stærkt at sætte DKIM op for at reducere risikoen for, at dine e-mails ender i modtagerens spam-mappe."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM } er en e-mailgodkendelsesmetode, der er designet til at undgå e-mailspoofing. Det anbefales stærkt at konfigurere DKIM for at reducere risikoen for, at dine e-mails ender i modtagerens spammappe."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } er designet til at beskytte domænet mod uautoriseret brug, almindeligvis kendt som e-mail-spoofing. En DMARC-politik er bygget op omkring SPF og DKIM og fortæller den modtagende mailserver, hvad den skal gøre, hvis ingen af disse godkendelsesmetoder bestås."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } er designet til at beskytte domænet mod uautoriseret brug, almindeligvis kendt som e-mailspoofing. En DMARC-politik er bygget op omkring SPF og DKIM og fortæller den modtagende mailserver, hvad den skal gøre, hvis ingen af disse godkendelsesmetoder bestås."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "Få besked, hvis din e-mail, adgangskode eller andre personlige data er blevet lækket."
@@ -969,58 +990,58 @@
         "Hvis du bruger et underdomæne, f.eks. subdomain.domain.com, skal du bruge ${ domainKeyExampleSubdomain } som domæne i stedet. Det betyder, at hvis dit domæne er mail.domain.com, skal du indtaste ${ domainKeyExampleMail } som domæne."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
-        "Hvis du bruger CloudFlare, bedes du sørge for ikke at vælge Proxy-muligheden."
+        "Hvis du bruger Cloudflare, skal du sørge for ikke at vælge Proxy-muligheden."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Hold dine oplysninger mere sikre og private med disse vejledninger og tips."
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "Vores banebrydende AI-drevne sikkerhedsløsning designet til brugere, der søger øget beskyttelse for deres konto. ${ learnMoreLink }"
+        "Vores banebrydende AI-drevne sikkerhedsløsning designet til brugere, der søger øget beskyttelse for deres konti. ${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
-        "Indstil 2FA for mere sikkerhed"
+        "Konfigurer 2FA for mere sikkerhed"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
-        "Nogle DNS-registratorer kræver måske en fuld record-sti, i så fald skal du bruge ${ domain } som domæneværdi i stedet."
+        "Nogle DNS-registratorer kræver måske en fuld sti til posten, i så fald skal du bruge ${ domain } som domæneværdi i stedet."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "Nogle domæneregistratorer (Namecheap, CloudFlare, etc.) bruger måske også @ for roddomænet."
+        "Nogle domæneregistratorer (Namecheap, Cloudflare, osv.) bruger måske også @ for roddomænet."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF ${ WIKIPEDIA_LINK_SPF } er en e-mail-godkendelsesmetode, der er designet til at detektere falske afsenderadresser under leveringen af e-mailen. Det anbefales stærkt at opsætte SPF for at reducere risikoen for, at dine e-mails ender i modtagerens spam-mappe."
+        "SPF ${ WIKIPEDIA_LINK_SPF } er en e-mailgodkendelsesmetode, der er designet til at detektere falske afsenderadresser under leveringen af e-mailen. Det anbefales stærkt at konfigurere SPF for at reducere risikoen for, at dine e-mails ender i modtagerens spammappe."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Begynd at monitorere for databrud relateret til konti, der er oprettet med din e-mailadresse og dine hide-my-email-aliasser."
+        "Begynd at overvåge for databrud relateret til konti, der er oprettet med din e-mailadresse og dine hide-my-email-aliaser."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
-        "Det mørke net (engelsk: dark web) er en skjult del af internettet, hvor stjålne personlige oplysninger, f.eks. identiteter, kan købes og sælges."
+        "Det mørke net er en skjult del af internettet, hvor stjålne personlige oplysninger, f.eks. identiteter, kan købes og sælges."
       ],
       "These items remain at risk": [
-        "Disse elementer er fortsat i farezonen"
+        "Disse elementer er fortsat i farezonen."
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
-        "Disse bokse vil ikke være tilgængelige, og deres indhold vil ikke være tilgængeligt ved søgning eller autofyldning."
+        "Disse bokse vil ikke være tilgængelige, og deres indhold vil ikke være tilgængeligt ved søgning eller autofyld."
       ],
       "This account is vulnerable, visit the service and change your password.": [
-        "Denne konto er sårbar, besøg tjenesten og skift din adgangskode."
+        "Denne konto er sårbar. Besøg tjenesten og skift din adgangskode."
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
-        "Denne adgangskode optræder i et databrud. Besøg tjenesten og skift adgangskoden."
+        "Denne log ind-adgangskode optræder i et databrud. Besøg tjenesten og skift adgangskoden."
       ],
       "This login uses the same password as another item.": [
-        "Dette login bruger den samme adgangskode, som et andet element."
+        "Dette login bruger den samme adgangskode som et andet element."
       ],
       "This service offers 2FA. Enable it for added account security.": [
-        "Denne tjeneste tilbyder 2FA. Aktivér det for at få ekstra kontosikkerhed."
+        "Denne tjeneste tilbyder 2FA. Aktivér den for at få ekstra kontosikkerhed."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "For at bekræfte ejerskabet af domænet bedes du tilføje følgende TXT-record. Nogle domæneregistratorer (Namecheap, CloudFlare, etc.) bruger muligvis @ for roddomænet."
+        "For at bekræfte ejerskabet af domænet skal du tilføje følgende TXT-record. Nogle domæneregistratorer (Namecheap, Cloudflare, osv.) bruger muligvis @ for roddomænet."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Frigør avancerede sikkerhedsfunktioner og udførlige logfiler for at beskytte din færden på nettet."
+        "Frigør avancerede sikkerhedsfunktioner og udførlige logs for at beskytte din færden online."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Med ${ PASS_SHORT_APP_NAME } Monitor er du på forkant af trusler ved at få øjeblikkelige varsler, hvis dine legitimationsoplysninger kompromitteres. Lås op for avancerede sikkerhedsfunktioner og detaljerede logfiler for at beskytte din online tilstedeværelse."
+        "Med ${ PASS_SHORT_APP_NAME } Monitor er du på forkant med trusler ved at få øjeblikkelige varsler, hvis dine legitimationsoplysninger kompromitteres. Lås op for avancerede sikkerhedsfunktioner og detaljerede logfiler for at beskytte din online tilstedeværelse."
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
         "Dine e-mailadresser blev lækket i mindst 1 databrud."
@@ -1048,7 +1069,7 @@
         "Et biometrisk adgangstjek er allerede i gang."
       ],
       "A desktop unlock check is already in progress.": [
-        "Et desktop-adgangstjek er allerede i gang."
+        "Et tjek af desktop-oplåsning er allerede i gang."
       ],
       "A domain ownership must be verified first.": [
         "Ejerskabet af et domæne skal først bekræftes."
@@ -1057,13 +1078,13 @@
         "Alias kunne ikke opdateres i øjeblikket. Prøv igen senere."
       ],
       "Alias options could not be resolved": [
-        "Alias-indstillinger kunne ikke hentes"
+        "Alias-muligheder kunne ikke hentes."
       ],
       "An error occured during the import process": [
-        "Der opstod en fejl i importprocessen"
+        "Der opstod en fejl i importprocessen."
       ],
       "An error occurred while resuming your session": [
-        "Der opstod en fejl under genoptagelse af din session"
+        "Der opstod en fejl under genoptagelse af din session."
       ],
       "Authentication error": [
         "Godkendelsesfejl"
@@ -1072,16 +1093,16 @@
         "Godkendelse mislykkedes. Bekræft din ${ BRAND_NAME }-adgangskode for at fortsætte med eksporten."
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "Godkendelse mislykkedes. Bekræft din sikkerhedskopi-adgangskode for at fortsætte med eksporten."
+        "Godkendelse mislykkedes. Bekræft din backupadgangskode for at fortsætte med eksporten."
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
         "Godkendelse mislykkedes. Bekræft din ekstra adgangskode for at fortsætte med eksporten."
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
-        "Godkendelse mislykkedes. Bekræft din anden adgangskode for at fortsætte med eksporten"
+        "Godkendelsen mislykkedes. Bekræft din anden adgangskode for at fortsætte med eksporten."
       ],
       "Biometric authentication cancelled.": [
-        "Biometrisk godkendelse annulleret."
+        "Biometrisk godkendelse blev annulleret."
       ],
       "Biometric authentication failed.": [
         "Biometrisk godkendelse mislykkedes."
@@ -1106,62 +1127,65 @@
         "Kan ikke sende invitationer i øjeblikket"
       ],
       "Could not confirm this invite at the moment": [
-        "Kunne ikke bekræfte denne invitation i øjeblikket"
+        "Denne invitation kunne ikke bekræftes i øjeblikket."
       ],
       "Could not leave item.": [
-        "Kunne ikke forlade element."
+        "Kunne ikke forlade elementet."
       ],
       "Could not leave vault.": [
-        "Kunne ikke forlade boks."
+        "Kunne ikke forlade boksen."
       ],
       "Could not load recommendations at the moment.": [
-        "Kunne ikke indlæse anbefalinger i øjeblikket."
+        "Der kunne ikke indlæses anbefalinger i øjeblikket."
       ],
       "Could not open created vault": [
-        "Kunne ikke åbne den oprettede boks"
+        "Kunne ikke åbne den oprettede boks."
       ],
       "Could not open invited vault": [
-        "Kunne ikke åbne boksen, du er blevet inviteret til"
+        "Kunne ikke åbne boksen, du er blevet inviteret til."
       ],
       "Could not open updated vault": [
-        "Kunne ikke åbne den opdaterede boks"
+        "Kunne ikke åbne den opdaterede boks."
       ],
       "Could not resolve share members": [
-        "Kunne ikke afgøre delingsmedlemmer"
+        "Kunne ikke hente delingsmedlemmerne."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
-        "Kunne ikke hente brugerinvitationer for boksen \"${ vaultName }\""
+        "Kunne ikke hente brugerinvitationer for boksen ”${ vaultName }”"
+      ],
+      "Could not scan this page.": [
+        "Denne side kunne ikke scannes."
       ],
       "Could not validate addresses at the moment.": [
         "Kan ikke validere adresser i øjeblikket."
       ],
       "Couldn't load agent setup instructions. Please copy the token below, it won't be shown again.": [
-        "Kunne ikke indlæse instruktionerne til opsætning af agent. Kopiér den token vist nedenfor, den vil ikke blive vist igen."
+        "Kunne ikke indlæse instruktionerne til konfiguration af agenten. Kopiér tokenet nedenfor, det bliver ikke vist igen."
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "CSV-fil mangler forventede overskrifter: ${ missingHeaders }"
+        "CSV-filen mangler forventede overskrifter: ${ missingHeaders }."
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "Dekryptering af din ${ PASS_APP_NAME } eksport-fil mislykkedes. ${ errorDetail }"
+        "Dekryptering af din ${ PASS_APP_NAME }-eksportfil mislykkedes. ${ errorDetail }"
       ],
       "Deleting item failed": [
-        "Sletning af element mislykkedes"
+        "Sletning af element mislykkedes."
       ],
       "Deleting item history failed": [
-        "Sletning af elementhistorik mislykkedes"
+        "Sletning af elementhistorik mislykkedes."
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "Sletning af boksen \"${ payload.content.name }\" mislykkedes"
+        "Sletning af boksen \"${ payload.content.name }\" mislykkedes."
       ],
       "Detected ${ errors.length } corrupted csv row": [
         "Registrerede ${ errors.length } beskadiget CSV-række",
         "Registrerede ${ errors.length } beskadigede CSV-rækker"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Domænet kunne ikke verificeres. Sørg for, at du har tilføjet de korrekte DNS-poster"
+        "Domænet kunne ikke verificeres. Sørg for, at du har tilføjet de korrekte DNS-poster."
       ],
       "Editing item failed": [
-        "Redigering af element mislykkedes"
+        "Redigering af element mislykkedes."
       ],
       "Email is not valid": [
         "E-mail er ikke gyldig"
@@ -1170,22 +1194,22 @@
         "Tom CSV-fil"
       ],
       "Emptying trash failed": [
-        "Tømning af papirkurv mislykkedes"
+        "Tømning af papirkurv mislykkedes."
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
         "Krypteret kommunikation med ${ PASS_APP_NAME }-skrivebordsappen mislykkedes."
       ],
       "Encrypted JSON not supported": [
-        "Krypteret JSON er ikke understøttet"
+        "Krypteret JSON er ikke understøttet."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Indtast dit brugernavn uden domænet (@example.com)"
+        "Indtast dit brugernavn uden domænet (@eksempel.dk)"
       ],
       "Error reporting problem": [
         "Problem med fejlrapportering"
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Udløb skal være mellem 1 time og 1 år"
+        "Udløb skal være mellem 1 time og 1 år."
       ],
       "Failed removing the invite.": [
         "Kunne ikke fjerne invitationen."
@@ -1194,53 +1218,53 @@
         "Kunne ikke sende invitation igen."
       ],
       "Failed to add email address": [
-        "Kunne ikke tilføje e-mailadresse"
+        "Kunne ikke tilføje e-mailadressen."
       ],
       "Failed to block the contact": [
         "Kunne ikke blokere kontakten"
       ],
       "Failed to cancel mailbox change": [
-        "Kunne ikke annullere ændring af postkasse"
+        "Ændringen af postkassen kunne ikke annulleres."
       ],
       "Failed to change mailbox": [
-        "Kunne ikke ændre postkasse"
+        "Postkassen kunne ikke ændres."
       ],
       "Failed to create access token": [
-        "Kunne ikke oprette adgangstoken"
+        "Kunne ikke oprette adgangstoken."
       ],
       "Failed to create domain": [
-        "Kunne ikke oprette domæne"
+        "Det lykkedes ikke at oprette et domæne."
       ],
       "Failed to create folder": [
-        "Kunne ikke oprette mappe"
+        "Det lykkedes ikke at oprette mappen."
       ],
       "Failed to create new mailbox": [
-        "Kunne ikke oprette ny postkasse"
+        "Det lykkedes ikke at oprette en ny postkasse."
       ],
       "Failed to create the contact": [
-        "Kunne ikke oprette kontakten"
+        "Det lykkedes ikke at oprette kontakten."
       ],
       "Failed to delete access token": [
-        "Kunne ikke slette adgangstoken"
+        "Adgangstokenet kunne ikke slettes."
       ],
       "Failed to delete domain": [
-        "Kunne ikke slette domæne"
+        "Det lykkedes ikke at slette domænet."
       ],
       "Failed to delete email address from monitoring": [
-        "Kunne ikke slette e-mailadresse fra monitorering"
+        "Kunne ikke slette e-mailadressen fra overvågningen."
       ],
       "Failed to delete folder": [
-        "Kunne ikke slette mappe",
-        "Kunne ikke slette mapper"
+        "Mappen kunne ikke slettes.",
+        "Mapperne kunne ikke slettes."
       ],
       "Failed to delete selected items": [
         "Kunne ikke slette de valgte elementer"
       ],
       "Failed to delete the contact": [
-        "Kunne ikke slette kontakten"
+        "Det lykkedes ikke at slette kontakten."
       ],
       "Failed to delete the mailbox": [
-        "Kunne ikke slette postkassen"
+        "Det lykkedes ikke at slette postkassen."
       ],
       "Failed to edit user's access.": [
         "Kunne ikke redigere brugerens adgang."
@@ -1249,13 +1273,13 @@
         "Kunne ikke indlæse adgangstokens"
       ],
       "Failed to load breaches for this address": [
-        "Kunne ikke indlæse databrud for denne adresse"
+        "Kunne ikke indlæse databrud for denne adresse."
       ],
       "Failed to load breaches for this email alias": [
-        "Kunne ikke indlæse databrud for dette e-mail-alias"
+        "Kunne ikke indlæse databrud for dette e-mail-alias."
       ],
       "Failed to load domain settings.": [
-        "Domæneindstillinger kunne ikke hentes."
+        "Det lykkedes ikke at hente domæneindstillingerne."
       ],
       "Failed to load item history": [
         "Kunne ikke indlæse elementhistorik"
@@ -1264,10 +1288,10 @@
         "Kunne ikke indlæse token-handlinger"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Kunne ikke flytte alle elementer fra \"${ payload.content.name }\""
+        "Flytningen af alle elementer fra ”${ payload.content.name }” mislykkedes."
       ],
       "Failed to move folder": [
-        "Kunne ikke flytte mappen"
+        "Mappen kunne ikke flyttes."
       ],
       "Failed to move items": [
         "Kunne ikke flytte elementer"
@@ -1282,19 +1306,19 @@
         "Kunne ikke fjerne brugerens adgang."
       ],
       "Failed to resend verification code": [
-        "Kunne ikke sende bekræftelseskode igen"
+        "Det lykkedes ikke at sende bekræftelseskoden igen."
       ],
       "Failed to resend verification for custom email": [
-        "Kunne ikke gensende bekræftelse for brugerdefineret e-mail"
+        "Kunne ikke gensende bekræftelsen for en brugerdefineret e-mail."
       ],
       "Failed to resolve breaches for this address": [
-        "Kunne ikke håndtere databrud for denne adresse"
+        "Kunne ikke håndtere databrud for denne adresse."
       ],
       "Failed to restore items from trash": [
-        "Kunne ikke gendanne elementer fra papirkurven"
+        "Kunne ikke genoprette elementer fra papirkurven"
       ],
       "Failed to set default mailbox": [
-        "Kunne ikke indstille standardpostkasse"
+        "Kunne ikke indstille standardpostkassen."
       ],
       "Failed to start SSH agent: ${ errorMessage }": [
         "Kunne ikke starte SSH-agenten: ${ errorMessage }"
@@ -1306,7 +1330,7 @@
         "Kunne ikke synkronisere aliasser"
       ],
       "Failed to transfer this vault's ownership.": [
-        "Kunne ikke at overføre ejerskabet af denne boks."
+        "Kunne ikke overføre ejerskabet af denne boks."
       ],
       "Failed to unpin item": [
         "Kunne ikke frigøre element"
@@ -1315,7 +1339,7 @@
         "Det lykkedes ikke at opdatere catch-all-indstillingen."
       ],
       "Failed to update default domain": [
-        "Kunne ikke opdatere standarddomænet"
+        "Det lykkedes ikke at opdatere standarddomænet."
       ],
       "Failed to update domain mailboxes.": [
         "Det lykkedes ikke at opdatere domænepostkasser."
@@ -1324,85 +1348,88 @@
         "Det lykkedes ikke at opdatere domænenavnet."
       ],
       "Failed to update folder": [
-        "Mappen kunne ikke opdateres"
+        "Mappen kunne ikke opdateres."
+      ],
+      "Failed to update members' access expiration.": [
+        "Opdateringen af medlemmernes adgangsudløb mislykkedes."
       ],
       "Failed to update monitoring settings": [
-        "Kunne ikke opdatere monitoreringens indstillinger"
+        "Kunne ikke opdatere overvågningsindstillingerne."
       ],
       "Failed to update random prefix generation setting.": [
-        "Kunne ikke opdatere indstillingen for generering af tilfældigt præfiks."
+        "Det lykkedes ikke at opdatere indstillingen for generering af tilfældigt præfiks."
       ],
       "Failed to update vault access": [
-        "Kunne ikke opdatere adgang til boksen"
+        "Kunne ikke opdatere adgangen til boksen."
       ],
       "Failed to verify domain": [
-        "Kunne ikke bekræfte domæne"
+        "Det lykkedes ikke at bekræfte domænet."
       ],
       "Failed to verify email address": [
-        "Kunne ikke bekræfte e-mailadresse"
+        "Kunne ikke bekræfte e-mailadressen."
       ],
       "Failed updating ${ PROTON_SENTINEL_NAME } setting": [
-        "Opdatering af ${ PROTON_SENTINEL_NAME }-indstilling mislykkedes"
+        "Opdatering af ${ PROTON_SENTINEL_NAME }-indstilling mislykkedes."
       ],
       "Failed updating monitoring status for this email address": [
-        "Opdatering af monitoreringsstatus for denne e-mailadresse mislykkedes"
+        "Opdatering af overvågningsstatus for denne e-mailadresse mislykkedes."
       ],
       "Failed updating monitoring status for this item": [
-        "Der skete en fejl med at opdatere status for overvågningen på dette element"
+        "Det lykkedes ikke at opdatere overvågningsstatus for dette element."
       ],
       "File could not be parsed": [
-        "Fil kunne ikke fortolkes"
+        "Filen kunne ikke fortolkes."
       ],
       "File does not match expected format": [
-        "Fil svarer ikke til det forventede format"
+        "Filen svarer ikke til det forventede format."
       ],
       "Folder name does not match": [
-        "Mappenavn matcher ikke"
+        "Mappenavnet matcher ikke."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "Import mislykkedes for boks \"${ vaultData.name }\": ${ errorMessage }"
+        "Importen mislykkedes for boksen ”${ vaultData.name }”: ${ errorMessage }"
       ],
       "Importing items failed": [
-        "Import af elementer mislykkedes"
+        "Import af elementer mislykkedes."
       ],
       "Inactive secure links could not be removed.": [
         "Inaktive sikre links kunne ikke fjernes."
       ],
       "Incorrect backup password. Please try again.": [
-        "Forkert backupadgangskode. Prøv igen."
+        "Backupadgangskoden er forkert. Prøv igen."
       ],
       "Incorrect password. Please try again.": [
-        "Forkert adgangskode. Prøv venligst igen."
+        "Adgangskoden er forkert. Prøv igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Forkert anden adgangskode. Prøv igen."
+        "Den anden adgangskode er forkert. Prøv igen."
       ],
       "Invalid password manager": [
         "Ugyldig adgangskodeadministrator"
       ],
       "Invitation could not be accepted": [
-        "Invitation kunne ikke accepteres"
+        "Invitationen kunne ikke accepteres."
       ],
       "Invitation could not be rejected": [
-        "Invitation kunne ikke afvises"
+        "Invitationen kunne ikke afvises."
       ],
       "Item content cannot exceed 40KB": [
-        "Element-indhold må ikke overstige 40 kB"
+        "Elementindholdet må ikke overstige 40KB."
       ],
       "Item creation failed": [
-        "Oprettelse af element mislykkedes"
+        "Oprettelse af element mislykkedes."
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
         "LastPass eksporterer en beskadiget CSV-fil, hvis et af dine elementfelter indeholder uventede kommaer, anførselstegn eller flere linjer."
       ],
       "Moving item failed": [
-        "Flytning af element mislykkedes"
+        "Flytning af element mislykkedes."
       ],
       "Name is required": [
-        "Navn er påkrævet"
+        "Navn er påkrævet."
       ],
       "Name must be 191 characters or fewer": [
-        "Navn skal være på 191 tegn eller færre"
+        "Navnet skal være på 191 tegn eller færre."
       ],
       "Network error": [
         "Netværksfejl"
@@ -1411,73 +1438,73 @@
         "Ikke et gyldigt nummer"
       ],
       "Passphrase is incorrect": [
-        "Adgangssætning er forkert"
+        "Adgangssætningen er forkert."
       ],
       "Passwords do not match": [
         "Adgangskoder stemmer ikke overens"
       ],
       "PIN codes do not match": [
-        "Pinkoder stemmer ikke overens"
+        "PIN-koderne stemmer ikke overens."
       ],
       "Regex invalid": [
-        "Ugyldig regex"
+        "Ugyldigt regex"
       ],
       "Regex unsafe": [
-        "Usikker regex"
+        "Usikkert regex"
       ],
       "Request timed out": [
-        "Forespørgsel fik timeout"
+        "Forespørgslen fik timeout."
       ],
       "Requesting alias options failed": [
-        "Anmodning om alias-indstillinger mislykkedes"
+        "Anmodning om aliasvalgmuligheder mislykkedes."
       ],
       "Restoring item failed": [
-        "Genoprettelse af element mislykkedes"
+        "Genoprettelse af element mislykkedes."
       ],
       "Restoring trashed items failed": [
-        "Gendannelse af elementer i papirkurven mislykkedes"
+        "Gendannelse af elementer i papirkurven mislykkedes."
       ],
       "Secure link could not be created.": [
-        "Sikkert link kunne ikke oprettes."
+        "Der kunne ikke oprettes et sikkert link."
       ],
       "Secure link could not be opened.": [
-        "Sikkert link kunne ikke åbnes."
+        "Det sikre link kunne ikke åbnes."
       ],
       "Servers are unreachable. Please try unlocking ${ PASS_SHORT_APP_NAME } in a few minutes.": [
         "Servere er utilgængelige. Prøv at låse op for ${ PASS_SHORT_APP_NAME } om et par minutter."
       ],
       "Settings update failed": [
-        "Opdatering af indstillinger mislykkedes"
+        "Opdatering af indstillinger mislykkedes."
       ],
       "Signature verification failed": [
-        "Bekræftelse af signatur mislykkedes"
+        "Bekræftelse af signatur mislykkedes."
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
         "Nogle bokse er ikke længere tilgængelige grundet en nulstilling af adgangskoden. Genaktiver dine kontonøgler for at få adgang igen. ${ reactivateLink }"
       ],
       "Something went wrong": [
-        "Noget gik galt"
+        "Noget gik galt."
       ],
       "Something went wrong. Please sign in again.": [
-        "Noget gik galt. Du bedes logge ind igen."
+        "Noget gik galt. Log ind igen."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "${ PASS_APP_NAME }-skrivebordsappen svarede ikke i tide."
       ],
       "The ${ PASS_APP_NAME } desktop app is locked, it must be unlocked.": [
-        "${ PASS_APP_NAME } desktop-appen er låst og skal låses op."
+        "${ PASS_APP_NAME }-desktop-appen er låst og skal låses op."
       ],
       "The ${ PASS_APP_NAME } desktop app is not installed.": [
-        "Desktop-appen ${ PASS_APP_NAME } er ikke installeret."
+        "${ PASS_APP_NAME }-desktop-appen er ikke installeret."
       ],
       "The ${ PASS_APP_NAME } desktop app is not responding, is it running?": [
-        "Desktop-appen ${ PASS_APP_NAME } svarer ikke. Kører den?"
+        "${ PASS_APP_NAME }-desktop-appen svarer ikke. Kører den?"
       ],
       "The ${ PASS_APP_NAME } desktop app is signed in with a different account.": [
         "${ PASS_APP_NAME }-skrivebordsappen er logget ind med en anden konto."
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
-        "${ PASS_APP_NAME }-skrivebordsappen burde være logget in."
+        "${ PASS_APP_NAME }-skrivebordsappen burde være logget ind."
       ],
       "The email addresses do not match": [
         "E-mailadresserne stemmer ikke overens"
@@ -1492,19 +1519,19 @@
         "Dette felt overskrider det maksimale antal tegn på ${ maximumLength }."
       ],
       "This field is required": [
-        "Feltet er påkrævet"
+        "Feltet er påkrævet."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Dette felt kræver minimum ${ minimumLength } tegn."
       ],
       "This invite is no longer available": [
-        "Denne invitation findes ikke længere"
+        "Denne invitation er ikke længere tilgængelig."
       ],
       "Too many failed attempts. Please sign in again.": [
-        "For mange mislykkede forsøg. Log venligst ind igen."
+        "For mange mislykkede forsøg. Log ind igen."
       ],
       "Trashing item failed": [
-        "Kunne ikke flytte element til papirkurven"
+        "Kunne ikke flytte element til papirkurven."
       ],
       "Try reaching out to the link owner.": [
         "Prøv at kontakte linkets ejer."
@@ -1513,10 +1540,10 @@
         "Prøv kun at bruge bogstaver, tal og _.-"
       ],
       "Unable to generate an OTP code for this item": [
-        "Kunne ikke generere en OTP-kode for dette element"
+        "Kunne ikke generere en OTP-kode for dette element."
       ],
       "Unable to sync": [
-        "Synkronisering mislykkedes"
+        "Synkronisering mislykkedes."
       ],
       "Unknown error": [
         "Ukendt fejl"
@@ -1528,22 +1555,22 @@
         "Ukendt element"
       ],
       "Unlock failure": [
-        "Fejl i oplåsning"
+        "Oplåsning mislykkedes."
       ],
       "Unsupported ${ PASS_APP_NAME } file format": [
-        "Ikke-understøttet ${ PASS_APP_NAME } filformat"
+        "${ PASS_APP_NAME }-filformatet understøttes ikke."
       ],
       "Unsupported 1Password file format": [
-        "Ikke-understøttet 1Password filformat"
+        "Ikke-understøttet 1Password-filformat"
       ],
       "Unsupported Bitwarden file format": [
-        "Ikke-understøttet Bitwarden filformat"
+        "Bitwarden-filformatet understøttes ikke."
       ],
       "Unsupported file type": [
-        "Ikke-understøttet filtype"
+        "Filtypen understøttes ikke."
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "Opdatering af boksen \"${ payload.content.name }\" mislykkedes"
+        "Opdatering af boksen \"${ payload.content.name }\" mislykkedes."
       ],
       "Username must begin with a letter or digit": [
         "Brugernavn skal begynde med et bogstav eller et tal"
@@ -1552,13 +1579,13 @@
         "Brugernavn skal ende på et bogstav eller et tal"
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "Oprettelse af boksen \"${ payload.content.name }\" mislykkedes"
+        "Oprettelse af boksen \"${ payload.content.name }\" mislykkedes."
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Boks \"${ vaultData.name }\" kunne ikke oprettes"
+        "Boksen ”${ vaultData.name }” kunne ikke oprettes."
       ],
       "Vault name does not match": [
-        "Boksens navn matcher ikke"
+        "Boksens navn matcher ikke."
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
         "Vi stødte på et problem under opstart af ${ PASS_SHORT_APP_NAME }. Hvis problemet fortsætter, kontakt vores kundesupport for hjælp."
@@ -1567,22 +1594,22 @@
         "Forkert backupadgangskode"
       ],
       "Wrong extra password": [
-        "Forkert ekstra adgangskode"
+        "Den ekstra adgangskode er forkert."
       ],
       "Wrong password": [
-        "Forkert adgangskode"
+        "Adgangskoden er forkert."
       ],
       "Wrong PIN code. Try again.": [
-        "Forkert pinkode. Prøv igen."
+        "PIN-koden er forkert. Prøv igen."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Forkert gendannelsessætning. Prøv igen eller brug en anden gendannelsesmetode."
+        "Gendannelsessætningen er forkert. Prøv igen eller brug en anden gendannelsesmetode."
       ],
       "Wrong second password": [
-        "Forkert anden adgangskode"
+        "Den anden adgangskode er forkert."
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
-        "Du er i øjeblikket offline. Genopret forbindelsen for at låse op for ${ PASS_SHORT_APP_NAME }."
+        "Du er i øjeblikket offline. Genoptag forbindelsen for at låse op for ${ PASS_SHORT_APP_NAME }."
       ],
       "Your DNS is not correctly set. The MX record we obtain is:": [
         "Din DNS er ikke korrekt indstillet. Den MX-record, vi får, er:"
@@ -1591,7 +1618,7 @@
         "Din DNS er ikke korrekt indstillet. Den TXT-record, vi får, er:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "Din pinkode blev fjernet af en anden ${ PASS_APP_NAME }-klient"
+        "Din PIN-kode blev fjernet af en anden ${ PASS_APP_NAME }-klient"
       ]
     },
     "Error message": {
@@ -1599,7 +1626,7 @@
         "Ups, noget gik galt"
       ],
       "Please refresh the page or try again later.": [
-        "Opdater venligst siden eller prøv igen senere."
+        "Opdater siden eller prøv igen senere."
       ],
       "Something went wrong": [
         "Noget gik galt"
@@ -1610,7 +1637,7 @@
         "Integreret 2FA-godkendelsesværktøj"
       ],
       "Unlimited hide-my-email aliases": [
-        "Ubegrænsede hide-my-email-aliasser"
+        "Ubegrænsede hide-my-email-aliaser"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
         "Deling af boks (op til ${ MAX_VAULT_MEMBERS } personer)"
@@ -1653,7 +1680,7 @@
       ],
       "Terabyte": [
         "Terabyte",
-        "Terabyte"
+        "Terabytes"
       ]
     },
     "Header": {
@@ -1669,10 +1696,10 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "\"${ payload.itemName }\" element blev afvist"
+        "Elementet ”${ payload.itemName }” blev afvist."
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "\"${ payload.itemName }\" opdatering blev afvist"
+        "Opdateringen af ”${ payload.itemName }” blev afvist."
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } blokeret",
@@ -1695,7 +1722,7 @@
         "${ forwardedEmailsCount } videresendte"
       ],
       "${ grantsByShareId.size } selected": [
-        "${ grantsByShareId.size } valgte"
+        "${ grantsByShareId.size } valgt"
       ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } ønsker at dele et element med en gruppe, som du administrerer."
@@ -1721,7 +1748,7 @@
         "${ PASS_APP_NAME } vil altid være tilgængelig"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
-        "${ PASS_APP_NAME } vil vise elementets favicon via ${ BRAND_NAME } anonymiseret billedproxy."
+        "${ PASS_APP_NAME } vil vise elementets favicon via den anonymiserede billedproxy fra ${ BRAND_NAME }."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
         "${ PASS_APP_NAME } vil følge dit systemtema."
@@ -1730,23 +1757,23 @@
         "${ PASS_APP_NAME } vil generere en videresendelsesadresse (også kaldet omvendt alias), som du kan kopiere til udklipsholderen."
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
-        "${ PASS_APP_NAME } vil kun importere indlogninger, noter, betalingskort og identiteter."
+        "${ PASS_APP_NAME } vil kun importere logins, noter, betalingskort og identiteter."
       ],
       "${ PASS_APP_NAME } will use the SSH keys saved in your vaults.": [
         "${ PASS_APP_NAME } bruger SSH-nøglerne, der er opbevaret i dine bokse."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
-        "${ PASS_SHORT_APP_NAME } offline-tilstand er aktiveret."
+        "Offlinetilstand for ${ PASS_SHORT_APP_NAME } er aktiveret."
       ],
       "${ payload.count } invite successfully sent": [
-        "${ payload.count } invitation sendt",
-        "${ payload.count } invitationer sendt"
+        "${ payload.count } invitation er sendt.",
+        "${ payload.count } invitationer er sendt."
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
-        "${ PROTON_SENTINEL_NAME } deaktiveret"
+        "${ PROTON_SENTINEL_NAME } er deaktiveret."
       ],
       "${ PROTON_SENTINEL_NAME } successfully enabled": [
-        "${ PROTON_SENTINEL_NAME } aktiveret"
+        "${ PROTON_SENTINEL_NAME } er aktiveret."
       ],
       "${ repliedEmailsCount } sent": [
         "${ repliedEmailsCount } sendt",
@@ -1763,6 +1790,9 @@
       "(Empty)": [
         "(Tom)"
       ],
+      "2FA secret key added.": [
+        "2FA-hemmelignøglen er tilføjet."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dage til at prøve premium-funktioner gratis. Kun i din første uge med ${ BRAND_NAME }."
       ],
@@ -1772,14 +1802,20 @@
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "En ny version af ${ PASS_APP_NAME } er tilgængelig. Opdater den for at nyde de seneste funktioner og fejlrettelser."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "En teknisk bruger kan stadig udtrække dem fra sin enhed, så skift adgangskoder, når du fjerner adgang."
+      ],
+      "Access expires in ${ remaining }": [
+        "Adgangen udløber om ${ remaining }"
+      ],
       "Access successfully confirmed": [
-        "Adgang bekræftet"
+        "Adgangen er bekræftet."
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
         "Adgang til ${ PASS_APP_NAME } vil altid kræve din ${ BRAND_NAME }-adgangskode."
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
-        "Adgang til ${ PASS_APP_NAME } vil altid kræve din sikkerhedskopi-adgangskode."
+        "Adgang til ${ PASS_APP_NAME } vil altid kræve din backupadgangskode."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
         "Adgang til ${ PASS_APP_NAME } vil altid kræve din ekstra adgangskode."
@@ -1788,19 +1824,19 @@
         "Adgang til ${ PASS_APP_NAME } vil altid kræve din anden adgangskode."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "Brug af ${ PASS_APP_NAME } kræver dit fingeraftryk eller enhedens pinkode."
+        "Adgang til ${ PASS_APP_NAME } kræver dit fingeraftryk eller enhedens PIN."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Adgangstoken \"${ action.token.Name }\" er allerede udløbet. Den vil ikke længere vises, hvis den er slettet."
+        "Adgangstoken ”${ action.token.Name }” er allerede udløbet. Hvis det slettes, vil det ikke længere blive vist."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
-        "Adgangstoken \"${ action.token.Name }\" vil øjeblikkeligt stoppe med at virke. Denne handling kan ikke fortrydes."
+        "Adgangstokenet »${ action.token.Name }« vil stoppe med at virke med det samme. Denne handling kan ikke fortrydes."
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
-        "Adgangstokens, sammen med ${ passCliLink }, giver dig mulighed for at automatisere CI/CD eller give din AI-agent begrænset adgang til det den skal bruge for at køre sit job."
+        "Adgangstokens, sammen med ${ passCliLink }, giver dig mulighed for at automatisere CI/CD eller give din AI-agent begrænset adgang til det, den skal bruge for at køre sit job."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "Tilføj en betalingsmetode for at sikre, at dit abonnement fortsætter når din prøveperiode slutter."
+        "Tilføj en betalingsmetode, så dit abonnement fortsætter, når din prøveversion slutter."
       ],
       "Add your custom email address to monitor:": [
         "Tilføj din brugerdefinerede e-mailadresse, som skal monitoreres:"
@@ -1815,49 +1851,49 @@
         "Når du har importeret dine data, kan du slette CSV-filen med dine adgangskoder for en sikkerheds skyld."
       ],
       "Alert restored": [
-        "Advarsel gendannet"
+        "Advarslen er gendannet."
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "Alias er blevet deaktiveret. Du vil ikke længere modtage mails sendt til ${ item.aliasEmail }"
+        "Alias er blevet deaktiveret. Du vil ikke længere modtage e-mails sendt til ${ item.aliasEmail }."
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "Alias er blevet aktiveret. Du kan nu modtage mails sendt til ${ item.aliasEmail }"
+        "Alias er blevet aktiveret. Du kan nu modtage e-mails sendt til ${ item.aliasEmail }."
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
         "Alias-synkronisering mellem dine ${ BRAND_NAME }- og SimpleLogin-konti er aktiv."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Aliasser i papirkurven vil fortsat videresende mails. Hvis du vil stoppe med at modtage mails på denne adresse, bedes du deaktivere dem i stedet."
+        "Aliasser i papirkurven vil fortsat videresende e-mails. Hvis du vil stoppe med at modtage e-mails på denne adresse, skal du deaktivere aliaset i stedet."
       ],
       "Aliases out of sync (${ aliasCount })": [
         "Usynkroniserede aliasser (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Aliasser med brugerdefinerede domæner monitoreres ikke, tilføj dem som en brugerdefineret e-mail for monitorering."
+        "Aliaser med brugerdomæner overvåges ikke. Tilføj dem som en brugerdefineret e-mail, der skal overvåges."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Alle aliasser, der bruger postkassen ${ emailJSX }, bliver også slettet."
       ],
       "All breaches for this address were resolved": [
-        "Alle databrud for denne adresse blev håndteret"
+        "Alle databrud for denne adresse blev håndteret."
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
         "Alle aktuelle databrud vil blive markeret som håndteret. I tilfælde af fremtidige databrud får du besked."
       ],
       "All inactive secure links were removed": [
-        "Alle inaktive sikre links blev fjernet"
+        "Alle inaktive sikre links blev fjernet."
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Alle elementer fra \"${ payload.content.name }\" blev flyttet"
+        "Alle elementer fra ”${ payload.content.name }” blev flyttet."
       ],
       "All items successfully moved": [
-        "Alle elementer blev flyttet"
+        "Alle elementer blev flyttet."
       ],
       "All trashed items permanently deleted": [
-        "Alle elementer i papirkurven slettet permanent"
+        "Alle elementer i papirkurven er permanent slettet."
       ],
       "All trashed items successfully restored": [
-        "Alle elementer i papirkurven blev gendannet"
+        "Alle elementer i papirkurven blev gendannet."
       ],
       "An item previously shared with you was removed.": [
         "Et element, der tidligere blev delt med dig, er blevet fjernet."
@@ -1866,19 +1902,19 @@
         "Er du sikker på, at du vil fjerne ${ emailJSX } fra dine postkasser?"
       ],
       "Are you sure you want to remove the link?": [
-        "Er du sikker på at du vil fjerne linket?"
+        "Er du sikker på, at du vil fjerne linket?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
         "Automatisk oprettede aliasser ejes automatisk af følgende postkasse(r):"
       ],
       "Auto-lock successfully disabled.": [
-        "Autolås er blevet deaktiveret."
+        "Automatisk lås er deaktiveret."
       ],
       "automatically": [
         "automatisk"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Før eksport af dine data i dette format, bør du gå ind i Safari- indstillingerne -> fanen \"Generelt\" -> slå indstillingen \"Åbn sikre filer efter overførsel\" fra. Dette vil forhindre Safari i at udpakke den eksporterede fil forkert."
+        "Før eksport af dine data i dette format, bør du gå ind i Safari-indstillingerne -> fanen ”Generelt” -> slå indstillingen ”Åbn sikre filer efter download” fra. Dette vil forhindre Safari i at udpakke den eksporterede fil forkert."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "Mellem 60 (1 time) og 525600 (1 år)"
@@ -1914,13 +1950,13 @@
         "Kan oprette, redigere og slette dette element."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Kan give og tilbagekalde adgang til dette element, og slette det."
+        "Kan give og tilbagekalde adgang til dette element og slette det."
       ],
       "Can grant and revoke access to this item.": [
         "Kan give og tilbagekalde adgang til dette element."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "Kan give og tilbagekalde adgang til denne boks, og slette den."
+        "Kan give og tilbagekalde adgang til denne boks og slette den."
       ],
       "Can grant and revoke access to this vault.": [
         "Kan give og tilbagekalde adgang til denne boks."
@@ -1935,7 +1971,7 @@
         "Annulleret af brugeren"
       ],
       "Check ignored": [
-        "Tjek ignoreret"
+        "Tjekket er ignoreret."
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "Tjekker ${ compromised.progress.completed } af ${ compromised.progress.total } adgangskoder"
@@ -1953,28 +1989,28 @@
         "Tillykke, din adgang er blevet bekræftet"
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Kontakt din administrator for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
+        "Kontakt din admin for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
       ],
       "Copied to clipboard": [
         "Kopieret til udklipsholder"
       ],
       "Copied to clipboard (expires in ${ timeoutDurationHumanReadable })": [
-        "Kopieret til udklipsholder (udløber om ${ timeoutDurationHumanReadable })"
+        "Kopieret til udklipsholderen (udløber om ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Kopiér markdown-indholdet nedenfor og send det til dine AI-agenter. Dette er den eneste tidspunkt at denne token vil blive vist."
+        "Kopiér Markdown-indholdet nedenfor og send det til din AI-agent. Dette er det eneste tidspunkt, hvor adgangstokenet vises."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Kopiér denne token nu. Af sikkerhedsmæssige årsager bliver den ikke vist igen."
       ],
       "Coupon successfully applied!": [
-        "Kupon anvendt!"
+        "Kuponen er anvendt."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
-        "Opret en token for at integrere ${ PASS_APP_NAME } med dine scripts og værktøjer."
+        "Opret et token for at integrere ${ PASS_APP_NAME } med dine scripts og værktøjer."
       ],
       "Create contact illustration": [
-        "Opret illustration af kontakt"
+        "Illustration af kontaktoprettelse"
       ],
       "Created ${ createdDate }": [
         "Oprettet ${ createdDate }"
@@ -1986,7 +2022,7 @@
         "Oprettede element"
       ],
       "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
-        "CSV er et praktisk format til visning af dine data. Men på grund af dets enkelhed vil nogle data ikke blive inkluderet. (brugerdefinerede felter, mappestruktur...). For en komplet eksport anbefaler vi, at du bruger et andet format."
+        "CSV er et praktisk format til visning af dine data. Men på grund af dets enkelhed vil nogle data ikke blive inkluderet (brugerdefinerede felter, mappestruktur osv.). For en komplet eksport anbefaler vi, at du bruger et andet format."
       ],
       "Current version": [
         "Aktuel version"
@@ -2001,10 +2037,10 @@
         "Slettet element"
       ],
       "Deleted items will be moved here first": [
-        "Slettede elementer vil blive flytte hertil først"
+        "Slettede elementer vil blive flyttet hertil først"
       ],
       "Deleting \"${ payload.content.name }\"": [
-        "Sletter \"${ payload.content.name }\""
+        "Sletter ”${ payload.content.name }”"
       ],
       "Didn't receive the code?": [
         "Modtog du ikke koden?"
@@ -2013,13 +2049,13 @@
         "Deaktiveret af din organisation"
       ],
       "Disabling auto-lock": [
-        "Deaktiverer autolås"
+        "Deaktiverer automatisk lås"
       ],
       "Disabling auto-lock failed": [
-        "Deaktivering af autolås mislykkedes"
+        "Deaktivering af automatisk lås mislykkedes."
       ],
       "DNS changes could take up to 24 hours to update.": [
-        "DNS-ændringer kan tage op til 24 timer at opdatere."
+        "DNS-ændringer kan tage op til 24 timer om at blive opdateret."
       ],
       "Domain: ${ domainPath } or @": [
         "Domæne: ${ domainPath } eller @"
@@ -2028,7 +2064,7 @@
         "Download pass-cli fra ${ passCliLink }."
       ],
       "Drop file here to upload": [
-        "Træk fil hertil for at uploade"
+        "Slip filen her for at uploade"
       ],
       "Drop to import": [
         "Slip for at importere"
@@ -2037,16 +2073,16 @@
         "Redaktør"
       ],
       "Email address successfully deleted from monitoring": [
-        "E-mail-adresse slettet fra monitorering"
+        "E-mailadressen er slettet fra overvågningen."
       ],
       "Email address successfully excluded from monitoring": [
-        "E-mail-adresse undtaget fra monitorering"
+        "E-mailadressen er undtaget fra overvågningen."
       ],
       "Email address successfully included in monitoring": [
-        "E-mail-adresse inkluderet i monitorering"
+        "E-mailadressen er inkluderet i overvågningen."
       ],
       "Email headers illustration": [
-        "Illustration af e-mail-overskrifter"
+        "Illustration af e-mailoverskrifter"
       ],
       "Email this address and it will appear to be sent from ${ exampleEmail } for example.": [
         "Send en e-mail til denne adresse, og det vil se ud, som om den er sendt fra ${ exampleEmail } for eksempel."
@@ -2061,31 +2097,31 @@
         "Aktivér ${ PASS_SHORT_APP_NAME } beta"
       ],
       "Enable auto-locking to secure your data": [
-        "Aktiver autolåsning for at sikre dine data"
+        "Aktivér autolåsning for at sikre dine data"
       ],
       "Enable offline mode to access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Aktivér offline-tilstand for at få adgang til dine ${ PASS_SHORT_APP_NAME }-data, hvis du mister internetforbindelsen, eller hvis ${ BRAND_NAME }-serverne er utilgængelige."
+        "Aktivér offlinetilstand for at få adgang til dine ${ PASS_SHORT_APP_NAME }-data, hvis du mister internetforbindelsen, eller hvis ${ BRAND_NAME }-serverne er utilgængelige."
       ],
       "Enabling biometrics auto-lock": [
-        "Aktiverer biometrisk autolås"
+        "Aktiverer automatisk lås med biometri"
       ],
       "Enabling biometrics lock failed": [
         "Aktivering af biometrisk lås mislykkedes"
       ],
       "Enabling desktop auto-lock": [
-        "Aktivering af automatisk låsning af desktop-app"
+        "Aktivering af automatisk lås på desktop-appen"
       ],
       "Enabling offline mode...": [
         "Aktiverer offline-tilstand..."
       ],
       "Enabling password auto-lock": [
-        "Aktiverer adgangskode-autolås"
+        "Aktiverer automatisk lås med adgangskode"
       ],
       "Enabling password lock failed": [
-        "Aktivering af adgangskodelås mislykkedes"
+        "Aktivering af adgangskodelås mislykkedes."
       ],
       "Enabling PIN auto-lock": [
-        "Aktiverer PIN-autolås"
+        "Aktiverer automatisk lås med PIN"
       ],
       "Enter the address you want to email.": [
         "Indtast den adresse, du ønsker at sende en e-mail til."
@@ -2097,10 +2133,10 @@
         "Indtast din ekstra adgangskode"
       ],
       "Enter your PIN code": [
-        "Indtast din pinkode"
+        "Indtast din PIN-kode"
       ],
       "Every action this agent token has performed, newest first.": [
-        "Hver eneste handling, som denne agent har udført, nyeste først."
+        "Hver eneste handling, som denne agenttoken har udført, nyeste først."
       ],
       "Every time your alias receives an email from someone, a new contact is automatically created.": [
         "Hver gang dit alias modtager en e-mail fra nogen, oprettes der automatisk en ny kontakt."
@@ -2111,6 +2147,9 @@
       "Expires in": [
         "Udløber om"
       ],
+      "Expires in ${ remaining }": [
+        "Udløber om ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Udløber den ${ formattedDate }"
       ],
@@ -2118,34 +2157,34 @@
         "Eksporterer dine data..."
       ],
       "Extra password successfully created": [
-        "Ekstra adgangskode oprettet"
+        "Ekstra adgangskode er oprettet."
       ],
       "Extra password successfully removed": [
-        "Ekstra adgangskode fjernet"
+        "Den ekstra adgangskode er fjernet."
       ],
       "Failed updating your vault organization": [
-        "Opdatering af din boks-organisering mislykkedes"
+        "Opdateringen af boksorganiseringen mislykkedes."
       ],
       "Field hidden. You can still autofill it.": [
         "Feltet er skjult. Du kan stadig autofylde det."
       ],
       "Fill in the CSV with your data": [
-        "Udfyld CSV-filen med dine data"
+        "Udfyld CSV-filen med dine data."
       ],
       "Folder \"${ payload.folder.name }\" created": [
-        "Mappen \"${ payload.folder.name }\" blev oprettet"
+        "Mappen ”${ payload.folder.name }” blev oprettet."
       ],
       "Folder \"${ payload.folder.name }\" moved": [
         "Mappen \"${ payload.folder.name }\" blev flyttet"
       ],
       "Folder deleted": [
-        "Mappe slettet"
+        "Mappen er slettet."
       ],
       "Folder renamed to \"${ payload.folder.name }\"": [
-        "Mappe omdøbt til \"${ payload.folder.name }\""
+        "Mappen er omdøbt til »${ payload.folder.name }«."
       ],
       "Follow those steps to import your data with a generic CSV:": [
-        "Følg de trin for at importere dine data med en generisk CSV:"
+        "Følg disse trin for at importere dine data med en generisk CSV:"
       ],
       "For security reasons, this action requires identity verification.": [
         "Af sikkerhedsmæssige årsager kræver denne handling identitetsbekræftelse."
@@ -2158,23 +2197,23 @@
         "Af sikkerhedsmæssige årsager skal din adgang bekræftes."
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
-        "Videresendelsesadresse kopieret til udklipsholder. Sender du en e-mail til denne adresse, vil ${ Email } modtage den."
+        "Videresendelsesadresse kopieret til udklipsholderen. Sender du en e-mail til denne adresse, vil ${ Email } modtage den."
       ],
       "Full data sync to improve app performance. Thank you for your patience.": [
-        "Fuld datasynkronisering for at forbedre appens ydeevne. Tak for din tålmodighed."
+        "Der udføres en fuld datasynkronisering for at forbedre appens ydeevne. Tak for din tålmodighed."
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
-        "Genererede adgangskoder gemmes i en periode på ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } uge.",
-        "Genererede adgangskoder gemmes i en periode på ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } uger."
+        "Genererede adgangskoder lagres i en periode på ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } uge.",
+        "Genererede adgangskoder lagres i en periode på ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } uger."
       ],
       "Get the most out of ${ PASS_APP_NAME } by creating a vault for each team or project.": [
         "Få mest muligt ud af ${ PASS_APP_NAME } ved at oprette en boks til hvert team eller projekt."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
-        "Få ubegrænsede aliasser, eksklusive funktioner, og støt os ved at abonnere på Pass Plus."
+        "Få ubegrænsede aliasser, eksklusive funktioner og støt os ved at abonnere på Pass Plus."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
-        "Få et ubegrænset antal aliasser, gør brug af eksklusive funktioner og lås op for premium ${ BRAND_NAME }-tjenester ved at opgradere til ${ unlimited }."
+        "Få et ubegrænset antal aliaser, gør brug af eksklusive funktioner og lås op for alle premium ${ BRAND_NAME }-tjenester ved at opgradere til ${ unlimited }."
       ],
       "Here's how it works:": [
         "Det virker sådan her:"
@@ -2183,7 +2222,7 @@
         "Høj prioritet"
       ],
       "How does monitoring work?": [
-        "Hvordan fungerer monitorering?"
+        "Hvordan fungerer overvågning?"
       ],
       "Identity confirmed": [
         "Identitet bekræftet"
@@ -2198,13 +2237,13 @@
         "I ${ PASS_SHORT_APP_NAME } er en elementnote krypteret med elementets krypteringsnøgle, og kun brugere, der har adgang til elementet, kan se noten. Ikke engang ${ BRAND_NAME } eller SimpleLogin kan se den."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
-        "Installer ${ PASS_APP_NAME } til ${ browser.title } for hurtigt at autoudfylde dine logins."
+        "Installér ${ PASS_APP_NAME } til ${ browser.title } for hurtigt at autofylde dine logins."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins. ": [
-        "Installer ${ PASS_APP_NAME } til ${ browser.title } for hurtigt at autoudfylde dine logins. "
+        "Installer ${ PASS_APP_NAME } til ${ browser.title } for hurtigt at autofylde dine login. "
       ],
       "Internet connection lost": [
-        "Internetforbindelse mistet"
+        "Internetforbindelsen er afbrudt."
       ],
       "Invitation sent": [
         "Invitation sendt"
@@ -2213,53 +2252,53 @@
         "Inviter specifikke personer, og indstil de rigtige tilladelser."
       ],
       "Invite successfully removed": [
-        "Invitation fjernet"
+        "Invitationen er fjernet."
       ],
       "Invite successfully resent": [
-        "Invitation sendt igen"
+        "Invitationen er sendt igen."
       ],
       "invites the group ${ name } to access items in": [
         "inviterer gruppen ${ name } til at få adgang til elementer i"
       ],
       "invites you to access items in": [
-        "inviterer dig til at tilgå elementer i"
+        "inviterer dig til at få adgang til elementer i"
       ],
       "iOS and Android Apps": [
         "iOS- og Android-apps"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Det ser ud til, at du allerede er logget ind på ${ PASS_APP_NAME }. Hvis du prøver at logge ind med en anden konto, bedes du logge ud af udvidelsen først."
+        "Det ser ud til, at du allerede er logget ind på ${ PASS_APP_NAME }. Hvis du prøver at logge ind med en anden konto, så log ud af udvidelsen først."
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "Elementet \"${ payload.item.data.metadata.name }\" blev oprettet"
+        "Elementet ”${ payload.item.data.metadata.name }” blev oprettet."
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "Elementet \"${ payload.item.data.metadata.name }\" opdateret"
+        "Elementet ”${ payload.item.data.metadata.name }” blev opdateret."
       ],
       "Item history permanently deleted": [
-        "Elementhistorik permanent slettet"
+        "Elementhistorikken er slettet permanent."
       ],
       "Item moved to trash": [
-        "Element flyttet til papirkurv"
+        "Elementet er flyttet til papirkurven."
       ],
       "Item permanently deleted": [
-        "Element slettet permanent"
+        "Elementet er slettet permanent."
       ],
       "Item restored": [
-        "Element gendannet"
+        "Elementet er gendannet."
       ],
       "Item sharing: ${ itemAccessCount } user": [
-        "Element-deling: ${ itemAccessCount } bruger",
-        "Element-deling: ${ itemAccessCount } brugere"
+        "Elementdeling: ${ itemAccessCount } bruger",
+        "Elementdeling: ${ itemAccessCount } brugere"
       ],
       "Item successfully excluded from monitoring": [
-        "Element undtaget fra monitorering"
+        "Elementet er undtaget fra overvågningen."
       ],
       "Item successfully included in monitoring": [
-        "Element inkluderet i monitorering"
+        "Elementet er inkluderet i overvågningen."
       ],
       "Item successfully moved": [
-        "Element flyttet"
+        "Elementet er flyttet."
       ],
       "Item successfully pinned": [
         "Element fastgjort"
@@ -2267,17 +2306,20 @@
       "Item successfully unpinned": [
         "Element frigjort"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Bevar adgangen til dine data i ${ PASS_SHORT_APP_NAME }, når du er offline, eller når der ikke kan oprettes forbindelse til ${ BRAND_NAME }-servere."
+      ],
       "Latest breach on ${ formattedDate }": [
-        "Seneste databrud ${ formattedDate }"
+        "Seneste databrud den ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "Se hvad du skal gøre her ${ dataLeakedLink }"
+        "Se, hvad du skal gøre, ${ dataLeakedLink }"
       ],
       "Leaving item...": [
         "Forlader element..."
       ],
       "Leaving vault...": [
-        "Forlader boks..."
+        "Forlader boksen..."
       ],
       "Let's get you started by creating your first item": [
         "Lad os få dig i gang ved at oprette dit første element"
@@ -2306,11 +2348,17 @@
       "Medium Priority": [
         "Mellem prioritet"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Medlemmerne mister adgangen den ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Medlemmernes adgangsudløb er opdateret."
+      ],
       "Monitoring settings successfully updated": [
-        "Indstillinger for monitorering opdateret"
+        "Indstillingerne for overvågning er opdateret."
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "${ PASS_APP_NAME } er mere end en adgangskodeadministrator, den beskytter din adgangskode og din personlige e-mailadresse via e-mail-aliasser. Med samme teknologi, som bruges til ${ MAIL_APP_NAME }, er dine data end-to-end krypteret og kun tilgængelige for dig."
+        "${ PASS_APP_NAME } er mere end en adgangskodeadministrator, den beskytter din adgangskode og din personlige e-mailadresse via e-mail-aliaser. Med samme teknologi, som bruges til ${ MAIL_APP_NAME }, er dine data end-to-end-krypteret og kun tilgængelige for dig."
       ],
       "Move ${ count } item": [
         "Flyt ${ count } element",
@@ -2320,7 +2368,10 @@
         "Flyttede element til papirkurven"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "Flytter alle elementer fra \"${ payload.content.name }\""
+        "Flytter alle elementer fra ”${ payload.content.name }”"
+      ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Når et element flyttes til en anden boks, slettes dets sikre links."
       ],
       "Moving items": [
         "Flytter elementer"
@@ -2332,7 +2383,7 @@
         "Flytter elementer til papirkurven"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
-        "Har du brug for at sende en e-mail til nogen, men vil ikke have, at de ser din e-mailadresse? Opret et kontaktalias."
+        "Har du brug for at sende en e-mail til nogen, men vil ikke have, at de ser din e-mailadresse? Konfigurer et kontaktalias."
       ],
       "Never": [
         "Aldrig"
@@ -2341,22 +2392,22 @@
         "Ny"
       ],
       "No activity recorded yet.": [
-        "Ingen aktivitet registreret endnu."
+        "Der er endnu ikke registreret nogen aktivitet."
       ],
       "No breaches detected": [
         "Ingen databrud registreret"
       ],
       "No network connection": [
-        "Ingen internetforbindelse"
+        "Ingen netværksforbindelse"
       ],
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Ingen SSH-nøgler fundet i ${ PASS_SHORT_APP_NAME }. Opret SSH-nøgleelementer til at bruge med agenten."
       ],
       "No vault access": [
-        "Ingen adgang til boksen"
+        "Ingen boksadgang"
       ],
       "No vaults available.": [
-        "Ingen tilgængelige bokse."
+        "Der er ingen tilgængelige bokse."
       ],
       "None": [
         "Ingen"
@@ -2365,7 +2416,7 @@
         "Ingen af dine gemte adgangskoder har været involveret i et kendt databrud."
       ],
       "None selected": [
-        "Ingen valgte"
+        "Ingen valgt"
       ],
       "Not recommended": [
         "Anbefales ikke"
@@ -2374,33 +2425,36 @@
         "Offline-tilstand"
       ],
       "Offline mode could not be enabled at the moment": [
-        "Offline-tilstand kunne ikke aktiveres i øjeblikket"
+        "Offline-tilstand kunne ikke aktiveres i øjeblikket."
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
-        "Online adgang til ${ PASS_APP_NAME } kræver en pinkode. Du bliver logget ud efter 3 mislykkede forsøg."
+        "Onlineadgang til ${ PASS_APP_NAME } kræver en PIN-kode. Du bliver logget ud efter 3 mislykkede forsøg."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
-        "Kun ${ count } element i \"${ folderName }\" flyttes. Elementer i undermapper flyttes ikke.",
-        "Kun ${ count } elementer i \"${ folderName }\" flyttes. Elementer i undermapper flyttes ikke."
+        "Kun ${ count } element i ”${ folderName }” flyttes. Elementer i undermapper flyttes ikke.",
+        "Kun ${ count } elementer i ”${ folderName }” flyttes. Elementer i undermapper flyttes ikke."
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Kun ${ count } element flyttes. Elementer i mapper flyttes ikke.",
         "Kun ${ count } elementer flyttes. Elementer i mapper flyttes ikke."
       ],
       "Only aliases are shown": [
-        "Kun aliasser vises"
+        "Kun aliaser vises"
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Gælder kun for medlemmer, der ikke er admin. Admins beholder deres adgang på ubestemt tid."
       ],
       "Only cards are shown": [
         "Kun kort vises"
       ],
       "Only custom items are shown": [
-        "Kun tilpassede elementer vises"
+        "Kun brugerdefinerede elementer vises."
       ],
       "Only identities are shown": [
-        "Kun identiter vises"
+        "Kun identiteter vises"
       ],
       "Only logins are shown": [
-        "Kun login vises"
+        "Kun login vises."
       ],
       "Only notes are shown": [
         "Kun noter vises"
@@ -2412,7 +2466,7 @@
         "Åbn dine Safari-indstillinger for udvidelsen, og bekræft, at webstedstilladelser er aktiveret for ${ BRAND_NAME }-domæner"
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
-        "Valgfrit. Vælg bokse, og tildel en rolle til hvert enkelt: Seer har kun læseadgang; Redaktør kan oprette, redigere og slette elementer, men kan ikke dele arkiver eller administrere medlemmer. Du kan ændre dette senere."
+        "Valgfrit. Vælg bokse, og tildel en rolle til hvert enkelt: Seer har kun læseadgang; Redaktør kan oprette, redigere og slette elementer, men kan ikke dele bokse eller administrere medlemmer. Du kan ændre dette senere."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Vores advarsler prioriterer sikkerhed. Hvis du ikke genkender nogen af de kompromitterede oplysninger, kan du roligt ignorere denne rapport."
@@ -2421,16 +2475,19 @@
         "Ejer"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "Ejerskab overført. Du er ikke længere ejer af denne boks."
+        "Ejerskabet er overført. Du er ikke længere ejer af denne boks."
       ],
       "Pass Plus trial": [
-        "Pass Plus prøveversion"
+        "Pass Plus-prøveversion"
       ],
       "Password hidden. You can still autofill it.": [
         "Adgangskoden er skjult. Du kan stadig autofylde den."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Adgangskodelås er blevet registreret. Brug den til at oplåse ${ PASS_APP_NAME }."
+      ],
+      "Passwords hidden": [
+        "Adgangskoder er skjulte"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Adgangskoder, der er ældre end ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } uge slettes automatisk fra historikken.",
@@ -2443,124 +2500,124 @@
         "Sletter valgte elementer permanent"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Pinkode registreret. Brug den til at låse ${ PASS_APP_NAME } op."
+        "PIN-koden er registreret. Brug den til at låse ${ PASS_APP_NAME } op."
       ],
       "Pinning item...": [
         "Fastgør element..."
       ],
       "Please check your spam folder or try resending the code.": [
-        "Tjek din spam-mappe, eller prøv at sende koden igen."
+        "Tjek din spammappe, eller prøv at sende koden igen."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
-        "Bekræft din adgangskode til ${ BRAND_NAME } for at aktivere offline-tilstand"
+        "Bekræft din adgangskode til ${ BRAND_NAME } for at aktivere offline-tilstand."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "Bekræft din adgangskode til ${ BRAND_NAME } for at eksportere dine ${ PASS_APP_NAME }-data"
+        "Bekræft din adgangskode til ${ BRAND_NAME } for at eksportere dine ${ PASS_APP_NAME }-data."
       ],
       "Please confirm your backup password": [
-        "Bekræft din backupadgangskode"
+        "Bekræft din backupadgangskode."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Bekræft din sikkerhedskopi-adgangskode for at få automatisk låsning med biometri."
+        "Bekræft din backupadgangskode for at bruge automatisk lås med biometri."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Bekræft din sikkerhedskopi-adgangskode for at autolåse med din adgangskode."
+        "Bekræft din backupadgangskode for at bruge automatisk lås med din adgangskode."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Bekræft din sikkerhedskopi-adgangskode for at aktivere offline-tilstand"
+        "Bekræft din backupadgangskode for at aktivere offline-tilstand."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Bekræft din sikkerhedskopi-adgangskode for at eksportere dine ${ PASS_APP_NAME }-data."
+        "Bekræft din backupadgangskode for at eksportere dine ${ PASS_APP_NAME }-data."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
-        "Bekræft din sikkerhedskopi-adgangskode for at afregistrere din nuværende lås."
+        "Bekræft din backupadgangskode for at afregistrere din nuværende lås."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Bekræft din ekstra sikkerhedskopi-adgangskode for at opdatere tiden for den automatiske lås."
+        "Bekræft din backupadgangskode for at opdatere tiden for automatisk lås."
       ],
       "Please confirm your extra password": [
         "Bekræft din ekstra adgangskode"
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "Bekræft din ekstra adgangskode for at opnå automatisk låsning med biometri."
+        "Bekræft din ekstra adgangskode for at opnå automatisk lås med biometri."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "Bekræft venligst din ekstra adgangskode for at autolåse med din ekstra adgangskode."
+        "Bekræft din ekstra adgangskode for at aktivere automatisk lås med din ekstra adgangskode."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Bekræft din ekstra adgangskode for at aktivere offline-tilstand"
+        "Bekræft din ekstra adgangskode for at aktivere offline-tilstand."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
         "Bekræft din ekstra adgangskode for at eksportere dine ${ PASS_APP_NAME }-data."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "Bekræft venligst din ekstra adgangskode for at afregistrere din nuværende lås."
+        "Bekræft din ekstra adgangskode for at afregistrere din nuværende lås."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Bekræft venligst din ekstra adgangskode for at opdatere den automatiske låsetid."
+        "Bekræft din ekstra adgangskode for at opdatere den automatiske låsetid."
       ],
       "Please confirm your password": [
-        "Bekræft venligst din adgangskode"
+        "Bekræft din adgangskode"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Bekræft din adgangskode for at opnå automatisk låsning med biometri."
+        "Bekræft din adgangskode for at aktivere automatisk lås med biometri."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
-        "Bekræft venligst din adgangskode for at autolåse med din adgangskode."
+        "Bekræft din adgangskode for at bruge automatisk lås med din adgangskode."
       ],
       "Please confirm your password in order to unregister your current lock.": [
-        "Bekræft venligst din adgangskode for at afregistrere din nuværende lås."
+        "Bekræft din adgangskode for at afregistrere din nuværende lås."
       ],
       "Please confirm your password in order to update the auto-lock time.": [
-        "Bekræft venligst din adgangskode for at opdatere autolåsetiden."
+        "Bekræft din adgangskode for at opdatere tiden for automatisk lås."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "Bekræft venligst din pinkode for at afregistrere din nuværende lås."
+        "Bekræft din PIN-kode for at afregistrere din nuværende lås."
       ],
       "Please confirm your PIN code to edit this setting.": [
-        "Bekræft din pinkode for at ændre denne indstilling."
+        "Bekræft din PIN-kode for at ændre denne indstilling."
       ],
       "Please confirm your second password": [
-        "Bekræft din anden adgangskode"
+        "Bekræft din anden adgangskode."
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
-        "Bekræft din anden adgangskode for at få automatisk låsning med biometri."
+        "Bekræft din anden adgangskode for at aktivere automatisk lås med biometri."
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
-        "Bekræft din anden adgangskode for at autolåse med din adgangskode."
+        "Bekræft din anden adgangskode for at aktivere automatisk lås med din adgangskode."
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "Bekræft din anden adgangskode for at aktivere offline-tilstand"
+        "Bekræft din anden adgangskode for at aktivere offline-tilstand."
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "Bekræft dit andet adgangskode for at eksportere dine ${ PASS_APP_NAME }-data"
+        "Bekræft din anden adgangskode for at eksportere dine ${ PASS_APP_NAME }-data."
       ],
       "Please confirm your second password in order to unregister your current lock.": [
         "Bekræft din anden adgangskode for at afregistrere din nuværende lås."
       ],
       "Please confirm your second password in order to update the auto-lock time.": [
-        "Bekræft din anden adgangskode for at opdatere den automatiske låsetid."
+        "Bekræft din anden adgangskode for at opdatere tiden for automatisk lås."
       ],
       "Please consider leaving a review.": [
         "Skriv gerne en anmeldelse."
       ],
       "Please contact your administrator": [
-        "Kontakt din administrator"
+        "Kontakt din administrator."
       ],
       "Please do not close this window": [
-        "Luk venligst ikke dette vindue"
+        "Luk ikke dette vindue"
       ],
       "Please enter your current PIN code to continue": [
-        "Indtast din nuværende pinkode for at fortsætte"
+        "Indtast din nuværende PIN-kode for at fortsætte."
       ],
       "Please follow the steps below to set up your domain.": [
-        "Følg nedenstående trin for at oprette dit domæne."
+        "Følg nedenstående trin for at konfigurere dit domæne."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
         "Hold dette vindue åbent, mens dine data importeres. Denne proces kan tage et par minutter."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Sørg for at det tidligere aktive vindue er hvor du ønsker at autoindtaste, og at din markør var fokuseret på login-feltet."
+        "Sørg for, at det tidligere aktive vindue er der, hvor du ønsker at autoindtaste, og at din markør var fokuseret på login-feltet."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "Bemærk, at aliasset ikke kan gendannes, når først det er slettet. Måske vil du hellere deaktivere aliasset?"
@@ -2569,7 +2626,7 @@
         "Bemærk, at aliasset ikke kan gendannes, når det er slettet. Aliasset er allerede deaktiveret og videresender ikke e-mails til din postkasse"
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
-        "Brug den fulde sti til domænet, for eksempel my-domain.com eller my-subdomain.my-domain.com, hvis du bruger et subdomæne."
+        "Brug den fulde sti til domænet, for eksempel mit-domæne.dk eller mit-subdomæne.mit-domæne.dk, hvis du bruger et subdomæne."
       ],
       "Press Enter to copy": [
         "Tryk Enter for at kopiere"
@@ -2578,10 +2635,10 @@
         "Beskyttet af ${ PROTON_SENTINEL_LINK }, vores avancerede program til kontobeskyttelse"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
-        "Rangeret efter felt (titel først, derefter brugernavn eller e-mail, hjemmeside, noter) og matchens præcision (præcis, starter med, indeholder)."
+        "Rangeret efter felt (titel først, derefter brugernavn eller e-mail, websted, noter) og matchpræcision (præcis, starter med, indeholder)."
       ],
       "Read item": [
-        "Læs element"
+        "Læst element"
       ],
       "Reconnect": [
         "Genopret forbindelse"
@@ -2590,10 +2647,10 @@
         "Genforbinder"
       ],
       "Record: CNAME": [
-        "Record: CNAME"
+        "Post: CNAME"
       ],
       "Record: MX": [
-        "Record: MX"
+        "Post: MX"
       ],
       "Record: TXT": [
         "Record: TXT"
@@ -2602,7 +2659,7 @@
         "Registrerer ekstra adgangskode..."
       ],
       "Registering PIN lock failed": [
-        "Registrering af PIN-lås mislykkedes"
+        "Registrering af PIN-lås mislykkedes."
       ],
       "Removing all inactive secure links...": [
         "Fjerner alle inaktive sikre links..."
@@ -2620,13 +2677,13 @@
         "Gendannede element fra papirkurven"
       ],
       "Restoring items from trash": [
-        "Gendanner elementer fra papirkurven"
+        "Genopretter elementer fra papirkurven"
       ],
       "Restoring trashed items...": [
         "Gendanner elementer i papirkurven..."
       ],
       "Scan to download": [
-        "Skan for at downloade"
+        "Scan for at downloade"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "Scan for at downloade ${ PASS_APP_NAME } til iOS og Android"
@@ -2647,40 +2704,40 @@
         "Vælg, hvor du vil gemme dine importerede bokse."
       ],
       "Selected items permanently deleted": [
-        "De valgte elementer blev slettet permanent"
+        "De valgte elementer blev slettet permanent."
       ],
       "Selected items successfully moved to trash": [
-        "De valgte elementer blev flyttet til papirkurven"
+        "De valgte elementer blev flyttet til papirkurven."
       ],
       "Selected items successfully restored from trash": [
-        "De valgte elementer blev gendannet fra papirkurven"
+        "De valgte elementer blev genoprettet fra papirkurven."
       ],
       "Servers are unreachable": [
         "Servere kan ikke kontaktes"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servere er utilgængelige. Prøv igen om nogle få minutter"
+        "Serverne er utilgængelige. Prøv igen om nogle få minutter."
       ],
       "Session timed out": [
-        "Session er udløbet"
+        "Sessionen er udløbet."
       ],
       "Set by your organization": [
         "Indstillet af din organisation"
       ],
       "Settings successfully updated": [
-        "Indstillingerne blev opdateret"
+        "Indstillingerne blev opdateret."
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
         "Del aliasser med andre ved at tilføje deres indbakke som en videresendelsespostkasse."
       ],
       "Share your logins and secure notes, with up to 10 people": [
-        "Del dine logins og sikre noter med op til 10 personer"
+        "Del dine logins og sikre noter med op til 10 personer."
       ],
       "Shared item invitation": [
-        "Delte element-invitation"
+        "Invitation til delt element"
       ],
       "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
-        "Log ind og bekræft og i browservinduet, som lige åbnede. ${ PASS_APP_NAME } fortsætter automatisk fra hvor du slap når du er færdig."
+        "Log ind og bekræft i browservinduet, som lige er åbnet. ${ PASS_APP_NAME } fortsætter automatisk, når du er færdig."
       ],
       "Sign in to your account": [
         "Log ind på din konto"
@@ -2689,10 +2746,13 @@
         "Logger dig ind"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "SimpleLogin-notatet gemmes samme sted som alias-adressen, og selvom det er beskyttet af kryptering i hvile, er det ikke E2E-krypteret, hvilket betyder, at alle, der har adgang til SimpleLogin-databasen, kan læse det."
+        "SimpleLogin-notatet lagres samme sted som alias-adressen, og selvom det er beskyttet af kryptering i hvile, er det ikke E2E-krypteret, hvilket betyder, at alle, der har adgang til SimpleLogin-databasen, kan læse det."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
-        "Brug blot ${ emailBold } næste gang, du har brug for et alias: det bliver ${ automaticallyBold } oprettet, første gang det modtager en e-mail. Hvis du vil have mere finmasket kontrol, kan du også definere ${ rulesHyperLink }."
+        "Brug blot ${ emailBold } næste gang, du har brug for et alias: det bliver ${ automaticallyBold } oprettet første gang, det modtager en e-mail. Hvis du vil have mere fintmasket kontrol, kan du også definere ${ rulesHyperLink }."
+      ],
+      "Some members have an access expiration": [
+        "Nogle medlemmer har udløb på deres adgang."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Det kræver din ${ BRAND_NAME }-adgangskode for at starte ${ PASS_APP_NAME } offline."
@@ -2707,25 +2767,25 @@
         "Det kræver din anden adgangskode for at starte ${ PASS_APP_NAME } offline."
       ],
       "Successfully exported all your items": [
-        "Eksporterede alle dine elementer"
+        "Alle dine elementer er eksporteret."
       ],
       "Successfully left the item": [
-        "Det lykkedes at forlade elementet"
+        "Du har forladt elementet"
       ],
       "Successfully left the vault": [
-        "Det lykkedes at forlade boksen"
+        "Du har forladt boksen."
       ],
       "Successfully synced all vaults": [
-        "Synkroniserede alle bokse"
+        "Alle bokse blev synkroniseret."
       ],
       "Suggested": [
         "Foreslået"
       ],
       "Switch to another folder or create an item in this folder": [
-        "Skift til en anden mappe, eller opret et element i denne mappe"
+        "Skift til en anden mappe eller opret et element i denne mappe."
       ],
       "Switch to another vault or create an item in this vault": [
-        "Skift til en anden boks, eller opret et element i denne boks"
+        "Skift til en anden boks eller opret et element i denne boks"
       ],
       "Syncing your vaults…": [
         "Synkroniserer dine bokse…"
@@ -2734,16 +2794,16 @@
         "Tryk på ikonet ${ gearIcon } for at tilpasse aliasset, som du vil have det."
       ],
       "Test the token by logging in and listing vaults:": [
-        "Test denne token ved at logge ind og vise alle bokse:"
+        "Test tokenet ved at logge ind og liste bokse op:"
       ],
       "Thank you, the problem has been reported": [
-        "Tak, problemet er blevet rapporteret"
+        "Tak, problemet er blevet rapporteret."
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
-        "Agenten vil skulle begrunde hver eneste handling den udfører, og hver handling vil blive optaget i en log, som du kan se igennem. Efter at have oprettet din adgangstoken, vil du få instruktioner, som du kan copy-paste til din AI-agent."
+        "Agenten vil skulle angive en begrundelse for hver handling, den udfører, og hver handling vil blive registreret i en revisionslog, som du kan gennemgå. Når adgangstokenet er oprettet, får du instruktioner, som du kan kopiere og indsætte i din AI-agent."
       ],
       "The display name when sending an email from this alias.": [
-        "Visningsnavnet, når man sender en e-mail fra dette alias."
+        "Visningsnavnet, når du sender en e-mail fra dette alias."
       ],
       "The export will only contain vaults that you own.": [
         "Eksporten vil kun indeholde bokse, som du ejer."
@@ -2752,10 +2812,10 @@
         "Den eksporterede fil vil blive krypteret med PGP og kræver en stærk adgangssætning."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "De eksponerede oplysninger blev lækket fra en tredjepartstjeneste. Din ${ BRAND_NAME }-kontooplysninger er stadig sikre og krypterede. ${ learnMoreLink }"
+        "De eksponerede oplysninger blev lækket fra en tredjepartstjeneste. Dine ${ BRAND_NAME }-kontooplysninger er stadig sikre og krypterede. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
-        "Den ekstra adgangskode er påkrævet for at bruge ${ PASS_APP_NAME }. Den virker som en tillægskode til din ${ BRAND_NAME }-adgangskode."
+        "Den ekstra adgangskode er påkrævet for at bruge ${ PASS_APP_NAME }. Den virker som en ekstra adgangskode ud over din ${ BRAND_NAME }-adgangskode."
       ],
       "The folder is already here": [
         "Denne mappe eksisterer allerede her"
@@ -2768,10 +2828,10 @@
         "Gruppen er inviteret til en boks."
       ],
       "The secure link has been removed": [
-        "Det sikre link er blevet fjernet"
+        "Det sikre link er blevet fjernet."
       ],
       "The sign in was not confirmed in time.": [
-        "Login-forsøget blev ikke bekræftet i tide."
+        "Log ind blev ikke bekræftet i tide."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "Teksten, du forsøger at indsætte, er længere end den maksimalt tilladte længde på ${ maxLength } tegn."
@@ -2783,19 +2843,19 @@
         "Så kan du gå til ${ url } for at kopiere de instruktioner, der skal sendes til din AI-agent."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Denne eksport vil ikke være krypteret, og hvem som helst med adgang til den eksporterede fil vil kunne se dine adgangskoder. For en sikkerheds skyld bedes du slette den, når du er færdig med at bruge den."
+        "Denne eksport vil være ukrypteret, og hvem som helst med adgang til den eksporterede fil vil kunne se dine adgangskoder. For en sikkerheds skyld skal du slette den, når du er færdig med at bruge den."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Denne funktion er i øjeblikket eksperimentel på Linux. Sørg for, at dit system er opdateret."
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Denne funktion understøttes ikke i dit abonnement. Kontakt din administrator for at få adgang."
+        "Denne funktion understøttes ikke i dit abonnement. Kontakt din admin for at få adgang."
       ],
       "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
         "Denne funktion er ikke inkluderet i dit abonnement. Opgrader for at få adgang til den i din organisation."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
-        "Denne funktion kræver, at desktop-appen ${ PASS_APP_NAME } er installeret og kører under opsætningen."
+        "Denne funktion kræver, at ${ PASS_APP_NAME }-desktop-appen er installeret og kører under konfigurationen."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
         "Dette element deles i øjeblikket ikke med nogen. Inviter folk for at dele det med andre."
@@ -2803,23 +2863,26 @@
       "This mailbox will use your previous email.": [
         "Denne postkasse bruger din tidligere e-mail."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Dette gælder kun seere. Redigerere og admins kan altid se adgangskoder."
+      ],
       "This operation is irreversible.": [
         "Denne handling er irreversibel."
       ],
       "This operation is irreversible. All aliases using the domain ${ domainTextBold } will be deleted. Please note that once deleted, aliases can't be restored.": [
-        "Denne operation er irreversibel. Alle aliasser, der bruger domænet ${ domainTextBold }, vil blive slettet. Bemærk, at aliasser ikke kan gendannes, når de er slettet."
+        "Denne handling er irreversibel. Alle aliasser, der bruger domænet ${ domainTextBold }, vil blive slettet. Bemærk, at aliasser ikke kan gendannes, når de er slettet."
       ],
       "This option is currently not available on your browser.": [
-        "Denne mulighed er pt. ikke tilgængelig i din browser."
+        "Denne mulighed er i øjeblikket ikke tilgængelig i din browser."
       ],
       "This option is currently not available on your device.": [
-        "Denne mulighed er pt. ikke til stede på din enhed."
+        "Denne mulighed er i øjeblikket ikke tilgængelig på din enhed."
       ],
       "This setting is disabled on the organization level": [
-        "Denne indstilling er deaktiveret på organisationsniveau"
+        "Denne indstilling er deaktiveret på organisationsniveau."
       ],
       "This setting is enforced by your organization": [
-        "Denne indstilling håndhæves af din organisation"
+        "Denne indstilling håndhæves af din organisation."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Denne boks deles i øjeblikket ikke med nogen. Inviter folk for at dele den med andre."
@@ -2843,46 +2906,46 @@
         "For at migrere data fra en anden adgangskodeadministrator skal du gå til adgangskodeadministratoren, eksportere dine data og derefter uploade dem til ${ PASS_APP_NAME }. Når dine data er blevet importeret, skal du slette den eksporterede fil."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
-        "For at gennemgå dine importerede data skal du klikke på ${ PASS_APP_NAME } i din browsers værktøjslinje."
+        "For at gennemgå dine importerede data skal du klikke på ${ PASS_APP_NAME }-ikonet i din browsers værktøjslinje."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
-        "${ PASS_APP_NAME } kræver en ny browsertilladelse for at aktivere adgang med biometri."
+        "${ PASS_APP_NAME } kræver en ny browsertilladelse for at konfigurere adgang med biometri."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
-        "${ PASS_APP_NAME } kræver en ny browsertilladelse for at aktivere adgang med biometri. Efter du har accepteret den genindlæser browserudvidelsen. Åbn denne side igen bagefter."
+        "For at konfigurere adgang med biometri kræver ${ PASS_APP_NAME } en ny browsertilladelse. Efter du har accepteret den, genindlæses browserudvidelsen. Åbn denne side igen bagefter."
       ],
       "Trusted by over 50,000 business users and 100 million accounts around the world.": [
         "Betroet af over 50.000 erhvervsbrugere og 100 millioner konti over hele verden."
       ],
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public.": [
-        "Prøv nye ${ BRAND_NAME } funktioner, opdateringer og produkter, før de frigives til offentligheden."
+        "Prøv nye ${ BRAND_NAME }-funktioner, opdateringer og produkter, før de frigives til offentligheden."
       ],
       "Unable to copy to clipboard": [
-        "Kunne ikke kopiere til udklipsholder"
+        "Kunne ikke kopiere til udklipsholderen."
       ],
       "Unconfigured": [
         "Ikke konfigureret"
       ],
       "Unlimited aliases, 2FA, dark web monitor": [
-        "Ubegrænset antal aliasser, 2FA, overvågning af det mørke net"
+        "Ubegrænset antal aliaser, 2FA, overvågning af det mørke net"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
-        "Ubegrænset hide-my-email-aliasser og avanceret alias-styring"
+        "Ubegrænsede hide-my-email-aliasser og avanceret aliasstyring"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
         "Lås ${ PASS_SHORT_APP_NAME } op med biometri"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your ${ BRAND_NAME } password": [
-        "Lås op for ${ PASS_SHORT_APP_NAME } med din adgangskode til ${ BRAND_NAME }."
+        "Lås op for ${ PASS_SHORT_APP_NAME } med din adgangskode til ${ BRAND_NAME }"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "Lås ${ PASS_SHORT_APP_NAME } op med din backupadgangskode"
+        "Lås ${ PASS_SHORT_APP_NAME } op med din backupadgangskode."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
         "Lås op for ${ PASS_SHORT_APP_NAME } med din ekstra adgangskode"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
-        "Lås ${ PASS_SHORT_APP_NAME } op med din sekundære adgangskode"
+        "Lås ${ PASS_SHORT_APP_NAME } op med din anden adgangskode"
       ],
       "unlock the browser extension": [
         "låse op for browserudvidelsen"
@@ -2893,14 +2956,18 @@
       "Unverified": [
         "Ubekræftet"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Opdateret ${ updated } af ${ payload.targetCount } medlem",
+        "Opdateret ${ updated } af ${ payload.targetCount } medlemmer"
+      ],
       "Updated item": [
         "Opdaterede element"
       ],
       "Updating vault organization...": [
-        "Opdaterer boks-organisering..."
+        "Opdaterer boksorganisering..."
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Opgradér nu for at låse op for premium-funktioner"
+        "Opgradér for at låse op for premium-funktioner"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Opgrader til ${ PASS_APP_NAME } Plus for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
@@ -2912,41 +2979,44 @@
         "Opgrader dit abonnement for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
       ],
       "User's access removed": [
-        "Brugers adgang fjernet"
+        "Brugerens adgang er fjernet."
       ],
       "User's access successfully updated": [
-        "Brugers adgang opdateret"
+        "Brugers adgang er opdateret."
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Boksen \"${ payload.content.name }\" blev slettet"
+        "Boksen ”${ payload.content.name }” blev slettet."
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "Boksen \"${ payload.share.content.name }\" blev oprettet"
+        "Boksen ”${ payload.share.content.name }” blev oprettet."
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "Boksen \"${ payload.share.content.name }\" blev opdateret"
+        "Boksen ”${ payload.share.content.name }” blev opdateret."
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "Boksen \"${ share.content.name }\" blev fjernet."
+        "Boksen »${ share.content.name }« blev fjernet."
       ],
       "Vault access granted": [
-        "Adgang til boks(e) blev givet"
+        "Adgang til boks givet"
       ],
       "Vault organization successfully updated": [
-        "Boks-organisering opdateret"
+        "Organisationen af bokse er opdateret."
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
         "Boksdeling: ${ vaultMembersCount } medlem",
         "Boksdeling: ${ vaultMembersCount } medlemmer"
       ],
       "Verification code sent.": [
-        "Bekræftelseskode sendt."
+        "Bekræftelseskoden er sendt."
       ],
       "Viewer": [
-        "Seer"
+        "Læser"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Seere kan stadig bruge autofyld. De kan dog ikke se eller kopiere adgangskoder."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "Vi har problemer med at synkronisere data til dit lokale lager. Sørg for, at du har tilstrækkelig diskplads til, at ${ PASS_SHORT_APP_NAME } kan fungere optimalt."
+        "Vi har problemer med at synkronisere data til din lokale lagerplads. Sørg for, at du har tilstrækkelig diskplads til, at ${ PASS_SHORT_APP_NAME } kan fungere optimalt."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "Vi har opdaget, at du har ${ aliasCount } alias, som findes i SimpleLogin, men som mangler i ${ PASS_APP_NAME }. Vil du gerne importere det?",
@@ -2970,26 +3040,32 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Når der sendes en e-mail fra dette alias, vil e-mailen vise ${ emailSender } som afsender."
       ],
+      "When should members lose access?": [
+        "Hvornår skal medlemmerne miste adgangen?"
+      ],
       "You are about to create:": [
         "Du er ved at oprette:"
       ],
       "You can also define a PIN code to unlock ${ PASS_APP_NAME }": [
-        "Du kan også angive en pinkode til at låse op for ${ PASS_APP_NAME }"
+        "Du kan også angive en PIN-kode til at låse op for ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu bruge din ${ BRAND_NAME }-adgangskode til at tilgå ${ PASS_SHORT_APP_NAME } offline"
+        "Du kan nu bruge din ${ BRAND_NAME }-adgangskode til at tilgå ${ PASS_SHORT_APP_NAME } offline."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nu bruge din backupadgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }."
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu bruge din ekstra adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }"
+        "Du kan nu bruge din ekstra adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }."
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu bruge din anden adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }"
+        "Du kan nu bruge din anden adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }."
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Du kan når som helst konfigurere offlineadgang i indstillingerne for ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
-        "Du kan ikke ændre postkasserne for dette alias"
+        "Postkasserne for dette alias kan ikke ændres."
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
         "Du har ${ aliasCount } alias, som findes i SimpleLogin, men som mangler i ${ PASS_APP_NAME }. Vil du gerne synkronisere det?",
@@ -3021,22 +3097,22 @@
         "Du kan lukke denne fane."
       ],
       "You may need to grant accessibility permission to ${ PASS_APP_NAME }.": [
-        "Det kan være nødvendigt at give adgangstilladelse til ${ PASS_APP_NAME }."
+        "Det kan være nødvendigt at give ${ PASS_APP_NAME } tilgængelighedstilladelse."
       ],
       "You need a vault with edit permission before you can import items.": [
-        "Du skal have en boks med rediger-tilladelse, før du kan importer elementer."
+        "Du skal have en boks med redigeringstilladelse, før du kan importere elementer."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
-        "Du har ikke længere adgang til nogle bokse eller elementer, fordi din gruppe ${ groupName }s adgang blev fjernet."
+        "Du har ikke længere adgang til nogle bokse eller elementer, fordi adgangen for din gruppe ${ groupName } blev fjernet."
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
-        "Du har nu adgang til \"Element ${ itemName }\", fordi din gruppe ${ groupName } har fået adgang."
+        "Du har nu adgang til »Element ${ itemName }«, fordi din gruppe ${ groupName } har fået adgang."
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "Du har nu adgang til \"Boks ${ vaultName }\", fordi din gruppe ${ groupName } har fået adgang."
+        "Du har nu adgang til »Boks ${ vaultName }«, fordi din gruppe ${ groupName } har fået adgang."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "Du får mulighed for at tilpasse dine domæneindstillinger (catch-all e-mail-alias, standardvisningsnavn for aliasser osv.), når du har bekræftet dit domæne."
+        "Du får mulighed for at tilpasse dine domæneindstillinger (catch-all-e-mail-aliaser, standardvisningsnavn for aliasser osv.), når du har bekræftet dit domæne."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "Du bliver logget ud og skal logge ind igen på alle dine andre enheder."
@@ -3057,31 +3133,34 @@
         "Du vil ikke længere have adgang til deling, 2FA og andre avancerede funktioner i ${ PASS_APP_NAME }"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Du vil ikke længere have adgang til deling, 2FA, betalingskort og andre avancerede funktioner i ${ PASS_APP_NAME }"
+        "Du vil ikke længere have adgang til deling, 2FA, betalingskort og andre avancerede funktioner i ${ PASS_APP_NAME }."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
-        "Du skal bruge denne pinkode til at låse ${ PASS_APP_NAME } op, når den låses automatisk efter en periode med inaktivitet."
+        "Du skal bruge denne PIN til at låse ${ PASS_APP_NAME } op, når den låses automatisk efter en periode med inaktivitet."
       ],
       "You're invited to a vault.": [
         "Du er inviteret til en boks."
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Din adgang fjernes den ${ expirationDate }"
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "Din konto er begrænset, fordi din organisation har håndhævet to-faktor-godkendelse. Aktivér to-faktor-godkendelse i dine kontoindstillinger, eller kontakt din administrator."
+        "Din konto er begrænset, fordi din organisation har håndhævet tofaktorgodkendelse. Aktivér tofaktorgodkendelse i kontoindstillingerne, eller kontakt din administrator."
       ],
       "your domain": [
         "dit domæne"
       ],
       "Your files will be encrypted and then saved": [
-        "Din filer vil blive krypteret og derefter gemt"
+        "Dine filer vil blive krypteret og derefter gemt"
       ],
       "Your information was found on ${ displayedDate }": [
-        "Dine oplysninger blev fundet ${ displayedDate }"
+        "Dine oplysninger blev fundet den ${ displayedDate }"
       ],
       "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
-        "Din organisation tillader ikke brugen af 2FA-koder opbevaret i ${ PASS_APP_NAME }"
+        "Din organisation tillader ikke brugen af 2FA-koder lagret i ${ PASS_APP_NAME }."
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Din organisation tillader ikke brugen af adgangsnøgler opbevaret i ${ PASS_APP_NAME }"
+        "Din organisation tillader ikke brugen af adgangsnøgler lagret i ${ PASS_APP_NAME }."
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Din organisation kræver, at du sikrer din adgang til ${ PASS_APP_NAME }"
@@ -3161,7 +3240,7 @@
       ],
       "${ usageCount } login": [
         "${ usageCount } login",
-        "${ usageCount } logins"
+        "${ usageCount } login"
       ],
       "${ years } year": [
         "${ years } år",
@@ -3204,10 +3283,10 @@
         "24 timer"
       ],
       "2FA secret key (TOTP)": [
-        "2FA hemmelig nøgle (TOTP)"
+        "2FA-hemmelig nøgle (TOTP)"
       ],
       "2FA token (TOTP)": [
-        "2FA token (TOTP)"
+        "2FA-token (TOTP)"
       ],
       "30 days": [
         "30 dage"
@@ -3225,7 +3304,13 @@
         "7 dage"
       ],
       "A-Z": [
-        "A-Z"
+        "A-Å"
+      ],
+      "Access expires": [
+        "Adgang udløber"
+      ],
+      "Access settings": [
+        "Adgangsindstillinger"
       ],
       "Access tokens": [
         "Adgangstokens"
@@ -3255,7 +3340,7 @@
         "Adresse"
       ],
       "Address details": [
-        "Adresseoplysninger"
+        "Adressedetaljer"
       ],
       "Advanced": [
         "Avanceret"
@@ -3267,7 +3352,7 @@
         "Alias-adresse"
       ],
       "Alias address (disabled)": [
-        "Alias-adresse (deaktiveret)"
+        "Aliasadresse (deaktiveret)"
       ],
       "Aliases": [
         "Aliasser"
@@ -3279,13 +3364,13 @@
         "Alle elementer"
       ],
       "Allow viewers to see passwords": [
-        "Tillad at seere kan se adgangskoder"
+        "Tillad læsere at se adgangskoder"
       ],
       "Alphabetical": [
         "Alfabetisk"
       ],
       "Always show username field": [
-        "Vis altid brugernavn-feltet"
+        "Vis altid brugernavnfeltet"
       ],
       "API Credential": [
         "API-legitimation"
@@ -3297,7 +3382,7 @@
         "Applikationslogs"
       ],
       "Auto-lock after": [
-        "Lås automatisk efter"
+        "Automatisk lås efter"
       ],
       "Backup password": [
         "Backupadgangskode"
@@ -3309,7 +3394,7 @@
         "Banknavn"
       ],
       "Basic": [
-        "Basal"
+        "Grundlæggende"
       ],
       "Beta Access": [
         "Beta-adgang"
@@ -3342,7 +3427,7 @@
         "Kort"
       ],
       "Catch-All": [
-        "Catch-All"
+        "Catch-all"
       ],
       "Check": [
         "Tjek"
@@ -3372,13 +3457,13 @@
         "Bekræft mappenavn"
       ],
       "Confirm vault name": [
-        "Bekræft boks-navn"
+        "Bekræft boksnavn"
       ],
       "Contact created ${ time } ago.": [
         "Kontakt oprettet for ${ time } siden."
       ],
       "Contact details": [
-        "Kontaktoplysninger"
+        "Kontaktdetaljer"
       ],
       "Contacts": [
         "Kontakter"
@@ -3393,7 +3478,7 @@
         "Land eller region"
       ],
       "County": [
-        "Land"
+        "Amt"
       ],
       "Create a credit card": [
         "Opret et betalingskort"
@@ -3414,7 +3499,7 @@
         "Opret en krypteret note"
       ],
       "Create an Identity": [
-        "Opret en identitet"
+        "Opret identitet"
       ],
       "Create lock": [
         "Opret lås"
@@ -3423,16 +3508,19 @@
         "Opret ny boks"
       ],
       "Created at": [
-        "Oprettet kl."
+        "Oprettet"
       ],
       "Credit cards": [
         "Betalingskort"
       ],
       "Crypto Wallet": [
-        "Wallet til kryptovaluta"
+        "Kryptopung"
       ],
       "Custom": [
         "Brugerdefineret"
+      ],
+      "Custom date…": [
+        "Brugerdefineret dato…"
       ],
       "Custom expiration (minutes)": [
         "Brugerdefineret udløb (minutter)"
@@ -3465,7 +3553,7 @@
         "DNS"
       ],
       "Doctor": [
-        "Praktiserende læge"
+        "Læge"
       ],
       "Domain": [
         "Domæne"
@@ -3480,7 +3568,7 @@
         "Påmind mig ikke igen"
       ],
       "Download logs": [
-        "Hent logfiler"
+        "Download logfiler"
       ],
       "Driver License": [
         "Kørekort"
@@ -3495,7 +3583,7 @@
         "E-mail (nyt alias)"
       ],
       "Email address": [
-        "E-mail"
+        "E-mailadresse"
       ],
       "Email or username": [
         "E-mail eller brugernavn"
@@ -3516,7 +3604,7 @@
         "Nøjagtigt værtsmatch"
       ],
       "Exact URL matching": [
-        "Nøjagtig URL-matching"
+        "Nøjagtig URL-matchning"
       ],
       "Expiration date": [
         "Udløbsdato"
@@ -3579,7 +3667,7 @@
         "Til éngangsdeling"
       ],
       "For security reasons, ${ PASS_SHORT_APP_NAME } automatically locks itself after 10 minutes of inactivity.": [
-        "Af sikkerhedsmæssige årsager låser ${ PASS_SHORT_APP_NAME } automatisk sig selv efter 10 minutters inaktivitet."
+        "Af sikkerhedsmæssige årsager låser ${ PASS_SHORT_APP_NAME } sig automatisk efter 10 minutters inaktivitet."
       ],
       "Forwards to": [
         "Videresender til"
@@ -3591,7 +3679,7 @@
         "Gratis for evigt"
       ],
       "Full Name": [
-        "Fulde navn"
+        "Fuldt navn"
       ],
       "Gender": [
         "Køn"
@@ -3654,7 +3742,7 @@
         "Identitet"
       ],
       "Import": [
-        "Importér"
+        "Import"
       ],
       "Import passwords": [
         "Importér adgangskoder"
@@ -3663,7 +3751,16 @@
         "Importeret fra: "
       ],
       "Imported on : ": [
-        "Importeret : "
+        "Importeret: "
+      ],
+      "In 1 day": [
+        "Om 1 dag"
+      ],
+      "In 1 month": [
+        "Om 1 måned"
+      ],
+      "In 1 week": [
+        "Om 1 uge"
       ],
       "In the past week": [
         "I den forløbne uge"
@@ -3678,7 +3775,7 @@
         "Info"
       ],
       "Instagram handle": [
-        "Instagram - brugernavn"
+        "Instagram-handle"
       ],
       "Install and continue": [
         "Installér og fortsæt"
@@ -3699,7 +3796,7 @@
         "Udstedende land"
       ],
       "Issuing State/Country": [
-        "Stat/Land"
+        "Udstedende stat/land"
       ],
       "Item ID": [
         "Element-ID"
@@ -3741,19 +3838,19 @@
         "Seneste import"
       ],
       "Learn more": [
-        "Lær mere"
+        "Få mere at vide"
       ],
       "License": [
-        "Licens"
+        "Kørekort"
       ],
       "License Key": [
         "Licensnøgle"
       ],
       "License number": [
-        "Licensnummer"
+        "Kørekortnummer"
       ],
       "License Number": [
-        "Licensnummer"
+        "Kørekortnummer"
       ],
       "LinkedIn account": [
         "LinkedIn-konto"
@@ -3765,7 +3862,7 @@
         "Login"
       ],
       "Logins": [
-        "Logins"
+        "Login"
       ],
       "macOS": [
         "macOS"
@@ -3774,25 +3871,25 @@
         "Postkasser"
       ],
       "Make all admins": [
-        "Gør alle til administratorer"
+        "Gør alle til admin'er"
       ],
       "Make all editors": [
         "Gør alle til redaktører"
       ],
       "Make all managers": [
-        "Gør alle til administratorer"
+        "Gør alle til ledere"
       ],
       "Make all viewers": [
         "Gør alle til seere"
       ],
       "Make it your own.": [
-        "Gør den til dit eget."
+        "Gør det til dit eget."
       ],
       "max views reached": [
-        "maks. visninger opnået"
+        "maks. visninger nået"
       ],
       "Medical Conditions": [
-        "Medicinske forhold"
+        "Medicinske tilstande"
       ],
       "Medical Record": [
         "Medicinsk journal"
@@ -3810,13 +3907,16 @@
         "Medlemmer"
       ],
       "Membership": [
-        "Medlemsskab"
+        "Medlemskab"
       ],
       "Membership ID": [
-        "Medlem-ID"
+        "Medlems-ID"
       ],
       "Middle name": [
         "Mellemnavn"
+      ],
+      "Mixed": [
+        "Blandet"
       ],
       "Modified": [
         "Ændret"
@@ -3891,7 +3991,7 @@
         "Ældste til nyeste"
       ],
       "Open-source password manager for effortless protection.": [
-        "Open source-adgangskodehåndtering til ubesværet beskyttelse."
+        "Open source-adgangskodeadministrator til ubesværet beskyttelse."
       ],
       "Operating System": [
         "Operativsystem"
@@ -3942,7 +4042,7 @@
         "Privat"
       ],
       "Personal details": [
-        "Personlige oplysninger"
+        "Personlige detaljer"
       ],
       "Personal website": [
         "Personligt websted"
@@ -3957,10 +4057,10 @@
         "Telefonnummer"
       ],
       "PIN": [
-        "Pinkode"
+        "PIN"
       ],
       "PIN code": [
-        "Pinkode"
+        "PIN-kode"
       ],
       "Plus": [
         "Plus"
@@ -3975,7 +4075,7 @@
         "Præfiks"
       ],
       "Premium domain": [
-        "Premium domæne"
+        "Premiumdomæne"
       ],
       "Priority:": [
         "Prioritet:"
@@ -4008,10 +4108,10 @@
         "Seneste"
       ],
       "Record Number": [
-        "Optegnelsesnummer"
+        "Journalnummer"
       ],
       "Reddit handle": [
-        "Reddit-brugernavn"
+        "Reddit-handle"
       ],
       "Regular expression": [
         "Regulært udtryk"
@@ -4026,7 +4126,7 @@
         "Anmeld et problem"
       ],
       "Restore all items": [
-        "Gendan alle emner"
+        "Genopret alle elementer"
       ],
       "Reveal password": [
         "Vis adgangskode"
@@ -4035,7 +4135,7 @@
         "Belønningsprogram"
       ],
       "Routing Number": [
-        "Registreringsnummer"
+        "Routingnummer"
       ],
       "Scrollable content": [
         "Indhold, der kan scrolles"
@@ -4050,7 +4150,7 @@
         "Sikre links"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions.": [
-        "Gem, del og log automatisk ind på dine konti med ${ PASS_APP_NAME } ved hjælp af end-to-end-kryptering, som millioner har tillid til."
+        "Gem, del og log automatisk ind på dine konti på en sikker måde med ${ PASS_APP_NAME } ved hjælp af end-to-end-kryptering, der er betroet af millioner."
       ],
       "Security": [
         "Sikkerhed"
@@ -4064,6 +4164,9 @@
       "Seed Phrase": [
         "Seedfrase"
       ],
+      "Select a date": [
+        "Vælg en dato"
+      ],
       "Select a domain": [
         "Vælg et domæne"
       ],
@@ -4074,7 +4177,7 @@
         "Vælg dit foretrukne sprog"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "Vælg den boks, hvor SimpleLogin-alias skal importeres til"
+        "Vælg den boks, hvor SimpleLogin-aliasser skal importeres til"
       ],
       "Select theme": [
         "Vælg tema"
@@ -4086,7 +4189,7 @@
         "Vælg dit tema"
       ],
       "Selected": [
-        "Valgte"
+        "Valgt"
       ],
       "Server": [
         "Server"
@@ -4116,16 +4219,16 @@
         "Vis websteders favicon"
       ],
       "Social security": [
-        "Socialsikring"
+        "Social sikring"
       ],
       "Social Security": [
         "Social sikring"
       ],
       "Social security number": [
-        "CPR-nummer (personnummer)"
+        "CPR-nummer"
       ],
       "Software license": [
-        "Software-licens"
+        "Softwarelicens"
       ],
       "Special characters (!&*)": [
         "Specielle tegn (!&*)"
@@ -4173,7 +4276,7 @@
         "Mål:"
       ],
       "Tax number": [
-        "Afgiftsnummer"
+        "Skattenummer"
       ],
       "Technology": [
         "Teknologi"
@@ -4251,13 +4354,13 @@
         "Unavngivet element"
       ],
       "Unnamed note": [
-        "Unavngivet note"
+        "Unavngiven note"
       ],
       "Unnamed SSH key": [
-        "Unavngivet SSH-nøgle"
+        "Unavngiven SSH-nøgle"
       ],
       "Unnamed WiFi item": [
-        "Unavngivet WiFi-element"
+        "Unavngivet wi-fi-element"
       ],
       "Unspecified": [
         "Uspecificeret"
@@ -4266,10 +4369,10 @@
         "Unavngivet"
       ],
       "Update": [
-        "Opdatér"
+        "Opdater"
       ],
       "URL wildcard pattern": [
-        "URL-wildcarddomæne"
+        "URL-jokertegnsmønster"
       ],
       "Use ${ PASS_APP_NAME } as SSH agent": [
         "Brug ${ PASS_APP_NAME } som SSH-agent"
@@ -4290,7 +4393,7 @@
         "Værdi:"
       ],
       "Vault access": [
-        "Adgang til boksen"
+        "Boksadgang"
       ],
       "Vault ID": [
         "Boks-ID"
@@ -4311,13 +4414,13 @@
         "VPN-enheder"
       ],
       "VPN Speed": [
-        "VPN hastighed"
+        "VPN-hastighed"
       ],
       "Vulnerable": [
         "Sårbar"
       ],
       "Wallet Name": [
-        "Wallet-navn"
+        "Pungnavn"
       ],
       "Weak": [
         "Svag"
@@ -4326,13 +4429,13 @@
         "Websted"
       ],
       "Websites": [
-        "Websider"
+        "Websteder"
       ],
       "What's included": [
         "Hvad der er inkluderet"
       ],
       "WiFi network": [
-        "WiFi-netværk"
+        "Wi-fi-netværk"
       ],
       "Windows": [
         "Windows"
@@ -4341,13 +4444,13 @@
         "Arbejdsdetaljer"
       ],
       "Work email": [
-        "Arbejdsmail"
+        "Arbejds-e-mail"
       ],
       "Work phone number": [
         "Arbejdstelefonnummer"
       ],
       "X handle": [
-        "X-navn"
+        "X-handle"
       ],
       "Yahoo account": [
         "Yahoo-konto"
@@ -4356,7 +4459,7 @@
         "Du er ved at oprette"
       ],
       "You can choose between PIN code, biometrics, or your account password to unlock.": [
-        "Du kan vælge mellem pinkode, biometri eller din kontoadgangskode for at låse op."
+        "Du kan vælge mellem PIN-kode, biometri eller din kontoadgangskode for at låse op."
       ],
       "Your domain": [
         "Dit domæne"
@@ -4365,7 +4468,7 @@
         "Dine adgangskoder. Overalt."
       ],
       "ZIP": [
-        "ZIP-fil"
+        "ZIP"
       ],
       "ZIP or Postal code": [
         "Postnummer"
@@ -4384,7 +4487,7 @@
     },
     "Log preference": {
       "Enable ${ reason }": [
-        "Aktiver ${ reason }"
+        "Aktivér ${ reason }"
       ]
     },
     "Medium": {
@@ -4398,13 +4501,13 @@
         "${ count } elementer"
       ],
       "'Starts with' matching rule": [
-        "Matchende regel for \"Begynder med\""
+        "Matchningsregel for ”Begynder med”"
       ],
       "Exact (sub) domain matching rule": [
-        "Nøjagtig (under) domænematchregel"
+        "Nøjagtig matchningsregel for (under)domæne"
       ],
       "Exact URL matching rule": [
-        "Nøjagtig URL-matchende regel"
+        "Nøjagtig matchningsregel for URL"
       ],
       "Never fill with this exact URL": [
         "Udfyld aldrig med denne nøjagtige URL"
@@ -4413,7 +4516,7 @@
         "Regel for regulært udtryk"
       ],
       "Wildcard pattern matching rule": [
-        "Regel for wildcardmønster"
+        "Matchningsregel for jokertegnsmønster"
       ],
       "You can drag and drop the selected item to another vault": [
         "Du kan trække og slippe det valgte element til en anden boks",
@@ -4431,7 +4534,7 @@
         "Kommandolinjegrænseflade (CLI)"
       ],
       "Detailed activity logs": [
-        "Detaljeret aktivitetslogs"
+        "Detaljerede aktivitetslogs"
       ],
       "Enterprise policies": [
         "Enterprise-politikker"
@@ -4463,7 +4566,7 @@
         "${ reason } er blevet aktiveret"
       ],
       "Access token deleted": [
-        "Adgangstoken slettet"
+        "Adgangstokenet er slettet."
       ]
     },
     "Option": {
@@ -4474,7 +4577,7 @@
         "Bindestreger"
       ],
       "Memorable Password": [
-        "Huskværdig adgangskode"
+        "Huskbar adgangskode"
       ],
       "Numbers": [
         "Tal"
@@ -4497,20 +4600,20 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "\"${ file.name }\" kunne ikke uploades."
+        "”${ file.name }” kunne ikke uploades."
       ],
       "\"${ filename }\" could not be imported.": [
-        "\"${ filename }\" kunne ikke importeres."
+        "”${ filename }” kunne ikke importeres."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "\"${ filename }\" er for stor til upload. Den maksimale tilladte størrelse er (${ maxFileSizeInMB })"
+        "”${ filename }” er for stor til upload. Den maksimale tilladte størrelse er (${ maxFileSizeInMB })."
       ],
       "${ filesCount } file": [
         "${ filesCount } fil",
         "${ filesCount } filer"
       ],
       "Attachments": [
-        "Vedhæftede filer"
+        "Vedhæftninger"
       ],
       "Choose a file or drag it here": [
         "Vælg en fil eller træk den hertil"
@@ -4537,7 +4640,7 @@
         "Eksport af filer"
       ],
       "Failed linking files to item": [
-        "Kunne ikke linke filer til element"
+        "Det lykkedes ikke at linke filerne til elementet."
       ],
       "File": [
         "Fil"
@@ -4549,13 +4652,13 @@
         "Hvis aktiveret, vil alle dine filer blive downloadet ved eksport. Dette kan tage noget tid afhængigt af din internetforbindelse."
       ],
       "If your data contains file attachments, they will not be imported.": [
-        "Hvis dine data indeholder vedhæftede filer, vil de ikke blive importeret."
+        "Hvis dine data indeholder filvedhæftninger, vil de ikke blive importeret."
       ],
       "Include file attachments": [
         "Medtag filvedhæftninger"
       ],
       "Not enough available storage space for the selected files.": [
-        "Ikke nok tilgængelig lagerplads til de valgte filer."
+        "Der er ikke nok tilgængelig lagerplads til de valgte filer."
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
         "Når filen er slettet, kan den stadig gendannes fra elementets historik."
@@ -4573,22 +4676,22 @@
         "Omdøb"
       ],
       "Restore": [
-        "Gendan"
+        "Genopret"
       ],
       "Some files are too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "Nogle filer er for store til upload. Den maksimale tilladte størrelse er (${ maxFileSizeInMB })"
+        "Nogle filer er for store til upload. Den maksimale tilladte størrelse er (${ maxFileSizeInMB })."
       ],
       "The exported file attachments will not be encrypted.": [
         "De eksporterede filvedhæftninger vil ikke blive krypteret."
       ],
       "The file you are trying to import is empty": [
-        "Filen du prøver at importere er tom"
+        "Filen, du prøver at importere, er tom."
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "Denne funktion understøttes ikke i dit abonnement. ${ upgradeLink }"
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Denne funktion understøttes ikke i dit abonnement. Kontakt din administrator for at få adgang."
+        "Denne funktion understøttes ikke i dit abonnement. Kontakt din admin for at få adgang."
       ],
       "Total files: ": [
         "Filer i alt: "
@@ -4603,7 +4706,7 @@
         "Upload filer fra din enhed."
       ],
       "You can attach files to items for a better organization": [
-        "Du kan vedhæfte filer til elementer for at få en bedre organisering"
+        "Du kan vedhæfte filer til elementer for at få en bedre organisering."
       ]
     },
     "pass_upsell_2026: Action": {
@@ -4613,7 +4716,7 @@
     },
     "PassOnboardingOffer": {
       "${ plusTitle } Lifetime for ${ plusLifetimePrice }": [
-        "${ plusTitle } Lifetime for ${ plusLifetimePrice }"
+        "${ plusTitle } på livstid for ${ plusLifetimePrice }"
       ],
       "${ price }/month": [
         "${ price }/måned"
@@ -4621,12 +4724,12 @@
     },
     "Permission": {
       "Will require a permission from your browser": [
-        "Vil kræve en tilladelse fra din browser"
+        "Det vil kræve en tilladelse fra din browser."
       ]
     },
     "Placeholder": {
       "Add 2FA secret key": [
-        "Tilføj 2FA hemmelig nøgle"
+        "Tilføj hemmelig 2FA-nøgle"
       ],
       "Add hidden text": [
         "Tilføj skjult tekst"
@@ -4662,10 +4765,10 @@
         "f.eks. mit automatiseringsscript"
       ],
       "E.g., ": [
-        "F.eks., "
+        "F.eks. "
       ],
       "Email address": [
-        "E-mail"
+        "E-mailadresse"
       ],
       "Enter a note...": [
         "Indtast en note..."
@@ -4695,7 +4798,7 @@
         "MM/ÅÅ"
       ],
       "my-domain.com": [
-        "my-domain.com"
+        "mit-domæne.dk"
       ],
       "Name displayed in emails": [
         "Navn vist i e-mails"
@@ -4710,10 +4813,10 @@
         "Vælg en boks"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
+        "Beskriv problemet, og angiv eventuelle fejlbeskeder"
       ],
       "Retype \"${ name }\" to confirm deletion": [
-        "Indtast \"${ name }\" igen for at bekræfte sletning"
+        "Indtast »${ name }« igen for at bekræfte sletning."
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Søg ${ pluralItemType } i ${ vaultName }"
@@ -4748,30 +4851,30 @@
     },
     "Result": {
       "Enter a URL to check if it matches the current rule": [
-        "Indtast en URL for at tjekke om den matcher den nuværende regel"
+        "Indtast en URL for at tjekke, om den matcher den nuværende regel."
       ],
       "This URL will be blocked from autofill": [
-        "Denne URL vil blive blokeret fra autofyld"
+        "Denne URL vil blive blokeret for autofyld."
       ],
       "This URL will NOT be blocked from autofill": [
-        "Denne URL vil IKKE blive blokeret fra autofyld"
+        "Denne URL vil IKKE blive blokeret for autofyld."
       ],
       "URL doesn't match the rule": [
-        "URL matcher ikke reglen"
+        "URL'en matcher ikke reglen."
       ],
       "URL matches the rule": [
-        "URL matcher reglen"
+        "URL'en matcher reglen."
       ]
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } og ${ remainingCount } andre potentielle lækager fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
+        "${ name } og ${ remainingCount } andre potentielle lækager blev fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } og 1 anden potentiel lækage fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
+        "${ name } og 1 anden potentiel lækage blev fundet. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Et potentielt ${ name } læk blev opdaget. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
+        "En potentiel ${ name }-lækage blev opdaget. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Dine oplysninger blev fundet i mindst én datalækage. Tænd for ${ DARK_WEB_MONITORING_NAME } for at se detaljer. ${ link }"
@@ -4779,7 +4882,7 @@
     },
     "sso": {
       "Approve or deny it now": [
-        "Godkend eller nægt det nu"
+        "Godkend eller nægt det"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Indtast bekræftelseskoden, vi sendte til din anden enhed."
@@ -4788,16 +4891,16 @@
         "Hvis du ikke har anmodet om dette, så annuller det nu."
       ],
       "Invalid confirmation code": [
-        "Ugyldig bekræftelseskode"
+        "Bekræftelseskoden er ugyldig."
       ],
       "No, it wasn’t me": [
         "Nej, det var ikke mig"
       ],
       "Sign-in confirmed": [
-        "Login bekræftet"
+        "Log ind bekræftet"
       ],
       "Sign-in failed": [
-        "Log-ind mislykkedes"
+        "Login mislykkedes."
       ],
       "Sign-in rejected": [
         "Log ind afvist"
@@ -4826,7 +4929,7 @@
         "Afventende aktivering"
       ],
       "Pending admin activation": [
-        "Afventende administratoraktivering"
+        "Afventende adminaktivering"
       ],
       "Rejected": [
         "Afvist"
@@ -4854,78 +4957,78 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Synkronisering af aliasser er aktiveret. SimpleLogin-alias kan tage lidt tid at synkronisere"
+        "Synkronisering af aliasser er aktiveret. SimpleLogin-aliasser kan tage lidt tid at synkronisere."
       ],
       "Catch-all setting successfully disabled": [
-        "Catch-all-indstilling deaktiveret"
+        "Catch-all-indstillingen er deaktiveret."
       ],
       "Catch-all setting successfully enabled": [
-        "Catch-all-indstilling aktiveret"
+        "Catch-all-indstillingen er aktiveret."
       ],
       "Contact successfully blocked": [
-        "Kontakt blokeret"
+        "Kontakten er blokeret."
       ],
       "Contact successfully created": [
-        "Kontakt oprettet"
+        "Kontakten er oprettet."
       ],
       "Contact successfully deleted": [
-        "Kontakt slettet"
+        "Kontakten er slettet."
       ],
       "Contact successfully unblocked": [
-        "Blokering fjernet fra kontakt"
+        "Kontakten er afblokeret."
       ],
       "Default domain successfully updated": [
-        "Standarddomæne opdateret"
+        "Standarddomænet er opdateret."
       ],
       "Default mailbox successfully updated": [
-        "Standardpostkasse opdateret"
+        "Standardpostkassen er opdateret."
       ],
       "Display name successfully updated": [
-        "Visningsnavn opdateret"
+        "Visningsnavnet er opdateret."
       ],
       "Domain ownership verified. You can now set up MX record.": [
-        "Ejerskab af domæne bekræftet. Du kan nu indstille MX record."
+        "Domæneejerskabet er bekræftet. Du kan nu konfigurere MX-posten."
       ],
       "Domain successfully deleted": [
-        "Domæne slettet"
+        "Domænet er slettet."
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Domænet er blevet verificeret. Dit domæne kan begynde at modtage e-mails og oprette aliasser"
+        "Domænet er verificeret. Dit domæne kan begynde at modtage e-mails og oprette aliaser."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
-        "Elementer kan ikke indeholder mere end ${ share.targetMaxMembers } bruger.",
-        "Elementer kan ikke indeholder mere end ${ share.targetMaxMembers } brugere."
+        "Elementer kan ikke indeholde mere end ${ share.targetMaxMembers } bruger.",
+        "Elementer kan ikke indeholde mere end ${ share.targetMaxMembers } brugere."
       ],
       "Mailbox change successfully cancelled": [
-        "Ændring af postkasse annulleret"
+        "Ændringen af postkassen er annulleret."
       ],
       "Mailbox successfully deleted": [
-        "Postkasse slettet"
+        "Postkassen er slettet."
       ],
       "Mailbox successfully verified": [
-        "Postkasse verificeret"
+        "Postkassen er verificeret."
       ],
       "Mailboxes successfully updated": [
-        "Postkasser opdateret"
+        "Postkasserne er opdateret."
       ],
       "Random prefix generation successfully disabled": [
-        "Tilfældig præfiksgenerering deaktiveret"
+        "Tilfældig præfiksgenerering er deaktiveret."
       ],
       "Random prefix generation successfully enabled": [
-        "Tilfældig præfiksgenerering aktiveret"
+        "Tilfældig præfiksgenerering er aktiveret."
       ],
       "SSH agent successfully started": [
-        "SSH-agent startet"
+        "SSH-agenten er startet."
       ],
       "SSH agent successfully stopped": [
-        "SSH-agent stoppet"
+        "SSH-agenten er stoppet."
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "Bokse kan ikke indeholder mere end ${ targetMaxMembers } bruger.",
-        "Bokse kan ikke indeholder mere end ${ targetMaxMembers } brugere."
+        "Bokse kan ikke indeholde mere end ${ targetMaxMembers } bruger.",
+        "Bokse kan ikke indeholde mere end ${ targetMaxMembers } brugere."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Bekræftelsesmail sendt. Tjek din indbakke for at bekræfte din postkasse."
+        "Bekræftelsesmailen er sendt. Tjek din indbakke for at bekræfte din postkasse."
       ]
     },
     "Theme": {
@@ -4941,8 +5044,8 @@
     },
     "Time unit for duration; displayed in the time picker": {
       "${ hours } h": [
-        "${ hours }. time",
-        "${ hours } timer"
+        "${ hours } t",
+        "${ hours } t"
       ],
       "${ hoursInt }.5 h": [
         "${ hoursInt },5 t",
@@ -4969,10 +5072,13 @@
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } adresser"
+        "${ BRAND_NAME }-adresser"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Udløb af adgang"
       ],
       "Access tokens are not included in your plan": [
         "Adgangstokens er ikke inkluderet i dit abonnement"
@@ -4990,7 +5096,7 @@
         "Aktivitet"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Aktivitet for \"${ token.Name }\""
+        "Aktivitet for ”${ token.Name }”"
       ],
       "Add an account": [
         "Tilføj en konto"
@@ -5002,22 +5108,22 @@
         "Tilføj postkasse"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
-        "Juster adfærden for autofyld for at ændre, hvor logins foreslås."
+        "Juster adfærden for autofyld for at ændre, hvor der foreslås login."
       ],
       "Agent setup instructions": [
-        "Instruktioner til opsætning af agent"
+        "Instruktioner til konfiguration af agenten"
       ],
       "Alias contacts": [
-        "Alias-kontakter"
+        "Aliaskontakter"
       ],
       "Aliases": [
-        "Aliasser"
+        "Aliaser"
       ],
       "Auto create/on the fly alias": [
-        "Opret automatisk/på farten alias"
+        "Opret automatisk alias med det samme"
       ],
       "Auto-lock update": [
-        "Autolås-opdatering"
+        "Opdatering af automatisk lås"
       ],
       "Blocked addresses": [
         "Blokerede adresser"
@@ -5050,7 +5156,7 @@
         "Kompromitteret adgangskode"
       ],
       "Compromised passwords": [
-        "Kompromitteret adgangskoder"
+        "Kompromitterede adgangskoder"
       ],
       "Confirm extra password": [
         "Bekræft ekstra adgangskode"
@@ -5059,7 +5165,7 @@
         "Bekræft identitet"
       ],
       "Confirm PIN code": [
-        "Bekræft pinkode"
+        "Bekræft PIN-kode"
       ],
       "Confirm your email": [
         "Bekræft din e-mail"
@@ -5077,16 +5183,16 @@
         "Opret kontakt"
       ],
       "Create folder in \"${ vaultName }\"": [
-        "Opret mappe i \"${ vaultName }\""
+        "Opret mappe i ”${ vaultName }”"
       ],
       "Create new access token": [
-        "Opret ny adgangstoken"
+        "Opret nyt adgangstoken"
       ],
       "Create PIN code": [
-        "Opret pinkode"
+        "Opret PIN-kode"
       ],
       "Create subfolder in \"${ folderName }\"": [
-        "Opret undermappe i \"${ folderName }\""
+        "Opret undermappe i ”${ folderName }”"
       ],
       "Created": [
         "Oprettet"
@@ -5101,7 +5207,7 @@
         "Brugerdomæner"
       ],
       "Custom email monitoring": [
-        "Monitorering af brugerdefinerede e-mails"
+        "Overvågning af brugerdefinerede e-mails"
       ],
       "Custom emails": [
         "Brugerdefinerede e-mails"
@@ -5110,7 +5216,7 @@
         "Standard"
       ],
       "Default Display Name": [
-        "Standard visningsnavn"
+        "Standardvisningsnavn"
       ],
       "Delete ${ deletedItemsCount } item?": [
         "Slet ${ deletedItemsCount } element?",
@@ -5123,7 +5229,7 @@
         "Slet domæne"
       ],
       "Delete folder \"${ name }\"?": [
-        "Slet mappen “${ name }\"?"
+        "Slet mappen »${ name }«?"
       ],
       "Delete mailbox": [
         "Slet postkasse"
@@ -5132,7 +5238,7 @@
         "Slet dette element?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Slet boksen \"${ name }\"?"
+        "Slet boksen »${ name }«?"
       ],
       "Did you know?": [
         "Vidste du?"
@@ -5141,10 +5247,10 @@
         "Kassér ændringer?"
       ],
       "DKIM (Optional)": [
-        "DKIM (Valgfri)"
+        "DKIM (valgfri)"
       ],
       "DMARC (Optional)": [
-        "DMARC (Valgfri)"
+        "DMARC (valgfri)"
       ],
       "Domain": [
         "Domæne"
@@ -5165,13 +5271,13 @@
         "Indtast din ${ BRAND_NAME }-adgangskode"
       ],
       "Enter your backup password": [
-        "Indtast din sikkerhedskopi-adgangskode"
+        "Indtast din backupadgangskode"
       ],
       "Enter your extra password": [
         "Indtast din ekstra adgangskode"
       ],
       "Enter your PIN": [
-        "Indtast din pinkode"
+        "Indtast din PIN"
       ],
       "Enter your second password": [
         "Indtast din anden adgangskode"
@@ -5195,13 +5301,13 @@
         "Skjulte bokse"
       ],
       "Hide-my-email aliases": [
-        "Hide-my-email-aliasser"
+        "Hide-my-email-aliaser"
       ],
       "History": [
         "Historik"
       ],
       "Import - ${ date }": [
-        "Import - ${ date }"
+        "Import – ${ date }"
       ],
       "Import to vault(s)": [
         "Importér til boks(e)"
@@ -5252,7 +5358,7 @@
         "Postkasse"
       ],
       "Manage vault access": [
-        "Håndter adgang til boksen"
+        "Administrer boksadgang"
       ],
       "Mark as resolved?": [
         "Markér som løst?"
@@ -5284,13 +5390,13 @@
         "Flyt ${ trashedItemsCount } elementer til papirkurven?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Flyt alle elementer til \"${ target }\"?"
+        "Flyt alle elementer til »${ target }«?"
       ],
       "Move all items?": [
         "Flyt alle elementer?"
       ],
       "Move item to \"${ target }\"": [
-        "Flyt element til \"${ target }\""
+        "Flyt element til ”${ target }”"
       ],
       "MX record": [
         "MX-record"
@@ -5314,7 +5420,7 @@
         "Ingen usikre adgangskoder"
       ],
       "No items selected": [
-        "Ingen elementer valgt"
+        "Ingen elementer er valgt."
       ],
       "No reused passwords": [
         "Ingen genbrugte adgangskoder"
@@ -5344,10 +5450,10 @@
         "Adgangsnøgle"
       ],
       "Password Health": [
-        "Adgangskode-sundhed"
+        "Adgangskodesundhed"
       ],
       "Pause monitoring?": [
-        "Sæt monitorering på pause?"
+        "Sæt overvågning på pause?"
       ],
       "Pay once, access forever.": [
         "Betal én gang, få adgang for evigt."
@@ -5390,7 +5496,7 @@
         "Fjern ekstra adgangskode"
       ],
       "Remove secure link?": [
-        "Fjern sikkert link?"
+        "Fjern det sikre link?"
       ],
       "Rename folder": [
         "Omdøb mappe"
@@ -5402,10 +5508,10 @@
         "Løste databrud"
       ],
       "Restore this version?": [
-        "Gendan denne version?"
+        "Genopret denne version?"
       ],
       "Resume monitoring?": [
-        "Genoptag monitorering?"
+        "Genoptag overvågning?"
       ],
       "Reused ${ count } time": [
         "Genbrugt ${ count } gang",
@@ -5424,16 +5530,22 @@
         "Beskyt dine data"
       ],
       "Select the default domain for aliases": [
-        "Vælg standarddomænet for aliasser"
+        "Vælg standarddomænet for aliaser"
+      ],
+      "Set expiration time": [
+        "Indstil udløbstidspunkt"
       ],
       "Set extra password": [
         "Indstil ekstra adgangskode"
       ],
       "Set up 2FA for better security": [
-        "Indstil 2FA for bedre sikkerhed"
+        "Konfigurer 2FA for bedre sikkerhed"
       ],
       "Set up 2FA for more security": [
-        "Indstil 2FA for mere sikkerhed"
+        "Konfigurer 2FA for mere sikkerhed"
+      ],
+      "Set up offline access": [
+        "Konfigurer offlineadgang"
       ],
       "Settings": [
         "Indstillinger"
@@ -5445,7 +5557,7 @@
         "Del med"
       ],
       "Shared item invitation": [
-        "Delte element-invitation"
+        "Invitation til delt element"
       ],
       "Shared via": [
         "Delt via"
@@ -5457,10 +5569,10 @@
         "Logger dig ind"
       ],
       "Something went wrong": [
-        "Et eller andet gik galt"
+        "Noget gik galt"
       ],
       "SPF (Optional)": [
-        "SPF (Valgfri)"
+        "SPF (valgfri)"
       ],
       "SSH Agent": [
         "SSH-agent"
@@ -5484,13 +5596,13 @@
         "Synkroniser dine aliasser fra SimpleLogin"
       ],
       "Test a URL against this rule": [
-        "Test en URL i forhold til denne regel"
+        "Test en URL mod denne regel"
       ],
       "Transfer ownership": [
         "Overfør ejerskab"
       ],
       "Trash empty": [
-        "Papirkurv tom"
+        "Papirkurven er tom"
       ],
       "Unlock ${ brandNameJSX }": [
         "Lås op for ${ brandNameJSX }"
@@ -5550,7 +5662,7 @@
         "Hvad er det mørke net?"
       ],
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
-        "Hvad er forskellen mellem en ${ PASS_SHORT_APP_NAME } note og en SimpleLogin note?"
+        "Hvad er forskellen mellem en ${ PASS_SHORT_APP_NAME }-note og en SimpleLogin-note?"
       ],
       "You don't have any vaults": [
         "Du har ikke nogen bokse"
@@ -5565,7 +5677,7 @@
         "Din mappe er tom"
       ],
       "Your new access token": [
-        "Din nye adgangstoken"
+        "Dit nye adgangstoken"
       ],
       "Your vault is empty": [
         "Din boks er tom"
@@ -5575,12 +5687,12 @@
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du er ved at slette ${ aliasCount } alias permanent.",
-        "Du er ved at slette ${ aliasCount } aliasser permanent."
+        "Du er ved at slette ${ aliasCount } aliaser permanent."
       ]
     },
     "Title_cloned_item": {
       "copy": [
-        "kopier"
+        "kopi"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5590,7 +5702,7 @@
     },
     "Tooltip": {
       "Not all information listed here was exposed for all users.": [
-        "Ikke alle oplysninger på listen blev afsløret for alle brugere"
+        "Ikke alle oplysninger på listen blev afsløret for alle brugere."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Medmindre de dechifreres, forbliver krypterede adgangskoder sikre, selv hvis de eksponeres."
@@ -5609,30 +5721,30 @@
         "Duplikeret URL"
       ],
       "Field name is required": [
-        "Feltet skal have et navn"
+        "Feltet skal have et navn."
       ],
       "OTP secret or URI is invalid": [
-        "OTP-hemmelighed eller URI er ugyldig"
+        "OTP-hemmelighed eller URI er ugyldig."
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Adgangskode skal indeholde mindst ${ MIN_PASSWORD_LENGTH } tegn",
         "Adgangskode skal indeholde mindst ${ MIN_PASSWORD_LENGTH } tegn"
       ],
       "Section name cannot be empty": [
-        "Sektionsnavn kan ikke være tomt"
+        "Sektionsnavn kan ikke være tomt."
       ],
       "Try a shorter username (${ n } character max)": [
         "Prøv et kortere brugernavn (maks. ${ n } tegn)",
         "Prøv et kortere brugernavn (maks. ${ n } tegn)"
       ],
       "URL already exists": [
-        "URL findes allerede"
+        "URL findes allerede."
       ],
       "URL cannot be empty": [
-        "URL må ikke være tom"
+        "URL må ikke være tom."
       ],
       "URL is invalid": [
-        "URL er ugyldig"
+        "URL er ugyldig."
       ]
     },
     "Vault Select": {
@@ -5646,8 +5758,8 @@
         "Adgangskoden til ${ BRAND_NAME } kræves"
       ],
       "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
-        "${ count } mappe blev flettet ind i dens overordnede mappe, fordi det nåede det dybeste niveau for undermapper.",
-        "${ count } mapper blev flettet ind i dens overordnede mappe, fordi det nåede det dybeste niveau for undermapper."
+        "${ count } mappe blev flettet ind i dens overordnede mappe, fordi det maksimale indlejringsniveau blev nået.",
+        "${ count } mapper blev flettet ind i deres overordnede mappe, fordi det maksimale indlejringsniveau blev nået."
       ],
       "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
         "${ count } mappe blev ikke importeret, fordi der ikke kunne være flere undermapper i dens overordnede mappe. Dens elementer blev importeret til den nærmeste ledige mappe.",
@@ -5665,22 +5777,22 @@
         "${ modeLabelStong } giver stærk kontrol, men en enkelt fejl kan få autofyld til at matche og udfylde data på svindel- eller phishing-websteder."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
-        "${ PASS_SHORT_APP_NAME } offline-tilstand er deaktiveret."
+        "Offlinetilstand for ${ PASS_SHORT_APP_NAME } er deaktiveret."
       ],
       "2 consecutive dots are not allowed": [
         "2 på hinanden følgende prikker er ikke tilladt"
       ],
       "A description of the problem is required": [
-        "En beskrivelse af problemet er påkrævet"
+        "En beskrivelse af problemet er påkrævet."
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
-        "Adgangstoken er oprettet, men det var ikke muligt at tildele visse tilladelser til boksen. Brug Administrer adgang til boks for at prøve igen."
+        "Adgangstoken er oprettet, men visse boksrettigheder kunne ikke anvendes. Brug Administrer adgang til boks for at prøve igen."
       ],
       "Addresses already invited.": [
-        "Adresser allerede inviteret."
+        "Adresserne er allerede inviteret."
       ],
       "Aliases in trash will continue forwarding emails.": [
-        "Aliasser i papirkurven fortsætter med at videresende e-mails."
+        "Aliaser i papirkurven fortsætter med at videresende e-mails."
       ],
       "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
         "Alle elementer i denne mappe, inklusiv dens undermapper, vil blive slettet. Du kan ikke fortryde."
@@ -5718,16 +5830,16 @@
         "Kan ikke hente postkasser for dette alias lige nu"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "Forsigtig: Du vil ikke kunne tilgå din ${ PASS_APP_NAME }-konto, hvis du mister denne adgangskode."
+        "Advarsel: Du vil ikke kunne få adgang til din ${ PASS_APP_NAME }-konto, hvis du mister denne adgangskode."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Kunne ikke oprette boksen \"${ vaultName }\""
+        "Boksen ”${ vaultName }” kunne ikke oprettes."
       ],
       "Could not send invitations to the following addresses:": [
         "Kunne ikke sende invitationer til følgende adresser:"
       ],
       "Coupon cannot be empty": [
-        "Kupon må ikke være tom"
+        "Kupon må ikke være tom."
       ],
       "Coupon could not be applied.": [
         "Kupon kunne ikke anvendes."
@@ -5736,16 +5848,16 @@
         "Slet alias"
       ],
       "Domain cannot be empty": [
-        "Domæne må ikke være tomt"
+        "Domænet må ikke være tomt."
       ],
       "Duplicate email addresses.": [
-        "Dubletter af e-mailadresser."
+        "Der er dubletter blandt e-mailadresserne."
       ],
       "Email cannot be empty": [
-        "E-mail må ikke være tom"
+        "E-mailen må ikke være tom."
       ],
       "Email is required": [
-        "E-mail er påkrævet"
+        "E-mail er påkrævet."
       ],
       "Empty note": [
         "Tom note"
@@ -5754,37 +5866,37 @@
         "Udløbsdatoen er ikke i formatet MM/ÅÅ"
       ],
       "Extra password cannot be empty": [
-        "Ekstra adgangskode kan ikke være tom"
+        "Den ekstra adgangskode kan ikke være tom."
       ],
       "Extra password is required": [
         "Ekstra adgangskode er påkrævet"
       ],
       "Extra password should have at least 8 characters": [
-        "Ekstra adgangskode skal have mindst 8 tegn"
+        "Den ekstra adgangskode skal have mindst 8 tegn."
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "Autoindtastning mislykkedes. Vær sikker på at ${ PASS_APP_NAME } har de nødvendige tilladelser og prøv igen (${ error })."
+        "Autoindtastning mislykkedes. Sørg for, at ${ PASS_APP_NAME } har de nødvendige tilladelser, og prøv igen (${ error })."
       ],
       "Failed to load breaches.": [
         "Kunne ikke indlæse databrud."
       ],
       "Folder name is required": [
-        "Mappenavn er påkrævet"
+        "Mappenavn er påkrævet."
       ],
       "Identity could not be confirmed": [
         "Identitet kunne ikke bekræftes"
       ],
       "Invalid alias prefix": [
-        "Ugyldigt alias-præfiks"
+        "Aliaspræfikset er ugyldigt."
       ],
       "Invalid code": [
-        "Ugyldig kode"
+        "Koden er ugyldig."
       ],
       "Invalid email": [
-        "Ugyldig e-mail"
+        "E-mailadressen er ugyldig."
       ],
       "Invalid email addresses.": [
-        "Ugyldige e-mailadresser."
+        "Der er ugyldige e-mailadresser."
       ],
       "Inviting email addresses outside organization is not allowed.": [
         "Det er ikke tilladt at invitere e-mailadresser uden for organisationen."
@@ -5797,7 +5909,7 @@
         "Mangler alias-præfiks"
       ],
       "Missing alias suffix": [
-        "Mangler alias-suffiks"
+        "Aliassuffikset mangler."
       ],
       "Move to trash": [
         "Flyt til papirkurv"
@@ -5809,13 +5921,16 @@
         "Ingen elementer"
       ],
       "No items in trash matching": [
-        "Ingen matchende elementer i papirkurven"
+        "Ingen elementer i papirkurven matcher"
       ],
       "No items matching": [
         "Ingen elementer matcher"
       ],
       "No password manager selected": [
         "Ingen adgangskodeadministrator valgt"
+      ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Der blev ikke fundet nogen QR-kode. Sørg for, at den er synlig på siden, og prøv igen."
       ],
       "No results": [
         "Ingen resultater"
@@ -5830,37 +5945,37 @@
         "Offline"
       ],
       "Once synced, deleting aliases in ${ PASS_SHORT_APP_NAME } will also delete them in SimpleLogin.": [
-        "Når de er synkroniseret, vil sletning af aliasser i ${ PASS_SHORT_APP_NAME } også slette dem i SimpleLogin."
+        "Når de er synkroniseret, vil sletning af aliaser i ${ PASS_SHORT_APP_NAME } også slette dem i SimpleLogin."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
         "Kun alfanumeriske små bogstaver, punktummer, bindestreger og understregningstegn er tilladt."
       ],
       "Passphrase is required": [
-        "Adgangssætning er påkrævet"
+        "Adgangssætning er påkrævet."
       ],
       "Passwords do not match": [
-        "Adgangskoder matcher ikke"
+        "Adgangskoderne er ikke ens."
       ],
       "Please check that the extension is properly installed and enabled": [
         "Tjek venligst, om udvidelsen er korrekt installeret og aktiveret"
       ],
       "Please contact us to investigate the issue": [
-        "Kontakt os, så vi kan undersøge problemet"
+        "Kontakt os, så vi kan undersøge problemet."
       ],
       "Please note that once deleted, aliases can't be restored": [
-        "Bemærk, at aliasser ikke kan gendannes, når de er slettet."
+        "Bemærk, at aliaser ikke kan gendannes, når de er slettet."
       ],
       "Please update the extension to its latest version": [
         "Opdater venligst udvidelsen til den nyeste version"
       ],
       "Please verify your email address in order to use email aliases": [
-        "Bekræft din e-mailadresse for at bruge e-mail-aliasser."
+        "Bekræft din e-mailadresse for at bruge e-mail-aliaser."
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
         "At fjerne din ekstra adgangskode vil logge dig ud af alle enheder og lukke alle aktive sessioner."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Fejlrapporter er ikke end-to-end krypterede. Send derfor ikke følsomme oplysninger."
+        "Rapporter er ikke end-to-end-krypterede. Send derfor ikke følsomme oplysninger."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "Nogle elementer er i øjeblikket delt. Hvis du sletter dem, fjernes adgangen for alle andre brugere."
@@ -5869,28 +5984,31 @@
         "Nogle elementer er i øjeblikket delt. Hvis du flytter dem til en anden boks, fjernes adgangen for alle andre brugere."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "Noget gik galt under opstarten af ${ PASS_APP_NAME }. Prøv at genopfriske eller genindlæse udvidelsen"
+        "Noget gik galt under opstarten af ${ PASS_APP_NAME }. Prøv at genopfriske eller genindlæse udvidelsen."
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
-        "SSH-agenten kræver at man bruger SSH-nøgler, hvilket ikke er tilgængeligt i dit nuværende abonnement."
+        "SSH-agenten kræver, at man bruger SSH-nøgler, hvilket ikke er tilgængeligt i dit abonnement."
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "Alias-præfikset må højest være 40 tegn langt."
+        "Alias-præfikset må højst være 40 tegn langt."
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
         "Dette alias \"${ aliasEmail }\" indgår i øjeblikket i login'et \"${ relatedLoginName }\"."
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "Denne e-mailadresse vil ikke længere blive monitoreret for databrud."
+        "Denne e-mailadresse vil ikke længere blive overvåget for databrud."
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
-        "Dette element kan ikke foreslås til autofyld på grund af \"${ neverModeDescriptionStrong }\". Tilføj en anden URL, hvis du ønsker, at dette element skal autofyldes."
+        "Dette element kan ikke foreslås til autofyld på grund af ”${ neverModeDescriptionStrong }”. Tilføj en anden URL, hvis du ønsker, at dette element skal autofyldes."
       ],
       "This item is currently shared. Deleting it will remove access for all other users.": [
         "Dette element er i øjeblikket delt. Hvis du sletter det, fjernes adgangen for alle andre brugere."
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Dette element er i øjeblikket delt. Hvis du flytter det til en anden boks, fjernes adgangen for alle andre brugere."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Denne QR-kode er ikke en 2FA-kode. Åbn siden med din QR-kode til 2FA-konfiguration, og prøv igen."
       ],
       "Title is required": [
         "Titel er påkrævet"
@@ -5902,10 +6020,10 @@
         "Overdrag ejerskabet af denne boks til ${ email }?"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Kunne ikke logge ind på ${ PASS_APP_NAME }. ${ additionalMessage }"
+        "Der kunne ikke logges ind på ${ PASS_APP_NAME }. ${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
-        "Boksen \"${ name }\" og alle dens elementer vil blive slettet permanent. Du kan ikke fortryde denne handling."
+        "Boksen »${ name }« og alle dens elementer vil blive slettet permanent. Du kan ikke fortryde denne handling."
       ],
       "Vault name is required": [
         "Navn på boks er påkrævet"
@@ -5935,7 +6053,7 @@
         "Du har ændringer, der ikke er gemt."
       ],
       "You must select at least one mailbox": [
-        "Du skal vælge mindst en postkasse"
+        "Du skal vælge mindst én postkasse."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "Du vil miste adgang til dette element og dets detaljer. Ønsker du at fortsætte?"
@@ -5944,19 +6062,19 @@
         "Du vil ikke længere have adgang til denne boks. Hvis du vil være med igen, skal du have en ny invitation."
       ],
       "You've reached the maximum folder nesting level": [
-        "Du har nået det dybeste niveau for undermapper"
+        "Du har nået det dybeste niveau for undermapper."
       ],
       "You've reached the maximum number of folders at this level": [
-        "Du har nået det maksimale antal mapper for dette niveau"
+        "Du har nået det maksimale antal mapper for dette niveau."
       ],
       "You've reached the maximum number of folders for this vault": [
-        "Du har nået det maksimale antal mapper for denne boks"
+        "Du har nået det maksimale antal mapper for denne boks."
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Din administrator skal oprette en boks til dig, før du kan oprette elementer."
       ],
       "Your organization does not allow creating a vault": [
-        "Din organisation tillader ikke oprettelse af en boks"
+        "Din organisation tillader ikke oprettelse af en boks."
       ],
       "Your organization does not allow sharing individual items": [
         "Din organisation tillader ikke deling af individuelle elementer"
