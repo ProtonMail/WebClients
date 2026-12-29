@@ -2839,6 +2839,102 @@
       ],
       "Writing assistant seats": [
         "مقاعد مساعد الكتابة"
+      ],
+      "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } من المستخدمين)",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدم)",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدمين)",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدمين)",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدمًا)",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدم)"
+      ],
+      "${ domains } additional custom domain": [
+        "${ domains } من النطاقات المخصصة الإضافية",
+        "${ domains } نطاق مخصص إضافي",
+        "${ domains } نطاقان مخصصان إضافيان",
+        "${ domains } نطاقات مخصصة إضافية",
+        "${ domains } نطاقًا مخصصًا إضافيًا",
+        "${ domains } نطاق مخصص إضافي"
+      ],
+      "${ ips } dedicated VPN server": [
+        "لا يوجد خادم VPN مخصص ${ ips }",
+        "${ ips } خادم VPN مخصص",
+        "${ ips } خادما VPN مخصصان",
+        "${ ips } خوادم VPN مخصصة",
+        "${ ips } خادم VPN مخصص",
+        "${ ips } خادم VPN مخصص"
+      ],
+      "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } من المستخدمين)",
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدم)",
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدمين)",
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدمين)",
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدمًا)",
+        "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدم)"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدم)",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدم)",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدمين)",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدمين)",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدمًا)",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدم)"
+      ],
+      "${ quantity } custom domain": [
+        "${ quantity } من النطاقات المخصصة",
+        "${ quantity } نطاق مخصص",
+        "${ quantity } نطاقين مخصصين",
+        "${ quantity } نطاقات مخصصة",
+        "${ quantity } نطاقًا مخصصًا",
+        "${ quantity } نطاق مخصص"
+      ],
+      "${ seats } ${ LUMO_APP_NAME } AI license": [
+        "لا توجد تراخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME } (${ seats })",
+        "${ seats } ترخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
+        "${ seats } ترخيصان للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
+        "${ seats } تراخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
+        "${ seats } ترخيصًا للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
+        "${ seats } ترخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_APP_NAME } seat": [
+        "${ seats } من مقاعد ${ LUMO_APP_NAME }",
+        "مقعد واحد (${ seats }) في ${ LUMO_APP_NAME }",
+        "مقعدان (${ seats }) في ${ LUMO_APP_NAME }",
+        "${ seats } مقاعد في ${ LUMO_APP_NAME }",
+        "${ seats } مقعدًا في ${ LUMO_APP_NAME }",
+        "${ seats } مقعد في ${ LUMO_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } مقاعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } مقعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } مقعدا مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } مقاعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } مقعدًا لمساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } مقعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ seats } ${ MEET_APP_NAME } license": [
+        "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيصان لـ ${ MEET_APP_NAME }",
+        "${ seats } تراخيص لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيصًا لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيص لـ ${ MEET_APP_NAME }"
+      ],
+      "${ seats } writing assistant seat": [
+        "${ seats } من مقاعد مساعد الكتابة",
+        "${ seats } مقعد لمساعد الكتابة",
+        "${ seats } مقعدان لمساعد الكتابة",
+        "${ seats } مقاعد لمساعد الكتابة",
+        "${ seats } مقعدًا لمساعد الكتابة",
+        "${ seats } مقعد لمساعد الكتابة"
+      ],
+      "${ users } user": [
+        "${ users } مستخدم",
+        "${ users } مستخدم",
+        "${ users } مستخدمان",
+        "${ users } مستخدمين",
+        "${ users } مستخدمًا",
+        "${ users } مستخدم"
       ]
     },
     "Address action": {
@@ -3166,6 +3262,14 @@
         "لم تُعرض ${ hiddenResultsCount } نتائج إضافية.",
         "لم تُعرض ${ hiddenResultsCount } نتيجةً إضافيةً.",
         "لم تُعرض ${ hiddenResultsCount } من النتائج الإضافية."
+      ],
+      "${ hiddenResultsCount } more result not shown": [
+        "لم تُعرض أي نتيجة إضافية (${ hiddenResultsCount }).",
+        "نتيجة إضافية واحدة لم تُعرض (${ hiddenResultsCount }).",
+        "نتيجتان إضافيتان لم تُعرضا (${ hiddenResultsCount }).",
+        "لم تُعرض ${ hiddenResultsCount } نتائج إضافية.",
+        "لم تُعرض ${ hiddenResultsCount } نتيجةً إضافيةً.",
+        "لم تُعرض ${ hiddenResultsCount } من النتائج الإضافية."
       ]
     },
     "Autoresponse": {
@@ -3327,6 +3431,14 @@
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } أشهر.",
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } شهرًا.",
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } شهر."
+      ],
+      "Sorry, this offer is not available with your current plan. But you can get ${ discountPercentage } off ${ plan.Title } when you subscribe for ${ cycle } month.": [
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } أشهر.",
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة شهر واحد (${ cycle }).",
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة شهرين (${ cycle }).",
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } أشهر.",
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } شهرًا.",
+        "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } شهر."
       ]
     },
     "bf2023: Offers": {
@@ -3412,6 +3524,46 @@
       ],
       "Will be replaced by your upcoming subscription on ${ replacementDate }": [
         "سيُستبدل باشتراكك القادم في ${ replacementDate }."
+      ],
+      "Free renewal, for ${ nextCycle } month, on ${ when }": [
+        "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }.",
+        "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }.",
+        "تجديد مجاني لمدة ${ nextCycle } شهرين في ${ when }.",
+        "تجديد مجاني لمدة ${ nextCycle } أشهر في ${ when }.",
+        "تجديد مجاني لمدة ${ nextCycle } شهرًا في ${ when }.",
+        "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }."
+      ],
+      "Renews automatically at ${ introPrice }, for ${ nextCycle } month, on ${ when }": [
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }.",
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }.",
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهرين، في ${ when }.",
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } أشهر، في ${ when }.",
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهرًا، في ${ when }.",
+        "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }."
+      ],
+      "Renews automatically at ${ price }, for ${ cycle } month": [
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهر.",
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهر.",
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهرين.",
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } أشهر.",
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهرًا.",
+        "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهر."
+      ],
+      "Switches to ${ nextCycle } month on ${ when } (${ paidPrice } already paid)": [
+        "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل).",
+        "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل).",
+        "يتحول إلى ${ nextCycle } شهرين في ${ when } (${ paidPrice } مدفوع بالفعل).",
+        "يتحول إلى ${ nextCycle } أشهر في ${ when } (${ paidPrice } مدفوع بالفعل).",
+        "يتحول إلى ${ nextCycle } شهرًا في ${ when } (${ paidPrice } مدفوع بالفعل).",
+        "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل)."
+      ],
+      "Then ${ price }, for ${ cycle } month": [
+        "ثم ${ price }، لمدة ${ cycle } شهر",
+        "ثم ${ price }، لمدة ${ cycle } شهر",
+        "ثم ${ price }، لمدة ${ cycle } شهرين",
+        "ثم ${ price }، لمدة ${ cycle } أشهر",
+        "ثم ${ price }، لمدة ${ cycle } شهرًا",
+        "ثم ${ price }، لمدة ${ cycle } شهر"
       ]
     },
     "Billing cycle option": {
@@ -3457,6 +3609,22 @@
       ],
       "Yearly": [
         "سنويًا"
+      ],
+      "${ n } month": [
+        "${ n } شهر",
+        "${ n } شهر",
+        "${ n } شهران",
+        "${ n } أشهر",
+        "${ n } شهرًا",
+        "${ n } شهر"
+      ],
+      "${ n } year": [
+        "${ n } سنة",
+        "${ n } سنة واحدة",
+        "${ n } سنتان",
+        "${ n } سنوات",
+        "${ n } عامًا",
+        "${ n } عام"
       ]
     },
     "Billing type": {
@@ -4164,6 +4332,14 @@
         "ما يصل إلى ${ numberOfUsers } مستخدمين",
         "ما يصل إلى ${ numberOfUsers } مستخدمًا",
         "ما يصل إلى ${ numberOfUsers } مستخدم"
+      ],
+      "${ numberOfUsers } user": [
+        "ما يصل إلى ${ numberOfUsers } مستخدم",
+        "${ numberOfUsers } مستخدم",
+        "ما يصل إلى ${ numberOfUsers } مستخدمين",
+        "ما يصل إلى ${ numberOfUsers } مستخدمين",
+        "ما يصل إلى ${ numberOfUsers } مستخدمًا",
+        "ما يصل إلى ${ numberOfUsers } مستخدم"
       ]
     },
     "Checkout row": {
@@ -4230,6 +4406,46 @@
         "الإجمالي"
       ],
       "Total for ${ cycle } months": [
+        "الإجمالي لمدة ${ cycle } أشهر",
+        "الإجمالي لمدة ${ cycle } شهر",
+        "الإجمالي لمدة ${ cycle } شهرين",
+        "الإجمالي لمدة ${ cycle } أشهر",
+        "الإجمالي لمدة ${ cycle } شهرًا",
+        "الإجمالي لمدة ${ cycle } شهر"
+      ],
+      "${ n } day": [
+        "${ n } يوم",
+        "${ n } يوم",
+        "يومان (${ n })",
+        "${ n } أيام",
+        "${ n } يومًا",
+        "${ n } يوم"
+      ],
+      "${ n } month": [
+        "${ n } شهر",
+        "${ n } شهر",
+        "${ n } شهران",
+        "${ n } أشهر",
+        "${ n } شهرًا",
+        "${ n } شهر"
+      ],
+      "${ users } user": [
+        "${ users } مستخدم",
+        "${ users } مستخدم",
+        "مستخدمان (${ users })",
+        "${ users } مستخدمين",
+        "${ users } مستخدمًا",
+        "${ users } مستخدم"
+      ],
+      "Subtotal for ${ cycle } month": [
+        "المجموع الفرعي لـ ${ cycle } شهر",
+        "المجموع الفرعي لـ ${ cycle } شهر",
+        "المجموع الفرعي لـ ${ cycle } شهرين",
+        "المجموع الفرعي لـ ${ cycle } أشهر",
+        "المجموع الفرعي لـ ${ cycle } شهرًا",
+        "المجموع الفرعي لـ ${ cycle } شهر"
+      ],
+      "Total for ${ cycle } month": [
         "الإجمالي لمدة ${ cycle } أشهر",
         "الإجمالي لمدة ${ cycle } شهر",
         "الإجمالي لمدة ${ cycle } شهرين",
@@ -4542,6 +4758,22 @@
       ],
       "Your organization has turned off API key creation. Contact your administrator.": [
         "أوقفت مؤسستك إنشاء مفاتيح واجهة برمجة التطبيقات (API). يُرجى التواصل مع المسؤول."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } رصيد",
+        "${ formattedCredits } رصيد",
+        "${ formattedCredits } رصيدان",
+        "${ formattedCredits } أرصدة",
+        "${ formattedCredits } رصيدًا",
+        "${ formattedCredits } رصيد"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "متبقٍ نحو ${ estimatedDays } يوم وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } يوم وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } يومين وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } أيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } يومًا وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } يوم وفقًا لمعدل الاستخدام الحالي"
       ]
     },
     "collider_2025: Label": {
@@ -6026,6 +6258,22 @@
       ],
       "until ${ dateString }": [
         "حتى ${ dateString }"
+      ],
+      "${ count } time": [
+        "${ count } مرة",
+        "${ count } مرة واحدة",
+        "${ count } مرتين",
+        "${ count } مرات",
+        "${ count } مرة",
+        "${ count } مرة"
+      ],
+      "Every ${ interval } day": [
+        "كل ${ interval } يوم",
+        "كل ${ interval } يوم",
+        "كل ${ interval } يومين",
+        "كل ${ interval } أيام",
+        "كل ${ interval } يومًا",
+        "كل ${ interval } يوم"
       ]
     },
     "Daily recurring event, frequency (times)": {
@@ -6039,6 +6287,14 @@
         "كل ${ interval } أيام، ${ timesString }",
         "كل ${ interval } يومًا، ${ timesString }",
         "كل ${ interval } يوم، ${ timesString }"
+      ],
+      "Every ${ interval } day, ${ timesString }": [
+        "كل ${ interval } يوم، ${ timesString }",
+        "كل ${ interval } يوم، ${ timesString }",
+        "كل يومين (${ interval })، ${ timesString }",
+        "كل ${ interval } أيام، ${ timesString }",
+        "كل ${ interval } يومًا، ${ timesString }",
+        "كل ${ interval } يوم، ${ timesString }"
       ]
     },
     "Daily recurring event, frequency (until)": {
@@ -6046,6 +6302,14 @@
         "يوميًا، ${ untilString }"
       ],
       "Every ${ interval } days, ${ untilString }": [
+        "كل ${ interval } يوم، ${ untilString }",
+        "كل ${ interval } يوم، ${ untilString }",
+        "كل ${ interval } يومين، ${ untilString }",
+        "كل ${ interval } أيام، ${ untilString }",
+        "كل ${ interval } يومًا، ${ untilString }",
+        "كل ${ interval } يوم، ${ untilString }"
+      ],
+      "Every ${ interval } day, ${ untilString }": [
         "كل ${ interval } يوم، ${ untilString }",
         "كل ${ interval } يوم، ${ untilString }",
         "كل ${ interval } يومين، ${ untilString }",
@@ -6595,6 +6859,22 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "ستستخدمه عناوين البريد الإلكتروني لفريقك، مثل you@yourdomain.com."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
+        "${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
+        "${ BYOE_FREE_TRIAL_DAYS } يومان من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
+        "${ BYOE_FREE_TRIAL_DAYS } أيام من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
+        "${ BYOE_FREE_TRIAL_DAYS } يومًا من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
+        "${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName } مجانًا.",
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName } مجانًا.",
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يومين من ${ mailPlusName } مجانًا.",
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } أيام من ${ mailPlusName } مجانًا.",
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يومًا من ${ mailPlusName } مجانًا.",
+        "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName } مجانًا."
       ]
     },
     "description": {
@@ -8122,6 +8402,70 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "يجب أن تكون جهات اتصال الاسترداد أشخاصا تعرفهم ويمكنك الاتصال بهم بسهولة."
+      ],
+      "${ days } day left": [
+        "تَبقَّى ${ days } يوم",
+        "تَبقَّى ${ days } يوم",
+        "تَبقَّى ${ days } يومان",
+        "تَبقَّت ${ days } أيام",
+        "تَبقَّى ${ days } يومًا",
+        "تَبقَّى ${ days } يومًا"
+      ],
+      "${ hours } hour left": [
+        "تَبقَّت ${ hours } ساعة",
+        "تَبقَّت ${ hours } ساعة",
+        "تَبقَّت ${ hours } ساعتان",
+        "تَبقَّت ${ hours } ساعات",
+        "تَبقَّت ${ hours } ساعة",
+        "تَبقَّت ${ hours } ساعة"
+      ],
+      "${ minutes } minute left": [
+        "تَبقَّت ${ minutes } دقيقة",
+        "تَبقَّت ${ minutes } دقيقة",
+        "تَبقَّت ${ minutes } دقيقتان",
+        "تَبقَّت ${ minutes } دقائق",
+        "تَبقَّت ${ minutes } دقيقة",
+        "تَبقَّت ${ minutes } دقيقة"
+      ],
+      "${ n } day": [
+        "${ n } يوم",
+        "يوم واحد (${ n })",
+        "يومان (${ n })",
+        "${ n } أيام",
+        "${ n } يومًا",
+        "${ n } يوم"
+      ],
+      "Maximum of ${ limit } contact reached. To change, remove a contact and add a new one.": [
+        "تم الوصول إلى الحد الأقصى البالغ ${ limit } جهة اتصال. للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
+        "تم الوصول إلى الحد الأقصى البالغ جهة اتصال واحدة (${ limit }). للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
+        "تم الوصول إلى الحد الأقصى البالغ جهتي اتصال (${ limit }). للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
+        "تم الوصول إلى الحد الأقصى البالغ ${ limit } جهات اتصال. للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
+        "تم الوصول إلى الحد الأقصى البالغ ${ limit } جهة اتصال. للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
+        "تم الوصول إلى الحد الأقصى البالغ ${ limit } جهة اتصال. للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة."
+      ],
+      "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } يوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } يوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } يومين**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } أيام**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } يومًا**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
+        "سيحصلون على الوصول تلقائيًا بعد **${ days } يوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت."
+      ],
+      "You reached the maximum of ${ limit } emergency contact.": [
+        "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهتا اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهات اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ."
+      ],
+      "You'll receive access to their account in **${ days } day**, or when they approve your request.": [
+        "سيتم منحك الوصول إلى حسابهم في غضون **${ days } يوم**، أو عندما يوافقون على طلبك.",
+        "سيتم منحك الوصول إلى حسابهم في غضون **يوم واحد (${ days })**، أو عندما يوافقون على طلبك.",
+        "سيتم منحك الوصول إلى حسابهم في غضون **يومين (${ days })**، أو عندما يوافقون على طلبك.",
+        "سيتم منحك الوصول إلى حسابهم في غضون **${ days } أيام**، أو عندما يوافقون على طلبك.",
+        "سيتم منحك الوصول إلى حسابهم في غضون **${ days } يومًا**، أو عندما يوافقون على طلبك.",
+        "سيتم منحك الوصول إلى حسابهم في غضون **${ days } يوم**، أو عندما يوافقون على طلبك."
       ]
     },
     "Empty group name": {
@@ -9332,6 +9676,78 @@
       ],
       "Zero keys reactivated": [
         "لم تتم إعادة تفعيل أي مفتاح"
+      ],
+      "Deselect at least ${ calendarsToFixCount } calendar": [
+        "إلغاء تحديد ${ calendarsToFixCount } من التقاويم على الأقل",
+        "إلغاء تحديد تقويم واحد (${ calendarsToFixCount }) على الأقل",
+        "إلغاء تحديد تقويمين (${ calendarsToFixCount }) على الأقل",
+        "إلغاء تحديد ${ calendarsToFixCount } تقاويم على الأقل",
+        "إلغاء تحديد ${ calendarsToFixCount } تقويمًا على الأقل",
+        "إلغاء تحديد ${ calendarsToFixCount } تقويم على الأقل"
+      ],
+      "Deselect at least ${ calendarsToFixCount } calendar or": [
+        "إلغاء تحديد ${ calendarsToFixCount } من التقاويم على الأقل أو",
+        "إلغاء تحديد تقويم واحد (${ calendarsToFixCount }) على الأقل أو",
+        "إلغاء تحديد تقويمين (${ calendarsToFixCount }) على الأقل أو",
+        "إلغاء تحديد ${ calendarsToFixCount } تقاويم على الأقل أو",
+        "إلغاء تحديد ${ calendarsToFixCount } تقويمًا على الأقل أو",
+        "إلغاء تحديد ${ calendarsToFixCount } تقويم على الأقل أو"
+      ],
+      "Merge at least ${ calendarsToFixCount } calendar with an existing ${ BRAND_NAME } calendar": [
+        "دمج ما لا يقل عن ${ calendarsToFixCount } من التقاويم مع تقاويم ${ BRAND_NAME } الحالية",
+        "دمج تقويم واحد (${ calendarsToFixCount }) على الأقل مع تقويم ${ BRAND_NAME } حالي",
+        "دمج تقويمين (${ calendarsToFixCount }) على الأقل مع تقويمات ${ BRAND_NAME } الحالية",
+        "دمج ما لا يقل عن ${ calendarsToFixCount } تقاويم مع تقاويم ${ BRAND_NAME } الحالية",
+        "دمج ما لا يقل عن ${ calendarsToFixCount } تقويمًا مع تقاويم ${ BRAND_NAME } الحالية",
+        "دمج ما لا يقل عن ${ calendarsToFixCount } تقويم مع تقاويم ${ BRAND_NAME } الحالية"
+      ],
+      "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرف.",
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرف.",
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرفين.",
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } أحرف.",
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرفًا.",
+        "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرف."
+      ],
+      "Please fix the highlighted conflict to proceed.": [
+        "يرجى إصلاح التعارضات المحددة للمتابعة.",
+        "يرجى إصلاح التعارض المحدد للمتابعة.",
+        "يرجى إصلاح التعارضين المحددين للمتابعة.",
+        "يرجى إصلاح التعارضات المحددة للمتابعة.",
+        "يرجى إصلاح التعارضات المحددة للمتابعة.",
+        "يرجى إصلاح التعارضات المحددة للمتابعة."
+      ],
+      "Removed duplicate recipient: ${ joinedRecipients }": [
+        "لم تتم إزالة أي مستلم مكرر: ${ joinedRecipients }.",
+        "أُزيل المستلم المكرر: ${ joinedRecipients }.",
+        "تمت إزالة مستلمين مكررين: ${ joinedRecipients }.",
+        "أُزيل المستلمون المكررون: ${ joinedRecipients }.",
+        "المستلمون المكررون تمت إزالتهم: ${ joinedRecipients }.",
+        "تمت إزالة المستلمين المكررين: ${ joinedRecipients }."
+      ],
+      "Role assignment could not be completed for ${ errors.length } member": [
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو.",
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو.",
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضوين.",
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } أعضاء.",
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضوًا.",
+        "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو."
+      ],
+      "Role assignment could not be completed for ${ failedCount } group": [
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة واحدة",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعتين",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعات",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة"
+      ],
+      "Role assignment could not be completed for ${ failedCount } user": [
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدم.",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدم.",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدمين.",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدمين.",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدمًا.",
+        "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدم."
       ]
     },
     "error": {
@@ -9377,6 +9793,14 @@
       ],
       "Your file ${ formattedFilename } is not a calendar.": [
         "ملفك ${ formattedFilename } ليس تقويمًا."
+      ],
+      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
+        "يحتوي ملفك ${ formattedFilename } على أكثر من ${ MAX_IMPORT_EVENTS } من الأحداث.",
+        "يحتوي ملفك ${ formattedFilename } على أكثر من حدث (${ MAX_IMPORT_EVENTS }).",
+        "يحتوي ملفك ${ formattedFilename } على أكثر من حدثين (${ MAX_IMPORT_EVENTS }).",
+        "يحتوي ملفك ${ formattedFilename } على أكثر من ${ MAX_IMPORT_EVENTS } أحداث.",
+        "يحتوي ملفك ${ formattedFilename } على أكثر من ${ MAX_IMPORT_EVENTS } حدثًا.",
+        "يحتوي ملفك ${ formattedFilename } على أكثر من ${ MAX_IMPORT_EVENTS } حدثًا."
       ]
     },
     "Error importing contact": {
@@ -9691,6 +10115,14 @@
       ],
       "You can save an ICS file of the events that were successfully exported.": [
         "يمكن حفظ ملف ICS للأحداث التي تم تصديرها بنجاح."
+      ],
+      "${ totalProcessed }/${ totalToProcess } event exported": [
+        "لم يتم تصدير أي أحداث (${ totalProcessed }/${ totalToProcess })",
+        "تم تصدير ${ totalProcessed }/${ totalToProcess } حدث",
+        "تم تصدير ${ totalProcessed }/${ totalToProcess } من الأحداث",
+        "تم تصدير ${ totalProcessed }/${ totalToProcess } من الأحداث",
+        "تم تصدير ${ totalProcessed }/${ totalToProcess } من الأحداث",
+        "تم تصدير ${ totalProcessed }/${ totalToProcess } من الأحداث"
       ]
     },
     "familyOffer_2023: Title": {
@@ -9875,6 +10307,46 @@
       ],
       "Your account is using ${ usedSpace } of storage, which exceeds the ${ inviteSpace } you were allocated. Delete some data or ask the plan admin to increase your storage.": [
         "يستخدم حسابك ${ usedSpace } من مساحة التخزين، وهو ما يتجاوز ${ inviteSpace } المخصصة لك. يمكنك حذف بعض البيانات أو طلب زيادة مساحة تخزينك من مسؤول الخطة."
+      ],
+      "Only ${ n } accepted invitation are allowed in a 6-month period.": [
+        "يُسمح فقط بـ ${ n } من الدعوات المقبولة في فترة 6 أشهر.",
+        "يُسمح بقبول ${ n } دعوة فقط في فترة 6 أشهر.",
+        "يُسمح بقبول دعوتين (${ n }) فقط في فترة 6 أشهر.",
+        "يُسمح بقبول ${ n } دعوات فقط في فترة 6 أشهر.",
+        "يُسمح بقبول ${ n } دعوة فقط في فترة 6 أشهر.",
+        "يُسمح بقبول ${ n } دعوة فقط في فترة 6 أشهر."
+      ],
+      "Pending invitation": [
+        "لا دعوات معلقة",
+        "دعوة معلقة",
+        "دعوتان معلقتان",
+        "دعوات معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة"
+      ],
+      "View the invitation": [
+        "عرض الدعوات",
+        "عرض الدعوة",
+        "عرض الدعوتين",
+        "عرض الدعوات",
+        "عرض الدعوات",
+        "عرض الدعوات"
+      ],
+      "You have reached the limit of ${ n } accepted invitation in 6 months.": [
+        "لقد وصلت إلى حد ${ n } من الدعوات المقبولة في 6 أشهر.",
+        "لقد وصلت إلى حد دعوة واحدة مقبولة (${ n }) في 6 أشهر.",
+        "لقد وصلت إلى حد دعوتين مقبولتين (${ n }) في 6 أشهر.",
+        "لقد وصلت إلى حد ${ n } دعوات مقبولة في 6 أشهر.",
+        "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر.",
+        "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر."
+      ],
+      "You have reached the limit of ${ n } accepted invitation in 6 months. The button will become clickable when you can invite additional users.": [
+        "لقد وصلت إلى حد ${ n } من الدعوات المقبولة في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
+        "لقد وصلت إلى حد دعوة واحدة مقبولة (${ n }) في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
+        "لقد وصلت إلى حد دعوتين مقبولتين (${ n }) في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
+        "لقد وصلت إلى حد ${ n } دعوات مقبولة في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
+        "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
+        "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين."
       ]
     },
     "familyOffer_2023:Info": {
@@ -10075,6 +10547,22 @@
       ],
       "Use your own email domain": [
         "استخدام نطاق بريد إلكتروني مخصص"
+      ],
+      "${ MaxVPN } VPN connection": [
+        "${ MaxVPN } اتصال VPN",
+        "${ MaxVPN } اتصال VPN",
+        "${ MaxVPN } اتصالا VPN",
+        "${ MaxVPN } اتصالات VPN",
+        "${ MaxVPN } اتصال VPN",
+        "${ MaxVPN } اتصال VPN"
+      ],
+      "Connection for up to ${ plusVpnConnections } device": [
+        "اتصال بما يصل إلى ${ plusVpnConnections } جهاز",
+        "اتصال بما يصل إلى جهاز واحد (${ plusVpnConnections })",
+        "اتصال بما يصل إلى جهازين (${ plusVpnConnections })",
+        "اتصال بما يصل إلى ${ plusVpnConnections } أجهزة",
+        "اتصال بما يصل إلى ${ plusVpnConnections } جهازًا",
+        "اتصال بما يصل إلى ${ plusVpnConnections } جهاز"
       ]
     },
     "Features": {
@@ -10234,6 +10722,14 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "مفتاح المصادقة الثنائية جاهز للاستخدام."
+      ],
+      "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
+        "لقد وصلت إلى الحد الأقصى البالغ ${ maxSecurityKeyLength } من مفاتيح الأمان.",
+        "لقد وصلت إلى الحد الأقصى وهو مفتاح أمان واحد (${ maxSecurityKeyLength }).",
+        "لقد وصلت إلى الحد الأقصى وهما مفتاحا أمان (${ maxSecurityKeyLength }).",
+        "لقد وصلت إلى الحد الأقصى البالغ ${ maxSecurityKeyLength } مفاتيح أمان.",
+        "لقد وصلت إلى الحد الأقصى البالغ ${ maxSecurityKeyLength } مفتاح أمان.",
+        "لقد وصلت إلى الحد الأقصى البالغ ${ maxSecurityKeyLength } مفتاح أمان."
       ]
     },
     "fido2: Label": {
@@ -10272,6 +10768,14 @@
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها."
+      ],
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها."
       ]
     },
     "file size format": {
@@ -10294,6 +10798,14 @@
       ],
       "TB": [
         "تيرابايت"
+      ],
+      "byte": [
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت"
       ]
     },
     "file size format, long": {
@@ -10330,6 +10842,46 @@
         "ميغابايت"
       ],
       "Terabytes": [
+        "تيرابايت",
+        "تيرابايت",
+        "تيرابايتان",
+        "تيرابايت",
+        "تيرابايت",
+        "تيرابايت"
+      ],
+      "Byte": [
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت",
+        "بايت"
+      ],
+      "Gigabyte": [
+        "جيجابايت",
+        "جيجابايت",
+        "جيجابايت",
+        "جيجابايت",
+        "جيجابايت",
+        "جيجابايت"
+      ],
+      "Kilobyte": [
+        "كيلوبايت",
+        "كيلوبايت",
+        "كيلوبايت",
+        "كيلوبايت",
+        "كيلوبايت",
+        "كيلوبايت"
+      ],
+      "Megabyte": [
+        "ميغابايت",
+        "ميغابايت",
+        "ميغابايت",
+        "ميغابايت",
+        "ميغابايت",
+        "ميغابايت"
+      ],
+      "Terabyte": [
         "تيرابايت",
         "تيرابايت",
         "تيرابايتان",
@@ -10657,6 +11209,14 @@
         "${ memberCount } أعضاء",
         "${ memberCount } عضوًا",
         "${ memberCount } عضو"
+      ],
+      "${ memberCount } member": [
+        "${ memberCount } عضو",
+        "${ memberCount } عضو",
+        "${ memberCount } عضوان",
+        "${ memberCount } أعضاء",
+        "${ memberCount } عضوًا",
+        "${ memberCount } عضو"
       ]
     },
     "Group state": {
@@ -10977,6 +11537,14 @@
       ],
       "Use Up and Down keys to access and browse suggestions after input. Press Enter to confirm your choice, or Escape to close the suggestions box.": [
         "يمكن استخدام مفتاحي السهمين لأعلى ولأسفل للوصول إلى الاقتراحات وتصفحها بعد الإدخال. يُستخدم مفتاح Enter لتأكيد الاختيار، وEscape لإغلاق مربع الاقتراحات."
+      ],
+      "Found ${ itemsCount } suggestion, use keyboard to navigate.": [
+        "عُثر على ${ itemsCount } من الاقتراحات، يمكنك استخدام لوحة المفاتيح للتنقل.",
+        "عُثر على ${ itemsCount } اقتراح، يمكنك استخدام لوحة المفاتيح للتنقل.",
+        "عُثر على ${ itemsCount } اقتراحين، يمكنك استخدام لوحة المفاتيح للتنقل.",
+        "عُثر على ${ itemsCount } اقتراحات، يمكنك استخدام لوحة المفاتيح للتنقل.",
+        "عُثر على ${ itemsCount } اقتراحًا، يمكنك استخدام لوحة المفاتيح للتنقل.",
+        "عُثر على ${ itemsCount } اقتراح، يمكنك استخدام لوحة المفاتيح للتنقل."
       ]
     },
     "Human verification method": {
@@ -11080,6 +11648,22 @@
       ],
       "Please don't close the tab before the importing process is finished.": [
         "يرجى عدم إغلاق علامة التبويب قبل انتهاء عملية الاستيراد."
+      ],
+      "${ totalImported }/${ totalToImport } event encrypted and added to your calendar": [
+        "${ totalImported }/${ totalToImport } من الأحداث شُفرت وأُضيفت إلى تقويمك",
+        "حدث واحد (${ totalImported }/${ totalToImport }) شُفر وأُضيف إلى تقويمك",
+        "حدثان (${ totalImported }/${ totalToImport }) شُفرا وأُضيفا إلى تقويمك",
+        "${ totalImported }/${ totalToImport } أحداث شُفرت وأُضيفت إلى تقويمك",
+        "${ totalImported }/${ totalToImport } حدثًا شُفر وأُضيف إلى تقويمك",
+        "${ totalImported }/${ totalToImport } حدث شُفر وأُضيف إلى تقويمك"
+      ],
+      "An error occurred while encrypting and adding your event. ${ totalImported } out of ${ totalToImport } event successfully imported.": [
+        "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } من الأحداث بنجاح.",
+        "حدث خطأ أثناء تشفير حدثك وإضافته. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدث واحد بنجاح.",
+        "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدثين بنجاح.",
+        "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } أحداث بنجاح.",
+        "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدثًا بنجاح.",
+        "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدث بنجاح."
       ]
     },
     "Import calendar warning": {
@@ -11112,6 +11696,22 @@
       ],
       "This file contains some data that we cannot import:": [
         "يحتوي هذا الملف على بعض البيانات التي لا يمكننا استيرادها:"
+      ],
+      "This file contains an event invitation:": [
+        "يحتوي هذا الملف على دعوات أحداث:",
+        "يحتوي هذا الملف على دعوة حدث:",
+        "يحتوي هذا الملف على دعوتي حدثين:",
+        "يحتوي هذا الملف على دعوات أحداث:",
+        "يحتوي هذا الملف على دعوات أحداث:",
+        "يحتوي هذا الملف على دعوات أحداث:"
+      ],
+      "This file contains an invitation response:": [
+        "يحتوي هذا الملف على ردود دعوات:",
+        "يحتوي هذا الملف على رد دعوة:",
+        "يحتوي هذا الملف على ردي دعوتين:",
+        "يحتوي هذا الملف على ردود دعوات:",
+        "يحتوي هذا الملف على ردود دعوات:",
+        "يحتوي هذا الملف على ردود دعوات:"
       ]
     },
     "Import contact": {
@@ -11137,6 +11737,14 @@
       ],
       "Contacts successfully imported. The imported contacts will now appear in your contact list.": [
         "تم استيراد جهات الاتصال. ستظهر جهات الاتصال المستوردة الآن ضمن قائمة جهات اتصالك."
+      ],
+      "${ totalImported }/${ totalToImport } contact encrypted and added to your contact list": [
+        "${ totalImported }/${ totalToImport } لم تُشفَّر أي جهة اتصال ولم تُضَف إلى قائمة جهات اتصالك.",
+        "${ totalImported }/${ totalToImport } تم تشفير جهة اتصال واحدة وإضافتها إلى قائمة جهات اتصالك.",
+        "${ totalImported }/${ totalToImport } تم تشفير جهتي اتصال وإضافتهما إلى قائمة جهات اتصالك.",
+        "${ totalImported }/${ totalToImport } جهات اتصال شُفِّرت وأُضيفت إلى قائمة جهات اتصالك.",
+        "${ totalImported }/${ totalToImport } جهة اتصال شُفِّرت وأُضيفت إلى قائمة جهات اتصالك.",
+        "${ totalImported }/${ totalToImport } تم تشفير جهة اتصال وإضافتها إلى قائمة جهات اتصالك."
       ]
     },
     "Import contact error": {
@@ -11146,6 +11754,14 @@
     },
     "Import contact groups info": {
       "${ totalContacts } contacts": [
+        "${ totalContacts } جهة اتصال",
+        "${ totalContacts } جهة اتصال",
+        "${ totalContacts } جهتي اتصال",
+        "${ totalContacts } جهات اتصال",
+        "${ totalContacts } جهة اتصال",
+        "${ totalContacts } جهة اتصال"
+      ],
+      "${ totalContacts } contact": [
         "${ totalContacts } جهة اتصال",
         "${ totalContacts } جهة اتصال",
         "${ totalContacts } جهتي اتصال",
@@ -11399,6 +12015,30 @@
         "تم تخطي ${ count } أحداث بسبب حالات عدم التوافق.",
         "تم تخطي ${ count } حدثًا بسبب حالات عدم التوافق.",
         "تم تخطي ${ count } حدث بسبب حالات عدم التوافق."
+      ],
+      "Skipped ${ count } contact due to incompatibilities": [
+        "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } جهتي اتصال بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } جهات اتصال بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق"
+      ],
+      "Skipped ${ count } email due to incompatibilities": [
+        "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } بريدين إلكترونيين بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } رسائل بريد إلكتروني بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } بريدًا إلكترونيًا بسبب حالات عدم التوافق",
+        "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق"
+      ],
+      "Skipped ${ count } event due to incompatibilities": [
+        "تم تخطي ${ count } من الأحداث بسبب حالات عدم التوافق.",
+        "تم تخطي ${ count } حدث بسبب حالات عدم التوافق.",
+        "تم تخطي ${ count } من الأحداث بسبب حالات عدم التوافق.",
+        "تم تخطي ${ count } أحداث بسبب حالات عدم التوافق.",
+        "تم تخطي ${ count } حدثًا بسبب حالات عدم التوافق.",
+        "تم تخطي ${ count } حدث بسبب حالات عدم التوافق."
       ]
     },
     "Import type": {
@@ -11435,6 +12075,14 @@
       ],
       "Part of your calendar content is not supported and will not be imported.": [
         "جزء من محتوى تقويمك غير مدعوم ولن يتم استيراده."
+      ],
+      "${ totalEventsDiscarded } out of ${ totalEvents } event will not be imported. Expand for details.": [
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } لن يُستورد أي حدث. يمكنك التوسيع للاطلاع على التفاصيل.",
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } حدث واحد لن يُستورد. يمكنك التوسيع للاطلاع على التفاصيل.",
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } حدثين لن يُستوردا. يمكنك التوسيع للاطلاع على التفاصيل.",
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } أحداث لن تُستورد. يمكنك التوسيع للاطلاع على التفاصيل.",
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } حدثًا لن يُستورد. يمكنك التوسيع للاطلاع على التفاصيل.",
+        "${ totalEventsDiscarded } من أصل ${ totalEvents } حدث لن يُستورد. يمكنك التوسيع للاطلاع على التفاصيل."
       ]
     },
     "Inactive key function info": {
@@ -16631,6 +17279,582 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "${ amountUsers }/${ totalUsers } users currently has access to shared servers.": [
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
+        "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } يوم مجانًا",
+        "${ BYOE_FREE_TRIAL_DAYS } يوم مجانًا",
+        "${ BYOE_FREE_TRIAL_DAYS } يومان مجانًا",
+        "${ BYOE_FREE_TRIAL_DAYS } أيام مجانًا",
+        "${ BYOE_FREE_TRIAL_DAYS } يومًا مجانًا",
+        "${ BYOE_FREE_TRIAL_DAYS } يوم مجانًا"
+      ],
+      "${ calendarsToBeCreatedCount } new calendar": [
+        "${ calendarsToBeCreatedCount } تقويم جديد",
+        "${ calendarsToBeCreatedCount } تقويم واحد جديد",
+        "${ calendarsToBeCreatedCount } تقويمين جديدين",
+        "${ calendarsToBeCreatedCount } تقويمات جديدة",
+        "${ calendarsToBeCreatedCount } تقويمًا جديدًا",
+        "${ calendarsToBeCreatedCount } تقويمٍ جديدٍ"
+      ],
+      "${ calendarsToBeMergedCount } merged calendar": [
+        "${ calendarsToBeMergedCount } تقويم مدمج",
+        "${ calendarsToBeMergedCount } تقويم واحد مدمج",
+        "${ calendarsToBeMergedCount } تقويمين مدمجين",
+        "${ calendarsToBeMergedCount } تقويمات مدمجة",
+        "${ calendarsToBeMergedCount } تقويمًا مدمجًا",
+        "${ calendarsToBeMergedCount } تقويمٍ مدمجٍ"
+      ],
+      "${ changes } permission": [
+        "${ changes } أذونات",
+        "${ changes } إذن",
+        "${ changes } إذنان",
+        "${ changes } أذونات",
+        "${ changes } إذنًا",
+        "${ changes } إذن"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } أذونات",
+        "${ changes }/${ total } إذن",
+        "${ changes }/${ total } إذنين",
+        "${ changes }/${ total } أذونات",
+        "${ changes }/${ total } إذنًا",
+        "${ changes }/${ total } إذن"
+      ],
+      "${ count } group": [
+        "${ count } من المجموعات",
+        "${ count } مجموعة",
+        "مجموعتان (${ count })",
+        "${ count } مجموعات",
+        "${ count } مجموعةً",
+        "${ count } مجموعة"
+      ],
+      "${ count } user": [
+        "${ count } من المستخدمين",
+        "${ count } مستخدم",
+        "مستخدمان (${ count })",
+        "${ count } مستخدمين",
+        "${ count } مستخدمًا",
+        "${ count } مستخدم"
+      ],
+      "${ count } user connected": [
+        "${ count } من المستخدمين المتصلين",
+        "${ count } مستخدم متصل",
+        "مستخدمان متصلان (${ count })",
+        "${ count } مستخدمين متصلين",
+        "${ count } مستخدمًا متصلًا",
+        "${ count } مستخدم متصل"
+      ],
+      "${ countriesCount } country enabled": [
+        "لم يتم تفعيل أي بلد (${ countriesCount })",
+        "تم تفعيل بلد واحد (${ countriesCount })",
+        "تم تفعيل بلدين (${ countriesCount })",
+        "${ countriesCount } بلدان مفعلة",
+        "${ countriesCount } بلدًا مفعلًا",
+        "${ countriesCount } بلدًا مفعلًا"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } أيام",
+        "${ daysRemaining } يوم",
+        "${ daysRemaining } يومين",
+        "${ daysRemaining } أيام",
+        "${ daysRemaining } يومًا",
+        "${ daysRemaining } يوم"
+      ],
+      "${ emails.length } member added to the group": [
+        "تمت إضافة ${ emails.length } عضو إلى المجموعة.",
+        "تمت إضافة ${ emails.length } عضو إلى المجموعة.",
+        "تمت إضافة ${ emails.length } عضوين إلى المجموعة.",
+        "تمت إضافة ${ emails.length } أعضاء إلى المجموعة.",
+        "تمت إضافة ${ emails.length } عضوًا إلى المجموعة.",
+        "تمت إضافة ${ emails.length } عضو إلى المجموعة."
+      ],
+      "${ groupCount } group selected": [
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات"
+      ],
+      "${ invitedMemberCount } user needs to accept their invite to start receiving group emails.": [
+        "لا يحتاج أي مستخدم (${ invitedMemberCount }) إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
+        "يحتاج ${ invitedMemberCount } مستخدم إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
+        "يحتاج ${ invitedMemberCount } من المستخدمين إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
+        "يحتاج ${ invitedMemberCount } مستخدمين إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
+        "يحتاج ${ invitedMemberCount } مستخدمًا إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
+        "يحتاج ${ invitedMemberCount } مستخدم إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة."
+      ],
+      "${ memberCount } member": [
+        "${ memberCount } عضو",
+        "عضو واحد (${ memberCount })",
+        "عضوان (${ memberCount })",
+        "${ memberCount } أعضاء",
+        "${ memberCount } عضوًا",
+        "${ memberCount } عضو"
+      ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } أعضاء لم يُعدّوا طريقة استرداد.",
+        "${ membersWithoutRecovery } عضو لم يُعدّ طريقة استرداد.",
+        "${ membersWithoutRecovery } عضوان لم يُعدّا طريقة استرداد.",
+        "${ membersWithoutRecovery } أعضاء لم يُعدّوا طريقة استرداد.",
+        "${ membersWithoutRecovery } عضوًا لم يُعدّ طريقة استرداد.",
+        "${ membersWithoutRecovery } عضوًا لم يُعدّ طريقة استرداد."
+      ],
+      "${ n } address": [
+        "${ n } عنوان",
+        "${ n } عنوان",
+        "${ n } عنوانان",
+        "${ n } عناوين",
+        "${ n } عنوانًا",
+        "${ n } عنوان"
+      ],
+      "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } member": [
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } من الأعضاء",
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضو",
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضوان",
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } أعضاء",
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضوًا",
+        "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضو"
+      ],
+      "${ number } city": [
+        "لا مدن (${ number })",
+        "مدينة واحدة (${ number })",
+        "مدينتان (${ number })",
+        "${ number } مدن",
+        "${ number } مدينة",
+        "${ number } مدينة"
+      ],
+      "${ number } server": [
+        "لا توجد خوادم (${ number })",
+        "خادم واحد (${ number })",
+        "خادمان (${ number })",
+        "${ number } خوادم",
+        "${ number } خادمًا",
+        "${ number } خادم"
+      ],
+      "${ numberOfNonPrivateKeys } uploaded file is not a valid private key. Please verify and try again.": [
+        "${ numberOfNonPrivateKeys } ملف تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة.",
+        "${ numberOfNonPrivateKeys } ملف تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة.",
+        "${ numberOfNonPrivateKeys } ملفان تم رفعهما ليسا مفتاحين خاصين صالحين. يُرجى التحقق وإعادة المحاولة.",
+        "${ numberOfNonPrivateKeys } ملفات تم رفعها ليست مفاتيح خاصة صالحة. يُرجى التحقق وإعادة المحاولة.",
+        "${ numberOfNonPrivateKeys } ملفًا تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة.",
+        "${ numberOfNonPrivateKeys } ملف تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة."
+      ],
+      "${ pendingKeysMemberCount } new member added via your identity provider and pending review.": [
+        "تمت إضافة ${ pendingKeysMemberCount } من الأعضاء الجدد عبر موفر الهوية لديك، بانتظار المراجعة.",
+        "تمت إضافة ${ pendingKeysMemberCount } عضو جديد عبر موفر الهوية لديك، وهو بانتظار المراجعة.",
+        "تمت إضافة ${ pendingKeysMemberCount } من الأعضاء الجدد عبر موفر الهوية لديك، وهما بانتظار المراجعة.",
+        "تمت إضافة ${ pendingKeysMemberCount } أعضاء جدد عبر موفر الهوية لديك، وهم بانتظار المراجعة.",
+        "تمت إضافة ${ pendingKeysMemberCount } عضوًا جديدًا عبر موفر الهوية لديك، وهم بانتظار المراجعة.",
+        "تمت إضافة ${ pendingKeysMemberCount } عضو جديد عبر موفر الهوية لديك، وهم بانتظار المراجعة."
+      ],
+      "${ planName } expires in ${ daysLeft } day.": [
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } أيام.",
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يومًا.",
+        "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم."
+      ],
+      "${ providerFoldersNumLocalized } folder found": [
+        "لم يتم العثور على مجلدات: ${ providerFoldersNumLocalized }",
+        "تم العثور على مجلد واحد: ${ providerFoldersNumLocalized }",
+        "تم العثور على مجلدين: ${ providerFoldersNumLocalized }",
+        "تم العثور على ${ providerFoldersNumLocalized } مجلدات",
+        "تم العثور على ${ providerFoldersNumLocalized } مجلدًا",
+        "تم العثور على ${ providerFoldersNumLocalized } مجلد"
+      ],
+      "${ providerFoldersNumLocalized } label found in Gmail": [
+        "لم يتم العثور على أي تسمية في Gmail: ${ providerFoldersNumLocalized }",
+        "تم العثور على تسمية واحدة في Gmail: ${ providerFoldersNumLocalized }",
+        "تم العثور على تسميتين في Gmail: ${ providerFoldersNumLocalized }",
+        "تم العثور على ${ providerFoldersNumLocalized } تسميات في Gmail",
+        "تم العثور على ${ providerFoldersNumLocalized } تسمية في Gmail",
+        "تم العثور على عدد من التسميات في Gmail: ${ providerFoldersNumLocalized }"
+      ],
+      "${ provisioningCounter } server is still being set up. This usually takes around ${ provisioningDuration }.": [
+        "لا توجد خوادم قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
+        "لا يزال خادم واحد قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
+        "لا يزال خادمان قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
+        "لا يزال ${ provisioningCounter } خوادم قيد الإعداد. يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
+        "لا يزال ${ provisioningCounter } خادمًا قيد الإعداد. يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
+        "لا يزال ${ provisioningCounter } خادم قيد الإعداد. يستغرق ذلك عادةً حوالي ${ provisioningDuration }."
+      ],
+      "${ remainingAddresses.length } more address": [
+        "${ remainingAddresses.length } عناوين إضافية",
+        "${ remainingAddresses.length } عنوان إضافي",
+        "${ remainingAddresses.length } عنوانان إضافيان",
+        "${ remainingAddresses.length } عناوين إضافية",
+        "${ remainingAddresses.length } عنوانًا إضافيًا",
+        "${ remainingAddresses.length } عنوان إضافي"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } عمليات تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عمليتا تسجيل دخول جديدتان إلى حسابك في ${ BRAND_NAME } تحتاجان إلى موافقتك.",
+        "${ requestCount } عمليات تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك."
+      ],
+      "${ resultsCount } result found": [
+        "لم يُعثر على أي نتائج (${ resultsCount })",
+        "تم العثور على نتيجة واحدة (${ resultsCount })",
+        "تم العثور على نتيجتين (${ resultsCount })",
+        "عُثر على ${ resultsCount } نتائج",
+        "عُثر على ${ resultsCount } نتيجة",
+        "عُثر على ${ resultsCount } نتيجة"
+      ],
+      "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويم",
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويم",
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويمين",
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويمات",
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويمًا",
+        "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويمٍ"
+      ],
+      "${ selectedFoldersCountLocalized } folder selected": [
+        "لم يتم تحديد أي مجلد: ${ selectedFoldersCountLocalized }",
+        "تم تحديد مجلد واحد: ${ selectedFoldersCountLocalized }",
+        "تم تحديد مجلدين: ${ selectedFoldersCountLocalized }",
+        "تم تحديد ${ selectedFoldersCountLocalized } مجلدات",
+        "تم تحديد ${ selectedFoldersCountLocalized } مجلدًا",
+        "تم تحديد ${ selectedFoldersCountLocalized } مجلد"
+      ],
+      "${ selectedFoldersCountLocalized } label selected": [
+        "لم يتم تحديد أي تسمية: ${ selectedFoldersCountLocalized }",
+        "تم تحديد تسمية واحدة: ${ selectedFoldersCountLocalized }",
+        "تم تحديد تسميتين: ${ selectedFoldersCountLocalized }",
+        "تم تحديد ${ selectedFoldersCountLocalized } تسميات",
+        "تم تحديد ${ selectedFoldersCountLocalized } تسمية",
+        "تم تحديد عدد من التسميات: ${ selectedFoldersCountLocalized }"
+      ],
+      "${ total } user found": [
+        "لم يتم العثور على أي مستخدم (${ total }).",
+        "تم العثور على مستخدم واحد (${ total }).",
+        "تم العثور على مستخدمين اثنين (${ total }).",
+        "تم العثور على ${ total } مستخدمين.",
+        "تم العثور على ${ total } مستخدمًا.",
+        "تم العثور على ${ total } مستخدم."
+      ],
+      "${ userCount } user selected": [
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين"
+      ],
+      "(${ memberCount } member)": [
+        "(${ memberCount } عضو)",
+        "(${ memberCount } عضو)",
+        "(${ memberCount } عضوان)",
+        "(${ memberCount } أعضاء)",
+        "(${ memberCount } عضوًا)",
+        "(${ memberCount } عضو)"
+      ],
+      "Adding ${ total } gateway server": [
+        "لا تتم إضافة أي خوادم بوابة (${ total })",
+        "جارٍ إضافة خادم بوابة واحد (${ total })",
+        "جارٍ إضافة خادمي بوابة (${ total })",
+        "جارٍ إضافة ${ total } خوادم بوابة",
+        "جارٍ إضافة ${ total } خادم بوابة",
+        "جارٍ إضافة ${ total } خادم بوابة"
+      ],
+      "Adding gateway server: ${ serverNumber } / ${ total }": [
+        "جارٍ إضافة خوادم بوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إضافة خادم بوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إضافة خادمين للبوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إضافة خوادم بوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إضافة خوادم بوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إضافة خوادم بوابة: ${ serverNumber } / ${ total }"
+      ],
+      "Affected user is on row": [
+        "لا يوجد مستخدمون متأثرون في الصفوف",
+        "المستخدم المتأثر في الصف",
+        "المستخدمان المتأثران في الصفوف",
+        "المستخدمون المتأثرون في الصفوف",
+        "المستخدمون المتأثرون في الصفوف",
+        "المستخدمون المتأثرون في الصفوف"
+      ],
+      "All (${ totalFoldersCount } folder)": [
+        "الكل (${ totalFoldersCount } من المجلدات)",
+        "الكل (${ totalFoldersCount } مجلد واحد)",
+        "الكل (${ totalFoldersCount } مجلدان)",
+        "الكل (${ totalFoldersCount } مجلدات)",
+        "الكل (${ totalFoldersCount } مجلدًا)",
+        "الكل (${ totalFoldersCount } مجلدٍ)"
+      ],
+      "All (${ totalFoldersCount } label)": [
+        "لا توجد تسميات (${ totalFoldersCount })",
+        "الكل (${ totalFoldersCount } تسمية واحدة)",
+        "الكل (${ totalFoldersCount } تسميتان)",
+        "جميع التسميات (${ totalFoldersCount } تسميات)",
+        "كل التسميات (${ totalFoldersCount } تسمية)",
+        "جميع التسميات (${ totalFoldersCount } تسمية)"
+      ],
+      "Are you sure you want to continue without ${ withoutString } and ${ notMigratedOthers } other?": [
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } من المستخدمين الآخرين؟",
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدم آخر؟",
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدمين آخرين؟",
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدمين آخرين؟",
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدمًا آخر؟",
+        "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدم آخر؟"
+      ],
+      "Create ${ calendarsToBeCreatedCount } new calendar": [
+        "إنشاء ${ calendarsToBeCreatedCount } تقويم جديد",
+        "إنشاء ${ calendarsToBeCreatedCount } تقويم جديد",
+        "إنشاء ${ calendarsToBeCreatedCount } تقويمين جديدين",
+        "إنشاء ${ calendarsToBeCreatedCount } من التقويمات الجديدة",
+        "إنشاء ${ calendarsToBeCreatedCount } من التقويمات الجديدة",
+        "إنشاء ${ calendarsToBeCreatedCount } تقويم جديد"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "إنشاء سحابة آمنة لـ ${ memberCount } عضو",
+        "إنشاء سحابة آمنة لـ ${ memberCount } عضو",
+        "إنشاء سحابة آمنة لعضوين (${ memberCount })",
+        "إنشاء سحابة آمنة لـ ${ memberCount } أعضاء",
+        "إنشاء سحابة آمنة لـ ${ memberCount } عضوًا",
+        "إنشاء سحابة آمنة لـ ${ memberCount } عضو"
+      ],
+      "Creating gateway server: ${ serverNumber } / ${ total }": [
+        "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إنشاء خادم البوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إنشاء خادمين للبوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }",
+        "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }"
+      ],
+      "Creating gateway with ${ total } server": [
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادمين",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خوادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادمًا",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم"
+      ],
+      "Deleting ${ deletedServerCount } gateway server": [
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
+        "جارٍ حذف ${ deletedServerCount } من خوادم البوابة"
+      ],
+      "domain used": [
+        "لا نطاقات مستخدمة",
+        "نطاق واحد مستخدم",
+        "نطاقان مستخدمان",
+        "نطاقات مستخدمة",
+        "نطاقًا مستخدمًا",
+        "نطاق قيد الاستخدام"
+      ],
+      "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويم",
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويم",
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويمين",
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويمات",
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويمًا",
+        "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويم"
+      ],
+      "Import from ${ accounts } is temporarily delayed due to a bandwidth limit.": [
+        "لم تتأخر أي عملية استيراد من ${ accounts } مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عملية الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليتا الاستيراد من ${ accounts } متأخرتان مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي."
+      ],
+      "Invite successfully sent": [
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوة.",
+        "تم إرسال دعوتين.",
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوات."
+      ],
+      "or assign to any country in ${ availableAgainAfterDays } day": [
+        "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يوم",
+        "أو تخصيصها لأي بلد خلال يوم واحد (${ availableAgainAfterDays })",
+        "أو تخصيصها لأي بلد خلال يومين (${ availableAgainAfterDays })",
+        "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } أيام",
+        "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يومًا",
+        "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يوم"
+      ],
+      "or assign to any country in ${ availableAgainAfterHours } hour": [
+        "أو تعيينها لأي بلد خلال ${ availableAgainAfterHours } ساعة",
+        "أو تعيينها لأي بلد خلال ساعة واحدة (${ availableAgainAfterHours })",
+        "أو تعيينها لأي بلد خلال ساعتين (${ availableAgainAfterHours })",
+        "أو تعيينها لأي بلد خلال ${ availableAgainAfterHours } ساعات",
+        "أو تعيينها لأي بلد خلال ${ availableAgainAfterHours } ساعة",
+        "أو تعيينها لأي بلد خلال ${ availableAgainAfterHours } ساعة"
+      ],
+      "Please add a password for the user on row": [
+        "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
+        "يُرجى إضافة كلمة المرور للمستخدم في الصف",
+        "يُرجى إضافة كلمتَي المرور للمستخدمَين في صفّين",
+        "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
+        "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
+        "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف"
+      ],
+      "Please add an email address for the user on row": [
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عنوان البريد الإلكتروني للمستخدم في الصف",
+        "يُرجى إضافة عنوانَي البريد الإلكتروني للمستخدمَين في صفّين",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف"
+      ],
+      "Shared server country (${ countriesCount })": [
+        "دول الخادم المشترك (${ countriesCount })",
+        "دولة الخادم المشترك (${ countriesCount })",
+        "دولتا الخادم المشترك (${ countriesCount })",
+        "دول الخادم المشترك (${ countriesCount })",
+        "دول الخادم المشترك (${ countriesCount })",
+        "دول الخادم المشترك (${ countriesCount })"
+      ],
+      "Subscription auto-renews every ${ cycle } month.": [
+        "يُجدد الاشتراك تلقائيًا كل ${ cycle } من الأشهر.",
+        "يُجدد الاشتراك تلقائيًا كل شهر (${ cycle }).",
+        "يُجدد الاشتراك تلقائيًا كل شهرين (${ cycle }).",
+        "يُجدد الاشتراك تلقائيًا كل ${ cycle } أشهر.",
+        "يُجدد الاشتراك تلقائيًا كل ${ cycle } شهرًا.",
+        "يُجدد الاشتراك تلقائيًا كل ${ cycle } شهر."
+      ],
+      "The following address is invalid.": [
+        "عناوين البريد الإلكتروني التالية غير صحيحة.",
+        "عنوان البريد الإلكتروني التالي غير صحيح.",
+        "عنوانا البريد الإلكتروني التاليان غير صحيحين.",
+        "عناوين البريد الإلكتروني التالية غير صحيحة.",
+        "عناوين البريد الإلكتروني التالية غير صحيحة.",
+        "عناوين البريد الإلكتروني التالية غير صحيحة."
+      ],
+      "The following address is unavailable.": [
+        "عناوين البريد الإلكتروني التالية غير متاحة.",
+        "عنوان البريد الإلكتروني التالي غير متاح.",
+        "عنوانا البريد الإلكتروني التاليان غير متاحين.",
+        "عناوين البريد الإلكتروني التالية غير متاحة.",
+        "عناوين البريد الإلكتروني التالية غير متاحة.",
+        "عناوين البريد الإلكتروني التالية غير متاحة."
+      ],
+      "The following address was not created.": [
+        "لم يتم إنشاء عناوين البريد الإلكتروني التالية.",
+        "لم يتم إنشاء عنوان البريد الإلكتروني التالي.",
+        "لم يتم إنشاء عنوانَي البريد الإلكتروني التاليين.",
+        "لم يتم إنشاء عناوين البريد الإلكتروني التالية.",
+        "لم يتم إنشاء عناوين البريد الإلكتروني التالية.",
+        "لم يتم إنشاء عناوين البريد الإلكتروني التالية."
+      ],
+      "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }. Click Continue to resume assigning roles.": [
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
+        "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار."
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "مع عدم تعيين أي مستخدم (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدم واحد (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدمَين (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمين لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمًا لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدم لهذا الدور عبر مجموعة"
+      ],
+      "You are currently using ${ ipCount } of your ${ ipAddresses } available dedicated server.": [
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك.",
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك.",
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } من الخادمين المخصصين المتاحين لديك.",
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خوادم مخصصة متاحة لديك.",
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادمًا مخصصًا متاحًا لديك.",
+        "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك."
+      ],
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license and ${ usedAI } of your ${ maxAI } available writing assistant license.": [
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة."
+      ],
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license and none of your ${ maxAI } available writing assistant license.": [
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }."
+      ],
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license.": [
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخص مستخدمين متاحة لديك.",
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصة مستخدم متاحة لديك.",
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصتي مستخدمين متاحتين لديك.",
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخص مستخدمين متاحة لديك.",
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصة مستخدم متاحة لديك.",
+        "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصة مستخدم متاحة لديك."
+      ],
+      "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } من التقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
+        "يمكنك الاحتفاظ بما يصل إلى تقويم واحد (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
+        "يمكنك الاحتفاظ بما يصل إلى تقويمين (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويمًا. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويم. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }."
+      ],
+      "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your subscription.": [
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } من التقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
+        "يمكنك الاحتفاظ بما يصل إلى تقويم واحد (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
+        "يمكنك الاحتفاظ بما يصل إلى تقويمين (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويمًا. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
+        "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويم. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك."
+      ],
+      "You can't send more than ${ emailSendLimitNumber } email invite for the next 24 hours": [
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوتين عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوات عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
+        "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة."
+      ],
+      "You have ${ availableCount } new server available.": [
+        "لديك ${ availableCount } خوادم جديدة متاحة.",
+        "لديك خادم جديد (${ availableCount }) متاح.",
+        "لديك خادمان جديدان (${ availableCount }) متاحان.",
+        "لديك ${ availableCount } خوادم جديدة متاحة.",
+        "لديك ${ availableCount } خادما جديدا متاحا.",
+        "لديك ${ availableCount } خادم جديد متاح."
+      ],
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهرين بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } أشهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهرًا بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
+        "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت."
+      ],
+      "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوان Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوان Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدهما أولًا.",
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عناوين Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوانًا من Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
+        "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوان Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا."
+      ],
+      "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل ${ cycle } من الأشهر.",
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل شهر (${ cycle }).",
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل شهرين (${ cycle }).",
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل ${ cycle } أشهر.",
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل ${ cycle } شهرًا.",
+        "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل ${ cycle } شهر."
       ]
     },
     "info": {
@@ -16719,6 +17943,22 @@
         "${ selectedFoldersCount } مجلد محدد"
       ],
       "${ selectedFoldersCount } labels selected": [
+        "${ selectedFoldersCount } تسمية محددة",
+        "${ selectedFoldersCount } تسمية محددة",
+        "تسميتان محددتان (${ selectedFoldersCount })",
+        "${ selectedFoldersCount } تسميات محددة",
+        "${ selectedFoldersCount } تسميةً محددةً",
+        "${ selectedFoldersCount } تسمية محددة"
+      ],
+      "${ selectedFoldersCount } folder selected": [
+        "${ selectedFoldersCount } مجلد محدد",
+        "${ selectedFoldersCount } مجلد محدد",
+        "مجلدان محددان (${ selectedFoldersCount })",
+        "${ selectedFoldersCount } مجلدات محددة",
+        "${ selectedFoldersCount } مجلدًا محددًا",
+        "${ selectedFoldersCount } مجلد محدد"
+      ],
+      "${ selectedFoldersCount } label selected": [
         "${ selectedFoldersCount } تسمية محددة",
         "${ selectedFoldersCount } تسمية محددة",
         "تسميتان محددتان (${ selectedFoldersCount })",
@@ -17873,12 +19113,7 @@
         "نطاق مخصَّص"
       ],
       "Custom email domains": [
-        "لا توجد نطاقات بريد إلكتروني مخصصة",
-        "نطاق بريد إلكتروني مخصَّص واحد",
-        "نطاقا بريد إلكتروني مخصَّصان",
-        "بضعة نطاقات بريد إلكتروني مخصصة",
-        "نطاقات بريد إلكتروني مخصصة",
-        "نطاقات بريد إلكتروني مخصصة"
+        "نطاقات البريد الإلكتروني المخصَّصة"
       ],
       "Daily email notifications": [
         "إشعارات البريد الإلكتروني اليومية"
@@ -19219,6 +20454,70 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "${ addressesAvailable } of ${ maxAddresses } email address available": [
+        "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح",
+        "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح",
+        "${ addressesAvailable } من ${ maxAddresses } عنواني بريد إلكتروني متاحين",
+        "${ addressesAvailable } من ${ maxAddresses } عناوين بريد إلكتروني متاحة",
+        "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح",
+        "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح"
+      ],
+      "${ count } manager": [
+        "لا يوجد أي مدير (${ count })",
+        "${ count } مدير",
+        "${ count } مديرين",
+        "${ count } مديرين",
+        "${ count } مديرًا",
+        "${ count } مدير"
+      ],
+      "${ group.UserCount } user": [
+        "${ group.UserCount } مستخدم",
+        "${ group.UserCount } مستخدم",
+        "${ group.UserCount } مستخدمان",
+        "${ group.UserCount } مستخدمين",
+        "${ group.UserCount } مستخدمًا",
+        "${ group.UserCount } مستخدم"
+      ],
+      "${ n } month": [
+        "${ n } شهر",
+        "${ n } شهر",
+        "${ n } شهران",
+        "${ n } أشهر",
+        "${ n } شهرًا",
+        "${ n } شهر"
+      ],
+      "${ nbDay } day": [
+        "${ nbDay } يوم",
+        "${ nbDay } يوم",
+        "${ nbDay } يومين",
+        "${ nbDay } أيام",
+        "${ nbDay } يومًا",
+        "${ nbDay } يومًا"
+      ],
+      "${ nbYear } year": [
+        "${ nbYear } سنوات",
+        "${ nbYear } سنة",
+        "${ nbYear } سنوات",
+        "${ nbYear } سنوات",
+        "${ nbYear } سنوات",
+        "${ nbYear } سنوات"
+      ],
+      "Custom email domain": [
+        "لا توجد نطاقات بريد إلكتروني مخصصة",
+        "نطاق بريد إلكتروني مخصَّص واحد",
+        "نطاقا بريد إلكتروني مخصَّصان",
+        "بضعة نطاقات بريد إلكتروني مخصصة",
+        "نطاقات بريد إلكتروني مخصصة",
+        "نطاقات بريد إلكتروني مخصصة"
+      ],
+      "Show ${ n } administrator": [
+        "عرض ${ n } من المشرفين",
+        "عرض مشرف واحد (${ n })",
+        "عرض مشرفين (${ n })",
+        "عرض ${ n } مشرفين",
+        "عرض ${ n } مشرفًا",
+        "عرض ${ n } مشرف"
       ]
     },
     "label": {
@@ -19244,6 +20543,14 @@
     },
     "Label BYOE": {
       "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email addresses available": [
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنواني بريد إلكتروني متاحين",
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عناوين بريد إلكتروني متاحة",
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
+        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح"
+      ],
+      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنواني بريد إلكتروني متاحين",
@@ -19713,6 +21020,14 @@
       ],
       "Your import is starting": [
         "بدء الاستيراد"
+      ],
+      "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
+        "عدد التقاويم التي أُنشئت: ${ createdCalendarCount } من أصل ${ calendarsToBeCreated }",
+        "عدد التقويمات المنشأة: ${ createdCalendarCount } من ${ calendarsToBeCreated }",
+        "عدد التقويمات المنشأة: ${ createdCalendarCount } من أصل ${ calendarsToBeCreated }",
+        "عدد التقاويم التي أُنشئت: ${ createdCalendarCount } تقاويم من أصل ${ calendarsToBeCreated }",
+        "عدد التقاويم التي أُنشئت: ${ createdCalendarCount } تقويمًا من أصل ${ calendarsToBeCreated }",
+        "عدد التقاويم التي أُنشئت: ${ createdCalendarCount } تقويم من أصل ${ calendarsToBeCreated }"
       ]
     },
     "locked_state_storage_banner: info": {
@@ -19899,6 +21214,22 @@
       ],
       "More usage": [
         "استخدام أكبر"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } من الأرصدة شهريًا",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع رصيدين (${ credits }) شهريًا",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } أرصدة شهريًا",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيدًا شهريًا",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } من الأرصدة شهريًا لكل مستخدم",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا لكل مستخدم",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع رصيدين (${ credits }) شهريًا لكل مستخدم",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } أرصدة شهريًا لكل مستخدم",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيدًا شهريًا لكل مستخدم",
+        "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا لكل مستخدم"
       ]
     },
     "lumo_2026: Info": {
@@ -19951,6 +21282,38 @@
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلد وتصنيفها على أنها"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } labels and label them as": [
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسمية وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميتين وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسمية وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسمية وتصنيفها على أنها"
+      ],
+      "Import all messages from ${ itemsToImportCount } folder and label them as": [
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلد وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلدين وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلدًا وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } مجلد وتصنيفها على أنها"
+      ],
+      "Import all messages from ${ itemsToImportCount } label and label them as": [
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسميات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسميتين وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسميات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها"
+      ],
+      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلد وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدين وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدًا وتصنيفها على أنها",
+        "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلد وتصنيفها على أنها"
+      ],
+      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميات وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسمية وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميتين وتصنيفها على أنها",
@@ -20047,10 +21410,26 @@
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } روابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابطًا لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه."
+      ],
+      "You can create up to ${ MAX_LINKS_PER_CALENDAR } link per calendar. To create a new link to this calendar, delete one from the list below.": [
+        "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
+        "يمكن إنشاء رابط واحد (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
+        "يمكن إنشاء رابطين (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
+        "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } روابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
+        "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابطًا لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
+        "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه."
       ]
     },
     "Maximum shared calendar members reached alert": {
       "You have reached the maximum of ${ MAX_CALENDAR_MEMBERS } members.": [
+        "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو.",
+        "لقد وصلت إلى الحد الأقصى وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
+        "لقد وصلت إلى الحد الأقصى وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } أعضاء.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضوًا.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو."
+      ],
+      "You have reached the maximum of ${ MAX_CALENDAR_MEMBERS } member.": [
         "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو.",
         "لقد وصلت إلى الحد الأقصى وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
         "لقد وصلت إلى الحد الأقصى وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
@@ -20078,6 +21457,22 @@
         "${ price } لكل مَقْعَد"
       ],
       "${ seats } ${ MEET_APP_NAME } seats": [
+        "${ seats } مقعد في ${ MEET_APP_NAME }",
+        "${ seats } مقعد في ${ MEET_APP_NAME }",
+        "${ seats } مقعدان في ${ MEET_APP_NAME }",
+        "${ seats } مقاعد في ${ MEET_APP_NAME }",
+        "${ seats } مقعدًا في ${ MEET_APP_NAME }",
+        "${ seats } مقعد في ${ MEET_APP_NAME }"
+      ],
+      "${ MEET_APP_NAME } (for ${ quantity } user)": [
+        "${ MEET_APP_NAME } (لـ ${ quantity } من المستخدمين)",
+        "${ MEET_APP_NAME } (لمستخدم واحد (${ quantity }))",
+        "${ MEET_APP_NAME } (لمستخدمين اثنين (${ quantity }))",
+        "${ MEET_APP_NAME } (لـ ${ quantity } مستخدمين)",
+        "${ MEET_APP_NAME } (لـ ${ quantity } مستخدمًا)",
+        "${ MEET_APP_NAME } (لـ ${ quantity } مستخدم)"
+      ],
+      "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعدان في ${ MEET_APP_NAME }",
@@ -20189,6 +21584,46 @@
       ],
       "VPN with ad-blocker and malware protection": [
         "VPN مع مانع إعلانات وحماية من البرامج الضارة"
+      ],
+      "${ n } active meeting at a time": [
+        "${ n } اجتماع نشط في الوقت نفسه",
+        "${ n } اجتماع نشط في الوقت نفسه",
+        "${ n } اجتماعان نشطان في الوقت نفسه",
+        "${ n } اجتماعات نشطة في الوقت نفسه",
+        "${ n } اجتماعًا نشطًا في الوقت نفسه",
+        "${ n } اجتماع نشط في الوقت نفسه"
+      ],
+      "${ n } participant": [
+        "${ n } مشارك",
+        "${ n } مشارك",
+        "${ n } مشاركان",
+        "${ n } مشاركين",
+        "${ n } مشاركًا",
+        "${ n } مشارك"
+      ],
+      "Up to ${ n } meeting per day": [
+        "ما يصل إلى ${ n } اجتماع يوميًا",
+        "ما يصل إلى ${ n } اجتماع يوميًا",
+        "ما يصل إلى ${ n } اجتماعين يوميًا",
+        "ما يصل إلى ${ n } اجتماعات يوميًا",
+        "ما يصل إلى ${ n } اجتماعًا يوميًا",
+        "ما يصل إلى ${ n } اجتماع يوميًا"
+      ],
+      "Up to ${ n } participant": [
+        "ما يصل إلى ${ n } مشارك",
+        "ما يصل إلى ${ n } مشارك",
+        "ما يصل إلى ${ n } مشاركين",
+        "ما يصل إلى ${ n } مشاركين",
+        "ما يصل إلى ${ n } مشاركًا",
+        "ما يصل إلى ${ n } مشارك"
+      ],
+      "Video meetings, ${ n } participant": [
+        "اجتماعات فيديو، بدون مشاركين (${ n })",
+        "اجتماعات فيديو، مشارك واحد (${ n })",
+        "اجتماعات فيديو، مشاركان (${ n })",
+        "اجتماعات فيديو، ${ n } مشاركين",
+        "اجتماعات فيديو، ${ n } مشاركًا",
+        "اجتماعات فيديو، ${ n } مشارك"
       ]
     },
     "meet_2025: Info": {
@@ -20235,6 +21670,14 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_MEET_SEATS } من مقاعد ${ MEET_SHORT_APP_NAME } خلال فترة التجربة."
+      ],
+      "${ seats } seat included": [
+        "${ seats } مقعد مشمول",
+        "${ seats } مقعد مشمول",
+        "${ seats } مقعدان مشمولان",
+        "${ seats } مقاعد مشمولة",
+        "${ seats } مقعدًا مشمولًا",
+        "${ seats } مقعد مشمول"
       ]
     },
     "Meet_launch": {
@@ -20371,6 +21814,38 @@
       ],
       "Requested at": [
         "طُلب في"
+      ],
+      "${ n } member needs your approval.": [
+        "لا يحتاج ${ n } من الأعضاء إلى موافقتك.",
+        "${ n } من الأعضاء بحاجة إلى موافقتك.",
+        "${ n } من الأعضاء بحاجة إلى موافقتك.",
+        "${ n } من الأعضاء بحاجة إلى موافقتك.",
+        "${ n } من الأعضاء بحاجة إلى موافقتك.",
+        "${ n } من الأعضاء بحاجة إلى موافقتك."
+      ],
+      "${ n } member requested a password reset.": [
+        "لم يطلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
+        "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
+        "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
+        "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
+        "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
+        "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "لا ينتظر ${ n } من المستخدمين موافقتك.",
+        "ينتظر ${ n } من المستخدمين موافقتك.",
+        "ينتظر ${ n } من المستخدمين موافقتك.",
+        "ينتظر ${ n } من المستخدمين موافقتك.",
+        "ينتظر ${ n } من المستخدمين موافقتك.",
+        "ينتظر ${ n } من المستخدمين موافقتك."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "لم يطلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
+        "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحسابهم على ${ BRAND_NAME }.",
+        "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
+        "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
+        "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
+        "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }."
       ]
     },
     "Members table usage": {
@@ -20619,6 +22094,14 @@
       ],
       "Monthly ${ onDayString }": [
         "شهريا ${ onDayString }"
+      ],
+      "Every ${ interval } month ${ onDayString }": [
+        "كل ${ interval } شهر ${ onDayString }",
+        "كل ${ interval } شهر ${ onDayString }",
+        "كل ${ interval } شهرين ${ onDayString }",
+        "كل ${ interval } أشهر ${ onDayString }",
+        "كل ${ interval } شهرًا ${ onDayString }",
+        "كل ${ interval } شهر ${ onDayString }"
       ]
     },
     "Monthly recurring event, frequency (times)": {
@@ -20632,6 +22115,14 @@
       ],
       "Monthly ${ onDayString }, ${ timesString }": [
         "شهريًا ${ onDayString }، ${ timesString }"
+      ],
+      "Every ${ interval } month ${ onDayString }, ${ timesString }": [
+        "كل ${ interval } من الأشهر ${ onDayString }، ${ timesString }",
+        "كل شهر (${ interval }) ${ onDayString }، ${ timesString }",
+        "كل شهرين (${ interval }) ${ onDayString }، ${ timesString }",
+        "كل ${ interval } أشهر ${ onDayString }، ${ timesString }",
+        "كل ${ interval } شهرًا ${ onDayString }، ${ timesString }",
+        "كل ${ interval } شهرًا ${ onDayString }، ${ timesString }"
       ]
     },
     "Monthly recurring event, frequency (until)": {
@@ -20645,6 +22136,14 @@
       ],
       "Monthly ${ onDayString }, ${ untilString }": [
         "شهريًا ${ onDayString }، ${ untilString }"
+      ],
+      "Every ${ interval } month ${ onDayString }, ${ untilString }": [
+        "كل ${ interval } من الأشهر ${ onDayString }، ${ untilString }",
+        "كل شهر (${ interval }) ${ onDayString }، ${ untilString }",
+        "كل شهرين (${ interval }) ${ onDayString }، ${ untilString }",
+        "كل ${ interval } أشهر ${ onDayString }، ${ untilString }",
+        "كل ${ interval } شهرًا ${ onDayString }، ${ untilString }",
+        "كل ${ interval } شهرًا ${ onDayString }، ${ untilString }"
       ]
     },
     "Monthly recurring event, repeats on": {
@@ -21469,6 +22968,198 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "نمسح الويب المظلم للتحقق مما إذا كانت عناوين ${ BRAND_NAME } أو أسماؤك المستعارة قد سُرّبت وننبهك فورًا إذا وجدنا أي شيء."
+      ],
+      "${ n } calendar": [
+        "${ n } تقويم",
+        "تقويم واحد (${ n })",
+        "تقويمان (${ n })",
+        "${ n } تقويمات",
+        "${ n } تقويمًا",
+        "${ n } تقويم"
+      ],
+      "${ n } calendar per user": [
+        "${ n } تقويم لكل مستخدم",
+        "${ n } تقويم لكل مستخدم",
+        "${ n } تقويمان لكل مستخدم",
+        "${ n } تقويمات لكل مستخدم",
+        "${ n } تقويمًا لكل مستخدم",
+        "${ n } تقويم لكل مستخدم"
+      ],
+      "${ n } custom email domain": [
+        "لا نطاقات بريد إلكترونيّ مخصّصة (${ n })",
+        "${ n } نطاق بريد إلكترونيّ مخصّص",
+        "نطاقا بريد إلكترونيّ مخصّصان (${ n })",
+        "${ n } نطاقات بريد إلكترونيّ مخصّصة",
+        "${ n } نطاق بريد إلكترونيّ مخصّصًا",
+        "${ n } نطاق بريد إلكترونيّ مخصّص"
+      ],
+      "${ n } device": [
+        "${ n } جهاز",
+        "${ n } جهاز",
+        "${ n } جهازان",
+        "${ n } أجهزة",
+        "${ n } جهازًا",
+        "${ n } جهاز"
+      ],
+      "${ n } email address": [
+        "لا عناوين بريد إلكتروني/أسماء مستعارة (${ n })",
+        "${ n } عنوان بريد إلكتروني",
+        "عنوانا بريد إلكتروني/اسمان مستعاران (${ n })",
+        "${ n } عناوين بريد إلكتروني/أسماء مستعارة",
+        "${ n } عنوان بريد إلكتروني/اسمًا مستعارًا",
+        "${ n } عنوان بريد إلكتروني/اسم مستعار"
+      ],
+      "${ n } email address per user": [
+        "لا عناوين بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "عنوانا بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عناوين بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم"
+      ],
+      "${ n } filter": [
+        "لا مرشحات (${ n })",
+        "${ n } مرشح",
+        "مرشحان (${ n })",
+        "${ n } مرشحات",
+        "${ n } مرشحًا",
+        "${ n } مرشح"
+      ],
+      "${ n } folder": [
+        "لا مجلّدات (${ n })",
+        "${ n } مجلد",
+        "مجلدان (${ n })",
+        "${ n } مجلّدات",
+        "${ n } مجلّدًا",
+        "${ n } مجلّد"
+      ],
+      "${ n } folder and label": [
+        "${ n } مجلد وتسمية",
+        "${ n } مجلد وتسمية",
+        "مجلدان وتسميتان (${ n })",
+        "${ n } مجلدات وتسميات",
+        "${ n } مجلدًا وتسميةً",
+        "${ n } مجلد وتسمية"
+      ],
+      "${ n } hide-my-email alias": [
+        "${ n } من الأسماء المستعارة لـ hide-my-email",
+        "${ n } اسم مستعار لـ hide-my-email",
+        "${ n } اسمان مستعاران لـ hide-my-email",
+        "${ n } أسماء مستعارة لـ hide-my-email",
+        "${ n } اسمًا مستعارًا لـ hide-my-email",
+        "${ n } اسم مستعار لـ hide-my-email"
+      ],
+      "${ n } label": [
+        "لا تسميات (${ n })",
+        "${ n } تسمية",
+        "تسميتان (${ n })",
+        "${ n } تسميات",
+        "${ n } تسميةً",
+        "${ n } تسمية"
+      ],
+      "${ n } message per day": [
+        "${ n } رسالة في اليوم",
+        "${ n } رسالة في اليوم",
+        "رسالتان في اليوم (${ n })",
+        "${ n } رسائل في اليوم",
+        "${ n } رسالةً في اليوم",
+        "${ n } رسالة في اليوم"
+      ],
+      "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
+        "${ n } من خزائن ${ PASS_SHORT_APP_NAME } المشتركة لكل مستخدم",
+        "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم",
+        "${ n } خزنتا ${ PASS_SHORT_APP_NAME } مشتركتان لكل مستخدم",
+        "${ n } خزائن ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم",
+        "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم",
+        "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم"
+      ],
+      "${ n } vault": [
+        "${ n } خزنة",
+        "${ n } خزنة",
+        "${ n } خزنتان",
+        "${ n } خزائن",
+        "${ n } خزنةً",
+        "${ n } خزنة"
+      ],
+      "${ n } VPN connection": [
+        "${ n } اتصال VPN",
+        "${ n } اتصال VPN",
+        "اتصالا VPN (${ n })",
+        "${ n } اتصالات VPN",
+        "${ n } اتصالًا VPN",
+        "${ n } اتصال VPN"
+      ],
+      "${ options }-day file version history": [
+        "سجل إصدارات الملف لمدة ${ options } يوم",
+        "سجل إصدارات الملف لمدة ${ options } يوم",
+        "سجل إصدارات الملف لمدة ${ options } يومين",
+        "سجل إصدارات الملف لمدة ${ options } أيام",
+        "سجل إصدارات الملف لمدة ${ options } يومًا",
+        "سجل إصدارات الملف لمدة ${ options } يوم"
+      ],
+      "${ PASS_APP_NAME } with ${ n } hide-my-email alias": [
+        "${ PASS_APP_NAME } مع ${ n } من الأسماء المستعارة لـ hide-my-email",
+        "${ PASS_APP_NAME } مع ${ n } اسم مستعار لـ hide-my-email",
+        "${ PASS_APP_NAME } مع ${ n } اسمين مستعارين لـ hide-my-email",
+        "${ PASS_APP_NAME } مع ${ n } أسماء مستعارة لـ hide-my-email",
+        "${ PASS_APP_NAME } مع ${ n } اسمًا مستعارًا لـ hide-my-email",
+        "${ PASS_APP_NAME } مع ${ n } اسم مستعار لـ hide-my-email"
+      ],
+      "Appointment scheduling with ${ n } booking page": [
+        "جدولة المواعيد بدون صفحات حجز (${ n })",
+        "جدولة المواعيد مع صفحة حجز واحدة (${ n })",
+        "جدولة المواعيد مع صفحتين للحجز (${ n })",
+        "جدولة المواعيد مع ${ n } صفحات حجز",
+        "جدولة المواعيد مع ${ n } صفحة حجز",
+        "جدولة المواعيد مع ${ n } صفحة حجز"
+      ],
+      "Servers in ${ VPN_SERVERS.paid.countries }+ country": [
+        "خوادم في دول (${ VPN_SERVERS.paid.countries })+",
+        "خوادم في أكثر من بلد واحد (${ VPN_SERVERS.paid.countries })",
+        "خوادم في أكثر من بلدين (${ VPN_SERVERS.paid.countries })",
+        "خوادم في أكثر من ${ VPN_SERVERS.paid.countries } بلدان",
+        "خوادم في أكثر من ${ VPN_SERVERS.paid.countries } بلدًا",
+        "خوادم في أكثر من ${ VPN_SERVERS.paid.countries } بلد"
+      ],
+      "Up to ${ n } user": [
+        "ما يصل إلى ${ n } مستخدم",
+        "ما يصل إلى مستخدم واحد (${ n })",
+        "ما يصل إلى مستخدمين اثنين (${ n })",
+        "ما يصل إلى ${ n } مستخدمين",
+        "ما يصل إلى ${ n } مستخدمًا",
+        "ما يصل إلى ${ n } مستخدم"
+      ],
+      "Up to ${ n } user (${ adminsText }, ${ usersText })": [
+        "حتى ${ n } من المستخدمين (${ adminsText }، ${ usersText })",
+        "حتى ${ n } مستخدم (${ adminsText }، ${ usersText })",
+        "حتى ${ n } مستخدمين (${ adminsText }، ${ usersText })",
+        "حتى ${ n } مستخدمين (${ adminsText }، ${ usersText })",
+        "حتى ${ n } مستخدمًا (${ adminsText }، ${ usersText })",
+        "حتى ${ n } مستخدم (${ adminsText }، ${ usersText })"
+      ],
+      "Use on up to ${ n } device at once": [
+        "الاستخدام على ما يصل إلى ${ n } من الأجهزة في نفس الوقت",
+        "الاستخدام على جهاز واحد (${ n }) في نفس الوقت",
+        "الاستخدام على ما يصل إلى جهازين (${ n }) في نفس الوقت",
+        "الاستخدام على ما يصل إلى ${ n } أجهزة في نفس الوقت",
+        "الاستخدام على ما يصل إلى ${ n } جهازًا في نفس الوقت",
+        "الاستخدام على ما يصل إلى ${ n } من الأجهزة في الوقت نفسه"
+      ],
+      "Vault sharing (up to ${ n } person)": [
+        "مشاركة الخزنة (حتى ${ n } شخص)",
+        "مشاركة الخزنة (حتى ${ n } شخص)",
+        "مشاركة الخزنة (حتى ${ n } شخصين)",
+        "مشاركة الخزنة (حتى ${ n } أشخاص)",
+        "مشاركة الخزنة (حتى ${ n } شخصًا)",
+        "مشاركة الخزنة (حتى ${ n } شخص)"
+      ],
+      "Vault sharing with up to ${ n } person": [
+        "مشاركة الخزنة مع ما يصل إلى ${ n } شخص",
+        "مشاركة الخزنة مع ما يصل إلى ${ n } شخص",
+        "مشاركة الخزنة مع ما يصل إلى ${ n } من الأشخاص",
+        "مشاركة الخزنة مع ما يصل إلى ${ n } أشخاص",
+        "مشاركة الخزنة مع ما يصل إلى ${ n } شخصًا",
+        "مشاركة الخزنة مع ما يصل إلى ${ n } من الأشخاص"
       ]
     },
     "new_plans: feature highlight": {
@@ -21481,6 +23172,22 @@
         "${ admins } مسؤول"
       ],
       "${ users } users": [
+        "${ users } من المستخدمين",
+        "${ users } مستخدم",
+        "${ users } مستخدمان",
+        "${ users } مستخدمين",
+        "${ users } مستخدمًا",
+        "${ users } مستخدم"
+      ],
+      "${ admins } admin": [
+        "${ admins } من المسؤولين",
+        "${ admins } مسؤول",
+        "${ admins } مسؤولان",
+        "${ admins } مسؤولين",
+        "${ admins } مسؤولاً",
+        "${ admins } مسؤول"
+      ],
+      "${ users } user": [
         "${ users } من المستخدمين",
         "${ users } مستخدم",
         "${ users } مستخدمان",
@@ -21913,6 +23620,14 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "يمكنك تعيين أكثر من مسؤول واحد. يمكن لجميع المسؤولين إضافة المستخدمين وإدارتهم، ولكن المسؤول الأساسي فقط هو من يتحكم في الفوترة."
+      ],
+      "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
+        "يمكنك إنشاء ما يصل إلى ${ n } من التقويمات أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
+        "يمكنك إنشاء ما يصل إلى تقويم واحد (${ n }) أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
+        "يمكنك إنشاء ما يصل إلى تقويمين (${ n }) أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
+        "يمكنك إنشاء ما يصل إلى ${ n } تقويمات أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
+        "يمكنك إنشاء ما يصل إلى ${ n } تقويمًا أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
+        "يمكنك إنشاء ما يصل إلى ${ n } تقويم أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات."
       ]
     },
     "new_plans: upgrade": {
@@ -21960,6 +23675,22 @@
         "بوابات خاصة"
       ],
       "Support for ${ n } custom email domains": [
+        "دعم ${ n } نطاق بريد إلكتروني مخصص",
+        "دعم ${ n } نطاق بريد إلكتروني مخصص",
+        "دعم ${ n } نطاقَي بريد إلكتروني مخصصين",
+        "دعم ${ n } نطاقات بريد إلكتروني مخصصة",
+        "دعم ${ n } نطاقًا من نطاقات البريد الإلكتروني المخصصة",
+        "دعم ${ n } نطاق بريد إلكتروني مخصص"
+      ],
+      "${ n } country": [
+        "${ n } دولة",
+        "${ n } دولة",
+        "${ n } دولة",
+        "${ n } دول",
+        "${ n } دولة",
+        "${ n } دولة"
+      ],
+      "Support for ${ n } custom email domain": [
         "دعم ${ n } نطاق بريد إلكتروني مخصص",
         "دعم ${ n } نطاق بريد إلكتروني مخصص",
         "دعم ${ n } نطاقَي بريد إلكتروني مخصصين",
@@ -22204,6 +23935,14 @@
         "تمت إضافة الأعضاء",
         "تمت إضافة الأعضاء",
         "تمت إضافة الأعضاء"
+      ],
+      "Member added": [
+        "لم تتم إضافة أي عضو",
+        "تمت إضافة العضو",
+        "تمت إضافة العضوين",
+        "تمت إضافة الأعضاء",
+        "تمت إضافة الأعضاء",
+        "تمت إضافة الأعضاء"
       ]
     },
     "Notification in shared calendar modal": {
@@ -22264,6 +24003,38 @@
         "في نفس اليوم"
       ],
       "weeks before": [
+        "أسابيع قبل",
+        "أسبوع قبل",
+        "أسبوعين قبل",
+        "أسابيع قبل",
+        "أسبوعًا قبل",
+        "أسبوعٍ قبل"
+      ],
+      "day before": [
+        "أيام قبل",
+        "يوم قبل",
+        "يومين قبل",
+        "أيام قبل",
+        "يومًا قبل",
+        "يومٍ قبل"
+      ],
+      "hour before": [
+        "ساعات قبل",
+        "ساعة قبل",
+        "ساعتين قبل",
+        "ساعات قبل",
+        "ساعةً قبل",
+        "ساعةٍ قبل"
+      ],
+      "minute before": [
+        "دقائق قبل",
+        "دقيقة قبل",
+        "دقيقتين قبل",
+        "دقائق قبل",
+        "دقيقةً قبل",
+        "دقيقةٍ قبل"
+      ],
+      "week before": [
         "أسابيع قبل",
         "أسبوع قبل",
         "أسبوعين قبل",
@@ -22871,6 +24642,30 @@
       ],
       "Your plan includes a maximum of ${ humanReadableAvailableSpace } more storage.": [
         "تتضمن خطتك مساحة تخزين إضافية بحد أقصى ${ humanReadableAvailableSpace }."
+      ],
+      "Your plan includes a maximum of ${ availableAddresses } more address.": [
+        "تتضمن خطتك ${ availableAddresses } عنوان إضافي بحد أقصى.",
+        "تتضمن خطتك عنوانًا إضافيًا (${ availableAddresses }) بحد أقصى.",
+        "تتضمن خطتك عنوانين إضافيين (${ availableAddresses }) بحد أقصى.",
+        "تتضمن خطتك ${ availableAddresses } عناوين إضافية بحد أقصى.",
+        "تتضمن خطتك ${ availableAddresses } عنوانًا إضافيًا بحد أقصى.",
+        "تتضمن خطتك ${ availableAddresses } عنوان إضافي بحد أقصى."
+      ],
+      "Your plan includes a maximum of ${ availableNumberOfMembers } more organizational user.": [
+        "تتضمن خطتك ${ availableNumberOfMembers } مستخدم تنظيمي إضافي بحد أقصى.",
+        "تتضمن خطتك مستخدمًا تنظيميًا إضافيًا (${ availableNumberOfMembers }) بحد أقصى.",
+        "تتضمن خطتك مستخدمين تنظيميَّين إضافيَّين (${ availableNumberOfMembers }) بحد أقصى.",
+        "تتضمن خطتك ${ availableNumberOfMembers } مستخدمين تنظيميّين إضافيّين بحد أقصى.",
+        "تتضمن خطتك ${ availableNumberOfMembers } مستخدمًا تنظيميًا إضافيًا بحد أقصى.",
+        "تتضمن خطتك ${ availableNumberOfMembers } مستخدم تنظيمي إضافي بحد أقصى."
+      ],
+      "Your plan includes a maximum of ${ availableVPNAccess } more VPN account.": [
+        "الحد الأقصى لعدد حسابات VPN الإضافية في خطتك هو ${ availableVPNAccess }.",
+        "تتضمن خطتك حساب VPN إضافيًا (${ availableVPNAccess }) بحد أقصى.",
+        "تتضمن خطتك حسابين إضافيين لـ VPN (${ availableVPNAccess }) بحد أقصى.",
+        "تتضمن خطتك ${ availableVPNAccess } حسابات VPN إضافية بحد أقصى.",
+        "تتضمن خطتك ${ availableVPNAccess } حساب VPN إضافيًا بحد أقصى.",
+        "تتضمن خطتك ${ availableVPNAccess } حساب VPN إضافي بحد أقصى."
       ]
     },
     "organization key reset": {
@@ -23008,6 +24803,54 @@
       ],
       "Your users will receive an email to accept the unprivatization request.": [
         "سيتلقى مستخدموك بريدًا إلكترونيًا لقبول طلب إلغاء الوضع الخاص."
+      ],
+      "Could not send the unprivatization request to ${ n } user. It will be retried automatically.": [
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدم. ستتم إعادة المحاولة تلقائيًا.",
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدم. ستتم إعادة المحاولة تلقائيًا.",
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدمين. ستتم إعادة المحاولة تلقائيًا.",
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدمين. ستتم إعادة المحاولة تلقائيًا.",
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدمًا. ستتم إعادة المحاولة تلقائيًا.",
+        "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدم. ستتم إعادة المحاولة تلقائيًا."
+      ],
+      "See ${ n } user": [
+        "عرض ${ n } مستخدم",
+        "عرض ${ n } مستخدم",
+        "عرض ${ n } مستخدمين",
+        "عرض ${ n } مستخدمين",
+        "عرض ${ n } مستخدمًا",
+        "عرض ${ n } مستخدم"
+      ],
+      "This should take less than ${ minutes } minute. **Don't close this tab or let your device go to sleep** until it's finished.": [
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقتين. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقائق. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء."
+      ],
+      "This should take less than ${ minutes } minute. **Keep this browser tab open and your device active** until it completes.": [
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقتين. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقائق. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
+        "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال."
+      ],
+      "To reset the organization key and restore your administrator privileges, **${ n } non-private user must be temporarily converted to private.**": [
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدم غير خاص إلى الوضع الخاص مؤقتًا.**",
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدم غير خاص إلى الوضع الخاص مؤقتًا.**",
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدمين غير خاصين إلى الوضع الخاص مؤقتًا.**",
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدمين غير خاصين إلى الوضع الخاص مؤقتًا.**",
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدمًا غير خاص إلى الوضع الخاص مؤقتًا.**",
+        "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدم غير خاص إلى الوضع الخاص مؤقتًا.**"
+      ],
+      "User (${ n })": [
+        "مستخدم (${ n })",
+        "مستخدم (${ n })",
+        "مستخدمان (${ n })",
+        "مستخدمون (${ n })",
+        "مستخدمًا (${ n })",
+        "مستخدم (${ n })"
       ]
     },
     "Organization logo upload": {
@@ -23107,6 +24950,14 @@
     },
     "Pass signup: info": {
       "${ n } months": [
+        "${ n } شهر",
+        "${ n } شهر",
+        "${ n } شهران",
+        "${ n } أشهر",
+        "${ n } شهرًا",
+        "${ n } شهر"
+      ],
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -23559,6 +25410,46 @@
       ],
       "You'll lose access to:": [
         "لن يبقى بإمكانك الوصول إلى:"
+      ],
+      "${ n } user account": [
+        "${ n } من حسابات المستخدمين",
+        "${ n } حساب مستخدم",
+        "${ n } حسابا مستخدم",
+        "${ n } حسابات مستخدمين",
+        "${ n } حساب مستخدم",
+        "${ n } حساب مستخدم"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } أجهزة",
+        "${ PASS_BASIC_DEVICES } جهاز",
+        "${ PASS_BASIC_DEVICES } جهازان",
+        "${ PASS_BASIC_DEVICES } أجهزة",
+        "${ PASS_BASIC_DEVICES } جهازًا",
+        "${ PASS_BASIC_DEVICES } جهاز"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } أجهزة لكل مستخدم",
+        "${ PASS_BASIC_DEVICES } جهاز لكل مستخدم",
+        "${ PASS_BASIC_DEVICES } جهازان لكل مستخدم",
+        "${ PASS_BASIC_DEVICES } أجهزة لكل مستخدم",
+        "${ PASS_BASIC_DEVICES } جهازًا لكل مستخدم",
+        "${ PASS_BASIC_DEVICES } جهاز لكل مستخدم"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } خزائن",
+        "${ PASS_BASIC_VAULTS } خزنة",
+        "${ PASS_BASIC_VAULTS } خزنتان",
+        "${ PASS_BASIC_VAULTS } خزائن",
+        "${ PASS_BASIC_VAULTS } خزنة",
+        "${ PASS_BASIC_VAULTS } خزنة"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } خزائن لكل مستخدم",
+        "${ PASS_BASIC_VAULTS } خزنة لكل مستخدم",
+        "${ PASS_BASIC_VAULTS } خزنتان لكل مستخدم",
+        "${ PASS_BASIC_VAULTS } خزائن لكل مستخدم",
+        "${ PASS_BASIC_VAULTS } خزنة لكل مستخدم",
+        "${ PASS_BASIC_VAULTS } خزنة لكل مستخدم"
       ]
     },
     "pass_signup_2024: Title": {
@@ -23732,6 +25623,14 @@
       ],
       "Due on receipt": [
         "مستحق عند الاستلام"
+      ],
+      "${ days } day": [
+        "${ days } يوم",
+        "${ days } يوم",
+        "${ days } يوم",
+        "${ days } أيام",
+        "${ days } يومًا",
+        "${ days } يوم"
       ]
     },
     "Payment.Sepa.Action": {
@@ -23946,6 +25845,54 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "يشمل اشتراكك الحالي خصمًا قائمًا بالفعل. الانتقال إلى هذا العرض الترويجي الجديد يعني أن الخصم القائم لن يُطبَّق بعد الآن."
+      ],
+      "The discount is valid for ${ renewalsWithCoupon } renewal.": [
+        "الخصم صالح لـ ${ renewalsWithCoupon } تجديد.",
+        "الخصم صالح لتجديد واحد (${ renewalsWithCoupon }).",
+        "الخصم صالح لتجديدين (${ renewalsWithCoupon }).",
+        "الخصم صالح لـ ${ renewalsWithCoupon } تجديدات.",
+        "الخصم صالح لـ ${ renewalsWithCoupon } تجديدًا.",
+        "الخصم صالح لـ ${ renewalsWithCoupon } تجديد."
+      ],
+      "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "السعر المخفض الخاص صالح لمدة شهر واحد (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "السعر المخفض الخاص صالح لمدة شهرين (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } أشهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهرًا. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت."
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "السعر المخفَّض الخاص صالح لأول ${ subscriptionLength } أشهر.",
+        "السعر المخفَّض الخاص صالح للشهر الأول (${ subscriptionLength }).",
+        "السعر المخفَّض الخاص صالح لأول شهرين (${ subscriptionLength }).",
+        "السعر المخفَّض الخاص صالح لأول ${ subscriptionLength } أشهر.",
+        "السعر المخفَّض الخاص صالح لأول ${ subscriptionLength } شهرًا.",
+        "السعر المخفَّض الخاص صالح لأول ${ subscriptionLength } شهر."
+      ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة شهر واحد (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة شهرين (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } أشهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهرًا. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
+        "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت."
+      ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول ${ subscriptionLength } من الأشهر.",
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح للشهر الأول (${ subscriptionLength }).",
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول شهرين (${ subscriptionLength }).",
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول ${ subscriptionLength } أشهر.",
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول ${ subscriptionLength } شهرًا.",
+        "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول ${ subscriptionLength } شهر."
+      ],
+      "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة ${ renewalLength } من الأشهر. يمكنك الإلغاء في أي وقت.",
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة شهر واحد (${ renewalLength }). يمكنك الإلغاء في أي وقت.",
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة شهرين (${ renewalLength }). يمكنك الإلغاء في أي وقت.",
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة ${ renewalLength } أشهر. يمكنك الإلغاء في أي وقت.",
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة ${ renewalLength } شهرًا. يمكنك الإلغاء في أي وقت.",
+        "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة ${ renewalLength } شهر. يمكنك الإلغاء في أي وقت."
       ]
     },
     "Payments.Error": {
@@ -24638,6 +26585,14 @@
       ],
       "Enjoying ${ planName }?": [
         "هل تروقك ${ planName }؟"
+      ],
+      "${ cycle } month": [
+        "${ cycle } شهر",
+        "${ cycle } شهر",
+        "${ cycle } شهر",
+        "${ cycle } أشهر",
+        "${ cycle } شهرًا",
+        "${ cycle } شهر"
       ]
     },
     "plus_block": {
@@ -25208,6 +27163,14 @@
       ],
       "your subscription": [
         "اشتراكك"
+      ],
+      "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
+        "لديك **${ daysRemaining } يومًا متبقيًا** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
+        "لديك **${ daysRemaining } يوم متبقٍ** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
+        "لديك **${ daysRemaining } يومان متبقيان** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
+        "لديك **${ daysRemaining } أيام متبقية** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
+        "لديك **${ daysRemaining } يومًا متبقيًا** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
+        "لديك **${ daysRemaining } يومًا متبقيًا** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**."
       ]
     },
     "Remark about a key type option": {
@@ -25273,6 +27236,14 @@
       ],
       "Due to a password change, your organization administrator privileges have been restricted. The following actions are no longer permitted:": [
         "بسبب تغيير كلمة المرور، تم تقييد امتيازات مسؤول مؤسستك. لم يعد مسموحًا بالإجراءات التالية:"
+      ],
+      "${ n } administrator in your organization need access to the organization key.": [
+        "يحتاج ${ n } مسؤول في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
+        "يحتاج مسؤول واحد (${ n }) في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
+        "يحتاج مسؤولان (${ n }) في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
+        "يحتاج ${ n } مسؤولين في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
+        "يحتاج ${ n } مسؤولاً في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
+        "يحتاج ${ n } مسؤول في مؤسستك إلى الوصول إلى مفتاح المؤسسة."
       ]
     },
     "retention_policy_2025_Action": {
@@ -25324,6 +27295,14 @@
         "بعد مرور ${ lifetime } أيام سيتم حذف كل الرسائل",
         "بعد مرور ${ lifetime } يومًا سيتم حذف كل الرسائل",
         "بعد مرور ${ lifetime } يوم سيتم حذف كل الرسائل"
+      ],
+      "After ${ lifetime } day all messages will be deleted": [
+        "ستُحذف جميع الرسائل بعد ${ lifetime } يوم",
+        "بعد مرور يوم واحد (${ lifetime }) سيتم حذف كل الرسائل",
+        "بعد مرور يومين (${ lifetime }) سيتم حذف كل الرسائل",
+        "بعد مرور ${ lifetime } أيام سيتم حذف كل الرسائل",
+        "بعد مرور ${ lifetime } يومًا سيتم حذف كل الرسائل",
+        "بعد مرور ${ lifetime } يوم سيتم حذف كل الرسائل"
       ]
     },
     "retention_policy_2025_Error": {
@@ -25349,6 +27328,14 @@
       ],
       "Scopes cannot have the same value": [
         "لا يمكن أن تكون للنطاقات القيمة نفسها."
+      ],
+      "Lifetime must be greater than ${ MIN_LIFETIME } day": [
+        "يجب أن تكون مدة الصلاحية أكبر من ${ MIN_LIFETIME } أيام",
+        "يجب أن تكون مدة الصلاحية أكبر من يوم واحد (${ MIN_LIFETIME })",
+        "يجب أن تكون مدة الصلاحية أكبر من يومين (${ MIN_LIFETIME })",
+        "يجب أن تكون مدة الصلاحية أكبر من ${ MIN_LIFETIME } أيام",
+        "يجب أن تكون مدة الصلاحية أكبر من ${ MIN_LIFETIME } يومًا",
+        "يجب أن تكون مدة الصلاحية أكبر من ${ MIN_LIFETIME } يوم"
       ]
     },
     "retention_policy_2025_Hint": {
@@ -25388,6 +27375,14 @@
       ],
       "Retention rule \"${ retentionRule.Name }\" deleted successfully": [
         "حُذفت قاعدة الاحتفاظ \"${ retentionRule.Name }\""
+      ],
+      "${ n } day": [
+        "${ n } يوم",
+        "${ n } يوم",
+        "${ n } يومان",
+        "${ n } أيام",
+        "${ n } يومًا",
+        "${ n } يوم"
       ]
     },
     "retention_policy_2025_Label": {
@@ -25422,6 +27417,14 @@
       ],
       "Set a duration": [
         "تحديد مدة"
+      ],
+      "day": [
+        "يوم",
+        "يوم",
+        "يومَين",
+        "أيام",
+        "يومًا",
+        "يوم"
       ]
     },
     "retention_policy_2025_Option": {
@@ -25988,6 +27991,86 @@
       ],
       "You can now sync groups alongside users. Changes push **automatically** when you update your groups on your identity provider.": [
         "يمكنك الآن مزامنة المجموعات إلى جانب المستخدمين. تُرسل التغييرات **تلقائيًا** عند تحديث مجموعاتك لدى موفر الهوية."
+      ],
+      "${ cleanUpCount } clean up action required.": [
+        "لا يلزم أي إجراء تنظيف (${ cleanUpCount }).",
+        "يلزم ${ cleanUpCount } إجراء تنظيف.",
+        "يلزم ${ cleanUpCount } إجراءا تنظيف.",
+        "تلزم ${ cleanUpCount } إجراءات تنظيف.",
+        "يلزم ${ cleanUpCount } إجراء تنظيف.",
+        "يلزم ${ cleanUpCount } إجراء تنظيف."
+      ],
+      "${ cleanUpCount } user's permissions have changed.": [
+        "لم تتغير أذونات أي مستخدم (${ cleanUpCount }).",
+        "تغيرت أذونات ${ cleanUpCount } مستخدم.",
+        "تغيرت أذونات ${ cleanUpCount } مستخدمين.",
+        "تغيرت أذونات ${ cleanUpCount } مستخدمين.",
+        "تغيرت أذونات ${ cleanUpCount } مستخدمًا.",
+        "تغيرت أذونات ${ cleanUpCount } مستخدم."
+      ],
+      "${ memberCount } new member": [
+        "أعضاء جدد (${ memberCount })",
+        "عضو جديد واحد (${ memberCount })",
+        "عضوان جديدان (${ memberCount })",
+        "${ memberCount } أعضاء جدد",
+        "${ memberCount } عضوًا جديدًا",
+        "${ memberCount } عضو جديد"
+      ],
+      "${ numberOfCleanUps } clean up action required": [
+        "لا يلزم أي إجراء تنظيف (${ numberOfCleanUps })",
+        "يلزم ${ numberOfCleanUps } إجراء تنظيف",
+        "يلزم ${ numberOfCleanUps } إجراءا تنظيف",
+        "تلزم ${ numberOfCleanUps } إجراءات تنظيف",
+        "يلزم ${ numberOfCleanUps } إجراء تنظيف",
+        "يلزم ${ numberOfCleanUps } إجراء تنظيف"
+      ],
+      "${ numberOfPendingGroups } group synced": [
+        "لم تتم مزامنة أي مجموعة (${ numberOfPendingGroups })",
+        "تمت مزامنة مجموعة واحدة (${ numberOfPendingGroups })",
+        "تمت مزامنة مجموعتين (${ numberOfPendingGroups })",
+        "تمت مزامنة ${ numberOfPendingGroups } مجموعات",
+        "تمت مزامنة ${ numberOfPendingGroups } مجموعةً",
+        "تمت مزامنة ${ numberOfPendingGroups } مجموعة"
+      ],
+      "${ numberOfPendingUsers } user synced": [
+        "لم تتم مزامنة أي مستخدم (${ numberOfPendingUsers })",
+        "تمت مزامنة مستخدم واحد (${ numberOfPendingUsers })",
+        "تمت مزامنة مستخدمَين (${ numberOfPendingUsers })",
+        "تمت مزامنة ${ numberOfPendingUsers } مستخدمين",
+        "تمت مزامنة ${ numberOfPendingUsers } مستخدمًا",
+        "تمت مزامنة ${ numberOfPendingUsers } مستخدم"
+      ],
+      "${ pendingGroupsCount } group": [
+        "مجموعات (${ pendingGroupsCount })",
+        "مجموعة واحدة (${ pendingGroupsCount })",
+        "مجموعتين (${ pendingGroupsCount })",
+        "${ pendingGroupsCount } مجموعات",
+        "${ pendingGroupsCount } مجموعةً",
+        "${ pendingGroupsCount } مجموعة"
+      ],
+      "${ pendingGroupsCount } group synced.": [
+        "لم تتم مزامنة أي مجموعة (${ pendingGroupsCount }).",
+        "تمت مزامنة مجموعة واحدة (${ pendingGroupsCount }).",
+        "تمت مزامنة مجموعتين (${ pendingGroupsCount }).",
+        "تمت مزامنة ${ pendingGroupsCount } مجموعات.",
+        "تمت مزامنة ${ pendingGroupsCount } مجموعةً.",
+        "تمت مزامنة ${ pendingGroupsCount } مجموعة."
+      ],
+      "${ pendingUsersCount } user": [
+        "مستخدمين (${ pendingUsersCount })",
+        "مستخدم واحد (${ pendingUsersCount })",
+        "مستخدِمَين (${ pendingUsersCount })",
+        "${ pendingUsersCount } مستخدمين",
+        "${ pendingUsersCount } مستخدمًا",
+        "${ pendingUsersCount } مستخدم"
+      ],
+      "${ pendingUsersCount } user synced.": [
+        "لم تتم مزامنة أي مستخدم (${ pendingUsersCount }).",
+        "تمت مزامنة مستخدم واحد (${ pendingUsersCount }).",
+        "تمت مزامنة مستخدمَين (${ pendingUsersCount }).",
+        "تمت مزامنة ${ pendingUsersCount } مستخدمين.",
+        "تمت مزامنة ${ pendingUsersCount } مستخدمًا.",
+        "تمت مزامنة ${ pendingUsersCount } مستخدم."
       ]
     },
     "scim: Action": {
@@ -26307,6 +28390,70 @@
         "لديك ${ timeRemaining.inSeconds } ثوانٍ لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور."
+      ],
+      "${ timeRemaining.inDays } day": [
+        "${ timeRemaining.inDays } يوم",
+        "يوم (${ timeRemaining.inDays })",
+        "يومين (${ timeRemaining.inDays })",
+        "${ timeRemaining.inDays } أيام",
+        "${ timeRemaining.inDays } يومًا",
+        "${ timeRemaining.inDays } يوم"
+      ],
+      "${ timeRemaining.inHours } hour": [
+        "${ timeRemaining.inHours } ساعة",
+        "ساعة (${ timeRemaining.inHours })",
+        "ساعتين (${ timeRemaining.inHours })",
+        "${ timeRemaining.inHours } ساعات",
+        "${ timeRemaining.inHours } ساعة",
+        "${ timeRemaining.inHours } ساعة"
+      ],
+      "This permission expires in ${ timeRemaining.inDays } day": [
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يوم.",
+        "تنتهي صلاحية هذا الإذن خلال يوم (${ timeRemaining.inDays }).",
+        "تنتهي صلاحية هذا الإذن خلال يومين (${ timeRemaining.inDays }).",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } أيام.",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يومًا.",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يوم."
+      ],
+      "This permission expires in ${ timeRemaining.inHours } hour": [
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inHours } ساعة.",
+        "تنتهي صلاحية هذا الإذن خلال ساعة (${ timeRemaining.inHours }).",
+        "تنتهي صلاحية هذا الإذن خلال ساعتين (${ timeRemaining.inHours }).",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inHours } ساعات.",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inHours } ساعة.",
+        "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inHours } ساعة."
+      ],
+      "You have ${ timeRemaining.inDays } day to reset your password.": [
+        "لديك ${ timeRemaining.inDays } من الأيام لإعادة تعيين كلمة مرورك.",
+        "لديك يوم (${ timeRemaining.inDays }) لإعادة تعيين كلمة مرورك.",
+        "لديك يومان (${ timeRemaining.inDays }) لإعادة تعيين كلمة مرورك.",
+        "لديك ${ timeRemaining.inDays } أيام لإعادة تعيين كلمة مرورك.",
+        "لديك ${ timeRemaining.inDays } يومًا لإعادة تعيين كلمة مرورك.",
+        "لديك ${ timeRemaining.inDays } يومًا لإعادة تعيين كلمة مرورك."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inHours } ساعات لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inMinutes } دقائق لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inSeconds } ثوانٍ لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
+        "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور."
       ]
     },
     "session_recovery:available:link": {
@@ -26428,6 +28575,30 @@
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعات",
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة"
+      ],
+      "${ gracePeriodHoursRemaining } more hour": [
+        "${ gracePeriodHoursRemaining } ساعة إضافية",
+        "ساعة إضافية واحدة (${ gracePeriodHoursRemaining })",
+        "ساعتين إضافيتين (${ gracePeriodHoursRemaining })",
+        "${ gracePeriodHoursRemaining } ساعات إضافية",
+        "${ gracePeriodHoursRemaining } ساعة إضافية",
+        "${ gracePeriodHoursRemaining } ساعة إضافية"
+      ],
+      "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ${ hoursRemaining } ساعة.",
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ساعة (${ hoursRemaining }).",
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ساعتين (${ hoursRemaining }).",
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ${ hoursRemaining } ساعات.",
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ${ hoursRemaining } ساعة.",
+        "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ${ hoursRemaining } ساعة."
+      ],
+      "You can change your password in ${ gracePeriodHoursRemaining } hour": [
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعتين",
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعات",
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة"
       ]
     },
     "session_recovery:in_progress:link": {
@@ -26486,6 +28657,14 @@
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعات",
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة"
+      ],
+      "You'll be able to reset your password in ${ gracePeriodHoursRemaining } hour": [
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعتين",
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعات",
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
+        "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة"
       ]
     },
     "session_recovery:settings:action": {
@@ -26532,6 +28711,14 @@
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
         "يمكنك إعادة تعيين كلمة مرورك في غضون ${ boldTimeLeft }."
+      ],
+      "${ gracePeriodHoursRemaining } hour": [
+        "${ gracePeriodHoursRemaining } ساعة",
+        "ساعة (${ gracePeriodHoursRemaining })",
+        "ساعتين (${ gracePeriodHoursRemaining })",
+        "${ gracePeriodHoursRemaining } ساعات",
+        "${ gracePeriodHoursRemaining } ساعة",
+        "${ gracePeriodHoursRemaining } ساعة"
       ]
     },
     "session_recovery:sign_out:link": {
@@ -26630,6 +28817,14 @@
     },
     "Share calendar max shares reached error": {
       "You have exceeded the maximum of ${ MAX_CALENDAR_MEMBERS } members per calendar": [
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS }.",
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS } أعضاء.",
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS } عضوًا.",
+        "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS } عضو."
+      ],
+      "You have exceeded the maximum of ${ MAX_CALENDAR_MEMBERS } member per calendar": [
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS }.",
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
@@ -27133,12 +29328,7 @@
         "المستخدمون"
       ],
       "VPN with servers in ${ VPN_SERVERS.free.countries } countries": [
-        "VPN مع خوادم في دول (${ VPN_SERVERS.free.countries })",
-        "VPN مع خوادم في بلد واحد (${ VPN_SERVERS.free.countries })",
-        "VPN مع خوادم في بلدين (${ VPN_SERVERS.free.countries })",
-        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلدان",
-        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلدًا",
-        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلد"
+        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } من البلدان"
       ],
       "We couldn't finish setting up your account. Please contact support.": [
         "تعذّر إكمال إعداد حسابك. يُرجى التواصل مع فريق الدعم."
@@ -27178,6 +29368,118 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "تمت دعوتك للانضمام إلى أكثر من 100 مليون شخص اختاروا البقاء مسيطرين على بياناتهم ضمن منظومة ${ BRAND_NAME } المُشفّرة."
+      ],
+      "${ FREE_PASS_ALIASES } hide-my-email alias": [
+        "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email",
+        "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email",
+        "اسمان مستعاران (${ FREE_PASS_ALIASES }) لـ hide-my-email",
+        "${ FREE_PASS_ALIASES } أسماء مستعارة لـ hide-my-email",
+        "${ FREE_PASS_ALIASES } اسمًا مستعارًا لـ hide-my-email",
+        "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email"
+      ],
+      "${ FREE_PASS_ALIASES } hide-my-email alias to fight spam": [
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "اسم مستعار واحد (${ FREE_PASS_ALIASES }) من hide-my-email لمكافحة البريد المزعج",
+        "اسمان مستعاران (${ FREE_PASS_ALIASES }) من hide-my-email لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج"
+      ],
+      "${ maxAddresses } address": [
+        "${ maxAddresses } عناوين",
+        "${ maxAddresses } عنوان",
+        "${ maxAddresses } عنوانان",
+        "${ maxAddresses } عناوين",
+        "${ maxAddresses } عنوانًا",
+        "${ maxAddresses } عنوان"
+      ],
+      "${ maxAddresses } email address": [
+        "${ maxAddresses } عنوان البريد الإلكتروني",
+        "${ maxAddresses } عنوان البريد الإلكتروني",
+        "عنوانا البريد الإلكتروني (${ maxAddresses })",
+        "${ maxAddresses } عناوين البريد الإلكتروني",
+        "${ maxAddresses } عنوان البريد الإلكتروني",
+        "${ maxAddresses } عنوان البريد الإلكتروني"
+      ],
+      "${ maxAddresses } extra email address for you": [
+        "${ maxAddresses } عنوان بريد إلكتروني إضافي لك",
+        "${ maxAddresses } عنوان بريد إلكتروني إضافي لك",
+        "${ maxAddresses } عنوانا بريد إلكتروني إضافيان لك",
+        "${ maxAddresses } عناوين بريد إلكتروني إضافية لك",
+        "${ maxAddresses } عنوان بريد إلكتروني إضافيًا لك",
+        "${ maxAddresses } عنوان بريد إلكتروني إضافي لك"
+      ],
+      "${ maxCalendars } calendar": [
+        "${ maxCalendars } تقويمات",
+        "${ maxCalendars } تقويم",
+        "${ maxCalendars } تقويمان",
+        "${ maxCalendars } تقويمات",
+        "${ maxCalendars } تقويمًا",
+        "${ maxCalendars } تقويم"
+      ],
+      "${ maxDomains } email domain": [
+        "${ maxDomains } نطاق بريد إلكتروني",
+        "نطاق بريد إلكتروني واحد (${ maxDomains })",
+        "نطاقا بريد إلكتروني (${ maxDomains })",
+        "${ maxDomains } نطاقات بريد إلكتروني",
+        "${ maxDomains } نطاق بريد إلكتروني",
+        "${ maxDomains } نطاق بريد إلكتروني"
+      ],
+      "${ PASS_PLUS_VAULTS } vault for your passwords": [
+        "${ PASS_PLUS_VAULTS } خزنة لكلمات المرور",
+        "خزنة واحدة لكلمات المرور (${ PASS_PLUS_VAULTS })",
+        "خزنتان لكلمات المرور (${ PASS_PLUS_VAULTS })",
+        "${ PASS_PLUS_VAULTS } خزنات لكلمات المرور",
+        "${ PASS_PLUS_VAULTS } خزنة لكلمات المرور",
+        "${ PASS_PLUS_VAULTS } خزنة لكلمات المرور"
+      ],
+      "${ VPN_CONNECTIONS } high-speed VPN connection": [
+        "${ VPN_CONNECTIONS } اتصال VPN عالي السرعة",
+        "${ VPN_CONNECTIONS } اتصال VPN عالي السرعة",
+        "${ VPN_CONNECTIONS } اتصالان بـ VPN عالي السرعة",
+        "${ VPN_CONNECTIONS } اتصالات VPN عالي السرعة",
+        "${ VPN_CONNECTIONS } اتصالًا بـ VPN عالي السرعة",
+        "${ VPN_CONNECTIONS } اتصال بـ VPN عالي السرعة"
+      ],
+      "${ VPN_SERVERS.free.servers }+ VPN servers in ${ VPN_SERVERS.free.countries } country": [
+        "${ VPN_SERVERS.free.servers }+ خوادم VPN في دول (${ VPN_SERVERS.free.countries })",
+        "${ VPN_SERVERS.free.servers }+ خادم VPN في بلد واحد (${ VPN_SERVERS.free.countries })",
+        "${ VPN_SERVERS.free.servers }+ خادم VPN في بلدين (${ VPN_SERVERS.free.countries })",
+        "${ VPN_SERVERS.free.servers }+ خادم VPN في ${ VPN_SERVERS.free.countries } بلدان",
+        "${ VPN_SERVERS.free.servers }+ خادم VPN في ${ VPN_SERVERS.free.countries } بلدًا",
+        "${ VPN_SERVERS.free.servers }+ خادم VPN في ${ VPN_SERVERS.free.countries } بلد"
+      ],
+      "${ VPN_SERVERS.paid.countries }+ country": [
+        "دول (${ VPN_SERVERS.paid.countries })+",
+        "أكثر من دولة واحدة (${ VPN_SERVERS.paid.countries })",
+        "أكثر من دولتين (${ VPN_SERVERS.paid.countries })",
+        "أكثر من ${ VPN_SERVERS.paid.countries } دول",
+        "أكثر من ${ VPN_SERVERS.paid.countries } دولة",
+        "أكثر من ${ VPN_SERVERS.paid.countries } دولة"
+      ],
+      "${ VPN_SERVERS.paid.servers }+ server across": [
+        "خوادم (${ VPN_SERVERS.paid.servers }+) عبر",
+        "خادم واحد (${ VPN_SERVERS.paid.servers }+) عبر",
+        "خادمان (${ VPN_SERVERS.paid.servers }+) عبر",
+        "${ VPN_SERVERS.paid.servers }+ خوادم عبر",
+        "${ VPN_SERVERS.paid.servers }+ خادمًا عبر",
+        "${ VPN_SERVERS.paid.servers }+ خادم عبر"
+      ],
+      "Secure ${ VPN_CONNECTIONS } device at a time": [
+        "تأمين ${ VPN_CONNECTIONS } جهاز دفعة واحدة",
+        "تأمين جهاز واحد (${ VPN_CONNECTIONS }) دفعة واحدة",
+        "تأمين جهازين (${ VPN_CONNECTIONS }) دفعة واحدة",
+        "تأمين ${ VPN_CONNECTIONS } أجهزة دفعة واحدة",
+        "تأمين ${ VPN_CONNECTIONS } جهازًا دفعة واحدة",
+        "تأمين ${ VPN_CONNECTIONS } جهازًا دفعة واحدة"
+      ],
+      "VPN with servers in ${ VPN_SERVERS.free.countries } country": [
+        "VPN مع خوادم في دول (${ VPN_SERVERS.free.countries })",
+        "VPN مع خوادم في بلد واحد (${ VPN_SERVERS.free.countries })",
+        "VPN مع خوادم في بلدين (${ VPN_SERVERS.free.countries })",
+        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلدان",
+        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلدًا",
+        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } بلد"
       ]
     },
     "Signup label": {
@@ -27384,6 +29686,38 @@
         "${ seconds } ثوانٍ",
         "${ seconds } ثانيةً",
         "${ seconds } ثانية"
+      ],
+      "${ days } day": [
+        "${ days } يوم",
+        "${ days } يوم",
+        "${ days } يومان",
+        "${ days } أيام",
+        "${ days } يومًا",
+        "${ days } يوم"
+      ],
+      "${ hours } hour": [
+        "${ hours } ساعة",
+        "${ hours } ساعة",
+        "${ hours } ساعتان",
+        "${ hours } ساعات",
+        "${ hours } ساعةً",
+        "${ hours } ساعة"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } دقيقة",
+        "${ minutes } دقيقة",
+        "${ minutes } دقيقتان",
+        "${ minutes } دقائق",
+        "${ minutes } دقيقةً",
+        "${ minutes } دقيقة"
+      ],
+      "${ seconds } second": [
+        "${ seconds } ثانية",
+        "${ seconds } ثانية",
+        "${ seconds } ثانيتان",
+        "${ seconds } ثوانٍ",
+        "${ seconds } ثانيةً",
+        "${ seconds } ثانية"
       ]
     },
     "specialoffer: Deal details": {
@@ -27499,6 +29833,14 @@
       ],
       "Save ${ discount }%": [
         "حفظ ${ discount }%"
+      ],
+      "${ n } month": [
+        "${ n } شهر",
+        "${ n } شهر",
+        "${ n } شهران",
+        "${ n } أشهر",
+        "${ n } شهرًا",
+        "${ n } شهر"
       ]
     },
     "specialoffer: Title": {
@@ -27892,6 +30234,70 @@
       ],
       "Your SSO configuration will be deleted.": [
         "سيُحذف تكوين SSO لديك."
+      ],
+      "${ n } member requested your help to sign in.": [
+        "طلب ${ n } من الأعضاء مساعدتك في تسجيل الدخول.",
+        "طلب عضو واحد (${ n }) مساعدتك في تسجيل الدخول.",
+        "طلب عضوان (${ n }) مساعدتك في تسجيل الدخول.",
+        "طلب ${ n } أعضاء مساعدتك في تسجيل الدخول.",
+        "طلب ${ n } عضوًا مساعدتك في تسجيل الدخول.",
+        "طلب ${ n } عضو مساعدتك في تسجيل الدخول."
+      ],
+      "${ n } user converted to SSO": [
+        "حُوِّل ${ n } من المستخدمين إلى SSO",
+        "حُوِّل مستخدم واحد (${ n }) إلى SSO",
+        "حُوِّل مستخدمان (${ n }) إلى SSO",
+        "حُوِّل ${ n } مستخدمين إلى SSO",
+        "حُوِّل ${ n } مستخدمًا إلى SSO",
+        "حُوِّل ${ n } مستخدم إلى SSO"
+      ],
+      "${ n } user detached from SSO": [
+        "فُصِل ${ n } من المستخدمين عن SSO",
+        "فُصِل مستخدم واحد (${ n }) عن SSO",
+        "فُصِل مستخدمان (${ n }) عن SSO",
+        "فُصِل ${ n } مستخدمين عن SSO",
+        "فُصِل ${ n } مستخدمًا عن SSO",
+        "فُصِل ${ n } من المستخدمين عن SSO"
+      ],
+      "${ n } user has joined your organization through your identity provider": [
+        "انضم ${ n } مستخدم إلى المؤسسة عبر موفر هويتك",
+        "انضم مستخدم واحد ${ n } إلى المؤسسة عبر موفر هويتك",
+        "انضم مستخدِمان ${ n } إلى المؤسسة عبر موفر هويتك",
+        "انضم ${ n } مستخدمين إلى المؤسسة عبر موفر هويتك",
+        "انضم ${ n } مستخدمًا إلى المؤسسة عبر موفر هويتك",
+        "انضم ${ n } مستخدم إلى المؤسسة عبر موفر هويتك"
+      ],
+      "${ n } user is inactive.": [
+        "${ n } مستخدم غير نشط.",
+        "مستخدم واحد ${ n } غير نشط.",
+        "مستخدمان ${ n } غير نشطين.",
+        "${ n } مستخدمين غير نشطين.",
+        "${ n } مستخدمًا غير نشط.",
+        "${ n } مستخدم غير نشط."
+      ],
+      "${ n } user is requesting your help to sign in to their ${ BRAND_NAME } Account with single sign-on.": [
+        "${ n } من المستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "مستخدم واحد (${ n }) يطلب مساعدتك لتسجيل الدخول إلى حسابه على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "مستخدمان (${ n }) يطلبان مساعدتك لتسجيل الدخول إلى حسابهما على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدمًا يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدم يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد."
+      ],
+      "Delete ${ n } inactive user?": [
+        "حذف ${ n } من المستخدمين غير النشطين؟",
+        "حذف مستخدم واحد غير نشط (${ n })؟",
+        "حذف مستخدمَين غير نشطين (${ n })؟",
+        "حذف ${ n } مستخدمين غير نشطين؟",
+        "حذف ${ n } مستخدمًا غير نشط؟",
+        "حذف ${ n } مستخدمًا غير نشط؟"
+      ],
+      "Delete ${ n } user": [
+        "حذف ${ n } من المستخدمين",
+        "حذف مستخدم واحد (${ n })",
+        "حذف مستخدمين (${ n })",
+        "حذف ${ n } مستخدمين",
+        "حذف ${ n } مستخدمًا",
+        "حذف ${ n } مستخدمًا"
       ]
     },
     "sso: auth device state": {
@@ -28048,6 +30454,30 @@
       ],
       "Waiting for MX...": [
         "في انتظار MX..."
+      ],
+      "${ count } active session": [
+        "${ count } من الجلسات النشطة",
+        "${ count } جلسة نشطة",
+        "جلستان نشطتان (${ count })",
+        "${ count } جلسات نشطة",
+        "${ count } جلسة نشطة",
+        "${ count } جلسة نشطة"
+      ],
+      "${ count } data breach": [
+        "${ count } من اختراقات البيانات",
+        "${ count } اختراق للبيانات",
+        "اختراقان للبيانات (${ count })",
+        "${ count } اختراقات للبيانات",
+        "${ count } اختراقًا للبيانات",
+        "${ count } اختراق للبيانات"
+      ],
+      "${ count } person": [
+        "${ count } شخص",
+        "شخص واحد (${ count })",
+        "شخصان (${ count })",
+        "${ count } أشخاص",
+        "${ count } شخصًا",
+        "${ count } شخص"
       ]
     },
     "Step": {
@@ -28221,6 +30651,14 @@
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
         "ستفقد الوصول إلى عمليات تسجيل الدخول والملاحظات غير المحدودة وأسماء hide-my-email المستعارة غير المحدودة و20 خزنة، بالإضافة إلى الدعم ذي الأولوية."
+      ],
+      "You still have **${ daysRemaining }** day left on your **${ currentPlanName }** plan.": [
+        "لم يتبقَّ لديك أي يوم (**${ daysRemaining }**) في خطة **${ currentPlanName }**.",
+        "أمامك يوم واحد (**${ daysRemaining }**) متبقٍ في خطة **${ currentPlanName }**.",
+        "أمامك يومان (**${ daysRemaining }**) متبقيان في خطة **${ currentPlanName }**.",
+        "تبقّت **${ daysRemaining }** أيام في خطة **${ currentPlanName }**.",
+        "تبقّى **${ daysRemaining }** يومًا في خطة **${ currentPlanName }**.",
+        "لا يزال لديك **${ daysRemaining }** يوم في خطة **${ currentPlanName }**."
       ]
     },
     "Subscribe to calendar modal": {
@@ -28415,6 +30853,134 @@
         "VPN عالي السرعة على ${ maxVpn } جهاز"
       ],
       "VPN connection for ${ n } devices per user": [
+        "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
+        "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
+        "اتصال VPN لـ ${ n } جهازين لكل مستخدم",
+        "اتصال VPN لـ ${ n } أجهزة لكل مستخدم",
+        "اتصال VPN لـ ${ n } جهازًا لكل مستخدم",
+        "اتصال VPN لـ ${ n } جهاز لكل مستخدم"
+      ],
+      "${ BRAND_NAME } Scribe writing assistant for ${ maxAi } user": [
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } من المستخدمين",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لمستخدم واحد (${ maxAi })",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لمستخدمين (${ maxAi })",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } مستخدمين",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } مستخدمًا",
+        "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } مستخدم"
+      ],
+      "${ ipAddresses } dedicated server": [
+        "${ ipAddresses } من الخوادم المخصصة",
+        "${ ipAddresses } خادم مخصص",
+        "${ ipAddresses } خادمان مخصصان",
+        "${ ipAddresses } خوادم مخصصة",
+        "${ ipAddresses } خادمًا مخصصًا",
+        "${ ipAddresses } خادم مخصص"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant for ${ maxAi } user": [
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدمين",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدمين",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدمًا",
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم"
+      ],
+      "${ n } calendar per user": [
+        "لا تقاويم لكل مستخدم (${ n })",
+        "${ n } تقويم لكل مستخدم",
+        "تقويمان لكل مستخدم (${ n })",
+        "${ n } تقاويم لكل مستخدم",
+        "${ n } تقويمًا لكل مستخدم",
+        "${ n } تقويم لكل مستخدم"
+      ],
+      "${ n } free VPN connection per user": [
+        "${ n } اتصال VPN مجاني لكل مستخدم",
+        "${ n } اتصال VPN مجاني واحد لكل مستخدم",
+        "${ n } اتصال VPN مجانيان لكل مستخدم",
+        "${ n } اتصالات VPN مجانية لكل مستخدم",
+        "${ n } اتصال VPN مجاني لكل مستخدم",
+        "${ n } اتصال VPN مجاني لكل مستخدم"
+      ],
+      "${ n } high-speed VPN connection": [
+        "${ n } اتصال VPN عالي السرعة",
+        "${ n } اتصال VPN عالي السرعة",
+        "اتصالا VPN عالي السرعة (${ n })",
+        "${ n } اتصالات VPN عالي السرعة",
+        "${ n } اتصال VPN عالي السرعة",
+        "${ n } اتصال VPN عالي السرعة"
+      ],
+      "${ n } high-speed VPN connection per user": [
+        "${ n } اتصال VPN عالي السرعة لكل مستخدم",
+        "${ n } اتصال VPN عالي السرعة لكل مستخدم",
+        "اتصالا VPN عالي السرعة لكل مستخدم (${ n })",
+        "${ n } اتصالات VPN عالي السرعة لكل مستخدم",
+        "${ n } اتصال VPN عالي السرعة لكل مستخدم",
+        "${ n } اتصال VPN عالي السرعة لكل مستخدم"
+      ],
+      "${ n } VPN connection": [
+        "${ n } اتصال VPN",
+        "${ n } اتصال VPN",
+        "اتصالا VPN (${ n })",
+        "${ n } اتصالات VPN",
+        "${ n } اتصالًا VPN",
+        "${ n } اتصال VPN"
+      ],
+      "${ productName } for ${ count } user": [
+        "${ productName } لـ ${ count } من المستخدمين",
+        "${ productName } لمستخدم واحد (${ count })",
+        "${ productName } لمستخدمين اثنين (${ count })",
+        "${ productName } لـ ${ count } مستخدمين",
+        "${ productName } لـ ${ count } مستخدمًا",
+        "${ productName } لـ ${ count } مستخدم"
+      ],
+      "${ UsedAddresses } address": [
+        "لا عناوين (${ UsedAddresses })",
+        "${ UsedAddresses } عنوان",
+        "عنوانان (${ UsedAddresses })",
+        "${ UsedAddresses } عناوين",
+        "${ UsedAddresses } عنوانًا",
+        "${ UsedAddresses } عنوان"
+      ],
+      "${ UsedAddresses } of ${ MaxAddresses } email address": [
+        "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
+        "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
+        "${ UsedAddresses } من ${ MaxAddresses } عنوانين للبريد الإلكتروني",
+        "${ UsedAddresses } من ${ MaxAddresses } عناوين البريد الإلكتروني",
+        "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
+        "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني"
+      ],
+      "${ UsedCalendars } calendar": [
+        "لا تقاويم (${ UsedCalendars })",
+        "${ UsedCalendars } تقويم",
+        "تقويمان (${ UsedCalendars })",
+        "${ UsedCalendars } تقاويم",
+        "${ UsedCalendars } تقويمًا",
+        "${ UsedCalendars } تقويم"
+      ],
+      "${ UsedDomains } of ${ MaxDomains } custom domain": [
+        "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص",
+        "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص",
+        "${ UsedDomains } من ${ MaxDomains } نطاقين مخصَّصين",
+        "${ UsedDomains } من ${ MaxDomains } نطاقات مخصَّصة",
+        "${ UsedDomains } من ${ MaxDomains } نطاقًا مخصَّصًا",
+        "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص"
+      ],
+      "${ UsedMembers } of ${ MaxMembers } user": [
+        "${ UsedMembers } من ${ MaxMembers } مستخدم",
+        "${ UsedMembers } من ${ MaxMembers } مستخدم",
+        "${ UsedMembers } من ${ MaxMembers } مستخدمين",
+        "${ UsedMembers } من ${ MaxMembers } مستخدمين",
+        "${ UsedMembers } من ${ MaxMembers } مستخدمًا",
+        "${ UsedMembers } من ${ MaxMembers } مستخدم"
+      ],
+      "High-speed VPN on ${ maxVpn } device": [
+        "VPN عالي السرعة على ${ maxVpn } جهاز",
+        "VPN عالي السرعة على ${ maxVpn } جهاز",
+        "VPN عالي السرعة على ${ maxVpn } جهازين",
+        "VPN عالي السرعة على ${ maxVpn } أجهزة",
+        "VPN عالي السرعة على ${ maxVpn } جهازًا",
+        "VPN عالي السرعة على ${ maxVpn } جهاز"
+      ],
+      "VPN connection for ${ n } device per user": [
         "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
         "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
         "اتصال VPN لـ ${ n } جهازين لكل مستخدم",
@@ -28779,6 +31345,54 @@
       ],
       "Your own short @pm.me email alias": [
         "اسم بريدك الإلكتروني المستعار القصير @pm.me"
+      ],
+      "${ planNumberOfCalendars } calendar per user": [
+        "${ planNumberOfCalendars } تقويم لكل مستخدم",
+        "${ planNumberOfCalendars } تقويم لكل مستخدم",
+        "${ planNumberOfCalendars } تقويمان لكل مستخدم",
+        "${ planNumberOfCalendars } تقويمات لكل مستخدم",
+        "${ planNumberOfCalendars } تقويمًا لكل مستخدم",
+        "${ planNumberOfCalendars } تقويم لكل مستخدم"
+      ],
+      "${ planNumberOfDomains } custom email domain": [
+        "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص",
+        "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص",
+        "${ planNumberOfDomains } نطاقا بريد إلكتروني مخصّصان",
+        "${ planNumberOfDomains } نطاقات بريد إلكتروني مخصّصة",
+        "${ planNumberOfDomains } نطاقًا بريد إلكتروني مخصّصًا",
+        "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص"
+      ],
+      "${ planNumberOfEmails } email address": [
+        "${ planNumberOfEmails } عنوان بريد إلكتروني",
+        "${ planNumberOfEmails } عنوان بريد إلكتروني",
+        "${ planNumberOfEmails } عنوانا بريد إلكتروني",
+        "${ planNumberOfEmails } عناوين بريد إلكتروني",
+        "${ planNumberOfEmails } عنوان بريد إلكتروني",
+        "${ planNumberOfEmails } عنوان بريد إلكتروني"
+      ],
+      "${ planNumberOfEmails } email address per user": [
+        "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم",
+        "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم",
+        "${ planNumberOfEmails } عنوانا بريد إلكتروني لكل مستخدم",
+        "${ planNumberOfEmails } عناوين بريد إلكتروني لكل مستخدم",
+        "${ planNumberOfEmails } عنوانًا بريد إلكتروني لكل مستخدم",
+        "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم"
+      ],
+      "${ planNumberOfUsers } user": [
+        "${ planNumberOfUsers } مستخدم",
+        "${ planNumberOfUsers } مستخدم",
+        "${ planNumberOfUsers } مستخدمان",
+        "${ planNumberOfUsers } مستخدمين",
+        "${ planNumberOfUsers } مستخدمًا",
+        "${ planNumberOfUsers } مستخدم"
+      ],
+      "Video meetings, up to ${ PAID_PREMIUM_MAX_PARTICIPANTS } participant": [
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشارك",
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشارك",
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشاركين",
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشاركين",
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشاركًا",
+        "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشارك"
       ]
     },
     "subscription reminder": {
@@ -29218,6 +31832,14 @@
       ],
       "Your address has been activated": [
         "تم تنشيط عنوانك"
+      ],
+      "Migration started for ${ n } user": [
+        "بدأ ترحيل ${ n } من المستخدمين.",
+        "بدأ ترحيل ${ n } مستخدم.",
+        "بدأ ترحيل ${ n } مستخدمين.",
+        "بدأ ترحيل ${ n } مستخدمين.",
+        "بدأ ترحيل ${ n } مستخدمًا.",
+        "بدأ ترحيل ${ n } مستخدم."
       ]
     },
     "Success message": {
@@ -29534,6 +32156,38 @@
         "${ seconds } ثوانٍ",
         "${ seconds } ثانيةً",
         "${ seconds } ثانية"
+      ],
+      "${ ceilDays } day": [
+        "${ ceilDays } أيام",
+        "${ ceilDays } يوم",
+        "${ ceilDays } يومين",
+        "${ ceilDays } أيام",
+        "${ ceilDays } يومًا",
+        "${ ceilDays } يوم"
+      ],
+      "${ ceilHours } hour": [
+        "${ ceilHours } ساعة",
+        "${ ceilHours } ساعة",
+        "${ ceilHours } ساعتين",
+        "${ ceilHours } ساعات",
+        "${ ceilHours } ساعةً",
+        "${ ceilHours } ساعة"
+      ],
+      "${ ceilMinutes } minute": [
+        "${ ceilMinutes } دقيقة",
+        "${ ceilMinutes } دقيقة",
+        "${ ceilMinutes } دقيقتين",
+        "${ ceilMinutes } دقائق",
+        "${ ceilMinutes } دقيقةً",
+        "${ ceilMinutes } دقيقة"
+      ],
+      "${ seconds } second": [
+        "${ seconds } ثوانٍ",
+        "${ seconds } ثانية",
+        "${ seconds } ثانيتين",
+        "${ seconds } ثوانٍ",
+        "${ seconds } ثانيةً",
+        "${ seconds } ثانية"
       ]
     },
     "Time unit for duration; displayed in the time picker": {
@@ -29580,6 +32234,30 @@
         "${ hoursInt }.5 ساعة"
       ],
       "${ minutes } minutes": [
+        "${ minutes } دقيقة",
+        "${ minutes } دقيقة",
+        "${ minutes } دقيقتان",
+        "${ minutes } دقائق",
+        "${ minutes } دقيقة",
+        "${ minutes } دقيقة"
+      ],
+      "${ hours } hour": [
+        "${ hours } ساعة",
+        "${ hours } ساعة",
+        "${ hours } ساعتان",
+        "${ hours } ساعات",
+        "${ hours } ساعة",
+        "${ hours } ساعة"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 ساعة",
+        "${ hoursInt }.5 ساعة",
+        "${ hoursInt }.5 ساعة",
+        "${ hoursInt }.5 ساعات",
+        "${ hoursInt }.5 ساعة",
+        "${ hoursInt }.5 ساعة"
+      ],
+      "${ minutes } minute": [
         "${ minutes } دقيقة",
         "${ minutes } دقيقة",
         "${ minutes } دقيقتان",
@@ -32043,6 +34721,86 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "${ friendsInvited } Friend invited": [
+        "${ friendsInvited } من الأصدقاء تمت دعوتهم",
+        "${ friendsInvited } صديق تمت دعوته",
+        "${ friendsInvited } صديقان تمت دعوتهما",
+        "${ friendsInvited } أصدقاء تمت دعوتهم",
+        "${ friendsInvited } صديقًا تمت دعوتهم",
+        "${ friendsInvited } صديق تمت دعوتهم"
+      ],
+      "${ friendsSubscribed } Friend subscribed": [
+        "${ friendsSubscribed } من الأصدقاء اشتركوا",
+        "${ friendsSubscribed } صديق اشترك",
+        "${ friendsSubscribed } صديقان اشتركا",
+        "${ friendsSubscribed } أصدقاء اشتركوا",
+        "${ friendsSubscribed } صديقًا اشتركوا",
+        "${ friendsSubscribed } صديق اشتركوا"
+      ],
+      "Add ${ totalServerCount } server?": [
+        "إضافة ${ totalServerCount } خادم؟",
+        "إضافة خادم واحد (${ totalServerCount })؟",
+        "إضافة خادمين (${ totalServerCount })؟",
+        "إضافة ${ totalServerCount } خوادم؟",
+        "إضافة ${ totalServerCount } خادمًا؟",
+        "إضافة ${ totalServerCount } خادم؟"
+      ],
+      "Business invited": [
+        "لم تتم دعوة أي مؤسسة",
+        "مؤسسة مدعوة",
+        "مؤسستان مدعوتان",
+        "مؤسسات مدعوة",
+        "مؤسسة مدعوة",
+        "مؤسسة مدعوة"
+      ],
+      "Business signed up": [
+        "لم تسجّل أي مؤسسة",
+        "مؤسسة سجّلت",
+        "مؤسستان سجلتا",
+        "مؤسسات سجّلت",
+        "مؤسسة سجّلت",
+        "مؤسسة سجّلت"
+      ],
+      "Create ${ selectedUserIds.length } user": [
+        "إنشاء ${ selectedUserIds.length } مستخدم",
+        "إنشاء ${ selectedUserIds.length } مستخدم",
+        "إنشاء ${ selectedUserIds.length } مستخدمين",
+        "إنشاء ${ selectedUserIds.length } مستخدمين",
+        "إنشاء ${ selectedUserIds.length } مستخدمًا",
+        "إنشاء ${ selectedUserIds.length } مستخدم"
+      ],
+      "Delete the server (you will still be able to recover it for ${ days } day)": [
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومًا)",
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يوم)",
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومين)",
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } أيام)",
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومًا)",
+        "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومًا)"
+      ],
+      "Failed to create ${ failedUsers.length } user\naccount.": [
+        "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم.",
+        "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم.",
+        "تعذّر إنشاء ${ failedUsers.length } حسابَي مستخدم.",
+        "تعذّر إنشاء ${ failedUsers.length } حسابات مستخدمين.",
+        "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم.",
+        "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم."
+      ],
+      "Import as simple event?": [
+        "استيراد كأحداث بسيطة؟",
+        "استيراد كحدث بسيط؟",
+        "استيراد كحدثين بسيطين؟",
+        "استيراد كأحداث بسيطة؟",
+        "استيراد كأحداث بسيطة؟",
+        "استيراد كأحداث بسيطة؟"
+      ],
+      "Successfully created ${ n } user account": [
+        "لم يتم إنشاء أي حساب مستخدم (${ n })",
+        "تم إنشاء حساب مستخدم واحد (${ n }) بنجاح",
+        "تم إنشاء حسابَي مستخدم (${ n }) بنجاح",
+        "تم إنشاء ${ n } حسابات للمستخدمين بنجاح",
+        "تم إنشاء ${ n } حساب مستخدم بنجاح",
+        "تم إنشاء ${ n } من حسابات المستخدمين بنجاح"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -32543,6 +35301,14 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "عبارة الاسترداد لديك قديمة. يمكنك الحصول على عبارة جديدة لتبقى إمكانية استعادة بياناتك متاحة."
+      ],
+      "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة.",
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة.",
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حسابَي خدمة.",
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حسابات خدمة.",
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة.",
+        "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة."
       ]
     },
     "tooltip": {
@@ -32896,6 +35662,30 @@
       ],
       "Your account was temporarily made private while your organization key was reset. Accept the request to restore it.": [
         "تم جعل حسابك خاصًا مؤقتًا أثناء إعادة تعيين مفتاح مؤسستك. يُرجى قبول الطلب لاستعادة الحساب."
+      ],
+      "Could not enable admin access for ${ n } user": [
+        "تعذر تفعيل وصول المسؤول لـ ${ n } مستخدم",
+        "تعذر تفعيل وصول المسؤول لمستخدم واحد ${ n }",
+        "تعذر تفعيل وصول المسؤول لمستخدِمَين ${ n }",
+        "تعذر تفعيل وصول المسؤول لـ ${ n } مستخدمين",
+        "تعذر تفعيل وصول المسؤول لـ ${ n } مستخدمًا",
+        "تعذر تفعيل وصول المسؤول لـ ${ n } مستخدم"
+      ],
+      "Review their account now.": [
+        "مراجعة حساباتهم الآن.",
+        "مراجعة حسابهم الآن.",
+        "مراجعة حسابيهما الآن.",
+        "مراجعة حساباتهم الآن.",
+        "مراجعة حساباتهم الآن.",
+        "مراجعة حساباتهم الآن."
+      ],
+      "You can safely remove this user from your organization.": [
+        "يمكن إزالة هؤلاء المستخدمين بأمان من المؤسسة.",
+        "يمكن إزالة هذا المستخدم بأمان من المؤسسة.",
+        "يمكن إزالة هذين المستخدمين بأمان من المؤسسة.",
+        "يمكن إزالة هؤلاء المستخدمين بأمان من المؤسسة.",
+        "يمكن إزالة هؤلاء المستخدمين بأمان من المؤسسة.",
+        "يمكن إزالة هؤلاء المستخدمين بأمان من المؤسسة."
       ]
     },
     "Update font modal": {
@@ -32914,6 +35704,14 @@
         "الترقية إلى ${ passPlusPlanName } للحصول على عدد غير محدود من الأسماء المستعارة لـ hide-my-email"
       ],
       "Upgrade to ${ planName } to connect up to ${ n } devices to the VPN at once": [
+        "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } أجهزة بالـ VPN في وقت واحد",
+        "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهاز واحد (${ n }) بالـ VPN في وقت واحد",
+        "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهازين (${ n }) بالـ VPN في وقت واحد",
+        "الترقية إلى ${ planName } لتوصيل حتى ${ n } أجهزة بالـ VPN في وقت واحد",
+        "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } جهازًا بالـ VPN في وقت واحد",
+        "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } جهاز بالـ VPN في وقت واحد"
+      ],
+      "Upgrade to ${ planName } to connect up to ${ n } device to the VPN at once": [
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } أجهزة بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهاز واحد (${ n }) بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهازين (${ n }) بالـ VPN في وقت واحد",
@@ -33151,6 +35949,22 @@
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } أحرف)",
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)",
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)"
+      ],
+      "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } من الأحرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } أحرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرفًا على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل."
+      ],
+      "Try a shorter username (${ n } character max)": [
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفين)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } أحرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)"
       ]
     },
     "Video control": {
@@ -33376,6 +36190,70 @@
         "خوادم في ${ numberOfCountries }+ بلدان",
         "خوادم في ${ numberOfCountries }+ بلدًا",
         "خوادم في ${ numberOfCountries }+ بلد"
+      ],
+      "${ n } device": [
+        "${ n } جهاز",
+        "${ n } جهاز",
+        "${ n } جهازين",
+        "${ n } أجهزة",
+        "${ n } جهازًا",
+        "${ n } جهاز"
+      ],
+      "${ n } server": [
+        "${ n }+ خادم",
+        "${ n } خادم",
+        "خادمان (${ n }+)",
+        "${ n }+ خوادم",
+        "${ n }+ خادمًا",
+        "${ n }+ خادم"
+      ],
+      "${ n } VPN connection": [
+        "${ n } اتصال VPN",
+        "${ n } اتصال VPN",
+        "اتصالا VPN (${ n })",
+        "${ n } اتصالات VPN",
+        "${ n } اتصالًا VPN",
+        "${ n } اتصال VPN"
+      ],
+      "${ numberOfCountries } country": [
+        "${ numberOfCountries } دولة",
+        "${ numberOfCountries } دولة",
+        "${ numberOfCountries } دولتين",
+        "${ numberOfCountries } دول",
+        "${ numberOfCountries } دولةً",
+        "${ numberOfCountries } دولة"
+      ],
+      "${ numberOfServers } across ${ numberOfCountries } country": [
+        "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا",
+        "${ numberOfServers } عبر ${ numberOfCountries } بلد",
+        "${ numberOfServers } عبر ${ numberOfCountries }+ بلدين",
+        "${ numberOfServers } عبر ${ numberOfCountries }+ بلدان",
+        "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا",
+        "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا"
+      ],
+      "${ numberOfServers } in ${ numberOfCountries } country": [
+        "${ numberOfServers } في ${ numberOfCountries } بلدان",
+        "${ numberOfServers } في ${ numberOfCountries } بلد",
+        "${ numberOfServers } في بلدين (${ numberOfCountries })",
+        "${ numberOfServers } في ${ numberOfCountries } بلدان",
+        "${ numberOfServers } في ${ numberOfCountries } بلدًا",
+        "${ numberOfServers } في ${ numberOfCountries } بلد"
+      ],
+      "Auto-selects from ${ numberOfCountries } country": [
+        "يختار تلقائيًا من ${ numberOfCountries } بلد",
+        "يختار تلقائيًا من بلد واحد (${ numberOfCountries })",
+        "يختار تلقائيًا من بلدين (${ numberOfCountries })",
+        "يختار تلقائيًا من ${ numberOfCountries } بلدان",
+        "يختار تلقائيًا من ${ numberOfCountries } بلدًا",
+        "يختار تلقائيًا من ${ numberOfCountries } بلد"
+      ],
+      "Servers in ${ numberOfCountries }+ country": [
+        "خوادم في ${ numberOfCountries }+ من البلدان",
+        "خوادم في ${ numberOfCountries }+ بلد",
+        "خوادم في ${ numberOfCountries }+ بلدين",
+        "خوادم في ${ numberOfCountries }+ بلدان",
+        "خوادم في ${ numberOfCountries }+ بلدًا",
+        "خوادم في ${ numberOfCountries }+ بلد"
       ]
     },
     "vpn_2step: discount": {
@@ -33448,6 +36326,14 @@
       ],
       "Premium calendar features": [
         "ميزات التقويم المميزة"
+      ],
+      "for ${ cycle } month": [
+        "لمدة ${ cycle } شهر",
+        "لمدة ${ cycle } شهر",
+        "لمدة ${ cycle } شهرين",
+        "لمدة ${ cycle } أشهر",
+        "لمدة ${ cycle } شهرًا",
+        "لمدة ${ cycle } شهر"
       ]
     },
     "VPNClient": {
@@ -33542,6 +36428,30 @@
       ],
       "You're Invited.": [
         "تمت دعوتك."
+      ],
+      "${ n } ${ BRAND_NAME } email address": [
+        "${ n } من عناوين البريد الإلكتروني من ${ BRAND_NAME }",
+        "عنوان بريد إلكتروني واحد (${ n }) من ${ BRAND_NAME }",
+        "عنوانا بريد إلكتروني (${ n }) من ${ BRAND_NAME }",
+        "${ n } عناوين بريد إلكتروني من ${ BRAND_NAME }",
+        "${ n } عنوان بريد إلكتروني من ${ BRAND_NAME }",
+        "${ n } عنوان بريد إلكتروني من ${ BRAND_NAME }"
+      ],
+      "${ n } account per wallet": [
+        "${ n } من الحسابات لكل محفظة",
+        "${ n } حساب لكل محفظة",
+        "${ n } حسابان لكل محفظة",
+        "${ n } حسابات لكل محفظة",
+        "${ n } حسابًا لكل محفظة",
+        "${ n } حساب لكل محفظة"
+      ],
+      "${ n } wallet": [
+        "${ n } من المحافظ",
+        "${ n } محفظة",
+        "${ n } محفظتان",
+        "${ n } محافظ",
+        "${ n } محفظة",
+        "${ n } محفظة"
       ]
     },
     "wallet_signup_2024:app-switcher": {
@@ -33707,6 +36617,14 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "ستَنتهي الفترة التجريبية في ${ textDate }. لن يتم تحصيل أي رسوم إذا ألغيت قبل ${ textDate }. ${ action }"
+      ],
+      "Your current plan allows up to ${ maxMembers } user. To migrate additional users, add more seats to your subscription.": [
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } من المستخدمين. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدم. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدمين. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدمين. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدمًا. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
+        "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدم. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك."
       ]
     },
     "Warning for domain modal": {
@@ -33842,6 +36760,102 @@
       ],
       "Weekly on Wednesday": [
         "الأربعاء من كل أسبوع"
+      ],
+      "Every ${ interval } week on ${ multipleDaysString }": [
+        "كل ${ interval } أسبوعٍ في ${ multipleDaysString }",
+        "كل ${ interval } أسبوعٍ واحدٍ في ${ multipleDaysString }",
+        "كل ${ interval } أسبوعين في ${ multipleDaysString }",
+        "كل ${ interval } أسابيع في ${ multipleDaysString }",
+        "كل ${ interval } أسبوعًا في ${ multipleDaysString }",
+        "كل ${ interval } أسبوع في ${ multipleDaysString }"
+      ],
+      "Every ${ interval } week on all days": [
+        "كل ${ interval } أسبوع في جميع الأيام",
+        "كل ${ interval } أسبوع في جميع الأيام",
+        "كل ${ interval } أسبوعين في جميع الأيام",
+        "كل ${ interval } أسابيع في جميع الأيام",
+        "كل ${ interval } أسبوعًا في جميع الأيام",
+        "كل ${ interval } أسبوع في جميع الأيام"
+      ],
+      "Every ${ interval } week on Friday": [
+        "كل ${ interval } أسبوع يوم الجمعة",
+        "كل ${ interval } أسبوع يوم الجمعة",
+        "كل ${ interval } أسبوعين يوم الجمعة",
+        "كل ${ interval } أسابيع يوم الجمعة",
+        "كل ${ interval } أسبوعًا يوم الجمعة",
+        "كل ${ interval } أسبوع يوم الجمعة"
+      ],
+      "Every ${ interval } week on Monday": [
+        "يوم الاثنين، كل ${ interval } أسبوع",
+        "مرة كل ${ interval } أسبوع يوم الاثنين",
+        "يوم الاثنين، مرة كل ${ interval } أسبوعين",
+        "يوم الاثنين، مرة كل ${ interval } أسابيع",
+        "يوم الاثنين، مرة كل ${ interval } أسبوعًا",
+        "يوم الاثنين، مرة كل ${ interval } أسبوع"
+      ],
+      "Every ${ interval } week on Monday, ${ timesString }": [
+        "يوم الاثنين: كل ${ interval } أسبوع، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الاثنين، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الاثنين، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الاثنين، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الاثنين، ${ timesString }",
+        "يوم الاثنين كل ${ interval } أسبوع، ${ timesString }"
+      ],
+      "Every ${ interval } week on Saturday": [
+        "كل ${ interval } أسبوع يوم السبت",
+        "كل ${ interval } أسبوع يوم السبت",
+        "كل ${ interval } أسبوعين يوم السبت",
+        "كل ${ interval } أسابيع يوم السبت",
+        "كل ${ interval } أسبوعًا يوم السبت",
+        "كل ${ interval } أسبوع يوم السبت"
+      ],
+      "Every ${ interval } week on Sunday": [
+        "كل ${ interval } أسبوع يوم الأحد",
+        "كل ${ interval } أسبوع يوم الأحد",
+        "كل ${ interval } أسبوعين يوم الأحد",
+        "كل ${ interval } أسابيع يوم الأحد",
+        "كل ${ interval } أسبوعًا يوم الأحد",
+        "كل ${ interval } أسبوع يوم الأحد"
+      ],
+      "Every ${ interval } week on Sunday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم الأحد، ${ timesString }",
+        "كل ${ interval } أسبوع واحد يوم الأحد، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الأحد، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الأحد، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الأحد، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الأحد، ${ timesString }"
+      ],
+      "Every ${ interval } week on Thursday": [
+        "كل ${ interval } أسبوع يوم الخميس",
+        "كل ${ interval } أسبوع يوم الخميس",
+        "كل ${ interval } أسبوعين يوم الخميس",
+        "كل ${ interval } أسابيع يوم الخميس",
+        "كل ${ interval } أسبوعًا يوم الخميس",
+        "كل ${ interval } أسبوع يوم الخميس"
+      ],
+      "Every ${ interval } week on Tuesday": [
+        "يوم الثلاثاء، كل ${ interval } أسبوع",
+        "مرة كل ${ interval } أسبوع يوم الثلاثاء",
+        "يوم الثلاثاء، مرة كل ${ interval } أسبوعين",
+        "يوم الثلاثاء، مرة كل ${ interval } أسابيع",
+        "يوم الثلاثاء، مرة كل ${ interval } أسبوعًا",
+        "يوم الثلاثاء، مرة كل ${ interval } أسبوع"
+      ],
+      "Every ${ interval } week on Tuesday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الثلاثاء، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الثلاثاء، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الثلاثاء، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }"
+      ],
+      "Every ${ interval } week on Wednesday": [
+        "كل ${ interval } أسبوع يوم الأربعاء",
+        "كل ${ interval } أسبوع يوم الأربعاء",
+        "كل ${ interval } أسبوعين يوم الأربعاء",
+        "كل ${ interval } أسابيع يوم الأربعاء",
+        "كل ${ interval } أسبوعًا يوم الأربعاء",
+        "كل ${ interval } أسبوع يوم الأربعاء"
       ]
     },
     "Weekly recurring event, frequency (times)": {
@@ -33919,6 +36933,54 @@
       ],
       "Weekly on Wednesday, ${ timesString }": [
         "أسبوعيًا يوم الأربعاء، ${ timesString }"
+      ],
+      "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }",
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }",
+        "كل ${ interval } أسبوعين في ${ multipleDaysString }، ${ timesString }",
+        "كل ${ interval } أسابيع في ${ multipleDaysString }، ${ timesString }",
+        "كل ${ interval } أسبوعًا في ${ multipleDaysString }، ${ timesString }",
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }"
+      ],
+      "Every ${ interval } week on all days, ${ timesString }": [
+        "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }",
+        "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }",
+        "كل ${ interval } أسبوعين في جميع الأيام، ${ timesString }",
+        "كل ${ interval } أسابيع في جميع الأيام، ${ timesString }",
+        "كل ${ interval } أسبوعًا في جميع الأيام، ${ timesString }",
+        "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }"
+      ],
+      "Every ${ interval } week on Friday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الجمعة، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الجمعة، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الجمعة، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }"
+      ],
+      "Every ${ interval } week on Saturday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم السبت، ${ timesString }",
+        "كل ${ interval } أسبوع يوم السبت، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم السبت، ${ timesString }",
+        "كل ${ interval } أسابيع يوم السبت، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم السبت، ${ timesString }",
+        "كل ${ interval } أسبوع يوم السبت، ${ timesString }"
+      ],
+      "Every ${ interval } week on Thursday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم الخميس، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الخميس، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الخميس، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الخميس، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الخميس، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الخميس، ${ timesString }"
+      ],
+      "Every ${ interval } week on Wednesday, ${ timesString }": [
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ timesString }",
+        "كل ${ interval } أسبوعين يوم الأربعاء، ${ timesString }",
+        "كل ${ interval } أسابيع يوم الأربعاء، ${ timesString }",
+        "كل ${ interval } أسبوعًا يوم الأربعاء، ${ timesString }",
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ timesString }"
       ]
     },
     "Weekly recurring event, frequency (until)": {
@@ -34020,6 +37082,78 @@
       ],
       "Weekly on Wednesday, ${ untilString }": [
         "أسبوعيًا كل أربعاء، ${ untilString }"
+      ],
+      "Every ${ interval } week on ${ multipleDaysString }, ${ untilString }": [
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }",
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }",
+        "كل ${ interval } أسبوعين في ${ multipleDaysString }، ${ untilString }",
+        "كل ${ interval } أسابيع في ${ multipleDaysString }، ${ untilString }",
+        "كل ${ interval } أسبوعًا في ${ multipleDaysString }، ${ untilString }",
+        "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }"
+      ],
+      "Every ${ interval } week on all days, ${ untilString }": [
+        "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }",
+        "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }",
+        "كل ${ interval } أسبوعين في جميع الأيام، ${ untilString }",
+        "كل ${ interval } أسابيع في جميع الأيام، ${ untilString }",
+        "كل ${ interval } أسبوعًا في جميع الأيام، ${ untilString }",
+        "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }"
+      ],
+      "Every ${ interval } week on Friday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الجمعة، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الجمعة، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الجمعة، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }"
+      ],
+      "Every ${ interval } week on Monday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الاثنين، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الاثنين، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الاثنين، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }"
+      ],
+      "Every ${ interval } week on Saturday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم السبت، ${ untilString }",
+        "كل ${ interval } أسبوع يوم السبت، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم السبت، ${ untilString }",
+        "كل ${ interval } أسابيع يوم السبت، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم السبت، ${ untilString }",
+        "كل ${ interval } أسبوع يوم السبت، ${ untilString }"
+      ],
+      "Every ${ interval } week on Sunday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الأحد، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الأحد، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الأحد، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الأحد، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الأحد، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الأحد، ${ untilString }"
+      ],
+      "Every ${ interval } week on Thursday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الخميس، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الخميس، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الخميس، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الخميس، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الخميس، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الخميس، ${ untilString }"
+      ],
+      "Every ${ interval } week on Tuesday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الثلاثاء، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الثلاثاء، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الثلاثاء، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }"
+      ],
+      "Every ${ interval } week on Wednesday, ${ untilString }": [
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ untilString }",
+        "كل ${ interval } أسبوعين يوم الأربعاء، ${ untilString }",
+        "كل ${ interval } أسابيع يوم الأربعاء، ${ untilString }",
+        "كل ${ interval } أسبوعًا يوم الأربعاء، ${ untilString }",
+        "كل ${ interval } أسبوع يوم الأربعاء، ${ untilString }"
       ]
     },
     "Weekly recurring event, repeats on (multiple days), frequency": {
@@ -34056,6 +37190,14 @@
       ],
       "Yearly": [
         "سنويًا"
+      ],
+      "Every ${ interval } year": [
+        "كل ${ interval } سنة",
+        "كل ${ interval } سنة",
+        "كل ${ interval } سنتين",
+        "كل ${ interval } سنوات",
+        "كل ${ interval } سنةً",
+        "كل ${ interval } سنة"
       ]
     },
     "Yearly recurring event, frequency (times)": {
@@ -34069,6 +37211,14 @@
       ],
       "Yearly, ${ timesString }": [
         "سنويًا، ${ timesString }"
+      ],
+      "Every ${ interval } year, ${ timesString }": [
+        "كل ${ interval } سنة، ${ timesString }",
+        "كل سنة (${ interval })، ${ timesString }",
+        "كل سنتين (${ interval })، ${ timesString }",
+        "كل ${ interval } سنوات، ${ timesString }",
+        "كل ${ interval } سنة، ${ timesString }",
+        "كل ${ interval } سنة، ${ timesString }"
       ]
     },
     "Yearly recurring event, frequency (until)": {
@@ -34082,6 +37232,14 @@
       ],
       "Yearly, ${ untilString }": [
         "سنويًا، ${ untilString }"
+      ],
+      "Every ${ interval } year, ${ untilString }": [
+        "كل ${ interval } سنة، ${ untilString }",
+        "كل سنة (${ interval })، ${ untilString }",
+        "كل سنتين (${ interval })، ${ untilString }",
+        "كل ${ interval } سنوات، ${ untilString }",
+        "كل ${ interval } سنة، ${ untilString }",
+        "كل ${ interval } سنة، ${ untilString }"
       ]
     }
   }

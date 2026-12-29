@@ -498,7 +498,7 @@
         "Lisää osoite tai verkkotunnus"
       ],
       "Add admin role": [
-        "Lisää ylläpitäjän tehtävä"
+        "Lisää ylläpitäjän rooli"
       ],
       "Add and verify": [
         "Lisää ja vahvista"
@@ -2914,22 +2914,22 @@
     },
     "Admin roles onboarding": {
       "2 new admin roles": [
-        "2 uutta ylläpitäjän tehtävää"
+        "2 uutta ylläpitäjän roolia"
       ],
       "3 new admin roles": [
-        "3 uutta ylläpitäjän tehtävää"
+        "3 uutta ylläpitäjän roolia"
       ],
       "Assign admin roles to groups. Manage access for many users at once and update it automatically when people join or leave.": [
-        "Määritä ylläpitäjätehtäviä ryhmille. Hallitse useiden käyttäjien käyttöoikeuksia kerralla ja päivitä ne automaattisesti, kun ihmisiä liittyy tai lähtee."
+        "Määritä ylläpitäjärooleja ryhmille. Hallitse useiden käyttäjien käyttöoikeuksia kerralla ja päivitä ne automaattisesti, kun ihmisiä liittyy tai lähtee."
       ],
       "Assign specific admin roles. Give each admin only the access they need to limit the impact of compromised accounts and accidental errors.": [
-        "Määritä tietyt ylläpitäjätehtävät. Anna kullekin ylläpitäjälle vain tarvitsemansa käyttöoikeudet, jotta voit rajoittaa kaapattujen tilien ja tahattomien virheiden vaikutusta."
+        "Määritä tietyt ylläpitäjäroolit. Anna kullekin ylläpitäjälle vain tarvitsemansa käyttöoikeudet, jotta voit rajoittaa kaapattujen tilien ja tahattomien virheiden vaikutusta."
       ],
       "Choose from three new admin roles. Each admin receives only the access they need.": [
-        "Valitse kolmesta uudesta ylläpitäjätehtävästä. Kukin ylläpitäjä saa vain tarvitsemansa käyttöoikeudet."
+        "Valitse kolmesta uudesta ylläpitäjäroolista. Kukin ylläpitäjä saa vain tarvitsemansa käyttöoikeudet."
       ],
       "Choose from two new admin roles. Each admin receives only the access they need.": [
-        "Valitse kahdesta uudesta ylläpitäjätehtävästä. Kukin ylläpitäjä saa vain tarvitsemansa käyttöoikeudet."
+        "Valitse kahdesta uudesta ylläpitäjäroolista. Kukin ylläpitäjä saa vain tarvitsemansa käyttöoikeudet."
       ],
       "Configure security policies, data retention, and VPN infrastructure, and manage audit logs.": [
         "Määritä tietoturvakäytännöt, tietojen säilytys ja VPN-infrastruktuuri sekä hallitse auditointilokeja."
@@ -2938,7 +2938,7 @@
         "Hallitse kaikkia käyttäjiä, ryhmiä, tallennustilaa, tietoturvaa, laskutusta, auditointilokeja ja järjestelmän määrityksiä."
       ],
       "Manage users, groups, and storage for all members, assign roles, and allocate licenses.": [
-        "Hallitse kaikkien jäsenten käyttäjiä, ryhmiä ja tallennustilaa, määritä tehtäviä ja jaa lisenssejä."
+        "Hallitse kaikkien jäsenten käyttäjiä, ryhmiä ja tallennustilaa, määritä rooleja ja jaa lisenssejä."
       ],
       "New: Control admin access for individual users": [
         "Uutta: hallitse ylläpitäjän oikeuksia yksittäisille käyttäjille"
@@ -4346,16 +4346,16 @@
         "Saldo ei käytettävissä"
       ],
       "Expired ${ date }": [
-        "Erääntynyt ${ date }"
+        "Vanhentunut ${ date }"
       ],
       "Expires ${ date }": [
-        "Erääntyy ${ date }"
+        "Vanhenee ${ date }"
       ],
       "Expires today": [
-        "Erääntyy tänään"
+        "Vanhenee tänään"
       ],
       "Expires tomorrow": [
-        "Erääntyy huomenna"
+        "Vanhenee huomenna"
       ],
       "High-speed chats and advanced AI features.": [
         "Nopeita keskusteluja ja edistyneitä tekoälyominaisuuksia."
@@ -4544,10 +4544,10 @@
         "Automaattinen saldotäydennys tauolla. Jatka automaattisia saldotäydennyksiä päivittämällä maksutapasi."
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Expiring soon": [
-        "Erääntyy pian"
+        "Vanhenee pian"
       ],
       "The last payment did not go through.": [
         "Viimeisin maksu ei mennyt läpi."
@@ -4952,7 +4952,7 @@
         "Kuva"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ],
       "Time zone": [
         "Aikavyöhyke"
@@ -6986,7 +6986,7 @@
         "Miten kirjaudut sisään toisella laitteella"
       ],
       "QR code expired": [
-        "QR-koodi on erääntynyt"
+        "QR-koodi on vanhentunut"
       ],
       "QR code sign-in disabled": [
         "QR-koodilla kirjautuminen poistettu käytöstä"
@@ -7828,7 +7828,7 @@
         "Haluatko lakata olemasta luotettu yhteyshenkilö?"
       ],
       "Subscription expired": [
-        "Tilaus erääntynyt"
+        "Tilaus vanhentunut"
       ],
       "They added you as trusted contact. You can access their account in case of an emergency.": [
         "Hän lisäsi sinut luotetuksi yhteystiedoksi. Voit käyttää hänen tiliään hätätilanteessa."
@@ -8081,7 +8081,7 @@
         "Muutoksia ei voitu tallentaa. Yritä uudelleen."
       ],
       "Checkout expired, please try again": [
-        "Maksutapahtuma erääntyi. Yritä uudelleen."
+        "Maksutapahtuma vanhentui. Yritä uudelleen."
       ],
       "Code is incorrect or not valid anymore": [
         "Koodi on virheellinen tai se ei ole enää voimassa."
@@ -8212,7 +8212,7 @@
         "Muutosten julkaiseminen epäonnistui."
       ],
       "Expiration date cannot be in the past": [
-        "Erääntymispäivä ei voi olla menneisyydessä."
+        "Vanhenemispäivä ei voi olla menneisyydessä."
       ],
       "Expired": [
         "Vanhentunut"
@@ -8684,22 +8684,22 @@
         "Käänteistä verovelvollisuutta ei tueta tälle tilaukselle."
       ],
       "Role assignment could not be completed for ${ errors.length } member": [
-        "Tehtävän määrittämistä ei voitu suorittaa loppuun ${ errors.length } jäsenen osalta",
-        "Tehtävän määrittämistä ei voitu suorittaa loppuun ${ errors.length } jäsenen osalta"
+        "Roolin määrittämistä ei voitu suorittaa loppuun ${ errors.length } jäsenen osalta.",
+        "Roolin määrittämistä ei voitu suorittaa loppuun ${ errors.length } jäsenen osalta."
       ],
       "Role assignment could not be completed for ${ failedCount } group": [
-        "Tehtävän määritystä ei voitu saattaa loppuun ${ failedCount } ryhmälle.",
-        "Tehtävän määritystä ei voitu saattaa loppuun ${ failedCount } ryhmälle."
+        "Roolin määritystä ei voitu saattaa loppuun ${ failedCount } ryhmälle.",
+        "Roolin määritystä ei voitu saattaa loppuun ${ failedCount } ryhmälle."
       ],
       "Role assignment could not be completed for ${ failedCount } user": [
-        "Tehtävän määritystä ei voitu saattaa loppuun ${ failedCount } käyttäjälle.",
-        "Tehtävän määritystä ei voitu saattaa loppuun ${ failedCount } käyttäjälle."
+        "Roolin määritystä ei voitu saattaa loppuun ${ failedCount } käyttäjälle.",
+        "Roolin määritystä ei voitu saattaa loppuun ${ failedCount } käyttäjälle."
       ],
       "Role changes were not saved because the user's roles could not be loaded.": [
-        "Tehtävien muutoksia ei tallennettu, koska käyttäjän tehtäviä ei voitu ladata."
+        "Roolien muutoksia ei tallennettu, koska käyttäjän rooleja ei voitu ladata."
       ],
       "Role name already taken": [
-        "Tehtävän nimi on jo käytössä."
+        "Roolin nimi on jo käytössä."
       ],
       "Select a user from your organization.": [
         "Valitse käyttäjä organisaatiostasi."
@@ -8804,7 +8804,7 @@
         "Osoite on ehkä kirjoitettu väärin"
       ],
       "The administrator's approval expired before the new password was set": [
-        "Ylläpitäjän hyväksyntä erääntyi ennen kuin uusi salasana asetettiin."
+        "Ylläpitäjän hyväksyntä vanheni ennen kuin uusi salasana asetettiin."
       ],
       "The amount due has changed. Please try again.": [
         "Erääntyvä summa on muuttunut. Yritä uudelleen."
@@ -8834,10 +8834,10 @@
         "Käytännön nimen on oltava 3–40 merkkiä."
       ],
       "The role could not be removed from ${ names }": [
-        "Tehtävää ei voitu poistaa käyttäjiltä: ${ names }"
+        "Roolia ei voitu poistaa seuraavilta: ${ names }."
       ],
       "The role could not be updated for ${ names }": [
-        "Tehtävää ei voitu päivittää käyttäjille: ${ names }"
+        "Roolia ei voitu päivittää seuraaville: ${ names }."
       ],
       "The sending key is not valid": [
         "Lähetysavain ei kelpaa"
@@ -8852,7 +8852,7 @@
         "Palvelutilin avaimet eivät ole saatavilla. Yritä uudelleen."
       ],
       "The session has expired. Please sign in again.": [
-        "Istunto on erääntynyt. Kirjaudu sisään uudelleen."
+        "Istunto on vanhentunut. Kirjaudu sisään uudelleen."
       ],
       "The session has expired. Please try again.": [
         "Istunto on vanhentunut. Yritä uudelleen."
@@ -8930,7 +8930,7 @@
         "Tämä palautustiedosto ei vastaa tilisi nykyisiä palautustietoja. Se voi olla vanhentunut tai kuulua toiselle tilille. Kokeile sen sijaan toista palautusmenetelmää."
       ],
       "This role no longer exists": [
-        "Tätä tehtävää ei enää ole."
+        "Tätä roolia ei enää ole."
       ],
       "This service account no longer exists.": [
         "Tätä palvelutiliä ei enää ole."
@@ -10374,7 +10374,7 @@
         "Ryhmän osoite:"
       ],
       "Roles and permission:": [
-        "Tehtävät ja oikeudet:"
+        "Roolit ja oikeudet:"
       ]
     },
     "Group member count": {
@@ -10436,22 +10436,22 @@
     },
     "group_modal": {
       "Add delegated roles to a group to grant its members only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
-        "Lisää delegoituja tehtäviä ryhmään myöntääksesi sen jäsenille vain heidän tarvitsemansa erityiset käyttöoikeudet, pitäen täydet ylläpitäjän oikeudet erillään ja ympäristösi turvassa."
+        "Lisää delegoituja rooleja ryhmään myöntääksesi sen jäsenille vain heidän tarvitsemansa erityiset käyttöoikeudet, pitäen täydet ylläpitäjän oikeudet erillään ja ympäristösi turvassa."
       ],
       "Existing group roles stay active until removed. Upgrade your plan to assign new roles to groups.": [
-        "Nykyiset ryhmätehtävät pysyvät aktiivisina, kunnes ne poistetaan. Päivitä tilauksesi, niin voit määrittää ryhmille uusia tehtäviä."
+        "Nykyiset ryhmäroolit pysyvät aktiivisina, kunnes ne poistetaan. Päivitä tilauksesi, niin voit määrittää ryhmille uusia rooleja."
       ],
       "General": [
         "Yleinen"
       ],
       "Manage users and groups, assign roles, and allocate licenses to members.": [
-        "Hallitse käyttäjiä ja ryhmiä, määritä tehtäviä ja jaa lisenssejä jäsenille."
+        "Hallitse käyttäjiä ja ryhmiä, määritä rooleja ja jaa lisenssejä jäsenille."
       ],
       "Manages security settings and can view all event logs and user details.": [
         "Hallitsee suojausasetuksia ja voi tarkastella kaikkia tapahtumalokeja ja käyttäjätietoja."
       ],
       "Roles and permissions": [
-        "Tehtävät ja oikeudet"
+        "Roolit ja oikeudet"
       ]
     },
     "Header": {
@@ -10543,7 +10543,7 @@
         "Suojaus"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Säästä huomattavasti parhailla ${ VPN_APP_NAME } -tarjouksilla"
@@ -11389,11 +11389,11 @@
         "${ plan.Title } vaatii ainakin yhden oman palvelimen ${ serverPricePerMonth }"
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua.",
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua."
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua.",
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua."
       ],
       "${ planName } expires today.": [
-        "${ planName } erääntyy tänään."
+        "${ planName } vanhenee tänään."
       ],
       "${ planTitle } is only available for new accounts.": [
         "${ planTitle } on saatavilla vain uusille tileille."
@@ -11493,7 +11493,7 @@
         "${ userCount } käyttäjää valittu"
       ],
       "${ userName } has this role through ${ groupName }": [
-        "Käyttäjällä ${ userName } on tämä tehtävä ryhmän ${ groupName } kautta."
+        "Käyttäjällä ${ userName } on tämä rooli ryhmän ${ groupName } kautta."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } piilottaa tietoliikenteesi, ${ PASS_SHORT_APP_NAME } henkilöllisyytesi\n— rajattomasti **hide-my-email-aliaksia** ja **pimeän verkon hälytyksiä**, jos tietosi vuotavat."
@@ -11859,7 +11859,7 @@
         "Summa on vähimmäismäärää pienempi (${ amount })."
       ],
       "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
-        "Ylläpitäjätehtävä on ryhmä ylläpitäjän käyttöoikeuksia, jotka voit antaa organisaatiosi jäsenille."
+        "Ylläpitäjärooli on ryhmä ylläpitäjän käyttöoikeuksia, jotka voit antaa organisaatiosi jäsenille."
       ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Järjestelmänvalvoja hylkäsi salasanan palautuksen. Ota yhteyttä järjestelmänvalvojaan, jos ongelma jatkuu."
@@ -11914,7 +11914,7 @@
         "Haluatko varmasti jatkaa ilman käyttäjää ${ withoutString }?"
       ],
       "Are you sure you want to delete the role ${ roleName }?": [
-        "Haluatko varmasti poistaa tehtävän ${ roleName }?"
+        "Haluatko varmasti poistaa roolin ${ roleName }?"
       ],
       "Are you sure you want to delete this calendar?": [
         "Haluatko varmasti poistaa tämän kalenterin?"
@@ -11980,10 +11980,10 @@
         "Pyydä organisaatiosi ylläpitäjää määrittämään yhdyskäytävät."
       ],
       "Assign this role to groups by name or email.": [
-        "Määritä tämä tehtävä ryhmille nimen tai sähköpostin perusteella."
+        "Määritä tämä rooli ryhmille nimen tai sähköpostin perusteella."
       ],
       "Assign this role to users by name or email.": [
-        "Määritä tämä tehtävä käyttäjille nimen tai sähköpostin perusteella."
+        "Määritä tämä rooli käyttäjille nimen tai sähköpostin perusteella."
       ],
       "Assigned directly": [
         "Määritetty suoraan"
@@ -12628,7 +12628,7 @@
         "Sähköposti ja kalenteri, integroitu ${ CONTACTS_APP_NAME } -sovellukseen"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa rekisterinpitäjän kautta."
+        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa verkkotunnusvälittäjän kautta."
       ],
       "Emailing preference saved": [
         "Sähköpostitilausten asetukset tallennettiin"
@@ -12763,7 +12763,7 @@
         "Syötä varattu sähköpostiosoite sekä varauksen yhteydessä käytetty sähköpostiosoite."
       ],
       "Enter the role name and description.": [
-        "Syötä tehtävän nimi ja kuvaus."
+        "Syötä roolin nimi ja kuvaus."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Syötä kohteeseen ${ destinationText } lähetetty vahvistuskoodi."
@@ -12823,13 +12823,13 @@
         "Odotettu ${ date }"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "expires ${ expirationDate }": [
-        "erääntyy ${ expirationDate }"
+        "vanhenee ${ expirationDate }"
       ],
       "Expires on ${ ExpMonth }/${ ExpYear }": [
-        "Erääntyy ${ ExpMonth }/${ ExpYear }"
+        "Vanhenee ${ ExpMonth }/${ ExpYear }"
       ],
       "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
         "Tutki rajattomia aliaksia, tiimin holveja, SSO:ta ja ylläpitäjän käytäntöjä – ilman sitoumusta."
@@ -13009,7 +13009,7 @@
         "Ryhmittele samaan keskusteluun kuuluvat viestit yhteen saapuneet-kansiossa tai näytä ne erillään."
       ],
       "Group roles assigned": [
-        "Ryhmien tehtävät määritetty"
+        "Ryhmien roolit määritetty"
       ],
       "Groups": [
         "Ryhmät"
@@ -13069,7 +13069,7 @@
         "Jos tämä on poistettu käytöstä, organisaation jäsenet eivät voi luoda uusia aliaksia. Olemassa olevat aliakset pysyvät aktiivisina."
       ],
       "If disabled, organization members won't be able to create secure links. Previously active secure links remain valid until their expiration.": [
-        "Jos tämä poistetaan käytöstä, organisaation jäsenet eivät voi luoda suojattuja linkkejä. Aiemmin aktiiviset suojatut linkit pysyvät voimassa niiden erääntymiseen saakka."
+        "Jos tämä poistetaan käytöstä, organisaation jäsenet eivät voi luoda suojattuja linkkejä. Aiemmin aktiiviset suojatut linkit pysyvät voimassa niiden vanhenemiseen saakka."
       ],
       "If disabled, organization members won't be able to save passkeys in ${ PASS_APP_NAME } or sign in with them. Nothing is deleted.": [
         "Jos tämä on poistettu käytöstä, organisaation jäsenet eivät voi tallentaa pääsyavaimia ${ PASS_APP_NAME } -sovelluksessa tai kirjautua sisään niillä. Mitään ei poisteta."
@@ -13263,7 +13263,7 @@
         "Virheellinen liittymislinkki"
       ],
       "Invitation link expired": [
-        "Kutsulinkki on erääntynyt"
+        "Kutsulinkki on vanhentunut"
       ],
       "Invitation link used": [
         "Kutsulinkki on käytetty"
@@ -13955,7 +13955,7 @@
         "Kvanttiturvallista salausta ei voi ottaa käyttöön, kun hätäkäyttö tai tietojen palautus on käynnissä."
       ],
       "Predefined roles can't be deleted": [
-        "Ennalta määritettyjä tehtäviä ei voi poistaa."
+        "Ennalta määritettyjä rooleja ei voi poistaa."
       ],
       "Preference saved": [
         "Asetus tallennettiin"
@@ -14543,8 +14543,8 @@
         "Nimi näkyy käyttäjillesi, kun he ovat kirjautuneina."
       ],
       "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }. Click Continue to resume assigning roles.": [
-        "Prosessi keskeytyi (${ pausedCount } ${ roleAssignmentSource }). Jatka tehtävien määrittämistä valitsemalla Jatka.",
-        "Prosessi keskeytyi (${ pausedCount } ${ roleAssignmentSource }). Jatka tehtävien määrittämistä valitsemalla Jatka."
+        "Prosessi keskeytyi (${ pausedCount } ${ roleAssignmentSource }). Jatka roolien määrittämistä valitsemalla Jatka.",
+        "Prosessi keskeytyi (${ pausedCount } ${ roleAssignmentSource }s). Jatka roolien määrittämistä valitsemalla Jatka."
       ],
       "The referral credit can be awarded up to 2 months after your friend's trial ended, only if your friend subscribed to a plan.": [
         "Suosittelukrediitit voidaan myöntää enintään 2 kuukauden kuluessa ystäväsi kokeilujakson päättymisestä, vain jos ystäväsi on tehnyt tilauksen."
@@ -14625,10 +14625,10 @@
         "Tätä Gmailia käytetään kirjautumiseen toiseen ${ BRAND_NAME } -tiliin. Teemme yhteydestä saumattoman, mutta toistaiseksi sinun on tehtävä muutama vaihe."
       ],
       "This invitation link has expired. Please contact your administrator to request access.": [
-        "Kutsulinkki on erääntynyt. Pyydä käyttöoikeutta ottamalla yhteyttä ylläpitäjään."
+        "Kutsulinkki on vanhentunut. Pyydä käyttöoikeutta ottamalla yhteyttä ylläpitäjään."
       ],
       "This invitation link has expired. We just sent you a new link.": [
-        "Kutsulinkki on erääntynyt. Lähetimme sinulle juuri uuden linkin."
+        "Kutsulinkki on vanhentunut. Lähetimme sinulle juuri uuden linkin."
       ],
       "This invitation link is already used. Please sign in directly instead.": [
         "Kutsulinkki on jo käytetty. Kirjaudu suoraan sisään."
@@ -14673,10 +14673,10 @@
         "Tätä salasanaa käytetään kirjautumiseen ${ BRAND_NAME }-tilillesi."
       ],
       "This role can't be edited": [
-        "Tätä tehtävää ei voi muokata."
+        "Tätä roolia ei voi muokata."
       ],
       "This role will have access to sensitive permissions.": [
-        "Tällä tehtävällä on pääsy arkaluonteisiin käyttöoikeuksiin."
+        "Tällä roolilla on pääsy arkaluonteisiin käyttöoikeuksiin."
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Tämä palvelu ei ole saatavilla kertakirjautumisen käyttäjille."
@@ -14688,7 +14688,7 @@
         "Tätä kirjautumista ei hyväksytty. Se evättiin toisessa istunnossa tai pyyntö vanheni."
       ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
-        "Tämä rekisteröitymislinkki on erääntynyt, mitätöity tai jo käytetty. Ota yhteyttä ${ BRAND_NAME }-edustajaasi saadaksesi uuden linkin."
+        "Tämä rekisteröitymislinkki on vanhentunut, mitätöity tai jo käytetty. Ota yhteyttä ${ BRAND_NAME }-edustajaasi saadaksesi uuden linkin."
       ],
       "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
         "Tämä pysäyttää tuonnin ja poistaa kaiken tähän mennessä tuodun. Voit aloittaa uuden tuonnin milloin tahansa."
@@ -15096,7 +15096,7 @@
         "Käyttäjä aktivoitiin"
       ],
       "User roles assigned": [
-        "Käyttäjien tehtävät määritetty"
+        "Käyttäjien roolit määritetty"
       ],
       "Username": [
         "Käyttäjätunnus"
@@ -15372,8 +15372,8 @@
         "Sovelluksella ${ AUTHENTICATOR_APP_NAME } voit:"
       ],
       "With ${ groupUserCount } user assigned to the role via a group": [
-        "Kun ${ groupUserCount } käyttäjä on määritetty tehtävään ryhmän kautta",
-        "Kun ${ groupUserCount } käyttäjää on määritetty tehtävään ryhmän kautta"
+        "Kun ${ groupUserCount } käyttäjä on määritetty rooliin ryhmän kautta",
+        "Kun ${ groupUserCount } käyttäjää on määritetty rooliin ryhmän kautta"
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Tilauksella ${ boldProfessionalPlan } voit ostaa organisaatiollesi ${ boldDedicatedServers } ja määrittää ${ boldGateways } hallitaksesi sitä, millä käyttäjillä on niiden käyttöoikeus."
@@ -16257,7 +16257,7 @@
         "Lisää salaus"
       ],
       "Add expiration time": [
-        "Lisää erääntymisaika"
+        "Lisää vanhenemisaika"
       ],
       "Apply / open": [
         "Käytä/avaa"
@@ -16998,7 +16998,7 @@
         "Kortin tiedot"
       ],
       "Card holder": [
-        "Koritinhaltija"
+        "Kortinhaltija"
       ],
       "Card number": [
         "Kortin numero"
@@ -17398,10 +17398,10 @@
         "Älä sisällytä roskapostia ja Roskakoria Kaikki viestit -kansioon"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhentuu"
       ],
       "Expires in": [
-        "Erääntyy"
+        "Vanhenee"
       ],
       "File": [
         "Tiedosto"
@@ -18070,10 +18070,10 @@
         "Palkkio"
       ],
       "Role description": [
-        "Tehtävän kuvaus"
+        "Roolin kuvaus"
       ],
       "Role name": [
-        "Tehtävän nimi"
+        "Roolin nimi"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
@@ -18632,7 +18632,7 @@
         "Oletus"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ]
     },
     "Label to  inform a feature is only available on Beta": {
@@ -19528,7 +19528,7 @@
         "Lähetä kutsulinkki uudelleen"
       ],
       "Resume role assignment": [
-        "Jatka tehtävän määritystä"
+        "Jatka roolin määritystä"
       ],
       "Revoke sessions": [
         "Mitätöi istunnot"
@@ -20362,7 +20362,7 @@
         "Hallitse käyttäjien käyttöoikeuksia ja pääsyä"
       ],
       "Multiple admin roles": [
-        "Useita ylläpitäjätehtäviä"
+        "Useita ylläpitäjärooleja"
       ],
       "No streaming support": [
         "Ei suoratoiston tukea"
@@ -21401,7 +21401,7 @@
         "Ehkä myöhemmin"
       ],
       "Offer expires ${ formattedDate }.": [
-        "Tarjous erääntyy ${ formattedDate }."
+        "Tarjous vanhentuu ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
         "Maksa vuosittain, hyödynnä paras tarjouksemme"
@@ -22931,7 +22931,7 @@
         "Virheellinen kortin numero"
       ],
       "Invalid expiration date": [
-        "Virheellinen erääntymispäivä"
+        "Virheellinen vanhenemispäivä"
       ],
       "Invalid security code": [
         "Virheellinen turvakoodi"
@@ -23081,7 +23081,7 @@
         "Toiminnan valvonta - Tili"
       ],
       "Admin roles": [
-        "Ylläpitäjätehtävät"
+        "Ylläpitäjäroolit"
       ],
       "Customization": [
         "Mukauttaminen"
@@ -23196,7 +23196,7 @@
         "Määritä, kuinka kauan organisaatiosi sähköposteja säilytetään."
       ],
       "Create, edit and assign admin roles": [
-        "Luo, muokkaa ja määritä ylläpitäjätehtäviä."
+        "Luo, muokkaa ja määritä ylläpitäjärooleja."
       ],
       "Manage groups of your organization": [
         "Hallitse organisaatiosi ryhmiä."
@@ -25141,15 +25141,15 @@
         "Mene kirjautuneelle laitteelle ja vaihda salasanasi siinä istunnossa, jossa pyyntö käynnistettiin."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua.",
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua."
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua.",
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua."
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua.",
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua."
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua.",
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua."
       ],
       "This permission expires soon": [
-        "Tämä käyttöoikeus erääntyy pian."
+        "Tämä käyttöoikeus vanhentuu pian."
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Voit nyt vapaasti vaihtaa tilin ${ boldEmail } salasanan. Aikaa on ${ boldDaysRemaining }."
@@ -26322,16 +26322,16 @@
     },
     "Spotlight": {
       "Assign delegated roles": [
-        "Määritä delegoidut tehtävät"
+        "Määritä delegoidut roolit"
       ],
       "Assign roles": [
-        "Määritä tehtävät"
+        "Määritä roolit"
       ],
       "Click a user's name to manage their role and permissions.": [
-        "Napsauta käyttäjän nimeä hallitaksesi hänen tehtäväänsä ja oikeuksiaan."
+        "Napsauta käyttäjän nimeä hallitaksesi hänen rooliaan ja oikeuksiaan."
       ],
       "Click Edit to assign roles to this group and manage member access automatically.": [
-        "Napsauta Muokkaa ryhmää määrittääksesi tehtäviä tälle ryhmälle ja hallitaksesi jäsenten pääsyä automaattisesti."
+        "Napsauta Muokkaa ryhmää määrittääksesi rooleja tälle ryhmälle ja hallitaksesi jäsenten pääsyä automaattisesti."
       ],
       "Earn up to ${ maxRewardAmount } in credit": [
         "Ansaitse jopa ${ maxRewardAmount } krediitteinä"
@@ -26340,16 +26340,16 @@
         "Saat krediittejä, kun kutsumasi henkilö tilaa ${ BRAND_NAME }-tilauksen."
       ],
       "New: Roles and permissions tab": [
-        "Uutta: Tehtävät ja oikeudet -välilehti"
+        "Uutta: Roolit ja oikeudet -välilehti"
       ],
       "Open this tab to grant specific permissions without full admin access.": [
         "Avaa tämä välilehti myöntääksesi tiettyjä oikeuksia ilman täyttä ylläpitäjän pääsyä."
       ],
       "User roles available": [
-        "Käyttäjien tehtävät saatavilla"
+        "Käyttäjien roolit saatavilla"
       ],
       "You can now assign roles to individual users from this tab.": [
-        "Voit nyt määrittää tehtäviä yksittäisille käyttäjille tältä välilehdeltä."
+        "Voit nyt määrittää rooleja yksittäisille käyttäjille tältä välilehdeltä."
       ]
     },
     "sso": {
@@ -27781,13 +27781,13 @@
         "Jatketaan tuontia"
       ],
       "Role created": [
-        "Tehtävä luotu"
+        "Rooli luotu"
       ],
       "Role deleted": [
-        "Tehtävä poistettu"
+        "Rooli poistettu"
       ],
       "Role updated": [
-        "Tehtävä päivitetty"
+        "Rooli päivitetty"
       ],
       "Server copied to clipboard": [
         "Palvelin kopioitiin leikepöydälle."
@@ -28085,7 +28085,7 @@
         "Salasana"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ],
       "Status": [
         "Tila"
@@ -28206,7 +28206,7 @@
         "${ BRAND_NAME } Scribe -kirjoitusavustaja"
       ],
       "${ capitalizedSource } role assignment paused": [
-        "Tehtävän määritys keskeytetty (${ capitalizedSource })"
+        "Roolin määritys keskeytetty (${ capitalizedSource })"
       ],
       "${ feature } is now active": [
         "${ feature } on nyt käytössä"
@@ -28440,7 +28440,7 @@
         "Osoitteet"
       ],
       "Admin roles": [
-        "Ylläpitäjätehtävät"
+        "Ylläpitäjäroolit"
       ],
       "Advanced configuration": [
         "Lisämääritykset"
@@ -28473,7 +28473,7 @@
         "Veloitettava summa"
       ],
       "An address for each role": [
-        "Osoite jokaiselle tehtävälle"
+        "Osoite jokaiselle roolille"
       ],
       "Annual": [
         "Vuosittainen"
@@ -28649,7 +28649,7 @@
         "Vaihdetaanko ensisijainen avain?"
       ],
       "Change role": [
-        "Muuta tehtävää"
+        "Muuta roolia"
       ],
       "Change second password": [
         "Vaihda toinen salasana"
@@ -28679,7 +28679,7 @@
         "Sulje"
       ],
       "Code expired": [
-        "Koodi erääntynyt"
+        "Koodi vanhentunut"
       ],
       "Collaborate on documents": [
         "Yhteiskäytä dokumentteja"
@@ -28788,7 +28788,7 @@
         "Luo tili"
       ],
       "Create admin role": [
-        "Luo ylläpitäjän tehtävä"
+        "Luo ylläpitäjän rooli"
       ],
       "Create Gateway": [
         "Luo yhdyskäytävä"
@@ -28935,7 +28935,7 @@
         "Poista tili"
       ],
       "Delete admin role?": [
-        "Poistetaanko ylläpitäjän tehtävä?"
+        "Poistetaanko ylläpitäjän rooli?"
       ],
       "Delete calendar": [
         "Poistetaanko kalenteri?"
@@ -29089,7 +29089,7 @@
         "Easy Switch Google Drivesta"
       ],
       "Edit admin role": [
-        "Muokkaa ylläpitäjän tehtävää"
+        "Muokkaa ylläpitäjän roolia"
       ],
       "Edit billing address": [
         "Muokkaa laskutusosoitetta"
@@ -29967,7 +29967,7 @@
         "Mitätöidäänkö varmenne?"
       ],
       "Role details": [
-        "Tehtävän tiedot"
+        "Roolin tiedot"
       ],
       "Same inbox, shorter email address": [
         "Sama postilaatikko, lyhyempi sähköpostiosoite"
@@ -30696,7 +30696,7 @@
         "Nimi"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ]
     },
     "Title subscription": {
@@ -31111,19 +31111,19 @@
         "${ PASS_APP_NAME }: Suojaa kirjautumistietosi kaikilla laitteillasi. Sisältää rajattomasti aliaksia, jakamisen, sisäänrakennetun 2FA:n ja muuta."
       ],
       "Assigned by a group. Remove the user from the group to change this role": [
-        "Ryhmä on määrittänyt tämän. Poista käyttäjä ryhmästä muuttaaksesi tätä tehtävää."
+        "Ryhmä on määrittänyt tämän. Poista käyttäjä ryhmästä muuttaaksesi tätä roolia."
       ],
       "Disables end-to-end email encryption for this group": [
         "Poistaa päästä päähän -sähköpostisalauksen käytöstä tältä ryhmältä"
       ],
       "External address - cannot be granted the roles and permissions assigned to this group.": [
-        "Ulkoinen osoite – tälle ryhmälle määritettyjä tehtäviä ja käyttöoikeuksia ei voi myöntää."
+        "Ulkoinen osoite – tälle ryhmälle määritettyjä rooleja ja käyttöoikeuksia ei voi myöntää."
       ],
       "External address - disables end-to-end email encryption for this group, and no encrypted resources will be shared with this user.": [
         "Ulkoinen osoite - poistaa päästä päähän -sähköpostisalauksen käytöstä tältä ryhmältä, eikä mitään salattuja tietoja jaeta tälle käyttäjälle."
       ],
       "External address — No end-to-end encryption or resource sharing, and roles and permissions can't be assigned.": [
-        "Ulkoinen osoite – ei päästä päähän -salausta tai resurssien jakamista, eikä tehtäviä ja käyttöoikeuksia voi määrittää."
+        "Ulkoinen osoite – ei päästä päähän -salausta tai resurssien jakamista, eikä rooleja ja käyttöoikeuksia voi määrittää."
       ],
       "Group membership paused": [
         "Ryhmän jäsenyys on pysäytetty"
@@ -31132,10 +31132,10 @@
         "Odottaa käyttäjän aktivointia"
       ],
       "Resuming role assignment": [
-        "Tehtävän määrityksen jatkaminen"
+        "Roolin määrityksen jatkaminen"
       ],
       "Role assignment paused": [
-        "Tehtävän määrittäminen keskeytetty"
+        "Roolin määrittäminen keskeytetty"
       ],
       "Sending member invitation": [
         "Jäsenkutsua lähetetään"
@@ -31156,7 +31156,7 @@
         "Odotetaan, että käyttäjä hyväksyy kutsun."
       ],
       "You don't have permission to assign this role": [
-        "Sinulla ei ole oikeutta määrittää tätä tehtävää."
+        "Sinulla ei ole oikeutta määrittää tätä roolia."
       ]
     },
     "Tooltip automatically attach public key": {
@@ -31546,7 +31546,7 @@
         "(ryhmän kautta)"
       ],
       "Add delegated roles to a user to grant them only the specific permissions they need, keeping full-admin power separate and your environment secure.": [
-        "Lisää käyttäjälle delegoituja tehtäviä, jotta hän saa vain hänen tarvitsemansa käyttöoikeudet. Näin täydet ylläpitäjän oikeudet pysyvät erillään ja ympäristösi pysyy turvallisena."
+        "Lisää käyttäjälle delegoituja rooleja, jotta hän saa vain hänen tarvitsemansa käyttöoikeudet. Näin täydet ylläpitäjän oikeudet pysyvät erillään ja ympäristösi pysyy turvallisena."
       ],
       "Add multiple users": [
         "Lisää useita käyttäjiä"
@@ -31576,7 +31576,7 @@
         "Sähköposti"
       ],
       "Existing roles stay active until removed. Your plan allows you to assign only the Organization Admin role.": [
-        "Nykyiset tehtävät pysyvät aktiivisina, kunnes ne poistetaan. Tilauksellasi voit määrittää vain Organisaation ylläpitäjä -tehtävän."
+        "Nykyiset roolit pysyvät aktiivisina, kunnes ne poistetaan. Tilauksellasi voit määrittää vain Organisaation ylläpitäjä -roolin."
       ],
       "General": [
         "Yleinen"
@@ -31588,7 +31588,7 @@
         "Hallitse kaikkia käyttäjiä, ryhmiä, suojausta, laskutusta ja järjestelmän määrityksiä."
       ],
       "Manage users and groups, assign roles, and allocate licenses to members.": [
-        "Hallitse käyttäjiä ja ryhmiä, määritä tehtäviä ja jaa lisenssejä jäsenille."
+        "Hallitse käyttäjiä ja ryhmiä, määritä rooleja ja jaa lisenssejä jäsenille."
       ],
       "Manages security settings and can view all event logs and user details.": [
         "Hallitsee suojausasetuksia ja voi tarkastella kaikkia tapahtumalokeja ja käyttäjätietoja."
@@ -31606,7 +31606,7 @@
         "Muista jakaa käyttäjälle hänen kirjautumistietonsa."
       ],
       "Roles and permissions": [
-        "Tehtävät ja oikeudet"
+        "Roolit ja oikeudet"
       ],
       "Save": [
         "Tallenna"
@@ -31621,7 +31621,7 @@
         "Tämä luo uuden ${ MAIL_APP_NAME } -osoitteen."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän tehtäviä."
+        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän rooleja."
       ],
       "User created": [
         "Käyttäjä luotiin."
@@ -31633,13 +31633,13 @@
         "Kirjoitusavustaja"
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "Et voi vaihtaa organisaation ylläpitäjän tehtävää, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
+        "Et voi vaihtaa organisaation ylläpitäjän roolia, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Et voi muuttaa omia tehtäviäsi. Pyydä toista ylläpitäjää muuttamaan ne."
+        "Et voi muuttaa omia roolejasi. Pyydä toista ylläpitäjää muuttamaan ne."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Voit määrittää tehtäviä, kun käyttäjä on hyväksynyt kutsun."
+        "Voit määrittää rooleja, kun käyttäjä on hyväksynyt kutsun."
       ]
     },
     "Users table: badge": {
