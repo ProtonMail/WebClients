@@ -8,7 +8,7 @@ import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import SearchInput from '@proton/components/components/input/SearchInput';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import type { ContactGroupLimitReachedProps } from '@proton/shared/lib/contacts/helpers/contactGroup';
 import { exportContacts } from '@proton/shared/lib/contacts/helpers/export';

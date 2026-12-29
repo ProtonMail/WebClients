@@ -65,8 +65,3 @@ vi.mock('@proton/components/components/modalTwo/BackdropContainer', () => ({
     __esModule: true,
     default: () => null,
 }));
-
-vi.mock('@proton/components/components/input/TelInput', () => ({
-    __esModule: true,
-    default: () => null,
-}));

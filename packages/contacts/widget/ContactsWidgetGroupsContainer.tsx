@@ -6,7 +6,7 @@ import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import SearchInput from '@proton/components/components/input/SearchInput';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import useItemsSelection from '@proton/components/containers/items/useItemsSelection';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';

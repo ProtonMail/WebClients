@@ -39,6 +39,10 @@ export const Default: Story = {
     },
 };
 
+export const Email: Story = {
+    args: { type: 'email', label: 'Email address', placeholder: 'name@example.test' },
+};
+
 export const Disabled: Story = {
     args: {
         disabled: true,

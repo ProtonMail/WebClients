@@ -17,8 +17,8 @@ import {
 } from '@proton/account/organizationRoles/permissionEditor';
 import type { SectionId } from '@proton/account/organizationRoles/permissionSections';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import SearchInput from '@proton/components/components/input/SearchInput';
 import Logo from '@proton/components/components/logo/Logo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';

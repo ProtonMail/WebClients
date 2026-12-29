@@ -1,14 +1,15 @@
 import type { ChangeEvent } from 'react';
 import { forwardRef, useEffect, useRef, useState } from 'react';
 
-import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import useDebounceInput from '@proton/hooks/useDebounceInput';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import noop from '@proton/utils/noop';
 
+import { Input, type InputProps } from '../Input/Input';
+
 /**
  * <SearchInput delay={500} onChange={handleChange} value={keywords} />
- * @param delay used to debounce search value (default: 0)
+ * @param delay used to debounce search value in milliseconds (default: 200)
  * @param onChange returns directly the value and not the event
  * @param value initial
  */
@@ -18,7 +19,7 @@ interface Props extends Omit<InputProps, 'onChange'> {
     value?: string;
 }
 
-const SearchInput = forwardRef<HTMLInputElement, Props>(
+export const SearchInput = forwardRef<HTMLInputElement, Props>(
     ({ delay = 200, onChange = noop, value = '', type = 'search', ...rest }, ref) => {
         const [keywords, setKeywords] = useState(value);
         const words = useDebounceInput(keywords, delay);
@@ -54,4 +55,3 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(
 );
 
 SearchInput.displayName = 'SearchInput';
-export default SearchInput;

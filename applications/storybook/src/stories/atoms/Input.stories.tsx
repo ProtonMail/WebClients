@@ -12,7 +12,7 @@ const meta: Meta<typeof Input> = {
     parameters: {
         docs: {
             description: {
-                component: 'CircleLoader component.',
+                component: 'Renders a native input with optional leading and trailing content.',
             },
         },
     },
@@ -24,6 +24,10 @@ export default meta;
 type Story = StoryObj<typeof Input>;
 
 export const Default: Story = {};
+
+export const Telephone: Story = {
+    args: { type: 'tel', 'aria-label': 'Phone number', placeholder: 'Phone number' },
+};
 
 export const Disabled: Story = {
     args: {

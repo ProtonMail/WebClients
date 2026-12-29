@@ -27,7 +27,10 @@ type Story = StoryObj<typeof TotpInput>;
 
 export const Default: Story = {
     args: { length: 6, type: 'number' },
-    render: ({ length, type, inputType, disableChange, autoFocus, autoComplete, error, centerDivider }) => {
+    render: (
+        { length, type, inputType, disableChange, autoFocus, autoComplete, error, centerDivider },
+        { viewMode }
+    ) => {
         const [value, setValue] = useState('');
 
         return (
@@ -38,7 +41,8 @@ export const Default: Story = {
                 type={type}
                 inputType={inputType}
                 disableChange={disableChange}
-                autoFocus={autoFocus}
+                // Focusing an inline example scrolls the entire docs page.
+                autoFocus={viewMode === 'story' && autoFocus}
                 autoComplete={autoComplete}
                 error={error}
                 centerDivider={centerDivider}

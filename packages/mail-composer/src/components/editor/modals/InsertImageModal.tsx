@@ -5,10 +5,10 @@ import debounce from 'lodash/debounce';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
-import FileButton from '@proton/components/components/button/FileButton';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -79,9 +79,11 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
         onClose?.();
     };
 
-    const handleAddFiles = (files: File[]) => {
-        onAddImages?.(files);
-        onClose?.();
+    const handleAddFiles = ({ currentTarget: { files } }: ChangeEvent<HTMLInputElement>) => {
+        if (files?.length) {
+            onAddImages?.(Array.from(files));
+            onClose?.();
+        }
     };
 
     return (
@@ -109,13 +111,15 @@ const InsertImageModal = ({ onAddUrl, onAddImages, onClose, ...rest }: Props) =>
                 <div className="flex flex-nowrap mb-4 flex-column md:flex-row">
                     <Label htmlFor={`editor-image-upload-${uid}`}>{c('Info').t`Upload picture`}</Label>
                     <div className="md:flex-1" data-testid="insert-image:upload">
-                        <FileButton
+                        <FileInput
                             id={`editor-image-upload-${uid}`}
                             className="inline-flex relative items-center"
-                            onAddFiles={handleAddFiles}
+                            icon
+                            multiple
+                            onChange={handleAddFiles}
                         >
                             {c('Action').t`Upload picture`}
-                        </FileButton>
+                        </FileInput>
                     </div>
                 </div>
             </ModalTwoContent>

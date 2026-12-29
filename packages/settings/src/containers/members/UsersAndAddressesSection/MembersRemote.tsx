@@ -4,7 +4,7 @@ import { c, msgid } from 'ttag';
 
 import { useMembersRemote } from '@proton/account/members/useMembersRemote';
 import { useMembersUsage } from '@proton/account/members/useMembersUsage';
-import SearchInput from '@proton/components/components/input/SearchInput';
+import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import RoleAssignmentPausedBanner from '@proton/organization/members/rolesAndPermissions/RoleAssignmentPausedBanner';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
