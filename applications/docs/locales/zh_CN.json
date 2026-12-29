@@ -2953,10 +2953,10 @@
         "**Kill switch**：当 VPN 意外断开时，立即阻断互联网连接，防止数据泄漏。"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分！"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
@@ -3721,7 +3721,7 @@
         "将您的访问权限更改为查看者后，您将无法再共享“${ fileName }”。所有者或具有共享权限的编辑者可以恢复您的编辑权限，您无法自行撤消此更改！"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -5501,7 +5501,7 @@
         "**试用后改变主意了？** 在首次付款后 30 天内取消，我们将退还未使用时间的费用。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**您的完整订阅开始后…** 您仍可在 30 天内取消，并获得按比例退款。"
+        "**您的完整订阅开始后...** 您仍可在 30 天内取消，并获得按比例退款。"
       ],
       "Add a payment method": [
         "添加支付方式"
@@ -5547,6 +5547,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "您的完整 ${ planTitle } 订阅将于 ${ boldEndDate } 开始。"
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "您的 ${ planTitle } 试用将于 ${ boldEndDate } 结束。"
       ]
     },
     "Page title": {
@@ -5889,7 +5892,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -5901,7 +5904,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取抵扣金。"
+        "邀请朋友，获取积分。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -5919,10 +5922,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取抵扣金"
+        "开始赚取积分"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
+        "您最高可获得 **${ maxRewardAmount }** 积分！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -6825,7 +6828,7 @@
         "同步出错"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
       ],
       "Get more from your VPN": [
         "从您的 VPN 获取更多信息"
@@ -7335,6 +7338,14 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的试用将于 ${ textDate } 结束。若在 ${ textDate } 前取消，则不会向您收费。${ action }"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 iOS 或 iPadOS ${ nextMinimum } 或更高版本。请更新您的设备或使用其他设备。${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 Safari ${ nextMinimum } 或更高版本。请更新 Safari 或改用受支持的浏览器。${ learnMore }"
       ]
     }
   }
