@@ -9370,7 +9370,7 @@
         "melde dich an"
       ],
       "There was a problem unsubscribing you.": [
-        "Es gab ein Problem beim Kündigen des Abonnements."
+        "Es gab ein Problem beim Abbestellen."
       ]
     },
     "Error notification": {
@@ -12149,12 +12149,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Wenn diese Option aktiviert ist, kannst du dich nur noch mit deinem Benutzernamen **${ username }** oder mit **${ firstEmail }** anmelden."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Aufrufe der ${ LUMO_APP_NAME }-API durch deine Organisation."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Aufrufe der ${ TRANSLATE_APP_NAME }-API durch deine Organisation. Dafür wird dasselbe Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
-      ],
       "Can you access your active session?": [
         "Kannst du auf deine aktive Sitzung zugreifen?"
       ],
@@ -12187,12 +12181,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Änderungen an deiner Standardsprache und -zeit werden im Web übernommen. Um die Standardeinstellungen für mobile Apps zu ändern, gehe zu den Einstellungen auf deinem Gerät."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Die Zeichenanzahl wird anhand der abgerechneten Tokens geschätzt. Dabei werden ${ ESTIMATED_CHARACTERS_PER_TOKEN } Zeichen pro Token angesetzt. Der Verbrauch an Guthaben wird exakt ermittelt."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Übersicht über die von den einzelnen Mitgliedern in den letzten 30 Tagen übersetzten Zeichen und das verbrauchte Guthaben sowie darüber, wer die API nutzen darf. Die Zeichenanzahl wird anhand der abgerechneten Tokens geschätzt."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Überprüfe, ob sich deine Wiederherstellungsphrase zur vollständigen Wiederherstellung deines Kontos verwenden lässt."
@@ -13855,9 +13843,6 @@
       "Password verified": [
         "Passwort verifiziert"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Du zahlst nur für die Zeichen, die du zur Übersetzung sendest. Preise in Guthaben pro 1 Mio. Zeichen."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Zahlungen sind durch TLS-Verschlüsselung und Schweizer Datenschutzgesetze geschützt."
       ],
@@ -14705,7 +14690,7 @@
         "Dieses Token wird nach dem Schließen dieses Fensters nicht mehr verfügbar sein und du solltest es mit niemandem teilen."
       ],
       "This unsubscribe link has expired. Please open a more recent email from this mailing list.": [
-        "Der Link zum Kündigen des Abonnements ist abgelaufen. Bitte öffne eine aktuellere E-Mail von dieser Verteilerliste."
+        "Der Link zum Abbestellen ist abgelaufen. Bitte öffne eine aktuellere E-Mail von dieser Verteilerliste."
       ],
       "This user can not be migrated because their email address is not available on ${ BRAND_NAME }.": [
         "Dieser Benutzer kann nicht übertragen werden, da seine E-Mail-Adresse bei ${ BRAND_NAME } nicht verfügbar ist."
@@ -14920,9 +14905,6 @@
       "Today": [
         "Heute"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Von jedem Mitglied in den letzten 30 Tagen verbrauchte Tokens und verbrauchtes Guthaben sowie Informationen dazu, wer die API nutzen kann."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Lade dein ${ LUMO_SHORT_APP_NAME }-API-Guthaben auf. Die Kosten für die API-Nutzung werden von diesem Guthaben abgezogen."
       ],
@@ -15002,7 +14984,7 @@
         "Ungespeicherte Änderungen"
       ],
       "Unsubscribe link expired": [
-        "Link zum Kündigen des Abonnements ist abgelaufen"
+        "Link zum Abbestellen ist abgelaufen"
       ],
       "Unsupported file": [
         "Nicht unterstützte Datei"
@@ -15798,12 +15780,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Dein Browser hat den neuen Tab blockiert."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Deine Aufrufe der ${ LUMO_APP_NAME }-API."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Deine Aufrufe der ${ TRANSLATE_APP_NAME }-API. Dafür wird dasselbe Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Deine Daten sind bereit für den Import von ${ importedEmailAddressStrong } in dein ${ BRAND_NAME }-Konto."
@@ -17023,15 +16999,6 @@
       "Category": [
         "Kategorie"
       ],
-      "Characters": [
-        "Zeichen"
-      ],
-      "Characters in": [
-        "Eingegebene Zeichen"
-      ],
-      "Characters out": [
-        "Ausgegebene Zeichen"
-      ],
       "Choose a name for the generated certificate file": [
         "Wähle einen Namen für die erzeugte Zertifikatsdatei"
       ],
@@ -17539,9 +17506,6 @@
       ],
       "Inherit color from parent folder": [
         "Farbe vom übergeordneten Ordner übernehmen"
-      ],
-      "Input": [
-        "Eingabe"
       ],
       "Input tokens": [
         "Eingabe-Token"
@@ -18329,9 +18293,6 @@
       ],
       "Token name": [
         "Name des Tokens"
-      ],
-      "Tokens": [
-        "Token"
       ],
       "Total": [
         "Gesamt"
@@ -29769,9 +29730,6 @@
       ],
       "Pause list": [
         "Pausenliste"
-      ],
-      "Pay as you go": [
-        "Nach Verbrauch bezahlen"
       ],
       "Pay invoice": [
         "Rechnung bezahlen"

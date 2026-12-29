@@ -12141,12 +12141,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "ამის ჩართვის შემდეგ შესვლა შეძლებთ მხოლოდ მომხმარებლის სახელით **${ username }**, ან ელფოსტით **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "თქვენი ორგანიზაციის მიმართვები ${ LUMO_APP_NAME } API-ზე."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "თქვენი ორგანიზაციის მიმართვები ${ TRANSLATE_APP_NAME } API-ზე. ისინი იხდება იმავე კრედიტებით, როგორც ${ LUMO_SHORT_APP_NAME } API."
-      ],
       "Can you access your active session?": [
         "შეგიძლიათ წვდომა თქვენს აქტიურ სესიაზე?"
       ],
@@ -12179,12 +12173,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "ნაგულისხმევი ენისა და დროის ცვლილებები აისახება ვებზე. მობილურ აპებში ნაგულისხმევის შესაცვლელად გადადით მოწყობილობის პარამეტრებში."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "სიმბოლოები შეფასებულია დარიცხული ტოკენების მიხედვით, ${ ESTIMATED_CHARACTERS_PER_TOKEN } სიმბოლო ტოკენზე. გამოყენებული კრედიტები ზუსტია."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "ბოლო 30 დღეში თითოეული წევრის მიერ თარგმნილი სიმბოლოები და გამოყენებული კრედიტები, ასევე თუ ვის შეუძლია API-ის გამოყენება. სიმბოლოები დაანგარიშებულია დარიცხული ტოკენების მიხედვით."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "შეამოწმეთ, შეიძლება თუ არა თქვენი აღდგენის ფრაზის გამოყენება ანგარიშის სრულად აღსადგენად."
@@ -13847,9 +13835,6 @@
       "Password verified": [
         "პაროლი დამოწმებულია"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "გადაიხადეთ მხოლოდ იმ სიმბოლოებისთვის, რომლებსაც თარგმნისთვის აგზავნით. ფასები მოცემულია კრედიტებში 1 მლნ სიმბოლოზე."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "გადახდები დაცულია TLS დაშიფვრითა და შვეიცარიული კონფიდენციალურობის კანონებით."
       ],
@@ -14912,9 +14897,6 @@
       "Today": [
         "დღეს"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "ტოკენები და კრედიტები, რომლებიც თითოეულმა წევრმა ბოლო 30 დღეში გამოიყენა, და ვის შეუძლია API-ით სარგებლობა."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "შეავსეთ ${ LUMO_SHORT_APP_NAME } API-ის ბალანსი. API-ის გამოყენება ამ ბალანსიდან იჭრება."
       ],
@@ -15790,12 +15772,6 @@
       ],
       "Your browser blocked the new tab.": [
         "ბრაუზერმა ახალი ჩანართი დაბლოკა."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "თქვენი გამოძახებები ${ LUMO_APP_NAME } API-ზე."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "თქვენი გამოძახებები ${ TRANSLATE_APP_NAME } API-ზე. ისინი იხდება იმავე კრედიტებით, როგორც ${ LUMO_SHORT_APP_NAME } API."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "მონაცემები მზადაა იმპორტისთვის ${ importedEmailAddressStrong } მისამართიდან თქვენს ${ BRAND_NAME }-ის ანგარიშზე."
@@ -17015,15 +16991,6 @@
       "Category": [
         "კატეგორია"
       ],
-      "Characters": [
-        "სიმბოლოები"
-      ],
-      "Characters in": [
-        "შემავალი სიმბოლოები"
-      ],
-      "Characters out": [
-        "გამოყვანილი სიმბოლოები"
-      ],
       "Choose a name for the generated certificate file": [
         "შეიყვანეთ გენერირებული სერტიფიკატის ფაილის სახელი"
       ],
@@ -17531,9 +17498,6 @@
       ],
       "Inherit color from parent folder": [
         "მშობელი საქაღალდიდან ფერის მიღება"
-      ],
-      "Input": [
-        "შეყვანა"
       ],
       "Input tokens": [
         "შეყვანის ტოკენები"
@@ -18321,9 +18285,6 @@
       ],
       "Token name": [
         "ტოკენის სახელი"
-      ],
-      "Tokens": [
-        "ტოკენები"
       ],
       "Total": [
         "ჯამი"
@@ -29758,9 +29719,6 @@
       ],
       "Pause list": [
         "შეჩერების სია"
-      ],
-      "Pay as you go": [
-        "გადახდა მოხმარების მიხედვით"
       ],
       "Pay invoice": [
         "ინვოისის გადახდა"

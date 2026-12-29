@@ -80,7 +80,7 @@
         "ผู้ช่วย AI"
       ],
       "Allow list": [
-        "อนุญาตรายการ"
+        "รายการที่อนุญาต"
       ],
       "API access": [
         "การเข้าถึง API"
@@ -6541,7 +6541,7 @@
         "ไม่สามารถลบ ${ name } ได้"
       ],
       "${ name } failed to move to allow list": [
-        "ย้าย ${ name } ไปยังอนุญาตรายการไม่สำเร็จ"
+        "ย้าย ${ name } ไปยังรายการที่อนุญาตไม่สำเร็จ"
       ],
       "${ name } failed to move to block list": [
         "ย้าย ${ name } ไปยังรายการที่บล็อกไม่สำเร็จ"
@@ -6550,7 +6550,7 @@
         "ไม่สามารถย้าย ${ name } ไปยังรายการสแปมได้"
       ],
       "${ name } moved to allow list": [
-        "ย้าย ${ name } ไปยังอนุญาตรายการแล้ว"
+        "ย้าย ${ name } ไปยังรายการที่อนุญาตแล้ว"
       ],
       "${ name } moved to block list": [
         "ย้าย ${ name } ไปยังรายการที่บล็อกแล้ว"
@@ -7069,7 +7069,7 @@
         "ไม่สามารถลบ ${ name } ได้"
       ],
       "${ name } failed to move to allow list": [
-        "ย้าย ${ name } ไปยังอนุญาตรายการไม่สำเร็จ"
+        "ย้าย ${ name } ไปยังรายการที่อนุญาตไม่สำเร็จ"
       ],
       "${ name } failed to move to block list": [
         "ย้าย ${ name } ไปยังรายการที่บล็อกไม่สำเร็จ"
@@ -7078,7 +7078,7 @@
         "ไม่สามารถย้าย ${ name } ไปยังรายการสแปมได้"
       ],
       "${ name } moved to allow list": [
-        "ย้าย ${ name } ไปยังอนุญาตรายการแล้ว"
+        "ย้าย ${ name } ไปยังรายการที่อนุญาตแล้ว"
       ],
       "${ name } moved to block list": [
         "ย้าย ${ name } ไปยังรายการที่บล็อกแล้ว"
@@ -11229,7 +11229,7 @@
         "${ name } ไม่พร้อมใช้งาน"
       ],
       "${ nameElement } will be removed from your allow list.": [
-        "${ nameElement } จะถูกลบออกจากอนุญาตรายการ"
+        "${ nameElement } จะถูกลบออกจากรายการที่อนุญาต"
       ],
       "${ nameElement } will be removed from your block list.": [
         "${ nameElement } จะถูกลบออกจากรายการที่บล็อก"
@@ -11999,12 +11999,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "เมื่อเปิดใช้งานนี้ คุณจะสามารถเข้าสู่ระบบได้ด้วยชื่อผู้ใช้ **${ username }** หรือด้วย **${ firstEmail }** เท่านั้น"
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "การเรียก API ${ LUMO_APP_NAME } โดยองค์กรของคุณ"
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "การเรียกใช้ API ${ TRANSLATE_APP_NAME } โดยองค์กรของคุณ ชำระด้วยเครดิตชุดเดียวกับ API ${ LUMO_SHORT_APP_NAME }"
-      ],
       "Can you access your active session?": [
         "สามารถเข้าถึงเซสชันที่ใช้งานอยู่ได้หรือไม่?"
       ],
@@ -12037,12 +12031,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "การเปลี่ยนแปลงภาษาและเวลาเริ่มต้นจะแสดงผลบนเว็บ หากต้องการเปลี่ยนค่าเริ่มต้นสำหรับแอปบนอุปกรณ์เคลื่อนที่ ให้ไปที่การตั้งค่าบนอุปกรณ์"
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "จำนวนอักขระเป็นการประมาณจากโทเค็นที่เรียกเก็บ โดยคิด ${ ESTIMATED_CHARACTERS_PER_TOKEN } อักขระต่อโทเค็น เครดิตที่ใช้เป็นค่าที่แน่นอน"
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "อักขระที่แปลแล้วและเครดิตที่สมาชิกแต่ละรายใช้ใน 30 วันที่ผ่านมา และผู้ที่สามารถใช้ API ได้ อักขระคำนวณโดยประมาณจากโทเค็นที่เรียกเก็บเงิน"
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "ตรวจสอบว่าสามารถใช้วลีกู้คืนเพื่อกู้คืนบัญชีของคุณได้อย่างสมบูรณ์หรือไม่"
@@ -13694,9 +13682,6 @@
       "Password verified": [
         "ยืนยันรหัสผ่านแล้ว"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "จ่ายเฉพาะอักขระที่ส่งเพื่อแปล ราคาเป็นเครดิตต่อ 1 ล้านอักขระ"
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "การชำระเงินได้รับการป้องกันด้วยการเข้ารหัสลับ TLS และกฎหมายความเป็นส่วนตัวของสวิตเซอร์แลนด์"
       ],
@@ -14750,9 +14735,6 @@
       "Today": [
         "วันนี้"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "โทเค็นและเครดิตที่สมาชิกแต่ละรายใช้ใน 30 วันล่าสุด และผู้ที่สามารถใช้ API ได้"
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "เติมเงินในยอดคงเหลือ API ของ ${ LUMO_SHORT_APP_NAME } การใช้งาน API จะถูกหักจากยอดคงเหลือนี้"
       ],
@@ -15616,12 +15598,6 @@
       ],
       "Your browser blocked the new tab.": [
         "เบราว์เซอร์บล็อกแท็บใหม่"
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "การเรียก API ${ LUMO_APP_NAME } ของคุณ"
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "การเรียก API ${ TRANSLATE_APP_NAME } ของคุณ ชำระด้วยเครดิตเดียวกับ API ${ LUMO_SHORT_APP_NAME }"
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "ข้อมูลพร้อมที่จะนำเข้าจาก ${ importedEmailAddressStrong } ไปยังบัญชี ${ BRAND_NAME } แล้ว"
@@ -16832,15 +16808,6 @@
       "Category": [
         "หมวดหมู่"
       ],
-      "Characters": [
-        "อักขระ"
-      ],
-      "Characters in": [
-        "อักขระขาเข้า"
-      ],
-      "Characters out": [
-        "อักขระขาออก"
-      ],
       "Choose a name for the generated certificate file": [
         "เลือกชื่อสำหรับไฟล์ใบรับรองที่สร้างขึ้น"
       ],
@@ -17347,9 +17314,6 @@
       ],
       "Inherit color from parent folder": [
         "ใช้สีจากโฟลเดอร์หลัก"
-      ],
-      "Input": [
-        "ป้อนข้อมูล"
       ],
       "Input tokens": [
         "โทเค็นอินพุต"
@@ -18136,9 +18100,6 @@
       ],
       "Token name": [
         "ชื่อโทเค็น"
-      ],
-      "Tokens": [
-        "โทเค็น"
       ],
       "Total": [
         "ยอดรวม"
@@ -22944,7 +22905,7 @@
         "จัดการไซต์ที่หยุดการป้อนอัตโนมัติของ ${ PASS_SHORT_APP_NAME } ไว้"
       ],
       "Manage spam, block and allow lists for all members": [
-        "จัดการรายการสแปม รายการบล็อก และอนุญาตรายการสำหรับสมาชิกทั้งหมด"
+        "จัดการรายการสแปม รายการบล็อก และรายการที่อนุญาตสำหรับสมาชิกทั้งหมด"
       ],
       "Manage the key that protects your organization's data": [
         "จัดการคีย์ที่ปกป้องข้อมูลขององค์กร"
@@ -28044,7 +28005,7 @@
         "เพิ่มตัวกรอง Sieve"
       ],
       "Add to allow list": [
-        "เพิ่มลงในอนุญาตรายการ"
+        "เพิ่มลงในรายการที่อนุญาต"
       ],
       "Add to block list": [
         "เพิ่มลงในรายการที่บล็อก"
@@ -29387,9 +29348,6 @@
       "Pause list": [
         "รายการที่หยุดชั่วคราว"
       ],
-      "Pay as you go": [
-        "จ่ายตามการใช้งาน"
-      ],
       "Pay invoice": [
         "ชำระใบแจ้งหนี้"
       ],
@@ -29811,7 +29769,7 @@
         "เรียงป้ายกำกับตามตัวอักษร"
       ],
       "Spam, block, and allow lists": [
-        "สแปม รายการที่บล็อก และอนุญาตรายการ"
+        "สแปม รายการที่บล็อก และรายการที่อนุญาต"
       ],
       "Special offer": [
         "ข้อเสนอพิเศษ"

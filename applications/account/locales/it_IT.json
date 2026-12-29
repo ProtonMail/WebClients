@@ -36,22 +36,22 @@
     },
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Sono state rilevate potenziali perdite di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
+        "Sono state rilevate potenziali fughe di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } e 1 altra potenziale perdita di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
+        "${ name } e 1 altra potenziale fuga di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "È stata rilevata una potenziale perdita di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
+        "È stata rilevata una potenziale fuga di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "È stata rilevata una potenziale perdita di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
+        "È stata rilevata una potenziale fuga di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "È stata rilevata una potenziale perdita di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "È stata rilevata una potenziale fuga di dati da ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Le tue informazioni sono state trovate in almeno una perdita di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
+        "Le tue informazioni sono state trovate in almeno una fuga di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli e agire. ${ link }"
       ]
     },
     "account_search_index": {
@@ -11504,7 +11504,7 @@
         "${ userName } ha questo ruolo tramite ${ groupName }"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di perdite dei tuoi dati."
+        "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di fuga dei tuoi dati."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità, con alias hide-my-email illimitati e avvisi sul dark web nel caso in cui i tuoi dati vengano divulgati."
@@ -12149,12 +12149,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Attivando questa opzione, potrai accedere solo con il tuo nome utente, **${ username }**, oppure con **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Chiamate all'API di ${ LUMO_APP_NAME } effettuate dalla tua organizzazione."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Chiamate all'API di ${ TRANSLATE_APP_NAME } effettuate dalla tua organizzazione. Vengono addebitate sugli stessi crediti utilizzati per l'API di ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Riesci ad accedere alla tua sessione attiva?"
       ],
@@ -12187,12 +12181,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Le modifiche alla lingua e al fuso orario predefiniti saranno applicate sul web. Per cambiare le impostazioni predefinite sulle app mobili, vai nelle impostazioni del tuo dispositivo."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "I caratteri vengono stimati in base ai token fatturati, considerando ${ ESTIMATED_CHARACTERS_PER_TOKEN } caratteri per token. I crediti utilizzati sono invece calcolati con precisione."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Caratteri tradotti e crediti utilizzati da ciascun membro negli ultimi 30 giorni, con indicazione di chi può utilizzare l'API. Il numero di caratteri è stimato in base ai token fatturati."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Verifica se la tua frase di recupero può essere utilizzata per recuperare completamente il tuo account."
@@ -13855,9 +13843,6 @@
       "Password verified": [
         "Password verificata"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Paghi solo per i caratteri che invii per la traduzione. Prezzi espressi in crediti per milione di caratteri."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "I pagamenti sono protetti dalla crittografia TLS e dalle leggi svizzere sulla privacy."
       ],
@@ -14920,9 +14905,6 @@
       "Today": [
         "Oggi"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Token e crediti utilizzati da ciascun membro negli ultimi 30 giorni e indicazione di chi può utilizzare l'API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Ricarica il credito API di ${ LUMO_SHORT_APP_NAME }. L'utilizzo dell'API viene detratto da questo credito."
       ],
@@ -15798,12 +15780,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Il tuo browser ha bloccato la nuova scheda."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Le tue chiamate all'API di ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Le tue chiamate all'API di ${ TRANSLATE_APP_NAME }. Vengono addebitate sugli stessi crediti utilizzati per l'API di ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "I tuoi dati sono pronti per essere importati da ${ importedEmailAddressStrong } al tuo account ${ BRAND_NAME }."
@@ -17023,15 +16999,6 @@
       "Category": [
         "Categoria"
       ],
-      "Characters": [
-        "Caratteri"
-      ],
-      "Characters in": [
-        "Caratteri in ingresso"
-      ],
-      "Characters out": [
-        "Caratteri in uscita"
-      ],
       "Choose a name for the generated certificate file": [
         "Scegli un nome per il file di certificato generato"
       ],
@@ -17539,9 +17506,6 @@
       ],
       "Inherit color from parent folder": [
         "Eredita il colore dalla cartella genitore"
-      ],
-      "Input": [
-        "Input"
       ],
       "Input tokens": [
         "Token di input"
@@ -18329,9 +18293,6 @@
       ],
       "Token name": [
         "Nome token"
-      ],
-      "Tokens": [
-        "Token"
       ],
       "Total": [
         "Totale"
@@ -20310,7 +20271,7 @@
         "App desktop"
       ],
       "DNS leak prevention": [
-        "Prevenzione perdite DNS"
+        "Prevenzione delle fughe di dati DNS"
       ],
       "Double hop": [
         "Doppio hop"
@@ -25014,16 +24975,16 @@
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Sono state rilevate potenziali perdite di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "Sono state rilevate potenziali fughe di dati di ${ name } e altre ${ remainingCount }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } e 1 altra potenziale perdita di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "${ name } e 1 altra potenziale fuga di dati rilevata. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "È stata rilevata una potenziale perdita di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "È stata rilevata una potenziale fuga di dati di ${ name }. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Le tue informazioni sono state trovate in almeno una perdita di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
+        "Le tue informazioni sono state trovate in almeno una fuga di dati. Attiva ${ DARK_WEB_MONITORING_NAME } per visualizzare i dettagli. ${ link }"
       ]
     },
     "Select file": {
@@ -29769,9 +29730,6 @@
       ],
       "Pause list": [
         "Elenco dei siti in pausa"
-      ],
-      "Pay as you go": [
-        "Paga in base al consumo"
       ],
       "Pay invoice": [
         "Pagamento della fattura"

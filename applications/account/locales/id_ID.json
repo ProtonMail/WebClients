@@ -137,7 +137,7 @@
         "Batalkan paket"
       ],
       "Catch-all": [
-        "Serbaguna"
+        "Catch-all"
       ],
       "Close account": [
         "Tutup akun"
@@ -2178,7 +2178,7 @@
         "Atur sebagai bawaan"
       ],
       "Set catch-all": [
-        "Tentukan alamat serbaguna"
+        "Tentukan alamat catch-all"
       ],
       "Set invoice email": [
         "Atur email faktur"
@@ -3469,7 +3469,7 @@
         "Tingkatkan kecepatan VPN hingga 400% dengan VPN Accelerator"
       ],
       "Independent security experts verified that ${ VPN_APP_NAME } does not log user data or engage in any practices that might compromise your privacy.": [
-        "Pakar keamanan independen telah memverifikasi bahwa ${ VPN_APP_NAME } tidak mencatat data pengguna atau melakukan praktik apa pun yang dapat mengompromikan privasi Anda."
+        "Pakar keamanan independen telah memverifikasi bahwa ${ VPN_APP_NAME } tidak mencatat data pengguna atau melakukan praktik apa pun yang dapat membahayakan privasi Anda."
       ],
       "Is Telegram safe to use? As we'll discuss in this article, that very much depends on how you use it.": [
         "Apakah Telegram aman untuk digunakan? Seperti yang akan kami bahas dalam artikel ini, hal itu sangat bergantung pada cara Anda menggunakan Telegram."
@@ -11999,12 +11999,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Dengan mengaktifkan ini, Anda hanya dapat masuk dengan nama pengguna, **${ username }**, atau dengan **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Panggilan ke API ${ LUMO_APP_NAME } oleh organisasi Anda."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Panggilan ke API ${ TRANSLATE_APP_NAME } oleh organisasi Anda. Panggilan tersebut dibayar dari kredit yang sama dengan API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Apakah Anda dapat mengakses sesi aktif?"
       ],
@@ -12037,12 +12031,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Perubahan bahasa dan waktu bawaan akan diterapkan di web. Untuk mengubah bawaan aplikasi seluler, buka pengaturan di perangkat."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Jumlah karakter diperkirakan dari token yang ditagihkan, yaitu ${ ESTIMATED_CHARACTERS_PER_TOKEN } karakter per token. Kredit yang digunakan dihitung secara akurat."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Karakter yang diterjemahkan dan kredit yang digunakan setiap anggota dalam 30 hari terakhir, serta siapa yang dapat menggunakan API. Karakter diperkirakan dari token yang ditagihkan."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Periksa apakah frasa pemulihan Anda dapat digunakan untuk memulihkan akun Anda sepenuhnya."
@@ -12969,7 +12957,7 @@
         "Apabila Anda tidak menemukan email ini pada kotak masuk, silakan periksa folder spam."
       ],
       "If you have a custom domain with ${ MAIL_APP_NAME }, you can set a catch-all email address to receive messages sent to your domain but to an invalid email address (e.g., because of typos).": [
-        "Jika Anda memiliki domain khusus dengan ${ MAIL_APP_NAME }, Anda dapat mengatur alamat email serbaguna untuk menerima pesan yang dikirim ke domain Anda tetapi ke alamat email yang tidak valid (misalnya, karena salah ketik)."
+        "Jika Anda memiliki domain khusus dengan ${ MAIL_APP_NAME }, Anda dapat mengatur alamat email catch-all untuk menerima pesan yang dikirim ke domain Anda tetapi ke alamat email yang tidak valid (misalnya, karena salah ketik)."
       ],
       "If you have a gift code, enter it below to apply your discount.": [
         "Jika Anda memiliki kode hadiah, masukkan di bawah ini untuk menerapkan diskon Anda."
@@ -13693,9 +13681,6 @@
       ],
       "Password verified": [
         "Kata sandi terverifikasi."
-      ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Bayar hanya untuk karakter yang dikirim untuk diterjemahkan. Harga dalam kredit per 1 juta karakter."
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Pembayaran dilindungi dengan enkripsi TLS dan undang-undang privasi Swiss."
@@ -14750,9 +14735,6 @@
       "Today": [
         "Hari ini"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Token dan kredit yang digunakan oleh setiap anggota dalam 30 hari terakhir, serta siapa yang dapat menggunakan API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Isi ulang saldo API ${ LUMO_SHORT_APP_NAME }. Penggunaan API dipotong dari saldo ini."
       ],
@@ -15616,12 +15598,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Peramban memblokir tab baru."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Panggilan Anda ke API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Panggilan Anda ke API ${ TRANSLATE_APP_NAME }. Panggilan tersebut dibayar dari kredit yang sama dengan API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Data Anda siap untuk diimpor dari ${ importedEmailAddressStrong } menuju akun ${ BRAND_NAME } Anda."
@@ -16824,22 +16800,13 @@
         "Tunai"
       ],
       "Catch-all email address": [
-        "Alamat email serbaguna"
+        "Alamat email catch-all"
       ],
       "Categories": [
         "Kategori"
       ],
       "Category": [
         "Kategori"
-      ],
-      "Characters": [
-        "Karakter"
-      ],
-      "Characters in": [
-        "Karakter input"
-      ],
-      "Characters out": [
-        "Karakter output"
       ],
       "Choose a name for the generated certificate file": [
         "Pilih nama untuk file sertifikat yang dihasilkan"
@@ -17347,9 +17314,6 @@
       ],
       "Inherit color from parent folder": [
         "Ikuti warna folder induk"
-      ],
-      "Input": [
-        "Input"
       ],
       "Input tokens": [
         "Token input"
@@ -18136,9 +18100,6 @@
       ],
       "Token name": [
         "Nama token"
-      ],
-      "Tokens": [
-        "Token"
       ],
       "Total": [
         "Total"
@@ -20026,7 +19987,7 @@
         "Berbagi kalender"
       ],
       "Catch-all": [
-        "Alamat email serbaguna"
+        "Catch-all"
       ],
       "Centralized billing": [
         "Tagihan yang terpusat"
@@ -20758,7 +20719,7 @@
         "Gunakan alamat email dengan domain khusus Anda sendiri, misalnya anda@namaanda.id."
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "Kami tidak menyimpan log penggunaan sesi tentang apa yang Anda lakukan daring, dan kami tidak mencatat metadata yang dapat mengompromikan privasi Anda."
+        "Kami tidak menyimpan log penggunaan sesi tentang apa yang Anda lakukan daring, dan kami tidak mencatat metadata yang dapat membahayakan privasi Anda."
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "Kami berkomitmen untuk membantu pelanggan yang tunduk pada regulasi HIPAA/HITECH menjaga informasi kesehatan yang dilindungi (PHI). BAA yang telah ditandatangani tersedia bagi semua pelanggan ${ BRAND_NAME } for Business."
@@ -22920,7 +22881,7 @@
     },
     "Permission description": {
       "Add and verify domains, set a catch-all address": [
-        "Tambahkan dan verifikasi domain, atur alamat serbaguna"
+        "Tambahkan dan verifikasi domain, atur alamat catch-all"
       ],
       "Choose which apps and features can be used": [
         "Pilih aplikasi dan fitur yang dapat digunakan"
@@ -26901,7 +26862,7 @@
         "Batalkan langganan?"
       ],
       "Catch-all email address": [
-        "Alamat email serbaguna"
+        "Alamat email catch-all"
       ],
       "Comprehensive privacy and security": [
         "Privasi dan keamanan yang komprehensif"
@@ -27284,7 +27245,7 @@
         "Membatalkan impor"
       ],
       "Catch-all address updated": [
-        "Alamat serbaguna diperbarui"
+        "Alamat catch-all diperbarui"
       ],
       "Code sent to ${ methodTo }": [
         "Kode dikirim ke ${ methodTo }"
@@ -28242,10 +28203,10 @@
         "Verifikasi kartu"
       ],
       "Catch-All address": [
-        "Alamat serbaguna"
+        "Alamat catch-all"
       ],
       "Catch-all address": [
-        "Alamat serbaguna"
+        "Alamat catch-all"
       ],
       "Categories": [
         "Kategori"
@@ -29387,9 +29348,6 @@
       "Pause list": [
         "Daftar jeda"
       ],
-      "Pay as you go": [
-        "Bayar sesuai pemakaian"
-      ],
       "Pay invoice": [
         "Bayar faktur"
       ],
@@ -30277,7 +30235,7 @@
         "Alamat"
       ],
       "Catch-All": [
-        "Serbaguna"
+        "Catch-all"
       ],
       "Status": [
         "Status"

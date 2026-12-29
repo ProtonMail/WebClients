@@ -11999,12 +11999,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Khi bật tính năng này, bạn chỉ có thể đăng nhập bằng tên người dùng **${ username }**, hoặc bằng **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Các lệnh gọi đến API ${ LUMO_APP_NAME } của tổ chức bạn."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Các lệnh gọi đến API ${ TRANSLATE_APP_NAME } của tổ chức bạn. Chúng được thanh toán từ cùng nguồn tín dụng như API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Có thể truy cập phiên hoạt động không?"
       ],
@@ -12037,12 +12031,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Thay đổi về ngôn ngữ và thời gian mặc định sẽ được phản ánh trên web. Để thay đổi mặc định cho ứng dụng di động, hãy vào cài đặt trên thiết bị."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Số ký tự được ước tính từ số mã thông báo được tính phí, với ${ ESTIMATED_CHARACTERS_PER_TOKEN } ký tự cho mỗi mã thông báo. Số tín dụng đã sử dụng là chính xác."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Số ký tự đã dịch và tín dụng đã dùng của từng thành viên trong 30 ngày qua, và ai có thể sử dụng API. Số ký tự được ước tính từ các mã thông báo được tính phí."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Kiểm tra xem cụm từ khôi phục có thể được dùng để khôi phục hoàn toàn tài khoản hay không."
@@ -13694,9 +13682,6 @@
       "Password verified": [
         "Đã xác minh mật khẩu"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Chỉ trả tiền cho ký tự bạn gửi để dịch. Giá tính bằng tín dụng cho mỗi 1 triệu ký tự."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Thanh toán được bảo vệ bằng mã hóa TLS và luật về quyền riêng tư của Thụy Sĩ."
       ],
@@ -14750,9 +14735,6 @@
       "Today": [
         "Hôm nay"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Mã thông báo và tín dụng mỗi thành viên đã sử dụng trong 30 ngày qua, và ai có thể sử dụng API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Nạp tiền vào số dư API ${ LUMO_SHORT_APP_NAME }. Mức sử dụng API được trừ từ số dư này."
       ],
@@ -15616,12 +15598,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Trình duyệt đã chặn tab mới."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Các lệnh gọi của bạn đến API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Các lệnh gọi của bạn đến API ${ TRANSLATE_APP_NAME }. Chúng được thanh toán từ cùng nguồn tín dụng như API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dữ liệu đã sẵn sàng để nhập từ ${ importedEmailAddressStrong } vào tài khoản ${ BRAND_NAME }."
@@ -16832,15 +16808,6 @@
       "Category": [
         "Danh mục"
       ],
-      "Characters": [
-        "Ký tự"
-      ],
-      "Characters in": [
-        "Ký tự đầu vào"
-      ],
-      "Characters out": [
-        "Ký tự đầu ra"
-      ],
       "Choose a name for the generated certificate file": [
         "Chọn tên cho tệp chứng chỉ được tạo"
       ],
@@ -17347,9 +17314,6 @@
       ],
       "Inherit color from parent folder": [
         "Kế thừa màu từ thư mục gốc"
-      ],
-      "Input": [
-        "Đầu vào"
       ],
       "Input tokens": [
         "Mã thông báo đầu vào"
@@ -18136,9 +18100,6 @@
       ],
       "Token name": [
         "Tên mã thông báo"
-      ],
-      "Tokens": [
-        "Mã thông báo"
       ],
       "Total": [
         "Tổng cộng"
@@ -29386,9 +29347,6 @@
       ],
       "Pause list": [
         "Danh sách tạm dừng"
-      ],
-      "Pay as you go": [
-        "Trả theo mức dùng"
       ],
       "Pay invoice": [
         "Thanh toán hóa đơn"

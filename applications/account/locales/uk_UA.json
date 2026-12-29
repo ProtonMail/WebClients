@@ -12425,12 +12425,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Якщо увімкнути цю функцію, ви зможете увійти лише з ім’ям користувача **${ username }** або з адресою **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Запити до API ${ LUMO_APP_NAME } від вашої організації."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Запити до API ${ TRANSLATE_APP_NAME } від вашої організації. Вони оплачуються з тих самих кредитів, що й API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Чи можете ви отримати доступ до активного сеансу?"
       ],
@@ -12463,12 +12457,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Зміни в типовій мові й часі відображаються у вебі. Щоб змінити типові параметри для мобільних програм, перейдіть до налаштувань на пристрої."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Кількість символів оцінюється за оплаченими токенами: ${ ESTIMATED_CHARACTERS_PER_TOKEN } символи на токен. Використані кредити точні."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Перекладені символи та кредити, використані кожним учасником за останні 30 днів, а також хто може використовувати API. Кількість символів оцінено за тарифікованими токенами."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Перевірте, чи ваша фраза відновлення дає змогу повністю відновити ваш обліковий запис."
@@ -14153,9 +14141,6 @@
       "Password verified": [
         "Пароль підтверджено."
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Платіть лише за символи, які надсилаєте на переклад. Ціни в кредитах за 1 мільйон символів."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Платежі та приватність захищені TLS-шифруванням та швейцарським законодавством."
       ],
@@ -15236,9 +15221,6 @@
       "Today": [
         "Сьогодні"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Токени та кредити, використані кожним учасником за останні 30 днів, а також хто може використовувати API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Поповніть баланс API ${ LUMO_SHORT_APP_NAME }. Використання API списується з цього балансу."
       ],
@@ -16138,12 +16120,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Браузер заблокував нову вкладку."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Ваші запити до API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Ваші запити до API ${ TRANSLATE_APP_NAME }. Вони оплачуються з тих самих кредитів, що й API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Ваші дані для імпорту з ${ importedEmailAddressStrong } до облікового запису ${ BRAND_NAME } готові."
@@ -17381,15 +17357,6 @@
       "Category": [
         "Категорія"
       ],
-      "Characters": [
-        "Символи"
-      ],
-      "Characters in": [
-        "Вхідні символи"
-      ],
-      "Characters out": [
-        "Вихідні символи"
-      ],
       "Choose a name for the generated certificate file": [
         "Оберіть назву для згенерованого файлу сертифіката"
       ],
@@ -17899,9 +17866,6 @@
       ],
       "Inherit color from parent folder": [
         "Успадкувати колір батьківської папки"
-      ],
-      "Input": [
-        "Введення"
       ],
       "Input tokens": [
         "Токени введення"
@@ -18691,9 +18655,6 @@
       ],
       "Token name": [
         "Назва токена"
-      ],
-      "Tokens": [
-        "Токени"
       ],
       "Total": [
         "Загальна сума"
@@ -30502,9 +30463,6 @@
       ],
       "Pause list": [
         "Список призупинення"
-      ],
-      "Pay as you go": [
-        "Оплата за фактичним використанням"
       ],
       "Pay invoice": [
         "Сплатити рахунок"

@@ -2693,7 +2693,7 @@
       ]
     },
     "Addon": {
-      "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } users)": [
+      "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
         "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } من المستخدمين)",
         "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدم)",
         "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدمين)",
@@ -2701,7 +2701,7 @@
         "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدمًا)",
         "مساعد الكتابة ${ BRAND_NAME } Scribe (لـ ${ quantity } مستخدم)"
       ],
-      "${ domains } additional custom domains": [
+      "${ domains } additional custom domain": [
         "${ domains } من النطاقات المخصصة الإضافية",
         "${ domains } نطاق مخصص إضافي",
         "${ domains } نطاقان مخصصان إضافيان",
@@ -2709,7 +2709,7 @@
         "${ domains } نطاقًا مخصصًا إضافيًا",
         "${ domains } نطاق مخصص إضافي"
       ],
-      "${ ips } dedicated VPN servers": [
+      "${ ips } dedicated VPN server": [
         "لا يوجد خادم VPN مخصص ${ ips }",
         "${ ips } خادم VPN مخصص",
         "${ ips } خادما VPN مخصصان",
@@ -2720,7 +2720,7 @@
       "${ LUMO_APP_NAME } AI assistant": [
         "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME }"
       ],
-      "${ LUMO_APP_NAME } AI assistant (for ${ quantity } users)": [
+      "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } من المستخدمين)",
         "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدم)",
         "مساعد الذكاء الاصطناعي ${ LUMO_APP_NAME } (لـ ${ quantity } مستخدمين)",
@@ -2734,7 +2734,7 @@
       "${ LUMO_APP_NAME } seats": [
         "مقاعد ${ LUMO_APP_NAME }"
       ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } users)": [
+      "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدم)",
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدم)",
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } (لـ ${ quantity } مستخدمين)",
@@ -2757,7 +2757,7 @@
       "${ price } per user": [
         "${ price } لكل مستخدم"
       ],
-      "${ quantity } custom domains": [
+      "${ quantity } custom domain": [
         "${ quantity } من النطاقات المخصصة",
         "${ quantity } نطاق مخصص",
         "${ quantity } نطاقين مخصصين",
@@ -2765,7 +2765,7 @@
         "${ quantity } نطاقًا مخصصًا",
         "${ quantity } نطاق مخصص"
       ],
-      "${ seats } ${ LUMO_APP_NAME } AI licenses": [
+      "${ seats } ${ LUMO_APP_NAME } AI license": [
         "لا توجد تراخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME } (${ seats })",
         "${ seats } ترخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
         "${ seats } ترخيصان للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
@@ -2773,7 +2773,7 @@
         "${ seats } ترخيصًا للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }",
         "${ seats } ترخيص للذكاء الاصطناعي لـ ${ LUMO_APP_NAME }"
       ],
-      "${ seats } ${ LUMO_APP_NAME } seats": [
+      "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } من مقاعد ${ LUMO_APP_NAME }",
         "مقعد واحد (${ seats }) في ${ LUMO_APP_NAME }",
         "مقعدان (${ seats }) في ${ LUMO_APP_NAME }",
@@ -2781,7 +2781,7 @@
         "${ seats } مقعدًا في ${ LUMO_APP_NAME }",
         "${ seats } مقعد في ${ LUMO_APP_NAME }"
       ],
-      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
         "${ seats } مقاعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
         "${ seats } مقعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
         "${ seats } مقعدا مساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
@@ -2789,7 +2789,7 @@
         "${ seats } مقعدًا لمساعد الكتابة ${ LUMO_SHORT_APP_NAME }",
         "${ seats } مقعد مساعد الكتابة ${ LUMO_SHORT_APP_NAME }"
       ],
-      "${ seats } ${ MEET_APP_NAME } licenses": [
+      "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيصان لـ ${ MEET_APP_NAME }",
@@ -2797,7 +2797,7 @@
         "${ seats } ترخيصًا لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }"
       ],
-      "${ seats } writing assistant seats": [
+      "${ seats } writing assistant seat": [
         "${ seats } من مقاعد مساعد الكتابة",
         "${ seats } مقعد لمساعد الكتابة",
         "${ seats } مقعدان لمساعد الكتابة",
@@ -2805,7 +2805,7 @@
         "${ seats } مقعدًا لمساعد الكتابة",
         "${ seats } مقعد لمساعد الكتابة"
       ],
-      "${ users } users": [
+      "${ users } user": [
         "${ users } مستخدم",
         "${ users } مستخدم",
         "${ users } مستخدمان",
@@ -3159,7 +3159,7 @@
       ]
     },
     "Autocomplete": {
-      "${ hiddenResultsCount } more results not shown": [
+      "${ hiddenResultsCount } more result not shown": [
         "لم تُعرض أي نتيجة إضافية (${ hiddenResultsCount }).",
         "نتيجة إضافية واحدة لم تُعرض (${ hiddenResultsCount }).",
         "نتيجتان إضافيتان لم تُعرضا (${ hiddenResultsCount }).",
@@ -3320,7 +3320,7 @@
       ]
     },
     "bf2023: info": {
-      "Sorry, this offer is not available with your current plan. But you can get ${ discountPercentage } off ${ plan.Title } when you subscribe for ${ cycle } months.": [
+      "Sorry, this offer is not available with your current plan. But you can get ${ discountPercentage } off ${ plan.Title } when you subscribe for ${ cycle } month.": [
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة ${ cycle } أشهر.",
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة شهر واحد (${ cycle }).",
         "عذرًا، هذا العرض غير متاح مع خطتك الحالية. لكن يمكنك الحصول على خصم ${ discountPercentage } على ${ plan.Title } عند الاشتراك لمدة شهرين (${ cycle }).",
@@ -3367,7 +3367,7 @@
       "Free renewal": [
         "تجديد مجاني"
       ],
-      "Free renewal, for ${ nextCycle } months, on ${ when }": [
+      "Free renewal, for ${ nextCycle } month, on ${ when }": [
         "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }.",
         "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }.",
         "تجديد مجاني لمدة ${ nextCycle } شهرين في ${ when }.",
@@ -3375,7 +3375,7 @@
         "تجديد مجاني لمدة ${ nextCycle } شهرًا في ${ when }.",
         "تجديد مجاني لمدة ${ nextCycle } شهر في ${ when }."
       ],
-      "Renews automatically at ${ introPrice }, for ${ nextCycle } months, on ${ when }": [
+      "Renews automatically at ${ introPrice }, for ${ nextCycle } month, on ${ when }": [
         "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }.",
         "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }.",
         "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهرين، في ${ when }.",
@@ -3383,7 +3383,7 @@
         "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهرًا، في ${ when }.",
         "يتجدد تلقائيًا بسعر ${ introPrice }، لمدة ${ nextCycle } شهر، في ${ when }."
       ],
-      "Renews automatically at ${ price }, for ${ cycle } months": [
+      "Renews automatically at ${ price }, for ${ cycle } month": [
         "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهر.",
         "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهر.",
         "يتجدد تلقائيًا بسعر ${ price }، لمدة ${ cycle } شهرين.",
@@ -3394,7 +3394,7 @@
       "Renews automatically on ${ subscriptionManagerName }": [
         "يُجدد تلقائيًا على ${ subscriptionManagerName }"
       ],
-      "Switches to ${ nextCycle } months on ${ when } (${ paidPrice } already paid)": [
+      "Switches to ${ nextCycle } month on ${ when } (${ paidPrice } already paid)": [
         "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل).",
         "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل).",
         "يتحول إلى ${ nextCycle } شهرين في ${ when } (${ paidPrice } مدفوع بالفعل).",
@@ -3402,7 +3402,7 @@
         "يتحول إلى ${ nextCycle } شهرًا في ${ when } (${ paidPrice } مدفوع بالفعل).",
         "يتحول إلى ${ nextCycle } شهر في ${ when } (${ paidPrice } مدفوع بالفعل)."
       ],
-      "Then ${ price }, for ${ cycle } months": [
+      "Then ${ price }, for ${ cycle } month": [
         "ثم ${ price }، لمدة ${ cycle } شهر",
         "ثم ${ price }، لمدة ${ cycle } شهر",
         "ثم ${ price }، لمدة ${ cycle } شهرين",
@@ -3415,7 +3415,7 @@
       ]
     },
     "Billing cycle option": {
-      "${ n } months": [
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -3423,7 +3423,7 @@
         "${ n } شهرًا",
         "${ n } شهر"
       ],
-      "${ n } years": [
+      "${ n } year": [
         "${ n } سنة",
         "${ n } سنة واحدة",
         "${ n } سنتان",
@@ -4115,6 +4115,14 @@
       "${ maxSpaceTB } storage": [
         "${ maxSpaceTB } من التخزين"
       ],
+      "${ numberOfUsers } user": [
+        "ما يصل إلى ${ numberOfUsers } مستخدم",
+        "${ numberOfUsers } مستخدم",
+        "ما يصل إلى ${ numberOfUsers } مستخدمين",
+        "ما يصل إلى ${ numberOfUsers } مستخدمين",
+        "ما يصل إلى ${ numberOfUsers } مستخدمًا",
+        "ما يصل إلى ${ numberOfUsers } مستخدم"
+      ],
       "${ planMaxSpace } email storage": [
         "${ planMaxSpace } من مساحة تخزين البريد الإلكتروني"
       ],
@@ -4156,18 +4164,10 @@
       ],
       "Ultra fast and private VPN": [
         "VPN خاصة وفائقة السرعة"
-      ],
-      "Up to ${ numberOfUsers } users": [
-        "ما يصل إلى ${ numberOfUsers } مستخدم",
-        "${ numberOfUsers } مستخدم",
-        "ما يصل إلى ${ numberOfUsers } مستخدمين",
-        "ما يصل إلى ${ numberOfUsers } مستخدمين",
-        "ما يصل إلى ${ numberOfUsers } مستخدمًا",
-        "ما يصل إلى ${ numberOfUsers } مستخدم"
       ]
     },
     "Checkout row": {
-      "${ n } days": [
+      "${ n } day": [
         "${ n } يوم",
         "${ n } يوم",
         "يومان (${ n })",
@@ -4175,7 +4175,7 @@
         "${ n } يومًا",
         "${ n } يوم"
       ],
-      "${ n } months": [
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -4183,7 +4183,7 @@
         "${ n } شهرًا",
         "${ n } شهر"
       ],
-      "${ users } users": [
+      "${ users } user": [
         "${ users } مستخدم",
         "${ users } مستخدم",
         "مستخدمان (${ users })",
@@ -4215,7 +4215,7 @@
       "Subtotal": [
         "المجموع الفرعي"
       ],
-      "Subtotal for ${ cycle } months": [
+      "Subtotal for ${ cycle } month": [
         "المجموع الفرعي لـ ${ cycle } شهر",
         "المجموع الفرعي لـ ${ cycle } شهر",
         "المجموع الفرعي لـ ${ cycle } شهرين",
@@ -4229,7 +4229,7 @@
       "Total": [
         "الإجمالي"
       ],
-      "Total for ${ cycle } months": [
+      "Total for ${ cycle } month": [
         "الإجمالي لمدة ${ cycle } أشهر",
         "الإجمالي لمدة ${ cycle } شهر",
         "الإجمالي لمدة ${ cycle } شهرين",
@@ -4416,7 +4416,7 @@
       "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
         "سيتوقف \"${ tokenToDelete.Name }\" عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء."
       ],
-      "${ formattedCredits } credits": [
+      "${ formattedCredits } credit": [
         "${ formattedCredits } رصيد",
         "${ formattedCredits } رصيد",
         "${ formattedCredits } رصيدان",
@@ -4430,7 +4430,7 @@
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } هو ذكاء اصطناعي يضع الخصوصية أولاً، ويساعدك على إنجاز المزيد مع الحفاظ على أمان بياناتك. يمكنك إطلاق العنان لإمكاناته الكاملة والاستمتاع بالوصول المبكر إلى الميزات الجديدة فور تقديمها."
       ],
-      "About ${ estimatedDays } days left at current usage": [
+      "About ${ estimatedDays } day left at current usage": [
         "متبقٍ نحو ${ estimatedDays } يوم وفقًا لمعدل الاستخدام الحالي",
         "متبقٍ نحو ${ estimatedDays } يوم وفقًا لمعدل الاستخدام الحالي",
         "متبقٍ نحو ${ estimatedDays } يومين وفقًا لمعدل الاستخدام الحالي",
@@ -6005,7 +6005,7 @@
       ]
     },
     "Daily recurring event, frequency": {
-      "${ count } times": [
+      "${ count } time": [
         "${ count } مرة",
         "${ count } مرة واحدة",
         "${ count } مرتين",
@@ -6016,7 +6016,7 @@
       "Daily": [
         "يومياً"
       ],
-      "Every ${ interval } days": [
+      "Every ${ interval } day": [
         "كل ${ interval } يوم",
         "كل ${ interval } يوم",
         "كل ${ interval } يومين",
@@ -6032,7 +6032,7 @@
       "Daily, ${ timesString }": [
         "يوميًا، ${ timesString }"
       ],
-      "Every ${ interval } days, ${ timesString }": [
+      "Every ${ interval } day, ${ timesString }": [
         "كل ${ interval } يوم، ${ timesString }",
         "كل ${ interval } يوم، ${ timesString }",
         "كل يومين (${ interval })، ${ timesString }",
@@ -6045,7 +6045,7 @@
       "Daily, ${ untilString }": [
         "يوميًا، ${ untilString }"
       ],
-      "Every ${ interval } days, ${ untilString }": [
+      "Every ${ interval } day, ${ untilString }": [
         "كل ${ interval } يوم، ${ untilString }",
         "كل ${ interval } يوم، ${ untilString }",
         "كل ${ interval } يومين، ${ untilString }",
@@ -6202,7 +6202,7 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "يعني التشفير من طرف إلى طرف في ${ BRAND_NAME } أن المسؤول لديك هو الوحيد الذي يمكنه إلغاء قفل بياناتك في حال فقدان كلمة مرورك."
       ],
-      "${ BYOE_FREE_TRIAL_DAYS } days of ${ mailPlusName }, free. ${ todayPrice } today.": [
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
         "${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
         "${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
         "${ BYOE_FREE_TRIAL_DAYS } يومان من ${ mailPlusName }، مجانًا. ${ todayPrice } اليوم.",
@@ -6264,7 +6264,7 @@
       "Bring over your files and folders from another provider.": [
         "نقل ملفاتك ومجلداتك من مزود آخر."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } days of ${ mailPlusName }, free.": [
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
         "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName } مجانًا.",
         "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يوم من ${ mailPlusName } مجانًا.",
         "نقل رسائلك القديمة واستقبال رسائل جديدة. يفتح ${ BYOE_FREE_TRIAL_DAYS } يومين من ${ mailPlusName } مجانًا.",
@@ -7636,7 +7636,7 @@
       "${ BRAND_NAME } Account email": [
         "البريد الإلكتروني لحساب ${ BRAND_NAME }"
       ],
-      "${ days } days left": [
+      "${ days } day left": [
         "تَبقَّى ${ days } يوم",
         "تَبقَّى ${ days } يوم",
         "تَبقَّى ${ days } يومان",
@@ -7644,7 +7644,7 @@
         "تَبقَّى ${ days } يومًا",
         "تَبقَّى ${ days } يومًا"
       ],
-      "${ hours } hours left": [
+      "${ hours } hour left": [
         "تَبقَّت ${ hours } ساعة",
         "تَبقَّت ${ hours } ساعة",
         "تَبقَّت ${ hours } ساعتان",
@@ -7652,7 +7652,7 @@
         "تَبقَّت ${ hours } ساعة",
         "تَبقَّت ${ hours } ساعة"
       ],
-      "${ minutes } minutes left": [
+      "${ minutes } minute left": [
         "تَبقَّت ${ minutes } دقيقة",
         "تَبقَّت ${ minutes } دقيقة",
         "تَبقَّت ${ minutes } دقيقتان",
@@ -7660,7 +7660,7 @@
         "تَبقَّت ${ minutes } دقيقة",
         "تَبقَّت ${ minutes } دقيقة"
       ],
-      "${ n } days": [
+      "${ n } day": [
         "${ n } يوم",
         "يوم واحد (${ n })",
         "يومان (${ n })",
@@ -7860,7 +7860,7 @@
       "Less than a minute left": [
         "أقل من دقيقة متبقية"
       ],
-      "Maximum of ${ limit } contacts reached. To change, remove a contact and add a new one.": [
+      "Maximum of ${ limit } contact reached. To change, remove a contact and add a new one.": [
         "تم الوصول إلى الحد الأقصى البالغ ${ limit } جهة اتصال. للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
         "تم الوصول إلى الحد الأقصى البالغ جهة اتصال واحدة (${ limit }). للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
         "تم الوصول إلى الحد الأقصى البالغ جهتي اتصال (${ limit }). للتغيير، يُرجى إزالة جهة اتصال وإضافة جهة جديدة.",
@@ -7991,7 +7991,7 @@
       "They will receive access automatically **today**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
         "سيحصلون على الوصول تلقائيًا **اليوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت."
       ],
-      "They will receive access automatically in **${ days } days**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
+      "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
         "سيحصلون على الوصول تلقائيًا بعد **${ days } يوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
         "سيحصلون على الوصول تلقائيًا بعد **${ days } يوم**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
         "سيحصلون على الوصول تلقائيًا بعد **${ days } يومين**، في **${ formattedAccessibleAt }**. يمكنك رفض طلبهم أو منحهم الوصول فورًا في أي وقت.",
@@ -8071,7 +8071,7 @@
       "You have not been designated as an emergency contact for anyone yet.": [
         "لم يتم تعيينك جهة اتصال للطوارئ لأي شخص بعد."
       ],
-      "You reached the maximum of ${ limit } emergency contacts.": [
+      "You reached the maximum of ${ limit } emergency contact.": [
         "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
         "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
         "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهتا اتصال للطوارئ.",
@@ -8094,7 +8094,7 @@
       "You'll receive access to their account immediately.": [
         "سيتم منحك الوصول إلى حسابهم على الفور."
       ],
-      "You'll receive access to their account in **${ days } days**, or when they approve your request.": [
+      "You'll receive access to their account in **${ days } day**, or when they approve your request.": [
         "سيتم منحك الوصول إلى حسابهم في غضون **${ days } يوم**، أو عندما يوافقون على طلبك.",
         "سيتم منحك الوصول إلى حسابهم في غضون **يوم واحد (${ days })**، أو عندما يوافقون على طلبك.",
         "سيتم منحك الوصول إلى حسابهم في غضون **يومين (${ days })**، أو عندما يوافقون على طلبك.",
@@ -8322,7 +8322,7 @@
       "Creating folders in non-folders is not allowed": [
         "لا يُسمح بإنشاء مجلدات داخل ما ليس مجلدًا."
       ],
-      "Deselect at least ${ calendarsToFixCount } calendars": [
+      "Deselect at least ${ calendarsToFixCount } calendar": [
         "إلغاء تحديد ${ calendarsToFixCount } من التقاويم على الأقل",
         "إلغاء تحديد تقويم واحد (${ calendarsToFixCount }) على الأقل",
         "إلغاء تحديد تقويمين (${ calendarsToFixCount }) على الأقل",
@@ -8330,7 +8330,7 @@
         "إلغاء تحديد ${ calendarsToFixCount } تقويمًا على الأقل",
         "إلغاء تحديد ${ calendarsToFixCount } تقويم على الأقل"
       ],
-      "Deselect at least ${ calendarsToFixCount } calendars or": [
+      "Deselect at least ${ calendarsToFixCount } calendar or": [
         "إلغاء تحديد ${ calendarsToFixCount } من التقاويم على الأقل أو",
         "إلغاء تحديد تقويم واحد (${ calendarsToFixCount }) على الأقل أو",
         "إلغاء تحديد تقويمين (${ calendarsToFixCount }) على الأقل أو",
@@ -8581,7 +8581,7 @@
       "Member address not found. Please contact customer support to resolve this": [
         "لم يتم العثور على عنوان العضو. يُرجى التواصل مع دعم العملاء لحل هذه المشكلة."
       ],
-      "Merge at least ${ calendarsToFixCount } calendars with existing ${ BRAND_NAME } calendars": [
+      "Merge at least ${ calendarsToFixCount } calendar with an existing ${ BRAND_NAME } calendar": [
         "دمج ما لا يقل عن ${ calendarsToFixCount } من التقاويم مع تقاويم ${ BRAND_NAME } الحالية",
         "دمج تقويم واحد (${ calendarsToFixCount }) على الأقل مع تقويم ${ BRAND_NAME } حالي",
         "دمج تقويمين (${ calendarsToFixCount }) على الأقل مع تقويمات ${ BRAND_NAME } الحالية",
@@ -8625,7 +8625,7 @@
       "Name does not match": [
         "الاسم غير متطابق"
       ],
-      "Name must be ${ MAX_NODE_NAME_LENGTH } characters long at most": [
+      "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرف.",
         "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرف.",
         "يجب ألا يزيد طول الاسم على ${ MAX_NODE_NAME_LENGTH } حرفين.",
@@ -8771,7 +8771,7 @@
       "Please enter ZIP code": [
         "يرجى إدخال الرمز البريدي (ZIP)."
       ],
-      "Please fix the highlighted conflicts to proceed.": [
+      "Please fix the highlighted conflict to proceed.": [
         "يرجى إصلاح التعارضات المحددة للمتابعة.",
         "يرجى إصلاح التعارض المحدد للمتابعة.",
         "يرجى إصلاح التعارضين المحددين للمتابعة.",
@@ -8851,7 +8851,7 @@
       "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
         "لا يمكن استخدام ملفات الاسترداد؛ إذ لا يتوفر لدى حسابك أي ملف استرداد نشط. يرجى تجربة طريقة استرداد أخرى."
       ],
-      "Removed duplicate recipients: ${ joinedRecipients }": [
+      "Removed duplicate recipient: ${ joinedRecipients }": [
         "لم تتم إزالة أي مستلم مكرر: ${ joinedRecipients }.",
         "أُزيل المستلم المكرر: ${ joinedRecipients }.",
         "تمت إزالة مستلمين مكررين: ${ joinedRecipients }.",
@@ -8871,7 +8871,7 @@
       "Reverse charge scheme is not supported for this plan": [
         "مخطط الاحتساب العكسي غير مدعوم لهذه الخطة"
       ],
-      "Role assignment could not be completed for ${ errors.length } members": [
+      "Role assignment could not be completed for ${ errors.length } member": [
         "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو.",
         "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو.",
         "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضوين.",
@@ -8879,7 +8879,7 @@
         "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضوًا.",
         "تعذر إكمال تعيين الأدوار لـ ${ errors.length } عضو."
       ],
-      "Role assignment could not be completed for ${ failedCount } groups": [
+      "Role assignment could not be completed for ${ failedCount } group": [
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة",
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة واحدة",
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعتين",
@@ -8887,7 +8887,7 @@
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة",
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مجموعة"
       ],
-      "Role assignment could not be completed for ${ failedCount } users": [
+      "Role assignment could not be completed for ${ failedCount } user": [
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدم.",
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدم.",
         "تعذّر إكمال تعيين الدور لـ ${ failedCount } مستخدمين.",
@@ -9358,7 +9358,7 @@
       "An unexpected error occurred. Import must be restarted.": [
         "حدث خطأ غير متوقع. يجب إعادة تشغيل الاستيراد."
       ],
-      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } events.": [
+      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
         "يحتوي ملفك ${ formattedFilename } على أكثر من ${ MAX_IMPORT_EVENTS } من الأحداث.",
         "يحتوي ملفك ${ formattedFilename } على أكثر من حدث (${ MAX_IMPORT_EVENTS }).",
         "يحتوي ملفك ${ formattedFilename } على أكثر من حدثين (${ MAX_IMPORT_EVENTS }).",
@@ -9642,7 +9642,7 @@
       ]
     },
     "Export calendar": {
-      "${ totalProcessed }/${ totalToProcess } events exported": [
+      "${ totalProcessed }/${ totalToProcess } event exported": [
         "لم يتم تصدير أي أحداث (${ totalProcessed }/${ totalToProcess })",
         "تم تصدير ${ totalProcessed }/${ totalToProcess } حدث",
         "تم تصدير ${ totalProcessed }/${ totalToProcess } من الأحداث",
@@ -9776,7 +9776,7 @@
       "Manage user accounts": [
         "إدارة حسابات المستخدمين"
       ],
-      "Only ${ n } accepted invitations are allowed in a 6-month period.": [
+      "Only ${ n } accepted invitation are allowed in a 6-month period.": [
         "يُسمح فقط بـ ${ n } من الدعوات المقبولة في فترة 6 أشهر.",
         "يُسمح بقبول ${ n } دعوة فقط في فترة 6 أشهر.",
         "يُسمح بقبول دعوتين (${ n }) فقط في فترة 6 أشهر.",
@@ -9790,7 +9790,7 @@
       "Pending": [
         "معلق"
       ],
-      "Pending invitations": [
+      "Pending invitation": [
         "لا دعوات معلقة",
         "دعوة معلقة",
         "دعوتان معلقتان",
@@ -9807,7 +9807,7 @@
       "The subscription will be billed to the primary admin of this plan.": [
         "ستُصدر فاتورة الاشتراك للمسؤول الأساسي لهذه الخطة."
       ],
-      "View the invitations": [
+      "View the invitation": [
         "عرض الدعوات",
         "عرض الدعوة",
         "عرض الدعوتين",
@@ -9830,7 +9830,7 @@
       "You have been invited to join ${ bannerOrganization }. ${ viewInviteButton }": [
         "تمت دعوتك للانضمام إلى ${ bannerOrganization }. ${ viewInviteButton }"
       ],
-      "You have reached the limit of ${ n } accepted invitations in 6 months.": [
+      "You have reached the limit of ${ n } accepted invitation in 6 months.": [
         "لقد وصلت إلى حد ${ n } من الدعوات المقبولة في 6 أشهر.",
         "لقد وصلت إلى حد دعوة واحدة مقبولة (${ n }) في 6 أشهر.",
         "لقد وصلت إلى حد دعوتين مقبولتين (${ n }) في 6 أشهر.",
@@ -9838,7 +9838,7 @@
         "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر.",
         "لقد وصلت إلى حد ${ n } دعوة مقبولة في 6 أشهر."
       ],
-      "You have reached the limit of ${ n } accepted invitations in 6 months. The button will become clickable when you can invite additional users.": [
+      "You have reached the limit of ${ n } accepted invitation in 6 months. The button will become clickable when you can invite additional users.": [
         "لقد وصلت إلى حد ${ n } من الدعوات المقبولة في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
         "لقد وصلت إلى حد دعوة واحدة مقبولة (${ n }) في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
         "لقد وصلت إلى حد دعوتين مقبولتين (${ n }) في 6 أشهر. سيُفعل الزر عندما تتاح لك إمكانية دعوة مستخدمين إضافيين.",
@@ -9968,7 +9968,7 @@
       "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } desktop app": [
         "تطبيق سطح المكتب لـ ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }"
       ],
-      "${ MaxVPN } VPN connections": [
+      "${ MaxVPN } VPN connection": [
         "${ MaxVPN } اتصال VPN",
         "${ MaxVPN } اتصال VPN",
         "${ MaxVPN } اتصالا VPN",
@@ -10014,7 +10014,7 @@
         "إضافة (${ totalAddedCount })",
         "إضافة (${ totalAddedCount })"
       ],
-      "Connection for up to ${ plusVpnConnections } devices": [
+      "Connection for up to ${ plusVpnConnections } device": [
         "اتصال بما يصل إلى ${ plusVpnConnections } جهاز",
         "اتصال بما يصل إلى جهاز واحد (${ plusVpnConnections })",
         "اتصال بما يصل إلى جهازين (${ plusVpnConnections })",
@@ -10224,7 +10224,7 @@
       "Use this device's fingerprint, face, PIN or screen lock": [
         "استخدام بصمة الإصبع أو الوجه أو PIN أو قفل الشاشة على هذا الجهاز"
       ],
-      "You've reached the maximum of ${ maxSecurityKeyLength } security keys.": [
+      "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "لقد وصلت إلى الحد الأقصى البالغ ${ maxSecurityKeyLength } من مفاتيح الأمان.",
         "لقد وصلت إلى الحد الأقصى وهو مفتاح أمان واحد (${ maxSecurityKeyLength }).",
         "لقد وصلت إلى الحد الأقصى وهما مفتاحا أمان (${ maxSecurityKeyLength }).",
@@ -10265,7 +10265,7 @@
       ]
     },
     "fido2: Warning": {
-      "With more than ${ maxReliableSecurityKeyLength } security keys, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
         "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يتعذّر تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، يمكنك إزالة مفاتيح الأمان التي لم تعد تستخدمها.",
@@ -10275,7 +10275,7 @@
       ]
     },
     "file size format": {
-      "bytes": [
+      "byte": [
         "بايت",
         "بايت",
         "بايت",
@@ -10297,7 +10297,7 @@
       ]
     },
     "file size format, long": {
-      "Bytes": [
+      "Byte": [
         "بايت",
         "بايت",
         "بايت",
@@ -10305,7 +10305,7 @@
         "بايت",
         "بايت"
       ],
-      "Gigabytes": [
+      "Gigabyte": [
         "جيجابايت",
         "جيجابايت",
         "جيجابايت",
@@ -10313,7 +10313,7 @@
         "جيجابايت",
         "جيجابايت"
       ],
-      "Kilobytes": [
+      "Kilobyte": [
         "كيلوبايت",
         "كيلوبايت",
         "كيلوبايت",
@@ -10321,7 +10321,7 @@
         "كيلوبايت",
         "كيلوبايت"
       ],
-      "Megabytes": [
+      "Megabyte": [
         "ميغابايت",
         "ميغابايت",
         "ميغابايت",
@@ -10329,7 +10329,7 @@
         "ميغابايت",
         "ميغابايت"
       ],
-      "Terabytes": [
+      "Terabyte": [
         "تيرابايت",
         "تيرابايت",
         "تيرابايتان",
@@ -10650,7 +10650,7 @@
       ]
     },
     "Group member count": {
-      "${ memberCount } members": [
+      "${ memberCount } member": [
         "${ memberCount } عضو",
         "${ memberCount } عضو",
         "${ memberCount } عضوان",
@@ -10967,7 +10967,7 @@
       "Add this record to your domain in the control panel of your domain name registrar": [
         "يمكنك إضافة هذا السجل إلى نطاقك في لوحة التحكم لدى مسجل اسم النطاق."
       ],
-      "Found ${ itemsCount } suggestions, use keyboard to navigate.": [
+      "Found ${ itemsCount } suggestion, use keyboard to navigate.": [
         "عُثر على ${ itemsCount } من الاقتراحات، يمكنك استخدام لوحة المفاتيح للتنقل.",
         "عُثر على ${ itemsCount } اقتراح، يمكنك استخدام لوحة المفاتيح للتنقل.",
         "عُثر على ${ itemsCount } اقتراحين، يمكنك استخدام لوحة المفاتيح للتنقل.",
@@ -11044,7 +11044,7 @@
       ]
     },
     "Import calendar": {
-      "${ totalImported }/${ totalToImport } events encrypted and added to your calendar": [
+      "${ totalImported }/${ totalToImport } event encrypted and added to your calendar": [
         "${ totalImported }/${ totalToImport } من الأحداث شُفرت وأُضيفت إلى تقويمك",
         "حدث واحد (${ totalImported }/${ totalToImport }) شُفر وأُضيف إلى تقويمك",
         "حدثان (${ totalImported }/${ totalToImport }) شُفرا وأُضيفا إلى تقويمك",
@@ -11052,16 +11052,16 @@
         "${ totalImported }/${ totalToImport } حدثًا شُفر وأُضيف إلى تقويمك",
         "${ totalImported }/${ totalToImport } حدث شُفر وأُضيف إلى تقويمك"
       ],
-      "An error occurred while encrypting and adding your event. No event could be imported.": [
-        "حدث خطأ أثناء تشفير وإضافة حدثك. تعذر استيراد أي حدث."
-      ],
-      "An error occurred while encrypting and adding your events. ${ totalImported } out of ${ totalToImport } events successfully imported.": [
+      "An error occurred while encrypting and adding your event. ${ totalImported } out of ${ totalToImport } event successfully imported.": [
         "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } من الأحداث بنجاح.",
         "حدث خطأ أثناء تشفير حدثك وإضافته. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدث واحد بنجاح.",
         "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدثين بنجاح.",
         "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } أحداث بنجاح.",
         "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدثًا بنجاح.",
         "حدث خطأ أثناء تشفير أحداثك وإضافتها. تم استيراد ${ totalImported } من أصل ${ totalToImport } حدث بنجاح."
+      ],
+      "An error occurred while encrypting and adding your event. No event could be imported.": [
+        "حدث خطأ أثناء تشفير وإضافة حدثك. تعذر استيراد أي حدث."
       ],
       "An error occurred while encrypting and adding your events. No event could be imported.": [
         "حدث خطأ أثناء تشفير وإضافة أحداثك. تعذر استيراد أي حدث."
@@ -11094,7 +11094,7 @@
       "Imported invitations appear in ${ CALENDAR_APP_NAME } as simple events without organizer and participant details. To get event updates and see participants, ask organizers to invite you using your ${ BRAND_NAME } email address.": [
         "تظهر الدعوات المستوردة في ${ CALENDAR_APP_NAME } كأحداث بسيطة بدون تفاصيل المنظم والمشاركين. للحصول على تحديثات الأحداث ورؤية المشاركين، يمكنك مطالبة المنظمين بدعوتك باستخدام عنوان بريدك الإلكتروني في ${ BRAND_NAME }."
       ],
-      "This file contains event invitations:": [
+      "This file contains an event invitation:": [
         "يحتوي هذا الملف على دعوات أحداث:",
         "يحتوي هذا الملف على دعوة حدث:",
         "يحتوي هذا الملف على دعوتي حدثين:",
@@ -11102,7 +11102,7 @@
         "يحتوي هذا الملف على دعوات أحداث:",
         "يحتوي هذا الملف على دعوات أحداث:"
       ],
-      "This file contains invitation responses:": [
+      "This file contains an invitation response:": [
         "يحتوي هذا الملف على ردود دعوات:",
         "يحتوي هذا الملف على رد دعوة:",
         "يحتوي هذا الملف على ردي دعوتين:",
@@ -11115,7 +11115,7 @@
       ]
     },
     "Import contact": {
-      "${ totalImported }/${ totalToImport } contacts encrypted and added to your contact list": [
+      "${ totalImported }/${ totalToImport } contact encrypted and added to your contact list": [
         "${ totalImported }/${ totalToImport } لم تُشفَّر أي جهة اتصال ولم تُضَف إلى قائمة جهات اتصالك.",
         "${ totalImported }/${ totalToImport } تم تشفير جهة اتصال واحدة وإضافتها إلى قائمة جهات اتصالك.",
         "${ totalImported }/${ totalToImport } تم تشفير جهتي اتصال وإضافتهما إلى قائمة جهات اتصالك.",
@@ -11145,7 +11145,7 @@
       ]
     },
     "Import contact groups info": {
-      "${ totalContacts } contacts": [
+      "${ totalContacts } contact": [
         "${ totalContacts } جهة اتصال",
         "${ totalContacts } جهة اتصال",
         "${ totalContacts } جهتي اتصال",
@@ -11376,7 +11376,7 @@
       "Queued": [
         "قيد الانتظار"
       ],
-      "Skipped ${ count } contacts due to incompatibilities": [
+      "Skipped ${ count } contact due to incompatibilities": [
         "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
         "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
         "تم تخطي ${ count } جهتي اتصال بسبب حالات عدم التوافق",
@@ -11384,7 +11384,7 @@
         "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق",
         "تم تخطي ${ count } جهة اتصال بسبب حالات عدم التوافق"
       ],
-      "Skipped ${ count } emails due to incompatibilities": [
+      "Skipped ${ count } email due to incompatibilities": [
         "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق",
         "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق",
         "تم تخطي ${ count } بريدين إلكترونيين بسبب حالات عدم التوافق",
@@ -11392,7 +11392,7 @@
         "تم تخطي ${ count } بريدًا إلكترونيًا بسبب حالات عدم التوافق",
         "تم تخطي ${ count } بريد إلكتروني بسبب حالات عدم التوافق"
       ],
-      "Skipped ${ count } events due to incompatibilities": [
+      "Skipped ${ count } event due to incompatibilities": [
         "تم تخطي ${ count } من الأحداث بسبب حالات عدم التوافق.",
         "تم تخطي ${ count } حدث بسبب حالات عدم التوافق.",
         "تم تخطي ${ count } من الأحداث بسبب حالات عدم التوافق.",
@@ -11419,7 +11419,7 @@
       "${ totalContactsDiscarded } out of ${ totalContacts } contacts will not be imported. Click for details": [
         "${ totalContactsDiscarded } من أصل ${ totalContacts } جهة اتصال لن يتم استيرادها. يمكنك النقر لعرض التفاصيل."
       ],
-      "${ totalEventsDiscarded } out of ${ totalEvents } events will not be imported. Expand for details.": [
+      "${ totalEventsDiscarded } out of ${ totalEvents } event will not be imported. Expand for details.": [
         "${ totalEventsDiscarded } من أصل ${ totalEvents } لن يُستورد أي حدث. يمكنك التوسيع للاطلاع على التفاصيل.",
         "${ totalEventsDiscarded } من أصل ${ totalEvents } حدث واحد لن يُستورد. يمكنك التوسيع للاطلاع على التفاصيل.",
         "${ totalEventsDiscarded } من أصل ${ totalEvents } حدثين لن يُستوردا. يمكنك التوسيع للاطلاع على التفاصيل.",
@@ -11446,7 +11446,7 @@
       ]
     },
     "Info": {
-      "${ amountUsers }/${ totalUsers } users currently have access to shared servers.": [
+      "${ amountUsers }/${ totalUsers } users currently has access to shared servers.": [
         "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
         "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
         "لدى ${ amountUsers }/${ totalUsers } من المستخدمين حاليًا وصول إلى الخوادم المشتركة.",
@@ -11501,7 +11501,7 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "تقنية التشفير الخاصة بـ ${ BRAND_NAME } تعني أنه لا يمكن لأحد الوصول إلى كلمة مرورك ولا حتى نحن."
       ],
-      "${ BYOE_FREE_TRIAL_DAYS } days free": [
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
         "${ BYOE_FREE_TRIAL_DAYS } يوم مجانًا",
         "${ BYOE_FREE_TRIAL_DAYS } يوم مجانًا",
         "${ BYOE_FREE_TRIAL_DAYS } يومان مجانًا",
@@ -11512,7 +11512,7 @@
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "يتطلب ${ CALENDAR_APP_NAME } عنوان ${ BRAND_NAME } لمزامنة وتشفير الأحداث بشكل آمن. ${ claimAddressButton }."
       ],
-      "${ calendarsToBeCreatedCount } new calendars": [
+      "${ calendarsToBeCreatedCount } new calendar": [
         "${ calendarsToBeCreatedCount } تقويم جديد",
         "${ calendarsToBeCreatedCount } تقويم واحد جديد",
         "${ calendarsToBeCreatedCount } تقويمين جديدين",
@@ -11520,7 +11520,7 @@
         "${ calendarsToBeCreatedCount } تقويمًا جديدًا",
         "${ calendarsToBeCreatedCount } تقويمٍ جديدٍ"
       ],
-      "${ calendarsToBeMergedCount } merged calendars": [
+      "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } تقويم مدمج",
         "${ calendarsToBeMergedCount } تقويم واحد مدمج",
         "${ calendarsToBeMergedCount } تقويمين مدمجين",
@@ -11528,7 +11528,7 @@
         "${ calendarsToBeMergedCount } تقويمًا مدمجًا",
         "${ calendarsToBeMergedCount } تقويمٍ مدمجٍ"
       ],
-      "${ changes } permissions": [
+      "${ changes } permission": [
         "${ changes } أذونات",
         "${ changes } إذن",
         "${ changes } إذنان",
@@ -11536,7 +11536,7 @@
         "${ changes } إذنًا",
         "${ changes } إذن"
       ],
-      "${ changes }/${ total } permissions": [
+      "${ changes }/${ total } permission": [
         "${ changes }/${ total } أذونات",
         "${ changes }/${ total } إذن",
         "${ changes }/${ total } إذنين",
@@ -11544,7 +11544,7 @@
         "${ changes }/${ total } إذنًا",
         "${ changes }/${ total } إذن"
       ],
-      "${ count } groups": [
+      "${ count } group": [
         "${ count } من المجموعات",
         "${ count } مجموعة",
         "مجموعتان (${ count })",
@@ -11552,7 +11552,7 @@
         "${ count } مجموعةً",
         "${ count } مجموعة"
       ],
-      "${ count } users": [
+      "${ count } user": [
         "${ count } من المستخدمين",
         "${ count } مستخدم",
         "مستخدمان (${ count })",
@@ -11560,7 +11560,7 @@
         "${ count } مستخدمًا",
         "${ count } مستخدم"
       ],
-      "${ count } users connected": [
+      "${ count } user connected": [
         "${ count } من المستخدمين المتصلين",
         "${ count } مستخدم متصل",
         "مستخدمان متصلان (${ count })",
@@ -11568,7 +11568,7 @@
         "${ count } مستخدمًا متصلًا",
         "${ count } مستخدم متصل"
       ],
-      "${ countriesCount } countries enabled": [
+      "${ countriesCount } country enabled": [
         "لم يتم تفعيل أي بلد (${ countriesCount })",
         "تم تفعيل بلد واحد (${ countriesCount })",
         "تم تفعيل بلدين (${ countriesCount })",
@@ -11582,7 +11582,7 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }، ولكن يمكن استعادتها باستخدام ${ RecoveryContactsLink }:"
       ],
-      "${ daysRemaining } days": [
+      "${ daysRemaining } day": [
         "${ daysRemaining } أيام",
         "${ daysRemaining } يوم",
         "${ daysRemaining } يومين",
@@ -11602,7 +11602,7 @@
       "${ emailAddress } is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
         "يُستخدم ${ emailAddress } لتسجيل الدخول إلى حساب ${ BRAND_NAME } آخر. نعمل على جعل الاتصال سلسًا، ولكن في الوقت الحالي يلزم اتخاذ بعض الخطوات."
       ],
-      "${ emails.length } members added to the group": [
+      "${ emails.length } member added to the group": [
         "تمت إضافة ${ emails.length } عضو إلى المجموعة.",
         "تمت إضافة ${ emails.length } عضو إلى المجموعة.",
         "تمت إضافة ${ emails.length } عضوين إلى المجموعة.",
@@ -11616,7 +11616,7 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: معاينة منخفضة الدقة"
       ],
-      "${ groupCount } groups selected": [
+      "${ groupCount } group selected": [
         "تم تحديد ${ groupCount } من المجموعات",
         "تم تحديد ${ groupCount } من المجموعات",
         "تم تحديد ${ groupCount } من المجموعات",
@@ -11662,7 +11662,7 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "شعار ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ invitedMemberCount } users need to accept their invite to start receiving group emails.": [
+      "${ invitedMemberCount } user needs to accept their invite to start receiving group emails.": [
         "لا يحتاج أي مستخدم (${ invitedMemberCount }) إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
         "يحتاج ${ invitedMemberCount } مستخدم إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
         "يحتاج ${ invitedMemberCount } من المستخدمين إلى قبول الدعوة لبدء تلقي رسائل البريد الإلكتروني للمجموعة.",
@@ -11702,7 +11702,7 @@
       "${ MEET_APP_NAME } seats": [
         "مقاعد ${ MEET_APP_NAME }"
       ],
-      "${ memberCount } members": [
+      "${ memberCount } member": [
         "${ memberCount } عضو",
         "عضو واحد (${ memberCount })",
         "عضوان (${ memberCount })",
@@ -11710,7 +11710,7 @@
         "${ memberCount } عضوًا",
         "${ memberCount } عضو"
       ],
-      "${ membersWithoutRecovery } members have not set up a recovery method.": [
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
         "${ membersWithoutRecovery } أعضاء لم يُعدّوا طريقة استرداد.",
         "${ membersWithoutRecovery } عضو لم يُعدّ طريقة استرداد.",
         "${ membersWithoutRecovery } عضوان لم يُعدّا طريقة استرداد.",
@@ -11718,7 +11718,7 @@
         "${ membersWithoutRecovery } عضوًا لم يُعدّ طريقة استرداد.",
         "${ membersWithoutRecovery } عضوًا لم يُعدّ طريقة استرداد."
       ],
-      "${ n } addresses": [
+      "${ n } address": [
         "${ n } عنوان",
         "${ n } عنوان",
         "${ n } عنوانان",
@@ -11765,7 +11765,7 @@
       "${ none }: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.": [
         "${ none }: عدم عزل أو رفض رسائل البريد الإلكتروني غير المصرح بها. عادةً، يستخدم الأشخاص هذه السياسة فقط لاستكشاف الأخطاء وإصلاحها أو للاختبار."
       ],
-      "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } members": [
+      "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } member": [
         "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } من الأعضاء",
         "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضو",
         "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضوان",
@@ -11773,7 +11773,7 @@
         "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضوًا",
         "${ noTwoFAMembersLength }/${ canHaveTwoFAMembersLength } عضو"
       ],
-      "${ number } cities": [
+      "${ number } city": [
         "لا مدن (${ number })",
         "مدينة واحدة (${ number })",
         "مدينتان (${ number })",
@@ -11781,7 +11781,7 @@
         "${ number } مدينة",
         "${ number } مدينة"
       ],
-      "${ number } servers": [
+      "${ number } server": [
         "لا توجد خوادم (${ number })",
         "خادم واحد (${ number })",
         "خادمان (${ number })",
@@ -11789,7 +11789,7 @@
         "${ number } خادمًا",
         "${ number } خادم"
       ],
-      "${ numberOfNonPrivateKeys } uploaded files are not valid private keys. Please verify and try again.": [
+      "${ numberOfNonPrivateKeys } uploaded file is not a valid private key. Please verify and try again.": [
         "${ numberOfNonPrivateKeys } ملف تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة.",
         "${ numberOfNonPrivateKeys } ملف تم رفعه ليس مفتاحًا خاصًا صالحًا. يُرجى التحقق وإعادة المحاولة.",
         "${ numberOfNonPrivateKeys } ملفان تم رفعهما ليسا مفتاحين خاصين صالحين. يُرجى التحقق وإعادة المحاولة.",
@@ -11809,7 +11809,7 @@
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }. Your ${ planTitle } subscription renewal price and date remain unchanged.": [
         "لا يوجد سعر تجديد لصفقة ${ PASS_SHORT_APP_NAME } مدى الحياة، فهي دفعة لمرة واحدة للحصول على وصول مدى الحياة إلى ${ PASS_SHORT_APP_NAME }. سيظل سعر وتاريخ تجديد اشتراكك في ${ planTitle } دون تغيير."
       ],
-      "${ pendingKeysMemberCount } new members added via your identity provider and pending review.": [
+      "${ pendingKeysMemberCount } new member added via your identity provider and pending review.": [
         "تمت إضافة ${ pendingKeysMemberCount } من الأعضاء الجدد عبر موفر الهوية لديك، بانتظار المراجعة.",
         "تمت إضافة ${ pendingKeysMemberCount } عضو جديد عبر موفر الهوية لديك، وهو بانتظار المراجعة.",
         "تمت إضافة ${ pendingKeysMemberCount } من الأعضاء الجدد عبر موفر الهوية لديك، وهما بانتظار المراجعة.",
@@ -11820,7 +11820,7 @@
       "${ plan.Title } requires at least 1 dedicated server ${ serverPricePerMonth }": [
         "تتطلب خطة ${ plan.Title } خادمًا مخصصًا واحدًا على الأقل ${ serverPricePerMonth }"
       ],
-      "${ planName } expires in ${ daysLeft } days.": [
+      "${ planName } expires in ${ daysLeft } day.": [
         "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
         "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
         "تنتهي صلاحية ${ planName } خلال ${ daysLeft } يوم.",
@@ -11843,7 +11843,7 @@
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "يحمي ${ PROTON_SENTINEL_NAME } حسابك من خلال المراقبة المخصصة للأنشطة المشبوهة."
       ],
-      "${ providerFoldersNumLocalized } folders found": [
+      "${ providerFoldersNumLocalized } folder found": [
         "لم يتم العثور على مجلدات: ${ providerFoldersNumLocalized }",
         "تم العثور على مجلد واحد: ${ providerFoldersNumLocalized }",
         "تم العثور على مجلدين: ${ providerFoldersNumLocalized }",
@@ -11851,7 +11851,7 @@
         "تم العثور على ${ providerFoldersNumLocalized } مجلدًا",
         "تم العثور على ${ providerFoldersNumLocalized } مجلد"
       ],
-      "${ providerFoldersNumLocalized } labels found in Gmail": [
+      "${ providerFoldersNumLocalized } label found in Gmail": [
         "لم يتم العثور على أي تسمية في Gmail: ${ providerFoldersNumLocalized }",
         "تم العثور على تسمية واحدة في Gmail: ${ providerFoldersNumLocalized }",
         "تم العثور على تسميتين في Gmail: ${ providerFoldersNumLocalized }",
@@ -11862,7 +11862,7 @@
       "${ providerName } account": [
         "حساب ${ providerName }"
       ],
-      "${ provisioningCounter } servers are still being set up. This usually takes around ${ provisioningDuration }.": [
+      "${ provisioningCounter } server is still being set up. This usually takes around ${ provisioningDuration }.": [
         "لا توجد خوادم قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
         "لا يزال خادم واحد قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
         "لا يزال خادمان قيد الإعداد (${ provisioningCounter }). يستغرق ذلك عادةً حوالي ${ provisioningDuration }.",
@@ -11887,7 +11887,7 @@
         "${ remainingAddresses.length } عنوانًا إضافيًا",
         "${ remainingAddresses.length } عنوانًا إضافيًا"
       ],
-      "${ remainingAddresses.length } more addresses": [
+      "${ remainingAddresses.length } more address": [
         "${ remainingAddresses.length } عناوين إضافية",
         "${ remainingAddresses.length } عنوان إضافي",
         "${ remainingAddresses.length } عنوانان إضافيان",
@@ -11895,7 +11895,7 @@
         "${ remainingAddresses.length } عنوانًا إضافيًا",
         "${ remainingAddresses.length } عنوان إضافي"
       ],
-      "${ requestCount } new sign-ins to your ${ BRAND_NAME } account need your approval.": [
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ requestCount } عمليات تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
         "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
         "${ requestCount } عمليتا تسجيل دخول جديدتان إلى حسابك في ${ BRAND_NAME } تحتاجان إلى موافقتك.",
@@ -11903,7 +11903,7 @@
         "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
         "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك."
       ],
-      "${ resultsCount } results found": [
+      "${ resultsCount } result found": [
         "لم يُعثر على أي نتائج (${ resultsCount })",
         "تم العثور على نتيجة واحدة (${ resultsCount })",
         "تم العثور على نتيجتين (${ resultsCount })",
@@ -11911,7 +11911,7 @@
         "عُثر على ${ resultsCount } نتيجة",
         "عُثر على ${ resultsCount } نتيجة"
       ],
-      "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendars": [
+      "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويم",
         "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويم",
         "${ selectedCalendarsTotal } من أصل ${ providerCalendars.length } تقويمين",
@@ -11927,7 +11927,7 @@
         "${ selectedEntities.length } مختارًا",
         "${ selectedEntities.length } مختار"
       ],
-      "${ selectedFoldersCountLocalized } folders selected": [
+      "${ selectedFoldersCountLocalized } folder selected": [
         "لم يتم تحديد أي مجلد: ${ selectedFoldersCountLocalized }",
         "تم تحديد مجلد واحد: ${ selectedFoldersCountLocalized }",
         "تم تحديد مجلدين: ${ selectedFoldersCountLocalized }",
@@ -11935,7 +11935,7 @@
         "تم تحديد ${ selectedFoldersCountLocalized } مجلدًا",
         "تم تحديد ${ selectedFoldersCountLocalized } مجلد"
       ],
-      "${ selectedFoldersCountLocalized } labels selected": [
+      "${ selectedFoldersCountLocalized } label selected": [
         "لم يتم تحديد أي تسمية: ${ selectedFoldersCountLocalized }",
         "تم تحديد تسمية واحدة: ${ selectedFoldersCountLocalized }",
         "تم تحديد تسميتين: ${ selectedFoldersCountLocalized }",
@@ -11958,7 +11958,7 @@
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
         "تبقّى ${ timeRemaining } من فترتك التجريبية. ${ addPaymentMethodLink } للاحتفاظ باشتراكك. ${ learnMoreLink }"
       ],
-      "${ total } users found": [
+      "${ total } user found": [
         "لم يتم العثور على أي مستخدم (${ total }).",
         "تم العثور على مستخدم واحد (${ total }).",
         "تم العثور على مستخدمين اثنين (${ total }).",
@@ -11972,7 +11972,7 @@
       "${ url } deleted.": [
         "تم حذف ${ url }."
       ],
-      "${ userCount } users selected": [
+      "${ userCount } user selected": [
         "تم تحديد ${ userCount } من المستخدمين",
         "تم تحديد ${ userCount } من المستخدمين",
         "تم تحديد ${ userCount } من المستخدمين",
@@ -11995,7 +11995,7 @@
       "${ vpnPlus } required for Secure Core feature.": [
         "تتطلب ميزة Secure Core اشتراك ${ vpnPlus }."
       ],
-      "(${ memberCount } members)": [
+      "(${ memberCount } member)": [
         "(${ memberCount } عضو)",
         "(${ memberCount } عضو)",
         "(${ memberCount } عضوان)",
@@ -12229,7 +12229,7 @@
       "Added to ${ BRAND_NAME }": [
         "تمت الإضافة إلى ${ BRAND_NAME }"
       ],
-      "Adding ${ total } gateway servers": [
+      "Adding ${ total } gateway server": [
         "لا تتم إضافة أي خوادم بوابة (${ total })",
         "جارٍ إضافة خادم بوابة واحد (${ total })",
         "جارٍ إضافة خادمي بوابة (${ total })",
@@ -12240,7 +12240,7 @@
       "Adding an external email address will disable end-to-end encryption for all email communication within that group. Do you want to proceed?": [
         "ستؤدي إضافة عنوان بريد إلكتروني خارجي إلى تعطيل التشفير من طرف إلى طرف لجميع اتصالات البريد الإلكتروني داخل تلك المجموعة. هل تريد المتابعة؟"
       ],
-      "Adding gateway servers: ${ serverNumber } / ${ total }": [
+      "Adding gateway server: ${ serverNumber } / ${ total }": [
         "جارٍ إضافة خوادم بوابة: ${ serverNumber } / ${ total }",
         "جارٍ إضافة خادم بوابة: ${ serverNumber } / ${ total }",
         "جارٍ إضافة خادمين للبوابة: ${ serverNumber } / ${ total }",
@@ -12260,7 +12260,7 @@
       "Admin account allocation": [
         "تخصيص حساب المسؤول"
       ],
-      "Affected users are on rows": [
+      "Affected user is on row": [
         "لا يوجد مستخدمون متأثرون في الصفوف",
         "المستخدم المتأثر في الصف",
         "المستخدمان المتأثران في الصفوف",
@@ -12280,7 +12280,7 @@
       "Align right": [
         "محاذاة لليمين"
       ],
-      "All (${ totalFoldersCount } folders)": [
+      "All (${ totalFoldersCount } folder)": [
         "الكل (${ totalFoldersCount } من المجلدات)",
         "الكل (${ totalFoldersCount } مجلد واحد)",
         "الكل (${ totalFoldersCount } مجلدان)",
@@ -12288,7 +12288,7 @@
         "الكل (${ totalFoldersCount } مجلدًا)",
         "الكل (${ totalFoldersCount } مجلدٍ)"
       ],
-      "All (${ totalFoldersCount } labels)": [
+      "All (${ totalFoldersCount } label)": [
         "لا توجد تسميات (${ totalFoldersCount })",
         "الكل (${ totalFoldersCount } تسمية واحدة)",
         "الكل (${ totalFoldersCount } تسميتان)",
@@ -12430,7 +12430,7 @@
       "Are you sure you want to cancel editing the group?": [
         "هل سيتم إلغاء تعديل المجموعة؟"
       ],
-      "Are you sure you want to continue without ${ withoutString } and ${ notMigratedOthers } others?": [
+      "Are you sure you want to continue without ${ withoutString } and ${ notMigratedOthers } other?": [
         "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } من المستخدمين الآخرين؟",
         "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدم آخر؟",
         "تأكيد المتابعة دون ${ withoutString } و${ notMigratedOthers } مستخدمين آخرين؟",
@@ -12669,12 +12669,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "بتفعيل هذا الخيار، لن تتمكن إلا من تسجيل الدخول باسم المستخدم **${ username }** أو **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "استدعاءات مؤسستك إلى واجهة برمجة التطبيقات (API) لـ ${ LUMO_APP_NAME }."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "استدعاءات مؤسستك إلى واجهة برمجة التطبيقات (API) لـ ${ TRANSLATE_APP_NAME }. وتُدفع من الرصيد نفسه الذي تُدفع منه استدعاءات واجهة برمجة التطبيقات (API) لـ ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "هل يمكن الوصول إلى الجلسة النشطة؟"
       ],
@@ -12707,12 +12701,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "تنعكس التغييرات على لغتك ووقتك الافتراضيين على الويب. لتغيير الإعداد الافتراضي لتطبيقات الهاتف المحمول، يُرجى الانتقال إلى الإعدادات على جهازك."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "تُقدَّر الأحرف من الرموز المفوترة، بواقع ${ ESTIMATED_CHARACTERS_PER_TOKEN } أحرف لكل رمز. أما الرصيد المستخدم فدقيق."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "الأحرف المترجمة والرصيد المستخدم لكل عضو خلال آخر 30 يومًا، ومن يمكنه استخدام واجهة برمجة التطبيقات (API). تُقدَّر الأحرف من الرموز المفوترة."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "يمكنك التحقق مما إذا كان يمكن استخدام عبارة استردادك لاسترداد حسابك بالكامل."
@@ -12855,7 +12843,7 @@
       "Country code": [
         "رمز البلد"
       ],
-      "Create ${ calendarsToBeCreatedCount } new calendars": [
+      "Create ${ calendarsToBeCreatedCount } new calendar": [
         "إنشاء ${ calendarsToBeCreatedCount } تقويم جديد",
         "إنشاء ${ calendarsToBeCreatedCount } تقويم جديد",
         "إنشاء ${ calendarsToBeCreatedCount } تقويمين جديدين",
@@ -12872,7 +12860,7 @@
       "Create a new code on your TV and try again.": [
         "إنشاء رمز جديد على التلفاز والمحاولة مرة أخرى."
       ],
-      "Create a secure cloud for ${ memberCount } members": [
+      "Create a secure cloud for ${ memberCount } member": [
         "إنشاء سحابة آمنة لـ ${ memberCount } عضو",
         "إنشاء سحابة آمنة لـ ${ memberCount } عضو",
         "إنشاء سحابة آمنة لعضوين (${ memberCount })",
@@ -12895,7 +12883,7 @@
       "Create your first Gateway": [
         "إنشاء بوابتك الأولى"
       ],
-      "Creating gateway servers: ${ serverNumber } / ${ total }": [
+      "Creating gateway server: ${ serverNumber } / ${ total }": [
         "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }",
         "جارٍ إنشاء خادم البوابة: ${ serverNumber } / ${ total }",
         "جارٍ إنشاء خادمين للبوابة: ${ serverNumber } / ${ total }",
@@ -12903,7 +12891,7 @@
         "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }",
         "جارٍ إنشاء خوادم البوابة: ${ serverNumber } / ${ total }"
       ],
-      "Creating gateway with ${ total } servers": [
+      "Creating gateway with ${ total } server": [
         "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
         "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
         "جارٍ إنشاء بوابة باستخدام ${ total } خادمين",
@@ -12986,7 +12974,7 @@
       "Delete trash and spam messages after 30 days. Turning on auto-delete gives messages already in trash/spam a deletion date based on the date they were moved there.": [
         "حذف رسائل المهملات والبريد المزعج بعد 30 يومًا. يؤدي تشغيل الحذف التلقائي إلى إعطاء الرسائل الموجودة بالفعل في المهملات/البريد المزعج تاريخ حذف بناءً على تاريخ نقلها إلى هناك."
       ],
-      "Deleting ${ deletedServerCount } gateway servers": [
+      "Deleting ${ deletedServerCount } gateway server": [
         "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
         "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
         "جارٍ حذف ${ deletedServerCount } من خوادم البوابة",
@@ -13081,7 +13069,7 @@
       "Domain ownership verified.": [
         "تم التحقق من ملكيّة النطاق."
       ],
-      "domains used": [
+      "domain used": [
         "لا نطاقات مستخدمة",
         "نطاق واحد مستخدم",
         "نطاقان مستخدمان",
@@ -13716,7 +13704,7 @@
       "Images have been removed because they are not allowed in auto-reply": [
         "أُزيلت الصور لأنه غير مسموح بها في الرد التلقائي"
       ],
-      "Import ${ calendarCount } of ${ totalCalendarsCount } calendars": [
+      "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
         "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويم",
         "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويم",
         "استيراد ${ calendarCount } من أصل ${ totalCalendarsCount } تقويمين",
@@ -13726,6 +13714,14 @@
       ],
       "Import from": [
         "الاستيراد من"
+      ],
+      "Import from ${ accounts } is temporarily delayed due to a bandwidth limit.": [
+        "لم تتأخر أي عملية استيراد من ${ accounts } مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عملية الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليتا الاستيراد من ${ accounts } متأخرتان مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
+        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي."
       ],
       "Import in progress": [
         "الاستيراد قيد التنفيذ"
@@ -13753,14 +13749,6 @@
       ],
       "Importing your data from ${ fromEmail }.": [
         "استيراد بياناتك من ${ fromEmail }."
-      ],
-      "Imports from ${ accounts } are temporarily delayed due to a bandwidth limit.": [
-        "لم تتأخر أي عملية استيراد من ${ accounts } مؤقتًا بسبب حد في عرض النطاق الترددي.",
-        "عملية الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
-        "عمليتا الاستيراد من ${ accounts } متأخرتان مؤقتًا بسبب حد في عرض النطاق الترددي.",
-        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
-        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
-        "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي."
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "يمكنك تحسين تجربتك مع ${ BRAND_NAME } من خلال تكييف التطبيق ليناسب احتياجاتك."
@@ -13831,6 +13819,14 @@
       "Invite family members and get everything up and running.": [
         "ادعُ أفراد العائلة وجهّز كل شيء للعمل."
       ],
+      "Invite successfully sent": [
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوة.",
+        "تم إرسال دعوتين.",
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوات.",
+        "تم إرسال الدعوات."
+      ],
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "ادعُ شريكك أو صديقًا أو أي شخص تشارك معه خطة ${ protonDuoPlanName }."
       ],
@@ -13839,14 +13835,6 @@
       ],
       "Invited": [
         "مدعو"
-      ],
-      "Invites successfully sent": [
-        "تم إرسال الدعوات.",
-        "تم إرسال الدعوة.",
-        "تم إرسال دعوتين.",
-        "تم إرسال الدعوات.",
-        "تم إرسال الدعوات.",
-        "تم إرسال الدعوات."
       ],
       "IP address: ${ IP }": [
         "عنوان IP: ${ IP }"
@@ -14334,7 +14322,7 @@
       "or ${ selectFileButton }": [
         "أو ${ selectFileButton }"
       ],
-      "or assign to any country in ${ availableAgainAfterDays } days": [
+      "or assign to any country in ${ availableAgainAfterDays } day": [
         "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يوم",
         "أو تخصيصها لأي بلد خلال يوم واحد (${ availableAgainAfterDays })",
         "أو تخصيصها لأي بلد خلال يومين (${ availableAgainAfterDays })",
@@ -14342,7 +14330,7 @@
         "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يومًا",
         "أو تخصيصها لأي بلد خلال ${ availableAgainAfterDays } يوم"
       ],
-      "or assign to any country in ${ availableAgainAfterHours } hours": [
+      "or assign to any country in ${ availableAgainAfterHours } hour": [
         "أو تعيينها لأي بلد خلال ${ availableAgainAfterHours } ساعة",
         "أو تعيينها لأي بلد خلال ساعة واحدة (${ availableAgainAfterHours })",
         "أو تعيينها لأي بلد خلال ساعتين (${ availableAgainAfterHours })",
@@ -14419,9 +14407,6 @@
       "Password verified": [
         "تم التحقق من كلمة المرور"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "لا يُدفع إلا مقابل الأحرف التي ترسلها للترجمة. تُحتسب الأسعار بالرصيد لكل مليون حرف."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "يتم حماية المدفوعات بواسطة تشفير TLS وقوانين الخصوصية السويسرية."
       ],
@@ -14449,21 +14434,21 @@
       "Pin ${ PASS_APP_NAME } to your toolbar": [
         "تثبيت ${ PASS_APP_NAME } في شريط الأدوات"
       ],
-      "Please add email addresses for the users on rows": [
-        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
-        "يُرجى إضافة عنوان البريد الإلكتروني للمستخدم في الصف",
-        "يُرجى إضافة عنوانَي البريد الإلكتروني للمستخدمَين في صفّين",
-        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
-        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
-        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف"
-      ],
-      "Please add passwords for the users on rows": [
+      "Please add a password for the user on row": [
         "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
         "يُرجى إضافة كلمة المرور للمستخدم في الصف",
         "يُرجى إضافة كلمتَي المرور للمستخدمَين في صفّين",
         "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
         "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف",
         "يُرجى إضافة كلمات المرور للمستخدمين في الصفوف"
+      ],
+      "Please add an email address for the user on row": [
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عنوان البريد الإلكتروني للمستخدم في الصف",
+        "يُرجى إضافة عنوانَي البريد الإلكتروني للمستخدمَين في صفّين",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف",
+        "يُرجى إضافة عناوين البريد الإلكتروني للمستخدمين في الصفوف"
       ],
       "Please ask the owner to directly invite you to the document.": [
         "يرجى الطلب من المالك دعوتك مباشرة إلى المستند."
@@ -14843,7 +14828,7 @@
       "Share performance data and usage statistics with ${ BRAND_NAME }": [
         "مشاركة بيانات الأداء وإحصاءات الاستخدام مع ${ BRAND_NAME }"
       ],
-      "Shared server countries (${ countriesCount })": [
+      "Shared server country (${ countriesCount })": [
         "دول الخادم المشترك (${ countriesCount })",
         "دولة الخادم المشترك (${ countriesCount })",
         "دولتا الخادم المشترك (${ countriesCount })",
@@ -14982,7 +14967,7 @@
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "يمكنك إرسال إيداع باستخدام العنوان التالي أو مسح رمز QR. سيظهر إيداعك في حسابك بعد التأكيد."
       ],
-      "Subscription auto-renews every ${ cycle } months.": [
+      "Subscription auto-renews every ${ cycle } month.": [
         "يُجدد الاشتراك تلقائيًا كل ${ cycle } من الأشهر.",
         "يُجدد الاشتراك تلقائيًا كل شهر (${ cycle }).",
         "يُجدد الاشتراك تلقائيًا كل شهرين (${ cycle }).",
@@ -15101,7 +15086,7 @@
       "The following address is available:": [
         "العنوان التالي متاح:"
       ],
-      "The following addresses are invalid.": [
+      "The following address is invalid.": [
         "عناوين البريد الإلكتروني التالية غير صحيحة.",
         "عنوان البريد الإلكتروني التالي غير صحيح.",
         "عنوانا البريد الإلكتروني التاليان غير صحيحين.",
@@ -15109,7 +15094,7 @@
         "عناوين البريد الإلكتروني التالية غير صحيحة.",
         "عناوين البريد الإلكتروني التالية غير صحيحة."
       ],
-      "The following addresses are unavailable.": [
+      "The following address is unavailable.": [
         "عناوين البريد الإلكتروني التالية غير متاحة.",
         "عنوان البريد الإلكتروني التالي غير متاح.",
         "عنوانا البريد الإلكتروني التاليان غير متاحين.",
@@ -15117,7 +15102,7 @@
         "عناوين البريد الإلكتروني التالية غير متاحة.",
         "عناوين البريد الإلكتروني التالية غير متاحة."
       ],
-      "The following addresses were not created.": [
+      "The following address was not created.": [
         "لم يتم إنشاء عناوين البريد الإلكتروني التالية.",
         "لم يتم إنشاء عنوان البريد الإلكتروني التالي.",
         "لم يتم إنشاء عنوانَي البريد الإلكتروني التاليين.",
@@ -15146,7 +15131,7 @@
       "The name will be visible to your users while they are signed in.": [
         "سيكون الاسم مرئيًا للمستخدمين أثناء تسجيل دخولهم."
       ],
-      "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }s. Click Continue to resume assigning roles.": [
+      "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }. Click Continue to resume assigning roles.": [
         "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
         "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
         "توقفت العملية لـ ${ pausedCount } ${ roleAssignmentSource }. يُرجى اختيار متابعة لمواصلة تعيين الأدوار.",
@@ -15519,9 +15504,6 @@
       ],
       "Today": [
         "اليوم"
-      ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "الرموز والأرصدة المستخدمة من كل عضو خلال آخر 30 يومًا، ومن يمكنه استخدام واجهة برمجة التطبيقات (API)."
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "شحن رصيدك في واجهة برمجة التطبيقات (API) لـ ${ LUMO_SHORT_APP_NAME }. يُخصم استخدام واجهة برمجة التطبيقات من هذا الرصيد."
@@ -15979,7 +15961,7 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "باستخدام ${ AUTHENTICATOR_APP_NAME }، يمكنك:"
       ],
-      "With ${ groupUserCount } users assigned to the role via a group": [
+      "With ${ groupUserCount } user assigned to the role via a group": [
         "مع عدم تعيين أي مستخدم (${ groupUserCount }) لهذا الدور عبر مجموعة",
         "مع تعيين مستخدم واحد (${ groupUserCount }) لهذا الدور عبر مجموعة",
         "مع تعيين مستخدمَين (${ groupUserCount }) لهذا الدور عبر مجموعة",
@@ -16050,7 +16032,7 @@
       "You are currently signed in as ${ username }.": [
         "لقد سجلت دخولك حاليًا باسم المستخدم ${ username }."
       ],
-      "You are currently using ${ ipCount } of your ${ ipAddresses } available dedicated servers.": [
+      "You are currently using ${ ipCount } of your ${ ipAddresses } available dedicated server.": [
         "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك.",
         "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك.",
         "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } من الخادمين المخصصين المتاحين لديك.",
@@ -16058,15 +16040,7 @@
         "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادمًا مخصصًا متاحًا لديك.",
         "يتم حاليًا استخدام ${ ipCount } من أصل ${ ipAddresses } خادم مخصص متاح لديك."
       ],
-      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license and none of your ${ maxAI } available writing assistant licenses.": [
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
-        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }."
-      ],
-      "You are currently using ${ usedMembers } of your ${ maxMembers } available user licenses and ${ usedAI } of your ${ maxAI } available writing assistant licenses.": [
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license and ${ usedAI } of your ${ maxAI } available writing assistant license.": [
         "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
         "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
         "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
@@ -16074,7 +16048,15 @@
         "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة.",
         "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، و${ usedAI } من أصل ${ maxAI } من تراخيص مساعد الكتابة المتاحة."
       ],
-      "You are currently using ${ usedMembers } of your ${ maxMembers } available user licenses.": [
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license and none of your ${ maxAI } available writing assistant license.": [
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }.",
+        "تستخدم حاليًا ${ usedMembers } من أصل ${ maxMembers } من تراخيص المستخدمين المتاحة، ولا تستخدم أيًّا من تراخيص مساعد الكتابة المتاحة البالغ عددها ${ maxAI }."
+      ],
+      "You are currently using ${ usedMembers } of your ${ maxMembers } available user license.": [
         "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخص مستخدمين متاحة لديك.",
         "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصة مستخدم متاحة لديك.",
         "يتم حاليًا استخدام ${ usedMembers } من ${ maxMembers } رخصتي مستخدمين متاحتين لديك.",
@@ -16130,7 +16112,7 @@
       "You can get our premium privacy services in one bundle—and it’s just **${ priceString }/month**.": [
         "يمكنك الحصول على خدمات الخصوصية المميزة لدينا في حزمة واحدة، وهي فقط **${ priceString }/شهريًا**."
       ],
-      "You can keep up to ${ MAX_CALENDARS_FREE } calendars. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
+      "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } من التقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
         "يمكنك الاحتفاظ بما يصل إلى تقويم واحد (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
         "يمكنك الاحتفاظ بما يصل إلى تقويمين (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
@@ -16138,7 +16120,7 @@
         "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويمًا. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }.",
         "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } تقويم. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك في ${ MAIL_SHORT_APP_NAME }."
       ],
-      "You can keep up to ${ MAX_CALENDARS_FREE } calendars. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your subscription.": [
+      "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your subscription.": [
         "يمكنك الاحتفاظ بما يصل إلى ${ MAX_CALENDARS_FREE } من التقويمات. يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
         "يمكنك الاحتفاظ بما يصل إلى تقويم واحد (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
         "يمكنك الاحتفاظ بما يصل إلى تقويمين (${ MAX_CALENDARS_FREE }). يرجى إزالة روابط التقويم المشتركة وأي مستخدم ${ BRAND_NAME } شاركت معه تقويماتك قبل إلغاء اشتراكك.",
@@ -16179,7 +16161,7 @@
       "You can use the following credentials to connect to a ${ VPN_APP_NAME } server using a third-party, open source VPN app, like Tunnelblick for macOS or OpenVPN for GNU/Linux.": [
         "يمكنك استخدام بيانات الاعتماد التالية للاتصال بخادم ${ VPN_APP_NAME } باستعمال تطبيق VPN مفتوح المصدر من طرف ثالث، مثل Tunnelblick على macOS أو OpenVPN على GNU/Linux."
       ],
-      "You can't send more than ${ emailSendLimitNumber } email invites for the next 24 hours": [
+      "You can't send more than ${ emailSendLimitNumber } email invite for the next 24 hours": [
         "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
         "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوة عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
         "لا يمكنك إرسال أكثر من ${ emailSendLimitNumber } دعوتين عبر البريد الإلكتروني خلال الساعات الـ 24 القادمة.",
@@ -16220,7 +16202,7 @@
       "You get notified if your password or other data was leaked from a third-party service.": [
         "ستتلقى إشعارًا إذا تم تسريب كلمة مرورك أو بيانات أخرى من خدمة طرف ثالث."
       ],
-      "You have ${ availableCount } new servers available.": [
+      "You have ${ availableCount } new server available.": [
         "لديك ${ availableCount } خوادم جديدة متاحة.",
         "لديك خادم جديد (${ availableCount }) متاح.",
         "لديك خادمان جديدان (${ availableCount }) متاحان.",
@@ -16356,7 +16338,7 @@
       "You'll receive the credit reward 2 months after your friend's trial ended.": [
         "ستحصل على مكافأة الرصيد بعد شهرين من انتهاء تجربة صديقك."
       ],
-      "You'll then be billed every ${ renewCycle } months at ${ renewAmountStr }. You can cancel at any time.": [
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهرين بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
@@ -16379,7 +16361,7 @@
       "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
         "لقد أنشأت حساب ${ PASS_APP_NAME } للأعمال. من هنا يبدأ كل شيء: الخزائن والزملاء وكل عمليات تسجيل الدخول في مكان واحد."
       ],
-      "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail addresses. To add another, first disable one of them.": [
+      "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوان Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
         "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } عنوان Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدها أولًا.",
         "لقد فعّلت إعادة التوجيه على ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، يُرجى تعطيل أحدهما أولًا.",
@@ -16446,12 +16428,6 @@
       ],
       "Your browser blocked the new tab.": [
         "حظر متصفحك علامة التبويب الجديدة."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "استدعاءاتك إلى واجهة برمجة التطبيقات (API) لـ ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "طلباتك إلى واجهة برمجة التطبيقات (API) لـ ${ TRANSLATE_APP_NAME }. تُحتسب هذه الطلبات من الرصيد نفسه الذي تُحتسب منه واجهة برمجة التطبيقات لـ ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "بياناتك جاهزة للاستيراد من ${ importedEmailAddressStrong } إلى حسابك في ${ BRAND_NAME }."
@@ -16573,7 +16549,7 @@
       "Your recovery phrase will allow you to sign in and recover your data if you get locked out of your ${ BRAND_NAME } Account. It is composed of 12 words and acts like a backup password.": [
         "تتيح لك عبارة الاسترداد تسجيل الدخول واسترداد بياناتك إذا تعذّر عليك الوصول إلى حسابك في ${ BRAND_NAME }. تتكوّن من 12 كلمة وتعمل ككلمة مرور احتياطية."
       ],
-      "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } months.": [
+      "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل ${ cycle } من الأشهر.",
         "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل شهر (${ cycle }).",
         "تبدأ خطتك المجدولة في ${ renewalTime } وسيتم تجديدها تلقائيًا كل شهرين (${ cycle }).",
@@ -16710,7 +16686,7 @@
       ]
     },
     "Info: partial": {
-      "${ selectedFoldersCount } folders selected": [
+      "${ selectedFoldersCount } folder selected": [
         "${ selectedFoldersCount } مجلد محدد",
         "${ selectedFoldersCount } مجلد محدد",
         "مجلدان محددان (${ selectedFoldersCount })",
@@ -16718,7 +16694,7 @@
         "${ selectedFoldersCount } مجلدًا محددًا",
         "${ selectedFoldersCount } مجلد محدد"
       ],
-      "${ selectedFoldersCount } labels selected": [
+      "${ selectedFoldersCount } label selected": [
         "${ selectedFoldersCount } تسمية محددة",
         "${ selectedFoldersCount } تسمية محددة",
         "تسميتان محددتان (${ selectedFoldersCount })",
@@ -17212,7 +17188,7 @@
       " and ${ l }": [
         " و ${ l }"
       ],
-      "${ addressesAvailable } of ${ maxAddresses } email addresses available": [
+      "${ addressesAvailable } of ${ maxAddresses } email address available": [
         "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح",
         "${ addressesAvailable } من ${ maxAddresses } عنوان بريد إلكتروني متاح",
         "${ addressesAvailable } من ${ maxAddresses } عنواني بريد إلكتروني متاحين",
@@ -17241,7 +17217,7 @@
       "${ BRAND_NAME } username": [
         "اسم المستخدم ${ BRAND_NAME }"
       ],
-      "${ count } managers": [
+      "${ count } manager": [
         "لا يوجد أي مدير (${ count })",
         "${ count } مدير",
         "${ count } مديرين",
@@ -17249,7 +17225,7 @@
         "${ count } مديرًا",
         "${ count } مدير"
       ],
-      "${ group.UserCount } users": [
+      "${ group.UserCount } user": [
         "${ group.UserCount } مستخدم",
         "${ group.UserCount } مستخدم",
         "${ group.UserCount } مستخدمان",
@@ -17269,7 +17245,7 @@
       "${ MAIL_APP_NAME } footer": [
         "تذييل ${ MAIL_APP_NAME }"
       ],
-      "${ n } months": [
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -17277,7 +17253,7 @@
         "${ n } شهرًا",
         "${ n } شهر"
       ],
-      "${ nbDay } days": [
+      "${ nbDay } day": [
         "${ nbDay } يوم",
         "${ nbDay } يوم",
         "${ nbDay } يومين",
@@ -17285,7 +17261,7 @@
         "${ nbDay } يومًا",
         "${ nbDay } يومًا"
       ],
-      "${ nbYear } years": [
+      "${ nbYear } year": [
         "${ nbYear } سنوات",
         "${ nbYear } سنة",
         "${ nbYear } سنوات",
@@ -17707,15 +17683,6 @@
       "Category": [
         "التصنيف"
       ],
-      "Characters": [
-        "الأحرف"
-      ],
-      "Characters in": [
-        "الأحرف المدخلة"
-      ],
-      "Characters out": [
-        "الأحرف الناتجة"
-      ],
       "Choose a name for the generated certificate file": [
         "اختيار اسم لملف الشهادة المُنشأ"
       ],
@@ -17872,13 +17839,16 @@
       "Custom domain": [
         "نطاق مخصَّص"
       ],
-      "Custom email domains": [
+      "Custom email domain": [
         "لا توجد نطاقات بريد إلكتروني مخصصة",
         "نطاق بريد إلكتروني مخصَّص واحد",
         "نطاقا بريد إلكتروني مخصَّصان",
         "بضعة نطاقات بريد إلكتروني مخصصة",
         "نطاقات بريد إلكتروني مخصصة",
         "نطاقات بريد إلكتروني مخصصة"
+      ],
+      "Custom email domains": [
+        "نطاقات البريد الإلكتروني المخصَّصة"
       ],
       "Daily email notifications": [
         "إشعارات البريد الإلكتروني اليومية"
@@ -18224,9 +18194,6 @@
       ],
       "Inherit color from parent folder": [
         "وراثة اللون من المجلد الأصل"
-      ],
-      "Input": [
-        "إدخال"
       ],
       "Input tokens": [
         "رموز الإدخال"
@@ -18840,7 +18807,7 @@
       "Short domain @pm.me": [
         "نطاق قصير @pm.me"
       ],
-      "Show ${ n } administrators": [
+      "Show ${ n } administrator": [
         "عرض ${ n } من المشرفين",
         "عرض مشرف واحد (${ n })",
         "عرض مشرفين (${ n })",
@@ -19018,9 +18985,6 @@
       ],
       "Token name": [
         "اسم الرمز"
-      ],
-      "Tokens": [
-        "الرموز"
       ],
       "Total": [
         "الإجمالي"
@@ -19243,7 +19207,7 @@
       ]
     },
     "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email addresses available": [
+      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
         "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنواني بريد إلكتروني متاحين",
@@ -19688,7 +19652,7 @@
       "Almost there": [
         "أوشكنا على الوصول"
       ],
-      "Amount of calendars created: ${ createdCalendarCount } out of ${ calendarsToBeCreated }": [
+      "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
         "عدد التقاويم التي أُنشئت: ${ createdCalendarCount } من أصل ${ calendarsToBeCreated }",
         "عدد التقويمات المنشأة: ${ createdCalendarCount } من ${ calendarsToBeCreated }",
         "عدد التقويمات المنشأة: ${ createdCalendarCount } من أصل ${ calendarsToBeCreated }",
@@ -19845,7 +19809,7 @@
       "5x Plus usage": [
         "استخدام Plus بمقدار 5 أضعاف"
       ],
-      "API access, with ${ credits } credits a month": [
+      "API access, with ${ credits } credit a month": [
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } من الأرصدة شهريًا",
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا",
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع رصيدين (${ credits }) شهريًا",
@@ -19853,7 +19817,7 @@
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيدًا شهريًا",
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا"
       ],
-      "API access, with ${ credits } credits a month per user": [
+      "API access, with ${ credits } credit a month per user": [
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } من الأرصدة شهريًا لكل مستخدم",
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع ${ credits } رصيد شهريًا لكل مستخدم",
         "الوصول إلى واجهة برمجة التطبيقات (API)، مع رصيدين (${ credits }) شهريًا لكل مستخدم",
@@ -19926,7 +19890,7 @@
       ]
     },
     "Mail import summary": {
-      "Import all messages from ${ itemsToImportCount } folders and label them as": [
+      "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "استيراد كل الرسائل من ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } مجلد وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } مجلدين وتصنيفها على أنها",
@@ -19934,7 +19898,7 @@
         "استيراد كل الرسائل من ${ itemsToImportCount } مجلدًا وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } مجلد وتصنيفها على أنها"
       ],
-      "Import all messages from ${ itemsToImportCount } labels and label them as": [
+      "Import all messages from ${ itemsToImportCount } label and label them as": [
         "استيراد كل الرسائل من ${ itemsToImportCount } تسميات وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } تسميتين وتصنيفها على أنها",
@@ -19942,7 +19906,7 @@
         "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ itemsToImportCount } تسمية وتصنيفها على أنها"
       ],
-      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folders and label them as": [
+      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدات وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلد وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدين وتصنيفها على أنها",
@@ -19950,7 +19914,7 @@
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلدًا وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } مجلد وتصنيفها على أنها"
       ],
-      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } labels and label them as": [
+      "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميات وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسمية وتصنيفها على أنها",
         "استيراد كل الرسائل من ${ selectedItemsToImportCount } من أصل ${ itemsToImportCount } تسميتين وتصنيفها على أنها",
@@ -20040,7 +20004,7 @@
       ]
     },
     "Maximum calendar links reached warning": {
-      "You can create up to ${ MAX_LINKS_PER_CALENDAR } links per calendar. To create a new link to this calendar, delete one from the list below.": [
+      "You can create up to ${ MAX_LINKS_PER_CALENDAR } link per calendar. To create a new link to this calendar, delete one from the list below.": [
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكن إنشاء رابط واحد (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكن إنشاء رابطين (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يُرجى حذف أحد الروابط من القائمة أدناه.",
@@ -20050,7 +20014,7 @@
       ]
     },
     "Maximum shared calendar members reached alert": {
-      "You have reached the maximum of ${ MAX_CALENDAR_MEMBERS } members.": [
+      "You have reached the maximum of ${ MAX_CALENDAR_MEMBERS } member.": [
         "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو.",
         "لقد وصلت إلى الحد الأقصى وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
         "لقد وصلت إلى الحد الأقصى وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
@@ -20060,7 +20024,7 @@
       ]
     },
     "meet_2025: Addon": {
-      "${ MEET_APP_NAME } (for ${ quantity } users)": [
+      "${ MEET_APP_NAME } (for ${ quantity } user)": [
         "${ MEET_APP_NAME } (لـ ${ quantity } من المستخدمين)",
         "${ MEET_APP_NAME } (لمستخدم واحد (${ quantity }))",
         "${ MEET_APP_NAME } (لمستخدمين اثنين (${ quantity }))",
@@ -20077,7 +20041,7 @@
       "${ price } per seat": [
         "${ price } لكل مَقْعَد"
       ],
-      "${ seats } ${ MEET_APP_NAME } seats": [
+      "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعدان في ${ MEET_APP_NAME }",
@@ -20090,7 +20054,7 @@
       "${ MEET_APP_NAME }: Confidential video conferencing for the conversations that matter": [
         "${ MEET_APP_NAME }: مؤتمرات فيديو سرية للمحادثات التي تهمك"
       ],
-      "${ n } active meetings at a time": [
+      "${ n } active meeting at a time": [
         "${ n } اجتماع نشط في الوقت نفسه",
         "${ n } اجتماع نشط في الوقت نفسه",
         "${ n } اجتماعان نشطان في الوقت نفسه",
@@ -20098,7 +20062,7 @@
         "${ n } اجتماعًا نشطًا في الوقت نفسه",
         "${ n } اجتماع نشط في الوقت نفسه"
       ],
-      "${ n } participants": [
+      "${ n } participant": [
         "${ n } مشارك",
         "${ n } مشارك",
         "${ n } مشاركان",
@@ -20163,7 +20127,7 @@
       "Unlimited meetings per day": [
         "اجتماعات غير محدودة يوميًا"
       ],
-      "Up to ${ n } meetings per day": [
+      "Up to ${ n } meeting per day": [
         "ما يصل إلى ${ n } اجتماع يوميًا",
         "ما يصل إلى ${ n } اجتماع يوميًا",
         "ما يصل إلى ${ n } اجتماعين يوميًا",
@@ -20171,7 +20135,7 @@
         "ما يصل إلى ${ n } اجتماعًا يوميًا",
         "ما يصل إلى ${ n } اجتماع يوميًا"
       ],
-      "Up to ${ n } participants": [
+      "Up to ${ n } participant": [
         "ما يصل إلى ${ n } مشارك",
         "ما يصل إلى ${ n } مشارك",
         "ما يصل إلى ${ n } مشاركين",
@@ -20179,7 +20143,7 @@
         "ما يصل إلى ${ n } مشاركًا",
         "ما يصل إلى ${ n } مشارك"
       ],
-      "Video meetings, ${ n } participants": [
+      "Video meetings, ${ n } participant": [
         "اجتماعات فيديو، بدون مشاركين (${ n })",
         "اجتماعات فيديو، مشارك واحد (${ n })",
         "اجتماعات فيديو، مشاركان (${ n })",
@@ -20192,7 +20156,7 @@
       ]
     },
     "meet_2025: Info": {
-      "${ seats } seats included": [
+      "${ seats } seat included": [
         "${ seats } مقعد مشمول",
         "${ seats } مقعد مشمول",
         "${ seats } مقعدان مشمولان",
@@ -20310,7 +20274,7 @@
       "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
         "ورد طلب من ${ boldedMemberAddress } لإعادة تعيين كلمة المرور لحساب ${ BRAND_NAME }."
       ],
-      "${ n } members need your approval.": [
+      "${ n } member needs your approval.": [
         "لا يحتاج ${ n } من الأعضاء إلى موافقتك.",
         "${ n } من الأعضاء بحاجة إلى موافقتك.",
         "${ n } من الأعضاء بحاجة إلى موافقتك.",
@@ -20318,7 +20282,7 @@
         "${ n } من الأعضاء بحاجة إلى موافقتك.",
         "${ n } من الأعضاء بحاجة إلى موافقتك."
       ],
-      "${ n } members requested a password reset.": [
+      "${ n } member requested a password reset.": [
         "لم يطلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
         "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
         "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
@@ -20326,7 +20290,7 @@
         "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور.",
         "طلب ${ n } من الأعضاء إعادة تعيين كلمة المرور."
       ],
-      "${ n } users are waiting for your approval.": [
+      "${ n } user is waiting for your approval.": [
         "لا ينتظر ${ n } من المستخدمين موافقتك.",
         "ينتظر ${ n } من المستخدمين موافقتك.",
         "ينتظر ${ n } من المستخدمين موافقتك.",
@@ -20334,7 +20298,7 @@
         "ينتظر ${ n } من المستخدمين موافقتك.",
         "ينتظر ${ n } من المستخدمين موافقتك."
       ],
-      "${ n } users requested a password reset for their ${ BRAND_NAME } Account.": [
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
         "لم يطلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
         "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحسابهم على ${ BRAND_NAME }.",
         "طلب ${ n } من المستخدمين إعادة تعيين كلمة المرور لحساباتهم على ${ BRAND_NAME }.",
@@ -20609,7 +20573,7 @@
       ]
     },
     "Monthly recurring event, frequency": {
-      "Every ${ interval } months ${ onDayString }": [
+      "Every ${ interval } month ${ onDayString }": [
         "كل ${ interval } شهر ${ onDayString }",
         "كل ${ interval } شهر ${ onDayString }",
         "كل ${ interval } شهرين ${ onDayString }",
@@ -20622,7 +20586,7 @@
       ]
     },
     "Monthly recurring event, frequency (times)": {
-      "Every ${ interval } months ${ onDayString }, ${ timesString }": [
+      "Every ${ interval } month ${ onDayString }, ${ timesString }": [
         "كل ${ interval } من الأشهر ${ onDayString }، ${ timesString }",
         "كل شهر (${ interval }) ${ onDayString }، ${ timesString }",
         "كل شهرين (${ interval }) ${ onDayString }، ${ timesString }",
@@ -20635,7 +20599,7 @@
       ]
     },
     "Monthly recurring event, frequency (until)": {
-      "Every ${ interval } months ${ onDayString }, ${ untilString }": [
+      "Every ${ interval } month ${ onDayString }, ${ untilString }": [
         "كل ${ interval } من الأشهر ${ onDayString }، ${ untilString }",
         "كل شهر (${ interval }) ${ onDayString }، ${ untilString }",
         "كل شهرين (${ interval }) ${ onDayString }، ${ untilString }",
@@ -20870,7 +20834,7 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
       ],
-      "${ n } calendars": [
+      "${ n } calendar": [
         "${ n } تقويم",
         "تقويم واحد (${ n })",
         "تقويمان (${ n })",
@@ -20878,7 +20842,7 @@
         "${ n } تقويمًا",
         "${ n } تقويم"
       ],
-      "${ n } calendars per user": [
+      "${ n } calendar per user": [
         "${ n } تقويم لكل مستخدم",
         "${ n } تقويم لكل مستخدم",
         "${ n } تقويمان لكل مستخدم",
@@ -20886,7 +20850,7 @@
         "${ n } تقويمًا لكل مستخدم",
         "${ n } تقويم لكل مستخدم"
       ],
-      "${ n } custom email domains": [
+      "${ n } custom email domain": [
         "لا نطاقات بريد إلكترونيّ مخصّصة (${ n })",
         "${ n } نطاق بريد إلكترونيّ مخصّص",
         "نطاقا بريد إلكترونيّ مخصّصان (${ n })",
@@ -20894,7 +20858,7 @@
         "${ n } نطاق بريد إلكترونيّ مخصّصًا",
         "${ n } نطاق بريد إلكترونيّ مخصّص"
       ],
-      "${ n } devices": [
+      "${ n } device": [
         "${ n } جهاز",
         "${ n } جهاز",
         "${ n } جهازان",
@@ -20902,15 +20866,7 @@
         "${ n } جهازًا",
         "${ n } جهاز"
       ],
-      "${ n } email addresses per user": [
-        "لا عناوين بريد إلكترونيّ لكل مستخدم (${ n })",
-        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
-        "عنوانا بريد إلكترونيّ لكل مستخدم (${ n })",
-        "${ n } عناوين بريد إلكترونيّ لكل مستخدم",
-        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
-        "${ n } عنوان بريد إلكترونيّ لكل مستخدم"
-      ],
-      "${ n } email addresses/aliases": [
+      "${ n } email address": [
         "لا عناوين بريد إلكتروني/أسماء مستعارة (${ n })",
         "${ n } عنوان بريد إلكتروني",
         "عنوانا بريد إلكتروني/اسمان مستعاران (${ n })",
@@ -20918,7 +20874,15 @@
         "${ n } عنوان بريد إلكتروني/اسمًا مستعارًا",
         "${ n } عنوان بريد إلكتروني/اسم مستعار"
       ],
-      "${ n } filters": [
+      "${ n } email address per user": [
+        "لا عناوين بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "عنوانا بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عناوين بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم"
+      ],
+      "${ n } filter": [
         "لا مرشحات (${ n })",
         "${ n } مرشح",
         "مرشحان (${ n })",
@@ -20926,7 +20890,7 @@
         "${ n } مرشحًا",
         "${ n } مرشح"
       ],
-      "${ n } folders": [
+      "${ n } folder": [
         "لا مجلّدات (${ n })",
         "${ n } مجلد",
         "مجلدان (${ n })",
@@ -20934,7 +20898,7 @@
         "${ n } مجلّدًا",
         "${ n } مجلّد"
       ],
-      "${ n } folders and labels": [
+      "${ n } folder and label": [
         "${ n } مجلد وتسمية",
         "${ n } مجلد وتسمية",
         "مجلدان وتسميتان (${ n })",
@@ -20942,7 +20906,7 @@
         "${ n } مجلدًا وتسميةً",
         "${ n } مجلد وتسمية"
       ],
-      "${ n } hide-my-email aliases": [
+      "${ n } hide-my-email alias": [
         "${ n } من الأسماء المستعارة لـ hide-my-email",
         "${ n } اسم مستعار لـ hide-my-email",
         "${ n } اسمان مستعاران لـ hide-my-email",
@@ -20950,7 +20914,7 @@
         "${ n } اسمًا مستعارًا لـ hide-my-email",
         "${ n } اسم مستعار لـ hide-my-email"
       ],
-      "${ n } labels": [
+      "${ n } label": [
         "لا تسميات (${ n })",
         "${ n } تسمية",
         "تسميتان (${ n })",
@@ -20958,7 +20922,7 @@
         "${ n } تسميةً",
         "${ n } تسمية"
       ],
-      "${ n } messages per day": [
+      "${ n } message per day": [
         "${ n } رسالة في اليوم",
         "${ n } رسالة في اليوم",
         "رسالتان في اليوم (${ n })",
@@ -20966,7 +20930,7 @@
         "${ n } رسالةً في اليوم",
         "${ n } رسالة في اليوم"
       ],
-      "${ n } shared ${ PASS_SHORT_APP_NAME } vaults per user": [
+      "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
         "${ n } من خزائن ${ PASS_SHORT_APP_NAME } المشتركة لكل مستخدم",
         "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم",
         "${ n } خزنتا ${ PASS_SHORT_APP_NAME } مشتركتان لكل مستخدم",
@@ -20974,7 +20938,7 @@
         "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم",
         "${ n } خزنة ${ PASS_SHORT_APP_NAME } مشتركة لكل مستخدم"
       ],
-      "${ n } vaults": [
+      "${ n } vault": [
         "${ n } خزنة",
         "${ n } خزنة",
         "${ n } خزنتان",
@@ -20982,7 +20946,7 @@
         "${ n } خزنةً",
         "${ n } خزنة"
       ],
-      "${ n } VPN connections": [
+      "${ n } VPN connection": [
         "${ n } اتصال VPN",
         "${ n } اتصال VPN",
         "اتصالا VPN (${ n })",
@@ -20990,7 +20954,7 @@
         "${ n } اتصالًا VPN",
         "${ n } اتصال VPN"
       ],
-      "${ options }-days file version history": [
+      "${ options }-day file version history": [
         "سجل إصدارات الملف لمدة ${ options } يوم",
         "سجل إصدارات الملف لمدة ${ options } يوم",
         "سجل إصدارات الملف لمدة ${ options } يومين",
@@ -21001,7 +20965,7 @@
       "${ PASS_APP_NAME } + SimpleLogin lifetime": [
         "${ PASS_APP_NAME } + SimpleLogin مدى الحياة"
       ],
-      "${ PASS_APP_NAME } with ${ n } hide-my-email aliases": [
+      "${ PASS_APP_NAME } with ${ n } hide-my-email alias": [
         "${ PASS_APP_NAME } مع ${ n } من الأسماء المستعارة لـ hide-my-email",
         "${ PASS_APP_NAME } مع ${ n } اسم مستعار لـ hide-my-email",
         "${ PASS_APP_NAME } مع ${ n } اسمين مستعارين لـ hide-my-email",
@@ -21096,7 +21060,7 @@
       "Appointment scheduling": [
         "جدولة المواعيد"
       ],
-      "Appointment scheduling with ${ n } booking pages": [
+      "Appointment scheduling with ${ n } booking page": [
         "جدولة المواعيد بدون صفحات حجز (${ n })",
         "جدولة المواعيد مع صفحة حجز واحدة (${ n })",
         "جدولة المواعيد مع صفحتين للحجز (${ n })",
@@ -21320,7 +21284,7 @@
       "Send & receive invitations": [
         "إرسال واستقبال الدعوات"
       ],
-      "Servers in ${ VPN_SERVERS.paid.countries }+ countries": [
+      "Servers in ${ VPN_SERVERS.paid.countries }+ country": [
         "خوادم في دول (${ VPN_SERVERS.paid.countries })+",
         "خوادم في أكثر من بلد واحد (${ VPN_SERVERS.paid.countries })",
         "خوادم في أكثر من بلدين (${ VPN_SERVERS.paid.countries })",
@@ -21409,7 +21373,7 @@
       "Unlock streaming": [
         "فك الحظر عن البث"
       ],
-      "Up to ${ n } users": [
+      "Up to ${ n } user": [
         "ما يصل إلى ${ n } مستخدم",
         "ما يصل إلى مستخدم واحد (${ n })",
         "ما يصل إلى مستخدمين اثنين (${ n })",
@@ -21417,7 +21381,7 @@
         "ما يصل إلى ${ n } مستخدمًا",
         "ما يصل إلى ${ n } مستخدم"
       ],
-      "Up to ${ n } users (${ adminsText }, ${ usersText })": [
+      "Up to ${ n } user (${ adminsText }, ${ usersText })": [
         "حتى ${ n } من المستخدمين (${ adminsText }، ${ usersText })",
         "حتى ${ n } مستخدم (${ adminsText }، ${ usersText })",
         "حتى ${ n } مستخدمين (${ adminsText }، ${ usersText })",
@@ -21431,7 +21395,7 @@
       "Up to 10 Gbps": [
         "تصل إلى 10 جيجابت في الثانية"
       ],
-      "Use on up to ${ n } devices at once": [
+      "Use on up to ${ n } device at once": [
         "الاستخدام على ما يصل إلى ${ n } من الأجهزة في نفس الوقت",
         "الاستخدام على جهاز واحد (${ n }) في نفس الوقت",
         "الاستخدام على ما يصل إلى جهازين (${ n }) في نفس الوقت",
@@ -21448,7 +21412,7 @@
       "User storage management": [
         "إدارة تخزين المستخدم"
       ],
-      "Vault sharing (up to ${ n } people)": [
+      "Vault sharing (up to ${ n } person)": [
         "مشاركة الخزنة (حتى ${ n } شخص)",
         "مشاركة الخزنة (حتى ${ n } شخص)",
         "مشاركة الخزنة (حتى ${ n } شخصين)",
@@ -21456,7 +21420,7 @@
         "مشاركة الخزنة (حتى ${ n } شخصًا)",
         "مشاركة الخزنة (حتى ${ n } شخص)"
       ],
-      "Vault sharing with up to ${ n } people": [
+      "Vault sharing with up to ${ n } person": [
         "مشاركة الخزنة مع ما يصل إلى ${ n } شخص",
         "مشاركة الخزنة مع ما يصل إلى ${ n } شخص",
         "مشاركة الخزنة مع ما يصل إلى ${ n } من الأشخاص",
@@ -21472,7 +21436,7 @@
       ]
     },
     "new_plans: feature highlight": {
-      "${ admins } admins": [
+      "${ admins } admin": [
         "${ admins } من المسؤولين",
         "${ admins } مسؤول",
         "${ admins } مسؤولان",
@@ -21480,7 +21444,7 @@
         "${ admins } مسؤولاً",
         "${ admins } مسؤول"
       ],
-      "${ users } users": [
+      "${ users } user": [
         "${ users } من المستخدمين",
         "${ users } مستخدم",
         "${ users } مستخدمان",
@@ -21738,7 +21702,7 @@
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "إنشاء عناوين بريد إلكتروني متعددة لهوياتك على الإنترنت، على سبيل المثال، JohnShopper@${ domain } لحسابات التسوق، وJohnNews@${ domain } للاشتراك في الأخبار"
       ],
-      "Create up to ${ n } calendars or add calendars from friends, family, colleagues, and organizations": [
+      "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
         "يمكنك إنشاء ما يصل إلى ${ n } من التقويمات أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
         "يمكنك إنشاء ما يصل إلى تقويم واحد (${ n }) أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
         "يمكنك إنشاء ما يصل إلى تقويمين (${ n }) أو إضافة تقويمات من الأصدقاء والعائلة والزملاء والمؤسسات.",
@@ -21924,7 +21888,7 @@
       ]
     },
     "new_plans: Upsell attribute": {
-      "${ n } countries": [
+      "${ n } country": [
         "${ n } دولة",
         "${ n } دولة",
         "${ n } دولة",
@@ -21959,7 +21923,7 @@
       "Private gateways": [
         "بوابات خاصة"
       ],
-      "Support for ${ n } custom email domains": [
+      "Support for ${ n } custom email domain": [
         "دعم ${ n } نطاق بريد إلكتروني مخصص",
         "دعم ${ n } نطاق بريد إلكتروني مخصص",
         "دعم ${ n } نطاقَي بريد إلكتروني مخصصين",
@@ -22194,16 +22158,16 @@
       "Invitation revoked": [
         "تم إبطال الدعوة"
       ],
-      "Member deleted": [
-        "تم حذف العضو"
-      ],
-      "Members added": [
+      "Member added": [
         "لم تتم إضافة أي عضو",
         "تمت إضافة العضو",
         "تمت إضافة العضوين",
         "تمت إضافة الأعضاء",
         "تمت إضافة الأعضاء",
         "تمت إضافة الأعضاء"
+      ],
+      "Member deleted": [
+        "تم حذف العضو"
       ]
     },
     "Notification in shared calendar modal": {
@@ -22236,7 +22200,7 @@
       "at time of event": [
         "في وقت الحدث"
       ],
-      "days before": [
+      "day before": [
         "أيام قبل",
         "يوم قبل",
         "يومين قبل",
@@ -22244,7 +22208,7 @@
         "يومًا قبل",
         "يومٍ قبل"
       ],
-      "hours before": [
+      "hour before": [
         "ساعات قبل",
         "ساعة قبل",
         "ساعتين قبل",
@@ -22252,7 +22216,7 @@
         "ساعةً قبل",
         "ساعةٍ قبل"
       ],
-      "minutes before": [
+      "minute before": [
         "دقائق قبل",
         "دقيقة قبل",
         "دقيقتين قبل",
@@ -22263,7 +22227,7 @@
       "on the same day": [
         "في نفس اليوم"
       ],
-      "weeks before": [
+      "week before": [
         "أسابيع قبل",
         "أسبوع قبل",
         "أسبوعين قبل",
@@ -22845,7 +22809,7 @@
       "${ upgradeLink } to get more storage, or remove some storage to free up space.": [
         "${ upgradeLink } للحصول على مساحة تخزين أكبر، أو إزالة بعض مساحة التخزين لتفريغ مساحة."
       ],
-      "Your plan includes a maximum of ${ availableAddresses } more addresses.": [
+      "Your plan includes a maximum of ${ availableAddresses } more address.": [
         "تتضمن خطتك ${ availableAddresses } عنوان إضافي بحد أقصى.",
         "تتضمن خطتك عنوانًا إضافيًا (${ availableAddresses }) بحد أقصى.",
         "تتضمن خطتك عنوانين إضافيين (${ availableAddresses }) بحد أقصى.",
@@ -22853,7 +22817,7 @@
         "تتضمن خطتك ${ availableAddresses } عنوانًا إضافيًا بحد أقصى.",
         "تتضمن خطتك ${ availableAddresses } عنوان إضافي بحد أقصى."
       ],
-      "Your plan includes a maximum of ${ availableNumberOfMembers } more organizational users.": [
+      "Your plan includes a maximum of ${ availableNumberOfMembers } more organizational user.": [
         "تتضمن خطتك ${ availableNumberOfMembers } مستخدم تنظيمي إضافي بحد أقصى.",
         "تتضمن خطتك مستخدمًا تنظيميًا إضافيًا (${ availableNumberOfMembers }) بحد أقصى.",
         "تتضمن خطتك مستخدمين تنظيميَّين إضافيَّين (${ availableNumberOfMembers }) بحد أقصى.",
@@ -22861,7 +22825,7 @@
         "تتضمن خطتك ${ availableNumberOfMembers } مستخدمًا تنظيميًا إضافيًا بحد أقصى.",
         "تتضمن خطتك ${ availableNumberOfMembers } مستخدم تنظيمي إضافي بحد أقصى."
       ],
-      "Your plan includes a maximum of ${ availableVPNAccess } more VPN accounts.": [
+      "Your plan includes a maximum of ${ availableVPNAccess } more VPN account.": [
         "الحد الأقصى لعدد حسابات VPN الإضافية في خطتك هو ${ availableVPNAccess }.",
         "تتضمن خطتك حساب VPN إضافيًا (${ availableVPNAccess }) بحد أقصى.",
         "تتضمن خطتك حسابين إضافيين لـ VPN (${ availableVPNAccess }) بحد أقصى.",
@@ -22895,7 +22859,7 @@
       "Copy email list": [
         "نسخ قائمة عناوين البريد الإلكتروني"
       ],
-      "Could not send the unprivatization request to ${ n } users. They will be retried automatically.": [
+      "Could not send the unprivatization request to ${ n } user. It will be retried automatically.": [
         "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدم. ستتم إعادة المحاولة تلقائيًا.",
         "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدم. ستتم إعادة المحاولة تلقائيًا.",
         "تعذّر إرسال طلب إلغاء الوضع الخاص إلى ${ n } مستخدمين. ستتم إعادة المحاولة تلقائيًا.",
@@ -22933,7 +22897,7 @@
       "Resetting the organization key generates a new encryption key to keep your organization's data secure. **No data will be lost or destroyed in this process, but the users groups will be deleted.**": [
         "تؤدي إعادة تعيين مفتاح المؤسسة إلى إنشاء مفتاح تشفير جديد للحفاظ على أمان بيانات مؤسستك. **لن تُفقد أي بيانات أو تُدمَّر في هذه العملية، لكن مجموعات المستخدمين ستُحذف.**"
       ],
-      "See ${ n } users": [
+      "See ${ n } user": [
         "عرض ${ n } مستخدم",
         "عرض ${ n } مستخدم",
         "عرض ${ n } مستخدمين",
@@ -22956,7 +22920,7 @@
       "This process is automated:": [
         "تجري هذه العملية تلقائيًا:"
       ],
-      "This should take less than ${ minutes } minutes. **Don't close this tab or let your device go to sleep** until it's finished.": [
+      "This should take less than ${ minutes } minute. **Don't close this tab or let your device go to sleep** until it's finished.": [
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقتين. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
@@ -22964,7 +22928,7 @@
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء.",
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى عدم إغلاق علامة التبويب هذه أو ترك جهازك ينام** حتى الانتهاء."
       ],
-      "This should take less than ${ minutes } minutes. **Keep this browser tab open and your device active** until it completes.": [
+      "This should take less than ${ minutes } minute. **Keep this browser tab open and your device active** until it completes.": [
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقة. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
         "يُفترض أن يستغرق هذا أقل من ${ minutes } دقيقتين. **يُرجى إبقاء علامة تبويب المتصفح هذه مفتوحة وإبقاء جهازك نشطًا** حتى الاكتمال.",
@@ -22975,7 +22939,7 @@
       "To become non-private again, they must accept the request to enable admin access, from their account settings. You don't need to wait for this step.": [
         "ليصبحوا غير خاصين مرة أخرى، يجب عليهم قبول الطلب لتفعيل وصول المسؤول، من إعدادات حساباتهم. ولا يلزم الانتظار لإتمام هذه الخطوة."
       ],
-      "To reset the organization key and restore your administrator privileges, **${ n } non-private users must be temporarily converted to private.**": [
+      "To reset the organization key and restore your administrator privileges, **${ n } non-private user must be temporarily converted to private.**": [
         "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدم غير خاص إلى الوضع الخاص مؤقتًا.**",
         "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدم غير خاص إلى الوضع الخاص مؤقتًا.**",
         "لإعادة تعيين مفتاح المؤسسة واستعادة امتيازات المسؤول لديك، **يجب تحويل ${ n } مستخدمين غير خاصين إلى الوضع الخاص مؤقتًا.**",
@@ -22992,7 +22956,7 @@
       "Try another way": [
         "تجربة طريقة أخرى"
       ],
-      "Users (${ n })": [
+      "User (${ n })": [
         "مستخدم (${ n })",
         "مستخدم (${ n })",
         "مستخدمان (${ n })",
@@ -23106,7 +23070,7 @@
       ]
     },
     "Pass signup: info": {
-      "${ n } months": [
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -23452,7 +23416,7 @@
       ]
     },
     "pass_signup_2024: Info": {
-      "${ n } user accounts": [
+      "${ n } user account": [
         "${ n } من حسابات المستخدمين",
         "${ n } حساب مستخدم",
         "${ n } حسابا مستخدم",
@@ -23460,7 +23424,7 @@
         "${ n } حساب مستخدم",
         "${ n } حساب مستخدم"
       ],
-      "${ PASS_BASIC_DEVICES } devices": [
+      "${ PASS_BASIC_DEVICES } device": [
         "${ PASS_BASIC_DEVICES } أجهزة",
         "${ PASS_BASIC_DEVICES } جهاز",
         "${ PASS_BASIC_DEVICES } جهازان",
@@ -23468,7 +23432,7 @@
         "${ PASS_BASIC_DEVICES } جهازًا",
         "${ PASS_BASIC_DEVICES } جهاز"
       ],
-      "${ PASS_BASIC_DEVICES } devices per user": [
+      "${ PASS_BASIC_DEVICES } device per user": [
         "${ PASS_BASIC_DEVICES } أجهزة لكل مستخدم",
         "${ PASS_BASIC_DEVICES } جهاز لكل مستخدم",
         "${ PASS_BASIC_DEVICES } جهازان لكل مستخدم",
@@ -23484,7 +23448,7 @@
         "حد أقصى ${ PASS_BASIC_MAX_USERS } مقعدًا",
         "حد أقصى ${ PASS_BASIC_MAX_USERS } مقعد"
       ],
-      "${ PASS_BASIC_VAULTS } vaults": [
+      "${ PASS_BASIC_VAULTS } vault": [
         "${ PASS_BASIC_VAULTS } خزائن",
         "${ PASS_BASIC_VAULTS } خزنة",
         "${ PASS_BASIC_VAULTS } خزنتان",
@@ -23492,7 +23456,7 @@
         "${ PASS_BASIC_VAULTS } خزنة",
         "${ PASS_BASIC_VAULTS } خزنة"
       ],
-      "${ PASS_BASIC_VAULTS } vaults per user": [
+      "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } خزائن لكل مستخدم",
         "${ PASS_BASIC_VAULTS } خزنة لكل مستخدم",
         "${ PASS_BASIC_VAULTS } خزنتان لكل مستخدم",
@@ -23722,7 +23686,7 @@
       ]
     },
     "Payment terms": {
-      "${ days } days": [
+      "${ days } day": [
         "${ days } يوم",
         "${ days } يوم",
         "${ days } يوم",
@@ -23848,7 +23812,7 @@
       "terms and conditions": [
         "الشروط والأحكام"
       ],
-      "The discount is valid for ${ renewalsWithCoupon } renewals.": [
+      "The discount is valid for ${ renewalsWithCoupon } renewal.": [
         "الخصم صالح لـ ${ renewalsWithCoupon } تجديد.",
         "الخصم صالح لتجديد واحد (${ renewalsWithCoupon }).",
         "الخصم صالح لتجديدين (${ renewalsWithCoupon }).",
@@ -23856,7 +23820,7 @@
         "الخصم صالح لـ ${ renewalsWithCoupon } تجديدًا.",
         "الخصم صالح لـ ${ renewalsWithCoupon } تجديد."
       ],
-      "The specially discounted price is valid for ${ couponRedemptions } months. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+      "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "السعر المخفض الخاص صالح لمدة شهر واحد (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "السعر المخفض الخاص صالح لمدة شهرين (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
@@ -23864,7 +23828,7 @@
         "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهرًا. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "السعر المخفض الخاص صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت."
       ],
-      "The specially discounted price is valid for the first ${ subscriptionLength } months.": [
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "السعر المخفَّض الخاص صالح لأول ${ subscriptionLength } أشهر.",
         "السعر المخفَّض الخاص صالح للشهر الأول (${ subscriptionLength }).",
         "السعر المخفَّض الخاص صالح لأول شهرين (${ subscriptionLength }).",
@@ -23875,7 +23839,7 @@
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "السعر المخفض الخاص صالح للشهر الأول. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } كل شهر. يمكنك الإلغاء في أي وقت."
       ],
-      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } months. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة شهر واحد (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة شهرين (${ couponRedemptions }). ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
@@ -23883,7 +23847,7 @@
         "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهرًا. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت.",
         "سعر الخصم الخاص البالغ ${ priceWithDiscount } صالح لمدة ${ couponRedemptions } شهر. ثم سيتم تجديده تلقائيًا بسعر ${ renewPriceStr } لمدة شهر واحد. يمكنك الإلغاء في أي وقت."
       ],
-      "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } months.": [
+      "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
         "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول ${ subscriptionLength } من الأشهر.",
         "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح للشهر الأول (${ subscriptionLength }).",
         "السعر المخفض الخاص البالغ ${ priceWithDiscount } صالح لأول شهرين (${ subscriptionLength }).",
@@ -23897,7 +23861,7 @@
       "The transaction is successfully detected. The credits will be added to your account once the transaction is fully confirmed.": [
         "رُصدت المعاملة. ستُضاف الأرصدة إلى حسابك بمجرد تأكيد المعاملة بالكامل."
       ],
-      "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } months. You can cancel at any time.": [
+      "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
         "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة ${ renewalLength } من الأشهر. يمكنك الإلغاء في أي وقت.",
         "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة شهر واحد (${ renewalLength }). يمكنك الإلغاء في أي وقت.",
         "سيُجدد تلقائيًا بعد ذلك بسعر ${ renewPriceStr } لمدة شهرين (${ renewalLength }). يمكنك الإلغاء في أي وقت.",
@@ -24620,7 +24584,7 @@
       ]
     },
     "Plans": {
-      "${ cycle } months": [
+      "${ cycle } month": [
         "${ cycle } شهر",
         "${ cycle } شهر",
         "${ cycle } شهر",
@@ -25198,7 +25162,7 @@
       "You can get up to **${ maxRewardAmount }** in credit.": [
         "يمكنك الحصول على ما يصل إلى **${ maxRewardAmount }** كرصيد."
       ],
-      "You have **${ daysRemaining } days left** to explore all the powerful features that **${ planTitle }** has to offer.": [
+      "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "لديك **${ daysRemaining } يومًا متبقيًا** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
         "لديك **${ daysRemaining } يوم متبقٍ** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
         "لديك **${ daysRemaining } يومان متبقيان** لاستكشاف جميع الميزات القوية التي تتوفر في **${ planTitle }**.",
@@ -25254,7 +25218,7 @@
       ]
     },
     "Restore administrator panel": {
-      "${ n } administrators in your organization need access to the organization key.": [
+      "${ n } administrator in your organization need access to the organization key.": [
         "يحتاج ${ n } مسؤول في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
         "يحتاج مسؤول واحد (${ n }) في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
         "يحتاج مسؤولان (${ n }) في مؤسستك إلى الوصول إلى مفتاح المؤسسة.",
@@ -25317,7 +25281,7 @@
       "${ strongText }, including those in Inbox, Sent, and Drafts. This might purge messages that users expect to keep. It is not possible to recover these messages later.": [
         "${ strongText }، بما في ذلك تلك الموجودة في صندوق الوارد والمُرسَل والمسودات. قد يؤدي هذا إلى مسح الرسائل التي يتوقع المستخدمون الاحتفاظ بها. لا يمكن استرداد هذه الرسائل لاحقًا."
       ],
-      "After ${ lifetime } days all messages will be deleted": [
+      "After ${ lifetime } day all messages will be deleted": [
         "ستُحذف جميع الرسائل بعد ${ lifetime } يوم",
         "بعد مرور يوم واحد (${ lifetime }) سيتم حذف كل الرسائل",
         "بعد مرور يومين (${ lifetime }) سيتم حذف كل الرسائل",
@@ -25330,7 +25294,7 @@
       "Invalid value": [
         "قيمة غير صالحة"
       ],
-      "Lifetime must be greater than ${ MIN_LIFETIME } days": [
+      "Lifetime must be greater than ${ MIN_LIFETIME } day": [
         "يجب أن تكون مدة الصلاحية أكبر من ${ MIN_LIFETIME } أيام",
         "يجب أن تكون مدة الصلاحية أكبر من يوم واحد (${ MIN_LIFETIME })",
         "يجب أن تكون مدة الصلاحية أكبر من يومين (${ MIN_LIFETIME })",
@@ -25357,7 +25321,7 @@
       ]
     },
     "retention_policy_2025_Info": {
-      "${ n } days": [
+      "${ n } day": [
         "${ n } يوم",
         "${ n } يوم",
         "${ n } يومان",
@@ -25397,7 +25361,7 @@
       "Applies to": [
         "تنطبق على"
       ],
-      "days": [
+      "day": [
         "يوم",
         "يوم",
         "يومَين",
@@ -25852,7 +25816,7 @@
       ]
     },
     "scim": {
-      "${ cleanUpCount } clean up actions required.": [
+      "${ cleanUpCount } clean up action required.": [
         "لا يلزم أي إجراء تنظيف (${ cleanUpCount }).",
         "يلزم ${ cleanUpCount } إجراء تنظيف.",
         "يلزم ${ cleanUpCount } إجراءا تنظيف.",
@@ -25860,7 +25824,7 @@
         "يلزم ${ cleanUpCount } إجراء تنظيف.",
         "يلزم ${ cleanUpCount } إجراء تنظيف."
       ],
-      "${ cleanUpCount } users' permissions have changed.": [
+      "${ cleanUpCount } user's permissions have changed.": [
         "لم تتغير أذونات أي مستخدم (${ cleanUpCount }).",
         "تغيرت أذونات ${ cleanUpCount } مستخدم.",
         "تغيرت أذونات ${ cleanUpCount } مستخدمين.",
@@ -25868,7 +25832,7 @@
         "تغيرت أذونات ${ cleanUpCount } مستخدمًا.",
         "تغيرت أذونات ${ cleanUpCount } مستخدم."
       ],
-      "${ memberCount } new members": [
+      "${ memberCount } new member": [
         "أعضاء جدد (${ memberCount })",
         "عضو جديد واحد (${ memberCount })",
         "عضوان جديدان (${ memberCount })",
@@ -25876,7 +25840,7 @@
         "${ memberCount } عضوًا جديدًا",
         "${ memberCount } عضو جديد"
       ],
-      "${ numberOfCleanUps } clean up actions required": [
+      "${ numberOfCleanUps } clean up action required": [
         "لا يلزم أي إجراء تنظيف (${ numberOfCleanUps })",
         "يلزم ${ numberOfCleanUps } إجراء تنظيف",
         "يلزم ${ numberOfCleanUps } إجراءا تنظيف",
@@ -25884,7 +25848,7 @@
         "يلزم ${ numberOfCleanUps } إجراء تنظيف",
         "يلزم ${ numberOfCleanUps } إجراء تنظيف"
       ],
-      "${ numberOfPendingGroups } groups synced": [
+      "${ numberOfPendingGroups } group synced": [
         "لم تتم مزامنة أي مجموعة (${ numberOfPendingGroups })",
         "تمت مزامنة مجموعة واحدة (${ numberOfPendingGroups })",
         "تمت مزامنة مجموعتين (${ numberOfPendingGroups })",
@@ -25892,7 +25856,7 @@
         "تمت مزامنة ${ numberOfPendingGroups } مجموعةً",
         "تمت مزامنة ${ numberOfPendingGroups } مجموعة"
       ],
-      "${ numberOfPendingUsers } users synced": [
+      "${ numberOfPendingUsers } user synced": [
         "لم تتم مزامنة أي مستخدم (${ numberOfPendingUsers })",
         "تمت مزامنة مستخدم واحد (${ numberOfPendingUsers })",
         "تمت مزامنة مستخدمَين (${ numberOfPendingUsers })",
@@ -25900,7 +25864,7 @@
         "تمت مزامنة ${ numberOfPendingUsers } مستخدمًا",
         "تمت مزامنة ${ numberOfPendingUsers } مستخدم"
       ],
-      "${ pendingGroupsCount } groups": [
+      "${ pendingGroupsCount } group": [
         "مجموعات (${ pendingGroupsCount })",
         "مجموعة واحدة (${ pendingGroupsCount })",
         "مجموعتين (${ pendingGroupsCount })",
@@ -25908,7 +25872,7 @@
         "${ pendingGroupsCount } مجموعةً",
         "${ pendingGroupsCount } مجموعة"
       ],
-      "${ pendingGroupsCount } groups synced.": [
+      "${ pendingGroupsCount } group synced.": [
         "لم تتم مزامنة أي مجموعة (${ pendingGroupsCount }).",
         "تمت مزامنة مجموعة واحدة (${ pendingGroupsCount }).",
         "تمت مزامنة مجموعتين (${ pendingGroupsCount }).",
@@ -25916,7 +25880,7 @@
         "تمت مزامنة ${ pendingGroupsCount } مجموعةً.",
         "تمت مزامنة ${ pendingGroupsCount } مجموعة."
       ],
-      "${ pendingUsersCount } users": [
+      "${ pendingUsersCount } user": [
         "مستخدمين (${ pendingUsersCount })",
         "مستخدم واحد (${ pendingUsersCount })",
         "مستخدِمَين (${ pendingUsersCount })",
@@ -25924,7 +25888,7 @@
         "${ pendingUsersCount } مستخدمًا",
         "${ pendingUsersCount } مستخدم"
       ],
-      "${ pendingUsersCount } users synced.": [
+      "${ pendingUsersCount } user synced.": [
         "لم تتم مزامنة أي مستخدم (${ pendingUsersCount }).",
         "تمت مزامنة مستخدم واحد (${ pendingUsersCount }).",
         "تمت مزامنة مستخدمَين (${ pendingUsersCount }).",
@@ -26217,7 +26181,7 @@
       ]
     },
     "session_recovery:available:info": {
-      "${ timeRemaining.inDays } days": [
+      "${ timeRemaining.inDays } day": [
         "${ timeRemaining.inDays } يوم",
         "يوم (${ timeRemaining.inDays })",
         "يومين (${ timeRemaining.inDays })",
@@ -26225,7 +26189,7 @@
         "${ timeRemaining.inDays } يومًا",
         "${ timeRemaining.inDays } يوم"
       ],
-      "${ timeRemaining.inHours } hours": [
+      "${ timeRemaining.inHours } hour": [
         "${ timeRemaining.inHours } ساعة",
         "ساعة (${ timeRemaining.inHours })",
         "ساعتين (${ timeRemaining.inHours })",
@@ -26245,7 +26209,7 @@
       "Please go to the signed-in device (in the session where the request was initiated) to change your password.": [
         "يُرجى الانتقال إلى الجهاز الذي سجلت الدخول منه (في الجلسة التي بدأ فيها الطلب) لتغيير كلمة المرور."
       ],
-      "This permission expires in ${ timeRemaining.inDays } days": [
+      "This permission expires in ${ timeRemaining.inDays } day": [
         "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يوم.",
         "تنتهي صلاحية هذا الإذن خلال يوم (${ timeRemaining.inDays }).",
         "تنتهي صلاحية هذا الإذن خلال يومين (${ timeRemaining.inDays }).",
@@ -26253,7 +26217,7 @@
         "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يومًا.",
         "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inDays } يوم."
       ],
-      "This permission expires in ${ timeRemaining.inHours } hours": [
+      "This permission expires in ${ timeRemaining.inHours } hour": [
         "تنتهي صلاحية هذا الإذن خلال ${ timeRemaining.inHours } ساعة.",
         "تنتهي صلاحية هذا الإذن خلال ساعة (${ timeRemaining.inHours }).",
         "تنتهي صلاحية هذا الإذن خلال ساعتين (${ timeRemaining.inHours }).",
@@ -26276,7 +26240,7 @@
       "You can reset your password until ${ boldDate }.": [
         "يمكنك إعادة تعيين كلمة المرور حتى ${ boldDate }."
       ],
-      "You have ${ timeRemaining.inDays } days to reset your password.": [
+      "You have ${ timeRemaining.inDays } day to reset your password.": [
         "لديك ${ timeRemaining.inDays } من الأيام لإعادة تعيين كلمة مرورك.",
         "لديك يوم (${ timeRemaining.inDays }) لإعادة تعيين كلمة مرورك.",
         "لديك يومان (${ timeRemaining.inDays }) لإعادة تعيين كلمة مرورك.",
@@ -26284,7 +26248,7 @@
         "لديك ${ timeRemaining.inDays } يومًا لإعادة تعيين كلمة مرورك.",
         "لديك ${ timeRemaining.inDays } يومًا لإعادة تعيين كلمة مرورك."
       ],
-      "You have ${ timeRemaining.inHours } hours to reset your password.": [
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
@@ -26292,7 +26256,7 @@
         "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inHours } ساعة لإعادة تعيين كلمة المرور."
       ],
-      "You have ${ timeRemaining.inMinutes } minutes to reset your password.": [
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
         "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
@@ -26300,7 +26264,7 @@
         "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inMinutes } دقيقة لإعادة تعيين كلمة المرور."
       ],
-      "You have ${ timeRemaining.inSeconds } seconds to reset your password.": [
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
         "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
         "لديك ${ timeRemaining.inSeconds } ثانية لإعادة تعيين كلمة المرور.",
@@ -26387,7 +26351,7 @@
       ]
     },
     "session_recovery:in_progress:info": {
-      "${ gracePeriodHoursRemaining } more hours": [
+      "${ gracePeriodHoursRemaining } more hour": [
         "${ gracePeriodHoursRemaining } ساعة إضافية",
         "ساعة إضافية واحدة (${ gracePeriodHoursRemaining })",
         "ساعتين إضافيتين (${ gracePeriodHoursRemaining })",
@@ -26407,7 +26371,7 @@
       "Password reset available from ${ boldDate }. This gives you time to cancel any fraudulent requests.": [
         "إعادة تعيين كلمة المرور متاحة من ${ boldDate }. وهذا يمنحك الوقت لإلغاء أي طلبات احتيالية."
       ],
-      "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.": [
+      "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
         "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ${ hoursRemaining } ساعة.",
         "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ساعة (${ hoursRemaining }).",
         "طُلب إعادة تعيين كلمة المرور (${ user.Email }). يمكنك تغيير كلمة المرور خلال ساعتين (${ hoursRemaining }).",
@@ -26421,7 +26385,7 @@
       "We received a password reset request for ${ boldEmail }.": [
         "تلقينا طلب إعادة تعيين كلمة المرور لـ ${ boldEmail }."
       ],
-      "You can change your password in ${ gracePeriodHoursRemaining } hours": [
+      "You can change your password in ${ gracePeriodHoursRemaining } hour": [
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "يمكنك تغيير كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعتين",
@@ -26479,7 +26443,7 @@
       "Request password reset?": [
         "طلب إعادة تعيين كلمة المرور؟"
       ],
-      "You'll be able to reset your password in ${ gracePeriodHoursRemaining } hours": [
+      "You'll be able to reset your password in ${ gracePeriodHoursRemaining } hour": [
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعة",
         "سيصبح بإمكانك إعادة تعيين كلمة مرورك في غضون ${ gracePeriodHoursRemaining } ساعتين",
@@ -26513,7 +26477,7 @@
       ]
     },
     "session_recovery:sign_out:info": {
-      "${ gracePeriodHoursRemaining } hours": [
+      "${ gracePeriodHoursRemaining } hour": [
         "${ gracePeriodHoursRemaining } ساعة",
         "ساعة (${ gracePeriodHoursRemaining })",
         "ساعتين (${ gracePeriodHoursRemaining })",
@@ -26629,7 +26593,7 @@
       ]
     },
     "Share calendar max shares reached error": {
-      "You have exceeded the maximum of ${ MAX_CALENDAR_MEMBERS } members per calendar": [
+      "You have exceeded the maximum of ${ MAX_CALENDAR_MEMBERS } member per calendar": [
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو ${ MAX_CALENDAR_MEMBERS }.",
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
         "تم تجاوز الحد الأقصى لعدد الأعضاء لكل تقويم وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
@@ -26688,7 +26652,7 @@
       "${ DRIVE_APP_NAME } for Business": [
         "${ DRIVE_APP_NAME } للأعمال"
       ],
-      "${ FREE_PASS_ALIASES } hide-my-email aliases": [
+      "${ FREE_PASS_ALIASES } hide-my-email alias": [
         "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email",
         "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email",
         "اسمان مستعاران (${ FREE_PASS_ALIASES }) لـ hide-my-email",
@@ -26696,13 +26660,21 @@
         "${ FREE_PASS_ALIASES } اسمًا مستعارًا لـ hide-my-email",
         "${ FREE_PASS_ALIASES } اسم مستعار لـ hide-my-email"
       ],
+      "${ FREE_PASS_ALIASES } hide-my-email alias to fight spam": [
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "اسم مستعار واحد (${ FREE_PASS_ALIASES }) من hide-my-email لمكافحة البريد المزعج",
+        "اسمان مستعاران (${ FREE_PASS_ALIASES }) من hide-my-email لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج",
+        "${ FREE_PASS_ALIASES } من أسماء hide-my-email المستعارة لمكافحة البريد المزعج"
+      ],
       "${ FREE_PASS_ALIASES } hide-my-email aliases to fight spam": [
         "${ FREE_PASS_ALIASES } أسماء مستعارة من hide-my-email لمكافحة البريد المزعج"
       ],
       "${ MAIL_SHORT_APP_NAME } Free": [
         "${ MAIL_SHORT_APP_NAME } Free"
       ],
-      "${ maxAddresses } addresses": [
+      "${ maxAddresses } address": [
         "${ maxAddresses } عناوين",
         "${ maxAddresses } عنوان",
         "${ maxAddresses } عنوانان",
@@ -26710,7 +26682,7 @@
         "${ maxAddresses } عنوانًا",
         "${ maxAddresses } عنوان"
       ],
-      "${ maxAddresses } email addresses": [
+      "${ maxAddresses } email address": [
         "${ maxAddresses } عنوان البريد الإلكتروني",
         "${ maxAddresses } عنوان البريد الإلكتروني",
         "عنوانا البريد الإلكتروني (${ maxAddresses })",
@@ -26718,7 +26690,7 @@
         "${ maxAddresses } عنوان البريد الإلكتروني",
         "${ maxAddresses } عنوان البريد الإلكتروني"
       ],
-      "${ maxAddresses } extra email addresses for you": [
+      "${ maxAddresses } extra email address for you": [
         "${ maxAddresses } عنوان بريد إلكتروني إضافي لك",
         "${ maxAddresses } عنوان بريد إلكتروني إضافي لك",
         "${ maxAddresses } عنوانا بريد إلكتروني إضافيان لك",
@@ -26726,7 +26698,7 @@
         "${ maxAddresses } عنوان بريد إلكتروني إضافيًا لك",
         "${ maxAddresses } عنوان بريد إلكتروني إضافي لك"
       ],
-      "${ maxCalendars } calendars": [
+      "${ maxCalendars } calendar": [
         "${ maxCalendars } تقويمات",
         "${ maxCalendars } تقويم",
         "${ maxCalendars } تقويمان",
@@ -26734,7 +26706,7 @@
         "${ maxCalendars } تقويمًا",
         "${ maxCalendars } تقويم"
       ],
-      "${ maxDomains } email domains": [
+      "${ maxDomains } email domain": [
         "${ maxDomains } نطاق بريد إلكتروني",
         "نطاق بريد إلكتروني واحد (${ maxDomains })",
         "نطاقا بريد إلكتروني (${ maxDomains })",
@@ -26742,7 +26714,7 @@
         "${ maxDomains } نطاق بريد إلكتروني",
         "${ maxDomains } نطاق بريد إلكتروني"
       ],
-      "${ PASS_PLUS_VAULTS } vaults for your passwords": [
+      "${ PASS_PLUS_VAULTS } vault for your passwords": [
         "${ PASS_PLUS_VAULTS } خزنة لكلمات المرور",
         "خزنة واحدة لكلمات المرور (${ PASS_PLUS_VAULTS })",
         "خزنتان لكلمات المرور (${ PASS_PLUS_VAULTS })",
@@ -26768,7 +26740,7 @@
       "${ value } total encrypted storage": [
         "${ value } إجمالي مساحة التخزين المُشفّرة"
       ],
-      "${ VPN_CONNECTIONS } high-speed VPN connections": [
+      "${ VPN_CONNECTIONS } high-speed VPN connection": [
         "${ VPN_CONNECTIONS } اتصال VPN عالي السرعة",
         "${ VPN_CONNECTIONS } اتصال VPN عالي السرعة",
         "${ VPN_CONNECTIONS } اتصالان بـ VPN عالي السرعة",
@@ -26776,7 +26748,7 @@
         "${ VPN_CONNECTIONS } اتصالًا بـ VPN عالي السرعة",
         "${ VPN_CONNECTIONS } اتصال بـ VPN عالي السرعة"
       ],
-      "${ VPN_SERVERS.free.servers }+ VPN servers in ${ VPN_SERVERS.free.countries } countries": [
+      "${ VPN_SERVERS.free.servers }+ VPN servers in ${ VPN_SERVERS.free.countries } country": [
         "${ VPN_SERVERS.free.servers }+ خوادم VPN في دول (${ VPN_SERVERS.free.countries })",
         "${ VPN_SERVERS.free.servers }+ خادم VPN في بلد واحد (${ VPN_SERVERS.free.countries })",
         "${ VPN_SERVERS.free.servers }+ خادم VPN في بلدين (${ VPN_SERVERS.free.countries })",
@@ -26784,7 +26756,7 @@
         "${ VPN_SERVERS.free.servers }+ خادم VPN في ${ VPN_SERVERS.free.countries } بلدًا",
         "${ VPN_SERVERS.free.servers }+ خادم VPN في ${ VPN_SERVERS.free.countries } بلد"
       ],
-      "${ VPN_SERVERS.paid.countries }+ countries": [
+      "${ VPN_SERVERS.paid.countries }+ country": [
         "دول (${ VPN_SERVERS.paid.countries })+",
         "أكثر من دولة واحدة (${ VPN_SERVERS.paid.countries })",
         "أكثر من دولتين (${ VPN_SERVERS.paid.countries })",
@@ -26792,7 +26764,7 @@
         "أكثر من ${ VPN_SERVERS.paid.countries } دولة",
         "أكثر من ${ VPN_SERVERS.paid.countries } دولة"
       ],
-      "${ VPN_SERVERS.paid.servers }+ servers across": [
+      "${ VPN_SERVERS.paid.servers }+ server across": [
         "خوادم (${ VPN_SERVERS.paid.servers }+) عبر",
         "خادم واحد (${ VPN_SERVERS.paid.servers }+) عبر",
         "خادمان (${ VPN_SERVERS.paid.servers }+) عبر",
@@ -27004,7 +26976,7 @@
       "Save ${ priceDifferenceString }": [
         "توفير ${ priceDifferenceString }"
       ],
-      "Secure ${ VPN_CONNECTIONS } devices at a time": [
+      "Secure ${ VPN_CONNECTIONS } device at a time": [
         "تأمين ${ VPN_CONNECTIONS } جهاز دفعة واحدة",
         "تأمين جهاز واحد (${ VPN_CONNECTIONS }) دفعة واحدة",
         "تأمين جهازين (${ VPN_CONNECTIONS }) دفعة واحدة",
@@ -27133,6 +27105,9 @@
         "المستخدمون"
       ],
       "VPN with servers in ${ VPN_SERVERS.free.countries } countries": [
+        "VPN مع خوادم في ${ VPN_SERVERS.free.countries } من البلدان"
+      ],
+      "VPN with servers in ${ VPN_SERVERS.free.countries } country": [
         "VPN مع خوادم في دول (${ VPN_SERVERS.free.countries })",
         "VPN مع خوادم في بلد واحد (${ VPN_SERVERS.free.countries })",
         "VPN مع خوادم في بلدين (${ VPN_SERVERS.free.countries })",
@@ -27353,7 +27328,7 @@
       ]
     },
     "specialoffer: Countdown unit": {
-      "${ days } days": [
+      "${ days } day": [
         "${ days } يوم",
         "${ days } يوم",
         "${ days } يومان",
@@ -27361,7 +27336,7 @@
         "${ days } يومًا",
         "${ days } يوم"
       ],
-      "${ hours } hours": [
+      "${ hours } hour": [
         "${ hours } ساعة",
         "${ hours } ساعة",
         "${ hours } ساعتان",
@@ -27369,7 +27344,7 @@
         "${ hours } ساعةً",
         "${ hours } ساعة"
       ],
-      "${ minutes } minutes": [
+      "${ minutes } minute": [
         "${ minutes } دقيقة",
         "${ minutes } دقيقة",
         "${ minutes } دقيقتان",
@@ -27377,7 +27352,7 @@
         "${ minutes } دقيقةً",
         "${ minutes } دقيقة"
       ],
-      "${ seconds } seconds": [
+      "${ seconds } second": [
         "${ seconds } ثانية",
         "${ seconds } ثانية",
         "${ seconds } ثانيتان",
@@ -27453,7 +27428,7 @@
       ]
     },
     "specialoffer: Offers": {
-      "${ n } months": [
+      "${ n } month": [
         "${ n } شهر",
         "${ n } شهر",
         "${ n } شهران",
@@ -27574,7 +27549,7 @@
       "${ boldedMemberAddress } is requesting your help to sign in to their ${ BRAND_NAME } Account with single sign-on.": [
         "ورد طلب من ${ boldedMemberAddress } للحصول على مساعدتك في تسجيل الدخول إلى حساب ${ BRAND_NAME } باستخدام تسجيل الدخول الموحّد."
       ],
-      "${ n } members requested your help to sign in.": [
+      "${ n } member requested your help to sign in.": [
         "طلب ${ n } من الأعضاء مساعدتك في تسجيل الدخول.",
         "طلب عضو واحد (${ n }) مساعدتك في تسجيل الدخول.",
         "طلب عضوان (${ n }) مساعدتك في تسجيل الدخول.",
@@ -27582,23 +27557,7 @@
         "طلب ${ n } عضوًا مساعدتك في تسجيل الدخول.",
         "طلب ${ n } عضو مساعدتك في تسجيل الدخول."
       ],
-      "${ n } users are inactive.": [
-        "${ n } مستخدم غير نشط.",
-        "مستخدم واحد ${ n } غير نشط.",
-        "مستخدمان ${ n } غير نشطين.",
-        "${ n } مستخدمين غير نشطين.",
-        "${ n } مستخدمًا غير نشط.",
-        "${ n } مستخدم غير نشط."
-      ],
-      "${ n } users are requesting your help to sign in to their ${ BRAND_NAME } Account with single sign-on.": [
-        "${ n } من المستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
-        "مستخدم واحد (${ n }) يطلب مساعدتك لتسجيل الدخول إلى حسابه على ${ BRAND_NAME } باستخدام الدخول الموحد.",
-        "مستخدمان (${ n }) يطلبان مساعدتك لتسجيل الدخول إلى حسابهما على ${ BRAND_NAME } باستخدام الدخول الموحد.",
-        "${ n } مستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
-        "${ n } مستخدمًا يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
-        "${ n } مستخدم يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد."
-      ],
-      "${ n } users converted to SSO": [
+      "${ n } user converted to SSO": [
         "حُوِّل ${ n } من المستخدمين إلى SSO",
         "حُوِّل مستخدم واحد (${ n }) إلى SSO",
         "حُوِّل مستخدمان (${ n }) إلى SSO",
@@ -27606,7 +27565,7 @@
         "حُوِّل ${ n } مستخدمًا إلى SSO",
         "حُوِّل ${ n } مستخدم إلى SSO"
       ],
-      "${ n } users detached from SSO": [
+      "${ n } user detached from SSO": [
         "فُصِل ${ n } من المستخدمين عن SSO",
         "فُصِل مستخدم واحد (${ n }) عن SSO",
         "فُصِل مستخدمان (${ n }) عن SSO",
@@ -27614,13 +27573,29 @@
         "فُصِل ${ n } مستخدمًا عن SSO",
         "فُصِل ${ n } من المستخدمين عن SSO"
       ],
-      "${ n } users have joined your organization through your identity provider": [
+      "${ n } user has joined your organization through your identity provider": [
         "انضم ${ n } مستخدم إلى المؤسسة عبر موفر هويتك",
         "انضم مستخدم واحد ${ n } إلى المؤسسة عبر موفر هويتك",
         "انضم مستخدِمان ${ n } إلى المؤسسة عبر موفر هويتك",
         "انضم ${ n } مستخدمين إلى المؤسسة عبر موفر هويتك",
         "انضم ${ n } مستخدمًا إلى المؤسسة عبر موفر هويتك",
         "انضم ${ n } مستخدم إلى المؤسسة عبر موفر هويتك"
+      ],
+      "${ n } user is inactive.": [
+        "${ n } مستخدم غير نشط.",
+        "مستخدم واحد ${ n } غير نشط.",
+        "مستخدمان ${ n } غير نشطين.",
+        "${ n } مستخدمين غير نشطين.",
+        "${ n } مستخدمًا غير نشط.",
+        "${ n } مستخدم غير نشط."
+      ],
+      "${ n } user is requesting your help to sign in to their ${ BRAND_NAME } Account with single sign-on.": [
+        "${ n } من المستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "مستخدم واحد (${ n }) يطلب مساعدتك لتسجيل الدخول إلى حسابه على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "مستخدمان (${ n }) يطلبان مساعدتك لتسجيل الدخول إلى حسابهما على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدمين يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدمًا يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد.",
+        "${ n } مستخدم يطلبون مساعدتك لتسجيل الدخول إلى حسابهم على ${ BRAND_NAME } باستخدام الدخول الموحد."
       ],
       "**SSO users (provided by your Identity Provider) will be deleted** and you will have to create them manually to add them back to your organization.": [
         "**سيتم حذف مستخدمي SSO (المقدمين من موفر هويتك)** وسيتعين عليك إنشاؤهم يدويًا لإضافتهم مرة أخرى إلى مؤسستك."
@@ -27682,7 +27657,7 @@
       "Current device": [
         "الجهاز الحالي"
       ],
-      "Delete ${ n } inactive users?": [
+      "Delete ${ n } inactive user?": [
         "حذف ${ n } من المستخدمين غير النشطين؟",
         "حذف مستخدم واحد غير نشط (${ n })؟",
         "حذف مستخدمَين غير نشطين (${ n })؟",
@@ -27690,7 +27665,7 @@
         "حذف ${ n } مستخدمًا غير نشط؟",
         "حذف ${ n } مستخدمًا غير نشط؟"
       ],
-      "Delete ${ n } users": [
+      "Delete ${ n } user": [
         "حذف ${ n } من المستخدمين",
         "حذف مستخدم واحد (${ n })",
         "حذف مستخدمين (${ n })",
@@ -27932,7 +27907,7 @@
       ]
     },
     "Status": {
-      "${ count } active sessions": [
+      "${ count } active session": [
         "${ count } من الجلسات النشطة",
         "${ count } جلسة نشطة",
         "جلستان نشطتان (${ count })",
@@ -27940,7 +27915,7 @@
         "${ count } جلسة نشطة",
         "${ count } جلسة نشطة"
       ],
-      "${ count } data breaches": [
+      "${ count } data breach": [
         "${ count } من اختراقات البيانات",
         "${ count } اختراق للبيانات",
         "اختراقان للبيانات (${ count })",
@@ -27948,7 +27923,7 @@
         "${ count } اختراقًا للبيانات",
         "${ count } اختراق للبيانات"
       ],
-      "${ count } people": [
+      "${ count } person": [
         "${ count } شخص",
         "شخص واحد (${ count })",
         "شخصان (${ count })",
@@ -28181,7 +28156,7 @@
       "Upgrade your plan to increase your storage.": [
         "يمكنك ترقية خطتك لزيادة مساحة التخزين."
       ],
-      "You still have **${ daysRemaining }** days left on your **${ currentPlanName }** plan.": [
+      "You still have **${ daysRemaining }** day left on your **${ currentPlanName }** plan.": [
         "لم يتبقَّ لديك أي يوم (**${ daysRemaining }**) في خطة **${ currentPlanName }**.",
         "أمامك يوم واحد (**${ daysRemaining }**) متبقٍ في خطة **${ currentPlanName }**.",
         "أمامك يومان (**${ daysRemaining }**) متبقيان في خطة **${ currentPlanName }**.",
@@ -28279,7 +28254,7 @@
       ]
     },
     "Subscription attribute": {
-      "${ BRAND_NAME } Scribe writing assistant for ${ maxAi } users": [
+      "${ BRAND_NAME } Scribe writing assistant for ${ maxAi } user": [
         "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } من المستخدمين",
         "مساعد الكتابة ${ BRAND_NAME } Scribe لمستخدم واحد (${ maxAi })",
         "مساعد الكتابة ${ BRAND_NAME } Scribe لمستخدمين (${ maxAi })",
@@ -28287,7 +28262,7 @@
         "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } مستخدمًا",
         "مساعد الكتابة ${ BRAND_NAME } Scribe لـ ${ maxAi } مستخدم"
       ],
-      "${ ipAddresses } dedicated servers": [
+      "${ ipAddresses } dedicated server": [
         "${ ipAddresses } من الخوادم المخصصة",
         "${ ipAddresses } خادم مخصص",
         "${ ipAddresses } خادمان مخصصان",
@@ -28295,7 +28270,7 @@
         "${ ipAddresses } خادمًا مخصصًا",
         "${ ipAddresses } خادم مخصص"
       ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant for ${ maxAi } users": [
+      "${ LUMO_SHORT_APP_NAME } writing assistant for ${ maxAi } user": [
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم",
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم",
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدمين",
@@ -28303,7 +28278,7 @@
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدمًا",
         "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } لـ ${ maxAi } مستخدم"
       ],
-      "${ n } calendars per user": [
+      "${ n } calendar per user": [
         "لا تقاويم لكل مستخدم (${ n })",
         "${ n } تقويم لكل مستخدم",
         "تقويمان لكل مستخدم (${ n })",
@@ -28311,7 +28286,7 @@
         "${ n } تقويمًا لكل مستخدم",
         "${ n } تقويم لكل مستخدم"
       ],
-      "${ n } free VPN connections per user": [
+      "${ n } free VPN connection per user": [
         "${ n } اتصال VPN مجاني لكل مستخدم",
         "${ n } اتصال VPN مجاني واحد لكل مستخدم",
         "${ n } اتصال VPN مجانيان لكل مستخدم",
@@ -28319,7 +28294,7 @@
         "${ n } اتصال VPN مجاني لكل مستخدم",
         "${ n } اتصال VPN مجاني لكل مستخدم"
       ],
-      "${ n } high-speed VPN connections": [
+      "${ n } high-speed VPN connection": [
         "${ n } اتصال VPN عالي السرعة",
         "${ n } اتصال VPN عالي السرعة",
         "اتصالا VPN عالي السرعة (${ n })",
@@ -28327,7 +28302,7 @@
         "${ n } اتصال VPN عالي السرعة",
         "${ n } اتصال VPN عالي السرعة"
       ],
-      "${ n } high-speed VPN connections per user": [
+      "${ n } high-speed VPN connection per user": [
         "${ n } اتصال VPN عالي السرعة لكل مستخدم",
         "${ n } اتصال VPN عالي السرعة لكل مستخدم",
         "اتصالا VPN عالي السرعة لكل مستخدم (${ n })",
@@ -28335,7 +28310,7 @@
         "${ n } اتصال VPN عالي السرعة لكل مستخدم",
         "${ n } اتصال VPN عالي السرعة لكل مستخدم"
       ],
-      "${ n } VPN connections": [
+      "${ n } VPN connection": [
         "${ n } اتصال VPN",
         "${ n } اتصال VPN",
         "اتصالا VPN (${ n })",
@@ -28343,7 +28318,7 @@
         "${ n } اتصالًا VPN",
         "${ n } اتصال VPN"
       ],
-      "${ productName } for ${ count } users": [
+      "${ productName } for ${ count } user": [
         "${ productName } لـ ${ count } من المستخدمين",
         "${ productName } لمستخدم واحد (${ count })",
         "${ productName } لمستخدمين اثنين (${ count })",
@@ -28351,7 +28326,7 @@
         "${ productName } لـ ${ count } مستخدمًا",
         "${ productName } لـ ${ count } مستخدم"
       ],
-      "${ UsedAddresses } addresses": [
+      "${ UsedAddresses } address": [
         "لا عناوين (${ UsedAddresses })",
         "${ UsedAddresses } عنوان",
         "عنوانان (${ UsedAddresses })",
@@ -28359,7 +28334,7 @@
         "${ UsedAddresses } عنوانًا",
         "${ UsedAddresses } عنوان"
       ],
-      "${ UsedAddresses } of ${ MaxAddresses } email addresses": [
+      "${ UsedAddresses } of ${ MaxAddresses } email address": [
         "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
         "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
         "${ UsedAddresses } من ${ MaxAddresses } عنوانين للبريد الإلكتروني",
@@ -28367,7 +28342,7 @@
         "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني",
         "${ UsedAddresses } من ${ MaxAddresses } عنوان البريد الإلكتروني"
       ],
-      "${ UsedCalendars } calendars": [
+      "${ UsedCalendars } calendar": [
         "لا تقاويم (${ UsedCalendars })",
         "${ UsedCalendars } تقويم",
         "تقويمان (${ UsedCalendars })",
@@ -28375,7 +28350,7 @@
         "${ UsedCalendars } تقويمًا",
         "${ UsedCalendars } تقويم"
       ],
-      "${ UsedDomains } of ${ MaxDomains } custom domains": [
+      "${ UsedDomains } of ${ MaxDomains } custom domain": [
         "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص",
         "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص",
         "${ UsedDomains } من ${ MaxDomains } نطاقين مخصَّصين",
@@ -28383,7 +28358,7 @@
         "${ UsedDomains } من ${ MaxDomains } نطاقًا مخصَّصًا",
         "${ UsedDomains } من ${ MaxDomains } نطاق مخصَّص"
       ],
-      "${ UsedMembers } of ${ MaxMembers } users": [
+      "${ UsedMembers } of ${ MaxMembers } user": [
         "${ UsedMembers } من ${ MaxMembers } مستخدم",
         "${ UsedMembers } من ${ MaxMembers } مستخدم",
         "${ UsedMembers } من ${ MaxMembers } مستخدمين",
@@ -28406,7 +28381,7 @@
       "Built-in ad blocker (NetShield)": [
         "مانع إعلانات مدمج (NetShield)"
       ],
-      "High-speed VPN on ${ maxVpn } devices": [
+      "High-speed VPN on ${ maxVpn } device": [
         "VPN عالي السرعة على ${ maxVpn } جهاز",
         "VPN عالي السرعة على ${ maxVpn } جهاز",
         "VPN عالي السرعة على ${ maxVpn } جهازين",
@@ -28414,7 +28389,7 @@
         "VPN عالي السرعة على ${ maxVpn } جهازًا",
         "VPN عالي السرعة على ${ maxVpn } جهاز"
       ],
-      "VPN connection for ${ n } devices per user": [
+      "VPN connection for ${ n } device per user": [
         "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
         "اتصال VPN لـ ${ n } جهاز لكل مستخدم",
         "اتصال VPN لـ ${ n } جهازين لكل مستخدم",
@@ -28525,7 +28500,7 @@
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, files, and passwords. You are also eligible for yearly storage bonuses.": [
         "توفر خطة ${ planName } مساحة تخزين ${ planMaxSpace } لكل مستخدم لرسائل البريد الإلكتروني والمرفقات والأحداث والملفات وكلمات المرور. يحق لك أيضًا الحصول على مكافآت تخزين سنوية."
       ],
-      "${ planNumberOfCalendars } calendars per user": [
+      "${ planNumberOfCalendars } calendar per user": [
         "${ planNumberOfCalendars } تقويم لكل مستخدم",
         "${ planNumberOfCalendars } تقويم لكل مستخدم",
         "${ planNumberOfCalendars } تقويمان لكل مستخدم",
@@ -28533,7 +28508,7 @@
         "${ planNumberOfCalendars } تقويمًا لكل مستخدم",
         "${ planNumberOfCalendars } تقويم لكل مستخدم"
       ],
-      "${ planNumberOfDomains } custom email domains": [
+      "${ planNumberOfDomains } custom email domain": [
         "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص",
         "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص",
         "${ planNumberOfDomains } نطاقا بريد إلكتروني مخصّصان",
@@ -28541,7 +28516,7 @@
         "${ planNumberOfDomains } نطاقًا بريد إلكتروني مخصّصًا",
         "${ planNumberOfDomains } نطاق بريد إلكتروني مخصّص"
       ],
-      "${ planNumberOfEmails } email addresses": [
+      "${ planNumberOfEmails } email address": [
         "${ planNumberOfEmails } عنوان بريد إلكتروني",
         "${ planNumberOfEmails } عنوان بريد إلكتروني",
         "${ planNumberOfEmails } عنوانا بريد إلكتروني",
@@ -28549,7 +28524,7 @@
         "${ planNumberOfEmails } عنوان بريد إلكتروني",
         "${ planNumberOfEmails } عنوان بريد إلكتروني"
       ],
-      "${ planNumberOfEmails } email addresses per user": [
+      "${ planNumberOfEmails } email address per user": [
         "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم",
         "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم",
         "${ planNumberOfEmails } عنوانا بريد إلكتروني لكل مستخدم",
@@ -28557,7 +28532,7 @@
         "${ planNumberOfEmails } عنوانًا بريد إلكتروني لكل مستخدم",
         "${ planNumberOfEmails } عنوان بريد إلكتروني لكل مستخدم"
       ],
-      "${ planNumberOfUsers } users": [
+      "${ planNumberOfUsers } user": [
         "${ planNumberOfUsers } مستخدم",
         "${ planNumberOfUsers } مستخدم",
         "${ planNumberOfUsers } مستخدمان",
@@ -28751,7 +28726,7 @@
       "Version history": [
         "سجل الإصدارات"
       ],
-      "Video meetings, up to ${ PAID_PREMIUM_MAX_PARTICIPANTS } participants": [
+      "Video meetings, up to ${ PAID_PREMIUM_MAX_PARTICIPANTS } participant": [
         "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشارك",
         "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشارك",
         "اجتماعات فيديو، حتى ${ PAID_PREMIUM_MAX_PARTICIPANTS } مشاركين",
@@ -29070,7 +29045,7 @@
       "Locale updated": [
         "تم تحديث اللغة"
       ],
-      "Migration started for ${ n } users": [
+      "Migration started for ${ n } user": [
         "بدأ ترحيل ${ n } من المستخدمين.",
         "بدأ ترحيل ${ n } مستخدم.",
         "بدأ ترحيل ${ n } مستخدمين.",
@@ -29503,7 +29478,7 @@
       ]
     },
     "Time unit": {
-      "${ ceilDays } days": [
+      "${ ceilDays } day": [
         "${ ceilDays } أيام",
         "${ ceilDays } يوم",
         "${ ceilDays } يومين",
@@ -29511,7 +29486,7 @@
         "${ ceilDays } يومًا",
         "${ ceilDays } يوم"
       ],
-      "${ ceilHours } hours": [
+      "${ ceilHours } hour": [
         "${ ceilHours } ساعة",
         "${ ceilHours } ساعة",
         "${ ceilHours } ساعتين",
@@ -29519,7 +29494,7 @@
         "${ ceilHours } ساعةً",
         "${ ceilHours } ساعة"
       ],
-      "${ ceilMinutes } minutes": [
+      "${ ceilMinutes } minute": [
         "${ ceilMinutes } دقيقة",
         "${ ceilMinutes } دقيقة",
         "${ ceilMinutes } دقيقتين",
@@ -29527,7 +29502,7 @@
         "${ ceilMinutes } دقيقةً",
         "${ ceilMinutes } دقيقة"
       ],
-      "${ seconds } seconds": [
+      "${ seconds } second": [
         "${ seconds } ثوانٍ",
         "${ seconds } ثانية",
         "${ seconds } ثانيتين",
@@ -29563,7 +29538,7 @@
       ]
     },
     "Time unit for duration; vocalized in the time picker": {
-      "${ hours } hours": [
+      "${ hours } hour": [
         "${ hours } ساعة",
         "${ hours } ساعة",
         "${ hours } ساعتان",
@@ -29571,7 +29546,7 @@
         "${ hours } ساعة",
         "${ hours } ساعة"
       ],
-      "${ hoursInt }.5 hours": [
+      "${ hoursInt }.5 hour": [
         "${ hoursInt }.5 ساعة",
         "${ hoursInt }.5 ساعة",
         "${ hoursInt }.5 ساعة",
@@ -29579,7 +29554,7 @@
         "${ hoursInt }.5 ساعة",
         "${ hoursInt }.5 ساعة"
       ],
-      "${ minutes } minutes": [
+      "${ minutes } minute": [
         "${ minutes } دقيقة",
         "${ minutes } دقيقة",
         "${ minutes } دقيقتان",
@@ -29609,7 +29584,7 @@
       "${ feature } is now active": [
         "تم تفعيل ${ feature } الآن"
       ],
-      "${ friendsInvited } Friends invited": [
+      "${ friendsInvited } Friend invited": [
         "${ friendsInvited } من الأصدقاء تمت دعوتهم",
         "${ friendsInvited } صديق تمت دعوته",
         "${ friendsInvited } صديقان تمت دعوتهما",
@@ -29617,7 +29592,7 @@
         "${ friendsInvited } صديقًا تمت دعوتهم",
         "${ friendsInvited } صديق تمت دعوتهم"
       ],
-      "${ friendsSubscribed } Friends subscribed": [
+      "${ friendsSubscribed } Friend subscribed": [
         "${ friendsSubscribed } من الأصدقاء اشتركوا",
         "${ friendsSubscribed } صديق اشترك",
         "${ friendsSubscribed } صديقان اشتركا",
@@ -29745,7 +29720,7 @@
       "Add ${ PASS_APP_NAME } to your browser": [
         "إضافة ${ PASS_APP_NAME } إلى متصفحك"
       ],
-      "Add ${ totalServerCount } servers?": [
+      "Add ${ totalServerCount } server?": [
         "إضافة ${ totalServerCount } خادم؟",
         "إضافة خادم واحد (${ totalServerCount })؟",
         "إضافة خادمين (${ totalServerCount })؟",
@@ -29984,7 +29959,7 @@
       "Browser extensions": [
         "ملحقات المتصفح"
       ],
-      "Businesses invited": [
+      "Business invited": [
         "لم تتم دعوة أي مؤسسة",
         "مؤسسة مدعوة",
         "مؤسستان مدعوتان",
@@ -29992,7 +29967,7 @@
         "مؤسسة مدعوة",
         "مؤسسة مدعوة"
       ],
-      "Businesses signed up": [
+      "Business signed up": [
         "لم تسجّل أي مؤسسة",
         "مؤسسة سجّلت",
         "مؤسستان سجلتا",
@@ -30189,7 +30164,7 @@
       "Coupon": [
         "قسيمة"
       ],
-      "Create ${ selectedUserIds.length } users": [
+      "Create ${ selectedUserIds.length } user": [
         "إنشاء ${ selectedUserIds.length } مستخدم",
         "إنشاء ${ selectedUserIds.length } مستخدم",
         "إنشاء ${ selectedUserIds.length } مستخدمين",
@@ -30386,7 +30361,7 @@
       "Delete service account?": [
         "حذف حساب الخدمة؟"
       ],
-      "Delete the server (you will still be able to recover it for ${ days } days)": [
+      "Delete the server (you will still be able to recover it for ${ days } day)": [
         "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومًا)",
         "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يوم)",
         "حذف الخادم (سيظل بإمكانك استرداده لمدة ${ days } يومين)",
@@ -30661,7 +30636,7 @@
       "External PGP settings": [
         "إعدادات PGP الخارجية"
       ],
-      "Failed to create ${ failedUsers.length } user accounts.": [
+      "Failed to create ${ failedUsers.length } user\naccount.": [
         "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم.",
         "تعذّر إنشاء ${ failedUsers.length } حساب مستخدم.",
         "تعذّر إنشاء ${ failedUsers.length } حسابَي مستخدم.",
@@ -30864,7 +30839,7 @@
       "Import and export": [
         "الاستيراد والتصدير"
       ],
-      "Import as simple events?": [
+      "Import as simple event?": [
         "استيراد كأحداث بسيطة؟",
         "استيراد كحدث بسيط؟",
         "استيراد كحدثين بسيطين؟",
@@ -31192,9 +31167,6 @@
       ],
       "Pause list": [
         "قائمة الإيقاف المؤقت"
-      ],
-      "Pay as you go": [
-        "الدفع حسب الاستخدام"
       ],
       "Pay invoice": [
         "دفع الفاتورة"
@@ -31673,7 +31645,7 @@
       "Success": [
         "نجاح"
       ],
-      "Successfully created ${ n } user accounts": [
+      "Successfully created ${ n } user account": [
         "لم يتم إنشاء أي حساب مستخدم (${ n })",
         "تم إنشاء حساب مستخدم واحد (${ n }) بنجاح",
         "تم إنشاء حسابَي مستخدم (${ n }) بنجاح",
@@ -32530,7 +32502,7 @@
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "ربما وصل حسابك الخارجي إلى حد عرض النطاق الترددي على مدار 24 ساعة. ستتم محاولة متابعة الاستيراد من خلال ${ BRAND_NAME } في أقرب وقت ممكن."
       ],
-      "Your organization has reached its limit of ${ maxServiceAccounts } service accounts.": [
+      "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
         "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة.",
         "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حساب خدمة.",
         "بلغت مؤسستك حدها الأقصى البالغ ${ maxServiceAccounts } حسابَي خدمة.",
@@ -32795,7 +32767,7 @@
       "Confirm all": [
         "تأكيد الكل"
       ],
-      "Could not enable admin access for ${ n } users": [
+      "Could not enable admin access for ${ n } user": [
         "تعذر تفعيل وصول المسؤول لـ ${ n } مستخدم",
         "تعذر تفعيل وصول المسؤول لمستخدم واحد ${ n }",
         "تعذر تفعيل وصول المسؤول لمستخدِمَين ${ n }",
@@ -32842,7 +32814,7 @@
       "Request user permission for data access": [
         "طلب إذن المستخدم للوصول إلى البيانات"
       ],
-      "Review their accounts now.": [
+      "Review their account now.": [
         "مراجعة حساباتهم الآن.",
         "مراجعة حسابهم الآن.",
         "مراجعة حسابيهما الآن.",
@@ -32886,7 +32858,7 @@
       "You can ${ reject } this request if you do not wish to proceed.": [
         "يمكنك ${ reject } هذا الطلب إذا كنت لا ترغب في المتابعة."
       ],
-      "You can safely remove these users from your organization.": [
+      "You can safely remove this user from your organization.": [
         "يمكن إزالة هؤلاء المستخدمين بأمان من المؤسسة.",
         "يمكن إزالة هذا المستخدم بأمان من المؤسسة.",
         "يمكن إزالة هذين المستخدمين بأمان من المؤسسة.",
@@ -32913,7 +32885,7 @@
       "Upgrade to ${ passPlusPlanName } to get unlimited hide-my-email aliases": [
         "الترقية إلى ${ passPlusPlanName } للحصول على عدد غير محدود من الأسماء المستعارة لـ hide-my-email"
       ],
-      "Upgrade to ${ planName } to connect up to ${ n } devices to the VPN at once": [
+      "Upgrade to ${ planName } to connect up to ${ n } device to the VPN at once": [
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } أجهزة بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهاز واحد (${ n }) بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل ما يصل إلى جهازين (${ n }) بالـ VPN في وقت واحد",
@@ -33136,7 +33108,7 @@
       ]
     },
     "Validation": {
-      "Password must contain at least ${ MIN_PASSWORD_LENGTH } characters": [
+      "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
         "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
         "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } من الأحرف على الأقل.",
@@ -33144,7 +33116,7 @@
         "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرفًا على الأقل.",
         "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل."
       ],
-      "Try a shorter username (${ n } characters max)": [
+      "Try a shorter username (${ n } character max)": [
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
         "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفين)",
@@ -33313,7 +33285,7 @@
       ]
     },
     "VPN Plan Feature": {
-      "${ n } devices": [
+      "${ n } device": [
         "${ n } جهاز",
         "${ n } جهاز",
         "${ n } جهازين",
@@ -33321,15 +33293,7 @@
         "${ n } جهازًا",
         "${ n } جهاز"
       ],
-      "${ n } VPN connections": [
-        "${ n } اتصال VPN",
-        "${ n } اتصال VPN",
-        "اتصالا VPN (${ n })",
-        "${ n } اتصالات VPN",
-        "${ n } اتصالًا VPN",
-        "${ n } اتصال VPN"
-      ],
-      "${ n }+ servers": [
+      "${ n } server": [
         "${ n }+ خادم",
         "${ n } خادم",
         "خادمان (${ n }+)",
@@ -33337,7 +33301,15 @@
         "${ n }+ خادمًا",
         "${ n }+ خادم"
       ],
-      "${ numberOfCountries } countries": [
+      "${ n } VPN connection": [
+        "${ n } اتصال VPN",
+        "${ n } اتصال VPN",
+        "اتصالا VPN (${ n })",
+        "${ n } اتصالات VPN",
+        "${ n } اتصالًا VPN",
+        "${ n } اتصال VPN"
+      ],
+      "${ numberOfCountries } country": [
         "${ numberOfCountries } دولة",
         "${ numberOfCountries } دولة",
         "${ numberOfCountries } دولتين",
@@ -33345,7 +33317,7 @@
         "${ numberOfCountries } دولةً",
         "${ numberOfCountries } دولة"
       ],
-      "${ numberOfServers } across ${ numberOfCountries }+ countries": [
+      "${ numberOfServers } across ${ numberOfCountries } country": [
         "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا",
         "${ numberOfServers } عبر ${ numberOfCountries } بلد",
         "${ numberOfServers } عبر ${ numberOfCountries }+ بلدين",
@@ -33353,7 +33325,7 @@
         "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا",
         "${ numberOfServers } عبر ${ numberOfCountries }+ بلدًا"
       ],
-      "${ numberOfServers } in ${ numberOfCountries } countries": [
+      "${ numberOfServers } in ${ numberOfCountries } country": [
         "${ numberOfServers } في ${ numberOfCountries } بلدان",
         "${ numberOfServers } في ${ numberOfCountries } بلد",
         "${ numberOfServers } في بلدين (${ numberOfCountries })",
@@ -33361,7 +33333,7 @@
         "${ numberOfServers } في ${ numberOfCountries } بلدًا",
         "${ numberOfServers } في ${ numberOfCountries } بلد"
       ],
-      "Auto-selects from ${ numberOfCountries } countries": [
+      "Auto-selects from ${ numberOfCountries } country": [
         "يختار تلقائيًا من ${ numberOfCountries } بلد",
         "يختار تلقائيًا من بلد واحد (${ numberOfCountries })",
         "يختار تلقائيًا من بلدين (${ numberOfCountries })",
@@ -33369,7 +33341,7 @@
         "يختار تلقائيًا من ${ numberOfCountries } بلدًا",
         "يختار تلقائيًا من ${ numberOfCountries } بلد"
       ],
-      "Servers in ${ numberOfCountries }+ countries": [
+      "Servers in ${ numberOfCountries }+ country": [
         "خوادم في ${ numberOfCountries }+ من البلدان",
         "خوادم في ${ numberOfCountries }+ بلد",
         "خوادم في ${ numberOfCountries }+ بلدين",
@@ -33438,7 +33410,7 @@
       ]
     },
     "vpn_signup_three_plans: Info": {
-      "for ${ cycle } months": [
+      "for ${ cycle } month": [
         "لمدة ${ cycle } شهر",
         "لمدة ${ cycle } شهر",
         "لمدة ${ cycle } شهرين",
@@ -33474,7 +33446,7 @@
       ]
     },
     "wallet_signup_2024: Info": {
-      "${ n } ${ BRAND_NAME } email addresses": [
+      "${ n } ${ BRAND_NAME } email address": [
         "${ n } من عناوين البريد الإلكتروني من ${ BRAND_NAME }",
         "عنوان بريد إلكتروني واحد (${ n }) من ${ BRAND_NAME }",
         "عنوانا بريد إلكتروني (${ n }) من ${ BRAND_NAME }",
@@ -33482,7 +33454,7 @@
         "${ n } عنوان بريد إلكتروني من ${ BRAND_NAME }",
         "${ n } عنوان بريد إلكتروني من ${ BRAND_NAME }"
       ],
-      "${ n } accounts per wallet": [
+      "${ n } account per wallet": [
         "${ n } من الحسابات لكل محفظة",
         "${ n } حساب لكل محفظة",
         "${ n } حسابان لكل محفظة",
@@ -33490,7 +33462,7 @@
         "${ n } حسابًا لكل محفظة",
         "${ n } حساب لكل محفظة"
       ],
-      "${ n } wallets": [
+      "${ n } wallet": [
         "${ n } من المحافظ",
         "${ n } محفظة",
         "${ n } محفظتان",
@@ -33685,7 +33657,7 @@
       "You will not see this import record in the list anymore.": [
         "لن يظهر سجل الاستيراد هذا في القائمة بعد الآن."
       ],
-      "Your current plan allows up to ${ maxMembers } users. To migrate additional users, add more seats to your subscription.": [
+      "Your current plan allows up to ${ maxMembers } user. To migrate additional users, add more seats to your subscription.": [
         "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } من المستخدمين. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
         "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدم. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
         "تتيح خطتك الحالية ما يصل إلى ${ maxMembers } مستخدمين. لترحيل مستخدمين إضافيين، يمكنك إضافة المزيد من المقاعد إلى اشتراكك.",
@@ -33720,7 +33692,7 @@
       ]
     },
     "Weekly recurring event, frequency": {
-      "Every ${ interval } weeks on ${ multipleDaysString }": [
+      "Every ${ interval } week on ${ multipleDaysString }": [
         "كل ${ interval } أسبوعٍ في ${ multipleDaysString }",
         "كل ${ interval } أسبوعٍ واحدٍ في ${ multipleDaysString }",
         "كل ${ interval } أسبوعين في ${ multipleDaysString }",
@@ -33728,7 +33700,7 @@
         "كل ${ interval } أسبوعًا في ${ multipleDaysString }",
         "كل ${ interval } أسبوع في ${ multipleDaysString }"
       ],
-      "Every ${ interval } weeks on all days": [
+      "Every ${ interval } week on all days": [
         "كل ${ interval } أسبوع في جميع الأيام",
         "كل ${ interval } أسبوع في جميع الأيام",
         "كل ${ interval } أسبوعين في جميع الأيام",
@@ -33736,7 +33708,7 @@
         "كل ${ interval } أسبوعًا في جميع الأيام",
         "كل ${ interval } أسبوع في جميع الأيام"
       ],
-      "Every ${ interval } weeks on Friday": [
+      "Every ${ interval } week on Friday": [
         "كل ${ interval } أسبوع يوم الجمعة",
         "كل ${ interval } أسبوع يوم الجمعة",
         "كل ${ interval } أسبوعين يوم الجمعة",
@@ -33744,7 +33716,7 @@
         "كل ${ interval } أسبوعًا يوم الجمعة",
         "كل ${ interval } أسبوع يوم الجمعة"
       ],
-      "Every ${ interval } weeks on Monday": [
+      "Every ${ interval } week on Monday": [
         "يوم الاثنين، كل ${ interval } أسبوع",
         "مرة كل ${ interval } أسبوع يوم الاثنين",
         "يوم الاثنين، مرة كل ${ interval } أسبوعين",
@@ -33752,7 +33724,7 @@
         "يوم الاثنين، مرة كل ${ interval } أسبوعًا",
         "يوم الاثنين، مرة كل ${ interval } أسبوع"
       ],
-      "Every ${ interval } weeks on Monday, ${ timesString }": [
+      "Every ${ interval } week on Monday, ${ timesString }": [
         "يوم الاثنين: كل ${ interval } أسبوع، ${ timesString }",
         "كل ${ interval } أسبوع يوم الاثنين، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الاثنين، ${ timesString }",
@@ -33760,7 +33732,7 @@
         "كل ${ interval } أسبوعًا يوم الاثنين، ${ timesString }",
         "يوم الاثنين كل ${ interval } أسبوع، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Saturday": [
+      "Every ${ interval } week on Saturday": [
         "كل ${ interval } أسبوع يوم السبت",
         "كل ${ interval } أسبوع يوم السبت",
         "كل ${ interval } أسبوعين يوم السبت",
@@ -33768,7 +33740,7 @@
         "كل ${ interval } أسبوعًا يوم السبت",
         "كل ${ interval } أسبوع يوم السبت"
       ],
-      "Every ${ interval } weeks on Sunday": [
+      "Every ${ interval } week on Sunday": [
         "كل ${ interval } أسبوع يوم الأحد",
         "كل ${ interval } أسبوع يوم الأحد",
         "كل ${ interval } أسبوعين يوم الأحد",
@@ -33776,7 +33748,7 @@
         "كل ${ interval } أسبوعًا يوم الأحد",
         "كل ${ interval } أسبوع يوم الأحد"
       ],
-      "Every ${ interval } weeks on Sunday, ${ timesString }": [
+      "Every ${ interval } week on Sunday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم الأحد، ${ timesString }",
         "كل ${ interval } أسبوع واحد يوم الأحد، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الأحد، ${ timesString }",
@@ -33784,7 +33756,7 @@
         "كل ${ interval } أسبوعًا يوم الأحد، ${ timesString }",
         "كل ${ interval } أسبوع يوم الأحد، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Thursday": [
+      "Every ${ interval } week on Thursday": [
         "كل ${ interval } أسبوع يوم الخميس",
         "كل ${ interval } أسبوع يوم الخميس",
         "كل ${ interval } أسبوعين يوم الخميس",
@@ -33792,7 +33764,7 @@
         "كل ${ interval } أسبوعًا يوم الخميس",
         "كل ${ interval } أسبوع يوم الخميس"
       ],
-      "Every ${ interval } weeks on Tuesday": [
+      "Every ${ interval } week on Tuesday": [
         "يوم الثلاثاء، كل ${ interval } أسبوع",
         "مرة كل ${ interval } أسبوع يوم الثلاثاء",
         "يوم الثلاثاء، مرة كل ${ interval } أسبوعين",
@@ -33800,7 +33772,7 @@
         "يوم الثلاثاء، مرة كل ${ interval } أسبوعًا",
         "يوم الثلاثاء، مرة كل ${ interval } أسبوع"
       ],
-      "Every ${ interval } weeks on Tuesday, ${ timesString }": [
+      "Every ${ interval } week on Tuesday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }",
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الثلاثاء، ${ timesString }",
@@ -33808,7 +33780,7 @@
         "كل ${ interval } أسبوعًا يوم الثلاثاء، ${ timesString }",
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Wednesday": [
+      "Every ${ interval } week on Wednesday": [
         "كل ${ interval } أسبوع يوم الأربعاء",
         "كل ${ interval } أسبوع يوم الأربعاء",
         "كل ${ interval } أسبوعين يوم الأربعاء",
@@ -33845,7 +33817,7 @@
       ]
     },
     "Weekly recurring event, frequency (times)": {
-      "Every ${ interval } weeks on ${ multipleDaysString }, ${ timesString }": [
+      "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }",
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }",
         "كل ${ interval } أسبوعين في ${ multipleDaysString }، ${ timesString }",
@@ -33853,7 +33825,7 @@
         "كل ${ interval } أسبوعًا في ${ multipleDaysString }، ${ timesString }",
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ timesString }"
       ],
-      "Every ${ interval } weeks on all days, ${ timesString }": [
+      "Every ${ interval } week on all days, ${ timesString }": [
         "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }",
         "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }",
         "كل ${ interval } أسبوعين في جميع الأيام، ${ timesString }",
@@ -33861,7 +33833,7 @@
         "كل ${ interval } أسبوعًا في جميع الأيام، ${ timesString }",
         "كل ${ interval } أسبوع في جميع الأيام، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Friday, ${ timesString }": [
+      "Every ${ interval } week on Friday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }",
         "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الجمعة، ${ timesString }",
@@ -33869,7 +33841,7 @@
         "كل ${ interval } أسبوعًا يوم الجمعة، ${ timesString }",
         "كل ${ interval } أسبوع يوم الجمعة، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Saturday, ${ timesString }": [
+      "Every ${ interval } week on Saturday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم السبت، ${ timesString }",
         "كل ${ interval } أسبوع يوم السبت، ${ timesString }",
         "كل ${ interval } أسبوعين يوم السبت، ${ timesString }",
@@ -33877,7 +33849,7 @@
         "كل ${ interval } أسبوعًا يوم السبت، ${ timesString }",
         "كل ${ interval } أسبوع يوم السبت، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Thursday, ${ timesString }": [
+      "Every ${ interval } week on Thursday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم الخميس، ${ timesString }",
         "كل ${ interval } أسبوع يوم الخميس، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الخميس، ${ timesString }",
@@ -33885,7 +33857,7 @@
         "كل ${ interval } أسبوعًا يوم الخميس، ${ timesString }",
         "كل ${ interval } أسبوع يوم الخميس، ${ timesString }"
       ],
-      "Every ${ interval } weeks on Wednesday, ${ timesString }": [
+      "Every ${ interval } week on Wednesday, ${ timesString }": [
         "كل ${ interval } أسبوع يوم الأربعاء، ${ timesString }",
         "كل ${ interval } أسبوع يوم الأربعاء، ${ timesString }",
         "كل ${ interval } أسبوعين يوم الأربعاء، ${ timesString }",
@@ -33922,7 +33894,7 @@
       ]
     },
     "Weekly recurring event, frequency (until)": {
-      "Every ${ interval } weeks on ${ multipleDaysString }, ${ untilString }": [
+      "Every ${ interval } week on ${ multipleDaysString }, ${ untilString }": [
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }",
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }",
         "كل ${ interval } أسبوعين في ${ multipleDaysString }، ${ untilString }",
@@ -33930,7 +33902,7 @@
         "كل ${ interval } أسبوعًا في ${ multipleDaysString }، ${ untilString }",
         "كل ${ interval } أسبوع في ${ multipleDaysString }، ${ untilString }"
       ],
-      "Every ${ interval } weeks on all days, ${ untilString }": [
+      "Every ${ interval } week on all days, ${ untilString }": [
         "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }",
         "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }",
         "كل ${ interval } أسبوعين في جميع الأيام، ${ untilString }",
@@ -33938,7 +33910,7 @@
         "كل ${ interval } أسبوعًا في جميع الأيام، ${ untilString }",
         "كل ${ interval } أسبوع في جميع الأيام، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Friday, ${ untilString }": [
+      "Every ${ interval } week on Friday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }",
         "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الجمعة، ${ untilString }",
@@ -33946,7 +33918,7 @@
         "كل ${ interval } أسبوعًا يوم الجمعة، ${ untilString }",
         "كل ${ interval } أسبوع يوم الجمعة، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Monday, ${ untilString }": [
+      "Every ${ interval } week on Monday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }",
         "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الاثنين، ${ untilString }",
@@ -33954,7 +33926,7 @@
         "كل ${ interval } أسبوعًا يوم الاثنين، ${ untilString }",
         "كل ${ interval } أسبوع يوم الاثنين، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Saturday, ${ untilString }": [
+      "Every ${ interval } week on Saturday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم السبت، ${ untilString }",
         "كل ${ interval } أسبوع يوم السبت، ${ untilString }",
         "كل ${ interval } أسبوعين يوم السبت، ${ untilString }",
@@ -33962,7 +33934,7 @@
         "كل ${ interval } أسبوعًا يوم السبت، ${ untilString }",
         "كل ${ interval } أسبوع يوم السبت، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Sunday, ${ untilString }": [
+      "Every ${ interval } week on Sunday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الأحد، ${ untilString }",
         "كل ${ interval } أسبوع يوم الأحد، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الأحد، ${ untilString }",
@@ -33970,7 +33942,7 @@
         "كل ${ interval } أسبوعًا يوم الأحد، ${ untilString }",
         "كل ${ interval } أسبوع يوم الأحد، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Thursday, ${ untilString }": [
+      "Every ${ interval } week on Thursday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الخميس، ${ untilString }",
         "كل ${ interval } أسبوع يوم الخميس، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الخميس، ${ untilString }",
@@ -33978,7 +33950,7 @@
         "كل ${ interval } أسبوعًا يوم الخميس، ${ untilString }",
         "كل ${ interval } أسبوع يوم الخميس، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Tuesday, ${ untilString }": [
+      "Every ${ interval } week on Tuesday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }",
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الثلاثاء، ${ untilString }",
@@ -33986,7 +33958,7 @@
         "كل ${ interval } أسبوعًا يوم الثلاثاء، ${ untilString }",
         "كل ${ interval } أسبوع يوم الثلاثاء، ${ untilString }"
       ],
-      "Every ${ interval } weeks on Wednesday, ${ untilString }": [
+      "Every ${ interval } week on Wednesday, ${ untilString }": [
         "كل ${ interval } أسبوع يوم الأربعاء، ${ untilString }",
         "كل ${ interval } أسبوع يوم الأربعاء، ${ untilString }",
         "كل ${ interval } أسبوعين يوم الأربعاء، ${ untilString }",
@@ -34046,7 +34018,7 @@
       ]
     },
     "Yearly recurring event, frequency": {
-      "Every ${ interval } years": [
+      "Every ${ interval } year": [
         "كل ${ interval } سنة",
         "كل ${ interval } سنة",
         "كل ${ interval } سنتين",
@@ -34059,7 +34031,7 @@
       ]
     },
     "Yearly recurring event, frequency (times)": {
-      "Every ${ interval } years, ${ timesString }": [
+      "Every ${ interval } year, ${ timesString }": [
         "كل ${ interval } سنة، ${ timesString }",
         "كل سنة (${ interval })، ${ timesString }",
         "كل سنتين (${ interval })، ${ timesString }",
@@ -34072,7 +34044,7 @@
       ]
     },
     "Yearly recurring event, frequency (until)": {
-      "Every ${ interval } years, ${ untilString }": [
+      "Every ${ interval } year, ${ untilString }": [
         "كل ${ interval } سنة، ${ untilString }",
         "كل سنة (${ interval })، ${ untilString }",
         "كل سنتين (${ interval })، ${ untilString }",

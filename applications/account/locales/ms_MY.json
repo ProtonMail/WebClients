@@ -12002,12 +12002,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Dengan menghidupkan ini, anda hanya boleh log masuk dengan nama pengguna anda, **${ username }**, atau dengan **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Panggilan ke API ${ LUMO_APP_NAME } oleh organisasi anda."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Panggilan ke API ${ TRANSLATE_APP_NAME } oleh organisasi anda. Panggilan ini dibayar daripada kredit yang sama seperti API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Bolehkah anda mengakses sesi aktif anda?"
       ],
@@ -12040,12 +12034,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Perubahan bahasa dan masa lalai anda akan dipaparkan pada web. Untuk menukar lalai bagi apl mudah alih, buka tetapan pada peranti anda."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Aksara dianggarkan daripada token yang dicaj, pada ${ ESTIMATED_CHARACTERS_PER_TOKEN } aksara setiap token. Kredit yang digunakan adalah tepat."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Aksara yang diterjemah dan kredit yang digunakan oleh setiap ahli dalam 30 hari lalu, dan siapa yang boleh menggunakan API. Aksara dianggarkan daripada token yang dibilkan."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Semak sama ada frasa pemulihan anda boleh digunakan untuk memulihkan akaun anda sepenuhnya."
@@ -13697,9 +13685,6 @@
       "Password verified": [
         "Kata laluan telah disahkan"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Bayar hanya untuk aksara yang anda hantar untuk diterjemah. Harga dalam kredit bagi setiap 1 juta aksara."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Pembayaran dilindungi dengan penyulitan TLS dan undang-undang privasi Switzerland."
       ],
@@ -14753,9 +14738,6 @@
       "Today": [
         "Hari ini"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Token dan kredit yang digunakan oleh setiap ahli dalam 30 hari terakhir, dan siapa yang boleh menggunakan API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Tambah nilai baki API ${ LUMO_SHORT_APP_NAME }. Penggunaan API ditolak daripada baki ini."
       ],
@@ -15619,12 +15601,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Pelayar anda menyekat tab baharu."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Panggilan anda ke API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Panggilan anda ke API ${ TRANSLATE_APP_NAME }. Panggilan ini dibayar daripada kredit yang sama seperti API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Data anda sedia untuk diimport daripada ${ importedEmailAddressStrong } ke akaun ${ BRAND_NAME } anda."
@@ -16835,15 +16811,6 @@
       "Category": [
         "Kategori"
       ],
-      "Characters": [
-        "Aksara"
-      ],
-      "Characters in": [
-        "Aksara masuk"
-      ],
-      "Characters out": [
-        "Aksara keluar"
-      ],
       "Choose a name for the generated certificate file": [
         "Pilih nama untuk fail sijil yang dijana"
       ],
@@ -17350,9 +17317,6 @@
       ],
       "Inherit color from parent folder": [
         "Warisi warna daripada folder induk"
-      ],
-      "Input": [
-        "Masukan"
       ],
       "Input tokens": [
         "Token masukan"
@@ -18140,9 +18104,6 @@
       "Token name": [
         "Nama token"
       ],
-      "Tokens": [
-        "Token"
-      ],
       "Total": [
         "Jumlah"
       ],
@@ -18153,7 +18114,7 @@
         "Transaksi"
       ],
       "Transactions - Receipts, bookings, bills, and orders": [
-        "Transaksi: penerimaan, tempahan, bil dan pesanan"
+        "Transaksi: resit, tempahan, bil dan pesanan"
       ],
       "Two-password mode": [
         "Mod dua kata laluan"
@@ -29389,9 +29350,6 @@
       ],
       "Pause list": [
         "Senarai jeda"
-      ],
-      "Pay as you go": [
-        "Bayar ikut guna"
       ],
       "Pay invoice": [
         "Bayar invois"

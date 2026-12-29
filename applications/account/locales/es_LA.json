@@ -176,7 +176,7 @@
         "Legado digital"
       ],
       "Downgrade to Free": [
-        "Degradar a Free"
+        "Cambiar a un plan inferior: Free"
       ],
       "Download apps": [
         "Descargar aplicaciones"
@@ -191,10 +191,10 @@
         "Activar o desactivar aplicaciones para los miembros"
       ],
       "Encryption backup file": [
-        "Archivo de copia de seguridad de encriptación"
+        "Archivo de copia de seguridad de cifrado"
       ],
       "Encryption backup in this browser": [
-        "Copia de seguridad de encriptación en este navegador"
+        "Copia de seguridad de cifrado en este navegador"
       ],
       "Export messages": [
         "Exportar mensajes"
@@ -1119,7 +1119,7 @@
         "Listo"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "degradar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "cambiar a un plan inferior (${ PLAN_NAMES[PLANS.PASS_BASIC] })"
       ],
       "Download": [
         "Descargar"
@@ -4041,7 +4041,7 @@
         "Todas las funciones premium de ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar y degradar"
+        "Cancelar y cambiar a un plan inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Almacenamiento en la nube e intercambio de archivos grandes"
@@ -4292,7 +4292,7 @@
         "Acceso a búsqueda web"
       ],
       "Zero-access encryption": [
-        "Encriptación de acceso cero"
+        "Cifrado de acceso cero"
       ]
     },
     "collider_2025: Feature": {
@@ -6371,7 +6371,7 @@
         "Use un método de recuperación para restablecer su contraseña"
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use esta guía para que su organización se beneficie inmediatamente de la encriptación y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
+        "Use esta guía para que su organización se beneficie inmediatamente del cifrado y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
       ],
       "We can't access ${ boldEmails } anymore.": [
         "Ya no podemos acceder a ${ boldEmails }."
@@ -7324,7 +7324,7 @@
         "Por motivos de compatibilidad, el cifrado postcuántico se ha desactivado para ${ boldForwarderEmail }."
       ],
       "For compatibility, post-quantum encryption has been disabled, and a new encryption key has been generated for ${ boldForwarderEmail }.": [
-        "Por motivos de compatibilidad, la encriptación poscuántica se desactivó y se generó una nueva clave de cifrado para ${ boldForwarderEmail }."
+        "Por motivos de compatibilidad, el cifrado poscuántico se desactivó y se generó una nueva clave de cifrado para ${ boldForwarderEmail }."
       ],
       "For compatibility, post-quantum encryption will be disabled for ${ boldForwarderEmail }.": [
         "Por motivos de compatibilidad, el cifrado poscuántico se desactivará para ${ boldForwarderEmail }."
@@ -9177,7 +9177,7 @@
     },
     "Error importing contact": {
       "Encryption failed": [
-        "No se pudo encriptar"
+        "No se pudo cifrar"
       ],
       "Missing FN property": [
         "Falta la propiedad FN"
@@ -9226,7 +9226,7 @@
         "Elemento"
       ],
       "Encryption failed": [
-        "Error de encriptación"
+        "Error de cifrado"
       ],
       "Event": [
         "Evento"
@@ -11153,7 +11153,7 @@
         "${ BRAND_NAME } se financia de forma independiente y opera sin publicidad. A continuación se muestran ejemplos de cómo se ha usado esta independencia en la práctica."
       ],
       "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
-        "${ BRAND_NAME } es la privacidad en la que puede confiar, garantizada por una encriptación sólida, código abierto y leyes de privacidad suizas. Creemos que nadie debería poder explotar los datos, y punto. Nuestra tecnología y negocio se basan en esta definición de privacidad fundamentalmente más fuerte."
+        "${ BRAND_NAME } es la privacidad en la que puede confiar, garantizada por un cifrado sólido, código abierto y leyes de privacidad suizas. Creemos que nadie debería poder explotar los datos, y punto. Nuestra tecnología y negocio se basan en esta definición de privacidad fundamentalmente más fuerte."
       ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } nunca comparte su información con terceros. Los datos provienen de los propios análisis de ${ BRAND_NAME } y Constella Intelligence."
@@ -11174,7 +11174,7 @@
         "${ BRAND_NAME } enviará un código de verificación a su teléfono de recuperación. Se pueden aplicar tarifas estándar de mensajes."
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
-        "La tecnología de encriptación de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
+        "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie puede acceder a la contraseña, ni siquiera nosotros."
       ],
       "${ BYOE_FREE_TRIAL_DAYS } day free": [
         "${ BYOE_FREE_TRIAL_DAYS } día gratis",
@@ -12144,12 +12144,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Al activar esto, solo podrá iniciar sesión con su nombre de usuario, **${ username }**, o con **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Llamadas a la API de ${ LUMO_APP_NAME } por su organización."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Llamadas a la API de ${ TRANSLATE_APP_NAME } realizadas por su organización. Se pagan con los mismos créditos que los de la API de ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "¿Puede acceder a su sesión activa?"
       ],
@@ -12182,12 +12176,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Los cambios a su idioma y hora por defecto se reflejan en la web. Para cambiarlos en las aplicaciones móviles, vaya a los ajustes de su dispositivo."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Los caracteres se estiman a partir de los tokens facturados, a razón de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caracteres por token. Los créditos usados son exactos."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Caracteres traducidos y créditos usados por cada miembro en los últimos 30 días y quién puede usar la API. Los caracteres se estiman a partir de los tokens facturados."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Compruebe si su frase de recuperación puede usarse para recuperar su cuenta por completo."
@@ -12556,7 +12544,7 @@
         "¿No aparece nada? No olvide desactivar los bloqueadores de elementos emergentes."
       ],
       "Downgrade": [
-        "Degradar"
+        "Cambiar a un plan inferior"
       ],
       "Download ${ mobileConfigArtifact } and open it on each Mac to install the profile, then approve it in System Settings.": [
         "Descargue ${ mobileConfigArtifact } y ábralo en cada Mac para instalar el perfil, luego apruébelo en Ajustes del Sistema."
@@ -12691,7 +12679,7 @@
         "Activar la copia de seguridad de datos en este dispositivo restaurará el acceso a correos electrónicos, contactos, archivos, contraseñas y cualquier otro dato cifrado en su cuenta después de restablecer la contraseña, simplemente iniciando sesión en este dispositivo."
       ],
       "Encryption setting updated": [
-        "Ajuste de encriptación actualizado"
+        "Ajuste de cifrado actualizado"
       ],
       "End date": [
         "Fecha final"
@@ -12700,7 +12688,7 @@
         "El cifrado de extremo a extremo de correo electrónico está desactivado para este grupo debido a las direcciones externas."
       ],
       "End-to-end email encryption is disabled for this group. It can be enabled.": [
-        "La encriptación de extremo a extremo del correo electrónico está desactivada para este grupo. Se puede activar."
+        "El cifrado de extremo a extremo del correo electrónico está desactivado para este grupo. Se puede activar."
       ],
       "End-to-end encrypted": [
         "Cifrado de extremo a extremo"
@@ -13850,11 +13838,8 @@
       "Password verified": [
         "Contraseña verificada"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Pague solo por los caracteres que envíe para traducir. Precios en créditos por cada millón de caracteres."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
-        "Los pagos están protegidos con encriptación TLS y las leyes de privacidad suizas."
+        "Los pagos están protegidos con cifrado TLS y las leyes de privacidad suizas."
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Premio Editors' Choice de PC Magazine con una calificación de 5 de 5 estrellas"
@@ -14504,7 +14489,7 @@
         "El enlace de verificación de correo electrónico expiró. Inicie sesión para reenviar un enlace de verificación."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Los datos cifrados son un poco más grandes debido a la sobrecarga de la encriptación y las firmas, que garantizan la seguridad de los datos."
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas, que garantizan la seguridad de los datos."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "La información expuesta fue filtrada desde un servicio de terceros. La información de su cuenta de ${ BRAND_NAME } permanece segura y cifrada. ${ learnMoreLink }"
@@ -14914,9 +14899,6 @@
       ],
       "Today": [
         "Hoy"
-      ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Los tokens y créditos usados por cada miembro en los últimos 30 días y quién puede usar la API."
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Recargue su balance de la API de ${ LUMO_SHORT_APP_NAME }. El uso de la API se descuenta de este balance."
@@ -15464,7 +15446,7 @@
         "Ha iniciado sesión en la cuenta ${ memberAddress }."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder degradar el plan."
+        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder cambiar a un plan inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Puede añadir un dominio o subdominio después en Ajustes."
@@ -15794,12 +15776,6 @@
       "Your browser blocked the new tab.": [
         "El navegador bloqueó la pestaña nueva."
       ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Sus llamadas a la API de ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Sus llamadas a la API de ${ TRANSLATE_APP_NAME }. Se pagan con los mismos créditos que los de la API de ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Sus datos están listos para importarse desde ${ importedEmailAddressStrong } a la cuenta de ${ BRAND_NAME }."
       ],
@@ -15897,7 +15873,7 @@
         "Sus detalles de pago están cifrados y seguros"
       ],
       "Your payment details are protected with TLS encryption and Swiss privacy laws.": [
-        "Sus detalles de pago están protegidos con la encriptación TLS y las leyes de privacidad suizas."
+        "Sus detalles de pago están protegidos con el cifrado TLS y las leyes de privacidad suizas."
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El número de teléfono solo se usará para esta verificación única."
@@ -16179,7 +16155,7 @@
         "Descifrado, verificación"
       ],
       "Encryption, decryption, signing, verification": [
-        "Encriptación, descifrado, firma, verificación"
+        "Cifrado, descifrado, firma, verificación"
       ]
     },
     "Key generation": {
@@ -16257,7 +16233,7 @@
     },
     "Keyboard shortcut name": {
       "Add encryption": [
-        "Agregar encriptación"
+        "Agregar cifrado"
       ],
       "Add expiration time": [
         "Agregar tiempo de expiración"
@@ -16496,7 +16472,7 @@
         "Eliminar"
       ],
       "Disables encryption with this key": [
-        "Desactiva la encriptación con esta clave"
+        "Desactiva el cifrado con esta clave"
       ],
       "Disables signature verification and encryption with this key": [
         "Desactiva la verificación de la firma y el cifrado con esta clave"
@@ -16514,7 +16490,7 @@
         "Exportar clave pública"
       ],
       "Makes this the ${ keyStatusBadgeTitles.primary } or ${ keyStatusBadgeTitles.fallback } key for encryption and signing.": [
-        "Hace que esta sea la clave ${ keyStatusBadgeTitles.primary } o ${ keyStatusBadgeTitles.fallback } para encriptación y firma."
+        "Hace que esta sea la clave ${ keyStatusBadgeTitles.primary } o ${ keyStatusBadgeTitles.fallback } para cifrado y firma."
       ],
       "Mark compromised": [
         "Marcar como comprometida"
@@ -16529,7 +16505,7 @@
         "Marcar como obsoleta"
       ],
       "Use for encryption and signing": [
-        "Utilizar para encriptación y firma"
+        "Utilizar para cifrado y firma"
       ]
     },
     "Knowledge base link label": {
@@ -17017,15 +16993,6 @@
       ],
       "Category": [
         "Categoría"
-      ],
-      "Characters": [
-        "Caracteres"
-      ],
-      "Characters in": [
-        "Caracteres de entrada"
-      ],
-      "Characters out": [
-        "Caracteres de salida"
       ],
       "Choose a name for the generated certificate file": [
         "Elija un nombre para el archivo de certificado generado"
@@ -17534,9 +17501,6 @@
       ],
       "Inherit color from parent folder": [
         "Heredar el color de la carpeta principal"
-      ],
-      "Input": [
-        "Entrada"
       ],
       "Input tokens": [
         "Tokens de entrada"
@@ -18325,9 +18289,6 @@
       "Token name": [
         "Nombre de token"
       ],
-      "Tokens": [
-        "Tokens"
-      ],
       "Total": [
         "Total"
       ],
@@ -18775,7 +18736,7 @@
         "Detalles"
       ],
       "Encryption and keys": [
-        "Encriptación y claves"
+        "Cifrado y claves"
       ],
       "Enforcing 2FA for organizations": [
         "Exigir 2FA para organizaciones"
@@ -20037,7 +19998,7 @@
         "Eliminar cuenta"
       ],
       "Downgrade account": [
-        "Degradar cuenta"
+        "Cambiar la cuenta a un plan inferior"
       ],
       "Get ${ BRAND_NAME } for free": [
         "Obtener ${ BRAND_NAME } gratis"
@@ -20657,7 +20618,7 @@
         "Si elimina la cuenta, perderá todas las ventajas que tiene ser ${ visionary } y no podrá volver al mismo plan creando otra cuenta."
       ],
       "If you downgrade your account, you lose all ${ visionary } plan benefits and it won’t be available if you try to subscribe again.": [
-        "Si degrada la cuenta, perderá todas las ventajas que tiene ser ${ visionary } y no podrá volver al mismo plan suscribiéndose de nuevo."
+        "Si cambia la cuenta a un plan inferior, perderá todas las ventajas del plan ${ visionary } y no podrá volver al mismo plan suscribiéndose de nuevo."
       ],
       "If you switch to a different plan, you lose all ${ visionary } plan benefits and won’t be able to switch back to ${ visionary }.": [
         "Si cambia de plan, perderá todas las ventajas que tiene ser ${ visionary } y no podrá volver al plan ${ visionary }."
@@ -20705,7 +20666,7 @@
         "Está disfrutando de un precio promocional en el plan actual. Si elimina la cuenta, perderá el precio promocional y no estará disponible si crea una cuenta nueva."
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
-        "Está disfrutando de un precio promocional en el plan actual. Si degrada la cuenta, perderá el precio promocional y no estará disponible si intenta suscribirse de nuevo."
+        "Está disfrutando de un precio promocional en el plan actual. Si cambia la cuenta a un plan inferior, perderá el precio promocional y no estará disponible si intenta suscribirse de nuevo."
       ]
     },
     "new_plans: Info": {
@@ -20768,7 +20729,7 @@
         "¿Eliminar cuenta?"
       ],
       "Downgrade account?": [
-        "¿Degradar cuenta?"
+        "¿Cambiar la cuenta a un plan inferior?"
       ],
       "Review subscription": [
         "Revisar suscripción"
@@ -21027,7 +20988,7 @@
         "${ n } países"
       ],
       "AES 256-bit VPN encryption": [
-        "Encriptación VPN AES 256-bit"
+        "Cifrado VPN AES 256-bit"
       ],
       "Auto-connect": [
         "Conexión automática"
@@ -22475,7 +22436,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar degradación"
+        "Confirmar cambio a un plan inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Seguir en ${ passBusinessPlanTitle }"
@@ -22569,7 +22530,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Degradar a ${ passBasicPlanTitle }"
+        "Cambiar a un plan inferior (${ passBasicPlanTitle })"
       ]
     },
     "PassFamilyPlan2024": {
@@ -24139,13 +24100,13 @@
         "He estado usando ${ BRAND_NAME } y creo que puede gustarle a su equipo. Es un correo electrónico seguro, almacenamiento en la nube, gestor de contraseñas y VPN que protege su privacidad. Regístrese a través de este enlace para obtener ${ refereeRewardAmount } de descuento en su primer año de ${ BRAND_NAME } for Business: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
-        "Si cancela antes de esa fecha, se le degradará a ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } cuando finalice la prueba. Si no cancela, su plan completo comenzará y obtendrá **${ referrerRewardAmount }** en créditos."
+        "Si cancela antes de esa fecha, cambiará a un plan inferior, ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, cuando finalice la prueba. Si no cancela, su plan completo comenzará y obtendrá **${ referrerRewardAmount }** en créditos."
       ],
       "If you cancel, you will lose your **${ referrerRewardAmount }** credit reward.": [
         "Si cancela, perderá su recompensa de **${ referrerRewardAmount }** en créditos."
       ],
       "If you subscribe before this date, you’ll get **${ referrerRewardAmount }** in credits. If you don’t subscribe, you’ll be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }.": [
-        "Si se suscribe antes de esta fecha, recibirá **${ referrerRewardAmount }** en créditos. Si no se suscribe, se le degradará a ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
+        "Si se suscribe antes de esta fecha, recibirá **${ referrerRewardAmount }** en créditos. Si no se suscribe, cambiará a un plan inferior, ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "Invite friends. Get credits.": [
         "Invite a sus amistades. Obtenga créditos."
@@ -26053,7 +26014,7 @@
         "Con sede en Suiza y conforme al GDPR"
       ],
       "Built-in encryption": [
-        "Encriptación integrada"
+        "Cifrado integrado"
       ],
       "Calendar, password manager, file storage, and VPN included": [
         "Calendario, gestor de contraseñas, almacenamiento de archivos y VPN incluidos"
@@ -26074,7 +26035,7 @@
         "Cifrado de extremo a extremo"
       ],
       "From the team that knows encryption": [
-        "Del equipo que sabe de encriptación"
+        "Del equipo que sabe de cifrado"
       ],
       "Integrated email, calendar, file storage, password manager, and VPN": [
         "Correo electrónico, calendario, almacenamiento de archivos, gestor de contraseñas y VPN integrados"
@@ -27491,7 +27452,7 @@
         "Mantener pago automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea degradar la suscripción o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que degrademos automáticamente la cuenta, lo que provocará la pérdida de muchas funciones."
+        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea cambiar la suscripción a un plan inferior o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que cambiemos automáticamente la cuenta a un plan inferior, lo que provocará la pérdida de muchas funciones."
       ]
     },
     "Subscription saving": {
@@ -29059,7 +29020,7 @@
         "¿No volver a mostrar?"
       ],
       "Downgrade account": [
-        "Degradar cuenta"
+        "Cambiar la cuenta a un plan inferior"
       ],
       "Download ${ app }": [
         "Descargar ${ app }"
@@ -29197,7 +29158,7 @@
         "¿Activar cuenta de servicio?"
       ],
       "Encryption and keys": [
-        "Encriptación y claves"
+        "Cifrado y claves"
       ],
       "Enhance security with 2FA": [
         "Mejore la seguridad con 2FA"
@@ -29761,9 +29722,6 @@
       ],
       "Pause list": [
         "Lista de pausa"
-      ],
-      "Pay as you go": [
-        "Pago por uso"
       ],
       "Pay invoice": [
         "Pagar factura"
@@ -30934,7 +30892,7 @@
         "Guarde esta frase de 12 palabras para desbloquear la cuenta y sus datos cifrados al instante si olvidó la contraseña."
       ],
       "Save an encryption backup file in this browser to recover your data after a password reset": [
-        "Guarde un archivo de copia de seguridad de encriptación en este navegador para recuperar sus datos después de restablecer la contraseña."
+        "Guarde un archivo de copia de seguridad de cifrado en este navegador para recuperar sus datos después de restablecer la contraseña."
       ],
       "Save an encryption backup file to recover your data after a password reset": [
         "Guarde un archivo de copia de seguridad cifrado para recuperar sus datos después de restablecer la contraseña"
@@ -30964,7 +30922,7 @@
         "Muestre la imagen de cada remitente en la lista de mensajes. Se mostrarán las iniciales del remitente si no hay una foto disponible."
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
-        "Las firmas creadas con esta clave son tratadas como inválidas y esta clave no puede usarse para la encriptación"
+        "Las firmas creadas con esta clave son tratadas como inválidas y esta clave no puede usarse para el cifrado"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
         "Algunos de sus datos están bloqueados. Use un método de recuperación para desbloquearlos."
@@ -31024,7 +30982,7 @@
         "Esta es la clave por defecto que utilizan otros usuarios de ${ MAIL_APP_NAME } para cifrar los datos que le envían a usted"
       ],
       "This key cannot be used for encryption": [
-        "Esta clave no puede usarse para encriptación"
+        "Esta clave no puede usarse para cifrado"
       ],
       "This key is encrypted with an old password": [
         "Esta clave está cifrada con una contraseña antigua."
@@ -31117,7 +31075,7 @@
         "Asignado por un grupo. Borre al usuario del grupo para cambiar este rol."
       ],
       "Disables end-to-end email encryption for this group": [
-        "Desactiva la encriptación de correo electrónico de extremo a extremo para este grupo"
+        "Desactiva el cifrado de correo electrónico de extremo a extremo para este grupo"
       ],
       "External address - cannot be granted the roles and permissions assigned to this group.": [
         "Dirección externa: no se pueden otorgar roles y permisos asignados a este grupo."

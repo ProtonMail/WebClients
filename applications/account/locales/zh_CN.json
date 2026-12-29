@@ -3605,6 +3605,14 @@
         "${ appName } 桌面应用"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 iOS 或 iPadOS ${ nextMinimum } 或更高版本。请更新您的设备或使用其他设备。${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 Safari ${ nextMinimum } 或更高版本。请更新 Safari 或改用受支持的浏览器。${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 问题"
@@ -3849,6 +3857,11 @@
       ],
       "Share with anyone": [
         "与他人共享"
+      ]
+    },
+    "Calendar settings sidebar": {
+      "Show ${ remainingItems } more": [
+        "显示剩余 ${ remainingItems } 项"
       ]
     },
     "Calendar share permission label": {
@@ -11023,7 +11036,7 @@
         "${ userName } 通过 ${ groupName } 拥有此角色"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 提供无限的 **Hide-my-email 别名**，并在您的数据遭到泄露时发出**暗网警报**。"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
@@ -11101,7 +11114,7 @@
         "在所有设备之间**同步验证码**"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分！"
       ],
       "**This will disable 2-factor authentication.**": [
         "**这将禁用 2FA！**"
@@ -11110,7 +11123,7 @@
         "**此操作将禁用端到端加密的邮件转发：** 您之后可以重新设置。"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
       ],
       "**Your recovery email alone doesn't allow you to recover your encrypted data** after you reset your password.": [
         "**重置密码后，仅凭密保邮箱将无法恢复加密数据！**"
@@ -11655,12 +11668,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "开启此功能后，您只能使用用户名 **${ username }**，或使用 **${ firstEmail }** 登录。"
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "您组织对 ${ LUMO_APP_NAME } API 的调用。"
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "您组织对 ${ TRANSLATE_APP_NAME } API 的调用。它们与 ${ LUMO_SHORT_APP_NAME } API 使用相同的积分支付。"
-      ],
       "Can you access your active session?": [
         "您能否访问当前活跃的会话？"
       ],
@@ -11693,12 +11700,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "更改默认语言和时间后，网页端会立即生效。若要更改移动应用的默认语言，请前往您设备的设置。"
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "字符数根据计费的 Tokens 估算，每个 Token 按 ${ ESTIMATED_CHARACTERS_PER_TOKEN } 个字符计算。所用积分是准确的。"
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "每位成员最近 30 天翻译的字符数和使用的积分，以及谁可以使用 API。字符数根据计费的 Tokens 估算。"
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "检查您的恢复短语是否可用于完全恢复您的账户。"
@@ -13338,9 +13339,6 @@
       "Password verified": [
         "密码已验证"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "仅需为您发送翻译的字符付费。价格以每 100 万字符的积分计算。"
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "支付安全由 TLS 加密和瑞士隐私法律保障。"
       ],
@@ -13399,7 +13397,7 @@
         "请注意，如果您删除筛选器 ${ nameDeleted }，我们将停止处理由其触发的所有自动化操作。"
       ],
       "please open a support ticket": [
-        "请打开支持票据"
+        "请提交支持工单"
       ],
       "Please open the document to view it.": [
         "请打开文档查看。"
@@ -14124,6 +14122,9 @@
       "This link may be a homograph attack. Please verify this is the link you wish to visit, or don't open it.": [
         "此链接可能使用了欺骗性域名，请确认可靠性后再打开。"
       ],
+      "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
+        "此消息不会送达支持团队。如果您对我们的服务有疑问或需要我们进一步处理，请联系 ${ supportLink }。"
+      ],
       "This name can't be changed later.": [
         "此名称之后无法更改。"
       ],
@@ -14373,9 +14374,6 @@
       "Today": [
         "今天"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "每位成员最近 30 天使用的 Tokens 和积分，以及谁可以使用 API。"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "充值后即可使用余额升级账户或增添服务项目。余额与${ i18nCurrency }等值。"
       ],
@@ -14623,7 +14621,7 @@
         "想详细了解？"
       ],
       "Warning: deleting your account is permanent.": [
-        "警告：删除账户为永久性操作。"
+        "警告：删除账户后将无法恢复。"
       ],
       "We advise you to use official ${ VPN_APP_NAME } applications when possible.": [
         "我们建议尽可能使用官方 ${ VPN_APP_NAME } 客户端。"
@@ -15139,7 +15137,7 @@
         "您将选择一个新的用户名"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll receive the credit reward 1 month after your friend's trial ended.": [
         "您将在好友试用结束 1 个月后获得积分奖励。"
@@ -15227,12 +15225,6 @@
       ],
       "Your browser blocked the new tab.": [
         "您的浏览器阻止打开新标签页！"
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "您对 ${ LUMO_APP_NAME } API 的调用。"
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "您对 ${ TRANSLATE_APP_NAME } API 的调用。它们与 ${ LUMO_SHORT_APP_NAME } API 使用相同的积分支付。"
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "您的数据可以从 ${ importedEmailAddressStrong } 导入 ${ BRAND_NAME } 账户了。"
@@ -16437,15 +16429,6 @@
       "Category": [
         "类别"
       ],
-      "Characters": [
-        "字符数"
-      ],
-      "Characters in": [
-        "输入字符数"
-      ],
-      "Characters out": [
-        "输出字符数"
-      ],
       "Choose a name for the generated certificate file": [
         "输入所创建证书文件的名称"
       ],
@@ -16952,9 +16935,6 @@
       ],
       "Inherit color from parent folder": [
         "颜色与上层文件夹一致"
-      ],
-      "Input": [
-        "输入"
       ],
       "Input tokens": [
         "输入 Token"
@@ -17742,9 +17722,6 @@
       "Token name": [
         "令牌名称"
       ],
-      "Tokens": [
-        "Tokens"
-      ],
       "Total": [
         "总计"
       ],
@@ -17887,7 +17864,7 @@
         "发生了什么？"
       ],
       "What is the main reason you are deleting your account?": [
-        "您删除账户的主要原因是？"
+        "您删除账户的主要原因是什么？"
       ],
       "Who can send to this group address?": [
         "谁可以向该群组地址发送邮件？"
@@ -20871,7 +20848,7 @@
         "**试用后改变主意了？** 在首次付款后 30 天内取消，我们将退还未使用时间的费用。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**您的完整订阅开始后…** 您仍可在 30 天内取消，并获得按比例退款。"
+        "**您的完整订阅开始后...** 您仍可在 30 天内取消，并获得按比例退款。"
       ],
       "Add a payment method": [
         "添加支付方式"
@@ -20911,6 +20888,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "您可以使用 ${ planTitle } 直到试用期结束，并且不会向您收费。"
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "您的 ${ planTitle } 试用将于 ${ boldEndDate } 结束。"
       ],
       "Your free trial has started": [
         "您的免费试用已开始"
@@ -21053,10 +21033,10 @@
         "GNU/Linux"
       ],
       "I found another service that I like better": [
-        "不如别的产品好用"
+        "我找到了更喜欢的其他服务"
       ],
       "I use a different ${ BRAND_NAME } account": [
-        "我要改用其他 ${ BRAND_NAME } 账户"
+        "我使用的是另一个 ${ BRAND_NAME } 账户"
       ],
       "I'd like to merge this account into another one": [
         "我想将此账户合并到另一个账户"
@@ -21068,7 +21048,7 @@
         "iOS"
       ],
       "It's missing a key feature that I need": [
-        "找不到我想要的功能"
+        "缺少我需要的关键功能"
       ],
       "It's too expensive": [
         "价格太贵"
@@ -22308,7 +22288,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "抵扣金将添加到您的余额"
+        "积分将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -23484,7 +23464,7 @@
         "如果您在此日期之前订阅，您将获得 **${ referrerRewardAmount }** 积分。如果您不订阅，您将被降级至 ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } 套餐。"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取抵扣金。"
+        "邀请朋友，获取积分。"
       ],
       "Last chance to explore all the powerful features that **${ planTitle }** has to offer.": [
         "探索 **${ planTitle }** 套餐所有强大功能的最后机会。"
@@ -23499,10 +23479,10 @@
         "通过 ${ name } 共享"
       ],
       "Start earning credits": [
-        "开始赚取抵扣金"
+        "开始赚取积分"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
+        "您最高可获得 **${ maxRewardAmount }** 积分！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -26824,7 +26804,7 @@
         "账户已关联"
       ],
       "Account deleted. Signing out...": [
-        "账户已删除。登出中..."
+        "账户已删除，正在退出..."
       ],
       "Account disconnected": [
         "账户已断开关联"
@@ -28532,7 +28512,7 @@
         "开通 ${ vpnPlus }，任意选择服务器"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
       ],
       "Get access to the desktop app with ${ mailPlusPlanName }. ${ upgradeButton }": [
         "使用 ${ mailPlusPlanName } 套餐获取桌面应用访问权限。${ upgradeButton }"
@@ -28968,9 +28948,6 @@
       ],
       "Pause list": [
         "暂停列表"
-      ],
-      "Pay as you go": [
-        "按量付费"
       ],
       "Pay invoice": [
         "支付账单"
@@ -29579,7 +29556,7 @@
         "升级以保留您的高级权益！"
       ],
       "Upgrade your network protection with dedicated servers": [
-        "通过专属服务器升级您的网络防护"
+        "通过专用服务器升级您的网络防护"
       ],
       "Upgrade your privacy": [
         "提升隐私保护"

@@ -12425,12 +12425,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ko to vklopite, se boste lahko vpisali le z uporabniškim imenom **${ username }** ali z **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Klici vaše organizacije na API ${ LUMO_APP_NAME }."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Klici vaše organizacije na API ${ TRANSLATE_APP_NAME }. Plačani so iz istega dobroimetja kot API ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "Ali lahko dostopate do svoje aktivne seje?"
       ],
@@ -12463,12 +12457,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Spremembe nastavitve vašega privzetega jezika in časa veljajo v spletni obliki storitev. Spremembe privzetih nastavitev v mobilnih aplikacijah uredite v nastavitvah na vaši napravi."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Število znakov je ocenjeno na podlagi zaračunanih žetonov, ob ${ ESTIMATED_CHARACTERS_PER_TOKEN } znakih na žeton. Porabljeno dobroimetje je točno."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Prevedeni znaki in porabljeno dobroimetje vsakega člana v zadnjih 30 dneh ter kdo lahko uporablja API. Znaki so ocenjeni na podlagi obračunanih žetonov."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Preverite, ali je mogoče s frazo za obnovitev v celoti obnoviti vaš račun."
@@ -14153,9 +14141,6 @@
       "Password verified": [
         "Geslo preverjeno"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Plačate le za znake, ki jih pošljete v prevod. Cene v dobroimetju na 1 milijon znakov."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Plačila so zaščitena s TLS šifriranjem in švicarskimi zakoni o zasebnosti."
       ],
@@ -15236,9 +15221,6 @@
       "Today": [
         "Danes"
       ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Žetoni in dobroimetje, ki jih je v zadnjih 30 dneh porabil posamezni član, ter kdo lahko uporablja API."
-      ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Napolnite dobroimetje ${ LUMO_SHORT_APP_NAME } API. Poraba API se odšteva od tega stanja."
       ],
@@ -16138,12 +16120,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Vaš brskalnik je blokiral nov zavihek."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Vaši klici na API ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Vaši klici na API ${ TRANSLATE_APP_NAME }. Plačani so iz istega dobroimetja kot API ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaši podatki so pripravljeni na uvoz iz računa ${ importedEmailAddressStrong } v račun ${ BRAND_NAME }."
@@ -17381,15 +17357,6 @@
       "Category": [
         "Kategorija"
       ],
-      "Characters": [
-        "Znaki"
-      ],
-      "Characters in": [
-        "Vhodni znaki"
-      ],
-      "Characters out": [
-        "Izhodni znaki"
-      ],
       "Choose a name for the generated certificate file": [
         "Izberite ime za ustvarjeno datoteko potrdila."
       ],
@@ -17899,9 +17866,6 @@
       ],
       "Inherit color from parent folder": [
         "Podeduj barvo nadrejene mape"
-      ],
-      "Input": [
-        "Vnos"
       ],
       "Input tokens": [
         "Vnosni žetoni"
@@ -18691,9 +18655,6 @@
       ],
       "Token name": [
         "Ime žetona"
-      ],
-      "Tokens": [
-        "Žetoni"
       ],
       "Total": [
         "Skupaj"
@@ -30502,9 +30463,6 @@
       ],
       "Pause list": [
         "Seznam začasno ustavljenih"
-      ],
-      "Pay as you go": [
-        "Plačilo po porabi"
       ],
       "Pay invoice": [
         "Plačilo računa"

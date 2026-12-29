@@ -7059,10 +7059,10 @@
         "NOTA:"
       ],
       "This event occurrence was canceled.": [
-        "Se ha cancelado esta incidencia del evento."
+        "Se ha cancelado esta ocurrencia del evento."
       ],
       "This event occurrence was updated.": [
-        "Se ha actualizado esta incidencia del evento."
+        "Se ha actualizado esta ocurrencia del evento."
       ],
       "This event was updated.": [
         "Se ha actualizado este evento."
@@ -10754,7 +10754,7 @@
         "Solo se permite la escala del calendario gregoriano."
       ],
       "Recurring event has no occurrences": [
-        "El evento periódico no tiene incidencias."
+        "El evento periódico no tiene ocurrencias."
       ],
       "Recurring rule not supported": [
         "La regla recurrente no está admitida."
@@ -12144,12 +12144,6 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Al activar esta opción, solo podrás iniciar sesión con tu nombre de usuario, **${ username }** o con **${ firstEmail }**."
       ],
-      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
-        "Llamadas a la API de ${ LUMO_APP_NAME } realizadas por tu organización."
-      ],
-      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Llamadas a la API de ${ TRANSLATE_APP_NAME } realizadas por tu organización. Se pagan con los mismos créditos que la API de ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Can you access your active session?": [
         "¿Puedes acceder a tu sesión activa?"
       ],
@@ -12182,12 +12176,6 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Los cambios en tu idioma y hora predeterminados se reflejan en la web. Para cambiar el predeterminado de las aplicaciones móviles, ve a los ajustes de tu dispositivo."
-      ],
-      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
-        "Los caracteres se estiman a partir de los tokens facturados, a razón de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caracteres por token. Los créditos utilizados son exactos."
-      ],
-      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
-        "Caracteres traducidos y créditos utilizados por cada miembro en los últimos 30 días y quién puede usar la API. Los caracteres se estiman a partir de los tokens facturados."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Comprueba si tu frase de recuperación sirve para recuperar por completo tu cuenta."
@@ -13850,9 +13838,6 @@
       "Password verified": [
         "Contraseña verificada"
       ],
-      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
-        "Paga solo por los caracteres que envíes para traducir. Precios en créditos por cada millón de caracteres."
-      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Los pagos están protegidos con cifrado TLS y por las leyes de privacidad suizas."
       ],
@@ -14658,7 +14643,7 @@
         "Este enlace para unirse no es válido. Contacta con tu administrador para obtener uno nuevo."
       ],
       "This link leads to a website that might be trying to steal your information, such as passwords and credit card details.": [
-        "Este enlace conduce a un sitio web que podría estar intentando robar tu información, como contraseñas y datos de tarjetas de débito o crédito."
+        "Este enlace conduce a un sitio web que podría estar intentando robar tu información, como contraseñas y detalles de tarjetas de crédito."
       ],
       "This link may be a homograph attack. Please verify this is the link you wish to visit, or don't open it.": [
         "Este enlace puede ser un ataque homógrafo. Verifica que este es el enlace que quieres visitar o no lo abras."
@@ -14914,9 +14899,6 @@
       ],
       "Today": [
         "Hoy"
-      ],
-      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
-        "Tokens y créditos utilizados por cada miembro en los últimos 30 días, y quién puede usar la API."
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
         "Recarga tu saldo de API de ${ LUMO_SHORT_APP_NAME }. El uso de la API se descuenta de este saldo."
@@ -15637,7 +15619,7 @@
         "Debes controlar la configuración DNS de este dominio para verificar la propiedad."
       ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
-        "Debes tener una tarjeta de débito o crédito o bien una cuenta bancaria vinculada a tu cuenta PayPal para añadirla como método de pago."
+        "Debes tener una tarjeta de crédito o bien una cuenta bancaria vinculada a tu cuenta PayPal para añadirla como método de pago."
       ],
       "You need to have an active personal calendar to import your events from ICS.": [
         "Necesitas un calendario personal activo para importar tus eventos desde ICS."
@@ -15793,12 +15775,6 @@
       ],
       "Your browser blocked the new tab.": [
         "Tu navegador ha bloqueado la nueva pestaña."
-      ],
-      "Your calls to the ${ LUMO_APP_NAME } API.": [
-        "Tus llamadas a la API de ${ LUMO_APP_NAME }."
-      ],
-      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
-        "Tus llamadas a la API de ${ TRANSLATE_APP_NAME }. Se pagan con los mismos créditos que la API de ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Tus datos están listos para ser importados desde ${ importedEmailAddressStrong } a tu cuenta ${ BRAND_NAME }."
@@ -17018,15 +16994,6 @@
       "Category": [
         "Categoría"
       ],
-      "Characters": [
-        "Caracteres"
-      ],
-      "Characters in": [
-        "Caracteres de entrada"
-      ],
-      "Characters out": [
-        "Caracteres de salida"
-      ],
       "Choose a name for the generated certificate file": [
         "Elige un nombre para el archivo de certificado generado"
       ],
@@ -17534,9 +17501,6 @@
       ],
       "Inherit color from parent folder": [
         "Heredar el color de la carpeta principal"
-      ],
-      "Input": [
-        "Entrada"
       ],
       "Input tokens": [
         "Tokens de entrada"
@@ -18324,9 +18288,6 @@
       ],
       "Token name": [
         "Nombre del token"
-      ],
-      "Tokens": [
-        "Tokens"
       ],
       "Total": [
         "Total"
@@ -20519,7 +20480,7 @@
         "Etiquetas ilimitadas"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Inicios de sesión, notas y tarjetas de débito o crédito ilimitados"
+        "Inicios de sesión, notas y tarjetas de crédito ilimitados"
       ],
       "Unlimited messages per day": [
         "Mensajes al día ilimitados"
@@ -20896,7 +20857,7 @@
         "Bloquea los recursos de tu empresa frente a Internet pública y hazlos accesibles solo mediante tus puertas de enlace privadas."
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
-        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de débito o crédito, PayPal, criptomonedas y transferencia."
+        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de crédito, PayPal, criptomonedas y transferencia."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
         "En días laborables, recibe soporte del equipo de atención al cliente de ${ BRAND_NAME } en las 24 horas siguientes a la solicitud"
@@ -22702,7 +22663,7 @@
         "Transferencia bancaria"
       ],
       "Credit card": [
-        "Tarjeta de débito o crédito"
+        "Tarjeta de crédito"
       ]
     },
     "Payment Method": {
@@ -27980,7 +27941,7 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Crea credenciales seguras de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de débito o crédito, etc."
+        "Crea detalles seguros de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de crédito, etc."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
         "Incluye más de 2950 servidores en más de 65 países. Conecta hasta 10 dispositivos, accede a servicios de streaming de todo el mundo, dispón de protección contra malware y de un bloqueador de anuncios, etc."
@@ -29764,9 +29725,6 @@
       ],
       "Pause list": [
         "Lista de pausa"
-      ],
-      "Pay as you go": [
-        "Pago por uso"
       ],
       "Pay invoice": [
         "Pagar factura"
