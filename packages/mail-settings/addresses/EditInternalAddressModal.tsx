@@ -25,9 +25,10 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 interface Props extends ModalProps<'form'> {
     address: Address;
     member?: Member;
+    canRename: boolean;
 }
 
-const EditInternalAddressModal = ({ address, member, ...rest }: Props) => {
+const EditInternalAddressModal = ({ address, member, canRename, ...rest }: Props) => {
     const [customDomains] = useCustomDomains();
     const [initialEmail] = useState(address.Email);
     const [initialLocalEmail, parsedDomain] = getEmailParts(initialEmail);
@@ -85,14 +86,18 @@ const EditInternalAddressModal = ({ address, member, ...rest }: Props) => {
             <ModalHeader title={c('Title').t`Edit email address`} />
             <ModalContent>
                 <div className="color-weak mb-4">
-                    {c('Info')
-                        .t`Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.`}
+                    {canRename
+                        ? c('Info')
+                              .t`Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.`
+                        : c('Info')
+                              .t`Your organization manages your email address. Contact your administrator to change it.`}
                 </div>
                 <InputField
                     type="email"
                     autoComplete="email"
                     id="email"
-                    autoFocus
+                    autoFocus={canRename}
+                    disabled={!canRename}
                     value={localEmail}
                     suffix={
                         <span className="text-ellipsis" title={`@${domain}`}>
@@ -119,6 +124,7 @@ const EditInternalAddressModal = ({ address, member, ...rest }: Props) => {
                 {isSelf /* API route to update display name only exists for self */ && (
                     <InputField
                         id="displayName"
+                        autoFocus={!canRename}
                         value={displayName}
                         onValue={setDisplayName}
                         label={c('Label').t`Display name`}

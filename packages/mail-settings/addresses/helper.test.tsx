@@ -423,6 +423,16 @@ describe('addresses helper functions', () => {
                 expect(getCanEdit()).toBe(true);
                 expect(getCanEdit({ ...selfMember, Private: MEMBER_PRIVATE.UNREADABLE })).toBe(true);
             });
+
+            it('should not let non-private members rename their own address, unless they are admins', () => {
+                const getCanRename = (user: Partial<UserModel>) =>
+                    getPermissions({ addressIndex: 1, address, addresses: [address], user: user as UserModel })
+                        .canRenameInternalAddress;
+
+                expect(getCanRename({ isAdmin: false, Private: MEMBER_PRIVATE.READABLE })).toBe(false);
+                expect(getCanRename({ isAdmin: false, Private: MEMBER_PRIVATE.UNREADABLE })).toBe(true);
+                expect(getCanRename({ isAdmin: true, Private: MEMBER_PRIVATE.READABLE })).toBe(true);
+            });
         });
 
         describe('BYOE actions are restricted to the address owner', () => {
