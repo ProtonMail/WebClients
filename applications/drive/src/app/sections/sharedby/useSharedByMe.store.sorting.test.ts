@@ -220,8 +220,8 @@ describe('useSharedByMeStore sorting', () => {
 
     describe('removeSharedByMeItems', () => {
         it('removes the given items and keeps the state when none of them is shown', () => {
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('a'));
-            useSharedByMeStore.getState().setSharedByMeItem(makeItem('b'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a'));
+            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('b'));
 
             useSharedByMeStore.getState().removeSharedByMeItems(['a']);
             expect(getOrder()).toEqual(['b']);

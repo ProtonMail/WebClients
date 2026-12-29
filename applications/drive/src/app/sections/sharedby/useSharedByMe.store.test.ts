@@ -106,27 +106,20 @@ describe('useSharedByMeStore', () => {
         });
     });
 
-    describe('removeSharedByMeItem', () => {
-        it('removes only the targeted item and keeps the order of the others', () => {
+    describe('removeSharedByMeItems', () => {
+        it('removes only the targeted items and keeps the order of the others', () => {
             const store = useSharedByMeStore.getState();
             store.setSharedByMeItem(makeSharedByMeItem('a', { name: 'Alpha' }));
             store.setSharedByMeItem(makeSharedByMeItem('b', { name: 'Beta' }));
             store.setSharedByMeItem(makeSharedByMeItem('c', { name: 'Gamma' }));
+            store.setSharedByMeItem(makeSharedByMeItem('d', { name: 'Delta' }));
 
-            useSharedByMeStore.getState().removeSharedByMeItem('b');
+            useSharedByMeStore.getState().removeSharedByMeItems(['b', 'd']);
 
             expect(useSharedByMeStore.getState().getSharedByMeItem('b')).toBeUndefined();
+            expect(useSharedByMeStore.getState().getSharedByMeItem('d')).toBeUndefined();
             expect(useSharedByMeStore.getState().sharedByMeItems.size).toBe(2);
             expect(getSortedUids()).toEqual(['a', 'c']);
-        });
-
-        it('does nothing for an unknown uid', () => {
-            useSharedByMeStore.getState().setSharedByMeItem(makeSharedByMeItem('a', { name: 'Alpha' }));
-
-            useSharedByMeStore.getState().removeSharedByMeItem('unknown');
-
-            expect(useSharedByMeStore.getState().sharedByMeItems.size).toBe(1);
-            expect(getSortedUids()).toEqual(['a']);
         });
     });
 
@@ -159,49 +152,27 @@ describe('useSharedByMeStore', () => {
         });
 
         it('is not marked as loaded while the first load runs', () => {
-            useSharedByMeStore.getState().setLoading(true);
+            useSharedByMeStore.getState().startLoading();
 
             expect(useSharedByMeStore.getState().isLoading).toBe(true);
             expect(useSharedByMeStore.getState().hasEverLoaded).toBe(false);
         });
 
         it('is marked as loaded once the first load ends', () => {
-            useSharedByMeStore.getState().setLoading(true);
-            useSharedByMeStore.getState().setLoading(false);
+            useSharedByMeStore.getState().startLoading();
+            useSharedByMeStore.getState().endLoading();
 
             expect(useSharedByMeStore.getState().isLoading).toBe(false);
             expect(useSharedByMeStore.getState().hasEverLoaded).toBe(true);
         });
 
         it('stays marked as loaded during a later load', () => {
-            useSharedByMeStore.getState().setLoading(true);
-            useSharedByMeStore.getState().setLoading(false);
+            useSharedByMeStore.getState().startLoading();
+            useSharedByMeStore.getState().endLoading();
 
-            useSharedByMeStore.getState().setLoading(true);
+            useSharedByMeStore.getState().startLoading();
 
             expect(useSharedByMeStore.getState().isLoading).toBe(true);
-            expect(useSharedByMeStore.getState().hasEverLoaded).toBe(true);
-        });
-
-        it('setHasEverLoaded marks the items as loaded', () => {
-            useSharedByMeStore.getState().setHasEverLoaded();
-
-            expect(useSharedByMeStore.getState().hasEverLoaded).toBe(true);
-        });
-
-        it('checkAndSetHasEverLoaded does not mark the items as loaded while loading', () => {
-            useSharedByMeStore.setState({ isLoading: true });
-
-            useSharedByMeStore.getState().checkAndSetHasEverLoaded();
-
-            expect(useSharedByMeStore.getState().hasEverLoaded).toBe(false);
-        });
-
-        it('checkAndSetHasEverLoaded marks the items as loaded when not loading', () => {
-            useSharedByMeStore.setState({ isLoading: false });
-
-            useSharedByMeStore.getState().checkAndSetHasEverLoaded();
-
             expect(useSharedByMeStore.getState().hasEverLoaded).toBe(true);
         });
     });
