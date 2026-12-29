@@ -42,6 +42,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { retryJoinStep } from '../../meetingConnection/rejoinAttempts';
 import type { ConnectWithMlsResult, MeetingAccessDetails } from '../../meetingConnection/types';
 import type { UseMeetingConnectionResult } from '../../meetingConnection/useMeetingConnection';
 import { type JoinTimer, createJoinTimer, trackJoinSucceeded } from '../../telemetry/joinPerformance';
@@ -140,6 +141,7 @@ const getNetworkHints = () => {
 
 const gatherAndLogJoinStats = async ({
     connectResult,
+    tokenFetchMs,
     room,
     meetingLinkName,
     isInstantJoin,
@@ -149,6 +151,7 @@ const gatherAndLogJoinStats = async ({
     reportMeetError,
 }: {
     connectResult?: ConnectWithMlsResult;
+    tokenFetchMs: number | null;
     room: Room;
     meetingLinkName: string;
     isInstantJoin: boolean;
@@ -162,7 +165,7 @@ const gatherAndLogJoinStats = async ({
         meetingLinkName,
         isReconnect: false,
         isInstantJoin,
-        tokenFetchMs: connectResult?.tokenFetchMs ?? null,
+        tokenFetchMs,
         mlsSetupMs: connectResult?.mlsSetupMs ?? null,
         livekitConnectMs: connectResult?.livekitConnectMs ?? null,
         websocketUrl,
@@ -242,10 +245,14 @@ export const useJoinFlow = ({
     const waitingRoomAccessDetailsRef = useRef<MeetingAccessDetails | null>(null);
 
     const leftJoinPageRef = useRef(false);
+    const joinAbortControllerRef = useRef(new AbortController());
     useEffect(() => {
+        const joinAbortController = new AbortController();
+        joinAbortControllerRef.current = joinAbortController;
         leftJoinPageRef.current = false;
         return () => {
             leftJoinPageRef.current = true;
+            joinAbortController.abort();
             sendMeetingLeft('user');
         };
     }, []);
@@ -338,6 +345,23 @@ export const useJoinFlow = ({
         }
     };
 
+    const fetchJoinAccessDetails = async ({
+        meetingLinkName,
+        displayName,
+        decryptionKey,
+    }: {
+        meetingLinkName: string;
+        displayName: string;
+        decryptionKey: CryptoKey | null;
+    }) => {
+        const encryptedDisplayName = decryptionKey
+            ? await encryptDisplayNameWithKey(decryptionKey, sanitizeMessage(displayName))
+            : '';
+        return retryJoinStep(() => getAccessDetails({ meetingLinkName, encryptedDisplayName, silence: true }), {
+            signal: joinAbortControllerRef.current.signal,
+        });
+    };
+
     const handleJoin = async ({
         displayName,
         meetingLinkName,
@@ -362,11 +386,20 @@ export const useJoinFlow = ({
         meetingLinkRef.current = getMeetingLink(meetingLinkName, meetingPassword);
 
         let connectResult: ConnectWithMlsResult | undefined;
+        let tokenFetchMs: number | null = null;
 
         try {
             const sessionKey = await getSessionKey(meetingLinkName, meetingPassword);
             const decryptionKey = sessionKey ? await deriveEncryptionKeyFromSessionKey(sessionKey) : null;
             decryptionKeyRef.current = decryptionKey;
+
+            const tokenFetchStart = performance.now();
+            const joinAccessDetails =
+                accessDetails ?? (await fetchJoinAccessDetails({ meetingLinkName, displayName, decryptionKey }));
+            tokenFetchMs = Math.round(performance.now() - tokenFetchStart);
+            if (leftJoinPageRef.current) {
+                return { outcome: 'cancelled' };
+            }
 
             connectResult = await connectWithMls({
                 meetingLinkName,
@@ -375,9 +408,8 @@ export const useJoinFlow = ({
                 timeoutMs: 20 * SECOND,
                 queryParticipantsCount: true,
                 isWaitingRoom,
-                accessDetails,
+                accessDetails: joinAccessDetails,
                 notifyMlsErrors: failureFeedback === 'notification' ? 'actionable' : 'none',
-                silencedAccessTokenErrors: true,
             });
             if (leaveIfLeftJoinPage()) {
                 return { outcome: 'cancelled' };
@@ -389,7 +421,7 @@ export const useJoinFlow = ({
                 connectedAt: performance.now(),
                 ...joinTelemetryDimensions,
                 connectPhases: {
-                    tokenFetchMs: connectResult.tokenFetchMs,
+                    tokenFetchMs,
                     mlsSetupMs: connectResult.mlsSetupMs,
                     e2eeEnableMs: connectResult.e2eeEnableMs,
                     livekitConnectMs: connectResult.livekitConnectMs,
@@ -408,6 +440,7 @@ export const useJoinFlow = ({
                         room,
                         meetingLinkName,
                         connectResult,
+                        tokenFetchMs,
                         isInstantJoin,
                         websocketUrl: getUrlWithoutProtocol(connectResult.websocketUrl),
                         totalJoinMs,
@@ -457,6 +490,7 @@ export const useJoinFlow = ({
                     room,
                     meetingLinkName,
                     connectResult,
+                    tokenFetchMs,
                     isInstantJoin,
                     websocketUrl: websocketUrlRef.current ? getUrlWithoutProtocol(websocketUrlRef.current) : undefined,
                     totalJoinMs: null,
@@ -555,6 +589,7 @@ export const useJoinFlow = ({
 
         let result: JoinOutcome;
         try {
+            // A single attempt: the create sends no idempotency key, so a failure can follow a committed meeting
             const { meetingLinkName, passwordBase } = await createInstantMeeting({
                 params: {},
                 isGuest: isGuest,
@@ -566,19 +601,26 @@ export const useJoinFlow = ({
             }
             meetingLinkNameRef.current = meetingLinkName;
 
-            const handshakeInfo = await joinTimerRef.current.measure('srpMs', initHandshake(meetingLinkName));
-
-            const { meetingInfo } = await joinTimerRef.current.measure(
-                'meetingInfoMs',
-                dispatch(
-                    meetingInfoThunk({
-                        meetingLinkName,
-                        meetingPassword: passwordBase,
-                        handshakeInfo,
-                        silence: true,
-                    })
-                )
+            const { meetingInfo } = await retryJoinStep(
+                async () => {
+                    const handshakeInfo = await joinTimerRef.current.measure('srpMs', initHandshake(meetingLinkName));
+                    return joinTimerRef.current.measure(
+                        'meetingInfoMs',
+                        dispatch(
+                            meetingInfoThunk({
+                                meetingLinkName,
+                                meetingPassword: passwordBase,
+                                handshakeInfo,
+                                silence: true,
+                            })
+                        )
+                    );
+                },
+                { signal: joinAbortControllerRef.current.signal }
             );
+            if (leftJoinPageRef.current) {
+                return { outcome: 'cancelled' };
+            }
 
             const waitingRoom = !!meetingInfo.WaitingRoom;
 
@@ -606,6 +648,9 @@ export const useJoinFlow = ({
                 history.push(getMeetingLink(meetingLinkName, passwordBase));
             }
         } catch (error: any) {
+            if (leftJoinPageRef.current) {
+                return { outcome: 'cancelled' };
+            }
             const errorKind = classifyMeetingError(error, connectionWatch.read());
 
             if (!unreportedJoinFailures.has(errorKind)) {
@@ -648,17 +693,19 @@ export const useJoinFlow = ({
         const decryptionKey = await deriveEncryptionKeyFromSessionKey(sessionKey);
         decryptionKeyRef.current = decryptionKey;
         const encryptedDisplayName = await encryptDisplayNameWithKey(decryptionKey, sanitizedParticipantName);
-        const { accessToken, websocketUrl } = await getAccessDetails({
-            meetingLinkName,
-            encryptedDisplayName,
-            silence: true,
-        });
+        const { accessToken, websocketUrl } = await retryJoinStep(
+            () => getAccessDetails({ meetingLinkName, encryptedDisplayName, silence: true }),
+            { signal: joinAbortControllerRef.current.signal }
+        );
         accessTokenRef.current = accessToken;
         waitingRoomAccessDetailsRef.current = { accessToken, websocketUrl };
         return accessToken;
     };
 
     const handleGuestSessionFailure = (reportMessage: string, error: any) => {
+        if (leftJoinPageRef.current) {
+            return;
+        }
         const errorKind = classifyMeetingError(error, { wentOffline: !navigator.onLine, signalConnected: false });
 
         if (!unreportedJoinFailures.has(errorKind)) {
@@ -687,7 +734,7 @@ export const useJoinFlow = ({
                 urlMeetingPassword,
                 getSessionId()
             );
-            return true;
+            return !leftJoinPageRef.current;
         } catch (error: any) {
             handleGuestSessionFailure('Failed to prepare MLS session for waiting room', error);
             return false;
@@ -703,7 +750,7 @@ export const useJoinFlow = ({
                 urlMeetingPassword,
                 getSessionId()
             );
-            return true;
+            return !leftJoinPageRef.current;
         } catch (error: any) {
             handleGuestSessionFailure('Failed to refresh guest session for waiting room', error);
             return false;
@@ -807,15 +854,23 @@ export const useJoinFlow = ({
             let meetingInfo;
 
             try {
-                meetingInfo = await getMeetingInfoForJoin(meetingLinkName);
+                meetingInfo = await retryJoinStep(() => getMeetingInfoForJoin(meetingLinkName), {
+                    signal: joinAbortControllerRef.current.signal,
+                });
             } catch (error: any) {
                 dispatch(setJoiningInProgress(false));
                 joinBlockedRef.current = false;
+                if (leftJoinPageRef.current) {
+                    return { outcome: 'cancelled' };
+                }
 
                 const errorKind = classifyMeetingError(error, connectionWatch.read());
                 showJoinFailure(errorKind, 'joinFailed');
 
                 return { outcome: 'failed', errorKind };
+            }
+            if (leftJoinPageRef.current) {
+                return { outcome: 'cancelled' };
             }
 
             dispatch(hydrateMeetingPolicies(meetingInfo));
