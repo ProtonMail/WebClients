@@ -10,7 +10,7 @@ import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButto
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';
 import useRightToLeft from '@proton/hooks/useRightToLeft';
 import { IcCheckmarkCircle } from '@proton/icons/icons/IcCheckmarkCircle';

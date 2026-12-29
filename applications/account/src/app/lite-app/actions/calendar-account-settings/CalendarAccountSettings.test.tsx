@@ -27,9 +27,9 @@ vi.mock('@proton/account-recovery/recovery/useQrCodeSignInToggle', () => ({
 }));
 
 // Controls that save on their own are covered by their own tests; only their presence matters here
-vi.mock('@proton/components/components/selectTwo/SelectTwo', () => ({
+vi.mock('@proton/atoms/SelectTwo/SelectTwo', () => ({
     __esModule: true,
-    default: ({ id }: { id: string }) => <div id={id} />,
+    SelectTwo: ({ id }: { id: string }) => <div id={id} />,
 }));
 vi.mock('@proton/components/containers/privacy/CrashReportsToggle', () => ({
     __esModule: true,

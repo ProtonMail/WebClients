@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import Logo from '@proton/components/components/logo/Logo';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { RetentionRuleProduct } from '@proton/shared/lib/interfaces/RetentionRule';
 
 import { SUPPORTED_PRODUCTS } from './constants';

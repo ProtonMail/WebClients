@@ -17,7 +17,7 @@ import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
 const meta: Meta<typeof Dropdown> = {

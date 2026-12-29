@@ -7,16 +7,15 @@ import { useApi } from '@proton/app-context/useApi';
 import type { Unit } from '@proton/atoms/Dropdown/utils';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
+import type { SearcheableSelectProps } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import type { SelectTwoProps } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { TelemetryCalendarEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import type { AbbreviatedTimezone } from '@proton/shared/lib/date/timezone';
 import { getAbbreviatedTimezoneName, getTimeZoneOptions, getTimezoneAndOffset } from '@proton/shared/lib/date/timezone';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-
-import type { SearcheableSelectProps } from '../selectTwo/SearchableSelect';
-import SearchableSelect from '../selectTwo/SearchableSelect';
-import type { SelectTwoProps } from '../selectTwo/SelectTwo';
 
 interface Props extends Omit<SelectTwoProps<string>, 'onChange' | 'children'> {
     timezone?: string;

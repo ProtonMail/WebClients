@@ -1,9 +1,9 @@
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import {
     NOTIFICATION_INPUT_ID,

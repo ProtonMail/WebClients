@@ -6,6 +6,7 @@ import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
@@ -23,7 +24,6 @@ import ModalTwo, { type ModalProps } from '../../modalTwo/Modal';
 import ModalTwoContent from '../../modalTwo/ModalContent';
 import ModalTwoHeader from '../../modalTwo/ModalHeader';
 import Price from '../../price/Price';
-import SelectTwo from '../../selectTwo/SelectTwo';
 import useUpsellConfig from '../config/useUpsellConfig';
 import AccountLockedUpsellForm from './AccountLockedUpsellForm';
 

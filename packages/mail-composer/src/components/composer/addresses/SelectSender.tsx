@@ -1,8 +1,8 @@
 import type { MutableRefObject } from 'react';
 
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 
 import useGetSenderOptions from '../../../hooks/composer/useGetSenderOptions';

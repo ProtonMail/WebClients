@@ -4,7 +4,7 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
 import { Row } from '@proton/atoms/Row/Row';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
 import useAvailableAddresses from '../../../hooks/useAvailableAddresses';

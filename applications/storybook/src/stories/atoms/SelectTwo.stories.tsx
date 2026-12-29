@@ -4,16 +4,16 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
-import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcBrandChrome } from '@proton/icons/icons/IcBrandChrome';
 import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
 
 const meta: Meta<typeof SelectTwo> = {
-    title: 'Components/Select',
+    title: 'Atoms/SelectTwo',
     component: SelectTwo,
     parameters: {
         docs: {
@@ -102,9 +102,9 @@ export const MultiSearchable: Story = {
 };
 
 const colorOptions = [
-    { color: '#8080FF', name: 'electron' },
-    { color: '#EC3E7C', name: 'muon' },
-    { color: '#DB60D6', name: 'tau' },
+    { color: '#34347A', name: 'electron' },
+    { color: '#8C1641', name: 'muon' },
+    { color: '#7A1F57', name: 'tau' },
     { color: '#415DF0', name: 'neutrino' },
     { color: '#179FD9', name: 'z boson' },
     { color: '#1DA583', name: 'w boson' },

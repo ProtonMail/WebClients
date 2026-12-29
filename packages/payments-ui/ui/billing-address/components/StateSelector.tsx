@@ -3,10 +3,8 @@ import { useMemo } from 'react';
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SearchableSelect, {
-    type SearcheableSelectProps,
-} from '@proton/components/components/selectTwo/SearchableSelect';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
+import { SearchableSelect, type SearcheableSelectProps } from '@proton/atoms/SelectTwo/SearchableSelect';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import { type CountryWithStates, getStateList, isCountryWithStates } from '@proton/payments/core/countries';
 
 type StateSelectorProps = {

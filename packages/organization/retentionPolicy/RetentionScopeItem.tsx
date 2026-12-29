@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { RetentionRuleProduct, RetentionRuleScopeType } from '@proton/shared/lib/interfaces/RetentionRule';
 

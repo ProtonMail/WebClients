@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import clsx from '@proton/utils/clsx';
 

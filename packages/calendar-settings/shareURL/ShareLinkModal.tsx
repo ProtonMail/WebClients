@@ -8,6 +8,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { getPrimaryCalendarKey } from '@proton/calendar/crypto/keys/helpers';
 import {
     buildLink,
@@ -17,7 +18,6 @@ import {
 } from '@proton/calendar/sharing/shareUrl/shareUrl';
 import type { BasicModalProps } from '@proton/components/components/modalTwo/BasicModal';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { createPublicLink } from '@proton/shared/lib/api/calendars';
 import { MAX_CHARS_CLEARTEXT } from '@proton/shared/lib/calendar/constants';
 import type { CalendarLink, CalendarUrlResponse } from '@proton/shared/lib/interfaces/calendar/Link';

@@ -1,10 +1,9 @@
 import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
+import type { SelectTwoProps } from '@proton/atoms/SelectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';
-
-import SelectTwo from '../../components/selectTwo/SelectTwo';
-import type { SelectTwoProps } from '../../components/selectTwo/SelectTwo';
 
 const SettingsSelectRowContext = createContext<{ id: string }>({ id: '' });
 

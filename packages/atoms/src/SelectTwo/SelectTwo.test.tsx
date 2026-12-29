@@ -1,10 +1,26 @@
+// @vitest-environment jsdom
+
 import type { RenderResult } from '@testing-library/react';
 import { fireEvent, render, within } from '@testing-library/react';
 
-import { InputField } from '@proton/atoms/InputField/InputField';
-import { Option } from '@proton/atoms/Option/Option';
+import { InputField } from '../InputField/InputField';
+import { Option } from '../Option/Option';
+import { SelectTwo } from './SelectTwo';
 
-import SelectTwo from './SelectTwo';
+beforeAll(() => {
+    vi.stubGlobal(
+        'ResizeObserver',
+        class {
+            observe = vi.fn();
+            unobserve = vi.fn();
+            disconnect = vi.fn();
+        }
+    );
+});
+
+afterAll(() => {
+    vi.unstubAllGlobals();
+});
 
 function renderBasicSelect() {
     return render(

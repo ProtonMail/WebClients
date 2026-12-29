@@ -4,7 +4,7 @@ import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import type { IconComponent } from '@proton/icons/component';
 import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { AvailablePaymentMethod, PaymentMethodType } from '@proton/payments/core/interface';

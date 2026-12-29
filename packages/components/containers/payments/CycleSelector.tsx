@@ -6,6 +6,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import type { Props as ForwardedButtonGroupProps } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Option } from '@proton/atoms/Option/Option';
+import type { SelectTwoProps as ForwardedSelectTwoProps } from '@proton/atoms/SelectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { CYCLE, DEFAULT_CYCLE } from '@proton/payments/core/constants';
 import type { Cycle } from '@proton/payments/core/interface';
 import { omit } from '@proton/shared/lib/helpers/object';
@@ -13,8 +15,6 @@ import clsx from '@proton/utils/clsx';
 
 import type { Props as ForwardedSelectProps } from '../../components/select/Select';
 import Select from '../../components/select/Select';
-import type { SelectTwoProps as ForwardedSelectTwoProps } from '../../components/selectTwo/SelectTwo';
-import SelectTwo from '../../components/selectTwo/SelectTwo';
 
 type CycleOption = { text: string; element?: ReactNode; value: Cycle };
 

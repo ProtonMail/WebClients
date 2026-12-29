@@ -30,7 +30,7 @@ interface UseSelectOutput<V> {
     handleChange: (e: SelectChangeEvent<V>) => void;
 }
 
-const useSelect = <V,>({
+export const useSelect = <V,>({
     multiple,
     value: maybeValue,
     options,
@@ -117,8 +117,6 @@ const useSelect = <V,>({
         selectedIndexes,
     };
 };
-
-export default useSelect;
 
 /*
  * The purpose of this provider is merely to pass the value returned from
