@@ -4,6 +4,9 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import {
     getIsCalendarDisabled,
@@ -13,10 +16,7 @@ import {
     getIsSubscribedCalendar,
 } from '@proton/calendar/calendar';
 import { getCalendarHasSubscriptionParameters, getCalendarIsNotSyncedInfo } from '@proton/calendar/subscribe/helpers';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';

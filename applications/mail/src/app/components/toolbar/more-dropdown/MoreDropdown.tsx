@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcBell } from '@proton/icons/icons/IcBell';
 import { IcFolderArrowIn } from '@proton/icons/icons/IcFolderArrowIn';

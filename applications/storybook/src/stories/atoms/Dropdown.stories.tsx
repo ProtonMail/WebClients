@@ -7,20 +7,21 @@ import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { Dropdown, DropdownBorderRadius } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import Dropdown, { DropdownBorderRadius } from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
 const meta: Meta<typeof Dropdown> = {
-    title: 'Components/Dropdown',
+    title: 'Atoms/Dropdown',
     component: Dropdown,
     parameters: {
         docs: {
@@ -218,6 +219,17 @@ export const NoCaret: Story = {
             </>
         );
     },
+};
+
+export const Simple: Story = {
+    render: () => (
+        <SimpleDropdown content="Actions" hasCaret>
+            <DropdownMenu>
+                <DropdownMenuButton className="text-left">Rename</DropdownMenuButton>
+                <DropdownMenuButton className="text-left">Archive</DropdownMenuButton>
+            </DropdownMenu>
+        </SimpleDropdown>
+    ),
 };
 
 export const DisableAutoClose: Story = {

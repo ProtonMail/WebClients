@@ -5,6 +5,10 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
@@ -14,11 +18,7 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import clsx from '@proton/utils/clsx';
 
-import Dropdown from '../../../../../components/dropdown/Dropdown';
-import DropdownButton from '../../../../../components/dropdown/DropdownButton';
-import DropdownMenu from '../../../../../components/dropdown/DropdownMenu';
 import DropdownMenuLink from '../../../../../components/dropdown/DropdownMenuLink';
-import { DropdownSizeUnit } from '../../../../../components/dropdown/utils';
 import { getTelemetryUserTier } from '../../../../../helpers/getTelemetryUserTier';
 import { mapTelemetryOsVersionWithStore } from '../../../../../helpers/mapTelemetryOsVersionWithStore';
 

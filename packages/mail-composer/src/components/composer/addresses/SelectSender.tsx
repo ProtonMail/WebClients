@@ -1,6 +1,6 @@
 import type { MutableRefObject } from 'react';
 
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';

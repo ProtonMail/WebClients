@@ -2,11 +2,11 @@ import React, { type ReactNode, useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
 import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import type { Unit } from '@proton/atoms/Dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { TelemetryCalendarEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import type { AbbreviatedTimezone } from '@proton/shared/lib/date/timezone';
@@ -11,8 +13,6 @@ import { getAbbreviatedTimezoneName, getTimeZoneOptions, getTimezoneAndOffset } 
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 
-import type { Unit } from '../dropdown/utils';
-import { DropdownSizeUnit } from '../dropdown/utils';
 import Option from '../option/Option';
 import type { SearcheableSelectProps } from '../selectTwo/SearchableSelect';
 import SearchableSelect from '../selectTwo/SearchableSelect';

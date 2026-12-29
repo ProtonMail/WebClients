@@ -1,5 +1,5 @@
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import TimeInput from '@proton/components/components/input/TimeInput';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';

@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
 import { NotificationDot } from '@proton/atoms/NotificationDot/NotificationDot';
 import type { ThemeColor } from '@proton/colors/types';
 import { shouldDisplayEmailNextToName } from '@proton/shared/lib/helpers/email';
@@ -12,7 +13,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
-import DropdownCaret from '../../components/dropdown/DropdownCaret';
 import { getAvatarColor } from '../../helpers/getAvatarColor';
 import { useIsNgc } from '../../hooks/useIsNgc';
 

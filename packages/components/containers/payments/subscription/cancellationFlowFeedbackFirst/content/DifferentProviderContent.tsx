@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
-import DropdownMenu from '../../../../../components/dropdown/DropdownMenu';
-import DropdownMenuButton from '../../../../../components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '../../../../../components/dropdown/SimpleDropdown';
 import ModalTwoContent from '../../../../../components/modalTwo/ModalContent';
 import ModalTwoFooter from '../../../../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../../../components/modalTwo/ModalHeader';

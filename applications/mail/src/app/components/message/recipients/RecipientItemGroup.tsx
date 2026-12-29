@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import RecipientDropdownItem from '@proton/contacts/view/RecipientDropdownItem';
 import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { IcArchiveBox } from '@proton/icons/icons/IcArchiveBox';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { IcFire } from '@proton/icons/icons/IcFire';

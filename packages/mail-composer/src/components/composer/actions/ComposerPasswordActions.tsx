@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import { IcLock } from '@proton/icons/icons/IcLock';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { metaKey, shiftKey } from '@proton/shared/lib/helpers/browser';

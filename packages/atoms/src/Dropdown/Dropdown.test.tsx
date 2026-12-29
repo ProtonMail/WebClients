@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
 
@@ -5,9 +7,20 @@ import { fireEvent, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { DropdownProps } from './Dropdown';
-import Dropdown from './Dropdown';
-import DropdownButton from './DropdownButton';
+import { Dropdown } from './Dropdown';
+import { DropdownButton } from './DropdownButton';
 import { DropdownSizeUnit } from './utils';
+
+vi.mock(import('tabbable'), async (importOriginal) => {
+    const actual = await importOriginal();
+    return {
+        ...actual,
+        tabbable: (node: Element, options?: Parameters<typeof actual.tabbable>[1]) =>
+            actual.tabbable(node, { ...options, displayCheck: 'none' }),
+        isFocusable: (node: Element, options?: Parameters<typeof actual.isFocusable>[1]) =>
+            actual.isFocusable(node, { ...options, displayCheck: 'none' }),
+    };
+});
 
 const Test = ({
     children,
@@ -164,6 +177,33 @@ describe('<Dropdown />', () => {
         await userEvent.keyboard('{Enter}');
         fireEvent.animationEnd(getByTestId('dropdown'), { animationName: 'anime-dropdown-out' });
         expect(queryByTestId('dropdown')).toBeNull();
+    });
+
+    it('skips excluded items during arrow navigation and restores focus on Escape', async () => {
+        const user = userEvent.setup();
+        const { getByRole, getByTestId, queryByTestId } = render(
+            <Test dropdownProps={{ 'data-testid': 'dropdown' }}>
+                <button type="button">First</button>
+                <button type="button" data-prevent-arrow-navigation="true">
+                    Skip
+                </button>
+                <button type="button">Last</button>
+            </Test>
+        );
+
+        const trigger = getByRole('button', { name: 'Open' });
+        await user.click(trigger);
+        const first = getByRole('button', { name: 'First' });
+        const last = getByRole('button', { name: 'Last' });
+        first.focus();
+        await user.keyboard('{ArrowDown}');
+        expect(last).toHaveFocus();
+        await user.keyboard('{ArrowUp}');
+        expect(first).toHaveFocus();
+        await user.keyboard('{Escape}');
+        fireEvent.animationEnd(getByTestId('dropdown'), { animationName: 'anime-dropdown-out' });
+        expect(queryByTestId('dropdown')).not.toBeInTheDocument();
+        expect(trigger).toHaveFocus();
     });
 
     describe('dropdown size', () => {

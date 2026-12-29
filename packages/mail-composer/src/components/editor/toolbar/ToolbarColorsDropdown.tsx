@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import ColorSelector from '@proton/components/components/color/ColorSelector';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { IcCircleHalfFilled } from '@proton/icons/icons/IcCircleHalfFilled';
 import { COMPOSER_TOOLBAR_ICON_SIZE } from '@proton/shared/lib/constants';
 

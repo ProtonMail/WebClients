@@ -1,11 +1,10 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import { useEffect, useRef } from 'react';
 
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import usePrevious from '@proton/hooks/usePrevious';
 import { scrollIntoView } from '@proton/shared/lib/helpers/dom';
 import clsx from '@proton/utils/clsx';
-
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 
 export interface OptionProps<V> extends Omit<ComponentPropsWithoutRef<'button'>, 'value' | 'onChange' | 'title'> {
     value: V;

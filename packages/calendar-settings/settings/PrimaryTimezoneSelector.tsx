@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import type { DropdownSizeUnit, Unit } from '@proton/components/components/dropdown/utils';
+import type { DropdownSizeUnit, Unit } from '@proton/atoms/Dropdown/utils';
 import { TimeZoneSelector } from '@proton/components/components/timezoneSelector/TimeZoneSelector';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';

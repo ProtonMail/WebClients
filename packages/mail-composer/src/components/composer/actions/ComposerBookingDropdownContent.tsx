@@ -3,10 +3,10 @@ import type { MutableRefObject } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { useInternalBooking } from '@proton/calendar/bookings/store/hooks';
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { BookingCreateAction, useBookingUpsell } from '@proton/calendar/bookings/store/useBookingUpsell';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import { IcCalendarList } from '@proton/icons/icons/IcCalendarList';
 import { IcPlus } from '@proton/icons/icons/IcPlus';

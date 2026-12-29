@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { IcTextAlignCenter } from '@proton/icons/icons/IcTextAlignCenter';
 import { IcTextAlignLeft } from '@proton/icons/icons/IcTextAlignLeft';
 import { IcTextAlignRight } from '@proton/icons/icons/IcTextAlignRight';

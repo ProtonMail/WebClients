@@ -3,13 +3,13 @@ import { useMemo, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import clsx from '@proton/utils/clsx';
 
-import Dropdown from '../dropdown/Dropdown';
-import type { DropdownSize } from '../dropdown/utils';
-import { DropdownSizeUnit } from '../dropdown/utils';
 import type { OptionProps } from '../option/Option';
 import Option from '../option/Option';
 import SelectButton from './SelectButton';

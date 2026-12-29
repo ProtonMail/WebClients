@@ -2,12 +2,11 @@ import type { ComponentPropsWithRef, KeyboardEvent, ReactElement, ReactNode } fr
 import { forwardRef } from 'react';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
 import type { NodeOrBoolean } from '@proton/atoms/InputField/InputField';
 import useInstance from '@proton/hooks/useInstance';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
-
-import DropdownCaret from '../dropdown/DropdownCaret';
 
 interface SelectButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'value'> {
     unstyled?: boolean;

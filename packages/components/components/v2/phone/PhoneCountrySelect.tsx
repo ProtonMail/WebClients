@@ -4,14 +4,14 @@ import { AutoSizer, CellMeasurer, CellMeasurerCache, List } from 'react-virtuali
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { Input } from '@proton/atoms/Input/Input';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { normalize } from '@proton/shared/lib/helpers/string';
 import generateUID from '@proton/utils/generateUID';
 
-import Dropdown from '../../dropdown/Dropdown';
-import DropdownButton from '../../dropdown/DropdownButton';
 import CountrySelectRow from './PhoneCountrySelectRow';
 import type { CountryOptionData } from './helper';
 

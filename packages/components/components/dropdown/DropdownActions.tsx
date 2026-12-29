@@ -5,14 +5,14 @@ import { c } from 'ttag';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import type { DropdownMenuButtonProps } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Info } from '@proton/atoms/Info/Info';
 import clsx from '@proton/utils/clsx';
 
 import DropdownActionsIcon from './DropdownActionsIcon';
-import DropdownMenu from './DropdownMenu';
-import type { Props as DropdownMenuButtonProps } from './DropdownMenuButton';
-import DropdownMenuButton from './DropdownMenuButton';
-import SimpleDropdown from './SimpleDropdown';
 
 const wrapTooltip = (text: string | ReactNode, tooltip?: string, fakeDisabled?: boolean) => {
     if (!tooltip) {

@@ -7,6 +7,8 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcPassShieldOk } from '@proton/icons/icons/IcPassShieldOk';
@@ -18,8 +20,6 @@ import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
-import Dropdown from '../../components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '../../components/dropdown/utils';
 import AppLink from '../../components/link/AppLink';
 import SettingsLink from '../../components/link/SettingsLink';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';

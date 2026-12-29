@@ -8,9 +8,9 @@ import { useQrCodeSignInToggle } from '@proton/account-recovery/recovery/useQrCo
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Href } from '@proton/atoms/Href/Href';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import CrashReportsToggle from '@proton/components/containers/privacy/CrashReportsToggle';

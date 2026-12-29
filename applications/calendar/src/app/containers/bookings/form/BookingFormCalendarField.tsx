@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import {
     getIsCalendarDisabled,
@@ -11,7 +12,6 @@ import {
     sortCalendars,
 } from '@proton/calendar/calendar';
 import { useCalendars, useWriteableCalendars } from '@proton/calendar/calendars/hooks';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';

@@ -1,10 +1,10 @@
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import clsx from '@proton/utils/clsx';
 
-import Dropdown from '../../dropdown/Dropdown';
-import DropdownButton from '../../dropdown/DropdownButton';
-import DropdownMenu from '../../dropdown/DropdownMenu';
-import DropdownMenuButton from '../../dropdown/DropdownMenuButton';
 import type { SelectedDrawerOption } from './DrawerView';
 
 interface Props {

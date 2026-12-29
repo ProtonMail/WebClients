@@ -1,10 +1,9 @@
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
-
-import Dropdown from '../dropdown/Dropdown';
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 
 type Props = {
     name: string;

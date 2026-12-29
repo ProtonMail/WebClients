@@ -9,6 +9,8 @@ import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { IcAppSwitch } from '@proton/icons/icons/IcAppSwitch';
 import { TelemetryAppSwitcher, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -19,8 +21,6 @@ import { isPassUser } from '@proton/shared/lib/helpers/usedClientsFlags';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import clsx from '@proton/utils/clsx';
 
-import SimpleDropdown from '../../components/dropdown/SimpleDropdown';
-import { DropdownSizeUnit } from '../../components/dropdown/utils';
 import type { AppLinkProps } from '../../components/link/AppLink';
 import { useIsNgc } from '../../hooks/useIsNgc';
 import { InboxDesktopAppSwitcher } from '../desktop/InboxDesktopAppSwitcher';
