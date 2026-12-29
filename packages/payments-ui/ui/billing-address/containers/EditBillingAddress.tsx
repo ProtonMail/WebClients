@@ -30,7 +30,7 @@ import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 
 import { CountryStateSelector } from '../components/CountryStateSelector';
-import { type CountriesWithCustomVatName, getVatNumberName } from '../components/VatNumberInput';
+import { type CountriesWithCustomVatName, getVatIdBackendError, getVatNumberName } from '../components/VatNumberInput';
 
 export interface EditBillingAdressModalInputs {
     initialFullBillingAddress: FullBillingAddress;
@@ -223,7 +223,11 @@ export const EditBillingAddressModal = (props: Props) => {
                         }}
                         error={
                             validator([frontendErrors.errorMessages.VatId]) ||
-                            backendBillingAddressFieldError(backendErrors?.VatId)
+                            getVatIdBackendError(
+                                backendErrors,
+                                fullBillingAddress.BillingAddress.CountryCode,
+                                fullBillingAddress.VatId ?? ''
+                            )
                         }
                     />
                     <InputField

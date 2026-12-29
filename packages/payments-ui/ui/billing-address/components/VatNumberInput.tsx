@@ -7,7 +7,7 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import type { CountriesWithCustomVatName } from '@proton/payments/core/billing-address/vat-helpers';
 import { getVatNumberName } from '@proton/payments/core/billing-address/vat-helpers';
-import { type BillingAddressFieldStatus, backendBillingAddressFieldError } from '@proton/payments/core/errors';
+import { type BillingAddressValidationResult, backendBillingAddressFieldError } from '@proton/payments/core/errors';
 import clsx from '@proton/utils/clsx';
 
 import type { TaxCountryHook } from '../hooks/useTaxCountry';
@@ -72,11 +72,20 @@ function getAddVatNumberText(countryCode: string): string {
     return stringNames[countryCode] ?? c('Payments.VAT number name').t`Add VAT number`;
 }
 
-export function getVatIdBackendError(status: BillingAddressFieldStatus | undefined, countryCode: string): string {
-    if (status === 'invalid' && countryCode === 'AU') {
-        return c('Error').t`Please check if your ABN is registered for cross-border VAT`;
+export function getVatIdBackendError(
+    result: BillingAddressValidationResult | null | undefined,
+    countryCode: string,
+    vatNumber: string
+): string {
+    if (countryCode === 'AU' && result?.VatId === 'invalid') {
+        if (!vatNumber) {
+            return '';
+        }
+        if (result.VatIdReason === 'GST_NOT_REGISTERED') {
+            return c('Error').t`This ABN is not registered for GST. Leave this field empty to continue.`;
+        }
     }
-    return backendBillingAddressFieldError(status);
+    return backendBillingAddressFieldError(result?.VatId);
 }
 
 type Props = VatNumberHook & {
@@ -88,6 +97,7 @@ type Props = VatNumberHook & {
 
 export const VatNumberInput = ({
     vatNumber,
+    vatNumberToSubmit,
     setVatNumber,
     Company,
     setCompany,
@@ -166,7 +176,11 @@ export const VatNumberInput = ({
                 data-testid="vat-id-input"
                 error={
                     errorMessages.VatId ||
-                    getVatIdBackendError(billingAddressValidationResult?.VatId, taxCountry.selectedCountryCode)
+                    getVatIdBackendError(
+                        billingAddressValidationResult,
+                        taxCountry.selectedCountryCode,
+                        vatNumberToSubmit
+                    )
                 }
             />
             <InputField
