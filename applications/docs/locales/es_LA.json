@@ -195,7 +195,7 @@
         "Descartar notificación"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "degradar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "cambiar a un plan inferior (${ PLAN_NAMES[PLANS.PASS_BASIC] })"
       ],
       "Download": [
         "Descargar"
@@ -1063,7 +1063,7 @@
         "Todas las funciones premium de ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar y degradar"
+        "Cancelar y cambiar a un plan inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Almacenamiento en la nube e intercambio de archivos grandes"
@@ -1151,7 +1151,7 @@
         "Acceso a búsqueda web"
       ],
       "Zero-access encryption": [
-        "Encriptación de acceso cero"
+        "Cifrado de acceso cero"
       ]
     },
     "collider_2025: Info": {
@@ -2154,7 +2154,7 @@
         "Actualice a ${ planName } para seguir compartiendo archivos con acceso de edición."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use esta guía para que su organización se beneficie inmediatamente de la encriptación y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
+        "Use esta guía para que su organización se beneficie inmediatamente del cifrado y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Lamentamos que se vaya. Si tiene un momento, agradeceríamos mucho saber por qué desea cancelar. Sus comentarios nos ayudan a mejorar ${ BRAND_NAME } para todos."
@@ -3158,7 +3158,7 @@
         "Asistente de escritura ${ BRAND_NAME } Scribe"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
-        "La tecnología de encriptación de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
+        "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie puede acceder a la contraseña, ni siquiera nosotros."
       ],
       "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
         "No se pudo copiar ${ count } comentario o sugerencia y quedó fuera de la copia.",
@@ -3426,7 +3426,7 @@
         "Documentos"
       ],
       "Downgrade": [
-        "Degradar"
+        "Cambiar a un plan inferior"
       ],
       "Download current logs": [
         "Descargar registros actuales"
@@ -3924,7 +3924,7 @@
         "No se pudo cargar el editor."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Los datos cifrados son un poco más grandes debido a la sobrecarga de la encriptación y las firmas, que garantizan la seguridad de los datos."
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas, que garantizan la seguridad de los datos."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "La información expuesta fue filtrada desde un servicio de terceros. La información de su cuenta de ${ BRAND_NAME } permanece segura y cifrada. ${ learnMoreLink }"
@@ -4114,7 +4114,7 @@
         "Al trabajar de forma remota"
       ],
       "When you connect to VPN, it uses encryption technology to hide your IP address (a unique code assigned to your device).": [
-        "Cuando se conecta a una VPN, esta usa tecnología de encriptación para ocultar su dirección IP (un código único asignado a su dispositivo)."
+        "Cuando se conecta a una VPN, esta usa tecnología de cifrado para ocultar su dirección IP (un código único asignado a su dispositivo)."
       ],
       "Who has access": [
         "Quién tiene acceso"
@@ -4150,7 +4150,7 @@
         "Actualmente está viendo este documento en modo de solo lectura. Póngase en contacto con el propietario para solicitarle acceso para editarlo y comentarlo."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder degradar el plan."
+        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder cambiar a un plan inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Puede añadir un dominio o subdominio después en Ajustes."
@@ -5763,7 +5763,7 @@
         "${ n } países"
       ],
       "AES 256-bit VPN encryption": [
-        "Encriptación VPN AES 256-bit"
+        "Cifrado VPN AES 256-bit"
       ],
       "Auto-connect": [
         "Conexión automática"
@@ -6144,7 +6144,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar degradación"
+        "Confirmar cambio a un plan inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Seguir en ${ passBusinessPlanTitle }"
@@ -6209,7 +6209,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Degradar a ${ passBasicPlanTitle }"
+        "Cambiar a un plan inferior (${ passBasicPlanTitle })"
       ]
     },
     "PassFamilyPlan2024": {

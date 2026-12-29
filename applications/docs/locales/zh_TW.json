@@ -317,7 +317,7 @@
         "保留訂閱"
       ],
       "Keep uploading": [
-        "繼續上載"
+        "繼續上傳"
       ],
       "Later": [
         "稍後"
@@ -617,7 +617,7 @@
         "停止分享"
       ],
       "Stop uploading": [
-        "停止上載"
+        "停止上傳"
       ],
       "Submit": [
         "送出"
@@ -680,10 +680,10 @@
         "立即升級"
       ],
       "Upload": [
-        "上載"
+        "上傳"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ label } theme": [
         "使用 ${ label } 布景主題"
@@ -736,7 +736,7 @@
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "${ BRAND_NAME } 抄寫寫作助理（供 ${ quantity } 位使用者使用）"
+        "${ BRAND_NAME } Scribe 寫作助理（供 ${ quantity } 位使用者使用）"
       ],
       "${ domains } additional custom domain": [
         "${ domains } 額外自訂網域"
@@ -832,7 +832,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } Scribe 協助您撰寫、回覆及校閱電子郵件。"
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
@@ -1122,10 +1122,10 @@
         "無限收藏，方便快速存取"
       ],
       "Upload and query multiple large files": [
-        "上載及查詢多個大型檔案"
+        "上傳及查詢多個大型檔案"
       ],
       "Upload and query small files": [
-        "上載及查詢小型檔案"
+        "上傳及查詢小型檔案"
       ],
       "Web search access": [
         "網頁搜尋存取"
@@ -2296,10 +2296,10 @@
         "${ failureItems.length } 個項目移動失敗"
       ],
       "${ name } is empty and was not uploaded": [
-        "${ name } 是空檔案，因此未上載"
+        "${ name } 是空檔案，因此未上傳"
       ],
       "${ name } was uploaded, but couldn't be added to the list": [
-        "${ name } 已上載，但無法新增至清單"
+        "${ name } 已上傳，但無法新增至清單"
       ],
       "A message is required when reporting copyright infringement or stolen data": [
         "回報著作權侵害或資料遭竊時，必須填寫訊息"
@@ -2350,7 +2350,7 @@
         "無法驗證此檔案的作者"
       ],
       "Cannot verify who uploaded this file": [
-        "無法驗證誰上載了此檔案"
+        "無法驗證誰上傳了此檔案"
       ],
       "Copy operation aborted": [
         "複製操作已中止"
@@ -2383,7 +2383,7 @@
         "無法載入此資料夾。"
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
-        "無法從您的裝置讀取此檔案。檔案可能已移動或刪除，或者瀏覽器已失去對它的存取權。請重新拖放檔案，或使用「上載」按鈕上載。"
+        "無法從您的裝置讀取此檔案。檔案可能已移動或刪除，或者瀏覽器已失去對它的存取權。請重新拖放檔案，或使用「上傳」按鈕上傳。"
       ],
       "Creating documents in non-folders is not allowed": [
         "不允許在非資料夾中建立檔案"
@@ -2503,10 +2503,10 @@
         "更新公開共享節點失敗"
       ],
       "Failed to upload ${ name }": [
-        "無法上載 ${ name }"
+        "無法上傳 ${ name }"
       ],
       "Failed to upload files": [
-        "無法上載檔案"
+        "無法上傳檔案"
       ],
       "Failed to verify invitation": [
         "無法驗證邀請"
@@ -2656,10 +2656,10 @@
         "部分檔案無法載入"
       ],
       "Some file data failed to upload. Please try again.": [
-        "部分檔案資料上載失敗。請再試一次。"
+        "部分檔案資料上傳失敗。請再試一次。"
       ],
       "Some file parts failed to upload. Please try again.": [
-        "部分檔案內容上載失敗。請再試一次。"
+        "部分檔案內容上傳失敗。請再試一次。"
       ],
       "Some invitations could not be loaded": [
         "無法載入部分邀請"
@@ -2818,7 +2818,7 @@
         "更新內容超過大小限制"
       ],
       "Upload failed": [
-        "上載失敗"
+        "上傳失敗"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "請使用小寫字母、數字和連字號。"
@@ -2869,7 +2869,7 @@
         "只能退出與您共享的項目"
       ],
       "You can only upload a new version to a file": [
-        "您只能為檔案上載新版本"
+        "您只能為檔案上傳新版本"
       ],
       "You can update a public link for your own files only": [
         "您只能更新您的檔案公開連結"
@@ -3123,7 +3123,7 @@
         "${ appName } 需要您的授權以${ enableDesktopNotifications }。"
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } 的加密技術代表無人可以存取您的密碼，包括我們。"
@@ -3297,7 +3297,7 @@
         "不含空白的字元"
       ],
       "Checking if you can upload into this folder": [
-        "正在檢查您能否上載至此資料夾"
+        "正在檢查您能否上傳至此資料夾"
       ],
       "Checking invitations…": [
         "正在檢查邀請…"
@@ -3462,7 +3462,7 @@
         "驗證失敗的簽名將由您重新簽名"
       ],
       "Files still uploading will be cancelled.": [
-        "仍在進行上載的檔案將被取消。"
+        "仍在進行上傳的檔案將被取消。"
       ],
       "Forgot password?": [
         "忘記密碼？"
@@ -3657,10 +3657,10 @@
         "請先開啟資料夾"
       ],
       "Open a folder of this device to upload into it": [
-        "開啟此裝置的資料夾以上載至其中"
+        "開啟此裝置的資料夾以上傳至其中"
       ],
       "Open a folder to upload into it": [
-        "開啟資料夾以上載至其中"
+        "開啟資料夾以上傳至其中"
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
         "未解決的註解與建議將以您的名義複製，並顯示各自的原始作者，但無法驗證。"
@@ -4008,7 +4008,7 @@
         "已上傳"
       ],
       "Uploading ${ progress }%": [
-        "上載中 ${ progress }%"
+        "上傳中 ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "大寫及小寫字母"
@@ -4116,7 +4116,7 @@
         "您現在可以返回應用程式並繼續"
       ],
       "You can't upload into this folder": [
-        "您無法上載至此資料夾"
+        "您無法上傳至此資料夾"
       ],
       "You cannot undo this action.": [
         "此操作無法復原。"
@@ -4158,7 +4158,7 @@
         "您即將拒絕加入 ${ invitationName } 項目的邀請。若繼續，除非擁有者再次邀請，否則將無法存取該項目。確定要繼續嗎？"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上傳新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 訂閱將改為 ${ PASS_SHORT_APP_NAME } 終身方案。訂閱中剩餘的餘額將新增至您的帳號。${ PASS_SHORT_APP_NAME } 終身方案無續約價格，只需一次付款即可終身使用 ${ PASS_SHORT_APP_NAME }。"
@@ -4691,7 +4691,7 @@
         "升級以還原完整存取權限"
       ],
       "Your ${ driveStorage } is full. To upload or sync files, free up space or ${ cta }.": [
-        "您的 ${ driveStorage }已滿。要上載或同步檔案，請釋放空間或${ cta }。"
+        "您的 ${ driveStorage }已滿。要上傳或同步檔案，請釋放空間或${ cta }。"
       ],
       "Your ${ mailStorage } is full. To send or receive emails, free up space or ${ cta }.": [
         "您的 ${ mailStorage }已滿。要傳送或接收電子郵件，請釋放空間或${ cta }。"
@@ -4780,7 +4780,7 @@
     },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
@@ -4906,7 +4906,7 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助手"
+        "${ BRAND_NAME } Scribe 寫作助手"
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 與 ${ PROTON_SENTINEL_NAME }"
@@ -5656,7 +5656,7 @@
         "支援檔案分享協定，例如 BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "上載您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
+        "上傳您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
@@ -5840,7 +5840,7 @@
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上傳。"
       ]
     },
     "Offer": {
@@ -6980,7 +6980,7 @@
         "若要傳送或接收電子郵件，請釋出空間或 ${ upgrade }"
       ],
       "To upload or sync files, free up space or ${ upgrade }": [
-        "若要上載或同步檔案，請釋放空間或 ${ upgrade }"
+        "若要上傳或同步檔案，請釋放空間或 ${ upgrade }"
       ],
       "upgrade for more storage": [
         "升級以取得更多儲存空間"
@@ -7209,7 +7209,7 @@
     },
     "Title": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 寫作助理"
@@ -7548,7 +7548,7 @@
         "要停止共用嗎？"
       ],
       "Stop uploading?": [
-        "要停止上載嗎？"
+        "要停止上傳嗎？"
       ],
       "Subscription canceled": [
         "訂閱已取消"
@@ -7587,7 +7587,7 @@
         "以 ${ formattedPrice } 的 ${ planName } 方案升級您的儲存空間"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 維護資料隱私"
