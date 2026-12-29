@@ -13,6 +13,7 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -32,7 +33,6 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
-import TotpInput from '../../../components/v2/input/TotpInput';
 import useErrorHandler from '../../../hooks/useErrorHandler';
 import AuthModal from '../../password/AuthModal';
 

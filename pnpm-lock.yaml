@@ -6626,6 +6626,9 @@ importers:
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.3.0(@noble/hashes@2.4.0)
       mustache:
         specifier: 'catalog:'
         version: 4.2.0

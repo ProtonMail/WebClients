@@ -6,7 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import { numberValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
 import { getEmailVerificationCodeText, getSMSVerificationCodeText } from '../../../../../../helper';

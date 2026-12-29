@@ -7,8 +7,8 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
 import useLoading from '@proton/hooks/useLoading';
 
 import { TvSignInCompleted } from '../components/TvSignInCompleted';

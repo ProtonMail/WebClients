@@ -9,7 +9,7 @@ import type { VerificationMethod } from '@proton/account/safetyReview/verificati
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 import type { WithLoading } from '@proton/hooks/useLoading';
 import { numberValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import noop from '@proton/utils/noop';

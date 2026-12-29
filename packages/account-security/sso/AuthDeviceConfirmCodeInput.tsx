@@ -1,4 +1,4 @@
-import TotpInput from '@proton/components/components/v2/input/TotpInput';
+import { TotpInput } from '@proton/atoms/TotpInput/TotpInput';
 
 interface Props {
     value: string;
