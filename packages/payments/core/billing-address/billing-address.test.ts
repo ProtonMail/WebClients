@@ -1,3 +1,4 @@
+import alabamaZipCodes from '../../postal-codes/alabama-zip-codes.json';
 import { getDefaultPostalCodeByStateCode } from '../../postal-codes/default-postal-codes';
 import { countriesWithStates, getDefaultState, getStateList, isCountryWithStates } from '../countries';
 import {
@@ -206,17 +207,15 @@ describe('getBillingAddressFromPaymentStatus', () => {
         expect(Object.keys(result).sort()).toEqual(['CountryCode', 'State', 'ZipCode']);
     });
 
-    it('should assign default state when state is missing for US', () => {
-        // Get the first US state code for expectations
-        const firstUSStateCode = getDefaultState('US');
+    it('keeps the same Alabama ZIP when recalculating an incomplete US address', () => {
+        const address = { CountryCode: 'US' };
+        const options = { shouldRestoreZipCode: true };
+        const result = getBillingAddressFromPaymentStatus(address, options);
 
-        const billingAddress: BillingAddress = {
-            CountryCode: 'US',
-        };
-
-        const result = getBillingAddressFromPaymentStatus(billingAddress, { shouldRestoreZipCode: true });
-        expect(result.State).toBe(firstUSStateCode);
-        expect(result.ZipCode).toBe(getDefaultPostalCodeByStateCode('US', firstUSStateCode));
+        expect(result.State).toBe('AL');
+        expect(alabamaZipCodes).toContain(result.ZipCode);
+        expect(getBillingAddressStatus(result)).toEqual({ valid: true });
+        expect(getBillingAddressFromPaymentStatus(address, options)).toEqual(result);
     });
 
     it('should assign first state when state is missing for CA', () => {

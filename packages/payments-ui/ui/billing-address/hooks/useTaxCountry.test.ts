@@ -9,6 +9,7 @@ import { withReduxStore } from '@proton/components/testing/with-redux-store';
 import { DEFAULT_TAX_BILLING_ADDRESS } from '@proton/payments/core/billing-address/billing-address';
 import { WrongBillingAddressError } from '@proton/payments/core/errors';
 import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import { getDefaultPostalCodeByStateCode } from '@proton/payments/postal-codes/default-postal-codes';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -287,8 +288,8 @@ describe('useTaxCountry hook', () => {
             });
 
             expect(result.current.selectedCountryCode).toBe('US');
-            expect(result.current.federalStateCode).toBe('CA'); // Default US state
-            expect(result.current.zipCode).toBe('93771'); // Default CA zip
+            expect(result.current.federalStateCode).toBe('AL');
+            expect(result.current.zipCode).toBe(getDefaultPostalCodeByStateCode('US', 'AL'));
 
             // Change state (should update zip)
             act(() => {
@@ -592,8 +593,8 @@ describe('useTaxCountry hook', () => {
             });
 
             expect(result.current.selectedCountryCode).toBe('US');
-            expect(result.current.federalStateCode).toBe('CA'); // Default US state
-            expect(result.current.zipCode).toBe('93771'); // Default CA zip
+            expect(result.current.federalStateCode).toBe('AL');
+            expect(result.current.zipCode).toBe(getDefaultPostalCodeByStateCode('US', 'AL'));
         });
 
         it('should handle Canada states correctly', () => {
@@ -946,7 +947,7 @@ describe('useTaxCountry hook', () => {
 
             // Should end up with the final state
             expect(result.current.selectedCountryCode).toBe('US');
-            expect(result.current.federalStateCode).toBe('CA'); // Default US state
+            expect(result.current.federalStateCode).toBe('AL');
 
             // Should have called callback for each valid change
             expect(onBillingAddressChange).toHaveBeenCalledTimes(3);

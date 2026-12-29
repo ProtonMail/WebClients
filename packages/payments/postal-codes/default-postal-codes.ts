@@ -1,11 +1,14 @@
+import randomIntFromInterval from '@proton/utils/randomIntFromInterval';
+
 import type { CountryWithRequiredPostalCode } from '../core/countries';
+import alabamaZipCodes from './alabama-zip-codes.json';
 
 const defaultPostalCodes: Record<CountryWithRequiredPostalCode, Record<string, string>> = {
     US: {
         AA: '34000',
         AE: '09000',
         AK: '99564',
-        AL: '35226',
+        AL: alabamaZipCodes[randomIntFromInterval(0, alabamaZipCodes.length - 1)],
         AP: '96200',
         AR: '71846',
         AS: '96799',

@@ -400,7 +400,7 @@ export function getStateList(countryCode: CountryWithStates) {
 
 export function getDefaultState(countryCode: CountryWithStates) {
     if (countryCode === 'US') {
-        return 'CA';
+        return 'AL';
     }
 
     return getStateList(countryCode)[0].stateCode;
