@@ -1430,7 +1430,7 @@
         "號碼無效"
       ],
       "Passphrase is incorrect": [
-        "助記詞不正確"
+        "密碼片語不正確"
       ],
       "Passwords do not match": [
         "密碼不一致"
@@ -2039,7 +2039,7 @@
         "從 ${ passCliLink } 下載 pass-cli。"
       ],
       "Drop file here to upload": [
-        "拖曳檔案到此處即可上載。"
+        "拖曳檔案到此處即可上傳。"
       ],
       "Drop to import": [
         "拖放以匯入"
@@ -2777,7 +2777,7 @@
         "此匯出僅會包含您所擁有的保管庫。"
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "匯出的檔案將使用 PGP 加密，且需要高強度的助記詞。"
+        "匯出的檔案將使用 PGP 加密，且需要高強度的密碼片語。"
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "外洩的資料來自第三方服務。您的 ${ BRAND_NAME } 帳號資料仍保持安全且已加密。 ${ learnMoreLink }"
@@ -2810,7 +2810,7 @@
         "然後您可以前往 ${ url } 複製要傳送給您的 AI 代理的說明。"
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "此匯出將會解密，任何可存取您匯出檔案的人都能看到您的密碼。為了安全，請在使用完畢後刪除。"
+        "此匯出將為未加密，任何可存取您匯出檔案的人都能看到您的密碼。為了安全，請在使用完畢後刪除。"
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "此功能目前在 Linux 上為實驗性功能。請確保您的系統已更新至最新狀態。"
@@ -2870,7 +2870,7 @@
         "為了隱藏您的個人電子郵件地址，您可以建立一個別名聯絡人以遮罩您的位址。"
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "若要自另一個密碼管理程式遷移資料，請前往該密碼管理程式，匯出您的資料，然後將其上載至 ${ PASS_APP_NAME }。資料匯入完成後，請刪除該匯出的檔案。"
+        "若要自另一個密碼管理程式遷移資料，請前往該密碼管理程式，匯出您的資料，然後將其上傳至 ${ PASS_APP_NAME }。資料匯入完成後，請刪除該匯出的檔案。"
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "若要檢視匯入的資料，請按一下瀏覽器工具列中的 ${ PASS_APP_NAME } 圖示。"
@@ -3960,7 +3960,7 @@
         "通行密鑰"
       ],
       "Passphrase": [
-        "助記詞"
+        "密碼片語"
       ],
       "Passport": [
         "護照"
@@ -4543,13 +4543,13 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "無法上載「${ file.name }」。"
+        "無法上傳「${ file.name }」。"
       ],
       "\"${ filename }\" could not be imported.": [
         "無法匯入「${ filename }」。"
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "「${ filename }」的大小過大，無法上載。允許的最大大小為 (${ maxFileSizeInMB })"
+        "「${ filename }」的大小過大，無法上傳。允許的最大大小為 (${ maxFileSizeInMB })"
       ],
       "${ filesCount } file": [
         "${ filesCount } 個檔案"
@@ -4576,7 +4576,7 @@
         "下載檔案"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
-        "由於 Firefox 的限制，在上載檔案之前，必須先在一個新視窗中重新開啟 ${ PASS_APP_NAME }。"
+        "由於 Firefox 的限制，在上傳檔案之前，必須先在一個新視窗中重新開啟 ${ PASS_APP_NAME }。"
       ],
       "Exporting files": [
         "正在匯出檔案"
@@ -4606,7 +4606,7 @@
         "刪除後，此檔案仍然可以從該項目的歷程記錄中復原。"
       ],
       "Open new window to upload files": [
-        "開啟新視窗以上載檔案"
+        "開啟新視窗以上傳檔案"
       ],
       "Please be patient while your files are being downloaded.": [
         "下載檔案時請耐心等待。"
@@ -4621,7 +4621,7 @@
         "還原"
       ],
       "Some files are too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "部分檔案過大而無法上載。允許的最大大小為 (${ maxFileSizeInMB })"
+        "部分檔案過大而無法上傳。允許的最大大小為 (${ maxFileSizeInMB })"
       ],
       "The exported file attachments will not be encrypted.": [
         "匯出的檔案附件將不會被加密。"
@@ -4645,7 +4645,7 @@
         "升級以支援檔案附件"
       ],
       "Upload files from your device.": [
-        "從您的裝置上載檔案。"
+        "從您的裝置上傳檔案。"
       ],
       "You can attach files to items for a better organization": [
         "您可以將檔案附加至項目，以更有條理地整理。"
@@ -5869,7 +5869,7 @@
         "僅允許英文小寫字母、數字、點號、連字號和底線"
       ],
       "Passphrase is required": [
-        "助記詞為必填"
+        "密碼片語為必填"
       ],
       "Passwords do not match": [
         "密碼不一致"
