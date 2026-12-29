@@ -3,7 +3,7 @@ import { PLANS } from '@proton/payments/core/constants';
 import { getSignupSearchParams } from '../../../signup/searchParams';
 
 const vpnSignupPlans: string[] = [
-    'free',
+    PLANS.FREE,
     PLANS.BUNDLE,
     PLANS.DUO,
     PLANS.FAMILY,

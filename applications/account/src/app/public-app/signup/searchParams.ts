@@ -248,7 +248,7 @@ export const getPlanIDsFromParams = (
         return defaultResponse;
     }
 
-    if (signupParameters.preSelectedPlan === 'free') {
+    if (signupParameters.preSelectedPlan === PLANS.FREE) {
         return { planIDs: freePlanIDs, defined: true, plan: FREE_PLAN };
     }
 

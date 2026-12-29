@@ -16,6 +16,7 @@ import { resumeSession as coreResumeSession } from '@proton/shared/lib/authentic
 import { getPersistedSessions } from '@proton/shared/lib/authentication/persistedSessionStorage';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
+import { PLANS } from '@proton/shared/lib/payments/constants';
 import noop from '@proton/utils/noop';
 
 import { resetAPI } from '../lib/api';
@@ -112,7 +113,7 @@ export const requestFork = createAppAsyncThunk('auth/requestFork', async (forkTy
         app: config.APP_NAME,
         forkType: forkType,
         host: config.SSO_URL,
-        plan: forkType === ForkType.SIGNUP ? 'free' : undefined,
+        plan: forkType === ForkType.SIGNUP ? PLANS.FREE : undefined,
     };
 
     const { url } = getRequest(params);

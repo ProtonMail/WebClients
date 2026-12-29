@@ -22,7 +22,11 @@ describe('createOxlintConfig', () => {
         expect(config.env).toEqual({ builtin: true, browser: true });
         expect(config.settings).toEqual({ polyfills: ['es:all', 'ResizeObserver'] });
         expect(base.plugins).toEqual(['typescript', 'import']);
-        expect(base.rules).toEqual({ 'custom-rules/no-package-self-import': 'error', 'compat/compat': 'error' });
+        expect(base.rules).toEqual({
+            'custom-rules/no-package-self-import': 'error',
+            'custom-rules/no-payment-id-literals': 'error',
+            'compat/compat': 'error',
+        });
         expect(all.plugins).toEqual(['typescript', 'import', 'react', 'jsx-a11y']);
         expect(all.rules).toMatchObject({ 'react/rules-of-hooks': 'error', 'custom-rules/validate-ttag': 'error' });
         expect(all.overrides).toBe(base.overrides);

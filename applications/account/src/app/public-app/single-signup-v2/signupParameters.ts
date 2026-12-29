@@ -154,7 +154,7 @@ export const getSignupParameters = ({
         toApp === APPS.PROTONDRIVE &&
         initialSearchParams &&
         getReturnUrlParameter(initialSearchParams) &&
-        (!result.preSelectedPlan || result.preSelectedPlan === 'free')
+        (!result.preSelectedPlan || result.preSelectedPlan === PLANS.FREE)
     ) {
         localID = -1;
         result.preSelectedPlan = PLANS.FREE;

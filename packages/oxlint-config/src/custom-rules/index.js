@@ -5,6 +5,7 @@ import deprecateSizingClasses from './deprecate-sizing-classes.js';
 import deprecateSpacingUtilityClasses from './deprecate-spacing-utility-classes.js';
 import noBooleanEntitlementComposition from './no-boolean-entitlement-composition.js';
 import noPackageSelfImport from './no-package-self-import.js';
+import noPaymentIdLiterals from './no-payment-id-literals.ts';
 import noPlaywrightStringTag from './no-playwright-string-tag.js';
 import noSingleEntitlementCondition from './no-single-entitlement-condition.js';
 import noTemplateInTranslatorContext from './no-template-in-translator-context.js';
@@ -25,6 +26,7 @@ export default {
         'deprecate-spacing-utility-classes': deprecateSpacingUtilityClasses,
         'no-boolean-entitlement-composition': noBooleanEntitlementComposition,
         'no-package-self-import': noPackageSelfImport,
+        'no-payment-id-literals': noPaymentIdLiterals,
         'no-playwright-string-tag': noPlaywrightStringTag,
         'no-single-entitlement-condition': noSingleEntitlementCondition,
         'no-template-in-translator-context': noTemplateInTranslatorContext,
