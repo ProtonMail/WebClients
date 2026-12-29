@@ -107,6 +107,7 @@ export enum NotificationsText {
     successShareInviteAccepted = 'Share invitation accepted successfully',
     successShareInviteDeclined = 'Share invitation declined',
     successLeaveShare = 'File removed',
+    successRemoveMember = 'Access for the member removed',
     successRemoveBookmark = 'Selected item was successfully removed from your list',
     successRemoveMultipleBookmark = 'Selected items were successfully removed from your list',
     successUpdatePublicLink = 'Public link access updated',

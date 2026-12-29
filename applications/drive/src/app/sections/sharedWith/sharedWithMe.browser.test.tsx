@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect } from 'vitest';
 
-import type { FakeSharedWithMeItem } from '@proton/drive/modules/testing';
+import type { FakeSharedWithMeItem, FakeVolumeItem } from '@proton/drive/modules/testing';
 import { ContextMenuButtons, Section, ToolbarButtons } from '@proton/drive/modules/testing/pageObjects';
 
 import { driveTest as test } from '../../utils/tests/driveTest';
@@ -91,6 +91,55 @@ describe('Shared with me', () => {
             await fileBrowser.verifyItemsNotExist(readOnlyFileTxt.name);
             expect(await Array.fromAsync(drive.iterateInvitations())).toEqual([]);
         });
+    });
+});
+
+// What a member may do inside a folder shared with them. The backend side (a viewer refused, a new role taking effect)
+// is in e2e tests/drive/features/share/direct/direct-share.test.ts "Member access".
+describe.each([
+    { role: 'viewer', permissions: 'read', canEdit: false },
+    { role: 'editor', permissions: 'read_write', canEdit: true },
+] as const)('Inside a folder shared as $role', ({ permissions, canEdit }) => {
+    const notes = { name: 'notes.txt', mime: 'text/plain' } satisfies FakeVolumeItem;
+    const team = { name: 'Team', sharedWithMe: permissions, children: { notes } } satisfies FakeVolumeItem;
+    // The folder's own URL: `/<share id>/folder/<node id>`, as a member opens it from Shared with me.
+    test.scoped({ url: '/u/0/share/folder/team', volumeConfig: { team } });
+
+    // Decision table: role x folder action (create a folder, upload)
+    test(`${canEdit ? 'offers' : 'hides'} creating and uploading`, async ({ fileBrowser, toolbar }) => {
+        // Listed once the folder and its permissions are loaded.
+        await fileBrowser.verifyItemsExist(notes.name);
+
+        await toolbar.verifySingleButtonState({ button: ToolbarButtons.createNewFolder, visible: canEdit });
+        await toolbar.verifySingleButtonState({ button: ToolbarButtons.uploadFile, visible: canEdit });
+    });
+
+    // Decision table: role x item action, from the toolbar and the context menu. Sharing needs admin: hidden for both.
+    test(`${canEdit ? 'offers' : 'hides'} renaming, moving and trashing an item`, async ({
+        fileBrowser,
+        toolbar,
+        contextMenu,
+    }) => {
+        await fileBrowser.selectItems(notes.name);
+
+        await toolbar.verifySingleButtonState({ button: ToolbarButtons.download, visible: true });
+        await toolbar.verifySingleButtonState({ button: ToolbarButtons.copy, visible: true });
+        for (const button of [ToolbarButtons.rename, ToolbarButtons.moveTo, ToolbarButtons.moveToTrash]) {
+            await toolbar.verifySingleButtonState({ button, visible: canEdit });
+        }
+        await toolbar.verifySingleButtonState({ button: ToolbarButtons.shareLink, visible: false });
+
+        await fileBrowser.openContextMenu(notes.name);
+        await contextMenu.verifyButtonVisible(ContextMenuButtons.download);
+        for (const button of [
+            ContextMenuButtons.rename,
+            ContextMenuButtons.moveToFolder,
+            ContextMenuButtons.moveToTrash,
+        ]) {
+            await contextMenu.verifyButtonVisible(button, { visible: canEdit });
+        }
+        await contextMenu.verifyButtonVisible(ContextMenuButtons.shareLink, { visible: false });
+        await contextMenu.close();
     });
 });
 

@@ -10,9 +10,9 @@ import { getModelState } from '@proton/account/testing/getModelState';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 
 import { createHappyDomPageDriver } from '../../../modules/testing/happyDomPageDriver';
-import { ShareModal } from '../../../modules/testing/pageObjects';
+import { DropdownButtonsNames, NotificationsText, ShareModal } from '../../../modules/testing/pageObjects';
 import { useSharingModal } from './SharingModal';
-import { createDrive, openSharingModal } from './SharingModal.setup';
+import { createDrive, createDriveWithMembers, openSharingModal } from './SharingModal.setup';
 import type { SharingModalInnerProps } from './useSharingModalState';
 
 const DRIVE_BASE = {
@@ -743,6 +743,40 @@ describe('SharingModal', () => {
 
         await shareModal.verifyLinkCopied();
         expect(writeText).toHaveBeenCalledWith('https://drive.proton.me/urls/TOKEN1#PASSWORD1');
+    });
+
+    describe('members', () => {
+        const member = 'member@example.com';
+        const otherMember = 'other@example.com';
+        // Role changes: SharingModal.browser.test.tsx (the member menu closes with an animation happy-dom doesn't run).
+
+        // State transition: member -> removed, the others keep their access (EC: one of several members)
+        it('removes one member and keeps the others', async () => {
+            const { drive, uid } = createDriveWithMembers([
+                { email: member, permissions: 'read' },
+                { email: otherMember, permissions: 'read_write' },
+            ]);
+            await openSharingModal(driver, drive, uid);
+
+            await shareModal.removeShareWithAddress(member);
+
+            await shareModal.notification.verifyText(NotificationsText.successRemoveMember);
+            await shareModal.verifyMemberState(otherMember, DropdownButtonsNames.editPermission);
+            expect((await drive.getSharingInfo(uid))?.members.map(({ inviteeEmail }) => inviteeEmail)).toEqual([
+                otherMember,
+            ]);
+        });
+
+        // Boundary: removing the last member unshares the folder
+        it('unshares the folder when its last member is removed', async () => {
+            const { drive, uid } = createDriveWithMembers([{ email: member, permissions: 'read' }]);
+            await openSharingModal(driver, drive, uid);
+
+            await shareModal.removeShareWithAddress(member);
+
+            await shareModal.notification.verifyText(NotificationsText.successRemoveMember);
+            expect(await drive.getSharingInfo(uid)).toBeUndefined();
+        });
     });
 });
 

@@ -1,5 +1,6 @@
 export { FakeDriveClient, FakeDrivePhotosClient } from './internal/fakeDriveClients';
 export {
+    type FakeShareMemberConfig,
     type FakeShareUrl,
     type FakeVolumeConfig,
     type FakeVolumeItem,

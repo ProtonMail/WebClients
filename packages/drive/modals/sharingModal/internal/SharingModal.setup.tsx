@@ -1,6 +1,11 @@
 import NotificationsChildren from '@proton/components/containers/notifications/Children';
 
-import { type FakeDriveClient, type FakeShareUrl, createFakeDriveVolume } from '../../../modules/testing';
+import {
+    type FakeDriveClient,
+    type FakeShareMemberConfig,
+    type FakeShareUrl,
+    createFakeDriveVolume,
+} from '../../../modules/testing';
 import { type PageDriver, ShareModal, ShareModalSettings } from '../../../modules/testing/pageObjects';
 import { renderWithDrive } from '../../../modules/testing/renderWithDrive';
 import { useSharingModal } from './SharingModal';
@@ -12,6 +17,12 @@ export const createDrive = async (shareUrl: FakeShareUrl = { permission: 'read' 
         return { drive, uid };
     }
     throw new Error('No shared file in My files');
+};
+
+/** A volume with one folder shared with `members`, and that folder's UID. */
+export const createDriveWithMembers = (members: FakeShareMemberConfig[], name = 'Team') => {
+    const { drive } = createFakeDriveVolume({ folder: { name, children: {}, share: { members } } });
+    return { drive, uid: 'volume~folder' };
 };
 
 /** The public link of `uid` as the fake backend stores it. */
