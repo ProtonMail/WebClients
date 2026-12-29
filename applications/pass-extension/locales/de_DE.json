@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } und noch ${ remainingCount } weitere potenzielle Lecks entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "${ name } und noch ${ remainingCount } weitere potenzielle Leaks entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } und noch 1 weiteres potenzielles Leck entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "${ name } und noch 1 weiteres potenzielles Leak entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Ein mögliches Leck bei ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details dazu anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "Ein mögliches ${ name }-Leak wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Ein mögliches Leck bei ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details dazu anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "Ein mögliches Leak von ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Ein mögliches Leck bei ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details dazu anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "Ein mögliches Leak von ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Deine Informationen wurden bei mindestens einem Datenleck gefunden. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
+        "Deine Informationen wurden bei mindestens einem Leak gefunden. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen und Maßnahmen zu ergreifen. ${ link }"
       ]
     },
     "Action": {
@@ -29,7 +29,7 @@
         "Annehmen"
       ],
       "Accept and view the item": [
-        "Annehmen und das Element anzeigen"
+        "Annehmen und Eintrag ansehen"
       ],
       "Accept invitation": [
         "Einladung annehmen"
@@ -38,7 +38,7 @@
         "Konto"
       ],
       "Account settings": [
-        "Konto-Einstellungen"
+        "Kontoeinstellungen"
       ],
       "Add": [
         "Hinzufügen"
@@ -77,7 +77,7 @@
         "Benutzername-Feld hinzufügen"
       ],
       "Admin panel": [
-        "Administrationskonsole"
+        "Administratorenbereich"
       ],
       "Advanced": [
         "Erweitert"
@@ -104,16 +104,16 @@
         "Kontakt blockieren"
       ],
       "Bulk delete items from trash": [
-        "Mehrfacheinträge aus dem Papierkorb löschen"
+        "Mehrere Einträge aus dem Papierkorb löschen"
       ],
       "Bulk move items to another vault": [
-        "Mehrfacheinträge in einen anderen Tresor verschieben"
+        "Mehrere Einträge in einen anderen Tresor verschieben"
       ],
       "Bulk move items to trash": [
-        "Mehrfacheinträge in den Papierkorb verschieben"
+        "Mehrere Einträge in den Papierkorb verschieben"
       ],
       "Bulk restore items from trash": [
-        "Mehrfacheinträge vom Papierkorb wiederherstellen"
+        "Mehrere Einträge vom Papierkorb wiederherstellen"
       ],
       "Bulk select items": [
         "Mehrfachauswahl von Einträgen"
@@ -122,7 +122,7 @@
         "Abbrechen"
       ],
       "Cancel bulk selection": [
-        "Mehrfachauswahl aufheben"
+        "Mehrfachauswahl abbrechen"
       ],
       "Cancel email change": [
         "E-Mail-Änderung abbrechen"
@@ -143,16 +143,16 @@
         "Datei auswählen oder hierhinein ziehen"
       ],
       "Clear": [
-        "Löschen"
+        "Entfernen"
       ],
       "Clear item type filter": [
-        "Filter nach Eintragstyp aufheben"
+        "Eintragstypfilter entfernen"
       ],
       "Clear search": [
-        "Suche löschen"
+        "Suche entfernen"
       ],
       "Clear sort filter": [
-        "Sortierfilter aufheben"
+        "Sortierfilter entfernen"
       ],
       "Close": [
         "Schließen"
@@ -212,7 +212,7 @@
         "Link kopieren"
       ],
       "Copy name on card": [
-        "Namen auf Karte kopieren"
+        "Name auf der Karte kopieren"
       ],
       "Copy note content": [
         "Inhalt der Notiz kopieren"
@@ -263,13 +263,13 @@
         "Eintrag erstellen"
       ],
       "Create login": [
-        "Login erstellen"
+        "Anmeldung anlegen"
       ],
       "Create new folder": [
         "Neuen Ordner erstellen"
       ],
       "Create new login": [
-        "Neuen Login erstellen"
+        "Neue Anmeldung erstellen"
       ],
       "Create note": [
         "Notiz erstellen"
@@ -296,7 +296,7 @@
         "Alle löschen"
       ],
       "Delete it, I will never need it": [
-        "Lösche es, ich werde es nie brauchen"
+        "Löschen, ich werde ihn nie brauchen"
       ],
       "Delete mailbox": [
         "Postfach löschen"
@@ -311,7 +311,7 @@
         "Tresor löschen"
       ],
       "Deselect": [
-        "Auswahl aufheben"
+        "Abwählen"
       ],
       "Disable alias": [
         "Alias deaktivieren"
@@ -332,7 +332,7 @@
         "Verwerfen"
       ],
       "Dismiss notification": [
-        "Benachrichtigung schließen"
+        "Benachrichtigung verwerfen"
       ],
       "Do not show again": [
         "Nicht erneut anzeigen"
@@ -371,7 +371,7 @@
         "${ DARK_WEB_MONITORING_NAME } aktivieren"
       ],
       "Enable this alias to receive emails sent to this alias": [
-        "Aktiviere diesen Alias, um E-Mails zu empfangen, die an diesen Alias gesendet werden"
+        "Aktiviere diesen Alias, um E-Mails zu empfangen, die an diesen Alias gesendet werden."
       ],
       "Exclude from monitoring": [
         "Von der Überwachung ausschließen"
@@ -380,7 +380,7 @@
         "Erweitern"
       ],
       "Expand Pass Monitor alerts": [
-        "Warnmeldungen von „Pass Monitor“ erweitern"
+        "Warnmeldungen von Pass Monitor ausklappen"
       ],
       "Export": [
         "Exportieren"
@@ -389,7 +389,7 @@
         "Ausfüllen"
       ],
       "Fill password": [
-        "Passwort ausfüllen"
+        "Passwort übernehmen"
       ],
       "Generate alias": [
         "Alias generieren"
@@ -443,7 +443,7 @@
         "Importieren"
       ],
       "Import your passwords": [
-        "Importiere deine Passwörter"
+        "Passwörter importieren"
       ],
       "Importing": [
         "Wird importiert"
@@ -458,10 +458,10 @@
         "Jemanden einladen"
       ],
       "Join our Reddit": [
-        "Tritt unserem Reddit bei"
+        "Unserem Reddit beitreten"
       ],
       "Join shared vault": [
-        "Freigegebenem Tresor beitreten"
+        "Geteiltem Tresor beitreten"
       ],
       "Learn more": [
         "Mehr erfahren"
@@ -476,7 +476,7 @@
         "Link in die Zwischenablage kopiert"
       ],
       "Link expires after": [
-        "Link läuft ab nach"
+        "Link gültig für"
       ],
       "Load more": [
         "Weitere laden"
@@ -518,7 +518,7 @@
         "Maximale Ansichten"
       ],
       "More details about how to export": [
-        "Weitere Informationen zur Exportfunktion"
+        "Weitere Details zum Exportieren"
       ],
       "More info": [
         "Weitere Informationen"
@@ -545,7 +545,7 @@
         "In den Papierkorb verschieben"
       ],
       "Move to Trash": [
-        "In Papierkorb verschieben"
+        "In den Papierkorb verschieben"
       ],
       "Multiple select": [
         "Mehrfachauswahl"
@@ -590,7 +590,7 @@
         "Eintrag anheften"
       ],
       "Please retry": [
-        "Bitte versuche es erneut"
+        "Bitte versuche es erneut."
       ],
       "Previous month": [
         "Vorheriger Monat"
@@ -628,6 +628,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Alle abgelaufenen Links entfernen (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Ablaufdatum entfernen"
+      ],
       "Remove link": [
         "Link entfernen"
       ],
@@ -647,7 +650,7 @@
         "Code erneut senden"
       ],
       "Resend code (in ${ remaining }s)": [
-        "Code erneut senden (in ${ remaining }s)"
+        "Code erneut senden (in ${ remaining } sek)"
       ],
       "Resend invitation": [
         "Einladung erneut senden"
@@ -659,7 +662,7 @@
         "Filter zurücksetzen"
       ],
       "Reset history": [
-        "Verlauf löschen"
+        "Verlauf zurücksetzen"
       ],
       "Restore": [
         "Wiederherstellen"
@@ -677,10 +680,13 @@
         "Erneut versuchen"
       ],
       "Right click and download this CSV": [
-        "Rechtsklick und diese CSV herunterladen."
+        "Rechtsklick und diese CSV herunterladen"
       ],
       "Save": [
         "Speichern"
+      ],
+      "Save as new": [
+        "Als neu speichern"
       ],
       "Save passkey": [
         "Passkey speichern"
@@ -692,7 +698,7 @@
         "Passkey wird gespeichert..."
       ],
       "Scan QR code from the current page": [
-        "QR-Code der aktuellen Seite auslesen"
+        "QR-Code der aktuellen Seite scannen"
       ],
       "Section name": [
         "Name des Abschnitts"
@@ -715,6 +721,9 @@
       "Set access level": [
         "Zugriffsstufe festlegen"
       ],
+      "Set expiration": [
+        "Ablauf festlegen"
+      ],
       "Set expiration time": [
         "Ablaufdatum festlegen"
       ],
@@ -731,7 +740,7 @@
         "Teilen"
       ],
       "Share item": [
-        "Element teilen"
+        "Eintrag teilen"
       ],
       "Share secure link": [
         "Sicheren Link teilen"
@@ -753,6 +762,9 @@
       ],
       "Show more": [
         "Mehr anzeigen"
+      ],
+      "Show passwords": [
+        "Passwörter anzeigen"
       ],
       "Sign back in": [
         "Wieder anmelden"
@@ -804,7 +816,7 @@
         "Inhaberschaft übertragen"
       ],
       "Trash": [
-        "In Papierkorb verschieben"
+        "In den Papierkorb verschieben"
       ],
       "Try again": [
         "Erneut versuchen"
@@ -826,19 +838,19 @@
         "Offline mit Passwort entsperren"
       ],
       "Unpin item": [
-        "Eintrag loslösen"
+        "Anheftung aufheben"
       ],
       "Update": [
         "Aktualisieren"
       ],
       "Update this login": [
-        "Diesen Login aktualisieren"
+        "Diese Anmeldung aktualisieren"
       ],
       "Updating": [
         "Wird aktualisiert"
       ],
       "Upgrade": [
-        "Wechseln"
+        "Upgraden"
       ],
       "Upgrade now": [
         "Jetzt upgraden"
@@ -877,7 +889,7 @@
         "Mit anderen ${ BRAND_NAME }-Benutzern"
       ],
       "Write us on X/Twitter": [
-        "Schreibe uns auf X/Twitter"
+        "Uns auf X/Twitter schreiben"
       ],
       "Yes": [
         "Ja"
@@ -891,7 +903,7 @@
         "Aktivität"
       ],
       "Activity details could not be loaded.": [
-        "Aktivitätsdetail konnten nicht geladen werden."
+        "Aktivitätsdetails konnten nicht geladen werden."
       ],
       "Folder": [
         "Ordner"
@@ -919,8 +931,8 @@
     },
     "Bulk action info": {
       "Moving an item to another vault will erase its secure links.": [
-        "Wenn ein Eintrag in einen anderen Tresor verschoben wird, werden dessen sichere Verknüpfungen gelöscht.",
-        "Wenn Einträge in einen anderen Tresor verschoben werden, werden deren sichere Verknüpfungen gelöscht."
+        "Wenn ein Eintrag in einen anderen Tresor verschoben wird, werden dessen sichere Links gelöscht.",
+        "Wenn Einträge in einen anderen Tresor verschoben werden, werden deren sichere Links gelöscht."
       ]
     },
     "Button": {
@@ -930,10 +942,10 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Reduzieren"
+        "Einklappen"
       ],
       "Expand": [
-        "Erweitern"
+        "Ausklappen"
       ]
     },
     "Confirm": {
@@ -947,35 +959,35 @@
         "${ count } weitere"
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } ist mit ${ unlimited } verfügbar. Steige um, um sofortigen Zugriff zu erhalten."
+        "${ DARK_WEB_MONITORING_NAME } ist mit ${ unlimited } verfügbar. Mit einem Upgrade erhältst du sofortigen Zugriff."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } ist mit einem kostenpflichtigen Abonnement verfügbar. Upgrade für sofortigen Zugriff."
       ],
       "${ total } other login uses the same password": [
-        "${ total } anderer Login verwendet das gleiche Passwort",
-        "${ total } andere Logins verwenden das gleiche Passwort"
+        "${ total } andere Anmeldung verwendet das gleiche Passwort",
+        "${ total } andere Anmeldungen verwenden das gleiche Passwort"
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
-        "Zwei-Faktor-Authentifizierung fügt deinem Anmeldevorgang eine weitere Sicherheitsstufe hinzu. ${ PASS_APP_NAME } erleichtert die Zwei-Faktor-Authentifizierung durch die Speicherung und das automatische Ausfüllen deiner Authentifizierungscodes."
+        "2FA fügt deinen Anmeldungen eine weitere Sicherheitsstufe hinzu. ${ PASS_APP_NAME } erleichtert 2FA durch die Speicherung und das automatische Ausfüllen deiner 2FA-Codes."
       ],
       "A checked box means the feature is disabled.": [
         "Ein angekreuztes Kästchen bedeutet, dass die Funktion deaktiviert ist."
       ],
       "Add the following CNAME DNS records to your domain.": [
-        "Füge die folgenden CNAME-DNS-Einträge deiner Domäne hinzu."
+        "Füge die folgenden CNAME-DNS-Einträge deiner Domain hinzu."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "Füge den folgenden MX-DNS-Eintrag deiner Domäne hinzu. Bitte beachte, dass am Ende der Zieladressen ein Punkt (.) steht. Wenn dein Domain-Registrar diesen Punkt am Ende nicht zulässt, entferne ihn bitte beim Hinzufügen des DNS-Eintrags."
+        "Füge den folgenden MX-DNS-Eintrag deiner Domain hinzu. Bitte beachte, dass am Ende der Zieladressen ein Punkt (.) steht. Wenn dein Domain-Registrar diesen Punkt am Ende nicht zulässt, entferne ihn bitte beim Hinzufügen des DNS-Eintrags."
       ],
       "Add the following TXT DNS record to your domain.": [
-        "Füge den folgenden TXT DNS-Eintrag deiner Domäne hinzu."
+        "Füge den folgenden TXT-DNS-Eintrag deiner Domain hinzu."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
-        "Ein E-Mail-Alias funktioniert genau wie eine E-Mail-Adresse. Es verhindert zusätzlich Spam-Nachrichten und versteckt deine richtige E-Mail-Adresse sowie deine Identität."
+        "Ein E-Mail-Alias funktioniert wie eine E-Mail-Adresse, reduziert aber Spam und hält deine tatsächliche E-Mail-Adresse und deine Identität verborgen."
       ],
       "Change these passwords immediately": [
-        "Ändern diese Passwörter umgehend"
+        "Ändere diese Passwörter umgehend"
       ],
       "Change your passwords": [
         "Ändere deine Passwörter"
@@ -996,25 +1008,25 @@
         "DKIM ${ WIKIPEDIA_LINK_DKIM } ist eine E-Mail-Authentifizierungsmethode, die dazu dient, E-Mail-Spoofing zu verhindern. Die Einrichtung von DKIM wird dringend empfohlen, um die Wahrscheinlichkeit zu verringern, dass deine E-Mails im Spam-Ordner des Empfängers landen."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } wurde entwickelt, um die Domäne vor unbefugter Nutzung zu schützen, die allgemein als E-Mail-Spoofing bekannt ist. Eine DMARC-Richtlinie, die auf SPF und DKIM aufbaut, teilt dem empfangenden E-Mail-Server mit, was zu tun ist, wenn keine der beiden Authentifizierungsmethoden funktioniert."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } wurde entwickelt, um die Domain vor unbefugter Nutzung zu schützen, die allgemein als E-Mail-Spoofing bekannt ist. Eine DMARC-Richtlinie, die auf SPF und DKIM aufbaut, teilt dem empfangenden Mailserver mit, was zu tun ist, wenn keine der beiden Authentifizierungsmethoden funktioniert."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
-        "Lass dich benachrichtigen, wenn deine E-Mail, dein Passwort oder andere persönliche Daten entwendet wurden."
+        "Lass dich benachrichtigen, wenn deine E-Mail, dein Passwort oder andere persönliche Daten veröffentlicht wurden."
       ],
       "If you are using a subdomain, e.g. ${ subdomainExample }, you need to use ${ dmarcExampleSubdomain } as the domain instead.": [
         "Wenn du eine Subdomain verwendest, z. B. ${ subdomainExample }, musst du stattdessen ${ dmarcExampleSubdomain } als Domain verwenden."
       ],
       "If you are using a subdomain, e.g. subdomain.domain.com, you need to use ${ domainKeyExampleSubdomain } as the domain instead. That means, if your domain is mail.domain.com you should enter ${ domainKeyExampleMail } as the Domain.": [
-        "Wenn du eine Subdomain verwendest, z.B. subdomain.domain.com, musst du stattdessen ${ domainKeyExampleSubdomain } als Domain verwenden. Das heißt, wenn deine Domain mail.domain.com ist, solltest du ${ domainKeyExampleMail } als Domain eingeben."
+        "Wenn du eine Subdomain verwendest, z. B. subdomain.domain.com, musst du stattdessen ${ domainKeyExampleSubdomain } als Domain verwenden. Das heißt, wenn deine Domain mail.domain.com ist, solltest du ${ domainKeyExampleMail } als Domain eingeben."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
         "Wenn du Cloudflare verwendest, stelle bitte sicher, dass du die Proxy-Option nicht auswählst."
       ],
       "Keep your info more secure and private with these guides and tips.": [
-        "Mit diesen Anleitungen und Tipps kannst du deine Daten schützen."
+        "Mit diesen Anleitungen und Tipps machst du deine Daten sicherer und privater."
       ],
       "List of domains where certain auto functions in ${ PASS_SHORT_APP_NAME } (Autofill, Autosuggest, Autosave) should not be run.${ infoText }": [
-        "Liste der Domains, bei denen bestimmte automatische Funktionen in ${ PASS_SHORT_APP_NAME } (Automatisches Ausfüllen, automatische Vorschläge, automatisches Speichern) nicht ausgeführt werden sollen. ${ infoText }"
+        "Liste der Domains, bei denen bestimmte automatische Funktionen in ${ PASS_SHORT_APP_NAME } (Automatisches Ausfüllen, Autovervollständigung, Automatisches Speichern) nicht ausgeführt werden sollen.${ infoText }"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
         "Unsere hochmoderne, KI-gesteuerte Sicherheitslösung für Benutzer, die einen erhöhten Schutz für ihre Konten wünschen. ${ learnMoreLink }"
@@ -1023,16 +1035,16 @@
         "Richte 2FA für mehr Sicherheit ein"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
-        "Einige DNS-Registrierungsstellen verlangen möglicherweise einen vollständigen Eintragspfad. Verwende in diesem Fall bitte stattdessen ${ domain } als Domainwert."
+        "Einige DNS-Registrar verlangen möglicherweise einen vollständigen Eintragspfad. Verwende in diesem Fall bitte stattdessen ${ domain } als Domainwert."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "Einige Domänenregistrierungsstellen (Namecheap, Cloudflare usw.) verwenden möglicherweise auch @ für die Stammdomäne."
+        "Einige Domain-Registrar (Namecheap, Cloudflare usw.) verwenden möglicherweise auch @ für die Stammdomain."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
         "SPF ${ WIKIPEDIA_LINK_SPF } ist eine E-Mail-Authentifizierungsmethode, die dazu dient, gefälschte Absenderadressen während der Zustellung der E-Mail zu erkennen. Die Einrichtung von SPF wird dringend empfohlen, um die Wahrscheinlichkeit zu verringern, dass deine E-Mails im Spam-Ordner des Empfängers landen."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Beginne mit der Überwachung auf Datenlecks im Zusammenhang mit Konten, welche du mit deiner E-Mail-Adresse oder deinen hide-my-email Aliassen erstellt hast."
+        "Beginne mit der Überwachung von Datenlecks im Zusammenhang mit Konten, die mit deiner E-Mail-Adresse und deinen hide-my-email-Aliassen erstellt wurden."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
         "Das Dark Web ist ein verborgener Teil des Internets, in dem gestohlene persönliche Informationen, wie z. B. Identitäten, gekauft und verkauft werden können."
@@ -1056,19 +1068,19 @@
         "Dieser Dienst unterstützt 2FA. Aktiviere sie für zusätzliche Kontosicherheit."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Um die Eigentümerschaft der Domain zu verifizieren, füge bitte den folgenden TXT-Eintrag hinzu. Einige Domain-Registrierungsstellen (Namecheap, Cloudflare usw.) verwenden möglicherweise @ für die Stammdomain."
+        "Um die Eigentümerschaft der Domain zu verifizieren, füge bitte den folgenden TXT-Eintrag hinzu. Einige Domain-Registrar (Namecheap, Cloudflare usw.) verwenden möglicherweise @ für die Stammdomain."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "Schalte erweiterte Sicherheitsfunktionen und detaillierte Protokolle zum Schutz deiner Online-Präsenz frei."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Mit ${ PASS_SHORT_APP_NAME } Überwachung bist du Gefahren durch Sofort-Benachrichtigungen, falls deine Zugangsdaten kompromittiert wurden, immer eine Stufe voraus. Schalte fortschrittliche Sicherheitsfunktionen und die Erfassung detaillierter Logeinträge frei, um deinen Internetauftritt zu schützen."
+        "Mit ${ PASS_SHORT_APP_NAME } Monitor bist du Gefahren durch Sofort-Benachrichtigungen, falls deine Anmeldedaten kompromittiert wurden, immer eine Stufe voraus. Schalte fortschrittliche Sicherheitsfunktionen und detaillierte Protokolle frei, um deine Online-Präsenz zu schützen."
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
-        "Deine E-Mail-Adressen sind bei mindestens 1 Datendiebstahl veröffentlicht worden."
+        "Deine E-Mail-Adressen wurden bei mindestens 1 Datenleck veröffentlicht."
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
-        "Deine persönlichen Daten wurden durch ein Datenleck bei einem Drittanbieterdienst bekannt."
+        "Deine persönlichen Daten wurden bei einem Datenleck eines Drittanbieterdienstes veröffentlicht."
       ]
     },
     "Email": {
@@ -1084,13 +1096,13 @@
         "${ PASS_APP_NAME } antwortet nicht."
       ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
-        "Die ${ provider }-Datei konnte nicht geparst werden. ${ errorDetail }"
+        "Die Datei von ${ provider } konnte nicht geparst werden. ${ errorDetail }"
       ],
       "A biometric unlock check is already in progress.": [
         "Ein biometrischer Entsperrvorgang wird bereits ausgeführt."
       ],
       "A desktop unlock check is already in progress.": [
-        "Die Desktop-Entsperrung wird bereits durchgeführt."
+        "Eine Prüfung der Desktop-Entsperrung läuft bereits."
       ],
       "A domain ownership must be verified first.": [
         "Die Eigentümerschaft einer Domain muss zunächst verifiziert werden."
@@ -1132,26 +1144,26 @@
         "Biometrische Anmeldedaten stimmen nicht überein."
       ],
       "Biometric lock credentials not found.": [
-        "Biometrischen Anmeldedaten nicht gefunden."
+        "Biometrische Anmeldedaten nicht gefunden."
       ],
       "Biometric lock is not configured.": [
         "Biometrische Sperre nicht konfiguriert."
       ],
       "Biometric lock setup failed.": [
-        "Einrichten der biometrischen Sperre fehlgeschlagen."
+        "Einrichtung der biometrischen Sperre fehlgeschlagen."
       ],
       "Cannot create alias (${ error }).": [
-        "Fehler beim Erstellen des Alias (${ error })."
+        "Alias kann nicht erstellt werden (${ error })."
       ],
       "Cannot send invitation at the moment": [
-        "Einladung kann aktuell nicht versendet werden",
-        "Einladungen können derzeit nicht versendet werden"
+        "Einladung kann derzeit nicht gesendet werden.",
+        "Einladungen können derzeit nicht gesendet werden."
       ],
       "Cannot send invitations at the moment": [
-        "Einladungen können derzeit nicht versendet werden"
+        "Einladungen können derzeit nicht gesendet werden"
       ],
       "Could not confirm this invite at the moment": [
-        "Fehler beim Bestätigen der Einladung."
+        "Diese Einladung konnte derzeit nicht bestätigt werden."
       ],
       "Could not leave item.": [
         "Fehler beim Verlassen des Eintrags."
@@ -1160,7 +1172,7 @@
         "Fehler beim Verlassen des Tresors."
       ],
       "Could not load recommendations at the moment.": [
-        "Fehler beim Laden der Empfehlungen."
+        "Empfehlungen konnten derzeit nicht geladen werden."
       ],
       "Could not open created vault": [
         "Erstellter Tresor konnte nicht geöffnet werden."
@@ -1172,34 +1184,34 @@
         "Aktualisierter Tresor konnte nicht geöffnet werden."
       ],
       "Could not resolve share members": [
-        "Mitglieder der Freigabe können nicht festgelegt werden"
+        "Mitglieder der Freigabe konnten nicht ermittelt werden."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
-        "Fehler beim Abrufen der Benutzereinladungen für den Tresor \"${ vaultName }\"."
+        "Fehler beim Abrufen der Benutzereinladungen für den Tresor „${ vaultName }“"
       ],
       "Could not scan this page.": [
-        "Diese Seite konnte nicht ausgelesen werden."
+        "Diese Seite konnte nicht gescannt werden."
       ],
       "Could not validate addresses at the moment.": [
         "Die Adressen können zurzeit nicht überprüft werden."
       ],
       "Couldn't load agent setup instructions. Please copy the token below, it won't be shown again.": [
-        "Die Anweisungen zum Einrichten des Agenten konnten nicht geladen werden. Bitte kopiere das unten stehende Token; es wird nicht erneut angezeigt."
+        "Die Anweisungen zur Einrichtung des Agenten konnten nicht geladen werden. Bitte kopiere das unten stehende Token; es wird nicht erneut angezeigt."
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "In der CSV-Datei fehlen erwartete Kopfzeilen: ${ missingHeaders }"
+        "In der CSV-Datei fehlen erwartete Kopfzeilen: ${ missingHeaders }."
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "Das Entschlüsseln deiner ${ PASS_APP_NAME }-Exportdatei ist fehlgeschlagen. ${ errorDetail }"
+        "Das Entschlüsseln deiner Exportdatei von ${ PASS_APP_NAME } ist fehlgeschlagen. ${ errorDetail }"
       ],
       "Deleting item failed": [
         "Fehler beim Löschen des Eintrags."
       ],
       "Deleting item history failed": [
-        "Löschen des Eintragverlaufes fehlgeschlagen"
+        "Löschen des Eintragsverlaufes fehlgeschlagen"
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "Löschen des Tresors \"${ payload.content.name }\" fehlgeschlagen."
+        "Löschen des Tresors „${ payload.content.name }“ fehlgeschlagen."
       ],
       "Detected ${ errors.length } corrupted csv row": [
         "${ errors.length } beschädigte CSV-Zeile gefunden",
@@ -1227,16 +1239,16 @@
         "Verschlüsseltes JSON wird nicht unterstützt."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Deinen Benutzernamen ohne die Domain (@example.com) eingeben"
+        "Gib deinen Benutzernamen ohne die Domain (@example.com) ein."
       ],
       "Error reporting problem": [
         "Fehler beim Melden des Problems."
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Die Gültigkeitsdauer muss zwischen 1 Stunde und 1 Jahr liegen"
+        "Der Ablauf muss zwischen 1 Stunde und 1 Jahr liegen."
       ],
       "Failed removing the invite.": [
-        "Fehler beim Löschen der Einladung."
+        "Fehler beim Entfernen der Einladung."
       ],
       "Failed resending invite.": [
         "Fehler beim erneuten Senden der Einladung."
@@ -1254,7 +1266,7 @@
         "Postfach konnte nicht geändert werden"
       ],
       "Failed to create access token": [
-        "Die Erstellung des Zugangstokens ist fehlgeschlagen"
+        "Die Erstellung des Zugangstokens ist fehlgeschlagen."
       ],
       "Failed to create domain": [
         "Fehler beim Erstellen der Domain."
@@ -1266,7 +1278,7 @@
         "Fehler beim Erstellen des neuen Postfachs."
       ],
       "Failed to create the contact": [
-        "Fehler beim Erstellen des Kontakts"
+        "Fehler beim Erstellen des Kontakts."
       ],
       "Failed to delete access token": [
         "Das Löschen des Zugangstokens ist fehlgeschlagen"
@@ -1294,7 +1306,7 @@
         "Fehler beim Bearbeiten des Benutzerzugriffs."
       ],
       "Failed to load access tokens": [
-        "Das Laden der Zugangstoken ist fehlgeschlagen"
+        "Das Laden der Zugangstoken ist fehlgeschlagen."
       ],
       "Failed to load breaches for this address": [
         "Fehler beim Laden der Datenlecks für diese Adresse."
@@ -1306,13 +1318,13 @@
         "Fehler beim Laden der Domaineinstellungen."
       ],
       "Failed to load item history": [
-        "Fehler beim Laden des Eintragsverlaufs."
+        "Fehler beim Laden des Eintragsverlaufs"
       ],
       "Failed to load token actions": [
-        "Das Laden der Tokenaktivitäten ist fehlgeschlagen"
+        "Das Laden der Tokenaktivitäten ist fehlgeschlagen."
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Fehler beim Verschieben der Einträge von \"${ payload.content.name }\"."
+        "Fehler beim Verschieben aller Einträge aus „${ payload.content.name }“."
       ],
       "Failed to move folder": [
         "Fehler beim Verschieben des Ordners"
@@ -1324,19 +1336,19 @@
         "Fehler beim Verschieben der Einträge in den Papierkorb."
       ],
       "Failed to pin item": [
-        "Fehler beim Anheften des Eintrags."
+        "Fehler beim Anheften des Eintrags"
       ],
       "Failed to remove user's access.": [
-        "Fehler beim Löschen des Benutzerzugriffs."
+        "Fehler beim Entfernen des Benutzerzugriffs."
       ],
       "Failed to resend verification code": [
         "Fehler beim erneuten Senden des Bestätigungscodes."
       ],
       "Failed to resend verification for custom email": [
-        "Überprüfung für benutzerdefinierte E-Mail konnte nicht erneut gesendet werden"
+        "Bestätigung für benutzerdefinierte E-Mail konnte nicht erneut gesendet werden."
       ],
       "Failed to resolve breaches for this address": [
-        "Fehler beim Lösen der Datenlecks für diese Adresse."
+        "Fehler beim Beheben der Datenlecks für diese Adresse."
       ],
       "Failed to restore items from trash": [
         "Fehler beim Wiederherstellen der Einträge aus dem Papierkorb."
@@ -1351,10 +1363,10 @@
         "Fehler beim Übertragen der Tresor-Inhaberschaft."
       ],
       "Failed to unpin item": [
-        "Fehler beim Loslösen des Eintrags."
+        "Fehler beim Aufheben der Anheftung des Eintrags"
       ],
       "Failed to update catch-all setting.": [
-        "Fehler beim Aktualisieren der Catch-All-Einstellung."
+        "Fehler beim Aktualisieren der Catch-all-Einstellung."
       ],
       "Failed to update default domain": [
         "Fehler beim Aktualisieren der Standard-Domain."
@@ -1366,13 +1378,16 @@
         "Fehler beim Aktualisieren des Domainnamens."
       ],
       "Failed to update folder": [
-        "Ordner konnte nicht aktualisiert werden"
+        "Ordner konnte nicht aktualisiert werden."
+      ],
+      "Failed to update members' access expiration.": [
+        "Zugriffsablauf der Mitglieder konnte nicht aktualisiert werden."
       ],
       "Failed to update monitoring settings": [
         "Fehler beim Aktualisieren der Überwachungseinstellungen."
       ],
       "Failed to update random prefix generation setting.": [
-        "ehler beim Aktualisieren der Einstellung zur zufälligen Präfixgenerierung"
+        "Fehler beim Aktualisieren der Einstellung zur zufälligen Präfixgenerierung."
       ],
       "Failed to update vault access": [
         "Der Zugriff auf den Tresor konnte nicht aktualisiert werden"
@@ -1387,7 +1402,7 @@
         "Fehler beim Aktualisieren der ${ PROTON_SENTINEL_NAME }-Einstellung."
       ],
       "Failed updating monitoring status for this email address": [
-        "Aktualisierung des Überwachungsstatus für diese E-Mail-Adresse fehlgeschlagen"
+        "Aktualisierung des Überwachungsstatus für diese E-Mail-Adresse fehlgeschlagen."
       ],
       "Failed updating monitoring status for this item": [
         "Fehler beim Aktualisieren des Überwachungsstatus für diesen Eintrag"
@@ -1399,10 +1414,10 @@
         "Die Datei entspricht nicht dem erwarteten Format."
       ],
       "Folder name does not match": [
-        "Ordnername stimmt nicht überein"
+        "Ordnername stimmt nicht überein."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "Import für Tresor \"${ vaultData.name }\" fehlgeschlagen: ${ errorMessage }"
+        "Import für Tresor „${ vaultData.name }“ fehlgeschlagen: ${ errorMessage }"
       ],
       "Importing items failed": [
         "Fehler beim Importieren der Einträge."
@@ -1420,7 +1435,7 @@
         "Ungültiges Passwort. Bitte versuche es erneut."
       ],
       "Incorrect second password. Please try again.": [
-        "Falsches zusätzliches Passwort. Bitte versuche es erneut."
+        "Falsches zweites Passwort. Bitte versuche es erneut."
       ],
       "Invalid password manager": [
         "Ungültiger Passwort-Manager"
@@ -1444,7 +1459,7 @@
         "Eintrag existiert nicht"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "LastPass exportiert eine beschädigte CSV-Datei, wenn eines deiner Elementfelder unerwartete Kommas, Anführungszeichen oder mehrere Zeilen enthält."
+        "LastPass exportiert eine beschädigte CSV-Datei, wenn eines deiner Eintragsfelder unerwartete Kommas, Anführungszeichen oder mehrere Zeilen enthält."
       ],
       "Missing passkey": [
         "Fehlender Passkey"
@@ -1519,10 +1534,10 @@
         "Einige Tresore sind aufgrund einer Passwortzurücksetzung nicht mehr zugänglich. Reaktiviere deine Kontoschlüssel, um wieder Zugang zu erhalten. ${ reactivateLink }"
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
       ],
       "Something went wrong. Please reload the ${ PASS_APP_NAME } extension. This issue has been logged": [
-        "Etwas ist schief gelaufen. Bitte lade die Erweiterung ${ PASS_APP_NAME } neu. Dieses Problem wurde protokolliert."
+        "Etwas ist schiefgelaufen. Bitte lade die Erweiterung von ${ PASS_APP_NAME } neu. Dieses Problem wurde protokolliert."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "Die ${ PASS_APP_NAME }-Desktop-App hat nicht zeitgerecht reagiert."
@@ -1537,13 +1552,13 @@
         "Die ${ PASS_APP_NAME }-Desktop-App reagiert nicht. Läuft sie?"
       ],
       "The ${ PASS_APP_NAME } desktop app is signed in with a different account.": [
-        "Die ${ PASS_APP_NAME }-Desktop-App ist mit einem anderen Konto angemeldet."
+        "Die Desktop-App von ${ PASS_APP_NAME } ist mit einem anderen Konto angemeldet."
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
         "Die ${ PASS_APP_NAME }-Desktop-App sollte angemeldet sein."
       ],
       "The email addresses do not match": [
-        "Die E-Mail-Adressen stimmen nicht überein"
+        "Die E-Mail-Adressen stimmen nicht überein."
       ],
       "The URL is in the list": [
         "Die URL ist in der Liste."
@@ -1570,13 +1585,13 @@
         "Dies kann auftreten, wenn du ${ PASS_SHORT_APP_NAME } lange Zeit nicht verwendet oder deinen Safari-Verlauf gelöscht hast."
       ],
       "Too many failed attempts. Please sign in again.": [
-        "Zu viele Fehlversuche! Bitte melde dich erneut an."
+        "Zu viele Fehlversuche. Bitte melde dich erneut an."
       ],
       "Trashing item failed": [
         "Fehler beim Verschieben des Eintrags in den Papierkorb."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Bitte nur Buchstaben, Ziffern und die Zeichen _ . - verwenden"
+        "Bitte nur Buchstaben, Ziffern und die Zeichen _.- verwenden"
       ],
       "Unable to generate an OTP code for this item": [
         "Es konnte kein OTP-Code für diesen Eintrag generiert werden."
@@ -1597,10 +1612,10 @@
         "Unbekannter Passkey"
       ],
       "Unlock failure": [
-        "Fehler beim Entsperren."
+        "Fehler beim Entsperren"
       ],
       "Unsupported ${ PASS_APP_NAME } file format": [
-        "Nicht unterstütztes ${ PASS_APP_NAME }-Dateiformat."
+        "Nicht unterstütztes Dateiformat von ${ PASS_APP_NAME }"
       ],
       "Unsupported 1Password file format": [
         "Nicht unterstütztes 1Password-Dateiformat."
@@ -1612,7 +1627,7 @@
         "Nicht unterstützter Dateityp"
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "Aktualisieren des Tresors \"${ payload.content.name }\" fehlgeschlagen."
+        "Aktualisieren des Tresors „${ payload.content.name }“ fehlgeschlagen."
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -1621,10 +1636,10 @@
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer enden."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "Erstellen des Tresors \"${ payload.content.name }\" fehlgeschlagen."
+        "Erstellen des Tresors „${ payload.content.name }“ fehlgeschlagen."
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Tresor \"${ vaultData.name }\" konnte nicht erstellt werden."
+        "Tresor „${ vaultData.name }“ konnte nicht erstellt werden."
       ],
       "Vault name does not match": [
         "Tresorname stimmt nicht überein"
@@ -1648,7 +1663,7 @@
         "Wiederherstellungsphrase ungültig. Versuche es erneut oder verwende eine andere Wiederherstellungsmethode."
       ],
       "Wrong second password": [
-        "Falsches zusätzliches Passwort"
+        "Falsches zweites Passwort"
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
         "Du bist momentan offline. Bitte stelle die Verbindung wieder her, um ${ PASS_SHORT_APP_NAME } zu entsperren."
@@ -1663,15 +1678,15 @@
         "Dein DNS ist nicht korrekt eingestellt. Der TXT-Eintrag, den wir erhalten, lautet:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "Dein PIN-Code wurde von einem anderen ${ PASS_APP_NAME }-Client entfernt"
+        "Ein anderer Client von ${ PASS_APP_NAME } hat deinen PIN-Code entfernt."
       ]
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Aktualisiere die Seite oder versuche es später erneut."
+        "Bitte aktualisiere die Seite oder versuche es später erneut."
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
       ]
     },
     "Feature": {
@@ -1750,7 +1765,7 @@
         "${ name } speichert deine Passwörter in der App ${ passwords }. Öffne die App und wechsle zu ${ file } → ${ exportAll }."
       ],
       "Account & Data": [
-        "Konten und Daten"
+        "Konto und Daten"
       ],
       "Advanced Options": [
         "Erweiterte Optionen"
@@ -1759,13 +1774,13 @@
         "Aus Sicherheitsgründen sendet dir LastPass eine E-Mail, um die Anfrage zu bestätigen. Öffne die E-Mail und klicke auf ${ continueExport }."
       ],
       "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
-        "Melde dich auf dem Bestätigungsbildschirm erneut bei deinem Tresor ${ name } an und navigiere erneut zu ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
+        "Melde dich auf dem Bestätigungsbildschirm erneut bei deinem ${ name }-Tresor an und navigiere erneut zu ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
       ],
       "Autofill and passwords": [
         "Automatisches Ausfüllen und Passwörter"
       ],
       "Choose ${ formatJson } as the file format, click ${ exportLabel } and confirm with your master password.": [
-        "Wähle ${ formatJson } als Dateiformat aus, klicke auf ${ exportLabel } und bestätige die Aktion mit deinem Hauptpasswort."
+        "Wähle ${ formatJson } als Dateiformat aus, klicke auf ${ exportLabel } und bestätige mit deinem Hauptpasswort."
       ],
       "Choose JSON downloads": [
         "JSON-Dateien zum Herunterladen auswählen"
@@ -1780,7 +1795,7 @@
         "Export fortsetzen"
       ],
       "CSV...": [
-        "CSV ..."
+        "CSV..."
       ],
       "Download file": [
         "Datei herunterladen"
@@ -1825,22 +1840,22 @@
         "Weiter zu ${ passwords }."
       ],
       "Go to the settings to locate the export action.": [
-        "Öffne die Einstellungen, um die Exportfunktion aufzurufen."
+        "Öffne die Einstellungen, um die Exportfunktion zu finden."
       ],
       "Go to ☰ → ⚙ ${ settings } → Click ${ downloadFile }.": [
         "Öffne ☰ → ⚙ ${ settings } → Klicke auf ${ downloadFile }."
       ],
       "Google Password Manager": [
-        "Google Passwort-Manager"
+        "Google-Passwort-Manager"
       ],
       "Identify your password manager.": [
-        "Gib deine Passwortverwaltung an."
+        "Identifiziere deinen Passwort-Manager."
       ],
       "Manage your vault": [
         "Eigenen Tresor verwalten"
       ],
       "Microsoft password manager": [
-        "Microsoft Passwortmanager"
+        "Microsoft-Passwort-Manager"
       ],
       "More actions": [
         "Weitere Aktionen"
@@ -1852,7 +1867,7 @@
         "Öffne ${ name } und navigiere zu ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
       ],
       "Open ${ name } and go to ${ file } → ${ exportLabel } → your 1Password username.": [
-        "Öffne ${ name } und wechsle zu ${ file } → ${ exportLabel } → dein 1Password-Benutzername."
+        "Öffne ${ name } und wechsle zu ${ file } → ${ exportLabel } → deinem 1Password-Benutzernamen."
       ],
       "Open ${ name } and go to ${ menu } → ${ option }.": [
         "Öffne ${ name } und wechsle zu ${ menu } → ${ option }."
@@ -1864,19 +1879,19 @@
         "Öffne ${ name } und navigiere zu ☰ → ${ settings } → ${ autoFill }."
       ],
       "Open ${ name } and select ${ file } → ${ exportLabel } → ${ csv }.": [
-        "Öffne ${ name } und wähle ${ file } → ${ exportLabel } → ${ csv }."
+        "Öffne ${ name } und wähle ${ file } → ${ exportLabel } → ${ csv } aus."
       ],
       "Open ${ name } and select ${ menu } → ${ option }.": [
-        "Öffne ${ name } und wähle ${ menu } → ${ option }."
+        "Öffne ${ name } und wähle ${ menu } → ${ option } aus."
       ],
       "Open ${ name } and select ${ settings }.": [
-        "Öffne ${ name } und wähle ${ settings }."
+        "Öffne ${ name } und wähle ${ settings } aus."
       ],
       "Open ${ name } and select ⋯.": [
         "Öffne ${ name } und wähle ⋯."
       ],
       "Open ${ name } and select ☰ → ${ passwords }.": [
-        "Öffne ${ name } und wähle ☰ → ${ passwords }."
+        "Öffne ${ name } und wähle ☰ → ${ passwords } aus."
       ],
       "Passwords": [
         "Passwörter"
@@ -1894,7 +1909,7 @@
         "Wähle ${ menu } → ${ option }."
       ],
       "Select ${ option }.": [
-        "Wähle ${ option }."
+        "Wähle ${ option } aus."
       ],
       "Select the export format CSV.": [
         "Wähle als Exportformat „CSV“ aus."
@@ -1909,7 +1924,7 @@
         "Senden"
       ],
       "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
-        "Du wirst jetzt gebeten, deinen Benutzernamen ${ name } und dein Passwort erneut zu bestätigen. Klicke auf ${ submit }."
+        "Diesmal wirst du gebeten, deinen ${ name }-Benutzernamen und dein Passwort erneut zu bestätigen. Klicke auf ${ submit }."
       ],
       "Vault": [
         "Tresor"
@@ -1918,15 +1933,15 @@
         "Tresoroptionen"
       ],
       "your username": [
-        "Dein Benutzername"
+        "deinen Benutzernamen"
       ]
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "Eintrag \"${ payload.itemName }\" verworfen"
+        "Eintrag „${ payload.itemName }“ verworfen"
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "Aktualisierung von \"${ payload.itemName }\" verworfen"
+        "Aktualisierung von „${ payload.itemName }“ verworfen"
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } blockiert",
@@ -1958,7 +1973,7 @@
         "${ inviterEmail } möchte einen Eintrag mit einer Gruppe teilen, die du verwaltest."
       ],
       "${ inviterEmail } wants to share an item with the group ${ name }.": [
-        "${ inviterEmail } möchte einen Beitrag mit der Gruppe ${ name } teilen."
+        "${ inviterEmail } möchte einen Eintrag mit der Gruppe ${ name } teilen."
       ],
       "${ inviterEmail } wants to share an item with you.": [
         "${ inviterEmail } möchte einen Eintrag mit dir teilen."
@@ -1972,7 +1987,7 @@
         "${ n } Einträge"
       ],
       "${ PASS_APP_NAME } wants to unlock the browser extension": [
-        "${ PASS_APP_NAME } möchte die Browser-Erweiterung freischalten"
+        "${ PASS_APP_NAME } möchte die Browser-Erweiterung entsperren"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } wird immer zugänglich sein"
@@ -1981,13 +1996,13 @@
         "${ PASS_APP_NAME } zeigt das Website-Symbol des Eintrags über den anonymisierten Bild-Proxy von ${ BRAND_NAME } an."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
-        "${ PASS_APP_NAME } passt sich deinem Systemdesign an."
+        "${ PASS_APP_NAME } folgt deinem Systemfarbschema."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
         "${ PASS_APP_NAME } generiert eine Weiterleitungsadresse (auch als Reverse Alias bezeichnet), die du in die Zwischenablage kopieren kannst."
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
-        "${ PASS_APP_NAME } importiert nur Logins, Notizen, Kreditkarten und Identitäten."
+        "${ PASS_APP_NAME } importiert nur Anmeldungen, Notizen, Kreditkarten und Identitäten."
       ],
       "${ PASS_APP_NAME } will prompt you as soon as generated passwords are autofilled.": [
         "${ PASS_APP_NAME } wird dich fragen, sobald die generierten Passwörter automatisch ausgefüllt werden."
@@ -1999,10 +2014,10 @@
         "${ PASS_APP_NAME } wird die Authentifizierung mit gespeicherten Passkeys vorschlagen."
       ],
       "${ PASS_APP_NAME } will suggest creating an email alias on sign-up forms.": [
-        "${ PASS_APP_NAME } wird dir vorschlagen, einen E-Mail-Alias in Anmeldeformularen zu erstellen."
+        "${ PASS_APP_NAME } wird dir vorschlagen, einen E-Mail-Alias in Registrierungsformularen zu erstellen."
       ],
       "${ PASS_APP_NAME } will suggest creating strong passwords on sign-up forms.": [
-        "${ PASS_APP_NAME } wird dir vorschlagen, sichere Passwörter für Anmeldeformulare zu erstellen."
+        "${ PASS_APP_NAME } wird dir vorschlagen, in Registrierungsformularen sichere Passwörter zu erstellen."
       ],
       "${ PASS_APP_NAME } will suggest saving passkeys.": [
         "${ PASS_APP_NAME } wird das Speichern von Passkeys vorschlagen."
@@ -2028,8 +2043,8 @@
         "${ repliedEmailsCount } gesendet"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } Datendiebstahl entdeckt",
-        "${ row.breachCount } Datendiebstähle entdeckt"
+        "${ row.breachCount } Datenleck entdeckt",
+        "${ row.breachCount } Datenlecks entdeckt"
       ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } verbleibender Tag",
@@ -2058,7 +2073,13 @@
         "Eine neue Version von ${ PASS_APP_NAME } ist verfügbar. Aktualisiere sie, um die neuesten Funktionen und Fehlerbehebungen zu genießen."
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
-        "Ein Passkey für \"${ username }\" wird gespeichert und ist auf Geräten verfügbar, auf denen ${ PASS_APP_NAME } installiert ist."
+        "Ein Passkey für „${ username }“ wird gespeichert und ist auf Geräten verfügbar, auf denen ${ PASS_APP_NAME } installiert ist."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Ein technisch versierter Benutzer könnte sie dennoch von seinem Gerät extrahieren, ändere daher die Passwörter, wenn du den Zugriff entfernst."
+      ],
+      "Access expires in ${ remaining }": [
+        "Zugriff läuft in ${ remaining } ab"
       ],
       "Access successfully confirmed": [
         "Zugriff erfolgreich bestätigt"
@@ -2079,13 +2100,13 @@
         "Der Zugriff auf ${ PASS_APP_NAME } erfordert immer dein zweites Passwort."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "Zugang zu ${ PASS_APP_NAME } wird deinen Fingerabdruck oder Geräte-PIN-Code benötigen."
+        "Zugang zu ${ PASS_APP_NAME } erfordert deinen Fingerabdruck oder deine Geräte-PIN."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Zugangstoken \"${ action.token.Name }\" ist bereits abgelaufen. Wenn gelöscht, wird es nicht länger angezeigt."
+        "Zugangstoken „${ action.token.Name }“ ist bereits abgelaufen. Wenn gelöscht, wird es nicht länger angezeigt."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
-        "Zugangstoken \"${ action.token.Name }\" wird sofort ungültig. Dieser Vorgang kann nicht rückgängig gemacht werden."
+        "Zugangstoken „${ action.token.Name }“ wird sofort ungültig. Dieser Vorgang kann nicht rückgängig gemacht werden."
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Mit Zugangstoken, die zusammen mit ${ passCliLink } verwendet werden, kannst du CI/CD automatisieren oder deinem KI-Agenten einen begrenzten Zugriff auf die Ressourcen gewähren, die er zur Ausführung seiner Aufgabe benötigt."
@@ -2093,17 +2114,20 @@
       "Access your passwords on the go with our mobile apps.": [
         "Greife mit unseren mobilen Apps auch unterwegs auf deine Passwörter zu."
       ],
+      "Add ${ domain }?": [
+        "${ domain } hinzufügen?"
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "Füge eine Zahlungsmethode hinzu, damit dein Abonnement nach Ablauf der Testphase automatisch verlängert werden kann."
+        "Füge eine Zahlungsmethode hinzu, damit dein Abonnement nach Ende der Testversion weiterläuft."
       ],
       "Add your custom email address to monitor:": [
-        "Füge deine eigene E-Mail-Adresse zur Überwachung hinzu:"
+        "Füge deine benutzerdefinierte E-Mail-Adresse zur Überwachung hinzu:"
       ],
       "Admin": [
         "Administrator"
       ],
       "After autofilling a login, its 2FA code is copied to the clipboard.": [
-        "Nach dem automatischen Ausfüllen der Anmeldung befindet sich der 2FA-Code in der Zwischenablage"
+        "Nach dem automatischen Ausfüllen der Anmeldung befindet sich der 2FA-Code in der Zwischenablage."
       ],
       "After confirming, you will need to accept a permission prompt for ${ PASS_APP_NAME }.": [
         "Nach der Bestätigung musst du eine Berechtigungsaufforderung für ${ PASS_APP_NAME } akzeptieren."
@@ -2121,10 +2145,10 @@
         "Alias erfolgreich aktiviert. Du kannst jetzt E-Mails empfangen, die an ${ item.aliasEmail } gesendet werden."
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
-        "Die Alias-Synchronisierung zwischen deinem ${ BRAND_NAME }- und SimpleLogin-Konto ist aktiv."
+        "Die Alias-Synchronisierung zwischen deinen ${ BRAND_NAME }- und SimpleLogin-Konten ist aktiv."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Aliase im Papierkorb werden weiterhin E-Mails weiterleiten. Wenn du keine E-Mails mehr an diese Adresse erhalten willst, deaktiviere ihn stattdessen."
+        "Aliasse im Papierkorb werden weiterhin E-Mails weiterleiten. Wenn du keine E-Mails mehr an diese Adresse erhalten willst, deaktiviere ihn stattdessen."
       ],
       "Aliases out of sync (${ aliasCount })": [
         "Aliasse nicht synchronisiert (${ aliasCount })"
@@ -2145,7 +2169,7 @@
         "Alle inaktiven sicheren Links wurden entfernt."
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Alle Einträge von \"${ payload.content.name }\" erfolgreich verschoben."
+        "Alle Einträge von „${ payload.content.name }“ erfolgreich verschoben"
       ],
       "All items successfully moved": [
         "Alle Einträge erfolgreich verschoben"
@@ -2160,13 +2184,13 @@
         "Ein zuvor mit dir geteilter Eintrag wurde entfernt."
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
-        "\"Bist du sicher, dass du ${ emailJSX } aus deinen Postfächern entfernen möchtest?"
+        "Möchtest du ${ emailJSX } wirklich aus deinen Postfächern entfernen?"
       ],
       "Are you sure you want to remove the link?": [
-        "Bist du sicher, dass du diesen Link entfernen möchtest?"
+        "Möchtest du diesen Link wirklich entfernen?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
-        "Automatisch erstellte Aliase sind automatisch im Besitz der folgenden Mailbox(en):"
+        "Automatisch erstellte Aliase sind automatisch im Besitz des folgenden Postfachs/der folgenden Postfächer:"
       ],
       "Auto-lock successfully disabled.": [
         "Automatische Sperre erfolgreich deaktiviert."
@@ -2181,19 +2205,19 @@
         "Automatisches Kopieren des generierten Passworts in die Zwischenablage"
       ],
       "Automatically fill in your saved payment information.": [
-        "Deine gespeicherten Zahlungsinformationen automatisch ausfüllen."
+        "Gespeicherte Zahlungsinformationen werden automatisch ausgefüllt."
       ],
       "Autosaved on ${ url }": [
         "Auf ${ url } automatisch gespeichert"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Bevor du deine Daten in diesem Format exportierst, öffne bitte die Safari-Einstellungen -> Registerkarte „Allgemein“ -> deaktiviere die Option „Sichere Dateien nach dem Herunterladen öffnen“. Dadurch wird verhindert, dass Safari die exportierte Datei fälschlicherweise extrahiert."
+        "Bevor du deine Daten in diesem Format exportierst, öffne bitte die Safari-Einstellungen -> Tab „Allgemein“ -> deaktiviere die Option „Sichere Dateien nach dem Herunterladen öffnen“. Dadurch wird verhindert, dass Safari die exportierte Datei fälschlicherweise extrahiert."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "Zwischen 60 (1 Stunde) und 525600 (1 Jahr)"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Biometrische Sperre erfolgreich registriert. Verwende es, um ${ PASS_APP_NAME } zu entsperren."
+        "Biometrische Sperre erfolgreich registriert. Verwende sie, um ${ PASS_APP_NAME } zu entsperren."
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
         "Biometrie wird deaktiviert und muss erneut aktiviert werden."
@@ -2214,16 +2238,16 @@
         "Kann angezeigt werden"
       ],
       "Can create, edit, and delete items in this vault.": [
-        "Darf Elemente in diesem Tresor erstellen, bearbeiten und löschen."
+        "Darf Einträge in diesem Tresor erstellen, bearbeiten und löschen."
       ],
       "Can create, edit, and delete this item.": [
-        "Darf dieses Element erstellen, bearbeiten und löschen."
+        "Darf diesen Eintrag erstellen, bearbeiten und löschen."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Darf Zugriff auf dieses Element gewähren oder widerrufen, und es löschen."
+        "Darf Zugriff auf diesen Eintrag gewähren und widerrufen sowie ihn löschen."
       ],
       "Can grant and revoke access to this item.": [
-        "Darf Zugriff auf dieses Element gewähren oder widerrufen."
+        "Darf Zugriff auf diesen Eintrag gewähren und widerrufen."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
         "Darf Zugriff auf diesen Tresor gewähren oder widerrufen und den Tresor löschen."
@@ -2235,7 +2259,7 @@
         "Darf Einträge in diesem Tresor anzeigen."
       ],
       "Can view this item.": [
-        "Darf dieses Element anzeigen."
+        "Darf diesen Eintrag anzeigen."
       ],
       "Canceled by user": [
         "Vom Benutzer abgebrochen"
@@ -2244,13 +2268,13 @@
         "Überprüfung ignoriert"
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
-        "${ compromised.progress.completed } von ${ compromised.progress.total } Passwörter werden überprüft"
+        "${ compromised.progress.completed } von ${ compromised.progress.total } Passwörtern werden überprüft"
       ],
       "Choose a saved passkey to sign-in to ${ domain }": [
-        "Wähle einen gespeicherten Passkey für die Anmeldung bei ${ domain }"
+        "Wähle einen gespeicherten Passkey für die Anmeldung bei ${ domain }."
       ],
       "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
-        "Wähle Tresore für „${ token.Name }\" aus und lege für jeden Betrachter oder Bearbeiter fest. Manager-Zugriff (falls vorhanden) wird schreibgeschützt angezeigt."
+        "Wähle Tresore für „${ token.Name }“ aus und lege für jeden die Rolle Betrachter oder Bearbeiter fest. Manager-Zugriff (falls vorhanden) wird schreibgeschützt angezeigt."
       ],
       "Close this window in order to use a security key or another passkey.": [
         "Schließe dieses Fenster, um einen Sicherheitsschlüssel oder einen anderen Passkey zu verwenden."
@@ -2265,7 +2289,7 @@
         "Gratulation, dein Zugriff wurde bestätigt."
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Bitte deinen Administrator, Zugriffstoken zu erstellen, damit du ${ PASS_APP_NAME } programmgesteuert nutzen kannst."
+        "Kontaktiere deinen Administrator, damit er Zugangstoken erstellt, und nutze ${ PASS_APP_NAME } programmgesteuert."
       ],
       "Copied to clipboard": [
         "In die Zwischenablage kopiert"
@@ -2280,13 +2304,13 @@
         "Kopiere dieses Token jetzt. Aus Sicherheitsgründen wird es nicht erneut angezeigt."
       ],
       "Coupon successfully applied!": [
-        "Gutschein erfolgreich angewendet"
+        "Gutschein erfolgreich angewendet."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "Token erstellen, um ${ PASS_APP_NAME } in deine Skripte und Tools zu integrieren."
       ],
       "Create contact illustration": [
-        "Kontaktillustration erstellen"
+        "Illustration zum Erstellen eines Kontakts"
       ],
       "Created ${ createdDate }": [
         "Erstellt ${ createdDate }"
@@ -2346,10 +2370,10 @@
         "Diesen Tab nicht schließen"
       ],
       "Download pass-cli from ${ passCliLink }.": [
-        "Pass-cli über ${ passCliLink } herunterladen"
+        "Lade pass-cli von ${ passCliLink } herunter."
       ],
       "Drop file here to upload": [
-        "Ziehe Dateien hierher, um sie hochzuladen"
+        "Ziehe Dateien hierher, um sie hochzuladen."
       ],
       "Drop to import": [
         "Ablegen zum Importieren"
@@ -2370,13 +2394,13 @@
         "E-Mail-Adresse erfolgreich in die Überwachung aufgenommen."
       ],
       "Email headers illustration": [
-        "Illustration von E-Mail-Headern"
+        "Illustration der E-Mail-Kopfzeilen"
       ],
       "Email this address and it will appear to be sent from ${ exampleEmail } for example.": [
         "Wenn du eine E-Mail an diese Adresse schickst, sieht es so aus, als ob sie zum Beispiel von ${ exampleEmail } gesendet wird."
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "E-Mails, die an deine Aliase gesendet werden, werden an deine Postfächer weitergeleitet. Ein Alias kann an mehrere Postfächer weitergeleitet werden: nützlich, um ein Alias für dich und deine Freunde freizugeben."
+        "E-Mails, die an deine Aliase gesendet werden, werden an deine Postfächer weitergeleitet. Ein Alias kann mehrere Postfächer haben: nützlich, um einen Alias mit dir und deinen Freunden zu teilen."
       ],
       "Emptying trash...": [
         "Papierkorb wird geleert..."
@@ -2397,7 +2421,7 @@
         "Aktivierung der biometrischen Sperre fehlgeschlagen"
       ],
       "Enabling desktop auto-lock": [
-        "Desktop-Autosperre aktivieren"
+        "Automatische Sperre für Desktop wird aktiviert"
       ],
       "Enabling offline mode...": [
         "Offline-Modus wird aktiviert..."
@@ -2406,7 +2430,7 @@
         "Aktivieren der automatischen Passwort-Sperre"
       ],
       "Enabling password lock failed": [
-        "Fehler beim Aktivieren der Passwortsperre."
+        "Fehler beim Aktivieren der Passwortsperre"
       ],
       "Enabling PIN auto-lock": [
         "Aktivieren der automatischen PIN-Sperre"
@@ -2415,10 +2439,10 @@
         "Gib die Adresse ein, an die du eine E-Mail senden möchtest."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Bestätigungscode eingeben. ${ digit } Ziffern."
+        "Bestätigungscode eingeben. Ziffer ${ digit }."
       ],
       "Enter your extra password": [
-        "Gib dein zusätzliches Passwort ein."
+        "Gib dein zusätzliches Passwort ein"
       ],
       "Enter your PIN code": [
         "PIN-Code eingeben"
@@ -2434,6 +2458,9 @@
       ],
       "Expires in": [
         "Läuft ab in"
+      ],
+      "Expires in ${ remaining }": [
+        "Läuft in ${ remaining } ab"
       ],
       "Expires on ${ formattedDate }": [
         "Läuft am ${ formattedDate } ab"
@@ -2457,7 +2484,7 @@
         "Fülle die CSV-Datei mit deinen Daten aus."
       ],
       "Folder \"${ payload.folder.name }\" created": [
-        "Ordner \"${ payload.folder.name }\" erstellt"
+        "Ordner „${ payload.folder.name }“ erstellt"
       ],
       "Folder \"${ payload.folder.name }\" moved": [
         "Ordner „${ payload.folder.name }“ verschoben"
@@ -2466,7 +2493,7 @@
         "Ordner gelöscht"
       ],
       "Folder renamed to \"${ payload.folder.name }\"": [
-        "Ordner in \"${ payload.folder.name }\" umbenannt"
+        "Ordner in „${ payload.folder.name }“ umbenannt"
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Befolge diese Schritte, um deine Daten mit einer generischen CSV zu importieren:"
@@ -2501,7 +2528,7 @@
         "Erhalte unbegrenzte Aliasse, genieße exklusive Funktionen und unterstütze uns, indem du Pass Plus abonnierst."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
-        "Sichere dir unbegrenzte Anzahl an Aliasnamen, nutze exklusive Funktionen und schalte alle Premium-Dienste von ${ BRAND_NAME } frei, indem du auf ${ unlimited } umsteigst."
+        "Sichere dir unbegrenzte Aliase, nutze exklusive Funktionen und schalte alle Premium-Dienste von ${ BRAND_NAME } frei, indem du auf ${ unlimited } upgradest."
       ],
       "Here you will find all the necessary information to get you started.": [
         "Nachfolgend findest du alle notwendigen Informationen für den Einstieg."
@@ -2525,7 +2552,7 @@
         "Importiert am ${ date }"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "In ${ PASS_SHORT_APP_NAME } wird eine Eintragsnotiz mit einem individuellen Schlüssel verschlüsselt. Nur Benutzer, die Zugriff auf den Eintrag haben, können die Notiz einsehen. Nicht einmal ${ BRAND_NAME } oder SimpleLogin können sie sehen."
+        "In ${ PASS_SHORT_APP_NAME } wird eine Eintragsnotiz mit dem Verschlüsselungsschlüssel des Eintrags verschlüsselt. Nur Benutzer, die Zugriff auf den Eintrag haben, können die Notiz einsehen. Nicht einmal ${ BRAND_NAME } oder SimpleLogin können sie sehen."
       ],
       "In order to get the best experience out of ${ PASS_APP_NAME }, please grant the necessary extension permissions": [
         "Um ${ PASS_APP_NAME } optimal nutzen zu können, erteile bitte die notwendigen Erweiterungsrechte."
@@ -2537,28 +2564,28 @@
         "Einladung gesendet"
       ],
       "Invite successfully removed": [
-        "Einladung erfolgreich gelöscht."
+        "Einladung erfolgreich entfernt."
       ],
       "Invite successfully resent": [
         "Einladung erfolgreich erneut versendet."
       ],
       "invites the group ${ name } to access items in": [
-        "lädt die Gruppe ${ name } ein, auf Elemente zuzugreifen in"
+        "lädt die Gruppe ${ name } ein, auf Einträge zuzugreifen in"
       ],
       "invites you to access items in": [
-        "hat dich eingeladen auf Elemente in folgenden Tresor zuzugreifen:"
+        "hat dich eingeladen, auf Einträge in folgendem Tresor zuzugreifen:"
       ],
       "iOS and Android Apps": [
-        "iOS und Android Apps"
+        "iOS- und Android-Apps"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
         "Es scheint, dass du bereits bei ${ PASS_APP_NAME } angemeldet bist. Wenn du versuchst, dich mit einem anderen Konto anzumelden, melde dich bitte zuerst bei der Erweiterung ab."
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "Eintrag \"${ payload.item.data.metadata.name }\" erstellt."
+        "Eintrag „${ payload.item.data.metadata.name }“ erstellt."
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "Eintrag \"${ payload.item.data.metadata.name }\" aktualisiert."
+        "Eintrag „${ payload.item.data.metadata.name }“ aktualisiert."
       ],
       "Item history permanently deleted": [
         "Eintragsverlauf dauerhaft gelöscht"
@@ -2573,8 +2600,8 @@
         "Eintrag wiederhergestellt."
       ],
       "Item sharing: ${ itemAccessCount } user": [
-        "Einträge teilen: ${ itemAccessCount } Benutzer",
-        "Einträge teilen: ${ itemAccessCount } Benutzer"
+        "Teilen des Eintrags: ${ itemAccessCount } Benutzer",
+        "Teilen des Eintrags: ${ itemAccessCount } Benutzer"
       ],
       "Item successfully excluded from monitoring": [
         "Eintrag erfolgreich von der Überwachung ausgeschlossen."
@@ -2589,7 +2616,7 @@
         "Eintrag erfolgreich angeheftet"
       ],
       "Item successfully unpinned": [
-        "Eintrag erfolgreich losgelöst"
+        "Anheftung des Eintrags erfolgreich aufgehoben"
       ],
       "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
         "Behalte Zugriff auf deine ${ PASS_SHORT_APP_NAME }-Daten, auch wenn du offline bist oder die Server von ${ BRAND_NAME } nicht erreichbar sind."
@@ -2598,7 +2625,7 @@
         "Letztes Datenleck am ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "Erfahre, was zu tun ist ${ dataLeakedLink }"
+        "Erfahre, was zu tun ist, ${ dataLeakedLink }."
       ],
       "Leaving item...": [
         "Eintrag verlassen..."
@@ -2607,7 +2634,7 @@
         "Tresor wird verlassen..."
       ],
       "Let's get you started by creating your first item": [
-        "Beginne mit dem Erstellen deines ersten Eintrags"
+        "Beginne mit dem Erstellen deines ersten Eintrags."
       ],
       "Loading": [
         "Wird geladen"
@@ -2619,7 +2646,7 @@
         "Wird geladen..."
       ],
       "Log out of any existing session:": [
-        "Aus allen laufenden Sitzungen abmelden:"
+        "Aus einer bestehenden Sitzung abmelden:"
       ],
       "Logging you out...": [
         "Du wirst abgemeldet..."
@@ -2636,30 +2663,36 @@
       "Medium Priority": [
         "Mittlere Priorität"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Mitglieder verlieren ihren Zugriff am ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Ablauf des Zugriffs der Mitglieder aktualisiert"
+      ],
       "Monitoring settings successfully updated": [
         "Überwachungseinstellungen erfolgreich aktualisiert."
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "${ PASS_APP_NAME } ist mehr als nur ein Passwort-Manager: Er schützt dein Passwort und deine persönliche E-Mail-Adresse über E-Mail-Aliasse. Dank der gleichen Technologie wie bei ${ MAIL_APP_NAME } sind deine Daten durchgängig verschlüsselt und nur für dich zugänglich."
+        "Mehr als ein Passwort-Manager: ${ PASS_APP_NAME } schützt dein Passwort und deine persönliche E-Mail-Adresse über E-Mail-Aliase. Dank der gleichen Technologie wie bei ${ MAIL_APP_NAME } sind deine Daten Ende-zu-Ende-verschlüsselt und nur für dich zugänglich."
       ],
       "Move ${ count } item": [
-        "${ count } Element verschieben",
-        "${ count } Elemente verschieben"
+        "${ count } Eintrag verschieben",
+        "${ count } Einträge verschieben"
       ],
       "Moved item to trash": [
         "Eintrag in den Papierkorb verschoben"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "Verschiebe alle Einträge von \"${ payload.content.name }\""
+        "Alle Einträge von „${ payload.content.name }“ werden verschoben"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Wenn ein Eintrag in einen anderen Tresor verschoben wird, werden dessen sichere Verknüpfungen gelöscht."
+        "Wenn ein Eintrag in einen anderen Tresor verschoben wird, werden dessen sichere Links gelöscht."
       ],
       "Moving items": [
         "Einträge verschieben"
       ],
       "Moving items to another vault will erase their secure links.": [
-        "Beim Verschieben von Einträgen in einen anderen Tresor, werden deren sichere Verknüpfungen gelöscht."
+        "Beim Verschieben von Einträgen in einen anderen Tresor werden deren sichere Links gelöscht."
       ],
       "Moving items to trash": [
         "Einträge werden in den Papierkorb verschoben"
@@ -2686,13 +2719,13 @@
         "Keine Kreditkarten gefunden"
       ],
       "No identity item found": [
-        "Kein Identitätselement gefunden"
+        "Kein Identitätseintrag gefunden"
       ],
       "No login found": [
-        "Keine Zugangsdaten gefunden."
+        "Keine Anmeldung gefunden"
       ],
       "No matching service. Try a different name.": [
-        "Kein passender Eintrag gefunden. Versuche es mit einem anderen Namen."
+        "Kein passender Dienst gefunden. Versuche es mit einem anderen Namen."
       ],
       "No network connection": [
         "Keine Netzwerkverbindung"
@@ -2704,7 +2737,7 @@
         "Keine Tresore verfügbar."
       ],
       "None": [
-        "Keine Sperre"
+        "Leer"
       ],
       "None of your saved passwords have appeared in a known data breach.": [
         "Keines deiner gespeicherten Passwörter ist im Zusammenhang mit einem bekannten Datenleck aufgetaucht."
@@ -2722,27 +2755,30 @@
         "Offline-Modus"
       ],
       "Offline mode could not be enabled at the moment": [
-        "Fehler beim Aktivieren des Offline-Modus."
+        "Der Offline-Modus konnte derzeit nicht aktiviert werden."
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "Online-Zugang zu ${ PASS_APP_NAME } wird einen PIN-Code benötigen. Du wirst nach 3 falschen Versuchen abgemeldet werden."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
-        "Es wird nur ${ count } Eintrag aus «${ folderName }» verschoben. Einträge in Unterordnern werden nicht verschoben.",
-        "Es werden nur ${ count } Einträge aus «${ folderName }» verschoben. Einträge in Unterordnern werden nicht verschoben."
+        "Es wird nur ${ count } Eintrag aus „${ folderName }“ verschoben. Einträge in Unterordnern werden nicht verschoben.",
+        "Es werden nur ${ count } Einträge aus „${ folderName }“ verschoben. Einträge in Unterordnern werden nicht verschoben."
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Es wird nur ${ count } Eintrag verschoben. Einträge in Ordnern werden nicht verschoben.",
         "Es werden nur ${ count } Einträge verschoben. Einträge in Ordnern werden nicht verschoben."
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Gilt nur für Mitglieder, die keine Administratoren sind. Administratoren behalten ihren Zugriff unbegrenzt."
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
-        "Nur Token, die in den letzten 30 Tagen abgelaufen sind, werden angezeigt. Ältere Token wurden automatisch gelöscht."
+        "Nur Token, die in den letzten 30 Tagen abgelaufen sind, werden angezeigt. Ältere Token werden automatisch gelöscht."
       ],
       "Open ${ PASS_APP_NAME } in a larger window": [
         "${ PASS_APP_NAME } in einem größeren Fenster öffnen"
       ],
       "Open the ${ PASS_APP_NAME } popup": [
-        "Das ${ PASS_APP_NAME }-Popup-Fenster öffnen"
+        "Das Popup von ${ PASS_APP_NAME } öffnen"
       ],
       "Open the extension here.": [
         "Öffne die Erweiterung hier."
@@ -2751,7 +2787,7 @@
         "Öffne die Erweiterung, um sie zu entsperren"
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
-        "Öffne die Safari-Einstellungen, finde ${ PASS_APP_NAME }, gehe zu \"Berechtigungen\" und aktiviere die Website-Berechtigungen."
+        "Öffne die Safari-Einstellungen, finde ${ PASS_APP_NAME }, gehe zu „Berechtigungen“ und aktiviere die Website-Berechtigungen."
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
         "Optional. Wähle Tresore aus und lege für jeden eine Rolle fest: Betrachter haben nur Lesezugriff; Bearbeiter können Einträge erstellen, bearbeiten und löschen, aber keine Tresore teilen oder Mitglieder verwalten. Du kannst das später ändern."
@@ -2766,7 +2802,7 @@
         "Das Eigentumsrecht wurde erfolgreich übertragen. Du bist nicht mehr der Eigentümer dieses Tresors."
       ],
       "Pass Plus trial": [
-        "Pass Plus-Testversion"
+        "Pass-Plus-Testversion"
       ],
       "Passkey sign-in": [
         "Passkey-Anmeldung"
@@ -2775,7 +2811,10 @@
         "Das Passwort ist ausgeblendet. Es kann dennoch automatisch ausgefüllt werden."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Passwortsperre erfolgreich registriert. Verwenden es, um ${ PASS_APP_NAME } zu entsperren."
+        "Passwortsperre erfolgreich registriert. Verwende sie, um ${ PASS_APP_NAME } zu entsperren."
+      ],
+      "Passwords hidden": [
+        "Passwörter ausgeblendet"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Passwörter, die älter als ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } Woche sind, werden automatisch aus dem Verlauf gelöscht.",
@@ -2803,7 +2842,7 @@
         "Bitte bestätige dein ${ BRAND_NAME }-Passwort, um den Offline-Modus zu aktivieren."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "Bitte bestätige dein ${ BRAND_NAME }-Passwort, um deine ${ PASS_APP_NAME }-Daten zu exportieren."
+        "Bitte bestätige dein ${ BRAND_NAME }-Passwort, um deine Daten aus ${ PASS_APP_NAME } zu exportieren."
       ],
       "Please confirm your backup password": [
         "Bitte bestätige dein Backup-Passwort"
@@ -2818,7 +2857,7 @@
         "Bitte bestätige dein Backup-Passwort, um den Offline-Modus zu aktivieren."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Bitte bestätige dein Backup-Passwort, um deine ${ PASS_APP_NAME }-Daten zu exportieren."
+        "Bitte bestätige dein Backup-Passwort, um die Daten von ${ PASS_APP_NAME } zu exportieren."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
         "Bitte bestätige dein Backup-Passwort, um die Registrierung deiner aktuellen Sperre aufzuheben."
@@ -2827,7 +2866,7 @@
         "Bitte bestätige dein Backup-Passwort, um die Zeit für die automatische Sperre zu aktualisieren."
       ],
       "Please confirm your extra password": [
-        "Bitte bestätige dein zusätzliches Passwort"
+        "Bitte bestätige dein zusätzliches Passwort."
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
         "Bitte bestätige dein zusätzliches Passwort, um die automatische Sperre mit Biometrie zu aktivieren."
@@ -2845,13 +2884,13 @@
         "Bitte bestätige dein zusätzliches Passwort, um die Registrierung deiner aktuellen Sperre aufzuheben."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Bitte bestätige dein Extrapasswort, um die automatische Sperrzeit zu aktualisieren."
+        "Bitte bestätige dein zusätzliches Passwort, um die automatische Sperrzeit zu aktualisieren."
       ],
       "Please confirm your password": [
         "Bitte bestätige dein Passwort"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Bitte bestätige dein Passwort für automatisches Sperren mit Biometrik."
+        "Bitte bestätige dein Passwort für die automatische Sperre mit Biometrie."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
         "Bitte bestätige dein Passwort, damit die automatische Passwort-Sperre aktiviert wird."
@@ -2860,7 +2899,7 @@
         "Bitte bestätige dein Passwort, um die aktuelle Sperre aufzuheben."
       ],
       "Please confirm your password in order to update the auto-lock time.": [
-        "Bitte bestätige dein Passwort, um die automatische Sperrzeit zu aktualisieren."
+        "Bitte bestätige dein Passwort, um die Zeit bis zur automatischen Sperre zu aktualisieren."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
         "Bitte bestätige deinen PIN-Code, um die aktuelle Sperre aufzuheben."
@@ -2911,19 +2950,19 @@
         "Bitte lass ${ PASS_APP_NAME } geöffnet, damit die Zwischenablage automatisch gelöscht werden kann."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
-        "Bitte lass dieses Fenster geöffnet, solange deine Daten importiert werden. Dieser Vorgang dauert einige Minuten."
+        "Bitte lass dieses Fenster geöffnet, solange deine Daten importiert werden. Dieser Vorgang kann einige Minuten dauern."
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "Bitte lass deinen Browser geöffnet, damit die Zwischenablage automatisch gelöscht werden kann."
+        "Bitte lass deinen Browser geöffnet, damit die Zwischenablage automatisch entfernt werden kann."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Stelle bitte sicher, dass das zuvor aktive Fenster der Ort ist, an dem du automatisch eingeben möchtest, und dein Cursor auf dem Login-Feld fokussiert war."
+        "Stelle bitte sicher, dass das zuvor aktive Fenster der Ort ist, an dem du automatisch eingeben möchtest, und dein Cursor auf dem Anmeldefeld fokussiert war."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "Bitte beachte, dass der Alias nach dem Löschen nicht wiederhergestellt werden kann. Vielleicht möchtest du stattdessen den Alias deaktivieren?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Bitte beachte, dass der Alias nach dem Löschen nicht wiederhergestellt werden kann. Der Alias ist bereits deaktiviert und kann keine E-Mails an dein Postfach weiterleiten"
+        "Bitte beachte, dass der Alias nach dem Löschen nicht wiederhergestellt werden kann. Der Alias ist bereits deaktiviert und kann keine E-Mails an dein Postfach weiterleiten."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "Bitte verwende die vollständige Domain, z. B. meine-domain.de oder meine-subdomain.meine-domain.de, wenn du eine Subdomain verwendest."
@@ -2932,7 +2971,7 @@
         "Drücke Enter zum Kopieren"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "Geschützt durch ${ PROTON_SENTINEL_LINK }, unserem fortschrittlichen Kontoschutzprogramm"
+        "Geschützt durch ${ PROTON_SENTINEL_LINK }, unser fortschrittliches Kontoschutzprogramm"
       ],
       "Quickly autofill your 2FA tokens.": [
         "Schnelles automatisches Ausfüllen deiner 2FA-Token."
@@ -2947,7 +2986,7 @@
         "Sortiert nach Feld (zuerst Titel, dann Benutzername oder E-Mail, Website, Notizen) und Übereinstimmungsgenauigkeit (exakt, beginnt mit, enthält)."
       ],
       "Read item": [
-        "Gelesener Eintrag"
+        "Eintrag gelesen"
       ],
       "Reconnect": [
         "Erneut verbinden"
@@ -2971,7 +3010,7 @@
         "Registrierung der PIN-Sperre fehlgeschlagen"
       ],
       "Removing all inactive secure links...": [
-        "Entferne alle inaktiven sicheren Links..."
+        "Entfernen aller inaktiven sicheren Links..."
       ],
       "Removing extra password...": [
         "Zusätzliches Passwort wird entfernt..."
@@ -2980,7 +3019,7 @@
         "Entfernen des sicheren Links..."
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "Den Verlauf zurückzusetzen, löscht alle früheren Versionen endgültig und kann nicht rückgängig gemacht werden."
+        "Das Zurücksetzen des Verlaufs löscht alle früheren Versionen des Eintrags endgültig und kann nicht rückgängig gemacht werden."
       ],
       "Restored item from trash": [
         "Eintrag aus dem Papierkorb wiederhergestellt"
@@ -2989,16 +3028,16 @@
         "Einträge vom Papierkorb werden wiederhergestellt"
       ],
       "Restoring trashed items...": [
-        "Stelle Einträge aus dem Papierkorb wieder her..."
+        "Einträge aus dem Papierkorb werden wiederhergestellt..."
       ],
       "Right-click the extension icon and select \"Manage extension\". Navigate to \"Permissions & data\" and enable site permissions.": [
-        "Rechtsklicke auf das Erweiterungs-Symbol und wähle „Erweiterung verwalten“ aus. Navigiere zu „Berechtigungen & Daten“ und aktiviere die Website-Berechtigungen."
+        "Rechtsklicke auf das Erweiterungssymbol und wähle „Erweiterung verwalten“ aus. Navigiere zu „Berechtigungen und Daten“ und aktiviere die Website-Berechtigungen."
       ],
       "Right-click the extension icon and select \"Manage extension\". Navigate to \"Site access\" and enable site permissions.": [
         "Rechtsklicke auf das Erweiterungssymbol und wähle „Erweiterung verwalten“ aus. Navigiere zu „Website-Zugriff“ und aktiviere die Website-Berechtigungen."
       ],
       "Save login": [
-        "Anmeldedaten speichern"
+        "Anmeldung speichern"
       ],
       "Save passkey": [
         "Passkey speichern"
@@ -3007,7 +3046,7 @@
         "Zum Herunterladen scannen"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "QR-Code einlesen, um ${ PASS_APP_NAME } für iOS und Android herunterzuladen"
+        "QR-Code scannen, um ${ PASS_APP_NAME } für iOS und Android herunterzuladen"
       ],
       "Secure links": [
         "Sichere Links"
@@ -3016,7 +3055,7 @@
         "Weitere Infos anzeigen"
       ],
       "Select destination vault": [
-        "Zieltresor auswählen:"
+        "Zieltresor auswählen"
       ],
       "Select where you want your imported vaults to be saved.": [
         "Wähle aus, wo die importierten Tresore gespeichert werden sollen."
@@ -3034,7 +3073,7 @@
         "Server sind nicht erreichbar"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut"
+        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut."
       ],
       "Session timed out": [
         "Zeitüberschreitung der Sitzung"
@@ -3046,13 +3085,13 @@
         "Einstellungen erfolgreich aktualisiert."
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
-        "Gib Aliase für andere Personen frei, indem du deren Posteingang als Weiterleitungspostfach hinzufügst."
+        "Teile Aliase mit anderen, indem du deren Posteingang als Weiterleitungspostfach hinzufügst."
       ],
       "Share your logins and secure notes, with up to 10 people": [
         "Teile deine Logins und sichere Notizen mit bis zu 10 Personen."
       ],
       "Shared item invitation": [
-        "Geteilte Eintrageinladung"
+        "Einladung zu einem geteilten Eintrag"
       ],
       "Sign in to your account": [
         "Mit deinem Konto anmelden"
@@ -3061,10 +3100,13 @@
         "Du wirst angemeldet"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "Die SimpleLogin-Notiz wird zusammen mit der Alias-Adresse am selben Ort gespeichert und ist zwar durch eine Verschlüsselung im Ruhezustand geschützt, aber nicht E2E-verschlüsselt, d.h. jeder, der Zugang zur SimpleLogin-Datenbank hat, kann sie lesen."
+        "Die SimpleLogin-Notiz wird zusammen mit der Alias-Adresse am selben Ort gespeichert und ist zwar durch eine Verschlüsselung im Ruhezustand geschützt, aber nicht Ende-zu-Ende-verschlüsselt, das heißt, jeder, der Zugriff auf die SimpleLogin-Datenbank hat, kann sie lesen."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Wenn du das nächste Mal einen Alias brauchst, verwende einfach ${ emailBold }: Er wird ${ automaticallyBold } erstellt, wenn er das erste Mal eine E-Mail erhält. Für eine noch feinere Steuerung kannst du auch ${ rulesHyperLink } definieren."
+      ],
+      "Some members have an access expiration": [
+        "Für einige Mitglieder ist ein Zugriffsablauf festgelegt."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Um ${ PASS_APP_NAME } ohne Internetverbindung starten zu können, wird dein ${ BRAND_NAME }-Passwort benötigt."
@@ -3112,7 +3154,7 @@
         "Vielen Dank, das Problem wurde gemeldet."
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
-        "Der Agent muss für jede von ihm ausgeführte Aktion einen Grund angeben, und jede Aktion wird in einem Prüfprotokoll festgehalten, das eingesehen werden kann. Nach der Erstellung des Tokens erhältst du Anweisungen, die du per Kopieren und Einfügen in deinen KI-Agenten einfügen kannst."
+        "Der Agent muss für jede von ihm ausgeführte Aktion einen Grund angeben, und jede Aktion wird in einem Prüfprotokoll festgehalten, das eingesehen werden kann. Nach der Erstellung des Tokens erhältst du Anweisungen, die du kopieren und in deinen KI-Agenten einfügen kannst."
       ],
       "The display name when sending an email from this alias.": [
         "Der Anzeigename, wenn eine E-Mail von diesem Alias versendet wird."
@@ -3124,13 +3166,13 @@
         "Die exportierte Datei wird mit PGP verschlüsselt und erfordert eine starke Passphrase."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Die offengelegten Informationen wurden von einem Service eines Drittanbieters preisgegeben. Deine ${ BRAND_NAME } Kontoinformationen bleiben sicher und verschlüsselt. ${ learnMoreLink }"
+        "Die offengelegten Informationen wurden von einem Service eines Drittanbieters preisgegeben. Deine ${ BRAND_NAME }-Kontoinformationen bleiben sicher und verschlüsselt. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "Das zusätzliche Passwort wird für die Verwendung von ${ PASS_APP_NAME } benötigt. Es dient als zusätzliches Passwort zu deinem ${ BRAND_NAME }-Passwort."
       ],
       "The folder is already here": [
-        "Der Ordner ist bereits vorhanden"
+        "Der Ordner ist bereits hier"
       ],
       "The following ${ totalIgnored } item could not be imported:": [
         "Der folgende ${ totalIgnored } Eintrag konnte nicht importiert werden:",
@@ -3149,7 +3191,7 @@
         "Der Benutzer hat die Einladung noch nicht angenommen."
       ],
       "Then you can go to ${ url } to copy the instructions to send to your AI agent.": [
-        "Dann kannst du die Seite ${ url } aufrufen, um die Anweisungen zu kopieren, die du an deinen KI-Agenten senden möchtest."
+        "Dann kannst du ${ url } aufrufen, um die Anweisungen zu kopieren, die du an deinen KI-Agenten sendest."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
         "Dieser Export ist unverschlüsselt und jeder, der Zugang zu deiner exportierten Datei hat, kann deine Passwörter sehen. Bitte lösche die Datei aus Sicherheitsgründen, wenn du sie nicht mehr benötigst."
@@ -3161,10 +3203,10 @@
         "Diese Funktion ist in deinem Abonnement nicht enthalten. Wende dich an deinen Administrator, um Zugang zu erhalten."
       ],
       "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
-        "Diese Funktion wird in deinem Abonnement nicht unterstützt. Bitte erweitere es, um sie für deine Organisation freizuschalten."
+        "Diese Funktion wird in deinem Abonnement nicht unterstützt. Upgraden, um sie für deine Organisation freizuschalten."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
-        "Diese Funktion erfordert, dass die Desktop-App ${ PASS_APP_NAME } während der Einrichtung installiert und ausgeführt wird."
+        "Diese Funktion erfordert, dass die ${ PASS_APP_NAME }-Desktop-App während der Einrichtung installiert ist und läuft."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
         "Dieser Eintrag ist bisher für niemanden freigegeben. Lade Personen ein, ihn mit anderen zu teilen."
@@ -3172,11 +3214,14 @@
       "This mailbox will use your previous email.": [
         "Dieses Postfach wird deine vorherige E-Mail verwenden."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Dies gilt nur für Betrachter. Bearbeiter und Administratoren können Passwörter immer sehen."
+      ],
       "This operation is irreversible.": [
         "Diese Aktion kann nicht rückgängig gemacht werden."
       ],
       "This operation is irreversible. All aliases using the domain ${ domainTextBold } will be deleted. Please note that once deleted, aliases can't be restored.": [
-        "Dieser Vorgang ist nicht umkehrbar. Alle Aliase, die die Domäne ${ domainTextBold } verwenden, werden gelöscht. Bitte beachte, dass einmal gelöschte Aliase nicht wiederhergestellt werden können."
+        "Dieser Vorgang ist nicht umkehrbar. Alle Aliase, die die Domain ${ domainTextBold } verwenden, werden gelöscht. Bitte beachte, dass einmal gelöschte Aliase nicht wiederhergestellt werden können."
       ],
       "This option is currently not available on your browser.": [
         "Diese Option ist zurzeit in deinem Browser nicht verfügbar."
@@ -3200,16 +3245,16 @@
         "Dadurch wird das Gerät **${ name }**, das versuchte, sich am **${ date }** bei deinem ${ BRAND_NAME }-Konto anzumelden, abgelehnt."
       ],
       "To configure shortcuts, go to about:addons in Firefox and select \"Manage Extension Shortcuts\"": [
-        "Um Tastenkombinationen zu konfigurieren, gehe in Firefox zu \"Erweiterungen & Themes\" und wähle \"Tastenkombinationen von Erweiterungen verwalten\""
+        "Um Tastaturkürzel zu konfigurieren, rufe in Firefox about:addons auf und wähle „Tastaturkürzel von Erweiterungen verwalten“."
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
-        "Um weiterhin E-Mails zu empfangen, übertrage diese Aliase auf ein anderes E-Mail-Postfach:"
+        "Um weiterhin E-Mails zu empfangen, übertrage diese Aliase auf ein anderes Postfach:"
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
-        "Um deine persönliche E-Mail-Adresse zu verbergen, kannst du einen Alias-Kontakt erstellen, der deine Adresse verschleiert."
+        "Um deine persönliche E-Mail-Adresse zu verbergen, kannst du einen Alias-Kontakt erstellen, der deine Adresse maskiert."
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "Um Daten von einem anderen Passwort-Manager zu migrieren, exportiere deine Daten und lade sie dann zu ${ PASS_APP_NAME } hoch. Lösche die exportierte Datei, sobald deine Daten importiert wurden."
+        "Um Daten von einem anderen Passwort-Manager zu migrieren, wechsle zu diesem Passwort-Manager, exportiere deine Daten und lade sie dann zu ${ PASS_APP_NAME } hoch. Lösche die exportierte Datei, sobald deine Daten importiert wurden."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "Klicke auf das ${ PASS_APP_NAME }-Symbol in der Symbolleiste deines Browsers, um deine importierten Daten zu überprüfen."
@@ -3233,7 +3278,7 @@
         "Unbegrenzte Aliasse, 2FA, Dark-Web-Überwachung"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
-        "Unbegrenzte hide-my-email Aliase und erweiterte Alias-Verwaltung"
+        "Unbegrenzte hide-my-email-Aliase und erweiterte Alias-Verwaltung"
       ],
       "Unlock ${ PASS_APP_NAME } to access your passkeys": [
         "${ PASS_APP_NAME } entsperren, um auf deine Passkeys zuzugreifen"
@@ -3248,7 +3293,7 @@
         "Entsperre ${ PASS_SHORT_APP_NAME } mit deinem ${ BRAND_NAME }-Passwort"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "Entsperre ${ PASS_SHORT_APP_NAME } mit deinem Backup-Passwort"
+        "Entsperre ${ PASS_SHORT_APP_NAME } mit deinem Backup-Passwort."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
         "Entsperre ${ PASS_SHORT_APP_NAME } mit deinem zusätzlichen Passwort"
@@ -3260,16 +3305,20 @@
         "Entsperre sie mit deiner PIN, um auf die Einstellungen zuzugreifen."
       ],
       "unlock the browser extension": [
-        "Browser-Erweiterung freischalten"
+        "Browser-Erweiterung entsperren"
       ],
       "Unpinning item...": [
-        "Eintrag wird losgelöst..."
+        "Anheftung des Eintrags wird aufgehoben..."
       ],
       "Unverified": [
         "Nicht verifiziert"
       ],
       "Update login": [
-        "Anmeldedaten aktualisieren"
+        "Anmeldung aktualisieren"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ updated } von ${ payload.targetCount } Mitglied aktualisiert",
+        "${ updated } von ${ payload.targetCount } Mitgliedern aktualisiert"
       ],
       "Updated item": [
         "Aktualisierter Eintrag"
@@ -3281,16 +3330,16 @@
         "${ PASS_APP_NAME } upgraden"
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Upgrade jetzt zum Freischalten von Premiumfunktionen"
+        "Jetzt upgraden, um Premiumfunktionen freizuschalten"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Wechsle zu ${ PASS_APP_NAME } Plus, um Zugangstoken zu erstellen und ${ PASS_APP_NAME } programmgesteuert zu nutzen."
+        "Upgrade auf ${ PASS_APP_NAME } Plus, um Zugangstoken zu erstellen und ${ PASS_APP_NAME } programmgesteuert zu nutzen."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Upgrade auf ein kostenpflichtiges Abonnement, um mehrere Tresore zu erstellen."
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Wechsle dein Abonnement, um Zugriffstoken erstellen und ${ PASS_APP_NAME } programmgesteuert nutzen zu können."
+        "Upgrade dein Abonnement, um Zugangstoken zu erstellen und ${ PASS_APP_NAME } programmgesteuert zu nutzen."
       ],
       "Use biometrics to unlock": [
         "Biometrie zum Entsperren verwenden"
@@ -3302,16 +3351,16 @@
         "Benutzerzugriff aktualisiert"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Tresor \"${ payload.content.name }\" erfolgreich gelöscht."
+        "Tresor „${ payload.content.name }“ erfolgreich gelöscht."
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "Tresor \"${ payload.share.content.name }\" erfolgreich erstellt."
+        "Tresor „${ payload.share.content.name }“ erfolgreich erstellt."
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "Tresor \"${ payload.share.content.name }\" erfolgreich aktualisiert."
+        "Tresor „${ payload.share.content.name }“ erfolgreich aktualisiert."
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "Tresor \"${ share.content.name }\" wurde entfernt."
+        "Tresor „${ share.content.name }“ wurde entfernt."
       ],
       "Vault access granted": [
         "Zugriff auf den Tresor gewährt"
@@ -3320,11 +3369,11 @@
         "Tresor-Organisation erfolgreich aktualisiert"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "Tresore teilen: ${ vaultMembersCount } Mitglied",
-        "Tresore teilen: ${ vaultMembersCount } Mitglieder"
+        "Teilen des Tresors: ${ vaultMembersCount } Mitglied",
+        "Teilen des Tresors: ${ vaultMembersCount } Mitglieder"
       ],
       "Verification code": [
-        "Bestätigungsschlüssel"
+        "Bestätigungscode"
       ],
       "Verification code sent.": [
         "Bestätigungscode gesendet."
@@ -3332,8 +3381,11 @@
       "Viewer": [
         "Betrachter"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Betrachter können weiterhin Automatisches Ausfüllen nutzen. Passwörter können sie jedoch weder sehen noch kopieren."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "Wir haben Probleme bei der Synchronisierung von Daten mit deinem lokalen Speicher. Bitte vergewissere dich, dass du genügend Speicherplatz für ${ PASS_SHORT_APP_NAME } hast, damit die Synchronisation reibungslos funktioniert."
+        "Wir haben Probleme bei der Synchronisierung von Daten mit deinem lokalen Speicher. Bitte vergewissere dich, dass du genügend Speicherplatz hast, damit ${ PASS_SHORT_APP_NAME } reibungslos funktioniert."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "Wir haben festgestellt, dass du ${ aliasCount } Alias hast, der in SimpleLogin vorhanden ist, aber in ${ PASS_APP_NAME } fehlt. Möchtest du ihn importieren?",
@@ -3343,19 +3395,22 @@
         "Woche"
       ],
       "We’ve sent a verification code to ${ email }. Please enter it below:": [
-        "Wir haben einen Verifizierungscode an ${ email } gesendet. Bitte gib ihn unten ein:"
+        "Wir haben einen Bestätigungscode an ${ email } gesendet. Bitte gib ihn unten ein:"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "Beim Erstellen/Bearbeiten eines Logins auf ${ PASS_APP_NAME } wird die Eingabe 'Benutzername' immer sichtbar sein."
+        "Beim Erstellen/Bearbeiten einer Anmeldung auf ${ PASS_APP_NAME } wird die Eingabe „Benutzername“ immer sichtbar sein."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Wenn aktiviert, kannst du immer noch auf deine ${ PASS_SHORT_APP_NAME }-Daten zugreifen, wenn du keine Internetverbindung hast oder die ${ BRAND_NAME }-Server nicht erreichbar sind."
       ],
       "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
-        "Beim Verschieben von Einträgen zwischen Tresoren werden die letzten 50 Änderungen, die an jedem Eintrag vorgenommen wurden, beibehalten."
+        "Beim Verschieben von Einträgen zwischen Tresoren werden maximal die letzten 50 Änderungen, die an jedem Eintrag vorgenommen wurden, beibehalten."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Wenn du eine E-Mail von diesem Alias aus versendest, wird ${ emailSender } als Absender in der E-Mail erscheinen."
+      ],
+      "When should members lose access?": [
+        "Wann sollen Mitglieder ihren Zugriff verlieren?"
       ],
       "You are about to create:": [
         "Folgender Alias wird erstellt:"
@@ -3367,13 +3422,13 @@
         "Du kannst dein ${ BRAND_NAME }-Passwort nun verwenden, um auf ${ PASS_SHORT_APP_NAME } offline zuzugreifen."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kannst jetzt dein Backup-Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen"
+        "Du kannst jetzt dein Backup-Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen."
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kannst jetzt dein zusätzliches Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen"
+        "Du kannst jetzt dein zusätzliches Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen."
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kannst jetzt dein zweites Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen"
+        "Du kannst jetzt dein zweites Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen."
       ],
       "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
         "Der Offlinezugriff kann jederzeit in den Einstellungen von ${ PASS_APP_NAME } eingerichtet werden."
@@ -3396,7 +3451,7 @@
         "Du hast die Anzahl der in deinem Abonnement enthaltenen Tresore überschritten. Neue Einträge können nur in deinen ersten zwei Tresoren erstellt werden. Um neue Einträge in allen Tresoren zu erstellen, upgrade dein Abonnement."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "Du hast das Limit an Aliassen erreicht, die du erstellen kannst. Ein Upgrade deines Abonnements ermöglicht dir das Erstellen von unbegrenzten Aliassen."
+        "Du hast das Limit an Aliassen erreicht, die du erstellen kannst. Wenn du dein Abonnement upgradest, kannst du unbegrenzt viele Aliasse erstellen."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
         "Du hast das Limit an Kreditkarten erreicht, die du erfassen kannst. Ein Upgrade deines Abonnements ermöglicht dir das Erfassen von unbegrenzten Kreditkarten."
@@ -3417,16 +3472,16 @@
         "Du benötigst einen Tresor mit Bearbeitungsberechtigung, bevor du Einträge importieren kannst."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
-        "Du hast keinen Zugriff mehr auf einige Tresore oder Einträge, da der Zugriff deiner Gruppe \"${ groupName }\" entfernt wurde."
+        "Du hast keinen Zugriff mehr auf einige Tresore oder Einträge, da der Zugriff deiner Gruppe „${ groupName }“ entfernt wurde."
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
-        "Du hast jetzt Zugriff auf den \"Eintrag ${ itemName }\", da deine Gruppe ${ groupName } Zugriff erhalten hat."
+        "Du hast jetzt Zugriff auf den „Eintrag ${ itemName }“, da deine Gruppe ${ groupName } Zugriff erhalten hat."
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "Du hast jetzt Zugriff auf den \"Tresor ${ vaultName }\", da deine Gruppe ${ groupName } Zugriff erhalten hat."
+        "Du hast jetzt Zugriff auf den „Tresor ${ vaultName }“, da deine Gruppe ${ groupName } Zugriff erhalten hat."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "Nachdem du deine Domain verifiziert hast, kannst du deine Domain-Einstellungen anpassen (Catch-All-E-Mail-Aliasse, Standard-Anzeigename für Aliasse usw.)."
+        "Nachdem du deine Domain verifiziert hast, kannst du deine Domain-Einstellungen anpassen (Catch-all-E-Mail-Aliase, Standard-Anzeigename für Aliase usw.)."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "Du wirst abgemeldet und musst dich bei allen anderen Geräten erneut anmelden."
@@ -3459,7 +3514,10 @@
         "Du wurdest zu einem Tresor eingeladen."
       ],
       "Your ${ PASS_APP_NAME } session is locked": [
-        "Deine ${ PASS_APP_NAME }-Sitzung ist gesperrt."
+        "Die Sitzung von ${ PASS_APP_NAME } ist gesperrt."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Dein Zugriff wird am ${ expirationDate } entfernt"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Dein Konto ist eingeschränkt, weil deine Organisation die Zwei-Faktor-Authentifizierung erzwungen hat. Bitte aktiviere die Zwei-Faktor-Authentifizierung in deinen Kontoeinstellungen oder kontaktiere deinen Administrator."
@@ -3468,16 +3526,16 @@
         "deine Domain"
       ],
       "Your files will be encrypted and then saved": [
-        "Deine Dateien werden verschlüsselt und anschließend gespeichert"
+        "Deine Dateien werden verschlüsselt und anschließend gespeichert."
       ],
       "Your information was found on ${ displayedDate }": [
         "Deine Informationen wurden am ${ displayedDate } gefunden."
       ],
       "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
-        "Deine Organisation verbietet das Verwenden von 2FA-Codes, die in ${ PASS_APP_NAME } hinterlegt wurden."
+        "Deine Organisation verbietet das Verwenden von 2FA-Codes, die in ${ PASS_APP_NAME } gespeichert sind."
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Deine Organisation verbietet das Verwenden von Passkeys, die in ${ PASS_APP_NAME } hinterlegt wurden."
+        "Deine Organisation verbietet das Verwenden von Passkeys, die in ${ PASS_APP_NAME } gespeichert sind."
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Deine Organisation verlangt, dass du deinen Zugang zu ${ PASS_APP_NAME } absicherst."
@@ -3485,7 +3543,7 @@
     },
     "Keyboard key": {
       "SHIFT": [
-        "UMSCHALTEN"
+        "SHIFT"
       ],
       "V": [
         "V"
@@ -3553,8 +3611,8 @@
         "${ secureLinksCount } sichere Links"
       ],
       "${ usageCount } login": [
-        "${ usageCount } Login",
-        "${ usageCount } Logins"
+        "${ usageCount } Anmeldung",
+        "${ usageCount } Anmeldungen"
       ],
       "${ years } year": [
         "${ years } Jahr",
@@ -3623,6 +3681,12 @@
       "A-Z": [
         "A-Z"
       ],
+      "Access expires": [
+        "Zugriff läuft ab"
+      ],
+      "Access settings": [
+        "Zugriffseinstellungen"
+      ],
       "Access tokens": [
         "Zugangstoken"
       ],
@@ -3639,7 +3703,7 @@
         "Zahlungsmethode hinzufügen"
       ],
       "Add a random prefix for this domain when creating a new alias.": [
-        "Füge bei der Erstellung eines neuen Alias einen zufälligen Präfix für diese Domäne hinzu."
+        "Füge bei der Erstellung eines neuen Alias ein zufälliges Präfix für diese Domain hinzu."
       ],
       "Add section": [
         "Abschnitt hinzufügen"
@@ -3648,7 +3712,7 @@
         "Zusätzliche Details"
       ],
       "Address": [
-        "Anschrift"
+        "Adresse"
       ],
       "Address details": [
         "Adressdetails"
@@ -3672,10 +3736,10 @@
         "Alle"
       ],
       "All items": [
-        "Alle Elemente"
+        "Alle Einträge"
       ],
       "Allow viewers to see passwords": [
-        "Zuschauern ermöglichen, Passwörter einzusehen"
+        "Betrachtern ermöglichen, Passwörter einzusehen"
       ],
       "Alphabetical": [
         "Alphabetisch"
@@ -3684,7 +3748,7 @@
         "Benutzername-Feld immer anzeigen"
       ],
       "API Credential": [
-        "API-Anmeldeinformation"
+        "API-Zugangsdaten"
       ],
       "API Key": [
         "API-Schlüssel"
@@ -3699,22 +3763,22 @@
         "2FA-Code automatisch kopieren"
       ],
       "Auto-lock after": [
-        "Automatisch sperren nach"
+        "Automatische Sperre nach"
       ],
       "Autofill": [
-        "Autofill"
+        "Automatisches Ausfüllen"
       ],
       "Autofill 2FA": [
-        "2FA automatisch ausfüllen"
+        "Automatisches Ausfüllen von 2FA"
       ],
       "Autosave": [
-        "Auto-Speichern"
+        "Automatisches Speichern"
       ],
       "Autosuggest": [
-        "Auto-Vorschlagen"
+        "Autovervollständigung"
       ],
       "Backup password": [
-        "Passwort sichern"
+        "Backup-Passwort"
       ],
       "Bank Account": [
         "Bankkonto"
@@ -3786,7 +3850,7 @@
         "Kontakt vor ${ time } erstellt."
       ],
       "Contact details": [
-        "Kontaktdetails"
+        "Kontaktdaten"
       ],
       "Contacts": [
         "Kontakte"
@@ -3816,16 +3880,16 @@
         "Ordner erstellen"
       ],
       "Create a hide-my-email alias": [
-        "Einen hide-my-email-Alias erstellen"
+        "Hide-my-email-Alias erstellen"
       ],
       "Create a login": [
-        "Zugangsdaten erstellen"
+        "Anmeldung erstellen"
       ],
       "Create an encrypted note": [
-        "Eine verschlüsselte Notiz erstellen"
+        "Verschlüsselte Notiz erstellen"
       ],
       "Create an Identity": [
-        "Eine Identität erstellen"
+        "Identität erstellen"
       ],
       "Create lock": [
         "Sperre einrichten"
@@ -3837,13 +3901,16 @@
         "Erstellt am"
       ],
       "Credit-card autofill": [
-        "Kreditkarten automatisch ausfüllen"
+        "Automatisches Ausfüllen von Kreditkarten"
       ],
       "Crypto Wallet": [
         "Krypto-Wallet"
       ],
       "Custom": [
         "Benutzerdefiniert"
+      ],
+      "Custom date…": [
+        "Benutzerdefiniertes Datum…"
       ],
       "Custom expiration (minutes)": [
         "Benutzerdefinierte Ablaufzeit (Minuten)"
@@ -3912,7 +3979,7 @@
         "E-Mail-Aliasse"
       ],
       "Email or username": [
-        "E‐Mail‐Adresse oder Benutzername"
+        "E-Mail-Adresse oder Benutzername"
       ],
       "Email suggestions": [
         "E-Mail-Adressvorschläge"
@@ -3921,7 +3988,7 @@
         "Papierkorb leeren"
       ],
       "Enable offline access": [
-        "Offline-Zugriff aktivieren"
+        "Offlinezugriff aktivieren"
       ],
       "Enter email or username": [
         "E-Mail-Adresse oder Benutzername eingeben"
@@ -3948,7 +4015,7 @@
         "Ablaufdatum"
       ],
       "Export": [
-        "Exportieren"
+        "Export"
       ],
       "Extra fields": [
         "Zusätzliche Felder"
@@ -4035,7 +4102,7 @@
         "Ausweis"
       ],
       "ID Card number": [
-        "Personalausweis Nummer"
+        "Personalausweisnummer"
       ],
       "Identities": [
         "Identitäten"
@@ -4047,7 +4114,7 @@
         "Automatisches Ausfüllen der Identität"
       ],
       "Import": [
-        "Importieren"
+        "Import"
       ],
       "Import passwords": [
         "Passwörter importieren"
@@ -4058,8 +4125,17 @@
       "Imported on : ": [
         "Importiert am: "
       ],
+      "In 1 day": [
+        "In 1 Tag"
+      ],
+      "In 1 month": [
+        "In 1 Monat"
+      ],
+      "In 1 week": [
+        "In 1 Woche"
+      ],
       "In the past week": [
-        "In der vergangenen Woche"
+        "In den letzten 7 Tagen"
       ],
       "Include numbers": [
         "Zahlen einschließen"
@@ -4071,7 +4147,7 @@
         "Information"
       ],
       "Instagram handle": [
-        "Instagram-Benutzername"
+        "Instagram-Handle"
       ],
       "Invitations": [
         "Einladungen"
@@ -4134,16 +4210,16 @@
         "Mehr erfahren"
       ],
       "License": [
-        "Lizenz"
+        "Führerschein"
       ],
       "License Key": [
         "Lizenzschlüssel"
       ],
       "License number": [
-        "Autokennzeichen"
+        "Führerscheinnummer"
       ],
       "License Number": [
-        "Autokennzeichen"
+        "Führerscheinnummer"
       ],
       "LinkedIn account": [
         "LinkedIn-Konto"
@@ -4152,13 +4228,13 @@
         "Linux"
       ],
       "Login": [
-        "Zugangsdaten"
+        "Anmeldung"
       ],
       "Login autofill": [
         "Automatisches Ausfüllen der Anmeldung"
       ],
       "Logins": [
-        "Zugangsdaten"
+        "Anmeldungen"
       ],
       "macOS": [
         "macOS"
@@ -4182,7 +4258,7 @@
         "maximale Ansichten erreicht"
       ],
       "Medical Conditions": [
-        "Gesundheitszustand"
+        "Erkrankungen"
       ],
       "Medical Record": [
         "Patientenakte"
@@ -4208,6 +4284,9 @@
       "Middle name": [
         "Zweiter Vorname"
       ],
+      "Mixed": [
+        "Gemischt"
+      ],
       "Modified": [
         "Geändert"
       ],
@@ -4215,7 +4294,7 @@
         "Mehr als ein Monat"
       ],
       "Most recent": [
-        "Neuste"
+        "Neueste"
       ],
       "Name": [
         "Name"
@@ -4248,7 +4327,7 @@
         "Neu-Alt"
       ],
       "Newest to oldest": [
-        "Neueste nach älteste"
+        "Neueste zuerst"
       ],
       "No Activity in the last 14 days.": [
         "Keine Aktivität in den letzten 14 Tagen."
@@ -4278,7 +4357,7 @@
         "Alt-Neu"
       ],
       "Oldest to newest": [
-        "Älteste nach neueste"
+        "Älteste zuerst"
       ],
       "Operating System": [
         "Betriebssystem"
@@ -4329,7 +4408,7 @@
         "Patientenname"
       ],
       "Pause list": [
-        "Ausschlussliste"
+        "Pausenliste"
       ],
       "Permissions": [
         "Berechtigungen"
@@ -4338,7 +4417,7 @@
         "Privat"
       ],
       "Personal details": [
-        "Angaben zur Person"
+        "Persönliche Details"
       ],
       "Personal website": [
         "Persönliche Website"
@@ -4383,10 +4462,10 @@
         "Programmname"
       ],
       "Prompt for auto-save": [
-        "Aufforderung zum Auto-Speichern"
+        "Aufforderung zum automatischen Speichern"
       ],
       "Prompt for auto-save when generating passwords": [
-        "Aufforderung zum automatischen Speichern beim Erstellen von Kennwörtern"
+        "Aufforderung zum automatischen Speichern beim Erstellen von Passwörtern"
       ],
       "Protect ${ PASS_APP_NAME } with an extra password": [
         "Schütze ${ PASS_APP_NAME } mit einem zusätzlichen Passwort"
@@ -4398,7 +4477,7 @@
         "Öffentlicher Schlüssel"
       ],
       "Rate us": [
-        "Bewerte uns"
+        "Uns bewerten"
       ],
       "Recent": [
         "Kürzlich"
@@ -4407,7 +4486,7 @@
         "Aktenzeichen"
       ],
       "Reddit handle": [
-        "Reddit-Benutzername"
+        "Reddit-Handle"
       ],
       "Regular expression": [
         "Regulärer Ausdruck"
@@ -4431,7 +4510,7 @@
         "Treueprogramm"
       ],
       "Routing Number": [
-        "Bankleitzahl"
+        "Routing-Nummer"
       ],
       "Save passkeys": [
         "Passkeys speichern"
@@ -4440,7 +4519,7 @@
         "Scrollbarer Inhalt"
       ],
       "Second password": [
-        "Zusätzliches Passwort"
+        "Zweites Passwort"
       ],
       "Secret": [
         "Geheimnis"
@@ -4458,7 +4537,10 @@
         "Übersicht über Mitglieder und Berechtigungen anzeigen"
       ],
       "Seed Phrase": [
-        "Wiederherstellungsphrase"
+        "Seed-Phrase"
+      ],
+      "Select a date": [
+        "Datum auswählen"
       ],
       "Select a domain": [
         "Domain auswählen"
@@ -4491,7 +4573,7 @@
         "Teilen"
       ],
       "Share ID": [
-        "ID teilen"
+        "Freigabe-ID"
       ],
       "Shared": [
         "Geteilt"
@@ -4533,7 +4615,7 @@
         "Beginnt mit"
       ],
       "State or province": [
-        "Bundesland"
+        "Bundesland oder Provinz"
       ],
       "Status": [
         "Status"
@@ -4653,7 +4735,7 @@
         "URL-Platzhalter-Muster"
       ],
       "Use ${ PASS_APP_NAME } as your browser's default password manager": [
-        "Verwende ${ PASS_APP_NAME } als Standard-Passwortmanager deines Browsers"
+        "Verwende ${ PASS_APP_NAME } als Standard-Passwort-Manager deines Browsers"
       ],
       "Use for AI agent": [
         "Für KI-Agenten verwenden"
@@ -4719,7 +4801,7 @@
         "Geschäftliche Telefonnummer"
       ],
       "X handle": [
-        "X-Benutzername"
+        "X-Handle"
       ],
       "Yahoo account": [
         "Yahoo-Konto"
@@ -4742,7 +4824,7 @@
     },
     "Link": {
       "auto create rules ››": [
-        "Regeln automatisch erstellen ››"
+        "Regeln zum automatischen Erstellen ››"
       ],
       "if your data is leaked": [
         "wenn deine Daten offengelegt wurden"
@@ -4765,7 +4847,7 @@
         "„Beginnt mit“-Übereinstimmungsregel"
       ],
       "Exact (sub) domain matching rule": [
-        "Genaue (Sub-) Domain-Übereinstimmungsregel"
+        "Genaue (Sub-)Domain-Übereinstimmungsregel"
       ],
       "Exact URL matching rule": [
         "Genaue URL-Übereinstimmungsregel"
@@ -4774,14 +4856,14 @@
         "Niemals mit dieser genauen URL ausfüllen"
       ],
       "Regular expression rule": [
-        "Reguläre-Ausdruck-Regel"
+        "Regulärer-Ausdruck-Regel"
       ],
       "Wildcard pattern matching rule": [
         "Platzhalter-Übereinstimmungsregel"
       ],
       "You can drag and drop the selected item to another vault": [
-        "Du kannst das ausgewählte Element in einen anderen Tresor ziehen und ablegen.",
-        "Du kannst die ausgewählten Elemente in einen anderen Tresor ziehen und ablegen."
+        "Du kannst den ausgewählten Eintrag in einen anderen Tresor ziehen und ablegen.",
+        "Du kannst die ausgewählten Einträge in einen anderen Tresor ziehen und ablegen."
       ],
       "You selected ${ semiboldText } in this vault.": [
         "Du hast ${ semiboldText } in diesem Tresor ausgewählt."
@@ -4866,10 +4948,10 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "\"${ file.name }\" konnte nicht hochgeladen werden."
+        "„${ file.name }“ konnte nicht hochgeladen werden."
       ],
       "\"${ filename }\" could not be imported.": [
-        "\"${ filename }\" konnte nicht importiert werden."
+        "„${ filename }“ konnte nicht importiert werden."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
         "„${ filename }“ ist zu groß zum Hochladen. Die maximal zulässige Größe beträgt (${ maxFileSizeInMB })"
@@ -4882,7 +4964,7 @@
         "Anhänge"
       ],
       "Choose a file or drag it here": [
-        "Wähle eine Datei aus oder ziehe sie hierhin."
+        "Datei auswählen oder hierher ziehen"
       ],
       "Delete ${ deleteFile.state.name }": [
         "${ deleteFile.state.name } löschen"
@@ -4897,7 +4979,7 @@
         "Herunterladen"
       ],
       "Download \"${ filename }\"": [
-        "\"${ filename }\" herunterladen"
+        "„${ filename }“ herunterladen"
       ],
       "Download file": [
         "Datei herunterladen"
@@ -4909,7 +4991,7 @@
         "Dateien exportieren"
       ],
       "Failed linking files to item": [
-        "Verknüpfen von Dateien mit Element fehlgeschlagen"
+        "Verknüpfen von Dateien mit dem Eintrag fehlgeschlagen"
       ],
       "File": [
         "Datei"
@@ -4933,7 +5015,7 @@
         "Nach dem Löschen kann diese Datei noch aus der Historie des Eintrags wiederhergestellt werden."
       ],
       "Open new window to upload files": [
-        "Öffne ein neues Fenster um Dateien hochzuladen."
+        "Neues Fenster öffnen, um Dateien hochzuladen"
       ],
       "Please be patient while your files are being downloaded.": [
         "Bitte hab etwas Geduld, während deine Dateien heruntergeladen werden."
@@ -4960,7 +5042,7 @@
         "Diese Funktion ist in deinem Abonnement nicht enthalten. ${ upgradeLink }"
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Diese Funktion ist in deinem Abonnement nicht enthalten. Kontaktiere deinen Administrator um Zugang zu erhalten."
+        "Diese Funktion ist in deinem Abonnement nicht enthalten. Kontaktiere deinen Administrator, um Zugang zu erhalten."
       ],
       "Total files: ": [
         "Dateien insgesamt: "
@@ -4969,7 +5051,7 @@
         "Insgesamt importierte Dateien: "
       ],
       "Upgrade to support file attachments": [
-        "Führe ein Upgrade durch, um Datei-Anhänge zu unterstützen"
+        "Upgraden, um Dateianhänge zu unterstützen"
       ],
       "Upload files from your device.": [
         "Dateien von deinem Gerät hochladen."
@@ -4983,7 +5065,7 @@
     },
     "pass_upsell_2026: Action": {
       "Get ${ planName }": [
-        "Hol dir ${ planName }"
+        "${ planName } holen"
       ]
     },
     "Permission": {
@@ -5005,10 +5087,10 @@
         "Passwort hinzufügen"
       ],
       "Add private key": [
-        "Privater Schlüssel hinzufügen"
+        "Privaten Schlüssel hinzufügen"
       ],
       "Add public key": [
-        "Öffentlicher Schlüssel hinzufügen"
+        "Öffentlichen Schlüssel hinzufügen"
       ],
       "Add SSID": [
         "SSID hinzufügen"
@@ -5023,16 +5105,16 @@
         "Gutschein"
       ],
       "e.g. 60": [
-        "Z. B. 60"
+        "z. B. 60"
       ],
       "e.g. My automation script": [
-        "z. B. Mein Automatisierungsskript"
+        "z. B. mein Automatisierungsskript"
       ],
       "E.g., ": [
         "Z. B. "
       ],
       "E.g.: Google": [
-        "z.B.: Google"
+        "z. B.: Google"
       ],
       "Email address": [
         "E-Mail-Adresse"
@@ -5065,7 +5147,7 @@
         "MM/JJ"
       ],
       "my-domain.com": [
-        "meine-Domain.de"
+        "meine-domain.de"
       ],
       "Name displayed in emails": [
         "In E-Mails angezeigter Name"
@@ -5083,19 +5165,19 @@
         "Bitte beschreibe das Problem und füge alle Fehlermeldungen hinzu"
       ],
       "Retype \"${ name }\" to confirm deletion": [
-        "Gib \"${ name }\" erneut ein, um die Löschung zu bestätigen."
+        "Gib „${ name }“ erneut ein, um die Löschung zu bestätigen."
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "${ pluralItemType } in ${ vaultName } suchen"
       ],
       "Search ${ pluralItemType } in all items": [
-        "${ pluralItemType } in allen Elementen suchen"
+        "${ pluralItemType } in allen Einträgen suchen"
       ],
       "Search in ${ vaultName }": [
         "In ${ vaultName } suchen"
       ],
       "Search in all items": [
-        "In allen Einträgen suchen "
+        "In allen Einträgen suchen"
       ],
       "Search in Trash": [
         "Im Papierkorb suchen"
@@ -5104,7 +5186,7 @@
         "Suffix auswählen"
       ],
       "Select option": [
-        "Option wählen"
+        "Option auswählen"
       ],
       "Unknown origin": [
         "Ursprung unbekannt"
@@ -5118,7 +5200,7 @@
     },
     "Result": {
       "Enter a URL to check if it matches the current rule": [
-        "Eine URL eingeben, um zu prüfen, ob sie der aktuellen Regel entspricht"
+        "Gib eine URL ein, um zu prüfen, ob sie der aktuellen Regel entspricht."
       ],
       "This URL will be blocked from autofill": [
         "Dieses automatische Ausfüllen wird für diese URL blockiert"
@@ -5135,21 +5217,21 @@
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } und noch ${ remainingCount } weitere potenzielle Lecks entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
+        "${ name } und noch ${ remainingCount } weitere potenzielle Leaks entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } und noch 1 weiteres potenzielles Leck entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
+        "${ name } und noch 1 weiteres potenzielles Leak entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Ein mögliches Leck bei ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details dazu anzuzeigen. ${ link }"
+        "Ein mögliches Leak bei ${ name } wurde entdeckt. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Deine Informationen wurden bei mindestens einem Datenleck gefunden. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
+        "Deine Informationen wurden bei mindestens einem Leak gefunden. Schalte ${ DARK_WEB_MONITORING_NAME } ein, um Details anzuzeigen. ${ link }"
       ]
     },
     "sso": {
       "Approve or deny it now": [
-        "Jetzt genehmigen oder ablehnen"
+        "Jetzt genehmigen oder verweigern"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Gib den Bestätigungscode ein, den wir auf dein anderes Gerät gesendet haben."
@@ -5173,7 +5255,7 @@
         "Anmeldung verweigert"
       ],
       "Sign-in rejection failure": [
-        "Fehler beim Ablehnen der Anmeldeanfrage."
+        "Fehler beim Ablehnen der Anmeldeanfrage"
       ],
       "Sign-in requested on another device. Was it you?": [
         "Anmeldung auf einem anderen Gerät angefragt. Warst du das?"
@@ -5196,7 +5278,7 @@
         "Ausstehende Aktivierung"
       ],
       "Pending admin activation": [
-        "Ausstehende Admin-Aktivierung"
+        "Ausstehende Administrator-Aktivierung"
       ],
       "Rejected": [
         "Abgelehnt"
@@ -5248,7 +5330,7 @@
         "Standard-Domain erfolgreich aktualisiert."
       ],
       "Default mailbox successfully updated": [
-        "Standard-Postfach aktualisiert"
+        "Standard-Postfach aktualisiert."
       ],
       "Display name successfully updated": [
         "Anzeigename erfolgreich aktualisiert."
@@ -5257,14 +5339,14 @@
         "Domaineigentümerschaft verifiziert. Du kannst nun einen MX-Eintrag einrichten."
       ],
       "Domain successfully deleted": [
-        "Domain gelöscht"
+        "Domain gelöscht."
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Domain erfolgreich verifiziert. Über deine Domain können nun E-Mails empfangen und Aliasse erstellt werden."
+        "Domain erfolgreich verifiziert. Über deine Domain können nun E-Mails empfangen und Aliase erstellt werden."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
-        "Die Einträge können nicht mehr als ${ share.targetMaxMembers } Benutzer beinhalten.",
-        "Die Einträge können nicht mehr als ${ share.targetMaxMembers } Benutzer beinhalten."
+        "Einträge können nicht mehr als ${ share.targetMaxMembers } Benutzer beinhalten.",
+        "Einträge können nicht mehr als ${ share.targetMaxMembers } Benutzer beinhalten."
       ],
       "Mailbox change successfully cancelled": [
         "Postfachänderung erfolgreich abgebrochen"
@@ -5273,13 +5355,13 @@
         "Postfach erfolgreich gelöscht."
       ],
       "Mailbox successfully verified": [
-        "Postfach verifiziert"
+        "Postfach verifiziert."
       ],
       "Mailboxes successfully updated": [
         "Postfächer erfolgreich aktualisiert."
       ],
       "Random prefix generation successfully disabled": [
-        "Die zufällige Präfixgenerierung wurde desaktiviert."
+        "Die zufällige Präfixgenerierung wurde deaktiviert."
       ],
       "Random prefix generation successfully enabled": [
         "Die zufällige Präfixgenerierung wurde aktiviert."
@@ -5333,19 +5415,22 @@
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } Adressen"
+        "${ BRAND_NAME }-Adressen"
       ],
       "${ PASS_APP_NAME } Logs": [
         "${ PASS_APP_NAME } Protokolle"
       ],
       "${ PASS_APP_NAME } Settings": [
-        "${ PASS_APP_NAME }-Einstellungen"
+        "Einstellungen von ${ PASS_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "${ PASS_SHORT_APP_NAME } Monitor"
+        "${ PASS_SHORT_APP_NAME }-Monitor"
+      ],
+      "Access expiration": [
+        "Ablauf des Zugriffs"
       ],
       "Access tokens are not included in your plan": [
-        "Zugriffstoken sind in deinem Abonnement nicht enthalten"
+        "Zugangstoken sind in deinem Abonnement nicht enthalten"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Zugangstoken erfordern ${ PASS_APP_NAME } Plus"
@@ -5360,7 +5445,7 @@
         "Aktivität"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Aktivitäten für \"${ token.Name }\""
+        "Aktivitäten für „${ token.Name }“"
       ],
       "Add custom domain": [
         "Eigene Domain hinzufügen"
@@ -5369,7 +5454,7 @@
         "Postfach hinzufügen"
       ],
       "Add one account": [
-        "Benutzerkonte hinzufügen"
+        "Ein Konto hinzufügen"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "Passe das Verhalten für automatisches Ausfüllen an, um zu ändern, wo Anmeldungen vorgeschlagen werden."
@@ -5381,16 +5466,16 @@
         "Alias-Kontakte"
       ],
       "Aliases": [
-        "Aliasse"
+        "Aliase"
       ],
       "Auto create/on the fly alias": [
-        "Alias automatisch im Moment erstellen"
+        "Alias automatisch bei Bedarf erstellen"
       ],
       "Auto-lock update": [
         "Aktualisieren der automatischen Sperre"
       ],
       "Autofill": [
-        "Automatisches Auffüllen"
+        "Automatisches Ausfüllen"
       ],
       "Blocked addresses": [
         "Blockierte Adressen"
@@ -5417,10 +5502,10 @@
         "Postfachadresse ändern"
       ],
       "Change your lock method": [
-        "Ändere deine Sperrmethode"
+        "Sperrmethode ändern"
       ],
       "Clear clipboard": [
-        "Zwischenablage leeren"
+        "Zwischenablage entfernen"
       ],
       "Compromised password": [
         "Kompromittiertes Passwort"
@@ -5447,19 +5532,19 @@
         "Kontakt erstellen"
       ],
       "Create folder in \"${ vaultName }\"": [
-        "Ordner in \"${ vaultName }\" erstellen"
+        "Ordner in „${ vaultName }“ erstellen"
       ],
       "Create new access token": [
-        "Neuer Zugangstoken erstellen"
+        "Neues Zugangstoken erstellen"
       ],
       "Create PIN code": [
         "PIN-Code erstellen"
       ],
       "Create subfolder in \"${ folderName }\"": [
-        "Unterordner in \"${ folderName }\" erstellen"
+        "Unterordner in „${ folderName }“ erstellen"
       ],
       "Create your first login": [
-        "Erstelle deine erstes Anmeldung"
+        "Erstelle deine erste Anmeldung"
       ],
       "Created": [
         "Erstellt"
@@ -5468,7 +5553,7 @@
         "Aktuelle Version"
       ],
       "Custom addresses": [
-        "Eigene Adressen"
+        "Benutzerdefinierte Adressen"
       ],
       "Custom domains": [
         "Eigene Domains"
@@ -5477,7 +5562,7 @@
         "Benutzerdefinierte E-Mail-Überwachung"
       ],
       "Custom emails": [
-        "Eigene E-Mails"
+        "Benutzerdefinierte E-Mails"
       ],
       "Default": [
         "Standard"
@@ -5496,7 +5581,7 @@
         "Domain löschen"
       ],
       "Delete folder \"${ name }\"?": [
-        "Ordner \"${ name }\" löschen?"
+        "Ordner „${ name }“ löschen?"
       ],
       "Delete mailbox": [
         "Postfach löschen"
@@ -5505,7 +5590,7 @@
         "Diesen Eintrag löschen?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Tresor \"${ name }\" löschen?"
+        "Tresor „${ name }“ löschen?"
       ],
       "Did you know?": [
         "Schon gewusst?"
@@ -5526,7 +5611,7 @@
         "Verifizierung der Domaineigentümerschaft"
       ],
       "Email": [
-        "E-Mail-Adresse"
+        "E-Mail"
       ],
       "Encrypted import": [
         "Verschlüsselter Import"
@@ -5544,7 +5629,7 @@
         "Gib dein Backup-Passwort ein"
       ],
       "Enter your extra password": [
-        "Gib dein zusätzliches Passwort ein."
+        "Gib dein zusätzliches Passwort ein"
       ],
       "Enter your PIN": [
         "PIN eingeben"
@@ -5562,10 +5647,10 @@
         "Aus ${ provider.title } exportieren"
       ],
       "Fill & copy password": [
-        "Ausfüllen & Passwort kopieren"
+        "Ausfüllen und Passwort kopieren"
       ],
       "Fill in your details": [
-        "Eigene Daten eingeben"
+        "Details eingeben"
       ],
       "Fill password": [
         "Passwort ausfüllen"
@@ -5598,10 +5683,10 @@
         "Unsichtbare Tresore"
       ],
       "Hide my email": [
-        "Meine E-Mail-Adresse verbergen"
+        "Meine E-Mail-Adresse ausblenden"
       ],
       "Hide-my-email aliases": [
-        "Hide-my-email-Aliasse"
+        "Hide-my-email-Aliase"
       ],
       "History": [
         "Verlauf"
@@ -5610,7 +5695,7 @@
         "Identität"
       ],
       "Import - ${ date }": [
-        "Import - ${ date }"
+        "Import – ${ date }"
       ],
       "Import completed with warnings": [
         "Import mit Warnungen abgeschlossen"
@@ -5622,7 +5707,7 @@
         "Erfolgreich importiert"
       ],
       "Import to vault(s)": [
-        "In Tresor(e) importieren"
+        "In Tresore importieren"
       ],
       "Import your passwords in less than a minute": [
         "Importiere deine Passwörter in weniger als einer Minute"
@@ -5646,13 +5731,13 @@
         "Informationen, die beim Datenleck offengelegt wurden"
       ],
       "Item": [
-        "Element"
+        "Eintrag"
       ],
       "Keep your subscription active": [
         "Halte dein Abonnement aufrecht"
       ],
       "Last autofill": [
-        "Letztes Auto-Ausfüllen"
+        "Letztes automatisches Ausfüllen"
       ],
       "Last modified": [
         "Zuletzt geändert"
@@ -5661,7 +5746,7 @@
         "Mehr erfahren"
       ],
       "Leave this item?": [
-        "Dieses Element verlassen?"
+        "Diesen Eintrag verlassen?"
       ],
       "Leave vault?": [
         "Tresor verlassen?"
@@ -5720,7 +5805,7 @@
         "Alles gleichzeitig verschieben"
       ],
       "Move item to \"${ target }\"": [
-        "Eintrag nach \"${ target }\" verschieben"
+        "Eintrag nach „${ target }“ verschieben"
       ],
       "MX record": [
         "MX-Eintrag"
@@ -5729,10 +5814,10 @@
         "Weiter"
       ],
       "No access tokens yet": [
-        "Noch kein Zugangstoken"
+        "Noch keine Zugangstoken"
       ],
       "No compromised passwords": [
-        "Keine kompromittierte Passwörter"
+        "Keine kompromittierten Passwörter"
       ],
       "No excluded items": [
         "Keine ausgeschlossenen Einträge"
@@ -5750,13 +5835,13 @@
         "Keine wiederverwendeten Passwörter"
       ],
       "No shared items": [
-        "Keine geteilten Elemente"
+        "Keine geteilten Einträge"
       ],
       "No shared secure links": [
         "Keine geteilten sicheren Links"
       ],
       "None of your items could be imported. See the details below.": [
-        "Keiner deiner Einträge konnte importiert werden. Siehe nachfolgende Details."
+        "Keiner deiner Einträge konnte importiert werden. Sieh dir die Details unten an."
       ],
       "Not included in your plan": [
         "Nicht in deinem Abonnement enthalten"
@@ -5783,7 +5868,7 @@
         "Passwortsicherheit"
       ],
       "Password managers": [
-        "Passwortmanager"
+        "Passwort-Manager"
       ],
       "Pause monitoring?": [
         "Überwachung pausieren?"
@@ -5798,13 +5883,13 @@
         "Automatische Eingabe durchführen?"
       ],
       "Permanently remove all items?": [
-        "Alle Einträge dauerhaft löschen?"
+        "Alle Einträge dauerhaft entfernen?"
       ],
       "Pinned (${ items.length })": [
         "Angeheftet (${ items.length })"
       ],
       "Please note that once deleted, the alias can't be restored.": [
-        "Bitte beachte, dass einmal gelöschte Aliasse nicht wiederhergestellt werden können.",
+        "Bitte beachte, dass ein einmal gelöschter Alias nicht wiederhergestellt werden kann.",
         "Bitte beachte, dass einmal gelöschte Aliasse nicht wiederhergestellt werden können."
       ],
       "Previous": [
@@ -5817,7 +5902,7 @@
         "Empfohlene Aktionen"
       ],
       "Reject device?": [
-        "Gerät verweigern?"
+        "Gerät ablehnen?"
       ],
       "Remove email address?": [
         "E-Mail-Adresse entfernen?"
@@ -5832,7 +5917,7 @@
         "Ordner umbenennen"
       ],
       "Reset history for this item?": [
-        "Verlauf für dieses Element löschen?"
+        "Verlauf für diesen Eintrag zurücksetzen?"
       ],
       "Resolved breaches": [
         "Gelöste Datenlecks"
@@ -5860,10 +5945,13 @@
         "Schütze deine Daten"
       ],
       "Select the default domain for aliases": [
-        "Standard-Domain für Aliasse auswählen"
+        "Standard-Domain für Aliase auswählen"
       ],
       "Select your password manager": [
-        "Wähle deinen Passwortmanager aus"
+        "Wähle deinen Passwort-Manager aus"
+      ],
+      "Set expiration time": [
+        "Ablaufzeit festlegen"
       ],
       "Set extra password": [
         "Zusätzliches Passwort festlegen"
@@ -5884,7 +5972,7 @@
         "Teilen mit"
       ],
       "Shared item invitation": [
-        "Geteilte Eintrageinladung"
+        "Einladung zu einem geteilten Eintrag"
       ],
       "Shared via": [
         "Geteilt über"
@@ -5902,7 +5990,7 @@
         "Status"
       ],
       "Stay safer online": [
-        "Bleib online geschützter"
+        "Bleib sicherer online"
       ],
       "Suggestions": [
         "Vorschläge"
@@ -5920,7 +6008,7 @@
         "Teste eine URL mit dieser Regel"
       ],
       "Thank you for installing ${ PASS_APP_NAME }": [
-        "Danke, dass du ${ PASS_APP_NAME } installiert hast."
+        "Danke, dass du ${ PASS_APP_NAME } installiert hast"
       ],
       "The extension is now ready to use.": [
         "Die Erweiterung ist nun einsatzbereit."
@@ -5947,13 +6035,13 @@
         "Führe ein Upgrade durch, um nach kompromittierten Passwörtern zu suchen"
       ],
       "Upgrade to check for inactive 2FAs": [
-        "Erweitere dein Abo, um nach inaktiven 2FA suchen zu können"
+        "Upgraden, um nach inaktiven 2FA zu suchen."
       ],
       "Upgrade to check for reused passwords": [
-        "Umsteigen, um auf wiederverwendete Passwörter prüfen zu können"
+        "Upgraden, um wiederverwendete Passwörter zu prüfen"
       ],
       "Upgrade your plan": [
-        "Abonnement erweitern"
+        "Abonnement upgraden"
       ],
       "Upload": [
         "Hochladen"
@@ -5971,7 +6059,7 @@
         "Tresor"
       ],
       "Vault shared with a group you administer": [
-        "Tresor, der für eine Gruppe freigegeben wurde, deren Administrator du bist"
+        "Tresor, der mit einer Gruppe geteilt wurde, die du verwaltest"
       ],
       "Vault shared with you": [
         "Mit dir geteilter Tresor"
@@ -6022,13 +6110,13 @@
         "Dein Ordner ist leer"
       ],
       "Your new access token": [
-        "Deine neuer Zugangstoken"
+        "Neuer Zugangstoken"
       ],
       "Your vault is empty": [
-        "Dein Tresor ist leer."
+        "Dein Tresor ist leer"
       ],
       "Your welcome gift": [
-        "Dein Willkommensgeschenk"
+        "Willkommensgeschenk"
       ],
       "You’re a step away from autofill magic!": [
         "Du bist nur noch einen Schritt von der Magie des automatischen Ausfüllens entfernt!"
@@ -6040,7 +6128,7 @@
     },
     "Title_cloned_item": {
       "copy": [
-        "Kopieren"
+        "Kopie"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -6067,11 +6155,11 @@
         "Feldname ist erforderlich."
       ],
       "OTP secret or URI is invalid": [
-        "OTP-Geheimnis oder URI ungültig."
+        "OTP-Geheimnis oder URI ist ungültig."
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten.",
-        "Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
+        "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
       ],
       "Section name cannot be empty": [
         "Abschnittsname darf nicht leer sein."
@@ -6081,7 +6169,7 @@
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)"
       ],
       "URL already exists": [
-        "URL existiert bereits"
+        "Die URL existiert bereits."
       ],
       "URL cannot be empty": [
         "URL darf nicht leer sein."
@@ -6092,7 +6180,7 @@
     },
     "Vault Select": {
       "Move item to": [
-        "Einträge verschieben nach",
+        "Eintrag verschieben nach",
         "Einträge verschieben nach"
       ]
     },
@@ -6104,23 +6192,23 @@
         "${ BRAND_NAME }-Passwort erforderlich"
       ],
       "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
-        "${ count } Ordner wurde in seinen übergeordneten Ordner integriert, da die maximale Verschachtelungstiefe erreicht wurde.",
+        "${ count } Ordner wurde in seinen übergeordneten Ordner zusammengeführt, da die maximale Verschachtelungstiefe erreicht wurde.",
         "${ count } Ordner wurden in ihren übergeordneten Ordner zusammengeführt, da die maximale Verschachtelungstiefe erreicht wurde."
       ],
       "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
-        "${ count } Ordner wurde nicht importiert, da sein übergeordneter Ordner die maximale Anzahl an Unterordnern erreicht hat. Dessen Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert.",
-        "${ count } Ordner wurden nicht importiert, da ihr übergeordneter Ordner die maximale Anzahl an Unterordnern erreicht hatte. Die darin enthaltenen Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert."
+        "${ count } Ordner wurde nicht importiert, da sein übergeordneter Ordner die maximale Anzahl an Unterordnern erreicht hat. Dessen Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert.",
+        "${ count } Ordner wurden nicht importiert, da ihr übergeordneter Ordner die maximale Anzahl an Unterordnern erreicht hat. Die darin enthaltenen Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert."
       ],
       "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
-        "${ count } Ordner wurde nicht importiert, da dieser Tresor seine maximale Ordneranzahl erreicht hat. Die darin enthaltenen Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert.",
-        "${ count } Ordner wurden nicht importiert, da dieser Tresor seine maximale Ordneranzahl erreicht hat. Die darin enthaltenen Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert."
+        "${ count } Ordner wurde nicht importiert, da dieser Tresor seine maximale Ordneranzahl erreicht hat. Die darin enthaltenen Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert.",
+        "${ count } Ordner wurden nicht importiert, da dieser Tresor seine maximale Ordneranzahl erreicht hat. Die darin enthaltenen Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert."
       ],
       "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
-        "${ failed } Ordner konnte nicht erstellt werden. Dessen Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert.",
-        "${ failed } Ordner konnten nicht erstellt werden. Deren Elemente wurden in den nächstgelegenen verfügbaren Ordner importiert."
+        "${ failed } Ordner konnte nicht erstellt werden. Dessen Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert.",
+        "${ failed } Ordner konnten nicht erstellt werden. Deren Einträge wurden in den nächstgelegenen verfügbaren Ordner importiert."
       ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
-        "${ modeLabelStong } bietet eine leistungsstarke Kontrolle, aber ein einziger Fehler kann dazu führen, dass das automatische Ausfüllen auf betrügerischen oder Phishing-Websites übereinstimmt und Daten ausfüllt."
+        "${ modeLabelStong } bietet eine leistungsstarke Kontrolle, aber ein einziger Fehler kann dazu führen, dass das automatische Ausfüllen mit betrügerischen oder Phishing-Websites übereinstimmt und dort Daten ausfüllt."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
         "${ PASS_SHORT_APP_NAME } Offline-Modus deaktiviert."
@@ -6132,7 +6220,7 @@
         "Eine Beschreibung des Problems ist erforderlich."
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
-        "Zugriffstoken erstellt, aber einige Tresorberechtigungen konnten nicht angewendet werden. Verwende „Tresorzugriff verwalten“, um es erneut zu versuchen."
+        "Zugangstoken erstellt, aber einige Tresorberechtigungen konnten nicht angewendet werden. Verwende „Tresorzugriff verwalten“, um es erneut zu versuchen."
       ],
       "Addresses already invited.": [
         "Die Adressen wurden bereits eingeladen."
@@ -6156,15 +6244,15 @@
         "Bei der Fortsetzung deiner Sitzung ist ein Fehler aufgetreten"
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
-        "Bist du sicher, dass du diese ${ trashedItemsCount } Eintrag in den Papierkorb verschieben möchtest?",
-        "Bist du sicher, dass du diese ${ trashedItemsCount } Einträge in den Papierkorb verschieben möchtest?"
+        "Möchtest du ${ trashedItemsCount } Eintrag wirklich in den Papierkorb verschieben?",
+        "Möchtest du ${ trashedItemsCount } Einträge wirklich in den Papierkorb verschieben?"
       ],
       "Are you sure you want to permanently delete ${ deletedItemsCount } item?": [
         "Möchtest du ${ deletedItemsCount } Eintrag wirklich dauerhaft löschen?",
         "Möchtest du ${ deletedItemsCount } Einträge wirklich dauerhaft löschen?"
       ],
       "Are you sure you want to permanently delete this item?": [
-        "Soll dieses Element wirklich dauerhaft gelöscht werden?"
+        "Soll dieser Eintrag wirklich dauerhaft gelöscht werden?"
       ],
       "At least one email address is required": [
         "Mindestens eine E-Mail-Adresse ist erforderlich."
@@ -6176,13 +6264,13 @@
         "Darf keinen Punkt am Ende enthalten"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "Mailboxen für diesen Alias können derzeit nicht abgerufen werden."
+        "Postfächer für diesen Alias können derzeit nicht abgerufen werden."
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "Achtung! Wenn du dieses Passwort verlierst, kannst du nicht mehr auf dein ${ PASS_APP_NAME }-Konto zugreifen."
+        "Achtung: Wenn du dieses Passwort verlierst, kannst du nicht mehr auf dein ${ PASS_APP_NAME }-Konto zugreifen."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Tresor \"${ vaultName }\" konnte nicht erstellt werden."
+        "Tresor „${ vaultName }“ konnte nicht erstellt werden."
       ],
       "Could not send invitations to the following addresses:": [
         "An folgende Adressen konnten keine Einladungen gesendet werden:"
@@ -6191,7 +6279,7 @@
         "Gutschein darf nicht leer sein"
       ],
       "Coupon could not be applied.": [
-        "Gutschein konnte nicht angewendet werden"
+        "Gutschein konnte nicht angewendet werden."
       ],
       "Delete alias": [
         "Alias löschen"
@@ -6218,7 +6306,7 @@
         "Das zusätzliche Passwort darf nicht leer sein."
       ],
       "Extra password is required": [
-        "Zusätzliches Passwort erfolgreich"
+        "Zusätzliches Passwort erforderlich"
       ],
       "Extra password should have at least 8 characters": [
         "Zusätzliches Passwort sollte mindestens 8 Zeichen lang sein."
@@ -6230,7 +6318,7 @@
         "Fehler beim Laden der Datenlecks."
       ],
       "Folder name is required": [
-        "Ordnername ist erforderlich"
+        "Ordnername ist erforderlich."
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "Gewähre Zugriff auf die Zwischenablage, um das automatische Leeren von kopierten Passwörtern und Daten zu aktivieren."
@@ -6267,7 +6355,7 @@
         "In den Papierkorb verschieben"
       ],
       "Moving the folder here would exceed the maximum folder nesting level": [
-        "Das Verschieben des Ordners an diesen Ort überschreitet die maximale Verschachtelungstiefe"
+        "Das Verschieben des Ordners an diesen Ort würde die maximale Verschachtelungstiefe überschreiten"
       ],
       "No items": [
         "Keine Einträge"
@@ -6291,28 +6379,28 @@
         "Es stimmen keine sicheren Links überein."
       ],
       "No shared items matching": [
-        "Es gibt keinen geteilten Eintrag, der übereinstimmt."
+        "Keine passenden geteilten Einträge"
       ],
       "Offline": [
         "Offline"
       ],
       "Once synced, deleting aliases in ${ PASS_SHORT_APP_NAME } will also delete them in SimpleLogin.": [
-        "Nach der Synchronisierung werden Aliasnamen, die in ${ PASS_SHORT_APP_NAME } gelöscht werden, auch in SimpleLogin gelöscht."
+        "Nach der Synchronisierung werden Aliasse, die in ${ PASS_SHORT_APP_NAME } gelöscht werden, auch in SimpleLogin gelöscht."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
-        "Nur alphanumerische Kleinbuchstaben, Punkte, Bindestriche und Unterstriche sind erlaubt"
+        "Nur alphanumerische Zeichen in Kleinbuchstaben, Punkte, Bindestriche und Unterstriche sind erlaubt"
       ],
       "Passphrase is required": [
-        "Passphrase ist erforderlich"
+        "Passphrase ist erforderlich."
       ],
       "Passwords do not match": [
-        "Die Passwörter stimmen nicht überein"
+        "Die Passwörter stimmen nicht überein."
       ],
       "Please contact us to investigate the issue": [
         "Bitte kontaktiere uns, um das Problem zu untersuchen."
       ],
       "Please note that once deleted, aliases can't be restored": [
-        "Bitte beachte, dass einmal gelöschte Aliasnamen nicht wiederhergestellt werden können"
+        "Bitte beachte, dass einmal gelöschte Aliase nicht wiederhergestellt werden können"
       ],
       "Please verify your email address in order to use email aliases": [
         "Bitte bestätige deine E-Mail-Adresse, um E-Mail-Aliasse verwenden zu können."
@@ -6324,7 +6412,7 @@
         "Berichte sind nicht Ende-zu-Ende-verschlüsselt. Bitte sende daher keine sensiblen Informationen."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
-        "Einige Einträge sind derzeit geteilt. Werden sie entfernt, verlieren alle anderen Benutzer den Zugriff darauf."
+        "Einige Einträge sind derzeit geteilt. Werden sie gelöscht, verlieren alle anderen Benutzer den Zugriff darauf."
       ],
       "Some items are currently shared. Moving them to another vault will remove access for all other users.": [
         "Einige Einträge sind derzeit geteilt. Werden sie in einen anderen Tresor verschoben, verlieren alle anderen Benutzer den Zugriff darauf."
@@ -6333,10 +6421,10 @@
         "Beim Starten von ${ PASS_APP_NAME } ist ein Fehler aufgetreten. Bitte versuche, die Erweiterung zu aktualisieren oder neu zu laden."
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "Der Alias-Präfix darf nicht länger als 40 Zeichen sein."
+        "Das Alias-Präfix darf nicht länger als 40 Zeichen sein."
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
-        "Dieser Alias „${ aliasEmail }“ wird derzeit im Login „${ relatedLoginName }“ verwendet."
+        "Dieser Alias „${ aliasEmail }“ wird derzeit in der Anmeldung „${ relatedLoginName }“ verwendet."
       ],
       "This email address will no longer be monitored for data breaches.": [
         "Diese E-Mail-Adresse wird nicht länger auf Datenlecks überwacht."
@@ -6345,7 +6433,7 @@
         "Dieser Eintrag kann aufgrund der Regel „${ neverModeDescriptionStrong }“ nicht für automatisches Ausfüllen vorgeschlagen werden. Füge eine andere URL hinzu, wenn du möchtest, dass dieser Eintrag automatisch ausgefüllt wird."
       ],
       "This item is currently shared. Deleting it will remove access for all other users.": [
-        "Dieses Element wird derzeit geteilt. Wenn du es löschst, wird der Zugang für alle anderen Benutzer gesperrt."
+        "Dieser Eintrag wird derzeit geteilt. Wenn du ihn löschst, wird der Zugriff für alle anderen Benutzer entfernt."
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Dieser Eintrag wird derzeit geteilt. Wenn du ihn in einen anderen Tresor verschiebst, verlieren alle anderen Benutzer den Zugriff."
@@ -6360,7 +6448,7 @@
         "Zu viele Versuche"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "Inhaberschaft dieses Tresors auf ${ email } übertragen?"
+        "Möchtest du die Inhaberschaft dieses Tresors auf ${ email } übertragen?"
       ],
       "Unable to save": [
         "Speichern nicht möglich"
@@ -6369,28 +6457,28 @@
         "Anmeldung bei ${ PASS_APP_NAME } nicht möglich. ${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
-        "Der Tresor \"${ name }\" und alle seine Einträge werden dauerhaft gelöscht. Du kannst diese Aktion nicht rückgängig machen."
+        "Der Tresor „${ name }“ und alle seine Einträge werden dauerhaft gelöscht. Du kannst diese Aktion nicht rückgängig machen."
       ],
       "Vault name is required": [
         "Tresorname ist erforderlich"
       ],
       "Verification code is required": [
-        "Verifizierungscode ist erforderlich"
+        "Bestätigungscode ist erforderlich"
       ],
       "You can't move a folder into itself or its subfolders": [
         "Ein Ordner kann nicht in sich selbst oder in einen seiner Unterordner verschoben werden"
       ],
       "You have reached the limit of members who can access this item.": [
-        "Du hast das Benutzerlimit für den Zugriff auf diesen Eintrag erreicht."
+        "Du hast das Limit an Mitgliedern erreicht, die auf diesen Eintrag zugreifen können."
       ],
       "You have reached the limit of members who can access this vault.": [
-        "Du hast die Benutzerlimit für den Zugriff auf diesen Tresor erreicht."
+        "Du hast das Limit an Benutzern erreicht, die auf diesen Tresor zugreifen können."
       ],
       "You have reached the limit of users for this item. ${ upgradeLink }": [
-        "Du hast das Limit an zulässigen Benutzern für diesen Eintrag. ${ upgradeLink }"
+        "Du hast das Benutzerlimit für diesen Eintrag erreicht. ${ upgradeLink }"
       ],
       "You have reached the limit of users in this vault. ${ upgradeLink }": [
-        "Du hast das Limit an zulässigen Benutzern in diesem Tresor erreicht. ${ upgradeLink }"
+        "Du hast das Limit an Benutzern in diesem Tresor erreicht. ${ upgradeLink }"
       ],
       "You have reached the limit of vaults you can have in your plan.": [
         "Du hast die maximale Anzahl an Tresoren in deinem Abonnement erreicht."
@@ -6402,13 +6490,13 @@
         "Du musst mindestens ein Postfach auswählen."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
-        "Du wirst den Zugriff auf dieses Element und seine Details verlieren. Möchtest du fortfahren?"
+        "Du wirst den Zugriff auf diesen Eintrag und seine Details verlieren. Möchtest du fortfahren?"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "Du hast dann keinen Zugang mehr zu diesem Tresor. Um ihm wieder beizutreten, benötigst du eine neue Einladung."
       ],
       "You've reached the maximum folder nesting level": [
-        "Du hast die maximale Verschachtelungstiefe für Ordner erreicht"
+        "Du hast die maximale Verschachtelungstiefe für Ordner erreicht."
       ],
       "You've reached the maximum number of folders at this level": [
         "Du hast die maximale Anzahl an Ordnern auf dieser Ebene erreicht"
@@ -6420,10 +6508,10 @@
         "Dein Administrator muss einen Tresor für dich anlegen, bevor du Einträge erstellen kannst"
       ],
       "Your organization does not allow creating a vault": [
-        "Eine Organisation erlaubt das Erstellen eines Tresors nicht"
+        "Deine Organisation erlaubt das Erstellen eines Tresors nicht"
       ],
       "Your organization does not allow sharing individual items": [
-        "Deine Organisation erlaubt keine Freigabe einzelner Elemente"
+        "Deine Organisation erlaubt keine Freigabe einzelner Einträge"
       ],
       "Your plan does not allow you to create more aliases": [
         "Dein Abonnement erlaubt es dir nicht, weitere Aliasse zu erstellen."

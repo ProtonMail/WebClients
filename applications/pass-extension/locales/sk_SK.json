@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } a ${ remainingCount } ďalšie zistené potenciálne úniky. Ak chcete zobraziť podrobnosti a prijať opatrenia zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
+        "${ name } a ${ remainingCount } ďalšie zistené potenciálne úniky. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } a 1 ďalší zistený potenciálny únik. Ak chcete zobraziť podrobnosti a prijať opatrenia zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
+        "${ name } a 1 ďalší zistený potenciálny únik. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "Bol zistený potenciálny únik ${ name }. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Bol zistený potenciálny únik z položky ${ name }. Zapnite ${ DARK_WEB_MONITORING_NAME } pre zobrazenie podrobností a prijatie opatrení. ${ link }"
+        "Bol zistený potenciálny únik z položky ${ name }. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Bol zistený potenciálny únik z položky ${ name }. Ak chcete zobraziť podrobnosti, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Vaše informácie sa našli v najmenej jednom úniku údajov. Zapnite ${ DARK_WEB_MONITORING_NAME } pre zobrazenie podrobností a prijatie opatrení. ${ link }"
+        "Vaše informácie sa našli v najmenej jednom úniku údajov. Ak chcete zobraziť podrobnosti a prijať opatrenia, zapnite ${ DARK_WEB_MONITORING_NAME }. ${ link }"
       ]
     },
     "Action": {
@@ -29,7 +29,7 @@
         "Prijať"
       ],
       "Accept and view the item": [
-        "Prijať a zobraziť novú položku"
+        "Prijať a zobraziť položku"
       ],
       "Accept invitation": [
         "Prijať pozvánku"
@@ -38,7 +38,7 @@
         "Účet"
       ],
       "Account settings": [
-        "Nastavenie účtu"
+        "Nastavenia účtu"
       ],
       "Add": [
         "Pridať"
@@ -74,7 +74,7 @@
         "Pridať sekciu"
       ],
       "Add username field": [
-        "Pridať pole mena používateľa"
+        "Pridať pole používateľského mena"
       ],
       "Admin panel": [
         "Panel správcu"
@@ -104,16 +104,16 @@
         "Zablokovať kontakt"
       ],
       "Bulk delete items from trash": [
-        "Hromadné odstránenie položiek z koša"
+        "Hromadné vymazanie položiek z Koša"
       ],
       "Bulk move items to another vault": [
         "Hromadné presunutie položiek do iného trezoru"
       ],
       "Bulk move items to trash": [
-        "Hromadné presunutie položiek do koša"
+        "Hromadné presunutie položiek do Koša"
       ],
       "Bulk restore items from trash": [
-        "Hromadné obnovenie položiek z koša"
+        "Hromadné obnovenie položiek z Koša"
       ],
       "Bulk select items": [
         "Hromadný výber položiek"
@@ -155,10 +155,10 @@
         "Vyčistiť triediaci filter"
       ],
       "Close": [
-        "Zatvoriť"
+        "Zavrieť"
       ],
       "Close advanced options": [
-        "Zatvoriť pokročilé nastavenia"
+        "Zavrieť pokročilé nastavenia"
       ],
       "Close navigation": [
         "Zavrieť menu"
@@ -167,7 +167,7 @@
         "Zbaliť"
       ],
       "Collapse Pass Monitor alerts": [
-        "Zatvoriť upozornenia systému Pass Monitor"
+        "Zbaliť upozornenia Pass Monitor"
       ],
       "Configure": [
         "Nastaviť"
@@ -176,7 +176,7 @@
         "Potvrdiť"
       ],
       "Confirm access": [
-        "Potvrďte prístup"
+        "Potvrdiť prístup"
       ],
       "Confirm all": [
         "Potvrdiť všetko"
@@ -191,7 +191,7 @@
         "Kopírovať"
       ],
       "Copy and close": [
-        "Kopírovať a zatvoriť"
+        "Kopírovať a zavrieť"
       ],
       "Copy card number": [
         "Kopírovať číslo karty"
@@ -200,10 +200,10 @@
         "Kopírovať email"
       ],
       "Copy expiration date": [
-        "Kopírovať dátum exspirácie"
+        "Kopírovať dátum expirácie"
       ],
       "Copy forwarding address": [
-        "Kopírovať adresu pre preposielanie"
+        "Kopírovať adresu na preposielanie"
       ],
       "Copy instructions": [
         "Kopírovať pokyny"
@@ -239,7 +239,7 @@
         "Vytvoriť účet ${ BRAND_NAME }"
       ],
       "Create a login": [
-        "Vytvorte prihlásenie"
+        "Vytvoriť prihlásenie"
       ],
       "Create a new vault": [
         "Vytvoriť nový trezor"
@@ -287,10 +287,10 @@
         "Vlastná sekcia"
       ],
       "Delete": [
-        "Odstrániť"
+        "Vymazať"
       ],
       "Delete alias": [
-        "Odstrániť alias"
+        "Vymazať alias"
       ],
       "Delete all": [
         "Vymazať všetko"
@@ -302,34 +302,34 @@
         "Vymazať poštovú schránku"
       ],
       "Delete password": [
-        "Odstrániť heslo"
+        "Vymazať heslo"
       ],
       "Delete permanently": [
         "Navždy vymazať"
       ],
       "Delete vault": [
-        "Odstrániť trezor"
+        "Vymazať trezor"
       ],
       "Deselect": [
         "Odznačiť"
       ],
       "Disable alias": [
-        "Vypnúť alias"
+        "Deaktivovať alias"
       ],
       "Disable autosave on this website": [
-        "Zakázať automatické ukladanie na tejto webovej stránke"
+        "Deaktivovať automatické ukladanie na tejto webovej stránke"
       ],
       "Disable instead": [
-        "Namiesto toho vypnúť"
+        "Namiesto toho deaktivovať"
       ],
       "Disable this alias to stop receiving emails sent to this alias": [
-        "Vypnite tento alias, ak chcete zastaviť prijímanie emailov zasielaných na tento alias"
+        "Deaktivujte tento alias, ak chcete zastaviť prijímanie emailov zasielaných na tento alias."
       ],
       "Discard": [
         "Zahodiť"
       ],
       "Dismiss": [
-        "Odmietnuť"
+        "Zavrieť"
       ],
       "Dismiss notification": [
         "Zavrieť notifikáciu"
@@ -371,7 +371,7 @@
         "Povoliť ${ DARK_WEB_MONITORING_NAME }"
       ],
       "Enable this alias to receive emails sent to this alias": [
-        "Zapnite tento alias, ak chcete prijímať emaily zasielané na tento alias"
+        "Povoľte tento alias, ak chcete prijímať emaily zasielané na tento alias."
       ],
       "Exclude from monitoring": [
         "Vylúčiť z monitorovania"
@@ -380,7 +380,7 @@
         "Rozbaliť"
       ],
       "Expand Pass Monitor alerts": [
-        "Otovirť upozornenia systému Pass Monitor"
+        "Rozbaliť upozornenia Pass Monitor"
       ],
       "Export": [
         "Exportovať"
@@ -443,13 +443,13 @@
         "Importovať"
       ],
       "Import your passwords": [
-        "Importujte svoje heslá"
+        "Importovať heslá"
       ],
       "Importing": [
         "Prebieha import"
       ],
       "Include in monitoring": [
-        "Zaharnúť do monitorovania"
+        "Zahrnúť do monitorovania"
       ],
       "Invite more...": [
         "Pozvať ďalších…"
@@ -458,7 +458,7 @@
         "Pozvať iných"
       ],
       "Join our Reddit": [
-        "Pripojte sa k nášmu Redditu"
+        "Pripojiť sa k našej komunite na Reddit"
       ],
       "Join shared vault": [
         "Pripojiť k zdieľanému trezoru"
@@ -518,7 +518,7 @@
         "Maximálny počet zobrazení"
       ],
       "More details about how to export": [
-        "Ďalšie informácie o tom, ako exportovať"
+        "Viac podrobností o tom, ako exportovať"
       ],
       "More info": [
         "Viac informácií"
@@ -530,7 +530,7 @@
         "Ďalšie možnosti"
       ],
       "Move": [
-        "Presun"
+        "Presunúť"
       ],
       "Move all items": [
         "Presunúť všetky položky"
@@ -560,7 +560,7 @@
         "Nie"
       ],
       "No expired links": [
-        "Žiadne exspirované odkazy"
+        "Žiadne expirované odkazy"
       ],
       "Not now": [
         "Teraz nie"
@@ -575,7 +575,7 @@
         "Otvoriť menu"
       ],
       "Open platform selection dropdown": [
-        "Rozbaľovacie menu na výber otvorenej platformy"
+        "Otvoriť rozbaľovacie menu na výber platformy"
       ],
       "Organize vaults": [
         "Usporiadať trezory"
@@ -599,7 +599,7 @@
         "Znova overiť"
       ],
       "Reactivate now": [
-        "Znovu aktivovať"
+        "Znovu aktivovať teraz"
       ],
       "Read More": [
         "Čítať ďalej"
@@ -620,22 +620,22 @@
         "Znova načítať rozšírenie"
       ],
       "Remove": [
-        "Vymazať"
+        "Odstrániť"
       ],
       "Remove access": [
         "Odstrániť prístup"
       ],
       "Remove all expired links (${ inactiveLinkCount })": [
-        "Odstrániť všetky odkazy s vypršanou platnosťou (${ inactiveLinkCount })"
+        "Odstrániť všetky expirované odkazy (${ inactiveLinkCount })"
       ],
       "Remove expiration date": [
-        "Odstrániť dátum vypršania"
+        "Odstrániť dátum expirácie"
       ],
       "Remove link": [
         "Odstrániť odkaz"
       ],
       "Remove member": [
-        "Odstániť člena"
+        "Odstrániť člena"
       ],
       "Remove passkey": [
         "Odstrániť prístupový kľúč"
@@ -644,7 +644,7 @@
         "Premenovať"
       ],
       "Request a feature": [
-        "Požiadavka na funkciu"
+        "Požiadať o funkciu"
       ],
       "Resend code": [
         "Znovu odoslať kód"
@@ -722,10 +722,10 @@
         "Nastaviť úroveň prístupu"
       ],
       "Set expiration": [
-        "Nastaviť vypršanie platnosti"
+        "Nastaviť expiráciu"
       ],
       "Set expiration time": [
-        "Nastaviť čas pre vypršanie platnosti"
+        "Nastaviť čas expirácie"
       ],
       "Set extra password": [
         "Nastaviť dodatočné heslo"
@@ -746,7 +746,7 @@
         "Zdieľať bezpečný odkaz"
       ],
       "Share vault": [
-        "Zdielať trezor"
+        "Zdieľať trezor"
       ],
       "Show": [
         "Zobraziť"
@@ -767,7 +767,7 @@
         "Zobraziť heslá"
       ],
       "Sign back in": [
-        "Prihláste sa späť"
+        "Prihlásiť sa späť"
       ],
       "Sign in in the app instead": [
         "Radšej sa prihlásiť v aplikácii"
@@ -785,7 +785,7 @@
         "Začať úplne od začiatku"
       ],
       "Submit": [
-        "Potvrdiť"
+        "Odoslať"
       ],
       "Submitting report...": [
         "Odosielanie hlásenia..."
@@ -821,7 +821,7 @@
         "Kôš"
       ],
       "Try again": [
-        "Skús znova"
+        "Skúsiť znova"
       ],
       "Try again.": [
         "Skúsiť znova."
@@ -854,13 +854,13 @@
         "Aktualizácia"
       ],
       "Upgrade": [
-        "Prejsť na platený plán"
+        "Zvýšiť úroveň"
       ],
       "Upgrade now": [
-        "Aktualizovať teraz"
+        "Zvýšiť úroveň teraz"
       ],
       "Upgrade now to share with more people": [
-        "Aktualizujte teraz, aby ste sa mohli podeliť s viacerými ľuďmi"
+        "Zvýšte úroveň teraz, aby ste mohli zdieľať s viacerými ľuďmi"
       ],
       "Use ${ label } theme": [
         "Použiť motív ${ label }"
@@ -875,7 +875,7 @@
         "Zobraziť aktivitu agenta"
       ],
       "View app logs": [
-        "Zobraziť zázmamy aplikácie"
+        "Zobraziť záznamy aplikácie"
       ],
       "View details": [
         "Zobraziť podrobnosti"
@@ -890,10 +890,10 @@
         "Zobraziť staršiu históriu"
       ],
       "With other ${ BRAND_NAME } users": [
-        "S ostatnými ${ BRAND_NAME } používateľmi"
+        "S ostatnými používateľmi ${ BRAND_NAME }"
       ],
       "Write us on X/Twitter": [
-        "Napíšte nám na X/Twitter"
+        "Napísať nám na X/Twitter"
       ],
       "Yes": [
         "Áno"
@@ -925,9 +925,9 @@
     "Autocomplete": {
       "${ hiddenResultsCount } more result not shown": [
         "${ hiddenResultsCount } ďalší výsledok nebol zobrazený",
-        "${ hiddenResultsCount } ďalšie výsledky nezobrazené",
-        "${ hiddenResultsCount } ďalších výsledkov nezobrazených",
-        "${ hiddenResultsCount } ďalších výsledkov nezobrazených"
+        "${ hiddenResultsCount } ďalšie výsledky neboli zobrazené",
+        "${ hiddenResultsCount } ďalších výsledkov nebolo zobrazených",
+        "${ hiddenResultsCount } ďalších výsledkov nebolo zobrazených"
       ]
     },
     "Browser": {
@@ -958,7 +958,7 @@
     },
     "Confirm": {
       "Do you want your clipboard automatically cleared after ${ timeoutDurationHumanReadable }?": [
-        "Chcete, aby sa vaša schránka automaticky vymazala po ${ timeoutDurationHumanReadable }?"
+        "Chcete, aby sa vaša schránka automaticky vymazala po uplynutí času (${ timeoutDurationHumanReadable })?"
       ]
     },
     "Description": {
@@ -972,13 +972,13 @@
         "${ DARK_WEB_MONITORING_NAME } je k dispozícii v pláne ${ unlimited }. Ak chcete okamžitý prístup, zvýšte úroveň."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } je k dispozícii s plateným plánom. Pre okamžitý prístup upgradujte."
+        "${ DARK_WEB_MONITORING_NAME } je k dispozícii s plateným plánom. Ak chcete okamžitý prístup, zvýšte úroveň."
       ],
       "${ total } other login uses the same password": [
         "${ total } iné prihlásenie používa rovnaké heslo",
-        "${ total } iné prihlasovania už používajú rovnaké heslo",
-        "${ total } iných prihlasovaní už používa rovnaké heslo",
-        "${ total } iných prihlasovaní už používa rovnaké heslo"
+        "${ total } iné prihlasovania používajú rovnaké heslo",
+        "${ total } iného prihlásenia používa rovnaké heslo",
+        "${ total } iných prihlasovaní používa rovnaké heslo"
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
         "Funkcia 2FA pridáva ďalšiu úroveň zabezpečenia prihlásenia. ${ PASS_APP_NAME } uľahčuje 2FA ukladaním a automatickým vypĺňaním kódov 2FA."
@@ -987,7 +987,7 @@
         "Začiarknuté políčko znamená, že funkcia je vypnutá."
       ],
       "Add the following CNAME DNS records to your domain.": [
-        "Pridajte do svojej domény nasledujúci CNAME DNS záznam."
+        "Pridajte do svojej domény nasledujúce CNAME DNS záznamy."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
         "Pridajte do svojej domény nasledujúci MX DNS záznam. Upozorňujeme, že na konci cieľových adries je bodka (.). Ak váš registrátor domény túto koncovú bodku nepovoľuje, odstráňte ju pri pridávaní DNS záznamu."
@@ -1017,10 +1017,10 @@
         "Vytvorte jedinečné heslá"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM } je metóda overovania elektronickej pošty navrhnutá na zabránenie falšovania emailov. Nastavenie DKIM sa dôrazne odporúča, aby ste znížili pravdepodobnosť, že vaše emaily skončia v priečinku nevyžiadanej pošty príjemcu."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM } je metóda overenia emailu navrhnutá na zabránenie podvrhnutiu emailov. Nastavenie DKIM sa dôrazne odporúča, aby ste znížili pravdepodobnosť, že vaše emaily skončia v spamovom priečinku príjemcu."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } je určený na ochranu domény pred neoprávneným použitím, bežne známym ako spoofing emailu. Zásady DMARC, ktoré sú postavené na SPF a DKIM, hovoria prijímajúcemu poštovému serveru, čo má robiť, ak ani jedna z týchto metód overovania neprejde."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } je určený na ochranu domény pred neoprávneným použitím, bežne známym ako podvrhnutie emailu. Zásady DMARC, ktoré sú postavené na SPF a DKIM, hovoria prijímajúcemu emailovému serveru, čo má robiť, ak ani jedna z týchto metód overenia neprejde."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "Dostávajte upozornenia, ak došlo k úniku vášho emailu, hesla alebo iných osobných údajov."
@@ -1032,13 +1032,13 @@
         "Ak používate subdoménu, napr. subdomena.domena.sk, musíte namiesto toho použiť ${ domainKeyExampleSubdomain } ako doménu. To znamená, že ak je vaša doména mail.domena.sk, mali by ste ako doménu zadať ${ domainKeyExampleMail }."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
-        "Ak používate službu Cloudflare, uistite sa, že ste nevybrali možnosť Proxy."
+        "Ak používate Cloudflare, uistite sa, že nevyberiete možnosť Proxy, prosím."
       ],
       "Keep your info more secure and private with these guides and tips.": [
-        "Udržujte svoje informácie v bezpečí a súkromí pomocou týchto návodov a tipov."
+        "Udržujte svoje informácie bezpečnejšie a súkromnejšie pomocou týchto návodov a tipov."
       ],
       "List of domains where certain auto functions in ${ PASS_SHORT_APP_NAME } (Autofill, Autosuggest, Autosave) should not be run.${ infoText }": [
-        "Zoznam domén, na ktorých by sa nemali spúšťať určité automatické funkcie v ${ PASS_SHORT_APP_NAME } (automatické vypĺňanie, automatické návrhy, automatické ukladanie). ${ infoText }"
+        "Zoznam domén, na ktorých by sa nemali spúšťať určité automatické funkcie v aplikácii ${ PASS_SHORT_APP_NAME } (automatické vypĺňanie, automatický návrh, automatické ukladanie).${ infoText }"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
         "Naše špičkové bezpečnostné riešenie založené na umelej inteligencii určené pre používateľov, ktorí hľadajú zvýšenú ochranu svojich účtov. ${ learnMoreLink }"
@@ -1053,7 +1053,7 @@
         "Niektorí registrátori domén (Namecheap, Cloudflare atď.) môžu tiež používať @ pre koreňovú doménu."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF ${ WIKIPEDIA_LINK_SPF } je metóda overovania elektronickej pošty určená na zisťovanie falšovania adries odosielateľov počas doručovania emailov. Nastavenie SPF sa dôrazne odporúča, aby ste znížili pravdepodobnosť, že vaše emaily skončia v priečinku nevyžiadanej pošty príjemcu."
+        "SPF ${ WIKIPEDIA_LINK_SPF } je metóda overenia emailu určená na zisťovanie falšovania adries odosielateľov počas doručovania emailu. Nastavenie SPF sa dôrazne odporúča, aby ste znížili pravdepodobnosť, že vaše emaily skončia v spamovom priečinku príjemcu."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
         "Začnite monitorovať prípady únikov údajov v súvislosti s účtami vytvorenými pomocou vašej emailovej adresy a aliasov typu hide-my-email."
@@ -1077,19 +1077,19 @@
         "Toto prihlásenie používa rovnaké heslo ako iná položka."
       ],
       "This service offers 2FA. Enable it for added account security.": [
-        "Táto služba ponúka 2FA. Aktiváciou tejto funkcie zvýšite bezpečnosť účtu."
+        "Táto služba ponúka 2FA. Povoľte túto funkciu na zvýšenie bezpečnosti účtu."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Na overenie vlastníctva domény pridajte nasledujúci TXT záznam. Niektorí registrátori domén (Namecheap, Cloudflare atď.) môžu používať @ pre koreňovú doménu."
+        "Na overenie vlastníctva domény pridajte nasledujúci TXT záznam, prosím. Niektorí registrátori domén (Namecheap, Cloudflare atď.) môžu používať @ pre koreňovú doménu."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Odomknite pokročilé funkcie zabezpečenia a podrobné protokoly na ochranu vašej online prítomnosti."
+        "Odomknite pokročilé funkcie zabezpečenia a podrobné záznamy na ochranu vašej online prítomnosti."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Pomocou ${ PASS_SHORT_APP_NAME } Monitor máte pred hrozbami náskok vďaka okamžitým upozorneniam, ak dôjde ku kompromitácii vašich prihlasovacích údajov. Odomknite pokročilé funkcie zabezpečenia a podrobné protokoly na ochranu vašej online prítomnosti."
+        "Pomocou ${ PASS_SHORT_APP_NAME } Monitor máte pred hrozbami náskok vďaka okamžitým upozorneniam, ak dôjde ku kompromitácii vašich prihlasovacích údajov. Odomknite pokročilé funkcie zabezpečenia a podrobné záznamy na ochranu vašej online prítomnosti."
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
-        "Vaše emailové adresy unikli najmenej v 1 prípade porušenia ochrany osobných údajov."
+        "Vaše emailové adresy unikli najmenej v 1 prípade úniku údajov."
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Vaše osobné údaje boli zverejnené pri úniku údajov zo služby tretej strany."
@@ -1108,7 +1108,7 @@
         "${ PASS_APP_NAME } neodpovedá."
       ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
-        "${ provider } súbor nebolo možné analyzovať. ${ errorDetail }"
+        "Súbor ${ provider } nebolo možné analyzovať. ${ errorDetail }"
       ],
       "A biometric unlock check is already in progress.": [
         "Overenie biometrického odomknutia už prebieha."
@@ -1126,13 +1126,13 @@
         "Možnosti aliasu sa nepodarilo vyriešiť"
       ],
       "An error occured during the import process": [
-        "Počas procesu importu sa vyskytla chyba"
+        "Počas procesu importu sa vyskytla chyba."
       ],
       "Authentication error": [
         "Chyba overenia"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
-        "Overenie zlyhalo. Potvrďte svoje ${ BRAND_NAME } heslo, aby ste mohli pokračovať v exporte"
+        "Overenie zlyhalo. Potvrďte svoje heslo k účtu ${ BRAND_NAME }, aby ste mohli pokračovať v exporte"
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
         "Overenie zlyhalo. Potvrďte svoje záložné heslo, aby ste mohli pokračovať v exporte"
@@ -1141,7 +1141,7 @@
         "Overenie zlyhalo. Potvrďte svoje dodatočné heslo, aby ste mohli pokračovať v exporte"
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
-        "Overenie zlyhalo. Potvrďte svoje druhé heslo, ak chcete pokračovať v exporte"
+        "Overenie zlyhalo. Potvrďte svoje druhé heslo, ak chcete pokračovať v exporte."
       ],
       "Authentication failure: ${ message }": [
         "Zlyhanie overenia: ${ message }"
@@ -1153,7 +1153,7 @@
         "Biometrické overenie zlyhalo."
       ],
       "Biometric lock credentials do not match.": [
-        "Biometrické údaje pre odomknutie sa nezhodujú."
+        "Prihlasovacie údaje pre biometrický zámok sa nezhodujú."
       ],
       "Biometric lock credentials not found.": [
         "Nenašli sa prihlasovacie údaje pre biometrický zámok."
@@ -1177,7 +1177,7 @@
         "Momentálne nie je možné odoslať pozvánky"
       ],
       "Could not confirm this invite at the moment": [
-        "V súčasnosti nie je možné túto pozvánku potvrdiť"
+        "V súčasnosti nie je možné túto pozvánku potvrdiť."
       ],
       "Could not leave item.": [
         "Položku sa nepodarilo opustiť."
@@ -1198,7 +1198,7 @@
         "Nepodarilo sa otvoriť aktualizovaný trezor"
       ],
       "Could not resolve share members": [
-        "Nepodarilo sa vyriešiť členov zdieľania"
+        "Nepodarilo sa načítať členov zdieľania."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Nepodarilo sa načítať pozvánky používateľov pre trezor „${ vaultName }“"
@@ -1222,7 +1222,7 @@
         "Odstránenie položky zlyhalo"
       ],
       "Deleting item history failed": [
-        "Nepodarilo sa vymazať históriu položky"
+        "Nepodarilo sa vymazať históriu položky."
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
         "Odstránenie trezoru \"${ payload.content.name }\" zlyhalo"
@@ -1234,7 +1234,7 @@
         "Zistených ${ errors.length } poškodených riadkov csv"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Doménu nebolo možné overiť. Skontrolujte, či ste pridali správne DNS záznamy"
+        "Doménu nebolo možné overiť. Skontrolujte, či ste pridali správne DNS záznamy."
       ],
       "Editing item failed": [
         "Upravenie položky zlyhalo"
@@ -1249,19 +1249,19 @@
         "Vyprázdňovanie koša zlyhalo"
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
-        "Šifrovaná komunikácia s desktopovou aplikáciou ${ PASS_APP_NAME } zlyhala."
+        "Zašifrovaná komunikácia s desktopovou aplikáciou ${ PASS_APP_NAME } zlyhala."
       ],
       "Encrypted JSON not supported": [
         "Šifrovaný JSON nie je podporovaný"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Zadajte používateľské meno bez domény (@príklad.com)"
+        "Zadajte používateľské meno bez domény (@priklad.sk)"
       ],
       "Error reporting problem": [
         "Chyba pri nahlasovaní problému"
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Exspirácia musí byť medzi 1 hodinou a 1 rokom"
+        "Expirácia musí byť medzi 1 hodinou a 1 rokom."
       ],
       "Failed removing the invite.": [
         "Odstránenie pozvánky zlyhalo."
@@ -1285,22 +1285,22 @@
         "Nepodarilo sa vytvoriť prístupový token"
       ],
       "Failed to create domain": [
-        "Vytvorenie domény zlyhalo"
+        "Vytvorenie domény zlyhalo."
       ],
       "Failed to create folder": [
         "Nepodarilo sa vytvoriť priečinok"
       ],
       "Failed to create new mailbox": [
-        "Vytvorenie novej poštovej schránky zlyhalo"
+        "Vytvorenie novej poštovej schránky zlyhalo."
       ],
       "Failed to create the contact": [
-        "Vytvorenie kontaktu zlyhalo"
+        "Vytvorenie kontaktu zlyhalo."
       ],
       "Failed to delete access token": [
-        "Nepodarilo sa vymazať prístupový token"
+        "Nepodarilo sa vymazať prístupový token."
       ],
       "Failed to delete domain": [
-        "Vymazanie domény zlyhalo"
+        "Vymazanie domény zlyhalo."
       ],
       "Failed to delete email address from monitoring": [
         "Vymazanie emailovej adresy z monitorovania zlyhalo"
@@ -1312,13 +1312,13 @@
         "Priečinky sa nepodarilo vymazať."
       ],
       "Failed to delete selected items": [
-        "Nepodarilo sa odstrániť vybrané položky"
+        "Nepodarilo sa vymazať vybrané položky"
       ],
       "Failed to delete the contact": [
-        "Vymazanie kontaktu zlyhalo"
+        "Vymazanie kontaktu zlyhalo."
       ],
       "Failed to delete the mailbox": [
-        "Odstránenie poštovej schránky zlyhalo"
+        "Vymazanie poštovej schránky zlyhalo."
       ],
       "Failed to edit user's access.": [
         "Úprava prístupových práv používateľa zlyhala."
@@ -1342,7 +1342,7 @@
         "Nepodarilo sa načítať akcie tokenov"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Presun všetkých položiek z \"${ payload.content.name }\" zlyhal"
+        "Presun všetkých položiek z „${ payload.content.name }“ zlyhal."
       ],
       "Failed to move folder": [
         "Priečinok sa nepodarilo presunúť"
@@ -1360,7 +1360,7 @@
         "Odstránenie prístupu používateľa zlyhalo."
       ],
       "Failed to resend verification code": [
-        "Opätovné odoslanie overovacieho kódu zlyhalo"
+        "Opätovné odoslanie overovacieho kódu zlyhalo."
       ],
       "Failed to resend verification for custom email": [
         "Nepodarilo sa opätovne odoslať overenie pre vlastnú emailovú adresu"
@@ -1378,16 +1378,16 @@
         "Nepodarilo sa synchronizovať aliasy"
       ],
       "Failed to transfer this vault's ownership.": [
-        "Nepodarilo sa preniesť vlastníctvo trezora."
+        "Nepodarilo sa preniesť vlastníctvo tohto trezora."
       ],
       "Failed to unpin item": [
         "Odopnutie položky zlyhalo"
       ],
       "Failed to update catch-all setting.": [
-        "Aktualizácia nastavení doménového koša zlyhala."
+        "Aktualizácia nastavenia doménového koša zlyhala."
       ],
       "Failed to update default domain": [
-        "Aktualizácia predvolenej domény zlyhala"
+        "Aktualizácia predvolenej domény zlyhala."
       ],
       "Failed to update domain mailboxes.": [
         "Aktualizácia doménových poštových schránok zlyhala."
@@ -1396,10 +1396,10 @@
         "Aktualizácia názvu domény zlyhala."
       ],
       "Failed to update folder": [
-        "Priečinok sa nepodarilo aktualizovať"
+        "Priečinok sa nepodarilo aktualizovať."
       ],
       "Failed to update members' access expiration.": [
-        "Platnosť prístupu členov sa nepodarilo aktualizovať."
+        "Nepodarilo sa aktualizovať expiráciu prístupu členov."
       ],
       "Failed to update monitoring settings": [
         "Zlyhala aktualizácia nastavení monitorovania"
@@ -1411,7 +1411,7 @@
         "Nepodarilo sa aktualizovať prístup k trezoru"
       ],
       "Failed to verify domain": [
-        "Overenie domény zlyhalo"
+        "Overenie domény zlyhalo."
       ],
       "Failed to verify email address": [
         "Overenie emailovej adresy zlyhalo"
@@ -1432,16 +1432,16 @@
         "Súbor nezodpovedá očakávanému formátu"
       ],
       "Folder name does not match": [
-        "Názov priečinka sa nezhoduje"
+        "Názov priečinka sa nezhoduje."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "Import trezora „${ vaultData.name }\" zlyhal: ${ errorMessage }"
+        "Import trezora „${ vaultData.name }“ zlyhal: ${ errorMessage }"
       ],
       "Importing items failed": [
         "Importovanie položiek zlyhalo"
       ],
       "In order to continue, ${ PASS_APP_NAME } requires these extension permissions: ${ permissionsJSX }": [
-        "Pre pokračovanie ${ PASS_APP_NAME } vyžaduje povolenia k týmto rozšíreniam: ${ permissionsJSX }"
+        "Ak chcete pokračovať, ${ PASS_APP_NAME } vyžaduje tieto oprávnenia rozšírenia: ${ permissionsJSX }"
       ],
       "Inactive secure links could not be removed.": [
         "Neaktívne bezpečné odkazy nebolo možné odstrániť."
@@ -1450,7 +1450,7 @@
         "Nesprávne záložné heslo. Skúste to znova, prosím."
       ],
       "Incorrect password. Please try again.": [
-        "Nesprávne heslo. Skúste to prosím, znovu."
+        "Nesprávne heslo. Skúste to znova, prosím."
       ],
       "Incorrect second password. Please try again.": [
         "Nesprávne druhé heslo. Skúste to znova, prosím."
@@ -1477,7 +1477,7 @@
         "Položka neexistuje"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "LastPass vyexportuje poškodený CSV súbor, ak niektoré z polí položky obsahuje neočakávané čiarky, úvodzovky alebo viac riadkov."
+        "LastPass vyexportuje poškodený CSV súbor, ak niektoré z polí položky obsahujú neočakávané čiarky, úvodzovky alebo viac riadkov."
       ],
       "Missing passkey": [
         "Chýbajúci prístupový kľúč"
@@ -1489,7 +1489,7 @@
         "Názov je povinný"
       ],
       "Name must be 191 characters or fewer": [
-        "Názov nesmie presiahnuť 191 znakov"
+        "Názov nesmie presiahnuť 191 znakov."
       ],
       "Network error": [
         "Chyba siete"
@@ -1522,7 +1522,7 @@
         "Zlyhanie registrácie: ${ message }"
       ],
       "Request timed out": [
-        "Požiadavka časovo omeškaná"
+        "Požiadavke vypršal časový limit"
       ],
       "Requesting alias options failed": [
         "Vyžiadanie možností aliasov zlyhalo"
@@ -1531,13 +1531,13 @@
         "Obnovenie položky zlyhalo"
       ],
       "Restoring trashed items failed": [
-        "Obnova položiek z koša zlyhala"
+        "Obnova položiek z koša zlyhala."
       ],
       "Secure link could not be created.": [
         "Bezpečný odkaz nie je možné vytvoriť."
       ],
       "Secure link could not be opened.": [
-        "Bezpečný odkaz nie je možné otvoriť"
+        "Bezpečný odkaz nie je možné otvoriť."
       ],
       "Servers are unreachable. Please try unlocking ${ PASS_SHORT_APP_NAME } in a few minutes.": [
         "Servery sú nedostupné. Skúste odomknúť ${ PASS_SHORT_APP_NAME } o pár minút, prosím."
@@ -1549,13 +1549,13 @@
         "Overenie podpisu zlyhalo"
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
-        "Niektoré trezory už nie sú dostupné z dôvodu obnovenia hesla. Pre opätovné získanie prístupu znova aktivujte kľúče účtu. ${ reactivateLink }"
+        "Niektoré trezory už nie sú dostupné z dôvodu resetovania hesla. Ak chcete získať späť prístup, znova aktivujte kľúče účtu. ${ reactivateLink }"
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
       ],
       "Something went wrong. Please reload the ${ PASS_APP_NAME } extension. This issue has been logged": [
-        "Niečo sa pokazilo. Znovu, prosím, načítajte rozšírenie ${ PASS_APP_NAME }. Tento problém bol zaznamenaný."
+        "Niečo sa pokazilo. Znova načítajte rozšírenie ${ PASS_APP_NAME }, prosím. Tento problém bol zaznamenaný."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "Desktopová aplikácia ${ PASS_APP_NAME } neodpovedala včas."
@@ -1603,7 +1603,7 @@
         "Môže sa to stať po dlhšom čase nepoužívania ${ PASS_SHORT_APP_NAME } alebo po vymazaní histórie Safari."
       ],
       "Too many failed attempts. Please sign in again.": [
-        "Priveľa neúspešných pokusov. Prihláste sa, prosím znova."
+        "Priveľa neúspešných pokusov. Prihláste sa znova, prosím."
       ],
       "Trashing item failed": [
         "Presun do koša zlyhal"
@@ -1621,7 +1621,7 @@
         "Neznáma chyba"
       ],
       "Unknown error.": [
-        "Neznámá chyba."
+        "Neznáma chyba."
       ],
       "Unknown item": [
         "Neznáma položka"
@@ -1648,22 +1648,22 @@
         "Aktualizácia trezoru \"${ payload.content.name }\" zlyhala"
       ],
       "Username must begin with a letter or digit": [
-        "Používateľské meno musí začínať písmenom alebo číslom"
+        "Používateľské meno musí začínať písmenom alebo číslom."
       ],
       "Username must end with a letter or digit": [
-        "Používateľské meno musí končiť písmenom alebo číslom"
+        "Používateľské meno musí končiť písmenom alebo číslom."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
         "Vytvorenie trezoru \"${ payload.content.name }\" zlyhalo"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Trezor \"${ vaultData.name }\" sa nepodarilo vytvoriť"
+        "Trezor „${ vaultData.name }“ sa nepodarilo vytvoriť"
       ],
       "Vault name does not match": [
         "Názov trezoru sa nezhoduje"
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
-        "Pri spúšťaní ${ PASS_SHORT_APP_NAME } sa vyskytla chyba. Ak bude tento problém pretrvávať, kontaktuje prosím našu zákaznícku podporu."
+        "Pri spúšťaní ${ PASS_SHORT_APP_NAME } sa vyskytol problém. Ak bude tento problém pretrvávať, obráťte sa na našu zákaznícku podporu, prosím."
       ],
       "Wrong backup password": [
         "Nesprávne záložné heslo"
@@ -1675,16 +1675,16 @@
         "Nesprávne heslo"
       ],
       "Wrong PIN code. Try again.": [
-        "Nesprávny PIN. Skúste to znova."
+        "Nesprávny PIN kód. Skúste to znova."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Zlá obnovovacia fráza. Skúste to znovu, alebo použite inú metódu obnovenia."
+        "Nesprávna obnovovacia fráza. Skúste to znova alebo použite inú metódu obnovenia."
       ],
       "Wrong second password": [
         "Nesprávne druhé heslo"
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
-        "Momentálne nie ste pripojení. Obnovte pripojenie, aby ste odomkli ${ PASS_SHORT_APP_NAME }, prosím."
+        "Momentálne ste offline. Obnovte pripojenie, aby ste odomkli ${ PASS_SHORT_APP_NAME }, prosím."
       ],
       "Your browser is having difficulties activating ${ PASS_APP_NAME }.": [
         "Váš prehliadač má problémy s aktiváciou ${ PASS_APP_NAME }."
@@ -1701,7 +1701,7 @@
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Obnovte stránku, prosím, alebo skúste znovu neskôr."
+        "Obnovte stránku alebo skúste znova neskôr, prosím."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
@@ -1729,7 +1729,7 @@
         "GB"
       ],
       "KB": [
-        "KB"
+        "kB"
       ],
       "MB": [
         "MB"
@@ -1766,7 +1766,7 @@
       "Terabyte": [
         "terabajt",
         "terabajty",
-        "terabajtov",
+        "terabajtu",
         "terabajtov"
       ]
     },
@@ -1789,7 +1789,7 @@
         "Našlo sa ${ itemsCount } návrhov, na navigáciu použite klávesnicu."
       ],
       "Use Up and Down keys to access and browse suggestions after input. Press Enter to confirm your choice, or Escape to close the suggestions box.": [
-        "Použite klávesy hore a dole pre prechádzanie návrhov po zadaní. Stlačte tlačidlo Enter pre potvrdenie vašej voľby, alebo tlačidlo Esc pre zatvorenie návrhov."
+        "Použite klávesy hore a dole na prechádzanie návrhov po zadaní. Stlačte kláves Enter na potvrdenie vašej voľby alebo kláves Esc na zatvorenie návrhov."
       ]
     },
     "Import Tutorial": {
@@ -1815,13 +1815,13 @@
         "Ako formát súboru vyberte ${ formatJson }, kliknite na ${ exportLabel } a potvrďte zadaním hlavného hesla."
       ],
       "Choose JSON downloads": [
-        "Vyberte si súbory na stiahnutie vo formáte JSON"
+        "Vybrať JSON na stiahnutie"
       ],
       "Choose the file format → Select ${ exportLabel }.": [
         "Vyberte formát súboru → Vyberte ${ exportLabel }."
       ],
       "Click ${ exportLabel }.": [
-        "Kliknite na ${ exportLabel }"
+        "Kliknite na ${ exportLabel }."
       ],
       "Continue export": [
         "Pokračovať v exporte"
@@ -1833,7 +1833,7 @@
         "Stiahnuť súbor"
       ],
       "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
-        "Zadajte hlavné heslo pre 1Password, uistite sa, že je vybraná možnosť ${ format1pux }, a kliknite na ${ exportData }."
+        "Zadajte hlavné heslo pre 1Password, uistite sa, že je vybraná možnosť ${ format1pux } a kliknite na ${ exportData }."
       ],
       "Export": [
         "Exportovať"
@@ -1881,7 +1881,7 @@
         "Google Password Manager"
       ],
       "Identify your password manager.": [
-        "Určite, akého správcu hesiel používate."
+        "Určte, akého správcu hesiel používate."
       ],
       "Manage your vault": [
         "Spravujte svoj trezor"
@@ -1926,7 +1926,7 @@
         "Otvorte ${ name } a vyberte ☰ → ${ passwords }."
       ],
       "Passwords": [
-        "Heslo"
+        "Heslá"
       ],
       "Passwords and Autofill": [
         "Heslá a automatické vypĺňanie"
@@ -1970,10 +1970,10 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "Položka \"${ payload.itemName }\" bola zamietnutá"
+        "Položka „${ payload.itemName }“ bola zahodená"
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "Aktualizácia \"${ payload.itemName }\" bola zamietnutá"
+        "Aktualizácia „${ payload.itemName }“ bola zahodená"
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } zablokovaný",
@@ -1989,14 +1989,14 @@
       ],
       "${ count } view": [
         "${ count } zobrazenie",
-        "${ count } zobrazení",
         "${ count } zobrazenia",
-        "${ count }/ zobrazení"
+        "${ count } zobrazenia",
+        "${ count } zobrazení"
       ],
       "${ count }/${ maxReads } view": [
         "${ count }/${ maxReads } zobrazenie",
         "${ count }/${ maxReads } zobrazenia",
-        "${ count }/${ maxReads } zobrazení",
+        "${ count }/${ maxReads } zobrazenia",
         "${ count }/${ maxReads } zobrazení"
       ],
       "${ forwardedEmailsCount } forwarded": [
@@ -2015,7 +2015,7 @@
         "${ inviterEmail } chce zdieľať položku so skupinou, ktorú spravujete."
       ],
       "${ inviterEmail } wants to share an item with the group ${ name }.": [
-        "${ inviterEmail } chce zdieľať položku v skupine ${ name }."
+        "${ inviterEmail } chce zdieľať položku so skupinou ${ name }."
       ],
       "${ inviterEmail } wants to share an item with you.": [
         "${ inviterEmail } chce s vami zdieľať položku."
@@ -2029,8 +2029,8 @@
       "${ n } item": [
         "${ n } položka",
         "${ n } položky",
-        "${ n } položiek ",
-        "${ n } položiek "
+        "${ n } položiek",
+        "${ n } položiek"
       ],
       "${ PASS_APP_NAME } wants to unlock the browser extension": [
         "${ PASS_APP_NAME } chce odomknúť rozšírenie prehliadača"
@@ -2042,7 +2042,7 @@
         "${ PASS_APP_NAME } zobrazí webové ikony položiek prostredníctvom anonymizovaného ${ BRAND_NAME } proxy servera."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
-        "${ PASS_APP_NAME } sa bude prispôsobovať vzhľadu systému."
+        "${ PASS_APP_NAME } bude sledovať motív systému."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
         "${ PASS_APP_NAME } vygeneruje adresu presmerovania (označovanú aj ako reverzný alias), ktorú môžete skopírovať do schránky."
@@ -2069,7 +2069,7 @@
         "${ PASS_APP_NAME } navrhne uloženie prístupových kľúčov."
       ],
       "${ PASS_SHORT_APP_NAME } is currently offline. Open the extension to unlock.": [
-        "${ PASS_SHORT_APP_NAME } je momentálne nedostupný. Otvorte rozšírenie na odomknutie."
+        "${ PASS_SHORT_APP_NAME } je momentálne offline. Otvorte rozšírenie na odomknutie."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
         "Režim offline aplikácie ${ PASS_SHORT_APP_NAME } je povolený."
@@ -2094,8 +2094,8 @@
       ],
       "${ row.breachCount } breach detected": [
         "${ row.breachCount } zistený únik",
-        "${ row.breachCount } zistených únikov",
         "${ row.breachCount } zistené úniky",
+        "${ row.breachCount } zisteného úniku",
         "${ row.breachCount } zistených únikov"
       ],
       "${ trialDaysLeft } day left": [
@@ -2120,43 +2120,43 @@
         "Tajný kľúč 2FA bol pridaný."
       ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
-        "7 dní na bezplatné vyskúšanie prémiových funkcií. Len počas vášho prvého týždňa s ${ BRAND_NAME }."
+        "7 dní na bezplatné vyskúšanie prémiových funkcií. Len počas vášho prvého týždňa so službou ${ BRAND_NAME }."
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
-        "Pre každú emailovú adresu, na ktorú sa odosielajú alebo prijímajú emaily z ${ aliasEmail }, sa vytvorí kontakt."
+        "Pre každú emailovú adresu, ktorá odosiela emaily na adresu ${ aliasEmail } alebo z nej emaily prijíma, sa vytvorí kontakt."
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "K dispozícii je nová verzia ${ PASS_APP_NAME }. Aktualizujte a využívajte najnovšie funkcie a opravy chýb."
+        "K dispozícii je nová verzia ${ PASS_APP_NAME }. Aktualizujte ju a využívajte najnovšie funkcie a opravy chýb."
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
-        "Prístupový kľúč pre \"${ username }\" sa uloží a bude k dispozícii na zariadeniach, kde je nainštalovaný ${ PASS_APP_NAME }."
+        "Prístupový kľúč pre „${ username }“ sa uloží a bude k dispozícii na zariadeniach, kde je nainštalovaný ${ PASS_APP_NAME }."
       ],
       "A technical user could still extract them from their device, so change passwords when you remove access.": [
         "Technicky zdatný používateľ by ich aj tak mohol získať zo svojho zariadenia, preto pri odobratí prístupu zmeňte heslá."
       ],
       "Access expires in ${ remaining }": [
-        "Platnosť prístupu vyprší o ${ remaining }"
+        "Prístup vyprší o ${ remaining }"
       ],
       "Access successfully confirmed": [
-        "Prístup bol úspešne potvrdený"
+        "Prístup bol úspešne potvrdený."
       ],
       "access to ${ domains }.": [
         "prístup k ${ domains }."
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
-        "Prístup k ${ PASS_APP_NAME } bude vždy vyžadovať vaše heslo do ${ BRAND_NAME }"
+        "Prístup k ${ PASS_APP_NAME } bude vždy vyžadovať vaše heslo do ${ BRAND_NAME }."
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
-        "Prístup k ${ PASS_APP_NAME } bude vždy vyžadovať vaše záložné heslo"
+        "Prístup k aplikácii ${ PASS_APP_NAME } bude vždy vyžadovať vaše záložné heslo."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
-        "Prístup k ${ PASS_APP_NAME } bude vždy vyžadovať vaše dodatočné heslo"
+        "Prístup k aplikácii ${ PASS_APP_NAME } bude vždy vyžadovať vaše dodatočné heslo."
       ],
       "Access to ${ PASS_APP_NAME } will always require your second password.": [
-        "Prístup k ${ PASS_APP_NAME } bude vždy vyžadovať vaše druhé heslo."
+        "Prístup k aplikácii ${ PASS_APP_NAME } bude vždy vyžadovať vaše druhé heslo."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "Prístup k ${ PASS_APP_NAME } bude vyžadovať váš odtlačok prsta alebo PIN zariadenia."
+        "Prístup k aplikácii ${ PASS_APP_NAME } bude vyžadovať váš odtlačok prsta alebo PIN zariadenia."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
         "Platnosť prístupového tokenu „${ action.token.Name }“ už uplynula. Ak ho odstránite, už sa nebude zobrazovať."
@@ -2174,7 +2174,7 @@
         "Pridať ${ domain }?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "Pridajte spôsob platby, aby vaše predplatné pokračovalo aj po skončení skúšobnej doby."
+        "Pridajte spôsob platby, aby vaše predplatné pokračovalo aj po skončení skúšobného obdobia."
       ],
       "Add your custom email address to monitor:": [
         "Pridajte vašu vlastnú emailovú adresu na monitorovanie:"
@@ -2189,10 +2189,10 @@
         "Po potvrdení budete musieť prijať výzvu na povolenie pre aplikáciu ${ PASS_APP_NAME }."
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
-        "Po úspešnom importe údajov môžete z bezpečnostných dôvodov odstrániť CSV súbor obsahujúci vaše heslá."
+        "Po úspešnom importe údajov môžete z bezpečnostných dôvodov vymazať CSV súbor obsahujúci vaše heslá."
       ],
       "Alert restored": [
-        "Varovanie bolo obnovené"
+        "Upozornenie bolo obnovené"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "Alias bol úspešne deaktivovaný. Už nebudete dostávať emaily odoslané na adresu ${ item.aliasEmail }"
@@ -2210,13 +2210,13 @@
         "Nesynchronizované aliasy (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Aliasy s vlastnými doménami nie sú monitorované, pridajte ich na monitorovanie ako vlastný email."
+        "Aliasy s vlastnými doménami nie sú monitorované. Pridajte ich ako vlastný email na monitorovanie, prosím."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
-        "Všetky aliasy používajúce poštovú schránku ${ emailJSX } budú tiež odstránené."
+        "Všetky aliasy používajúce poštovú schránku ${ emailJSX } budú tiež vymazané."
       ],
       "All breaches for this address were resolved": [
-        "Všetky úniky pre túto emailovú adresu boli vyriešené"
+        "Všetky úniky pre túto adresu sa vyriešili."
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
         "Všetky aktuálne úniky budú označené ako vyriešené. V prípade budúcich únikov údajov dostanete informáciu."
@@ -2225,7 +2225,7 @@
         "Všetky neaktívne bezpečné odkazy boli odstránené"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Všetky položky z \"${ payload.content.name }\" boli úspešne presunuté"
+        "Všetky položky z „${ payload.content.name }“ boli úspešne presunuté."
       ],
       "All items successfully moved": [
         "Všetky položky úspešne presunuté"
@@ -2234,7 +2234,7 @@
         "Všetky položky v koši natrvalo vymazané"
       ],
       "All trashed items successfully restored": [
-        "Všetky položky z koša boli úspešne obnovené"
+        "Všetky položky z koša boli úspešne obnovené."
       ],
       "An item previously shared with you was removed.": [
         "Položka, ktorá bola predtým s vami zdieľaná, bola odstránená."
@@ -2249,10 +2249,10 @@
         "Automaticky vytvorené aliasy sú automaticky vlastnené týmito poštovými schránkami:"
       ],
       "Auto-lock successfully disabled.": [
-        "Automatické uzamknutie bolo úspešne deaktivované."
+        "Automatické uzamknutie sa úspešne deaktivovalo."
       ],
       "Autofill HTTP basic auth dialogs with saved credentials.": [
-        "Automatické vyplňovanie dialógových okien HTTP základného overenia s uloženými prihlasovacími údajmi."
+        "Automatické vypĺňanie dialógových okien HTTP Basic Auth s uloženými prihlasovacími údajmi."
       ],
       "automatically": [
         "automaticky"
@@ -2261,13 +2261,13 @@
         "Automaticky skopírovať vygenerované heslo do schránky"
       ],
       "Automatically fill in your saved payment information.": [
-        "Automaticky vyplňte svoje uložené platobné informácie."
+        "Automaticky vyplní vaše uložené platobné informácie."
       ],
       "Autosaved on ${ url }": [
         "Automaticky uložené na ${ url }"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Pred exportom údajov v tomto formáte otvorte nastavenia prehliadača Safari -> kartu \"Všeobecné\" -> vypnite možnosť \"Otvoriť zabezpečené súbory po stiahnutí\". Tým sa zabráni tomu, aby prehliadač Safari nesprávne extrahoval exportovaný súbor."
+        "Pred exportom údajov v tomto formáte otvorte nastavenia prehliadača Safari -> kartu „Všeobecné“ -> deaktivujte možnosť „Otvoriť zabezpečené súbory po stiahnutí“, prosím. Tým sa zabráni tomu, aby prehliadač Safari nesprávne extrahoval exportovaný súbor."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "Medzi 60 (1 hodina) a 525600 (1 rok)"
@@ -2279,7 +2279,7 @@
         "Biometria bude deaktivovaná a bude potrebné ju znova zapnúť."
       ],
       "Breaches detected": [
-        "Zistený únik"
+        "Zistené úniky"
       ],
       "Bring your own domain and you don't have to buy yet another email hosting solution.": [
         "Pripojte si vlastnú doménu a nemusíte si kupovať ďalšie riešenie emailového hostingu."
@@ -2294,25 +2294,25 @@
         "Môže byť zobrazené"
       ],
       "Can create, edit, and delete items in this vault.": [
-        "Môžete vytvárať, upravovať a mazať položky v tomto trezore."
+        "Môže vytvoriť, upraviť a vymazať položky v tomto trezore."
       ],
       "Can create, edit, and delete this item.": [
-        "Môže vytvárať, upravovať a mazať túto položku."
+        "Môže vytvoriť, upraviť a vymazať túto položku."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Môže udeliť alebo zrušiť prístup k tejto položke a vymazať ju."
+        "Môže udeliť alebo odvolať prístup k tejto položke a vymazať ju."
       ],
       "Can grant and revoke access to this item.": [
-        "Môže udeliť alebo zrušiť prístup k tejto položke."
+        "Môže udeliť alebo odvolať prístup k tejto položke."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "Môže udeliť alebo zrušiť prístup k tomuto trezoru a vymazať ho."
+        "Môže udeliť alebo odvolať prístup k tomuto trezoru a vymazať ho."
       ],
       "Can grant and revoke access to this vault.": [
-        "Môže udeliť alebo zrušiť prístup k tomuto trezoru."
+        "Môže udeliť alebo odvolať prístup k tomuto trezoru."
       ],
       "Can view items in this vault.": [
-        "Môže zobraziť položky v tomto trezore"
+        "Môže zobraziť položky v tomto trezore."
       ],
       "Can view this item.": [
         "Môže zobraziť túto položku."
@@ -2333,10 +2333,10 @@
         "Vyberte trezory pre „${ token.Name }“ a pre každý nastavte rolu Čitateľ alebo Editor. Prístup Správcu (ak existuje) sa zobrazuje iba na čítanie."
       ],
       "Close this window in order to use a security key or another passkey.": [
-        "Zatvorte toto okno pre použitie bezpečnostného kľúča alebo iného prístupového kľúča."
+        "Ak chcete použiť bezpečnostný kľúč alebo iný prístupový kľúč, zatvorte toto okno."
       ],
       "Close this window in order to use another passkey manager.": [
-        "Zatvorte toto okno pre použitie iného správcu prístupových kľúčov."
+        "Ak chcete použiť iného správcu prístupových kľúčov, zatvorte toto okno."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Potvrdením dodatočného hesla pokračujte v jeho odstraňovaní."
@@ -2351,22 +2351,22 @@
         "Skopírované do schránky"
       ],
       "Copied to clipboard (expires in ${ timeoutDurationHumanReadable })": [
-        "Skopírované do schránky (vyprší o ${ timeoutDurationHumanReadable })"
+        "Skopírované do schránky (platnosť: ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Skopírujte nižšie uvedený text v formáte Markdown a pošlite ho svojmu AI agentovi. Token sa zobrazí len v tomto prípade."
+        "Skopírujte nižšie uvedený text v formáte Markdown a odošlite ho svojmu AI agentovi. Token sa zobrazí iba tentokrát."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Tento token si teraz skopírujte. Z bezpečnostných dôvodov sa už viac nezobrazí."
       ],
       "Coupon successfully applied!": [
-        "Kupón bol úspešne použitý!"
+        "Kupón sa úspešne uplatnil."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "Vytvorte token na integráciu ${ PASS_APP_NAME } s vašimi skriptami a nástrojmi."
       ],
       "Create contact illustration": [
-        "Vytvorte obrázok kontaktu"
+        "Ilustrácia vytvorenia kontaktu"
       ],
       "Created ${ createdDate }": [
         "Vytvorené ${ createdDate }"
@@ -2381,7 +2381,7 @@
         "Vytváranie aliasu..."
       ],
       "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
-        "CSV ponúka vhodný formát na zobrazenie údajov. Avšak kvôli svojej jednoduchosti, niektoré údaje nebudú zahrnuté (vlastné polia, štruktúra priečinkov atď.). Pre kompletný export odporúčame použiť iný formát."
+        "CSV ponúka vhodný formát na zobrazenie údajov. Avšak kvôli svojej jednoduchosti niektoré údaje nebudú zahrnuté (vlastné polia, štruktúra priečinkov atď.). Na kompletný export odporúčame použiť iný formát."
       ],
       "Current version": [
         "Súčasná verzia"
@@ -2396,10 +2396,10 @@
         "Vymazaná položka"
       ],
       "Deleted items will be moved here first": [
-        "Odstránené položky budú presunuté najskôr sem"
+        "Vymazané položky sa najskôr presunú sem"
       ],
       "Deleting \"${ payload.content.name }\"": [
-        "Vymazávam \"${ payload.content.name }\""
+        "Vymazávam „${ payload.content.name }“."
       ],
       "Didn't receive the code?": [
         "Nedostali ste kód?"
@@ -2426,7 +2426,7 @@
         "Túto kartu nezatvárajte"
       ],
       "Download pass-cli from ${ passCliLink }.": [
-        "Stiahnuť pass-cli z ${ passCliLink }."
+        "Stiahnite pass-cli z ${ passCliLink }."
       ],
       "Drop file here to upload": [
         "Sem presuňte súbor na nahranie"
@@ -2441,16 +2441,16 @@
         "Editor"
       ],
       "Email address successfully deleted from monitoring": [
-        "Emailová adresa bola z monitorovania úspešne odstránená"
+        "Emailová adresa sa úspešne vymazala z monitorovania"
       ],
       "Email address successfully excluded from monitoring": [
-        "Emailová adresa bola z monitorovania úspešne vynechaná"
+        "Emailová adresa sa úspešne vylúčila z monitorovania"
       ],
       "Email address successfully included in monitoring": [
-        "Emailová adresa bola úspešne pridaná do monitorovania"
+        "Emailová adresa sa úspešne zahrnula do monitorovania"
       ],
       "Email headers illustration": [
-        "Obrázok v hlavičke emailu"
+        "Ilustrácia hlavičky emailu"
       ],
       "Email this address and it will appear to be sent from ${ exampleEmail } for example.": [
         "Pošlite email na túto adresu a zobrazí sa, že bol odoslaný napríklad z ${ exampleEmail }."
@@ -2468,16 +2468,16 @@
         "Povoľte automatické uzamykanie na zabezpečenie údajov"
       ],
       "Enable offline mode to access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Povoliť offline režim na prístup k vašim údajom ${ PASS_SHORT_APP_NAME }, ak stratíte internetové pripojenie alebo ak servery ${ BRAND_NAME } nie sú dostupné."
+        "Povolte offline režim, aby ste mali prístup k svojim údajom ${ PASS_SHORT_APP_NAME }, ak stratíte internetové pripojenie alebo ak sú servery ${ BRAND_NAME } nedostupné."
       ],
       "Enabling biometrics auto-lock": [
-        "Aktivácia biometrického automatického zamykania"
+        "Aktivácia biometrického automatického uzamknutia"
       ],
       "Enabling biometrics lock failed": [
-        "Aktivácia biometrického zamykania zlyhala"
+        "Aktivácia biometrického uzamknutia zlyhala"
       ],
       "Enabling desktop auto-lock": [
-        "Povoliť automatické uzamykanie plochy"
+        "Povolenie automatického uzamknutia v desktopovej aplikácii"
       ],
       "Enabling offline mode...": [
         "Zapínanie offline režimu..."
@@ -2495,7 +2495,7 @@
         "Zadajte adresu, na ktorú chcete poslať email."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Zadajte overovací kód. Číslice ${ digit }."
+        "Zadajte overovací kód. Číslica ${ digit }."
       ],
       "Enter your extra password": [
         "Zadajte vaše dodatočné heslo"
@@ -2504,13 +2504,13 @@
         "Zadajte PIN kód"
       ],
       "Every action this agent token has performed, newest first.": [
-        "Všetky akcie, ktoré tento agent vykonal, zoradené od najnovších."
+        "Všetky akcie, ktoré tento token agenta vykonal, zoradené od najnovších."
       ],
       "Every time your alias receives an email from someone, a new contact is automatically created.": [
         "Zakaždým, keď váš alias dostane od niekoho email, automaticky sa vytvorí nový kontakt."
       ],
       "Expired on ${ formattedDate }": [
-        "Platnosť skončí o ${ formattedDate }"
+        "Expirované ${ formattedDate }"
       ],
       "Expires in": [
         "Vyprší za"
@@ -2519,7 +2519,7 @@
         "Platnosť vyprší o ${ remaining }"
       ],
       "Expires on ${ formattedDate }": [
-        "Vyprší o ${ formattedDate }"
+        "Vyprší ${ formattedDate }"
       ],
       "Exporting your data...": [
         "Exportujeme vaše údaje..."
@@ -2531,7 +2531,7 @@
         "Dodatočné heslo bolo úspešne odstránené"
       ],
       "Failed updating your vault organization": [
-        "Nepodarilo sa aktualizovať organizáciu vášho trezoru"
+        "Nepodarilo sa aktualizovať usporiadanie vašich trezorov"
       ],
       "Field hidden. You can still autofill it.": [
         "Pole je skryté. Stále ho však môžete automaticky vyplniť."
@@ -2540,25 +2540,25 @@
         "Vyplňte CSV súbor svojimi údajmi"
       ],
       "Folder \"${ payload.folder.name }\" created": [
-        "Priečinok \"${ payload.folder.name }\" bol vytvorený"
+        "Priečinok „${ payload.folder.name }“ bol vytvorený."
       ],
       "Folder \"${ payload.folder.name }\" moved": [
-        "Priečinok \"${ payload.folder.name }\" bol presunutý"
+        "Priečinok „${ payload.folder.name }“ bol presunutý"
       ],
       "Folder deleted": [
-        "Priečinok odstránený"
+        "Priečinok vymazaný"
       ],
       "Folder renamed to \"${ payload.folder.name }\"": [
-        "Priečinok bol premenovaný na \"${ payload.folder.name }\""
+        "Priečinok bol premenovaný na „${ payload.folder.name }“."
       ],
       "Follow those steps to import your data with a generic CSV:": [
-        "Pre importovanie údajov pomocou všeobecného CSV súboru, postupujte nasledovne:"
+        "Pri importe údajov pomocou všeobecného súboru CSV postupujte podľa týchto krokov:"
       ],
       "For security reason, your access needs to be confirmed": [
-        "Z bezpečnostných dôvodov musí byť váš prístup potvrdený"
+        "Z bezpečnostných dôvodov je potrebné potvrdiť váš prístup."
       ],
       "For security reasons, this action requires identity verification.": [
-        "Z bezpečnostných dôvodov si táto akcia vyžaduje overenie totožnosti."
+        "Z bezpečnostných dôvodov si táto akcia vyžaduje overenie identity."
       ],
       "For security reasons, you need to confirm access to this shared vault": [
         "Z bezpečnostných dôvodov je potrebné potvrdiť prístup k tomuto zdieľanému trezoru",
@@ -2567,10 +2567,10 @@
         "Z bezpečnostných dôvodov je potrebné potvrdiť prístup k týmto zdieľaným trezorom"
       ],
       "For security reasons, your access needs to be confirmed": [
-        "Z bezpečnostných dôvodov musí byť váš prístup potvrdený"
+        "Z bezpečnostných dôvodov musí byť váš prístup potvrdený."
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
-        "Adresa preposlania skopírovaná do schránky. Odošlite email na túto adresu a ${ Email } ho prijme."
+        "Adresa na preposielanie skopírovaná do schránky. Odošlite email na túto adresu a ${ Email } ho prijme."
       ],
       "Full data sync to improve app performance. Thank you for your patience.": [
         "Prebieha úplná synchronizácia údajov s cieľom zlepšiť výkon aplikácie. Ďakujeme za trpezlivosť."
@@ -2606,16 +2606,16 @@
         "Identita potvrdená"
       ],
       "Import the CSV file below.": [
-        "Importovať CSV súbor nižšie."
+        "Importujte súbor CSV nižšie."
       ],
       "Imported on ${ date }": [
         "Importované ${ date }"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "V ${ PASS_SHORT_APP_NAME } je poznámka k položke zašifrovaná pomocou šifrovacieho kľúča položky a poznámku môžu zobraziť len používatelia, ktorí majú prístup k položke. Nemôže ju vidieť ani ${ BRAND_NAME } ani SimpleLogin."
+        "V aplikácii ${ PASS_SHORT_APP_NAME } je poznámka k položke zašifrovaná pomocou šifrovacieho kľúča položky a poznámku môžu zobraziť len používatelia, ktorí majú prístup k položke. Nemôže ju vidieť ani ${ BRAND_NAME } ani SimpleLogin."
       ],
       "In order to get the best experience out of ${ PASS_APP_NAME }, please grant the necessary extension permissions": [
-        "Pre čo najlepší zážitok z rozšírenia ${ PASS_APP_NAME }, udeľte rozšíreniu potrebné oprávnenia"
+        "Pre čo najlepší zážitok z rozšírenia ${ PASS_APP_NAME }, udeľte rozšíreniu potrebné oprávnenia, prosím."
       ],
       "Internet connection lost": [
         "Strata internetového pripojenia"
@@ -2627,7 +2627,7 @@
         "Pozvánka bola úspešne odstránená."
       ],
       "Invite successfully resent": [
-        "Pozvánka bola znova úspešne odoslaná"
+        "Pozvánka bola znova úspešne odoslaná."
       ],
       "invites the group ${ name } to access items in": [
         "pozýva skupinu ${ name } na prístup k položkám v"
@@ -2636,16 +2636,16 @@
         "vás pozýva na prístup k položkám v"
       ],
       "iOS and Android Apps": [
-        "iOS a Android aplikácie"
+        "Aplikácie pre iOS a Android"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Zdá sa, že účet ${ PASS_APP_NAME } už je prihlásený. Ak sa pokúšate prihlásiť pomocou iného účtu, najskôr sa odhláste z rozšírenia, prosím."
+        "Zdá sa, že v aplikácii ${ PASS_APP_NAME } už ste prihlásený. Ak sa pokúšate prihlásiť pomocou iného účtu, najskôr sa odhláste z rozšírenia, prosím."
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "Položka \"${ payload.item.data.metadata.name }\" bola vytvorená"
+        "Položka „${ payload.item.data.metadata.name }“ bola vytvorená"
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "Položka \"${ payload.item.data.metadata.name }\" bola aktualizovaná"
+        "Položka „${ payload.item.data.metadata.name }“ bola aktualizovaná"
       ],
       "Item history permanently deleted": [
         "História položky natrvalo vymazaná"
@@ -2654,7 +2654,7 @@
         "Položka bola presunutá do koša"
       ],
       "Item permanently deleted": [
-        "Položka bola natrvalo odstránená"
+        "Položka bola natrvalo vymazaná"
       ],
       "Item restored": [
         "Položka bola obnovená"
@@ -2662,7 +2662,7 @@
       "Item sharing: ${ itemAccessCount } user": [
         "Zdieľanie položky: ${ itemAccessCount } používateľ",
         "Zdieľanie položky: ${ itemAccessCount } používatelia",
-        "Zdieľanie položky: ${ itemAccessCount } používateľov",
+        "Zdieľanie položky: ${ itemAccessCount } používateľa",
         "Zdieľanie položky: ${ itemAccessCount } používateľov"
       ],
       "Item successfully excluded from monitoring": [
@@ -2687,7 +2687,7 @@
         "Posledný únik údajov dňa ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "Zistite, čo robiť ${ dataLeakedLink }"
+        "Zistite, čo robiť, ${ dataLeakedLink }"
       ],
       "Leaving item...": [
         "Opúšťanie položky..."
@@ -2708,7 +2708,7 @@
         "Načítavanie..."
       ],
       "Log out of any existing session:": [
-        "Odhláste sa zo všetkých otvorených relácií:"
+        "Odhláste sa z akejkoľvek existujúcej relácie:"
       ],
       "Logging you out...": [
         "Odhlasovanie..."
@@ -2729,13 +2729,13 @@
         "Členovia stratia prístup dňa ${ expirationDate }"
       ],
       "Members' access expiration updated": [
-        "Platnosť prístupu členov bola aktualizovaná"
+        "Expirácia prístupu členov bola aktualizovaná"
       ],
       "Monitoring settings successfully updated": [
         "Nastavenia monitorovania boli úspešne aktualizované"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Viac ako správca hesiel, ${ PASS_APP_NAME } chráni vaše heslo a vašu osobnú emailovú adresu prostredníctvom emailových aliasov. Vďaka rovnakej technológii ako ${ MAIL_APP_NAME }, sú vaše údaje end-to-end šifrované a prístup k nim máte len vy."
+        "Viac ako správca hesiel, ${ PASS_APP_NAME } chráni vaše heslo a vašu osobnú emailovú adresu prostredníctvom emailových aliasov. Vďaka rovnakej technológii ako ${ MAIL_APP_NAME } sú vaše údaje end-to-end šifrované a prístup k nim máte len vy."
       ],
       "Move ${ count } item": [
         "Presunúť ${ count } položku",
@@ -2744,10 +2744,10 @@
         "Presunúť ${ count } položiek"
       ],
       "Moved item to trash": [
-        "Položka presunutá do koša"
+        "Položka presunutá do Koša"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "Presúvanie všetkých položiek z \"${ payload.content.name }\""
+        "Presúvanie všetkých položiek z „${ payload.content.name }“"
       ],
       "Moving an item to another vault will erase its secure links.": [
         "Presunutím položky do iného trezora sa vymažú jej bezpečné odkazy."
@@ -2762,10 +2762,10 @@
         "Presúvanie položiek do koša"
       ],
       "Navigate to your browser's extension settings and enable site permissions for ${ PASS_SHORT_APP_NAME }.": [
-        "Prejdite do nastavení rozšírení svojho prehliadača a povoľte oprávnenia pre webovú stránku pre ${ PASS_SHORT_APP_NAME }."
+        "Prejdite do nastavení rozšírení svojho prehliadača a povoľte aplikácii ${ PASS_SHORT_APP_NAME } oprávnenia pre webové stránky."
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
-        "Potrebujete niekomu poslať email, ale nechcete, aby videl vašu emailovú adresu? Vytvorte si alias kontaktu."
+        "Potrebujete niekomu poslať email, ale nechcete, aby videl vašu emailovú adresu? Nastavte si alias kontaktu."
       ],
       "Never": [
         "Nikdy"
@@ -2777,7 +2777,7 @@
         "Zatiaľ nebola zaznamenaná žiadna aktivita."
       ],
       "No breaches detected": [
-        "Neboli zistené žiadne prípady únikov"
+        "Neboli zistené žiadne úniky"
       ],
       "No credit cards found": [
         "Nenašli sa žiadne platobné karty"
@@ -2801,13 +2801,13 @@
         "Nie sú k dispozícii žiadne trezory."
       ],
       "None": [
-        "Nezamykať"
+        "Žiadne"
       ],
       "None of your saved passwords have appeared in a known data breach.": [
         "Žiadne z vašich uložených hesiel sa neobjavilo v žiadnom známom prípade úniku údajov."
       ],
       "None selected": [
-        "Nevybraté"
+        "Nič nie je vybrané"
       ],
       "Not configured": [
         "Nenastavené"
@@ -2825,10 +2825,10 @@
         "Online prístup k ${ PASS_APP_NAME } bude vyžadovať PIN kód. Po troch neúspešných pokusoch dôjde k odhláseniu."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
-        "Presunutá bude len ${ count } položka v priečinku \"${ folderName }\". Položky v podpriečinkoch nebudú presunuté.",
-        "Presunuté budú len ${ count } položky v priečinku \"${ folderName }\". Položky v podpriečinkoch nebudú presunuté.",
-        "Presunutých bude len ${ count } položiek v priečinku \"${ folderName }\". Položky v podpriečinkoch nebudú presunuté.",
-        "Presunutých bude len ${ count } položiek v priečinku \"${ folderName }\". Položky v podpriečinkoch nebudú presunuté."
+        "Presunutá bude len ${ count } položka v priečinku „${ folderName }“. Položky v podpriečinkoch nebudú presunuté.",
+        "Presunuté budú len ${ count } položky v priečinku „${ folderName }“. Položky v podpriečinkoch nebudú presunuté.",
+        "Presunutých bude len ${ count } položiek v priečinku „${ folderName }“. Položky v podpriečinkoch nebudú presunuté.",
+        "Presunutých bude len ${ count } položiek v priečinku „${ folderName }“. Položky v podpriečinkoch nebudú presunuté."
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Presunutá bude len ${ count } položka. Položky v priečinkoch nebudú presunuté.",
@@ -2846,10 +2846,10 @@
         "Otvorte ${ PASS_APP_NAME } vo väčšom okne"
       ],
       "Open the ${ PASS_APP_NAME } popup": [
-        "Otvoriť kontextové okno ${ PASS_APP_NAME }"
+        "Otvoriť vyskakovacie okno ${ PASS_APP_NAME }"
       ],
       "Open the extension here.": [
-        "Rozšírenie si môžete otvoriť tu."
+        "Tu otvorte rozšírenie."
       ],
       "Open the extension to unlock it": [
         "Otvorte rozšírenie, aby ste ho odomkli"
@@ -2867,10 +2867,10 @@
         "Vlastník"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "Vlastníctvo bolo úspešne prenesené. Už nie ste vlastníkom trezora."
+        "Vlastníctvo bolo úspešne prenesené. Už nie ste vlastníkom tohto trezora."
       ],
       "Pass Plus trial": [
-        "Skúšobná verzia Pass Plus"
+        "Skúšobné obdobie Pass Plus"
       ],
       "Passkey sign-in": [
         "Prihlásenie prístupovým kľúčom"
@@ -2897,7 +2897,7 @@
         "Čaká sa na prístup k zdieľaným údajom"
       ],
       "Permanently deleting selected items": [
-        "Trvalé odstránenie vybraných položiek"
+        "Trvalé vymazanie vybraných položiek"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "PIN kód bol úspešne zaregistrovaný. Použite ho na odomknutie ${ PASS_APP_NAME }"
@@ -2906,52 +2906,52 @@
         "Pripínanie položky..."
       ],
       "Please check your spam folder or try resending the code.": [
-        "Skontrolujte priečinok so spamom alebo skúste kód poslať znova."
+        "Skontrolujte priečinok so spamom alebo skúste kód poslať znova, prosím."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
         "Potvrďte svoje ${ BRAND_NAME } heslo na povolenie offline režimu"
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "Prosím, potvrďte svoje ${ BRAND_NAME } heslo, aby ste mohli exportovať vaše dáta z ${ PASS_APP_NAME }"
+        "Potvrďte svoje heslo k účtu ${ BRAND_NAME }, aby ste mohli exportovať vaše údaje z aplikácie ${ PASS_APP_NAME }, prosím"
       ],
       "Please confirm your backup password": [
-        "Potvrďte vaše záložné heslo, prosím"
+        "Potvrďte vaše záložné heslo, prosím."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Potvrďte, prosím, vaše záložné heslo pre automatické uzamknutie pomocou biometrie."
+        "Potvrďte svoje záložné heslo na automatické uzamknutie pomocou biometrie, prosím."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Potvrďte, prosím, vaše záložné heslo pre automatické uzamknutie pomocou vášho hesla."
+        "Potvrďte svoje záložné heslo na automatické uzamknutie pomocou svojho hesla, prosím."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Potvrďte svoje záložné heslo na povolenie offline režimu"
+        "Potvrďte svoje záložné heslo na povolenie offline režimu, prosím."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Potvrďte, prosím, vaše záložné heslo, aby ste mohli exportovať vaše údaje z ${ PASS_APP_NAME }"
+        "Potvrďte svoje záložné heslo, aby ste mohli exportovať svoje údaje z aplikácie ${ PASS_APP_NAME }, prosím."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
-        "Potvrďte, prosím, vaše záložné heslo pre zrušenie vášho aktuálneho zámku."
+        "Potvrďte svoje záložné heslo na zrušenie svojho aktuálneho zámku, prosím."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Potvrďte, prosím, vaše záložné heslo pre aktualizovanie času automatického uzamknutia."
+        "Potvrďte svoje záložné heslo na aktualizáciu času automatického uzamknutia, prosím."
       ],
       "Please confirm your extra password": [
         "Potvrďte vaše dodatočné heslo, prosím"
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "Potvrďte, prosím, vaše dodatočné heslo pre automatické uzamknutie pomocou biometrie."
+        "Na automatické uzamknutie pomocou biometrie potvrďte vaše dodatočné heslo, prosím."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
         "Pre automatické uzamknutie pomocou dodatočného hesla potvrďte svoje dodatočné heslo, prosím."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Potvrďte svoje dodatočné heslo na povolenie offline režimu"
+        "Potvrďte svoje dodatočné heslo na povolenie offline režimu, prosím."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
-        "Potvrďte, prosím, vaše dodatočné heslo, aby ste mohli exportovať vaše údaje z ${ PASS_APP_NAME }"
+        "Potvrďte vaše dodatočné heslo, aby ste mohli exportovať vaše údaje z aplikácie ${ PASS_APP_NAME }, prosím."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "Potvrďte, prosím, vaše dodatočné heslo pre zrušenie vášho aktuálneho zámku."
+        "Na zrušenie aktuálneho uzamknutia potvrďte vaše dodatočné heslo, prosím."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
         "Pre aktualizovanie času automatického uzamknutia potvrďte svoje dodatočné heslo, prosím."
@@ -2960,43 +2960,43 @@
         "Potvrďte vaše heslo, prosím"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Potvrďte, prosím, vaše heslo pre automatické uzamknutie pomocou biometrie."
+        "Na automatické uzamknutie pomocou biometrie potvrďte svoje heslo, prosím."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
-        "Potvrďte, prosím, vaše heslo pre automatické uzamknutie pomocou vášho hesla."
+        "Ak chcete nastaviť automatické uzamknutie pomocou hesla, potvrďte vaše heslo, prosím."
       ],
       "Please confirm your password in order to unregister your current lock.": [
-        "Potvrďte, prosím, vaše heslo pre zrušenie aktuálneho zámku."
+        "Ak chcete zrušiť aktuálny zámok, potvrďte vaše heslo, prosím."
       ],
       "Please confirm your password in order to update the auto-lock time.": [
-        "Potvrďte, prosím, vaše heslo pre aktualizáciu času automatického uzamknutia."
+        "Ak chcete aktualizovať čas automatického uzamknutia, potvrďte vaše heslo, prosím."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "Potvrďte, prosím, svoj PIN kód pre zrušenie registrácie aktuálneho zámku."
+        "Potvrďte svoj PIN kód na zrušenie registrácie aktuálneho zámku, prosím."
       ],
       "Please confirm your PIN code to edit this setting.": [
-        "Potvrďte váš PIN kód na úpravu tohto nastavenia"
+        "Potvrďte váš PIN kód na úpravu tohto nastavenia, prosím."
       ],
       "Please confirm your second password": [
-        "Potvrďte vaše druhé heslo, prosím"
+        "Potvrďte vaše druhé heslo, prosím."
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
-        "Potvrďte, prosím, vaše druhé heslo pre automatické uzamknutie pomocou biometrie."
+        "Na automatické uzamknutie pomocou biometrie potvrďte svoje druhé heslo, prosím."
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
-        "Potvrďte, prosím, vaše druhé heslo pre automatické uzamknutie pomocou vášho hesla."
+        "Na automatické uzamknutie pomocou vášho hesla potvrďte svoje druhé heslo, prosím."
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "Potvrďte, prosím, svoje druhé heslo na povolenie offline režimu"
+        "Na povolenie offline režimu potvrďte svoje druhé heslo, prosím."
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "Potvrďte, prosím, vaše druhé heslo, aby ste mohli exportovať vaše údaje z ${ PASS_APP_NAME }"
+        "Na export vašich údajov z aplikácie ${ PASS_APP_NAME } potvrďte svoje druhé heslo, prosím."
       ],
       "Please confirm your second password in order to unregister your current lock.": [
-        "Potvrďte, prosím, vaše druhé heslo pre zrušenie vášho aktuálneho zámku."
+        "Na zrušenie vášho aktuálneho zámku potvrďte svoje druhé heslo, prosím."
       ],
       "Please confirm your second password in order to update the auto-lock time.": [
-        "Potvrďte, prosím, vaše druhé heslo pre aktualizovanie času automatického uzamknutia."
+        "Na aktualizáciu času automatického uzamknutia potvrďte svoje druhé heslo, prosím."
       ],
       "Please consider leaving a review.": [
         "Zvážte napísanie recenzie, prosím."
@@ -3008,25 +3008,25 @@
         "Nezatvárajte toto okno, prosím"
       ],
       "Please enter your current PIN code to continue": [
-        "Pre pokračovanie zadajte váš aktuálny PIN kód"
+        "Ak chcete pokračovať, zadajte váš aktuálny PIN kód, prosím."
       ],
       "Please enter your extra password to start using ${ PASS_SHORT_APP_NAME }.": [
-        "Zadajte, prosím, vaše dodatočné heslo, aby ste mohli začať používať ${ PASS_SHORT_APP_NAME }."
+        "Ak chcete začať používať ${ PASS_SHORT_APP_NAME }, zadajte vaše dodatočné heslo, prosím."
       ],
       "Please follow the steps below to set up your domain.": [
         "Pre nastavenie domény postupujte podľa nižšie uvedených krokov."
       ],
       "Please keep ${ PASS_APP_NAME } open so the clipboard can be automatically cleared.": [
-        "Ponechajte aplikáciu ${ PASS_APP_NAME } otvorenú, aby sa schránka mohla automaticky vymazať."
+        "Ponechajte aplikáciu ${ PASS_APP_NAME } otvorenú, aby sa schránka mohla automaticky vymazať, prosím."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
-        "Počas importu údajov nechajte toto okno otvorené. Tento proces môže trvať niekoľko minút."
+        "Počas importu údajov nechajte toto okno otvorené, prosím. Tento proces môže trvať niekoľko minút."
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "Nechajte prehliadač otvorený, aby sa schránka mohla automaticky vymazať."
+        "Nechajte prehliadač otvorený, aby sa schránka mohla automaticky vyčistiť, prosím."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Uistite sa, prosím, že predtým aktívne okno je tam, kde chcete automaticky vyplniť údaje, a že kurzor je umiestnený v prihlasovacom poli."
+        "Uistite sa, že predtým aktívne okno je to, do ktorého chcete automaticky zadávať údaje, a že kurzor bol umiestnený v prihlasovacom poli, prosím."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "Upozorňujeme, že po vymazaní sa alias nedá obnoviť. Nechcete alias radšej deaktivovať?"
@@ -3035,10 +3035,10 @@
         "Upozorňujeme, že po vymazaní sa alias nedá obnoviť. Alias je už deaktivovaný a nebude preposielať emaily do vašej poštovej schránky"
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
-        "Použite, prosím, celú cestu k doméne, napríklad moja-doména.sk alebo moja-subdoména.moja-doména.sk, ak používate subdoménu."
+        "Použite celú cestu k doméne, napríklad moja-domena.sk alebo moja-subdomena.moja-domena.sk, ak používate subdoménu, prosím."
       ],
       "Press Enter to copy": [
-        "Pre skopírovanie stlačte Enter"
+        "Na skopírovanie stlačte Enter"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
         "Chránené naším pokročilým programom na ochranu účtov ${ PROTON_SENTINEL_LINK }"
@@ -3050,13 +3050,13 @@
         "Rýchle automatické vyplnenie vašich identít."
       ],
       "Quickly autofill your saved credentials.": [
-        "Rýchle automatické vyplnenie vašich uložených prihlasovacích údajov."
+        "Rýchlo automaticky vyplňte svoje uložené prihlasovacie údaje."
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
         "Zoradené podľa poľa (najskôr názov, potom používateľské meno alebo email, webová stránka, poznámky) a presnosti zhody (presná zhoda, začína na, obsahuje)."
       ],
       "Read item": [
-        "Prečítať položku"
+        "Prečítaná položka"
       ],
       "Reconnect": [
         "Znovu pripojiť"
@@ -3080,7 +3080,7 @@
         "Registrácia uzamknutia pomocou PIN zlyhala"
       ],
       "Removing all inactive secure links...": [
-        "Odstraňujem všetky neaktívne odkazy..."
+        "Odstraňujem všetky neaktívne bezpečné odkazy..."
       ],
       "Removing extra password...": [
         "Odstraňovanie dodatočného hesla..."
@@ -3092,7 +3092,7 @@
         "Resetovanie histórie natrvalo vymaže všetky predchádzajúce verzie položky a nebude možné ich vrátiť späť."
       ],
       "Restored item from trash": [
-        "Položka obnovená z koša"
+        "Položka obnovená z Koša"
       ],
       "Restoring items from trash": [
         "Obnovenie položiek z koša"
@@ -3101,7 +3101,7 @@
         "Obnovovanie položiek z koša..."
       ],
       "Right-click the extension icon and select \"Manage extension\". Navigate to \"Permissions & data\" and enable site permissions.": [
-        "Kliknite pravým tlačidlom na ikonu rozšírenia a vyberte možnosť „Spravovať rozšírenie“. Prejdite na „Povolenia a údaje“ a povoľte oprávnenia pre web."
+        "Kliknite pravým tlačidlom na ikonu rozšírenia a vyberte možnosť „Spravovať rozšírenie“. Prejdite na „Oprávnenia a údaje“ a povoľte oprávnenia pre web."
       ],
       "Right-click the extension icon and select \"Manage extension\". Navigate to \"Site access\" and enable site permissions.": [
         "Kliknite pravým tlačidlom na ikonu rozšírenia a vyberte možnosť „Spravovať rozšírenie“. Prejdite na „Prístup k webu“ a povoľte oprávnenia pre web."
@@ -3113,7 +3113,7 @@
         "Uložiť prístupový kľúč"
       ],
       "Scan to download": [
-        "Naskenovaním stiahnite"
+        "Naskenujte a stiahnite"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "Naskenujte a stiahnite si aplikáciu ${ PASS_APP_NAME } pre iOS a Android"
@@ -3131,7 +3131,7 @@
         "Vyberte, kam sa majú importované trezory uložiť."
       ],
       "Selected items permanently deleted": [
-        "Vybrané položky boli natrvalo odstránené"
+        "Vybrané položky boli natrvalo vymazané"
       ],
       "Selected items successfully moved to trash": [
         "Vybrané položky boli úspešne presunuté do koša"
@@ -3143,7 +3143,7 @@
         "Servery sú nedostupné"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servery sú nedostupné. Skúste to prosím o pár minút"
+        "Servery sú nedostupné. Skúste to znova o pár minút, prosím."
       ],
       "Session timed out": [
         "Relácia vypršala"
@@ -3170,16 +3170,16 @@
         "Prihlasujeme vás"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "Poznámka SimpleLogin je uložená na rovnakom mieste, ako adresa aliasu a hoci je v nečinnosti chránená šifrovaním, nie je šifrovaná E2E, čo znamená, že ju môže čítať ktokoľvek, kto má prístup k databáze SimpleLogin."
+        "Poznámka SimpleLogin je uložená spolu s adresou aliasu na rovnakom mieste a hoci je v nečinnosti chránená šifrovaním, nie je šifrovaná E2E, čo znamená, že ju môže čítať ktokoľvek, kto má prístup k databáze SimpleLogin."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Keď budete nabudúce potrebovať alias, jednoducho použite ${ emailBold }: pri prvom prijatí emailu sa vytvorí ${ automaticallyBold }. Ak chcete mať detailnejšiu kontrolu, môžete definovať aj ${ rulesHyperLink }."
       ],
       "Some members have an access expiration": [
-        "Niektorí členovia majú prístup s obmedzenou platnosťou"
+        "Niektorí členovia majú expiráciu prístupu"
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
-        "Na spustenie ${ PASS_APP_NAME } v režime offline budete vaše ${ BRAND_NAME } heslo."
+        "Na spustenie ${ PASS_APP_NAME } v režime offline budete potrebovať vaše heslo k ${ BRAND_NAME }."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
         "Na spustenie ${ PASS_APP_NAME } v režime offline budete potrebovať vaše záložné heslo."
@@ -3194,19 +3194,19 @@
         "Všetky položky boli úspešne exportované"
       ],
       "Successfully left the item": [
-        "Položka bola úspešne opustená"
+        "Položku sa podarilo opustiť."
       ],
       "Successfully left the vault": [
-        "Úspešne ste opustili trezor"
+        "Úspešne ste opustili trezor."
       ],
       "Successfully synced all vaults": [
         "Všetky trezory boli úspešne synchronizované"
       ],
       "Suggested": [
-        "Odporúčané"
+        "Navrhnuté"
       ],
       "Switch to another folder or create an item in this folder": [
-        "Prepnite sa do iného priečinka alebo vytvorte položku v tomto priečinku"
+        "Prepnite sa do iného priečinka alebo vytvorte položku v tomto priečinku."
       ],
       "Switch to another vault or create an item in this vault": [
         "Prepnite sa do iného trezora alebo vytvorte položku v tomto trezore"
@@ -3233,10 +3233,10 @@
         "Export bude obsahovať iba trezory, ktoré vlastníte."
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "Exportovaný súbor bude šifrovaný pomocou PGP a vyžaduje silnú prístupovú frázu."
+        "Exportovaný súbor bude zašifrovaný pomocou PGP a vyžaduje silnú prístupovú frázu."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Informácie, ktoré boli zverejnené, unikli zo služby tretej strany. Vaše informácie o účte ${ BRAND_NAME } zostávajú zabezpečené a zašifrované. ${ learnMoreLink }"
+        "Odhalené informácie unikli zo služby tretej strany. Vaše informácie o účte ${ BRAND_NAME } zostávajú zabezpečené a zašifrované. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "Na použitie ${ PASS_APP_NAME } bude vyžadované dodatočné heslo. Funguje ako dodatočné heslo k vášmu heslu pre ${ BRAND_NAME }."
@@ -3247,7 +3247,7 @@
       "The following ${ totalIgnored } item could not be imported:": [
         "Nasledujúcu ${ totalIgnored } položku nebolo možné importovať:",
         "Nasledujúce ${ totalIgnored } položky nebolo možné importovať:",
-        "Nasledujúcich ${ totalIgnored } položiek nebolo možné importovať:",
+        "Nasledujúcej ${ totalIgnored } položky nebolo možné importovať:",
         "Nasledujúcich ${ totalIgnored } položiek nebolo možné importovať:"
       ],
       "The group is invited to a vault.": [
@@ -3266,10 +3266,10 @@
         "Potom môžete prejsť na stránku ${ url } a skopírovať si pokyny, ktoré pošlete svojmu AI agentovi."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Tento export bude nezašifrovaný a ktokoľvek s prístupom k vášmu exportovanému súboru uvidí vaše heslá. Z bezpečnostných dôvodov ho po skončení používania vymažte."
+        "Tento export bude nešifrovaný a ktokoľvek s prístupom k vášmu exportovanému súboru uvidí vaše heslá. Z bezpečnostných dôvodov ho po skončení používania vymažte, prosím."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
-        "Táto funkcia je momentálne experimentálna na platforme Linux. Uistite sa, prosím, že váš systém je aktuálny."
+        "Táto funkcia je momentálne experimentálna na platforme Linux. Uistite sa, že váš systém je aktuálny, prosím."
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
         "Táto funkcia nie je vo vašom pláne podporovaná. Ak k nej chcete získať prístup, kontaktujte svojho správcu."
@@ -3278,13 +3278,13 @@
         "Táto funkcia nie je vo vašom pláne podporovaná. Ak ju chcete odomknúť pre svoju organizáciu, zvýšte úroveň."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
-        "Táto funkcia vyžaduje, aby bola počas inštalácie nainštalovaná a spustená desktopová aplikácia ${ PASS_APP_NAME }."
+        "Táto funkcia vyžaduje, aby bola počas nastavenia nainštalovaná a spustená desktopová aplikácia ${ PASS_APP_NAME }."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
         "Táto položka zatiaľ nie je s nikým zdieľaná. Pozvite ľudí, s ktorými ju chcete zdieľať."
       ],
       "This mailbox will use your previous email.": [
-        "Táto schránka bude používať váš predchádzajúci email."
+        "Táto poštová schránka bude používať váš predchádzajúci email."
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
         "Týka sa to len používateľov s rolou Čitateľ. Editori a správcovia vidia heslá vždy."
@@ -3293,7 +3293,7 @@
         "Táto operácia je nezvratná."
       ],
       "This operation is irreversible. All aliases using the domain ${ domainTextBold } will be deleted. Please note that once deleted, aliases can't be restored.": [
-        "Táto operácia je nezvratná. Všetky aliasy používajúce doménu ${ domainTextBold } budú vymazané. Upozorňujeme, že po odstránení nebude možné aliasy obnoviť."
+        "Táto operácia je nezvratná. Všetky aliasy používajúce doménu ${ domainTextBold } budú vymazané. Upozorňujeme, že po vymazaní nebude možné aliasy obnoviť."
       ],
       "This option is currently not available on your browser.": [
         "Táto možnosť nie je vo vašom prehliadači momentálne k dispozícii."
@@ -3314,7 +3314,7 @@
         "Táto verzia bude pridaná do histórie ako najnovšia verzia."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
-        "Tým zamietnete zariadenie **${ name }**, ktoré sa **${ date }** pokúsilo prihlásiť k vášmu ${ BRAND_NAME } účtu."
+        "Tým zamietnete zariadenie **${ name }**, ktoré sa **${ date }** pokúsilo prihlásiť do vášho účtu ${ BRAND_NAME }."
       ],
       "To configure shortcuts, go to about:addons in Firefox and select \"Manage Extension Shortcuts\"": [
         "Ak chcete nakonfigurovať klávesové skratky, prejdite vo Firefoxe na stránku about:addons a vyberte možnosť „Spravovať klávesové skratky doplnkov“"
@@ -3326,22 +3326,22 @@
         "Ak chcete, aby vaša osobná emailová adresa zostala skrytá, môžete si vytvoriť alias kontaktu, ktorý vašu adresu zamaskuje."
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "Ak chcete migrovať údaje z iného správcu hesiel, prejdite do správcu hesiel, exportujte svoje údaje a potom ich nahrajte do ${ PASS_APP_NAME }. Po importovaní údajov odstráňte exportovaný súbor."
+        "Ak chcete migrovať údaje z iného správcu hesiel, prejdite do správcu hesiel, exportujte svoje údaje a potom ich nahrajte do ${ PASS_APP_NAME }. Po importovaní údajov vymažte exportovaný súbor."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
-        "Ak chcete skontrolovať importované údaje, kliknite na ikonu ${ PASS_APP_NAME } v nástrojovom paneli prehliadača."
+        "Ak chcete skontrolovať importované údaje, kliknite na ikonu ${ PASS_APP_NAME } v paneli nástrojov prehliadača."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
         "Na nastavenie odomknutia pomocou biometrických údajov vyžaduje aplikácia ${ PASS_APP_NAME } nové povolenie prehliadača."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
-        "Na nastavenie odomykania pomocou biometrických údajov vyžaduje ${ PASS_APP_NAME } nové povolenie prehliadača. Po ich udelení sa rozšírenie znovu načíta. Následne znovu otvorte túto stránku, prosím."
+        "Na nastavenie odomykania pomocou biometrických údajov vyžaduje ${ PASS_APP_NAME } nové povolenie prehliadača. Po jeho udelení sa rozšírenie znovu načíta. Následne znovu otvorte túto stránku, prosím."
       ],
       "Try reloading or reinstalling the extension and make sure your browser and ${ PASS_SHORT_APP_NAME } are up-to-date.": [
         "Skúste znovu načítať alebo preinštalovať rozšírenie a uistite sa, že váš prehliadač a ${ PASS_SHORT_APP_NAME } sú aktuálne."
       ],
       "Unable to copy to clipboard": [
-        "Nedá sa kopírovať do schránky"
+        "Nedá sa kopírovať do schránky."
       ],
       "Unconfigured": [
         "Nenastavený"
@@ -3356,7 +3356,7 @@
         "Odomknite ${ PASS_APP_NAME } pre prístup k svojim prístupovým kľúčom"
       ],
       "Unlock ${ PASS_APP_NAME } to save this passkey": [
-        "Odomknite ${ PASS_APP_NAME } pre uloženie tohoto prístupového kľúča"
+        "Odomknite ${ PASS_APP_NAME } na uloženie tohto prístupového kľúča"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
         "Odomknúť ${ PASS_SHORT_APP_NAME } pomocou biometrie"
@@ -3374,7 +3374,7 @@
         "Odomknúť ${ PASS_SHORT_APP_NAME } pomocou vášho druhého hesla"
       ],
       "Unlock it with your PIN to access the settings": [
-        "Ak chcete získať prístup k nastaveniam, odomknite ho pomocou PIN kódu"
+        "Ak chcete získať prístup k nastaveniam, odomknite ju zadaním PIN."
       ],
       "unlock the browser extension": [
         "odomknúť rozšírenie prehliadača"
@@ -3389,28 +3389,28 @@
         "Aktualizovať prihlásenie"
       ],
       "Updated ${ updated } of ${ payload.targetCount } member": [
-        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
-        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
-        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
-        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }"
+        "Aktualizovaný ${ updated } z ${ payload.targetCount } člena",
+        "Aktualizovaní ${ updated } z ${ payload.targetCount } členov",
+        "Aktualizovaných ${ updated } z ${ payload.targetCount } členov",
+        "Aktualizovaných ${ updated } z ${ payload.targetCount } členov"
       ],
       "Updated item": [
         "Aktualizovaná položka"
       ],
       "Updating vault organization...": [
-        "Aktualizuje sa organizácia trezoru..."
+        "Aktualizuje sa usporiadanie trezorov..."
       ],
       "Upgrade ${ PASS_APP_NAME }": [
-        "Upgradovať ${ PASS_APP_NAME }"
+        "Zvýšiť úroveň ${ PASS_APP_NAME }"
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Inovujte teraz pre odomknutie prémiových funkcií"
+        "Zvýšte úroveň teraz a odomknite prémiové funkcie"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Navýšte úroveň na verziu ${ PASS_APP_NAME } Plus, aby ste mohli vytvárať prístupové tokeny a využívať ${ PASS_APP_NAME } programovo."
+        "Zvýšte úroveň na plán ${ PASS_APP_NAME } Plus, aby ste mohli vytvárať prístupové tokeny a využívať ${ PASS_APP_NAME } programovo."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "Pre vytvorenie viacerých trezorov prejdite na platený plán."
+        "Ak chcete vytvoriť viacero trezorov, zvýšte úroveň na platený plán."
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Ak chcete vytvárať prístupové tokeny a používať ${ PASS_APP_NAME } programovo, zvýšte úroveň plánu."
@@ -3419,22 +3419,22 @@
         "Použiť biometrické údaje na odomknutie"
       ],
       "User's access removed": [
-        "Prístup používateľa bol odstránený"
+        "Prístup používateľa bol odstránený."
       ],
       "User's access successfully updated": [
         "Prístup používateľa bol úspešne aktualizovaný"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Trezor \"${ payload.content.name }\" bol úspešne odstránený"
+        "Trezor „${ payload.content.name }“ bol úspešne vymazaný"
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "Trezor \"${ payload.share.content.name }\" bol úspešne vytvorený"
+        "Trezor „${ payload.share.content.name }“ bol úspešne vytvorený"
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "Trezor \"${ payload.share.content.name }\" bol úspešne aktualizovaný"
+        "Trezor „${ payload.share.content.name }“ bol úspešne aktualizovaný"
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "Trezor \"${ share.content.name }\" bol odstránený."
+        "Trezor „${ share.content.name }“ bol odstránený."
       ],
       "Vault access granted": [
         "Prístup do trezora bol povolený"
@@ -3445,7 +3445,7 @@
       "Vault sharing: ${ vaultMembersCount } member": [
         "Zdieľanie trezora: ${ vaultMembersCount } člen",
         "Zdieľanie trezora: ${ vaultMembersCount } členovia",
-        "Zdieľanie trezora: ${ vaultMembersCount } členov",
+        "Zdieľanie trezora: ${ vaultMembersCount } člena",
         "Zdieľanie trezora: ${ vaultMembersCount } členov"
       ],
       "Verification code": [
@@ -3458,10 +3458,10 @@
         "Čitateľ"
       ],
       "Viewers can still autofill. They can't however see or copy passwords.": [
-        "Používatelia s rolou Čitateľ môžu naďalej používať automatické vypĺňanie. Heslá však nemôžu zobraziť ani skopírovať."
+        "Používatelia s rolou Čitateľ môžu naďalej používať automatické vypĺňanie. Heslá však nemôžu vidieť ani skopírovať."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "Máme problém so synchronizáciou údajov do vášho lokálneho úložiska. Uistite sa, prosím, že máte dostatok miesta na disku pre správne fungovanie ${ PASS_SHORT_APP_NAME }."
+        "Máme problém so synchronizáciou údajov do vášho lokálneho úložiska. Uistite sa, prosím, že máte dostatok miesta na disku na správne fungovanie ${ PASS_SHORT_APP_NAME }."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "Zaznamenali sme, že máte ${ aliasCount } alias, ktorý je prítomný v SimpleLogin, ale chýba v ${ PASS_APP_NAME }. Chcete ho importovať?",
@@ -3473,10 +3473,10 @@
         "Týždeň"
       ],
       "We’ve sent a verification code to ${ email }. Please enter it below:": [
-        "Odoslali sme overovací kód na adresu ${ email }. Zadajte ho, prosím, nižšie:"
+        "Odoslali sme overovací kód na adresu ${ email }. Zadajte ho nižšie, prosím:"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "Pri vytváraní/úprave prihlásenia na ${ PASS_APP_NAME } bude vstupné pole 'používateľské meno' vždy viditeľné ."
+        "Pri vytváraní/úprave prihlásenia v aplikácii ${ PASS_APP_NAME } bude vstupné pole „používateľské meno“ vždy viditeľné."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Ak je táto funkcia povolená, môžete naďalej pristupovať k svojim údajom ${ PASS_SHORT_APP_NAME }, aj keď stratíte pripojenie k internetu alebo ak sú servery ${ BRAND_NAME } nedostupné."
@@ -3512,31 +3512,31 @@
         "Prístup offline môžete kedykoľvek nastaviť v nastaveniach ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
-        "Nemôžete zmeniť schránku pre tento alias."
+        "Nemôžete zmeniť poštové schránky pre tento alias."
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
-        "Máte ${ aliasCount } alias, ktorý sa nachádza v SimpleLogin, ale chýba v ${ PASS_APP_NAME }. Chcete ho synchronizovať?",
-        "Máte ${ aliasCount } aliasy, ktoré sa nachádzajú v SimpleLogin, ale chýbajú v ${ PASS_APP_NAME }. Chcete ich synchronizovať?",
-        "Máte ${ aliasCount } aliasov, ktoré sa nachádzajú v SimpleLogin, ale chýbajú v ${ PASS_APP_NAME }. Chcete ich synchronizovať?",
-        "Máte ${ aliasCount } aliasov, ktoré sa nachádzajú v SimpleLogin, ale chýbajú v ${ PASS_APP_NAME }. Chcete ich synchronizovať?"
+        "Máte ${ aliasCount } alias, ktorý sa nachádza v aplikácii SimpleLogin, ale chýba v aplikácii ${ PASS_APP_NAME }. Chcete ho synchronizovať?",
+        "Máte ${ aliasCount } aliasy, ktoré sa nachádzajú v aplikácii SimpleLogin, ale chýbajú v aplikácii ${ PASS_APP_NAME }. Chcete ich synchronizovať?",
+        "Máte ${ aliasCount } aliasov, ktoré sa nachádzajú v aplikácii SimpleLogin, ale chýbajú v aplikácii ${ PASS_APP_NAME }. Chcete ich synchronizovať?",
+        "Máte ${ aliasCount } aliasov, ktoré sa nachádzajú v aplikácii SimpleLogin, ale chýbajú v aplikácii ${ PASS_APP_NAME }. Chcete ich synchronizovať?"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
-        "Na vyskúšanie týchto a mnohých ďalších prémiových funkcií vám zostáva ${ daysRemaining } deň.",
-        "Na vyskúšanie týchto a mnohých ďalších prémiových funkcií vám zostávajú ${ daysRemaining } dni",
-        "Na vyskúšanie týchto a mnohých ďalších prémiových funkcií vám zostáva ${ daysRemaining } dní",
-        "Na vyskúšanie týchto a mnohých ďalších prémiových funkcií vám zostáva ${ daysRemaining } dní"
+        "Na vyskúšanie týchto a ďalších prémiových funkcií vám zostáva ${ daysRemaining } deň.",
+        "Na vyskúšanie týchto a ďalších prémiových funkcií vám zostávajú ${ daysRemaining } dni.",
+        "Na vyskúšanie týchto a ďalších prémiových funkcií vám zostáva ${ daysRemaining } dňa.",
+        "Na vyskúšanie týchto a ďalších prémiových funkcií vám zostáva ${ daysRemaining } dní."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "Prekročili ste počet trezorov zahrnutých vo vašom predplatnom. Položky je možné presunúť iba do vašich prvých dvoch trezorov. Pre presúvanie položiek medzi všetkými trezormi navýšte svoje predplatné."
+        "Prekročili ste počet trezorov zahrnutých vo vašom predplatnom. Položky je možné presunúť iba do vašich prvých dvoch trezorov. Ak chcete presúvať položky medzi všetkými trezormi, zvýšte úroveň svojho predplatného."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "Prekročili ste počet trezorov zahrnutých vo vašom predplatnom. Nové položky je možné vytvárať len vo vašich prvých dvoch trezoroch. Pre vytvorenie položiek vo všetkých trezoroch navýšte svoje predplatné."
+        "Prekročili ste počet trezorov zahrnutých vo vašom predplatnom. Nové položky je možné vytvárať len vo vašich prvých dvoch trezoroch. Ak chcete vytvárať nové položky vo všetkých trezoroch, zvýšte úroveň predplatného."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "Dosiahli ste limit aliasov, ktoré môžete vytvoriť. Vytvorte neobmedzený počet aliasov po navýšení predplatného."
+        "Dosiahli ste limit aliasov, ktoré môžete vytvoriť. Po zvýšení úrovne predplatného môžete vytvárať neobmedzený počet aliasov."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
-        "Dosiahli ste limit platobných kariet, ktoré môžete vytvoriť. Vytvorte neobmedzený počet platobných kariet po upgrade predplatného."
+        "Dosiahli ste limit platobných kariet, ktoré môžete vytvoriť. Vytvorte neobmedzený počet platobných kariet, keď zvýšite úroveň predplatného."
       ],
       "You have reached the limit of vaults you can create.": [
         "Dosiahli ste limit trezorov, ktoré môžete vytvoriť."
@@ -3548,7 +3548,7 @@
         "Túto kartu môžete zatvoriť."
       ],
       "You may need to grant accessibility permission to ${ PASS_APP_NAME }.": [
-        "Možno budete musieť udeliť povolenie na prístup aplikácii ${ PASS_APP_NAME }."
+        "Možno budete musieť udeliť povolenie na prístupnosť aplikácii ${ PASS_APP_NAME }."
       ],
       "You need a vault with edit permission before you can import items.": [
         "Pred importom položiek potrebujete trezor s oprávnením k úpravám."
@@ -3572,13 +3572,13 @@
         "V prípade týchto emailových adries vám budú zasielané oznámenia o úniku údajov."
       ],
       "You will be notified of data breaches for this email address.": [
-        "Na túto emailovú adresu vám budú zasielané oznámenia o úniku údajov."
+        "O únikoch údajov týkajúcich sa tejto emailovej adresy vám budeme zasielať oznámenia."
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
         "V prípade týchto emailových adries vám už nebudú zasielané oznámenia o úniku údajov."
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "Na túto emailovú adresu vám už nebudú zasielané oznámenia o úniku údajov."
+        "O únikoch údajov týkajúcich sa tejto emailovej adresy vám už nebudeme posielať oznámenia."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
         "Už nebudete mať prístup k zdieľaniu, 2FA a ďalším pokročilým funkciám v aplikácii ${ PASS_APP_NAME }"
@@ -3587,7 +3587,7 @@
         "V aplikácii ${ PASS_APP_NAME } už nebudete mať prístup k zdieľaniu, 2FA, platobnej karte a ďalším pokročilým funkciám."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
-        "Tento PIN kód použijete na odomknutie aplikácie ${ PASS_APP_NAME } , keď sa po určitom čase nečinnosti automaticky uzamkne."
+        "Tento PIN kód použijete na odomknutie aplikácie ${ PASS_APP_NAME }, keď sa po určitom čase nečinnosti automaticky uzamkne."
       ],
       "You're about to create": [
         "Chystáte sa vytvoriť"
@@ -3599,10 +3599,10 @@
         "Vaša relácia ${ PASS_APP_NAME } je uzamknutá"
       ],
       "Your access will be removed on ${ expirationDate }": [
-        "Váš prístup bude odobratý dňa ${ expirationDate }"
+        "Váš prístup bude odstránený dňa ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "Váš účet je obmedzený, pretože vaša organizácia vynútila dvojstupňové overenie. Povoľte dvojstupňové overenie v nastaveniach účtu alebo kontaktujte svojho správcu."
+        "Váš účet je obmedzený, pretože vaša organizácia vynútila dvojstupňové overenie. Povoľte dvojstupňové overenie v nastaveniach účtu alebo kontaktujte svojho správcu, prosím."
       ],
       "your domain": [
         "vaša doména"
@@ -3614,10 +3614,10 @@
         "Vaše informácie boli nájdené dňa ${ displayedDate }"
       ],
       "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
-        "Vaša organizácia neumožňuje používanie kódov 2FA uložených v ${ PASS_APP_NAME }"
+        "Vaša organizácia neumožňuje používanie kódov 2FA uložených v aplikácii ${ PASS_APP_NAME }."
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Vaša organizácia neumožňuje používanie prístupových kľúčov uložených v ${ PASS_APP_NAME }"
+        "Vaša organizácia neumožňuje používanie prístupových kľúčov uložených v aplikácii ${ PASS_APP_NAME }."
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Vaša organizácia vyžaduje, aby ste zabezpečili svoj prístup k ${ PASS_APP_NAME }"
@@ -3646,8 +3646,8 @@
       ],
       "${ config.options.length } character": [
         "${ config.options.length } znak",
-        "${ config.options.length } znakov",
         "${ config.options.length } znaky",
+        "${ config.options.length } znaku",
         "${ config.options.length } znakov"
       ],
       "${ config.options.wordCount } word": [
@@ -3659,7 +3659,7 @@
       "${ count } item": [
         "${ count } položka",
         "${ count } položky",
-        "${ count } položiek",
+        "${ count } položky",
         "${ count } položiek"
       ],
       "${ days } day": [
@@ -3678,9 +3678,9 @@
         "${ forwardedEmails }, ${ repliedEmails }, ${ blockedEmails } za posledných 14 dní."
       ],
       "${ hours } hour": [
+        "${ hours } hodina",
         "${ hours } hodiny",
         "${ hours } hodiny",
-        "${ hours } hodín",
         "${ hours } hodín"
       ],
       "${ length }/${ maxLength } characters": [
@@ -3713,13 +3713,13 @@
       "${ secureLinksCount } secure link": [
         "${ secureLinksCount } bezpečný odkaz",
         "${ secureLinksCount } bezpečné odkazy",
-        "${ secureLinksCount } bezpečných odkazov",
+        "${ secureLinksCount } bezpečného odkazu",
         "${ secureLinksCount } bezpečných odkazov"
       ],
       "${ usageCount } login": [
         "${ usageCount } prihlásenie",
         "${ usageCount } prihlásenia",
-        "${ usageCount } prihlásení",
+        "${ usageCount } prihlásenia",
         "${ usageCount } prihlásení"
       ],
       "${ years } year": [
@@ -3735,7 +3735,7 @@
         "1 hodine"
       ],
       "1 minute": [
-        "1 minúte"
+        "1 minúta"
       ],
       "1 month": [
         "1 mesiac"
@@ -3747,13 +3747,13 @@
         "1 rok"
       ],
       "10 minutes": [
-        "10 minútach"
+        "10 minút"
       ],
       "14 days": [
         "14 dní"
       ],
       "15 minutes": [
-        "15 minútach"
+        "15 minút"
       ],
       "15 seconds": [
         "15 sekundách"
@@ -3777,13 +3777,13 @@
         "30 dní"
       ],
       "30 minutes": [
-        "30 minútach"
+        "30 minút"
       ],
       "30 seconds": [
-        "30 sekundách"
+        "30 sekúnd"
       ],
       "5 minutes": [
-        "5 minútach"
+        "5 minút"
       ],
       "7 days": [
         "7 dní"
@@ -3792,7 +3792,7 @@
         "A-Z"
       ],
       "Access expires": [
-        "Platnosť prístupu vyprší"
+        "Prístup vyprší"
       ],
       "Access settings": [
         "Nastavenia prístupu"
@@ -3825,7 +3825,7 @@
         "Adresa"
       ],
       "Address details": [
-        "Detaily adresy"
+        "Podrobnosti adresy"
       ],
       "Advanced": [
         "Pokročilé"
@@ -3849,7 +3849,7 @@
         "Všetky položky"
       ],
       "Allow viewers to see passwords": [
-        "Umožnite čitateľom zobraziť heslá"
+        "Povoliť čitateľom zobraziť heslá"
       ],
       "Alphabetical": [
         "Abecedne"
@@ -3885,7 +3885,7 @@
         "Automatické ukladanie"
       ],
       "Autosuggest": [
-        "Automatické navrhovanie"
+        "Automatický návrh"
       ],
       "Backup password": [
         "Záložné heslo"
@@ -3900,7 +3900,7 @@
         "Základná"
       ],
       "Basic Auth autofill": [
-        "Automatické vyplnenie Basic Auth"
+        "Automatické vypĺňanie Basic Auth"
       ],
       "Biometrics": [
         "Biometria"
@@ -3957,7 +3957,7 @@
         "Potvrdiť názov trezoru"
       ],
       "Contact created ${ time } ago.": [
-        "Kontakt vytvorený pred ${ time }"
+        "Kontakt vytvorený pred ${ time }."
       ],
       "Contact details": [
         "Kontaktné údaje"
@@ -4023,7 +4023,7 @@
         "Vlastný dátum…"
       ],
       "Custom expiration (minutes)": [
-        "Vlastná exspirácia (minúty)"
+        "Vlastná expirácia (minúty)"
       ],
       "Custom Items": [
         "Vlastné položky"
@@ -4044,7 +4044,7 @@
         "Zariadenie"
       ],
       "Display": [
-        "Zobraziť"
+        "Zobrazenie"
       ],
       "Display name": [
         "Zobrazované meno"
@@ -4110,13 +4110,13 @@
         "Presná zhoda URL"
       ],
       "Expiration date": [
-        "Koniec platnosti "
+        "Dátum expirácie"
       ],
       "Expired": [
-        "Vypršal"
+        "Expirovaný"
       ],
       "Expired tokens (${ expired.length })": [
-        "Exspirované tokeny (${ expired.length })"
+        "Expirované tokeny (${ expired.length })"
       ],
       "Expires in": [
         "Vyprší o"
@@ -4128,7 +4128,7 @@
         "Export"
       ],
       "Extra fields": [
-        "Vlastné polia"
+        "Extra polia"
       ],
       "Extra password": [
         "Dodatočné heslo"
@@ -4179,13 +4179,13 @@
         "Všeobecné CSV"
       ],
       "Get Started": [
-        "Začíname"
+        "Začať"
       ],
       "Grant": [
         "Povoliť"
       ],
       "Hidden": [
-        "Skrytý"
+        "Skryté"
       ],
       "Hide password": [
         "Skryť heslo"
@@ -4209,7 +4209,7 @@
         "IBAN"
       ],
       "ID Card": [
-        "ID karta"
+        "Občiansky preukaz"
       ],
       "ID Card number": [
         "Číslo občianskeho preukazu"
@@ -4221,7 +4221,7 @@
         "Identita"
       ],
       "Identity autofill": [
-        "Automatické vyplnenie identity"
+        "Automatické vypĺňanie identity"
       ],
       "Import": [
         "Import"
@@ -4257,7 +4257,7 @@
         "Info"
       ],
       "Instagram handle": [
-        "Používateľské meno v Instagrame"
+        "Prezývka Instagram"
       ],
       "Invitations": [
         "Pozvánky"
@@ -4284,7 +4284,7 @@
         "Kľúč"
       ],
       "Key fingerprint": [
-        "Identifikátor kľúča"
+        "Odtlačok prsta kľúča"
       ],
       "Key type": [
         "Typ kľúča"
@@ -4320,13 +4320,13 @@
         "Zistiť viac"
       ],
       "License": [
-        "Licencia"
+        "Vodičský preukaz"
       ],
       "License Key": [
         "Licenčný kľúč"
       ],
       "License number": [
-        "Licenčné číslo"
+        "Číslo vodičského preukazu"
       ],
       "License Number": [
         "Licenčné číslo"
@@ -4341,7 +4341,7 @@
         "Prihlásenie"
       ],
       "Login autofill": [
-        "Automatické vyplnenie prihlasovacích údajov"
+        "Automatické vypĺňanie prihlasovacích údajov"
       ],
       "Logins": [
         "Prihlásenia"
@@ -4368,7 +4368,7 @@
         "dosiahnutý max. počet zobrazení"
       ],
       "Medical Conditions": [
-        "Zdravotný stav"
+        "Zdravotné ťažkosti"
       ],
       "Medical Record": [
         "Zdravotný záznam"
@@ -4440,16 +4440,16 @@
         "Od najnovšieho po najstaršie"
       ],
       "No Activity in the last 14 days.": [
-        "Žiadna aktivita za posledných 14 dní"
+        "Žiadna aktivita za posledných 14 dní."
       ],
       "No history": [
         "Žiadna história"
       ],
       "None": [
-        "Žiadny"
+        "Žiadne"
       ],
       "Not selected": [
-        "Nezvolené"
+        "Nevybraté"
       ],
       "Note": [
         "Poznámka"
@@ -4509,7 +4509,7 @@
         "Heslo"
       ],
       "Password history": [
-        "História hesla"
+        "História hesiel"
       ],
       "Passwords": [
         "Heslá"
@@ -4530,10 +4530,10 @@
         "Osobné údaje"
       ],
       "Personal website": [
-        "Osobná webstránka"
+        "Osobná webová stránka"
       ],
       "PGP-encrypted (recommended)": [
-        "PGP-šifrované (odporúčané)"
+        "PGP-zašifrované (odporúčané)"
       ],
       "Phone number": [
         "Telefónne číslo"
@@ -4575,10 +4575,10 @@
         "Výzva na automatické ukladanie"
       ],
       "Prompt for auto-save when generating passwords": [
-        "Výzva na automatické uloženie pri generovaní hesiel"
+        "Výzva na automatické ukladanie pri generovaní hesiel"
       ],
       "Protect ${ PASS_APP_NAME } with an extra password": [
-        "Chráňte ${ PASS_APP_NAME } ďalším heslom"
+        "Chrániť ${ PASS_APP_NAME } dodatočným heslom"
       ],
       "Public domain": [
         "Verejná doména"
@@ -4587,7 +4587,7 @@
         "Verejný kľúč"
       ],
       "Rate us": [
-        "Ohodnoťte nás"
+        "Ohodnotiť nás"
       ],
       "Recent": [
         "Nedávne"
@@ -4596,7 +4596,7 @@
         "Číslo záznamu"
       ],
       "Reddit handle": [
-        "Používateľské meno Reddit"
+        "Prezývka Reddit"
       ],
       "Regular expression": [
         "Regulárny výraz"
@@ -4620,7 +4620,7 @@
         "Vernostný program"
       ],
       "Routing Number": [
-        "Smerový kód banky"
+        "Smerovací kód banky"
       ],
       "Save passkeys": [
         "Uložiť prístupové kľúče"
@@ -4665,7 +4665,7 @@
         "Vyberte trezor, do ktorého sa budú importovať aliasy SimpleLogin"
       ],
       "Select your password manager": [
-        "Vyberte si vášho správcu hesiel"
+        "Vyberte správcu hesiel"
       ],
       "Selected": [
         "Vybrané"
@@ -4683,7 +4683,7 @@
         "Zdieľať"
       ],
       "Share ID": [
-        "Zdieľať ID"
+        "ID zdieľania"
       ],
       "Shared": [
         "Zdieľané"
@@ -4701,10 +4701,10 @@
         "Zobraziť ikony webových stránok"
       ],
       "Social security": [
-        "Rodné číslo (číslo sociálneho poistenia)"
+        "Sociálne zabezpečenie"
       ],
       "Social Security": [
-        "Rodné číslo (číslo sociálneho poistenia)"
+        "Sociálne zabezpečenie"
       ],
       "Social security number": [
         "Číslo poistenca sociálnej poisťovne"
@@ -4722,7 +4722,7 @@
         "SSN"
       ],
       "Starts with": [
-        "Začína s"
+        "Začína na"
       ],
       "State or province": [
         "Štát alebo provincia"
@@ -4764,7 +4764,7 @@
         "Text"
       ],
       "Theme": [
-        "Vzhľad"
+        "Motív"
       ],
       "Tier/Level": [
         "Úroveň členstva"
@@ -4845,7 +4845,7 @@
         "Vzor so zástupnými znakmi v URL"
       ],
       "Use ${ PASS_APP_NAME } as your browser's default password manager": [
-        "Použite ${ PASS_APP_NAME } ako predvoleného správcu hesiel v prehliadači"
+        "Použiť ${ PASS_APP_NAME } ako predvoleného správcu hesiel v prehliadači"
       ],
       "Use for AI agent": [
         "Použiť pre AI agenta"
@@ -4911,10 +4911,10 @@
         "Pracovné telefónne číslo"
       ],
       "X handle": [
-        "Používateľské meno X"
+        "Prezývka X"
       ],
       "Yahoo account": [
-        "Yahoo účet"
+        "Účet Yahoo"
       ],
       "You are about to create": [
         "Chystáte sa vytvoriť"
@@ -4934,7 +4934,7 @@
     },
     "Link": {
       "auto create rules ››": [
-        "automatické vytvorenie pravidiel ››"
+        "pravidlá automatického vytvárania ››"
       ],
       "if your data is leaked": [
         "ak dôjde k úniku vašich údajov"
@@ -4952,7 +4952,7 @@
       "${ count } item": [
         "${ count } položka",
         "${ count } položky",
-        "${ count } položiek",
+        "${ count } položky",
         "${ count } položiek"
       ],
       "'Starts with' matching rule": [
@@ -4974,10 +4974,10 @@
         "Pravidlo porovnávania vzorov so zástupnými znakmi"
       ],
       "You can drag and drop the selected item to another vault": [
-        "Vybratú položku môžete pretiahnuť do iného trezoru",
-        "Vybraté položky môžete pretiahnuť do iného trezoru",
-        "Vybraté položky môžete pretiahnuť do iného trezoru",
-        "Vybraté položky môžete pretiahnuť do iného trezoru"
+        "Vybratú položku môžete pretiahnuť do iného trezoru.",
+        "Vybraté položky môžete pretiahnuť do iného trezoru.",
+        "Vybraté položky môžete pretiahnuť do iného trezoru.",
+        "Vybraté položky môžete pretiahnuť do iného trezoru."
       ],
       "You selected ${ semiboldText } in this vault.": [
         "Vybrali ste ${ semiboldText } v tomto trezore."
@@ -5068,7 +5068,7 @@
         "„${ filename }“ nemohol byť importovaný."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "Súbor „${ filename }“ je príliš veľký na nahratie. Maximálna povolená veľkosť je (${ maxFileSizeInMB })"
+        "Súbor „${ filename }“ je príliš veľký na nahratie. Maximálna povolená veľkosť je (${ maxFileSizeInMB })."
       ],
       "${ filesCount } file": [
         "${ filesCount } súbor",
@@ -5089,13 +5089,13 @@
         "Vymazať všetky súbory"
       ],
       "Do you want to remove all the files?": [
-        "Chcete odobrať všetky súbory?"
+        "Chcete odstrániť všetky súbory?"
       ],
       "Download": [
         "Stiahnuť"
       ],
       "Download \"${ filename }\"": [
-        "Stiahnuť \"${ filename }\""
+        "Stiahnuť „${ filename }“"
       ],
       "Download file": [
         "Stiahnuť súbor"
@@ -5107,7 +5107,7 @@
         "Exportovanie súborov"
       ],
       "Failed linking files to item": [
-        "Nepodarilo sa prepojiť súbory s položkou"
+        "Nepodarilo sa prepojiť súbory s položkou."
       ],
       "File": [
         "Súbor"
@@ -5119,7 +5119,7 @@
         "Ak je táto možnosť povolená, pri exporte sa stiahnu všetky súbory. Môže to trvať určitý čas v závislosti od vášho internetového pripojenia."
       ],
       "If your data contains file attachments, they will not be imported.": [
-        "Ak vaše údaje obsahujú prílohy, nebudú importované."
+        "Ak vaše údaje obsahujú súborové prílohy, nebudú importované."
       ],
       "Include file attachments": [
         "Vrátane priložených súborov"
@@ -5131,13 +5131,13 @@
         "Po vymazaní je stále možné tento súbor obnoviť z histórie položky."
       ],
       "Open new window to upload files": [
-        "Otvoriť nové okno pre nahranie súborov"
+        "Otvoriť nové okno na nahratie súborov"
       ],
       "Please be patient while your files are being downloaded.": [
         "Počas sťahovania súborov buďte prosím trpezliví."
       ],
       "Remove all files": [
-        "Odobrať všetky súbory"
+        "Odstrániť všetky súbory"
       ],
       "Rename": [
         "Premenovať"
@@ -5146,13 +5146,13 @@
         "Obnoviť"
       ],
       "Some files are too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "Niektoré súbory sú príliš veľké na nahratie. Maximálna povolená veľkosť je (${ maxFileSizeInMB })"
+        "Niektoré súbory sú príliš veľké na nahratie. Maximálna povolená veľkosť je (${ maxFileSizeInMB })."
       ],
       "The exported file attachments will not be encrypted.": [
-        "Exportované súbory príloh nebudú zašifrované."
+        "Prílohy exportovaného súboru nebudú zašifrované."
       ],
       "The file you are trying to import is empty": [
-        "Súbor, ktorý sa pokúšate importovať je prázdny"
+        "Súbor, ktorý sa pokúšate importovať, je prázdny."
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "Táto funkcia nie je vo vašom pláne podporovaná. ${ upgradeLink }"
@@ -5167,13 +5167,13 @@
         "Celkom importovaných súborov: "
       ],
       "Upgrade to support file attachments": [
-        "Navýšte úroveň na podporu súborových príloh"
+        "Zvýšiť úroveň na podporu súborových príloh"
       ],
       "Upload files from your device.": [
         "Nahrajte súbory z vášho zariadenia."
       ],
       "You can attach files to items for a better organization": [
-        "Pre lepšiu organizáciu môžete k položkám pripojiť súbory"
+        "Pre lepšiu organizáciu môžete k položkám pripojiť súbory."
       ],
       "You may close this window after saving the file.": [
         "Po uložení súboru môžete toto okno zavrieť."
@@ -5248,7 +5248,7 @@
         "Zadajte heslo"
       ],
       "Enter username": [
-        "Zadajte meno používateľa"
+        "Zadajte používateľské meno"
       ],
       "Folder name": [
         "Názov priečinka"
@@ -5281,7 +5281,7 @@
         "Opíšte prosím problém a uveďte akékoľvek chybové správy"
       ],
       "Retype \"${ name }\" to confirm deletion": [
-        "Opätovným zadaním \"${ name }\" potvrdíte odstránenie"
+        "Opätovným zadaním „${ name }“ potvrdíte vymazanie."
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Hľadať ${ pluralItemType } v ${ vaultName }"
@@ -5347,7 +5347,7 @@
     },
     "sso": {
       "Approve or deny it now": [
-        "Schváliť alebo zamietnuť teraz"
+        "Schváliť alebo odmietnuť teraz"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Zadajte potvrdzovací kód, ktorý sme vám odoslali na vaše druhé zariadenie."
@@ -5365,13 +5365,13 @@
         "Prihlásenie potvrdené"
       ],
       "Sign-in failed": [
-        "Prihlásenie zlyhalo"
+        "Prihlásenie zlyhalo."
       ],
       "Sign-in rejected": [
         "Prihlásenie odmietnuté"
       ],
       "Sign-in rejection failure": [
-        "Odmietnutie prihlásenia"
+        "Odmietnutie prihlásenia zlyhalo."
       ],
       "Sign-in requested on another device. Was it you?": [
         "Požiadavka na prihlásenie na inom zariadení. Boli ste to vy?"
@@ -5414,21 +5414,21 @@
         "Agent"
       ],
       "Expired": [
-        "Exspirované"
+        "Expirovaný"
       ],
       "Expiring soon": [
-        "Čoskoro exspiruje"
+        "Čoskoro expiruje"
       ]
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Synchronizácia aliasov bola úspešne zapnutá. Synchronizácia aliasov SimpleLogin môže určitý čas trvať"
+        "Synchronizácia aliasov bola úspešne povolená. Synchronizácia aliasov SimpleLogin môže určitý čas trvať."
       ],
       "Catch-all setting successfully disabled": [
-        "Nastavenia doménového koša boli úspešne deaktivované"
+        "Nastavenie doménového koša bolo úspešne deaktivované"
       ],
       "Catch-all setting successfully enabled": [
-        "Doménový kôš bol úspešne povolený"
+        "Doménový kôš bol úspešne povolený."
       ],
       "Contact successfully blocked": [
         "Kontakt bol úspešne zablokovaný"
@@ -5443,10 +5443,10 @@
         "Kontakt bol úspešne odblokovaný"
       ],
       "Default domain successfully updated": [
-        "Predvolená doména bola úspešne aktualizovaná"
+        "Predvolená doména bola úspešne aktualizovaná."
       ],
       "Default mailbox successfully updated": [
-        "Predvolená poštová schránka bola úspešne aktualizovaná"
+        "Predvolená poštová schránka bola úspešne aktualizovaná."
       ],
       "Display name successfully updated": [
         "Zobrazované meno bolo úspešne aktualizované"
@@ -5455,10 +5455,10 @@
         "Vlastníctvo domény bolo overené. Teraz môžete nastaviť MX záznam."
       ],
       "Domain successfully deleted": [
-        "Doména bola úspešne vymazaná"
+        "Doména bola úspešne vymazaná."
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Doména bola úspešne overená. Vaša doména môže začať prijímať emaily a vytvárať aliasy"
+        "Doména bola úspešne overená. Vaša doména môže začať prijímať emaily a vytvárať aliasy."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
         "Položky nemôžu obsahovať viac než ${ share.targetMaxMembers } používateľa.",
@@ -5470,13 +5470,13 @@
         "Zmena poštovej schránky úspešne zrušená"
       ],
       "Mailbox successfully deleted": [
-        "Poštová schránka bola úspešne vymazaná"
+        "Poštová schránka bola úspešne vymazaná."
       ],
       "Mailbox successfully verified": [
-        "Poštová schránka bola úspešne overená"
+        "Poštová schránka bola úspešne overená."
       ],
       "Mailboxes successfully updated": [
-        "Poštová schránka bola úspešne aktualizovaná"
+        "Poštové schránky boli úspešne aktualizované"
       ],
       "Random prefix generation successfully disabled": [
         "Generovanie náhodnej predpony bolo úspešne deaktivované"
@@ -5491,7 +5491,7 @@
         "Trezory nemôžu obsahovať viac než ${ targetMaxMembers } používateľov."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Overovací email bol odoslaný. Skontrolujte si, prosím, doručenú poštu a overte svoju poštovú schránku"
+        "Overovací email bol odoslaný. Skontrolujte si, prosím, doručenú poštu a overte svoju poštovú schránku."
       ]
     },
     "Theme": {
@@ -5513,10 +5513,10 @@
         "${ hours } h"
       ],
       "${ hoursInt }.5 h": [
-        "${ hoursInt }.5 h",
-        "${ hoursInt }.5 h",
-        "${ hoursInt }.5 h",
-        "${ hoursInt }.5 h"
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h"
       ],
       "${ minutes } min": [
         "${ minutes } min",
@@ -5534,9 +5534,9 @@
       ],
       "${ hoursInt }.5 hour": [
         "${ hoursInt }.5 hodiny",
-        "${ hoursInt }.5 hodíny",
-        "${ hoursInt }.5 hodín",
-        "${ hoursInt }.5 hodín"
+        "${ hoursInt }.5 hodiny",
+        "${ hoursInt }.5 hodiny",
+        "${ hoursInt }.5 hodiny"
       ],
       "${ minutes } minute": [
         "${ minutes } minúta",
@@ -5547,7 +5547,7 @@
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } adresy"
+        "Adresy ${ BRAND_NAME }"
       ],
       "${ PASS_APP_NAME } Logs": [
         "Záznamy ${ PASS_APP_NAME }"
@@ -5559,7 +5559,7 @@
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
       "Access expiration": [
-        "Platnosť prístupu"
+        "Expirácia prístupu"
       ],
       "Access tokens are not included in your plan": [
         "Prístupové tokeny nie sú súčasťou vášho plánu"
@@ -5577,7 +5577,7 @@
         "Aktivita"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Aktivita \"${ token.Name }\""
+        "Aktivita pre „${ token.Name }“"
       ],
       "Add custom domain": [
         "Pridať vlastnú doménu"
@@ -5616,10 +5616,10 @@
         "Zistený únik"
       ],
       "Breaches": [
-        "Úniky informácií"
+        "Úniky"
       ],
       "Breaches detected for": [
-        "Zistený únik informácií pre"
+        "Zistené úniky pre"
       ],
       "Browser permission required": [
         "Je potrebné povolenie prehliadača"
@@ -5637,10 +5637,10 @@
         "Zmeňte spôsob uzamykania"
       ],
       "Clear clipboard": [
-        "Vymazať schránku"
+        "Vyčistiť schránku"
       ],
       "Compromised password": [
-        "Prelomené heslá"
+        "Prelomené heslo"
       ],
       "Compromised passwords": [
         "Prelomené heslá"
@@ -5655,7 +5655,7 @@
         "Potvrdiť PIN kód"
       ],
       "Confirm your email": [
-        "Potvrďte váš email"
+        "Potvrďte email"
       ],
       "Contacts": [
         "Kontakty"
@@ -5676,7 +5676,7 @@
         "Vytvoriť podpriečinok v „${ folderName }“"
       ],
       "Create your first login": [
-        "Vytvorte vaše prvé prihlásenie"
+        "Vytvorte prvé prihlásenie"
       ],
       "Created": [
         "Vytvorené"
@@ -5715,7 +5715,7 @@
         "Vymazať doménu"
       ],
       "Delete folder \"${ name }\"?": [
-        "Vymazať priečinok „${ name }\"?"
+        "Vymazať priečinok „${ name }“?"
       ],
       "Delete mailbox": [
         "Vymazať poštovú schránku"
@@ -5724,13 +5724,13 @@
         "Vymazať túto položku?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Vymazať trezor \"${ name }\"?"
+        "Vymazať trezor „${ name }“?"
       ],
       "Did you know?": [
         "Vedeli ste?"
       ],
       "Discard changes?": [
-        "Zrušiť zmeny?"
+        "Zahodiť zmeny?"
       ],
       "DKIM (Optional)": [
         "DKIM (nepovinné)"
@@ -5748,7 +5748,7 @@
         "Email"
       ],
       "Encrypted import": [
-        "Šifrovaný import"
+        "Zašifrovaný import"
       ],
       "Enjoying ${ PASS_APP_NAME }?": [
         "Páči sa vám ${ PASS_APP_NAME }?"
@@ -5757,16 +5757,16 @@
         "Zadajte kód kupónu"
       ],
       "Enter your ${ BRAND_NAME } password": [
-        "Zadajte svoje ${ BRAND_NAME } heslo"
+        "Zadajte svoje heslo ${ BRAND_NAME }"
       ],
       "Enter your backup password": [
-        "Zadajte vaše záložné heslo"
+        "Zadajte záložné heslo"
       ],
       "Enter your extra password": [
         "Zadajte vaše dodatočné heslo"
       ],
       "Enter your PIN": [
-        "Zadejte Váš PIN kód"
+        "Zadajte svoj PIN"
       ],
       "Enter your second password": [
         "Zadajte vaše druhé heslo"
@@ -5841,13 +5841,13 @@
         "Import úspešný"
       ],
       "Import to vault(s)": [
-        "Importovať do trezoru(ov)"
+        "Importovať do trezora/trezorov"
       ],
       "Import your passwords in less than a minute": [
         "Importujte svoje heslá za menej ako minútu"
       ],
       "Important: Once your data has been imported, delete the exported file.": [
-        "Dôležité: Po importovaní údajov vymažte exportovaný súbor."
+        "Dôležité: po importovaní údajov vymažte exportovaný súbor."
       ],
       "Imported from:": [
         "Importované z:"
@@ -5871,7 +5871,7 @@
         "Udržte si svoje predplatné aktívne"
       ],
       "Last autofill": [
-        "Posledné automatické vyplnenie"
+        "Posledné automatické vypĺňanie"
       ],
       "Last modified": [
         "Posledná zmena"
@@ -5919,7 +5919,7 @@
         "Upravené"
       ],
       "Move \"${ folderName }\" to": [
-        "Presunúť \"${ folderName }\" do"
+        "Presunúť „${ folderName }“ do"
       ],
       "Move ${ count } item to ${ target }": [
         "Presunúť ${ count } položku do ${ target }",
@@ -5934,7 +5934,7 @@
         "Presunúť ${ trashedItemsCount } položiek do koša?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Presunúť všetky položky do \"${ target }\"?"
+        "Presunúť všetky položky do „${ target }“?"
       ],
       "Move all items?": [
         "Presunúť všetky položky?"
@@ -5943,7 +5943,7 @@
         "Presuňte všetko naraz"
       ],
       "Move item to \"${ target }\"": [
-        "Presunúť položku do \"${ target }\""
+        "Presunúť položku do „${ target }“"
       ],
       "MX record": [
         "MX záznam"
@@ -6003,7 +6003,7 @@
         "Heslo"
       ],
       "Password Health": [
-        "Stav hesla"
+        "Kondícia hesiel"
       ],
       "Password managers": [
         "Správcovia hesiel"
@@ -6018,7 +6018,7 @@
         "Čaká sa na prístup k zdieľaným údajom"
       ],
       "Perform autotype?": [
-        "Vykonávať automatické zadávanie?"
+        "Vykonať automatické zadávanie?"
       ],
       "Permanently remove all items?": [
         "Natrvalo odstrániť všetky položky?"
@@ -6033,7 +6033,7 @@
         "Upozorňujeme, že vymazané aliasy nie je možné obnoviť."
       ],
       "Previous": [
-        "Predchádzajúci"
+        "Predchádzajúca"
       ],
       "Random Prefix Generation": [
         "Generovanie náhodných predpôn"
@@ -6069,10 +6069,10 @@
         "Pokračovať v monitorovaní?"
       ],
       "Reused ${ count } time": [
-        "Použité ${ count }-krát",
-        "Použité ${ count }-krát",
-        "Použité ${ count }-krát",
-        "Použité ${ count }-krát"
+        "Znovu použité ${ count }-krát",
+        "Znovu použité ${ count }-krát",
+        "Znovu použité ${ count }-krát",
+        "Znovu použité ${ count }-krát"
       ],
       "Reused password": [
         "Viacnásobne použité heslo"
@@ -6090,19 +6090,19 @@
         "Vyberte predvolenú doménu pre aliasy"
       ],
       "Select your password manager": [
-        "Vyberte vášho správcu hesiel"
+        "Vyberte správcu hesiel"
       ],
       "Set expiration time": [
-        "Nastaviť čas vypršania"
+        "Nastaviť čas expirácie"
       ],
       "Set extra password": [
         "Nastaviť dodatočné heslo"
       ],
       "Set up 2FA for better security": [
-        "Nastavte 2FA pre lepšiu bezpečnosť"
+        "Nastavte 2FA na lepšiu bezpečnosť"
       ],
       "Set up 2FA for more security": [
-        "Nastavte 2FA pre zvýšenie bezpečnosti"
+        "Nastavte 2FA na zvýšenie bezpečnosti"
       ],
       "Set up offline access": [
         "Nastaviť prístup offline"
@@ -6174,13 +6174,13 @@
         "K dispozícii je aktualizácia"
       ],
       "Upgrade to check for compromised passwords": [
-        "Aktualizujte, aby ste skontrolovali, či nie sú vaše heslá ohrozené"
+        "Zvýšte úroveň, aby ste skontrolovali prelomené heslá"
       ],
       "Upgrade to check for inactive 2FAs": [
         "Ak chcete kontrolovať neaktívne 2FA, zvýšte úroveň"
       ],
       "Upgrade to check for reused passwords": [
-        "Aktualizujte, aby ste skontrolovali, či sa heslá nepoužívajú opakovane"
+        "Zvýšte úroveň, aby ste skontrolovali opakovane použité heslá."
       ],
       "Upgrade your plan": [
         "Zvýšiť úroveň plánu"
@@ -6234,7 +6234,7 @@
         "Aký je rozdiel medzi poznámkou v ${ PASS_SHORT_APP_NAME } a poznámkou v SimpleLogin?"
       ],
       "Which service do you want to create the login for?": [
-        "Pre ktorú službu chcete vytvoriť prihlasovacie údaje?"
+        "Pre ktorú službu chcete vytvoriť prihlásenie?"
       ],
       "You are ready to get the most out of ${ PASS_APP_NAME }.": [
         "Ste pripravení využiť ${ PASS_APP_NAME } na maximum."
@@ -6249,7 +6249,7 @@
         "Vaše odhalené informácie"
       ],
       "Your folder is empty": [
-        "Váš priečinok je prázdny"
+        "Priečinok je prázdny"
       ],
       "Your new access token": [
         "Váš nový prístupový token"
@@ -6266,13 +6266,13 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Chystáte sa natrvalo vymazať ${ aliasCount } alias.",
         "Chystáte sa natrvalo vymazať ${ aliasCount } aliasy.",
-        "Chystáte sa natrvalo vymazať ${ aliasCount } aliasov.",
+        "Chystáte sa natrvalo vymazať ${ aliasCount } aliasu.",
         "Chystáte sa natrvalo vymazať ${ aliasCount } aliasov."
       ]
     },
     "Title_cloned_item": {
       "copy": [
-        "kopírovať"
+        "kópia"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -6282,7 +6282,7 @@
     },
     "Tooltip": {
       "Not all information listed here was exposed for all users.": [
-        "Nie všetky informácie, ktoré sú tu uvedené, boli sprístupnené všetkým používateľom."
+        "Nie všetky informácie uvedené tu boli odhalené všetkým používateľom."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Pokiaľ nie sú dešifrované, zašifrované heslá zostávajú v bezpečí, aj keď sú odhalené."
@@ -6296,7 +6296,7 @@
         "Duplicitná URL"
       ],
       "Field name is required": [
-        "Názov poľa je povinný"
+        "Názov poľa je povinný."
       ],
       "OTP secret or URI is invalid": [
         "Neplatný OTP tajný kľúč alebo URI"
@@ -6304,7 +6304,7 @@
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znak",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaky",
-        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov",
+        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaku",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov"
       ],
       "Section name cannot be empty": [
@@ -6313,7 +6313,7 @@
       "Try a shorter username (${ n } character max)": [
         "Skúste kratšie používateľské meno (max. ${ n } znak)",
         "Skúste kratšie používateľské meno (max. ${ n } znaky)",
-        "Skúste kratšie používateľské meno (max. ${ n } znakov)",
+        "Skúste kratšie používateľské meno (max. ${ n } znaku)",
         "Skúste kratšie používateľské meno (max. ${ n } znakov)"
       ],
       "URL already exists": [
@@ -6323,7 +6323,7 @@
         "URL adresa nemôže byť prázdna."
       ],
       "URL is invalid": [
-        "URL je neplatná"
+        "URL je neplatná."
       ]
     },
     "Vault Select": {
@@ -6348,16 +6348,16 @@
         "${ count } priečinkov bolo zlúčených so svojimi nadradenými priečinkami, pretože bola dosiahnutá maximálna úroveň vnorenia."
       ],
       "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
-        "${ count } priečinok nebol naimportovaný, pretože jeho nadradená zložka dosiahla maximálny počet podzložiek. Jeho položky boli importované do najbližšej dostupnej zložky.",
-        "${ count } priečinky neboli naimportované, pretože ich nadradená zložka dosiahla maximálny počet podzložiek. Ich položky boli importované do najbližšej dostupnej zložky.",
-        "${ count } priečinkov nebolo naimportovaných, pretože ich nadradená zložka dosiahla maximálny počet podzložiek. Ich položky boli importované do najbližšej dostupnej zložky.",
-        "${ count } priečinkov nebolo naimportovaných, pretože ich nadradená zložka dosiahla maximálny počet podzložiek. Ich položky boli importované do najbližšej dostupnej zložky."
+        "${ count } priečinok nebol naimportovaný, pretože jeho nadradený priečinok dosiahol maximálny počet podpriečinkov. Jeho položky boli importované do najbližšieho dostupného priečinka.",
+        "${ count } priečinky neboli naimportované, pretože ich nadradený priečinok dosiahol maximálny počet podpriečinkov. Ich položky boli importované do najbližšieho dostupného priečinka.",
+        "${ count } priečinkov nebolo naimportovaných, pretože ich nadradený priečinok dosiahol maximálny počet podpriečinkov. Ich položky boli importované do najbližšieho dostupného priečinka.",
+        "${ count } priečinkov nebolo naimportovaných, pretože ich nadradený priečinok dosiahol maximálny počet podpriečinkov. Ich položky boli importované do najbližšieho dostupného priečinka."
       ],
       "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
-        "${ count } priečinok nebol naimportovaný, pretože tento úložný priestor dosiahol limit počtu priečinkov. Jeho položky boli importované do najbližšieho dostupného priečinka.",
-        "${ count } priečinky neboli naimportované, pretože tento úložný priestor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov.",
-        "${ count } priečinkov nebolo naimportovaných, pretože tento úložný priestor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov.",
-        "${ count } priečinkov nebolo naimportovaných, pretože tento úložný priestor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov."
+        "${ count } priečinok nebol naimportovaný, pretože tento trezor dosiahol limit počtu priečinkov. Jeho položky boli importované do najbližšieho dostupného priečinka.",
+        "${ count } priečinky neboli naimportované, pretože tento trezor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov.",
+        "${ count } priečinkov nebolo naimportovaných, pretože tento trezor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov.",
+        "${ count } priečinkov nebolo naimportovaných, pretože tento trezor dosiahol limit počtu priečinkov. Ich položky boli importované do najbližších dostupných priečinkov."
       ],
       "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
         "${ failed } priečinok sa nepodarilo vytvoriť. Jeho položky boli naimportované do najbližšieho dostupného priečinka.",
@@ -6396,7 +6396,7 @@
         "Vyskytla sa chyba počas exportovania vašich dát"
       ],
       "An error occurred while importing your data.": [
-        "Počas importu vašich dát sa vyskytla chyba"
+        "Počas importu vašich dát sa vyskytla chyba."
       ],
       "An error occurred while resuming your session": [
         "Pri obnovení vašej relácie došlo k chybe"
@@ -6414,7 +6414,7 @@
         "Skutočne chcete natrvalo vymazať ${ deletedItemsCount } položiek?"
       ],
       "Are you sure you want to permanently delete this item?": [
-        "Naozaj chcete narvalo odstrániť túto položku?"
+        "Naozaj chcete natrvalo vymazať túto položku?"
       ],
       "At least one email address is required": [
         "Vyžaduje sa aspoň jedna emailová adresa"
@@ -6429,16 +6429,16 @@
         "Momentálne nie je možné načítať poštové schránky pre tento alias"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "Upozornenie: Ak toto heslo stratíte, nebudete mať prístup k svojmu kontu ${ PASS_APP_NAME }."
+        "Upozornenie: ak toto heslo stratíte, nebudete mať prístup k svojmu účtu ${ PASS_APP_NAME }."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Nepodarilo sa vytvoriť trezor \"${ vaultName }\""
+        "Nepodarilo sa vytvoriť trezor „${ vaultName }“"
       ],
       "Could not send invitations to the following addresses:": [
         "Nepodarilo sa odoslať pozvánky na nasledujúce adresy:"
       ],
       "Coupon cannot be empty": [
-        "Kód kupónu nemôže byť prázdny"
+        "Kupón nemôže byť prázdny."
       ],
       "Coupon could not be applied.": [
         "Kupón nebolo možné uplatniť."
@@ -6447,13 +6447,13 @@
         "Vymazať alias"
       ],
       "Domain cannot be empty": [
-        "Doména nemôže byť prázdna"
+        "Doména nemôže byť prázdna."
       ],
       "Duplicate email addresses.": [
         "Duplicitné emailové adresy."
       ],
       "Email cannot be empty": [
-        "Email nemôže byť prázdny"
+        "Email nemôže byť prázdny."
       ],
       "Email is required": [
         "Email je povinný"
@@ -6462,7 +6462,7 @@
         "Prázdna poznámka"
       ],
       "Expiration Date is not in the format MM/YY": [
-        "Koniec platnosti nie je vo formáte MM/RR"
+        "Dátum expirácie nie je vo formáte MM/RR"
       ],
       "Extra password cannot be empty": [
         "Dodatočné heslo nemôže byť prázdne"
@@ -6474,13 +6474,13 @@
         "Dodatočné heslo by malo mať aspoň 8 znakov"
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "Automatické zadávanie zlyhalo. Uistite sa, že aplikácia ${ PASS_APP_NAME } má potrebné povolenia a skúste to znova (${ error })."
+        "Automatické zadávanie zlyhalo. Uistite sa, že aplikácia ${ PASS_APP_NAME } má potrebné povolenia a skúste to znova, prosím (${ error })."
       ],
       "Failed to load breaches.": [
         "Načítanie únikov zlyhalo."
       ],
       "Folder name is required": [
-        "Názov priečinka je povinný"
+        "Názov priečinka je povinný."
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "Povoľte prístup k schránke, aby bolo možné automaticky vymazať skopírované heslá a údaje."
@@ -6505,8 +6505,8 @@
       ],
       "Maximum length is ${ maxLength } character": [
         "Maximálna dĺžka je ${ maxLength } znak",
-        "Maximálna dĺžka sú ${ maxLength } znaky",
-        "Maximálna dĺžka je ${ maxLength } znakov",
+        "Maximálna dĺžka je ${ maxLength } znaky",
+        "Maximálna dĺžka je ${ maxLength } znaku",
         "Maximálna dĺžka je ${ maxLength } znakov"
       ],
       "Missing alias prefix": [
@@ -6516,7 +6516,7 @@
         "Chýbajúca prípona aliasu"
       ],
       "Move to trash": [
-        "Presunúť do koša"
+        "Presunúť do Koša"
       ],
       "Moving the folder here would exceed the maximum folder nesting level": [
         "Presunutím tohto priečinka by sa prekročila maximálna úroveň vnorenia priečinkov"
@@ -6543,25 +6543,25 @@
         "Žiadne zodpovedajúce bezpečné odkazy"
       ],
       "No shared items matching": [
-        "Žiadne spoločné položky sa nezhodujú"
+        "Žiadne zdieľané položky sa nezhodujú"
       ],
       "Offline": [
         "Offline"
       ],
       "Once synced, deleting aliases in ${ PASS_SHORT_APP_NAME } will also delete them in SimpleLogin.": [
-        "Po synchronizácii sa odstránením aliasov v ${ PASS_SHORT_APP_NAME } odstránia aj v SimpleLogin."
+        "Po synchronizácii sa vymazaním aliasov v aplikácii ${ PASS_SHORT_APP_NAME } vymažú aj v aplikácii SimpleLogin."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
         "Povolené sú len alfanumerické malé písmená, bodky, pomlčky a podčiarkovníky"
       ],
       "Passphrase is required": [
-        "Prístupová fáza je povinná"
+        "Prístupová fráza je povinná."
       ],
       "Passwords do not match": [
         "Heslá sa nezhodujú"
       ],
       "Please contact us to investigate the issue": [
-        "Kontaktujte nás pre prešetrenie problému"
+        "Kontaktujte nás na prešetrenie problému, prosím."
       ],
       "Please note that once deleted, aliases can't be restored": [
         "Upozorňujeme, že po vymazaní nie je možné aliasy obnoviť."
@@ -6573,7 +6573,7 @@
         "Odstránením dodatočného hesla dôjde k odhláseniu zo všetkých zariadení a ukončeniu všetkých aktívnych relácií."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Hlásenia nie sú zabezpečené end-to-end šifrovaním, neposielajte žiadne citlivé informácie, prosím."
+        "Hlásenia nie sú end-to-end šifrované, neposielajte žiadne citlivé informácie, prosím."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "Niektoré položky sú v súčasnosti zdieľané. Ich odstránením sa zruší prístup pre všetkých ostatných používateľov."
@@ -6582,7 +6582,7 @@
         "Niektoré položky sú v súčasnosti zdieľané. Ich presunutím do iného trezora sa zruší prístup pre všetkých ostatných používateľov."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "Pri spúšťaní ${ PASS_APP_NAME } sa niečo pokazilo. Skúste, prosím, obnoviť alebo znova načítať rozšírenie."
+        "Pri spúšťaní ${ PASS_APP_NAME } sa niečo pokazilo. Skúste obnoviť alebo znova načítať rozšírenie, prosím."
       ],
       "The alias prefix cannot be longer than 40 characters": [
         "Predpona aliasu nemôže byť dlhšia ako 40 znakov"
@@ -6591,7 +6591,7 @@
         "Tento alias „${ aliasEmail }“ sa v súčasnosti používa v prihlásení „${ relatedLoginName }“."
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "Táto emailová adresa už nebude monitorovaná na úniky údajov"
+        "Táto emailová adresa už nebude monitorovaná na úniky údajov."
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
         "Táto položka nemôže byť navrhnutá na automatické vyplnenie kvôli „${ neverModeDescriptionStrong }“. Ak chcete, aby sa táto položka automaticky vyplnila, pridajte ďalšiu URL adresu."
@@ -6621,7 +6621,7 @@
         "Nemožno sa prihlásiť do ${ PASS_APP_NAME }. ${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
-        "Trezor „${ name }“ a všetky jeho položky budú natrvalo odstránené. Túto akciu nie je možné vrátiť späť."
+        "Trezor „${ name }“ a všetky jeho položky budú natrvalo vymazané. Túto akciu nie je možné vrátiť späť."
       ],
       "Vault name is required": [
         "Názov trezoru je povinný"
@@ -6654,19 +6654,19 @@
         "Musíte vybrať aspoň jednu poštovú schránku"
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
-        "Stratíte prístup k tejto položke a jej údajom. Chcete pokračovať?"
+        "Stratíte prístup k tejto položke a jej podrobnostiam. Chcete pokračovať?"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "K tomuto trezoru už nebudete mať prístup. Ak sa do neho chcete opäť pripojiť, budete potrebovať novú pozvánku."
       ],
       "You've reached the maximum folder nesting level": [
-        "Dosiahli ste maximálnu úroveň vnorenia priečinkov"
+        "Dosiahli ste maximálnu úroveň vnorenia priečinkov."
       ],
       "You've reached the maximum number of folders at this level": [
         "Dosiahli ste maximálny počet priečinkov na tejto úrovni"
       ],
       "You've reached the maximum number of folders for this vault": [
-        "Dosiahli ste maximálny počet priečinkov v tomto trezore"
+        "Dosiahli ste maximálny počet priečinkov v tomto trezore."
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Predtým, ako budete môcť vytvárať položky, musí váš správca pre vás vytvoriť trezor."
@@ -6699,7 +6699,7 @@
         "Nemôžete vytvoriť viac trezorov, ako umožňuje vaše predplatné."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "Vaše predplatné vám neumožňuje vytvoriť viacero trezorov. Všetky položky budú importované do vášho prvého trezoru. Pre importovanie do viacerých trezorov si navýšte vaše predplatné."
+        "Vaše predplatné vám neumožňuje vytvoriť viacero trezorov. Všetky položky sa importujú do vášho prvého trezoru. Ak chcete importovať do viacerých trezorov, zvýšte úroveň predplatného."
       ]
     }
   }
