@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -323,13 +323,13 @@ const ContactMergingContent = ({
         <>
             <ModalTwoHeader title={isDeleteOnly ? c('Title').t`Deleting contacts` : c('Title').t`Merging contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {totalBeMerged > 0
                         ? c('Description')
                               .t`Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.`
                         : c('Description')
                               .t`Deleting contacts... This may take a few minutes. When the process is completed, you can close this modal.`}
-                </Alert>
+                </Banner>
                 <DynamicProgress
                     id="progress-merge-contacts"
                     loading={loading}

@@ -3,8 +3,8 @@ import type { Dispatch, FormEvent, SetStateAction } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -56,14 +56,17 @@ const getDisplayMessage = ({ isSuccess, isPartialSuccess, totalImported, totalTo
     );
 };
 
-const getAlertType = ({ isSuccess, isPartialSuccess }: Pick<GetMessageParams, 'isSuccess' | 'isPartialSuccess'>) => {
+const getBannerVariant = ({
+    isSuccess,
+    isPartialSuccess,
+}: Pick<GetMessageParams, 'isSuccess' | 'isPartialSuccess'>) => {
     if (isSuccess) {
         return 'info';
     }
     if (isPartialSuccess) {
         return 'warning';
     }
-    return 'error';
+    return 'danger';
 };
 
 interface Props {
@@ -101,15 +104,15 @@ const ContactImportSummary = ({ model, setModel, onClose }: Props) => {
 
     const alertMessage = getAlertMessage({ isSuccess, isPartialSuccess, totalImported, totalToImport });
     const displayMessage = getDisplayMessage({ isSuccess, isPartialSuccess, totalImported, totalToImport });
-    const alertType = getAlertType({ isSuccess, isPartialSuccess });
+    const bannerVariant = getBannerVariant({ isSuccess, isPartialSuccess });
 
     return (
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
             <ModalTwoHeader title={c('Title').t`Import contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type={alertType}>
+                <Banner className="mb-4" variant={bannerVariant}>
                     {alertMessage}
-                </Alert>
+                </Banner>
                 <DynamicProgress
                     id="progress-import-contacts"
                     value={totalProcessed}

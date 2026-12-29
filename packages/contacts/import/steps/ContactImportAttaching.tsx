@@ -2,10 +2,10 @@ import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
-import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
@@ -172,9 +172,9 @@ const ContactImportAttaching = ({ model, setModel, onClose }: Props) => {
             <ModalTwoHeader title={c('Title').t`Import contacts`} />
             <ModalTwoContent>
                 {model.failure ? (
-                    <Alert className="mb-4" type="error">
+                    <Banner className="mb-4" variant="danger">
                         {model.failure?.message}
-                    </Alert>
+                    </Banner>
                 ) : (
                     <>
                         <p className="mb-2">{c('Description')

@@ -6,6 +6,7 @@ import { getKTUserContext } from '@proton/account/kt/actions';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
@@ -15,7 +16,6 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -309,18 +309,19 @@ const ContactEmailSettingsModal = ({ contactID, vCardContact, emailProperty, ...
             />
             <ModalTwoContent>
                 {!isMimeTypeFixed ? (
-                    <Alert className="mb-4">
+                    <Banner variant="info" className="mb-4">
                         {c('Info')
                             .t`Select the email format you want to be used by default when sending an email to this email address.`}
-                    </Alert>
+                    </Banner>
                 ) : null}
                 {isMimeTypeFixed && hasPGPInline ? (
-                    <Alert className="mb-4">{c('Info').t`PGP/Inline is only compatible with Plain Text format.`}</Alert>
+                    <Banner variant="info" className="mb-4">{c('Info')
+                        .t`PGP/Inline is only compatible with Plain Text format.`}</Banner>
                 ) : null}
                 {isMimeTypeFixed && !hasPGPInline ? (
-                    <Alert className="mb-4">
+                    <Banner variant="info" className="mb-4">
                         {c('Info').t`PGP/MIME automatically sends the message using the current composer mode.`}
-                    </Alert>
+                    </Banner>
                 ) : null}
                 <Row>
                     <Label>

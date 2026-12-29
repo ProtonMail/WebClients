@@ -2,8 +2,8 @@ import type { Dispatch, FormEvent, SetStateAction } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -43,12 +43,12 @@ const ContactImportWarning = ({ model, setModel, onClose }: Props) => {
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
             <ModalTwoHeader title={c('Title').t`Warning`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     <div>{c('Import contacts warning').jt`${CONTACTS_APP_NAME} does not support ${forNow}:`}</div>
                     <ul>
                         <li>{c('Import calendar warning').t`vCard versions < 3.0`}</li>
                     </ul>
-                </Alert>
+                </Banner>
                 <ErrorDetails summary={summary} errors={model.errors} />
             </ModalTwoContent>
             <ModalTwoFooter>

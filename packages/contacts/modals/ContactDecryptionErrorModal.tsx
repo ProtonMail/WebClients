@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
-import Alert from '@proton/components/components/alert/Alert';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -62,10 +62,10 @@ const ContactDecryptionErrorModal = ({ contactID, onClearDataConfirm, ...rest }:
         <ModalTwo {...rest}>
             <ModalTwoHeader title={c('Title').t`Recover data`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="info">
+                <Banner className="mb-4" variant="info">
                     {c('Info')
                         .t`To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.`}
-                </Alert>
+                </Banner>
                 {errorKey && (
                     <div className="flex items-center mb-4">
                         <span className="mr-4">{c('Info').t`Key fingerprint`}</span>
@@ -78,13 +78,13 @@ const ContactDecryptionErrorModal = ({ contactID, onClearDataConfirm, ...rest }:
                         />
                     </div>
                 )}
-                <Alert className="mb-4" type="info">
+                <Banner className="mb-4" variant="info">
                     {c('Info')
                         .t`Cannot remember your password? We can help you clear the encrypted data of all contacts encrypted with this key and in the process dismiss the alert.`}
                     <Button shape="underline" color="norm" className="ml-2" onClick={handleClear} disabled={!errorKey}>
                         {c('Action').t`Click here.`}
                     </Button>
-                </Alert>
+                </Banner>
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>

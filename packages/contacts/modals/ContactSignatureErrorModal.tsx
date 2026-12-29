@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -28,10 +28,10 @@ const ContactSignatureErrorModal = ({ contactID, onResign, ...rest }: Props) => 
         <ModalTwo size="small" {...rest}>
             <ModalTwoHeader title={c('Title').t`Re-sign all contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="info">{c('Info')
-                    .t`To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.`}</Alert>
-                <Alert className="mb-4" type="info">{c('Info')
-                    .t`Please note that this process may take some time depending on the size of your address book.`}</Alert>
+                <Banner className="mb-4" variant="info">{c('Info')
+                    .t`To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.`}</Banner>
+                <Banner className="mb-4" variant="info">{c('Info')
+                    .t`Please note that this process may take some time depending on the size of your address book.`}</Banner>
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>

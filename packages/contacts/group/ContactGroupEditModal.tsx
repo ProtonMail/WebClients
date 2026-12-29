@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
 import { Input } from '@proton/atoms/Input/Input';
@@ -13,7 +14,6 @@ import {
     type AddressesAutocompleteItem,
     getContactsAutocompleteItems,
 } from '@proton/components/components/addressesAutocomplete/helper';
-import Alert from '@proton/components/components/alert/Alert';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -215,9 +215,9 @@ const ContactGroupEditModal = ({ contactGroupID, selectedContactEmails = [], onD
                             </Button>
                         </div>
                         {!canAddMoreContacts && error && (
-                            <Alert className="mb-4 mt-2" type="error">
+                            <Banner className="mb-4 mt-2" variant="danger">
                                 {cannotAddMoreContactText}
-                            </Alert>
+                            </Banner>
                         )}
                     </div>
                 </div>

@@ -5,8 +5,8 @@ import { c, msgid } from 'ttag';
 
 import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -148,10 +148,10 @@ const ContactExportingModal = ({ contactGroupID: LabelID, onSave = noop, inputCo
         <ModalTwo {...rest}>
             <ModalTwoHeader title={c('Title').t`Exporting contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`Decrypting contacts… This may take a few minutes. When the process is completed, you will be able to download the file with all your contacts exported.`}
-                </Alert>
+                </Banner>
                 <DynamicProgress
                     id="progress-export-contacts"
                     loading={loading}

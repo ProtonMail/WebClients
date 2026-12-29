@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Table } from '@proton/atoms/Table/Table';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -103,14 +103,14 @@ const ImportCsvModalContent = ({ model, setModel, onClose }: Props) => {
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
             <ModalTwoHeader title={c('Title').t`Import contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Description of the purpose of the import CSV modal')
                         .t`We have detected the following fields in the CSV file you uploaded. Check the ones you want to import.`}
-                </Alert>
-                <Alert className="mb-4">
+                </Banner>
+                <Banner variant="info" className="mb-4">
                     {c('Description of the purpose of the import CSV modal')
                         .t`Also, we have automatically matched CSV fields with vCard fields. You can review and change this matching manually.`}
-                </Alert>
+                </Banner>
                 <Table>
                     <ContactImportCsvTableHeader
                         disabledPrevious={contactIndex === 0}

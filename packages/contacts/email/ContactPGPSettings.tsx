@@ -4,13 +4,13 @@ import { CryptoProxy, KeyCompatibilityLevel } from '@protontech/crypto';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Field } from '@proton/atoms/Field/Field';
 import { Href } from '@proton/atoms/Href/Href';
 import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Alert from '@proton/components/components/alert/Alert';
 import SelectKeyFiles from '@proton/components/containers/keys/shared/SelectKeyFiles';
 import type { CONTACT_PGP_SCHEMES } from '@proton/shared/lib/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -123,52 +123,52 @@ const ContactPGPSettings = ({ model, setModel, mailSettings, supportV6Keys }: Pr
     return (
         <>
             {!hasApiKeys && (
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Info')
                         .t`Setting up PGP allows you to send end-to-end encrypted emails with a non-${BRAND_NAME} user that uses a PGP compatible service.`}
                     <div>
                         <Href href={getKnowledgeBaseUrl('/how-to-use-pgp')}>{c('Link').t`Learn more`}</Href>
                     </div>
-                </Alert>
+                </Banner>
             )}
             {!!model.publicKeys.pinnedKeys.length && askForPinning && (
-                <Alert className="mb-4" type="error">{c('Info')
-                    .t`Address Verification with Trusted Keys is enabled for this address. To be able to send to this address, first trust public keys that can be used for sending.`}</Alert>
+                <Banner className="mb-4" variant="danger">{c('Info')
+                    .t`Address Verification with Trusted Keys is enabled for this address. To be able to send to this address, first trust public keys that can be used for sending.`}</Banner>
             )}
             {hasCompromisedPinnedKeys && (
-                <Alert className="mb-4" type="warning">{c('Info')
-                    .t`One or more of your trusted keys were marked "compromised" by their owner. We recommend that you "untrust" these keys.`}</Alert>
+                <Banner className="mb-4" variant="warning">{c('Info')
+                    .t`One or more of your trusted keys were marked "compromised" by their owner. We recommend that you "untrust" these keys.`}</Banner>
             )}
             {model.pgpAddressDisabled && (
-                <Alert className="mb-4" type="warning">{c('Info')
-                    .t`This address is disabled. To be able to send to this address, the owner must first enable the address.`}</Alert>
+                <Banner className="mb-4" variant="warning">{c('Info')
+                    .t`This address is disabled. To be able to send to this address, the owner must first enable the address.`}</Banner>
             )}
             {model.isInternalWithDisabledE2EEForMail && (
-                <Alert className="mb-4" type="warning">{c('Info')
-                    .t`The owner of this address has disabled end-to-end encryption. To be able to send encrypted emails to this address, the owner must re-enable end-to-end encryption.`}</Alert>
+                <Banner className="mb-4" variant="warning">{c('Info')
+                    .t`The owner of this address has disabled end-to-end encryption. To be able to send encrypted emails to this address, the owner must re-enable end-to-end encryption.`}</Banner>
             )}
             {hasApiKeys && !hasPinnedKeys && !model.isInternalWithDisabledE2EEForMail && (
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Info')
                         .t`To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.`}
                     <div>
                         <Href href={getKnowledgeBaseUrl('/address-verification')}>{c('Link').t`Learn more`}</Href>
                     </div>
-                </Alert>
+                </Banner>
             )}
             {model.isPGPExternal && (noPinnedKeyCanSend || noApiKeyCanSend) && model.encrypt && (
-                <Alert className="mb-4" type="error">
+                <Banner className="mb-4" variant="danger">
                     {c('Info')
                         .t`None of the uploaded keys are valid for encryption. To be able to send messages to this address, please upload a valid key or disable "Encrypt emails".`}
                     <div>
                         <Href href={getKnowledgeBaseUrl('/how-to-use-pgp')}>{c('Link').t`Learn more`}</Href>
                     </div>
-                </Alert>
+                </Banner>
             )}
             {warnActiveSignerNotPinned && (
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     {c('Info').t`Trust the "${activeSignerText}" key to verify new messages from this contact.`}
-                </Alert>
+                </Banner>
             )}
             {model.isPGPExternal && (
                 <>

@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -70,8 +70,8 @@ const ContactResignExecutionModal = ({ ...rest }: ModalProps) => {
         <ModalTwo {...rest}>
             <ModalTwoHeader title={c('Title').t`Re-signing contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="info">{c('Info')
-                    .t`Please wait while we look for contacts that can be re-signed with the primary encryption key.`}</Alert>
+                <Banner className="mb-4" variant="info">{c('Info')
+                    .t`Please wait while we look for contacts that can be re-signed with the primary encryption key.`}</Banner>
                 <DynamicProgress
                     id="clear-data-execution-progress"
                     value={progress}

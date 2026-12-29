@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -129,11 +129,11 @@ const SelectEmailsModal = ({ contacts, groupIDs, onSubmit, onLock, onResolve, on
         <ModalTwo size="large" {...rest}>
             <ModalTwoHeader title={title} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {contactText}
                     <br />
                     {groupText}
-                </Alert>
+                </Banner>
                 {model
                     .filter(({ contactEmails = [] }) => contactEmails.length > 1) // Only display contact with multiple emails
                     .map(({ ID: contactID, Name, contactEmails = [] }) => {

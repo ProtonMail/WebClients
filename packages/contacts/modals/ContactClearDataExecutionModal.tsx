@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -78,8 +78,8 @@ const ContactClearDataExecutionModal = ({ errorKey, ...rest }: Props) => {
         <ModalTwo {...rest}>
             <ModalTwoHeader title={c('Title').t`Clearing data`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="info">{c('Info')
-                    .t`Please wait while we look for contacts that contain data encrypted with the inactive key.`}</Alert>
+                <Banner className="mb-4" variant="info">{c('Info')
+                    .t`Please wait while we look for contacts that contain data encrypted with the inactive key.`}</Banner>
                 <DynamicProgress
                     id="clear-data-execution-progress"
                     value={progress}
