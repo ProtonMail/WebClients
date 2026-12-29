@@ -1,6 +1,6 @@
 import { c, msgid } from 'ttag';
 
-import IntegerInput from '@proton/components/components/input/IntegerInput';
+import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { FREQUENCY, FREQUENCY_INTERVALS_MAX } from '@proton/shared/lib/calendar/constants';

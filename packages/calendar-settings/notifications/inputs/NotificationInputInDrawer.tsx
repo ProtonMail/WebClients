@@ -1,6 +1,6 @@
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { IntegerInput } from '@proton/atoms/IntegerInput/IntegerInput';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import IntegerInput from '@proton/components/components/input/IntegerInput';
 import TimeInput from '@proton/components/components/input/TimeInput';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';

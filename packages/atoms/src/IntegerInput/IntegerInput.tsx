@@ -1,8 +1,8 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 
-import type { InputProps } from '@proton/atoms/Input/Input';
-import { InputField } from '@proton/atoms/InputField/InputField';
+import type { InputProps } from '../Input/Input';
+import { InputField } from '../InputField/InputField';
 
 interface Props extends Omit<InputProps, 'onChange' | 'value' | 'min' | 'max'> {
     max?: number;
@@ -19,7 +19,7 @@ interface Props extends Omit<InputProps, 'onChange' | 'value' | 'min' | 'max'> {
  */
 const toString = (x: any) => (['number', 'string'].includes(typeof x) ? `${x}` : undefined);
 
-const IntegerInput = ({ value, onChange, max, min, step, error, isSubmitted, ...rest }: Props) => {
+export const IntegerInput = ({ value, onChange, max, min, step, error, isSubmitted, ...rest }: Props) => {
     const [isDirty, setIsDirty] = useState(false);
     const visibleError = (isDirty || isSubmitted) && error;
     const minStr = toString(min);
@@ -62,5 +62,3 @@ const IntegerInput = ({ value, onChange, max, min, step, error, isSubmitted, ...
         />
     );
 };
-
-export default IntegerInput;
