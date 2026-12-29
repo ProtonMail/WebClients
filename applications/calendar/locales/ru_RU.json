@@ -1430,7 +1430,7 @@
         "Приложение для настольных компьютеров ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
-        "${ storageSize } хранения"
+        "${ storageSize } хранилища"
       ],
       "Unlimited folders, labels and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
@@ -1816,7 +1816,7 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB } для хранения"
+        "${ maxSpaceTB } хранилища"
       ],
       "${ numberOfUsers } user": [
         "${ numberOfUsers } пользователь",
@@ -1825,7 +1825,7 @@
         "До ${ numberOfUsers } пользователей"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } для хранения писем"
+        "${ planMaxSpace } хранилища для писем"
       ],
       "Advanced account protection": [
         "Расширенная защита аккаунта"
@@ -1846,7 +1846,7 @@
         "Зашифрованный менеджер паролей"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранением. Платные функции не включены."
+        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранилища. Платные функции не включены."
       ],
       "Save ${ upsellSavings }": [
         "Сэкономьте ${ upsellSavings }"
@@ -3256,7 +3256,7 @@
         "Мы больше не можем получить доступ к ${ boldEmails }."
       ],
       "We will pause imports at 80% storage to reserve space for new messages.": [
-        "Мы приостановим импорт, когда объём хранения достигнет 80 %, чтобы зарезервировать место для новых сообщений."
+        "Мы приостановим импорт, когда объём хранилища достигнет 80 %, чтобы зарезервировать место для новых сообщений."
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Мы начали импорт ваших писем из Gmail. Мы сообщим вам, когда он завершится."
@@ -3417,7 +3417,7 @@
         "/месяц"
       ],
       "2 TB of storage to share": [
-        "2 ТБ для хранения, которыми можно поделиться"
+        "2 ТБ хранилища, которыми можно поделиться"
       ],
       "2 user accounts": [
         "2 аккаунта пользователя"
@@ -3431,7 +3431,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Получить в 4 раза больше места для хранения"
+        "Получить в 4 раза больше места в хранилище"
       ],
       "Share your plan": [
         "Поделиться тарифом"
@@ -3439,7 +3439,7 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Получите в 4 раза больше места для хранения с ${ BRAND_NAME } Duo"
+        "Получите в 4 раза больше места в хранилище с ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
         "Поделитесь преимуществами своего тарифа с ${ BRAND_NAME } Duo"
@@ -4586,7 +4586,7 @@
         "Адреса электронной почты"
       ],
       "Encrypted cloud storage for files, photos and documents": [
-        "Зашифрованное облачное хранение для файлов, фотографий и документов"
+        "Зашифрованное облачное хранилище для файлов, фотографий и документов"
       ],
       "More premium features": [
         "Больше платных функций"
@@ -6454,7 +6454,7 @@
         "Всего адресов электронной почты"
       ],
       "Total storage": [
-        "Общий объём хранения"
+        "Общий объём хранилища"
       ],
       "Total supported domains": [
         "Всего поддерживаемых доменов"
@@ -6481,7 +6481,7 @@
         "Улучшите тарифный план в любое время, чтобы перенести остальное"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
-        "Улучшите сейчас, чтобы получить платные функции, продукты и хранение по специальной цене."
+        "Улучшите сейчас, чтобы получить платные функции, продукты и хранилище по специальной цене."
       ],
       "Upgrade or clear space anytime to bring over the rest": [
         "Улучшите тарифный план или освободите место в любое время, чтобы перенести остальное"
@@ -7911,7 +7911,7 @@
         "Ваш аккаунт находится под угрозой удаления. Чтобы избежать потери данных, обратитесь к администратору с просьбой об улучшении тарифа. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "Хранение заполнено. Чтобы продолжить использование продуктов ${ BRAND_NAME }, освободите место или ${ cta }."
+        "Хранилище заполнено. Чтобы продолжить использование продуктов ${ BRAND_NAME }, освободите место или ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Ваша подписка закончилась. ${ cta } и избежать потери данных."
@@ -8535,13 +8535,13 @@
         "${ size } защищённого хранилища на пользователя"
       ],
       "${ size } storage": [
-        "${ size } хранения"
+        "${ size } хранилища"
       ],
       "${ size } storage per user": [
         "${ size } хранилища на пользователя"
       ],
       "1 TB secure storage": [
-        "1 ТБ защищённого хранения"
+        "1 ТБ защищённого хранилища"
       ],
       "1 user": [
         "1 пользователь"
@@ -8559,7 +8559,7 @@
         "15 ГБ хранилища"
       ],
       "200 GB of storage": [
-        "200 ГБ для хранения"
+        "200 ГБ хранилища"
       ],
       "24/7 account management support": [
         "Постоянная круглосуточная поддержка управления аккаунтом"
@@ -8787,7 +8787,7 @@
         "Серверы Secure Core"
       ],
       "Secure file storage and sharing": [
-        "Безопасное хранение и обмен файлами"
+        "Безопасное хранилище и обмен файлами"
       ],
       "Secure link sharing": [
         "Общий доступ по защищённой ссылке"
@@ -8886,7 +8886,7 @@
         "До ${ n } пользователей (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "До ${ totalStorageSize } хранения"
+        "До ${ totalStorageSize } хранилища"
       ],
       "Use on up to ${ n } device at once": [
         "Используйте одновременно до ${ n } устройства",
@@ -9631,7 +9631,7 @@
         "Повысьте продуктивность всего за ${ pricingTitle } с тарифом ${ planName }"
       ],
       "Upgrade your storage for just ${ pricingTitle } with ${ planName }": [
-        "Улучшите тариф на хранение до ${ planName } всего за ${ pricingTitle }"
+        "Улучшите тариф на хранилище до ${ planName } всего за ${ pricingTitle }"
       ],
       "When you switch from a monthly to annual subscription.": [
         "При переключении с ежемесячной на годовую подписку."
@@ -11210,7 +11210,7 @@
         "Защита от угроз"
       ],
       "Increase your storage": [
-        "Увеличить объём хранения"
+        "Увеличить объём хранилища"
       ],
       "Keep passwords safe": [
         "Хранить пароли в безопасности"
@@ -11347,7 +11347,7 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Улучшить хранение"
+        "Улучшить хранилище"
       ],
       "Your current storage:": [
         "Текущее хранилище:"
@@ -11552,10 +11552,10 @@
         "${ MAIL_APP_NAME } обеспечивает защищённость ваших деловых данных и позволяет отправлять зашифрованные электронные письма кому угодно."
       ],
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } хранения на пользователя"
+        "${ planMaxSpace } хранилища на пользователя"
       ],
       "${ planMaxSpace } total storage": [
-        "Общий объём хранения: ${ planMaxSpace }"
+        "Общий объём хранилища: ${ planMaxSpace }"
       ],
       "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
         "Тариф ${ planName } даёт вам доступ ко всем платным функциям ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } и ${ CALENDAR_SHORT_APP_NAME }. Конфиденциальность встроена, поэтому вы можете заниматься своими делами, зная, что ваши данные и личные данные в безопасности."
@@ -11579,10 +11579,10 @@
         "${ planName } помогает убедиться, что каждый член семьи — и его данные — защищены, когда бы они ни были в сети."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
-        "${ planName } предлагает ${ planMaxSpace } для хранения писем, вложений, событий, паролей и файлов. Вам также положены ежегодные бонусы к хранилищу."
+        "${ planName } предлагает ${ planMaxSpace } хранилища для электронных писем, вложений, событий, паролей и файлов. Вам также положены ежегодные бонусы к хранилищу."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your files and photos. You are also eligible for yearly storage bonuses.": [
-        "${ planName } предлагает ${ planMaxSpace } для хранения ваших файлов и фотографий. Вы также сможете получать ежегодные бонусы на хранение."
+        "${ planName } предлагает ${ planMaxSpace } хранилища для ваших файлов и фотографий. Вы также сможете получать ежегодные бонусы к хранилищу."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } предлагает ${ planMaxSpace } хранилища для электронной почты, вложений, событий и файлов на одного пользователя. Вы также имеете право на ежегодные бонусы для хранилища."
@@ -13234,7 +13234,7 @@
         "/месяц"
       ],
       "2 TB of storage to share": [
-        "2 ТБ хранения для совместного использования"
+        "2 ТБ хранилища для совместного использования"
       ],
       "2 user accounts": [
         "2 пользовательских аккаунта"
@@ -13361,7 +13361,7 @@
         "Предыдущие версии"
       ],
       "Storage": [
-        "Хранение"
+        "Хранилище"
       ],
       "Subscribers only": [
         "Только для подписчиков"

@@ -642,7 +642,7 @@
         "새 이벤트"
       ],
       "New message": [
-        "새 메세지"
+        "새 메시지"
       ],
       "Next": [
         "다음"
@@ -1826,7 +1826,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "콜랩스"
+        "접기"
       ],
       "Expand": [
         "펼치기"
@@ -5119,7 +5119,7 @@
         "사용자당 1개 기기"
       ],
       "1 vault per user": [
-        "사용자당 보관함 1개"
+        "사용자당 금고 1개"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30일 환불 보장: 구매 후 30일 이내에 취소하고 ${ customerSupportLink }에 연락하여 환불을 받으세요."
@@ -5458,7 +5458,7 @@
         "이메일 주소 편집"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "이메일 호스팅은 이미 소유한 도메인에 대해서만 이용할 수 있습니다. 도메인 등록은 현재 ${ BRAND_NAME }에서 이용할 수 없습니다. 어떤 도메인 등록인에 등록된 도메인이라도 해당 도메인의 이메일을 호스팅할 수 있습니다."
+        "이메일 호스팅은 이미 소유한 도메인에 대해서만 이용할 수 있습니다. 도메인 등록은 현재 ${ BRAND_NAME }에서 이용할 수 없습니다. 어떤 도메인 등록업체에 등록된 도메인이라도 해당 도메인의 이메일을 호스팅할 수 있습니다."
       ],
       "Emails are automatically signed": [
         "이메일은 자동으로 서명됩니다."
@@ -5749,7 +5749,7 @@
         "아직 추가된 연락처가 없습니다"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "이 로그인에 대한 기기 또는 국가 세부사항이 없습니다. 지금 로그인하고 있는 경우에만 확인하세요."
+        "이 로그인에 대한 기기 또는 위치 세부사항이 없습니다. 지금 로그인하고 있는 경우에만 확인하세요."
       ],
       "No email address": [
         "이메일 주소 없음"
@@ -6133,7 +6133,7 @@
         "로그인 요청이 더 이상 대기 중이지 않습니다."
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
-        "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 국가와 브라우징 기록을 기기에 연결하는 데 사용할 수 있습니다."
+        "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 위치와 브라우징 기록을 기기에 연결하는 데 사용할 수 있습니다."
       ],
       "This will sign you out of all accounts currently logged in.": [
         "현재 로그인된 모든 계정에서 로그아웃하게 됩니다."
@@ -7341,7 +7341,7 @@
         "ISP"
       ],
       "Your location": [
-        "국가"
+        "위치"
       ],
       "Your password (admin)": [
         "비밀번호 (관리자)"
@@ -8094,10 +8094,10 @@
         "하루당 메시지 ${ n }개"
       ],
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
-        "사용자당 ${ n }개의 공유된 ${ PASS_SHORT_APP_NAME } 보관함"
+        "사용자당 ${ n }개의 공유된 ${ PASS_SHORT_APP_NAME } 금고"
       ],
       "${ n } vault": [
-        "${ n }개 보관함"
+        "${ n }개 금고"
       ],
       "${ n } VPN connection": [
         "${ n }개 VPN 연결"
@@ -8310,7 +8310,7 @@
         "온라인 문서 편집기"
       ],
       "Organize items with multiple vaults": [
-        "여러 보관함으로 항목 정리"
+        "여러 금고로 항목 정리"
       ],
       "Passkeys supported": [
         "패스키를 지원함"
@@ -8445,13 +8445,13 @@
         "하루에 무제한 메시지"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "사용자당 무제한 ${ PASS_SHORT_APP_NAME } 공유 보관함"
+        "사용자당 무제한 ${ PASS_SHORT_APP_NAME } 공유 금고"
       ],
       "Unlimited vault sharing": [
-        "무제한 보관함 공유"
+        "무제한 금고 공유"
       ],
       "Unlimited vaults": [
-        "무제한 보관함"
+        "무제한 금고"
       ],
       "Unlimited volume/bandwidth": [
         "무제한 볼륨/대역폭"
@@ -8481,10 +8481,10 @@
         "사용자 저장공간 관리"
       ],
       "Vault sharing (up to ${ n } person)": [
-        "보관함 공유 (최대 ${ n }명)"
+        "금고 공유 (최대 ${ n }명)"
       ],
       "Vault sharing with up to ${ n } person": [
-        "최대 ${ n }명과 보관함 공유"
+        "최대 ${ n }명과 금고 공유"
       ],
       "VPN with ad-blocker and malware protection": [
         "광고 차단과 멀웨어 보호 기느이 포함된 VPN"
@@ -8713,7 +8713,7 @@
         "${ PASS_APP_NAME } + SimpleLogin premium 기능에 평생 접근"
       ],
       "Like a folder, a vault is a convenient way to organize your items": [
-        "보관함은 폴더처럼 항목을 정리하는 편리한 방법입니다."
+        "금고는 폴더처럼 항목을 정리하는 편리한 방법입니다."
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
         "공용 인터넷에서 회사 자원을 잠그고 개인 게이트웨이를 통해서만 접근할 수 있도록 하세요."
@@ -9373,10 +9373,10 @@
     },
     "pass_signup_2023: Info": {
       "Secure vault sharing": [
-        "안전한 보관함 공유"
+        "안전한 금고 공유"
       ],
       "Secure vault, item and link sharing": [
-        "안전한 보관함, 항목 및 링크 공유"
+        "안전한 금고, 항목 및 링크 공유"
       ]
     },
     "pass_signup_2023: Title": {
@@ -9403,10 +9403,10 @@
         "시트 ${ PASS_BASIC_MAX_USERS }개 제한"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
-        "사용자당 ${ PASS_BASIC_VAULTS }개 보관함"
+        "사용자당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 계속 활성 상태로 유지됩니다. 비밀번호, 패스키, 메모가 보관함에 안전하게 보관되어 자동완성할 수 있습니다."
+        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 계속 활성 상태로 유지됩니다. 비밀번호, 패스키, 메모가 금고에 안전하게 보관되어 자동완성할 수 있습니다."
       ],
       "Activity log": [
         "활동 로그"
@@ -9439,7 +9439,7 @@
         "무제한 시트"
       ],
       "Unlimited vaults": [
-        "무제한 보관함"
+        "무제한 금고"
       ],
       "You'll lose access to:": [
         "다음에 대한 접근 권한을 잃게 됩니다:"
@@ -10668,7 +10668,7 @@
         "신원을 보호하고 스팸을 줄이기 위해 무제한 별칭을 받아보세요"
       ],
       "Keep your passwords safe and organized in multiple vaults": [
-        "비밀번호를 여러 보관함에 안전하고 체계적으로 보관하세요"
+        "비밀번호를 여러 금고에 안전하고 체계적으로 보관하세요"
       ],
       "Protect your account from threats with Sentinel": [
         "Sentinel로 계정을 위협으로부터 보호하세요"
@@ -10816,7 +10816,7 @@
         "최고 VPN 속도, 기기 10대 보호, 고속 스트리밍 서비스, 광고 차단기 및 멀웨어 보호, 우선 지원에 접근할 수 없게 됩니다."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "우선 지원과 무제한 로그인 및 노트, 무제한 hide-my-email 별칭, 20개 보관함을 잃게 됩니다."
+        "우선 지원과 무제한 로그인 및 노트, 무제한 hide-my-email 별칭, 20개 금고를 잃게 됩니다."
       ]
     },
     "Subscribe to calendar modal": {
@@ -11416,7 +11416,7 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "모든 기기에서 안전한 로그인 세부사항을 생성하세요. 무제한 별칭, 보관함 20개, 통합된 2단계 인증, 신용카드 자동 완성 등이 포함되어 있습니다."
+        "모든 기기에서 안전한 로그인 세부사항을 생성하세요. 무제한 별칭, 금고 20개, 통합된 2단계 인증, 신용카드 자동완성 등이 포함되어 있습니다."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
         "65개 이상 국가의 2950개 이상의 서버, 최대 10개 기기 연결, 전 세계 스트리밍 서비스 접근, 멀웨어 및 광고 차단기 등 포함."
@@ -11949,7 +11949,7 @@
         "링크 확인"
       ],
       "Location": [
-        "국가"
+        "위치"
       ],
       "Make a secure connection your default": [
         "보안 연결을 기본값으로 설정하세요"
@@ -12635,7 +12635,7 @@
         "추가 비용 없이 신규 ${ BRAND_NAME } 서비스"
       ],
       "Password vaults": [
-        "비밀번호 보관함"
+        "비밀번호 금고"
       ],
       "Premium Mail, Calendar, Drive and Pass": [
         "premium 메일, 캘린더, 드라이브, Pass"

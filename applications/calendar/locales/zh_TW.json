@@ -1005,10 +1005,10 @@
         "立即升級"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Upload picture": [
-        "上載圖片"
+        "上傳圖片"
       ],
       "Use ${ label } theme": [
         "使用 ${ label } 布景主題"
@@ -1123,7 +1123,7 @@
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "${ BRAND_NAME } 抄寫寫作助理（供 ${ quantity } 位使用者使用）"
+        "${ BRAND_NAME } Scribe 寫作助理（供 ${ quantity } 位使用者使用）"
       ],
       "${ domains } additional custom domain": [
         "${ domains } 額外自訂網域"
@@ -1271,7 +1271,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } Scribe 協助您撰寫、回覆及校閱電子郵件。"
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
@@ -1849,7 +1849,7 @@
         "具備搜尋功能的完整聊天記錄"
       ],
       "Large file upload support": [
-        "大型檔案上載支援"
+        "大型檔案上傳支援"
       ],
       "Limited daily chats": [
         "每日聊天次數有限"
@@ -1867,10 +1867,10 @@
         "無限收藏，方便快速存取"
       ],
       "Upload and query multiple large files": [
-        "上載及查詢多個大型檔案"
+        "上傳及查詢多個大型檔案"
       ],
       "Upload and query small files": [
-        "上載及查詢小型檔案"
+        "上傳及查詢小型檔案"
       ],
       "Web search access": [
         "網頁搜尋存取"
@@ -3671,7 +3671,7 @@
         "資料夾名稱不能留空。"
       ],
       "Image upload failed": [
-        "影像上載失敗"
+        "影像上傳失敗"
       ],
       "IMAP server is required": [
         "IMAP 伺服器為必填"
@@ -3851,10 +3851,10 @@
         "連接埠為必填"
       ],
       "Primary address key is not decrypted": [
-        "主要通訊錄金鑰未解密"
+        "主要地址金鑰未解密"
       ],
       "Primary address key is not decrypted.": [
-        "主要通訊錄金鑰未解密。"
+        "主要地址金鑰未解密。"
       ],
       "Primary key is not valid for sending": [
         "主金鑰無法用於寄送"
@@ -4975,7 +4975,7 @@
         "${ bookingDetails.duration } 分鐘"
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } 的加密技術代表無人可以存取您的密碼，包括我們。"
@@ -5014,7 +5014,7 @@
         "${ IDEAL_WERO_BRAND_NAME } 標記"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } 抄寫寫作助理"
+        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } 包含撰寫幫手"
@@ -5443,7 +5443,7 @@
         "現在就下載您最愛的應用程式，隱私隨身帶著走。"
       ],
       "Drop file here to upload": [
-        "拖曳檔案到此處即可上載。"
+        "拖曳檔案到此處即可上傳。"
       ],
       "Drop to import": [
         "拖放以匯入"
@@ -5773,7 +5773,7 @@
         "參與者無一能知悉您的變更："
       ],
       "None of the uploaded keys are valid for encryption. To be able to send messages to this address, please upload a valid key or disable \"Encrypt emails\".": [
-        "上載的金鑰皆無法用於加密。若要傳送訊息至此位址，請上載有效的金鑰，或停用「加密電子郵件」。"
+        "上傳的金鑰皆無法用於加密。若要傳送訊息至此位址，請上傳有效的金鑰，或停用「加密電子郵件」。"
       ],
       "Not a valid URL": [
         "無效的網址"
@@ -6466,7 +6466,7 @@
         "您已達到方案中可用的預約頁面數量上限。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上傳新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 訂閱將改為 ${ PASS_SHORT_APP_NAME } 終身方案。訂閱中剩餘的餘額將新增至您的帳號。${ PASS_SHORT_APP_NAME } 終身方案無續約價格，只需一次付款即可終身使用 ${ PASS_SHORT_APP_NAME }。"
@@ -7293,7 +7293,7 @@
         "無法使用"
       ],
       "Upload picture": [
-        "上載圖像"
+        "上傳圖像"
       ],
       "URL": [
         "網址"
@@ -7593,7 +7593,7 @@
         "升級以還原完整存取權限"
       ],
       "Your ${ driveStorage } is full. To upload or sync files, free up space or ${ cta }.": [
-        "您的 ${ driveStorage }已滿。要上載或同步檔案，請釋放空間或${ cta }。"
+        "您的 ${ driveStorage }已滿。要上傳或同步檔案，請釋放空間或${ cta }。"
       ],
       "Your ${ mailStorage } is full. To send or receive emails, free up space or ${ cta }.": [
         "您的 ${ mailStorage }已滿。要傳送或接收電子郵件，請釋放空間或${ cta }。"
@@ -7696,13 +7696,13 @@
     },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
-        "新增 ${ BRAND_NAME } 抄寫寫作助理"
+        "新增 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
         "新增 ${ LUMO_SHORT_APP_NAME } 撰寫幫手"
@@ -8049,7 +8049,7 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助手"
+        "${ BRAND_NAME } Scribe 寫作助手"
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 與 ${ PROTON_SENTINEL_NAME }"
@@ -8815,7 +8815,7 @@
         "支援檔案分享協定，例如 BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "上載您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
+        "上傳您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
@@ -8917,7 +8917,7 @@
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上傳。"
       ]
     },
     "Notification in holidays calendar modal": {
@@ -10259,7 +10259,7 @@
     },
     "Select files": {
       "Upload": [
-        "上載"
+        "上傳"
       ]
     },
     "Select search results": {
@@ -10777,7 +10777,7 @@
         "若要傳送或接收電子郵件，請釋出空間或 ${ upgrade }"
       ],
       "To upload or sync files, free up space or ${ upgrade }": [
-        "若要上載或同步檔案，請釋放空間或 ${ upgrade }"
+        "若要上傳或同步檔案，請釋放空間或 ${ upgrade }"
       ],
       "upgrade for more storage": [
         "升級以取得更多儲存空間"
@@ -11108,7 +11108,7 @@
         "為兩人提供無限隱私"
       ],
       "Upload any new files": [
-        "上載任何新檔案"
+        "上傳任何新檔案"
       ],
       "User subscriptions are ${ BRAND_NAME }'s sole revenue. Your support keeps us independent, furthers our mission for online privacy, and aids activists and organizations fighting for freedom.": [
         "使用者訂閱是 ${ BRAND_NAME } 的唯一收入來源。您的支援可維持我們的獨立性，推動我們在線上隱私方面的使命，並協助為自由而戰的行動主義者與組織。"
@@ -11120,7 +11120,7 @@
         "使用者將無法傳送電子郵件"
       ],
       "Users won’t be able to upload files on their devices": [
-        "使用者將無法在裝置上上載檔案"
+        "使用者將無法在裝置上上傳檔案"
       ],
       "Version history": [
         "版本歷史紀錄"
@@ -11556,7 +11556,7 @@
         "${ appName } 鍵盤快速鍵"
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ emailsCount } email address": [
         "${ emailsCount } 個電子郵件地址"
@@ -11808,7 +11808,7 @@
         "下載應用程式"
       ],
       "Drop to upload": [
-        "拖放以上載"
+        "拖放以上傳"
       ],
       "Edit billing address": [
         "編輯帳單地址"
@@ -12243,7 +12243,7 @@
         "以 ${ formattedPrice } 的 ${ planName } 方案升級您的儲存空間"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 維護資料隱私"
@@ -12474,7 +12474,7 @@
         "除非被破解，否則即使已加密的密碼遭到外洩，仍可保持安全。"
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
-        "上載公開金鑰，以啟用傳送端對端加密電子郵件至此電子郵件地址。"
+        "上傳公開金鑰，以啟用傳送端對端加密電子郵件至此電子郵件地址。"
       ],
       "Version 6 OpenPGP key": [
         "第 6 版 OpenPGP 金鑰"

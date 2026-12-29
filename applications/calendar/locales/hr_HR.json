@@ -369,19 +369,19 @@
         "Gotovo"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "unazadite na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "prijeđite na niži plan ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download logs": [
-        "Učitaj zapisnike"
+        "Preuzmi zapisnike"
       ],
       "Download now": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Edit": [
         "Uredi"
@@ -1476,6 +1476,14 @@
         "Aplikacija ${ appName } za računalo"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban iOS ili iPadOS verzije ${ nextMinimum } ili novije. Ažurirajte uređaj ili upotrijebite drugi uređaj. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban Safari ${ nextMinimum } ili noviji. Ažurirajte Safari ili prijeđite na podržani preglednik. ${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problem s aplikacijom ${ LUMO_SHORT_APP_NAME }"
@@ -1811,7 +1819,7 @@
         "Sve premium značajke usluga ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Otkaži pretplatu i unazadi"
+        "Otkaži pretplatu i prijeđi na niži plan"
       ],
       "Cloud storage and sharing for large files": [
         "Pohrana u oblaku i dijeljenje velikih datoteka"
@@ -3123,7 +3131,7 @@
         "Stvorite grupe kojima možete slati e-poštu s jednom adresom."
       ],
       "Decrypting contacts… This may take a few minutes. When the process is completed, you will be able to download the file with all your contacts exported.": [
-        "Dešifriranje kontakata… Ovo može potrajati nekoliko minuta. Nakon dovršetka moći ćete učitati datoteku sa svim izvezenim kontaktima."
+        "Dešifriranje kontakata… Ovo može potrajati nekoliko minuta. Nakon dovršetka moći ćete preuzeti datoteku sa svim izvezenim kontaktima."
       ],
       "Deleting contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Brisanje kontakata... To može potrajati nekoliko minuta. Kada se postupak završi, možete zatvoriti ovaj prozor."
@@ -3359,10 +3367,10 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Učitaj aplikaciju za Linux"
+        "Preuzmi aplikaciju za Linux"
       ],
       "Download for macOS": [
-        "Učitaj aplikaciju za macOS"
+        "Preuzmi aplikaciju za macOS"
       ],
       "Download for Windows": [
         "Preuzmi za Windows"
@@ -3751,7 +3759,7 @@
         "IMAP poslužitelj je obvezan"
       ],
       "Incorrect backup password. Please try again.": [
-        "Lozinka sigurnosne kopije nije ispravna. Pokušajte ponovno."
+        "Pričuvna lozinka nije ispravna. Pokušajte ponovno."
       ],
       "Incorrect password. Please try again.": [
         "Lozinka nije ispravna. Pokušajte ponovno."
@@ -4291,7 +4299,7 @@
     },
     "Error message": {
       "App currently unavailable": [
-        "Apl. trenutačno nije dostupna"
+        "Aplikacija trenutačno nije dostupna"
       ],
       "Error: ${ errorMessage }": [
         "Pogreška: ${ errorMessage }"
@@ -5609,10 +5617,10 @@
         "Prijelaz na niži plan"
       ],
       "Download current logs": [
-        "Učitaj trenutačne zapisnike"
+        "Preuzmi trenutačne zapisnike"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Učitajte svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
+        "Preuzmite svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
       ],
       "Drop file here to upload": [
         "Ispustite datoteku ovdje za učitavanje"
@@ -5758,7 +5766,7 @@
         "Ako ne pronađete e-poštu u pristigloj pošti, provjerite svoju mapu neželjene pošte."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Ako ste izgubili pristup autentifikatoru apl., možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
+        "Ako ste izgubili pristup aplikaciji za autentifikaciju, možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
       ],
       "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
         "Uvezi ${ calendarCount } od ${ totalCalendarsCount } kalendara",
@@ -7039,7 +7047,7 @@
         "Priložite jednu ili više snimaka zaslona"
       ],
       "Authenticator app": [
-        "Autentifikator apl."
+        "Aplikacija za autentifikaciju"
       ],
       "Beta Access": [
         "Beta pristup"
@@ -7258,7 +7266,7 @@
         "Uvoz u:"
       ],
       "Include application logs in bug report": [
-        "U prijavu pogreške uključi zapisnike apl."
+        "U prijavu pogreške uključi zapisnike aplikacije"
       ],
       "Integrated 2FA authenticator": [
         "Integrirani 2FA autentifikator"
@@ -9391,7 +9399,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i učitavati vaše kontakte, pregledavati i učitavati sve rasporede kojima pristupate iz Google Calendara."
+        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i preuzimati vaše kontakte, pregledavati i preuzimati sve rasporede kojima pristupate iz Google Calendara."
       ]
     },
     "Offer": {
@@ -9614,6 +9622,9 @@
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Do isteka probne verzije možete se koristiti uslugom ${ planTitle } bez naplate."
       ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Probno razdoblje za plan ${ planTitle } završava ${ boldEndDate }."
+      ],
       "Your free trial has started": [
         "Započeo je Vaš besplatni probni period"
       ],
@@ -9732,7 +9743,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Potvrdi unazađenje"
+        "Potvrdi prijelaz na niži plan"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Zadrži ${ passBusinessPlanTitle }"
@@ -9801,7 +9812,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Unazadi na ${ passBasicPlanTitle }"
+        "Prijeđi na niži plan ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11304,7 +11315,7 @@
         "Vaš plan je kupljen putem aplikacije za Android. Stoga ćete za izmjene plana ili ažuriranje podataka o plaćanju morati otići u Google Play Store."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Vaš plan je kupljen pomoću iOS apl. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
+        "Vaš plan je kupljen pomoću iOS aplikacije. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "Vaši su planovi kupljeni putem aplikacija za Android i iOS. Za promjenu planova ili ažuriranje podataka o plaćanju otvorite trgovinu u kojoj ste kupili pojedini plan."
@@ -11646,7 +11657,7 @@
         "Zadrži automatsko plaćanje"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
+        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite prijeći na niži plan ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski prebaciti Vaš korisnički račun na niži plan što će dovesti do gubitka mnogih značajki."
       ]
     },
     "Subscription saving": {
@@ -12271,10 +12282,10 @@
         "Ne ponavlja se"
       ],
       "Downgrade account": [
-        "Unazadi korisnički račun"
+        "Prijeđi na niži plan za korisnički račun"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download the app": [
         "Preuzmite aplikaciju"
@@ -12954,7 +12965,7 @@
         "OpenPGP ključ verzije 6"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Vaša je datoteka za oporavak zastarjela. Učitajte novu kako biste i dalje mogli oporaviti podatke."
+        "Vaša je datoteka za oporavak zastarjela. Preuzmite novu kako biste i dalje mogli oporaviti podatke."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Vaša je fraza za oporavak zastarjela. Nabavite novu kako biste i dalje mogli oporaviti podatke."
@@ -13212,7 +13223,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Pristup poslužiteljima Secure Core, brza učitavanja putem P2P-a i BitTorrenta, Tor over VPN itd."
+        "Pristup poslužiteljima Secure Core, brza preuzimanja putem P2P-a i BitTorrenta, Tor over VPN itd."
       ]
     },
     "wallet_signup_2024: Info": {
