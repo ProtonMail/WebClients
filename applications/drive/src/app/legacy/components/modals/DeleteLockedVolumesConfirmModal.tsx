@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -56,11 +56,11 @@ const DeleteLockedVolumesConfirmModal = ({
         >
             <ModalTwoHeader title={modalTitle} />
             <ModalTwoContent>
-                <Alert type="warning" className="mb-8">
+                <Banner variant="warning" className="mb-8">
                     <span>
                         <strong>{warningTitle}</strong>
                     </span>
-                </Alert>
+                </Banner>
                 <p>{warningInfo}</p>
                 <Checkbox onChange={handleChange}>{confirmationText}</Checkbox>
             </ModalTwoContent>

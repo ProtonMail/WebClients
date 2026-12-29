@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -39,7 +39,7 @@ export function FilesDetailsModalView({
         if (hasError) {
             return (
                 <ModalTwoContent>
-                    <Alert type="error">{c('Info').t`Cannot load links`}</Alert>
+                    <Banner variant="danger">{c('Info').t`Cannot load links`}</Banner>
                 </ModalTwoContent>
             );
         }
