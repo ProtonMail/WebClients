@@ -136,7 +136,7 @@
         "Legado digital"
       ],
       "Downgrade to Free": [
-        "Regredir para Free"
+        "Mudar para um plano inferior, o Free"
       ],
       "Download apps": [
         "Transferir aplicações"
@@ -803,7 +803,7 @@
         "Concluído"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "regredir para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "mudar para o plano inferior ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Transferir"
@@ -2641,7 +2641,7 @@
         "Todas as funcionalidades premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar e regredir"
+        "Cancelar e mudar para um plano inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Armazenamento na nuvem e partilha de ficheiros grandes"
@@ -5339,7 +5339,7 @@
         "Não foi possível alterar o nome da porta de entrada."
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect file type. Upload a file in PNG or JPEG format.": [
         "O tipo de ficheiro não é válido. Carregue um ficheiro em formato PNG ou JPEG."
@@ -7970,10 +7970,10 @@
         "A aguardar transação"
       ],
       "Backup password disabled": [
-        "A palavra-passe de segurança foi desativada"
+        "A palavra-passe de backup foi desativada"
       ],
       "Backup password enabled": [
-        "A palavra-passe de segurança foi ativada"
+        "A palavra-passe de backup foi ativada"
       ],
       "Balance from your previous subscription": [
         "Saldo da sua subscrição anterior"
@@ -8345,7 +8345,7 @@
         "Não está a ver nada? Lembre-se de desativar os bloqueadores de pop-ups."
       ],
       "Downgrade": [
-        "Regredir"
+        "Mudar para um plano inferior"
       ],
       "Download ${ mobileConfigArtifact } and open it on each Mac to install the profile, then approve it in System Settings.": [
         "Transfira ${ mobileConfigArtifact } e abra-o em cada Mac para instalar o perfil e, em seguida, aprove-o nas «Definições do Sistema»."
@@ -10067,7 +10067,7 @@
         "Utilizadores"
       ],
       "Users create a backup password the first time they sign in with single sign-on. When they later sign in on a new device, they can enter this password to complete the sign-in themselves, without needing an already signed-in device or an administrator to assist.": [
-        "Os utilizadores criam uma palavra-passe de segurança na primeira vez que iniciam sessão com início de sessão único. Quando mais tarde iniciam sessão num novo dispositivo, podem introduzir esta palavra-passe para concluir o início de sessão de forma autónoma, sem precisar de um dispositivo com sessão iniciada nem de um administrador para ajudar."
+        "Os utilizadores criam uma palavra-passe de backup na primeira vez que iniciam sessão com início de sessão único. Quando mais tarde iniciam sessão num novo dispositivo, podem introduzir esta palavra-passe para concluir o início de sessão de forma autónoma, sem precisar de um dispositivo com sessão iniciada nem de um administrador para ajudar."
       ],
       "Using a different MDM? Any MDM that supports deploying a configuration profile will work. Refer to your MDM's documentation on how to upload and assign it to your device fleet.": [
         "Está a utilizar outro MDM? Qualquer MDM que permita implementar um perfil de configuração funciona. Consulte a documentação do seu MDM para saber como o carregar e atribuir ao seu parque de dispositivos."
@@ -10235,7 +10235,7 @@
         "Se cancelar, a subscrição não será iniciada após o período de avaliação."
       ],
       "When you cancel, your subscription won't start, but you can still enjoy plan benefits until the end of the trial period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
-        "Ao cancelar, a sua subscrição não começará, mas ainda poderá usufruir dos benefícios do plano até ao final do período de avaliação. Depois disso, regredirá para o plano ${ BRAND_NAME } Free."
+        "Ao cancelar, a sua subscrição não começará, mas ainda poderá usufruir dos benefícios do plano até ao final do período de avaliação. Depois disso, mudará para um plano inferior, o plano ${ BRAND_NAME } Free."
       ],
       "When you remove a server from a Gateway, it enters a 10-day deactivation period. This server can be added to a new Gateway, but its country cannot be changed.": [
         "Quando remove um servidor de uma porta de entrada, este entra num período de desativação de 10 dias. Este servidor pode ser adicionado a uma nova porta de entrada, mas o seu país não pode ser alterado."
@@ -10321,7 +10321,7 @@
         "Tem sessão iniciada na conta ${ memberAddress }."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para regredir."
+        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para mudar para um plano inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas Definições."
@@ -10631,7 +10631,7 @@
         "O seu ficheiro de recuperação irá restaurar o acesso a e-mails, contactos, ficheiros, palavras-passe e quaisquer outros dados encriptados na sua conta após uma reposição de palavra-passe."
       ],
       "Your recovery phrase will allow you to sign in and recover your data if you get locked out of your ${ BRAND_NAME } Account. It is composed of 12 words and acts like a backup password.": [
-        "A sua frase de recuperação permitir-lhe-á iniciar sessão e recuperar os seus dados se perder o acesso à sua conta da ${ BRAND_NAME }. É composta por 12 palavras e funciona como uma palavra-passe de segurança."
+        "A sua frase de recuperação permitir-lhe-á iniciar sessão e recuperar os seus dados se perder o acesso à sua conta da ${ BRAND_NAME }. É composta por 12 palavras e funciona como uma palavra-passe de backup."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "O seu plano agendado começa a ${ renewalTime } e será renovado automaticamente a cada ${ cycle } mês.",
@@ -10965,7 +10965,7 @@
         "Permitir recuperação com um dispositivo de confiança"
       ],
       "Allow users to set a backup password": [
-        "Permitir que os utilizadores definam uma palavra-passe de segurança"
+        "Permitir que os utilizadores definam uma palavra-passe de backup"
       ],
       "Allowed Domain": [
         "Domínio permitido"
@@ -11016,7 +11016,7 @@
         "Premiado"
       ],
       "Backup password": [
-        "Palavra-passe de segurança"
+        "Palavra-passe de backup"
       ],
       "Billing cycle": [
         "Ciclo de faturação"
@@ -11683,7 +11683,7 @@
         "Remover"
       ],
       "Repeat backup password": [
-        "Repetir a palavra-passe de segurança"
+        "Repetir a palavra-passe de backup"
       ],
       "Reply (ACS) URL": [
         "URL de resposta (ACS)"
@@ -12693,7 +12693,7 @@
         "Adicionar um endereço"
       ],
       "Change backup password": [
-        "Alterar a palavra-passe de segurança"
+        "Alterar a palavra-passe de backup"
       ],
       "Change password": [
         "Alterar a palavra-passe"
@@ -13000,7 +13000,7 @@
         "Eliminar conta"
       ],
       "Downgrade account": [
-        "Regredir a conta"
+        "Mudar a conta para um plano inferior"
       ],
       "Get ${ BRAND_NAME } for free": [
         "Obter o ${ BRAND_NAME } gratuitamente"
@@ -13611,7 +13611,7 @@
         "Se eliminar a sua conta, perde todos os benefícios do plano ${ visionary } e este não estará disponível se criar uma nova conta."
       ],
       "If you downgrade your account, you lose all ${ visionary } plan benefits and it won’t be available if you try to subscribe again.": [
-        "Se regredir a sua conta, perde todos os benefícios do plano ${ visionary } e este não estará disponível se tentar subscrever novamente."
+        "Se mudar a sua conta para um plano inferior, perde todos os benefícios do plano ${ visionary } e este não estará disponível se tentar subscrever novamente."
       ],
       "If you switch to a different plan, you lose all ${ visionary } plan benefits and won’t be able to switch back to ${ visionary }.": [
         "Se mudar para um plano diferente, perde todos os benefícios do plano ${ visionary } e não poderá voltar a mudar para o plano ${ visionary }."
@@ -13656,7 +13656,7 @@
         "Está a beneficiar de um preço promocional no seu plano atual. Se eliminar a sua conta, perderá o preço promocional e este não estará disponível se criar uma nova conta."
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
-        "Está a beneficiar de um preço promocional no seu plano atual. Se regredir a sua conta, perderá o preço promocional e este não estará disponível se tentar subscrever novamente."
+        "Está a beneficiar de um preço promocional no seu plano atual. Se mudar a sua conta para um plano inferior, perderá o preço promocional e este não estará disponível se tentar subscrever novamente."
       ]
     },
     "new_plans: Info": {
@@ -13704,7 +13704,7 @@
         "Eliminar a conta?"
       ],
       "Downgrade account?": [
-        "Regredir a conta?"
+        "Mudar a conta para um plano inferior?"
       ],
       "Review subscription": [
         "Rever a subscrição"
@@ -14768,7 +14768,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar regressão"
+        "Confirmar a mudança para um plano inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Manter ${ passBusinessPlanTitle }"
@@ -14856,7 +14856,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Regredir para o ${ passBasicPlanTitle }"
+        "Mudar para o plano inferior ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16135,13 +16135,13 @@
         "Tenho estado a usar o ${ BRAND_NAME } e pensei que a sua equipa também poderia gostar. É um e-mail seguro, armazenamento na nuvem, gestor de palavras-passe e VPN que protege a sua privacidade. Registe-se com esta ligação para obter ${ refereeRewardAmount } de desconto no primeiro ano do ${ BRAND_NAME } for Business: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
-        "Se cancelar antes disso, regredirá para o plano ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } quando a avaliação terminar. Se não cancelar, o seu plano completo começará e receberá **${ referrerRewardAmount }** em créditos."
+        "Se cancelar antes disso, mudará para um plano inferior, o plano ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, quando a avaliação terminar. Se não cancelar, o seu plano completo começará e receberá **${ referrerRewardAmount }** em créditos."
       ],
       "If you cancel, you will lose your **${ referrerRewardAmount }** credit reward.": [
         "Se cancelar, perderá a sua recompensa de crédito de **${ referrerRewardAmount }**."
       ],
       "If you subscribe before this date, you’ll get **${ referrerRewardAmount }** in credits. If you don’t subscribe, you’ll be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }.": [
-        "Se subscrever antes desta data, receberá **${ referrerRewardAmount }** em créditos. Se não subscrever, regredirá para o plano ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
+        "Se subscrever antes desta data, receberá **${ referrerRewardAmount }** em créditos. Se não subscrever, mudará para um plano inferior, o plano ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "Invite friends. Get credits.": [
         "Convide amigos. Ganhe créditos."
@@ -17665,16 +17665,16 @@
         "Solicitar acesso ao administrador?"
       ],
       "Backup password": [
-        "Palavra-passe de segurança"
+        "Palavra-passe de backup"
       ],
       "Cancel": [
         "Cancelar"
       ],
       "Change backup password": [
-        "Alterar a palavra-passe de segurança"
+        "Alterar a palavra-passe de backup"
       ],
       "Confirm backup password": [
-        "Confirmar a palavra-passe de segurança"
+        "Confirmar a palavra-passe de backup"
       ],
       "Confirmation code": [
         "Código de confirmação"
@@ -17721,7 +17721,7 @@
         "Introduza o código de confirmação que enviamos para este utilizador."
       ],
       "Enter your backup password": [
-        "Introduza a sua palavra-passe de segurança"
+        "Introduza a sua palavra-passe de backup"
       ],
       "Enter your password": [
         "Introduzir a palavra-passe"
@@ -17730,7 +17730,7 @@
         "Para sua segurança, terminou sessão em todos os seus outros dispositivos ativos."
       ],
       "For your security, you have been signed out of all your other active devices. Before accessing your account, you’ll need to enter a new backup password.": [
-        "Para a sua segurança, a sessão foi terminada em todos os outros dispositivos ativos. Antes de aceder à sua conta, terá de introduzir uma nova palavra-passe de segurança."
+        "Para a sua segurança, a sessão foi terminada em todos os outros dispositivos ativos. Antes de aceder à sua conta, terá de introduzir uma nova palavra-passe de backup."
       ],
       "Grant": [
         "Conceder"
@@ -17751,7 +17751,7 @@
         "Se não fez este pedido, cancele-o."
       ],
       "If you get locked out of your ${ BRAND_NAME } Account, your backup password will allow you to sign in and recover your data.": [
-        "Se não conseguir entrar na sua conta ${ BRAND_NAME }, a sua palavra-passe de segurança permitirá que inicie sessão e recupere os seus dados."
+        "Se não conseguir entrar na sua conta ${ BRAND_NAME }, a sua palavra-passe de backup permitirá que inicie sessão e recupere os seus dados."
       ],
       "Invalid confirmation code": [
         "O código de confirmação está incorreto."
@@ -17766,7 +17766,7 @@
         "Certifique-se de o guardar num local seguro, para poder aceder novamente à sua conta caso perca as credenciais do seu fornecedor de identidade."
       ],
       "New backup password": [
-        "Nova palavra-passe de segurança"
+        "Nova palavra-passe de backup"
       ],
       "No, it wasn’t me": [
         "Não, não fui eu"
@@ -17793,13 +17793,13 @@
         "Remover a autenticação única para a sua organização?"
       ],
       "Set a backup password to add an extra layer of protection. It will allow you to sign in if you get locked out, so make sure to keep it somewhere safe.": [
-        "Defina uma palavra-passe de segurança para adicionar uma camada extra de proteção. Ela permitirá que inicie sessão caso se bloqueie. Por isso, certifique-se de a guardar num local seguro."
+        "Defina uma palavra-passe de backup para adicionar uma camada extra de proteção. Ela permitirá que inicie sessão caso se bloqueie. Por isso, certifique-se de a guardar num local seguro."
       ],
       "Set identity": [
         "Definir identidade"
       ],
       "Set your backup password": [
-        "Definir a sua palavra-passe de segurança"
+        "Definir a sua palavra-passe de backup"
       ],
       "Share the confirmation code with your administrator": [
         "Partilhe o código de confirmação com o seu administrador"
@@ -17811,7 +17811,7 @@
         "Iniciar sessão na sua organização"
       ],
       "Sign out and in again to change your backup password": [
-        "Termine sessão e inicie sessão novamente para alterar a sua palavra-passe de segurança."
+        "Termine sessão e inicie sessão novamente para alterar a sua palavra-passe de backup."
       ],
       "Sign-in confirmed": [
         "O início de sessão foi confirmado."
@@ -17832,16 +17832,16 @@
         "A autenticação única foi removida."
       ],
       "The user ${ user } is now a single sign-on account. Their previous password became their backup password.": [
-        "O utilizador ${ user } tem agora uma conta com início de sessão único. A palavra-passe anterior tornou-se a palavra-passe de segurança."
+        "O utilizador ${ user } tem agora uma conta com início de sessão único. A palavra-passe anterior tornou-se a palavra-passe de backup."
       ],
       "They will have to sign in again with your identity provider to access ${ BRAND_NAME } services. For this user to be able to sign in, make sure that they exist in your identity provider.": [
         "Terá de iniciar sessão de novo com o seu fornecedor de identidade para aceder aos serviços da ${ BRAND_NAME }. Para que este utilizador possa iniciar sessão, certifique-se de que existe no seu fornecedor de identidade."
       ],
       "This will sign the user out of their other devices and they will have to create a new backup password.": [
-        "Isto irá terminar a sessão do utilizador nos seus outros dispositivos e terá de criar uma nova palavra-passe de segurança."
+        "Isto irá terminar a sessão do utilizador nos seus outros dispositivos e terá de criar uma nova palavra-passe de backup."
       ],
       "This will sign you out of your other devices and you will have to create a new backup password.": [
-        "Isto irá terminar a sua sessão nos outros dispositivos e terá de criar uma nova palavra-passe de segurança."
+        "Isto irá terminar a sua sessão nos outros dispositivos e terá de criar uma nova palavra-passe de backup."
       ],
       "This will sign you out of your other devices.": [
         "Isto irá terminar a sessão nos restantes dispositivos."
@@ -17850,7 +17850,7 @@
         "Para garantir que é realmente quem está a tentar iniciar sessão em **${ email }**, verifique o código de confirmação e aprove o pedido noutro dispositivo."
       ],
       "To make sure it's really you trying to sign-in, please enter your backup password.": [
-        "Para garantir que é realmente quem está a tentar iniciar sessão, introduza a sua palavra-passe de segurança."
+        "Para garantir que é realmente quem está a tentar iniciar sessão, introduza a sua palavra-passe de backup."
       ],
       "To make sure it's really you trying to sign-in, please enter your password.": [
         "Para confirmar que é realmente quem está a tentar iniciar sessão, introduza a sua palavra-passe."
@@ -17862,7 +17862,7 @@
         "Tentou iniciar sessão em"
       ],
       "Use backup password instead": [
-        "Utilizar a palavra-passe de segurança em vez disso"
+        "Utilizar a palavra-passe de backup em vez disso"
       ],
       "User details:": [
         "Detalhes do utilizador:"
@@ -17883,7 +17883,7 @@
         "Será redirecionado para o seu fornecedor de SSO de terceiros."
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
-        "A sua palavra-passe antiga tornar-se-á a sua **palavra-passe de segurança**. Poderá utilizá-la para autorizar o início de sessão único (SSO) em novos dispositivos no futuro."
+        "A sua palavra-passe antiga tornar-se-á a sua **palavra-passe de backup**. Poderá utilizá-la para autorizar o início de sessão único (SSO) em novos dispositivos no futuro."
       ],
       "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
         "O início de sessão da sua organização não pôde ser enviado de volta para a janela de ${ BRAND_NAME } que o solicitou. Volte para essa janela e tente novamente."
@@ -18059,7 +18059,7 @@
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao regredir, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
+        "Ao mudar para um plano inferior, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
       ],
       "contact your administrator": [
         "contacte o seu administrador"
@@ -18599,7 +18599,7 @@
         "Manter o pagamento automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender regredir ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos regredir automaticamente a sua conta, o que implicará a perda de muitas funcionalidades."
+        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender mudar para um plano inferior ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos mudar automaticamente a sua conta para um plano inferior, o que implicará a perda de muitas funcionalidades."
       ]
     },
     "Subscription saving": {
@@ -18690,7 +18690,7 @@
         "Os privilégios de administrador foram restabelecidos."
       ],
       "Backup password updated": [
-        "A palavra-passe de segurança foi atualizada."
+        "A palavra-passe de backup foi atualizada."
       ],
       "Billing details updated": [
         "Os detalhes de faturação foram atualizados."
@@ -19740,7 +19740,7 @@
         "Não mostrar novamente?"
       ],
       "Downgrade account": [
-        "Regredir a conta"
+        "Mudar a conta para um plano inferior"
       ],
       "Download ${ app }": [
         "Transferir o ${ app }"
@@ -21261,7 +21261,7 @@
         "Isto irá revogar a permissão de administrador para gerir a conta deste utilizador."
       ],
       "To gain administrator rights, they will have to set a backup password the next time they sign in to ${ BRAND_NAME }.": [
-        "Para obter direitos de administrador, será necessário definir uma palavra-passe de segurança na próxima vez que iniciar sessão em ${ BRAND_NAME }."
+        "Para obter direitos de administrador, será necessário definir uma palavra-passe de backup na próxima vez que iniciar sessão em ${ BRAND_NAME }."
       ],
       "To proceed, you'll need to request the user's permission to access their data or reset their password.": [
         "Para continuar, terá de solicitar permissão ao utilizador para aceder aos seus dados ou repor a palavra-passe."

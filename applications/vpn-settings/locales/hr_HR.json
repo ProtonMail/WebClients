@@ -136,13 +136,13 @@
         "Digitalna ostavština"
       ],
       "Downgrade to Free": [
-        "Unazadi na plan Free"
+        "Prijeđi na niži plan Free"
       ],
       "Download apps": [
         "Preuzmi aplikacije"
       ],
       "Download recovery file": [
-        "Učitaj datoteku za oporavak"
+        "Preuzmi datoteku za oporavak"
       ],
       "Enable or disable apps for members": [
         "Omogući ili onemogući aplikacije za članove"
@@ -803,34 +803,34 @@
         "Gotovo"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "unazadite na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "prijeđite na niži plan ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download CSV sample": [
-        "Učitaj oglednu datoteku CSV"
+        "Preuzmi oglednu datoteku CSV"
       ],
       "Download latest": [
-        "Učitaj najnoviju verziju"
+        "Preuzmi najnoviju verziju"
       ],
       "Download logs": [
-        "Učitaj zapisnike"
+        "Preuzmi zapisnike"
       ],
       "Download our CSV template": [
-        "Učitaj naš predložak u formatu CSV"
+        "Preuzmi naš predložak u formatu CSV"
       ],
       "Download recovery file": [
-        "Učitaj datoteku za oporavak"
+        "Preuzmi datoteku za oporavak"
       ],
       "Download recovery kit": [
-        "Učitaj paket za oporavak"
+        "Preuzmi paket za oporavak"
       ],
       "Download updated file": [
-        "Učitaj ažuriranu datoteku"
+        "Preuzmi ažuriranu datoteku"
       ],
       "Duplicate": [
         "Dupliciraj"
@@ -1337,13 +1337,13 @@
         "Ponovno pošalji pozivnicu"
       ],
       "Reset": [
-        "Ponovno pokreni"
+        "Ponovno postavi"
       ],
       "Reset credentials": [
-        "Ponovno pokreni vjerodajnice"
+        "Ponovno postavi vjerodajnice"
       ],
       "Reset keys": [
-        "Ponovno pokreni ključeve"
+        "Ponovno postavi ključeve"
       ],
       "Reset password": [
         "Ponovno postavi lozinku"
@@ -2514,6 +2514,14 @@
         "Aplikacija ${ appName } za računalo"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban iOS ili iPadOS verzije ${ nextMinimum } ili novije. Ažurirajte uređaj ili upotrijebite drugi uređaj. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban Safari ${ nextMinimum } ili noviji. Ažurirajte Safari ili prijeđite na podržani preglednik. ${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problem s aplikacijom ${ LUMO_SHORT_APP_NAME }"
@@ -2663,7 +2671,7 @@
         "Sve premium značajke usluga ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Otkaži pretplatu i unazadi"
+        "Otkaži pretplatu i prijeđi na niži plan"
       ],
       "Cloud storage and sharing for large files": [
         "Pohrana u oblaku i dijeljenje velikih datoteka"
@@ -4149,7 +4157,7 @@
         "Popis kontakata koji uvozite sadrži neke grupe. Pregledajte kako bi ove grupe trebalo uvesti."
       ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
-        "Održavajte svoj tim sigurnim u pokretu uz naše apl. za web, iOS, Android, Windows, Mac i Linux."
+        "Održavajte svoj tim sigurnim u pokretu uz naše aplikacije za web, iOS, Android, Windows, Mac i Linux."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Omogućuje trenutačno dodavanje poveznica za sastanke u pozivnice za događaje."
@@ -4480,16 +4488,16 @@
         "Radna površina"
       ],
       "Download for Linux": [
-        "Učitaj za Linux"
+        "Preuzmi za Linux"
       ],
       "Download for macOS": [
-        "Učitaj za macOS"
+        "Preuzmi za macOS"
       ],
       "Download for Windows": [
-        "Učitaj za Windows"
+        "Preuzmi za Windows"
       ],
       "Download on the Apple App Store": [
-        "Učitaj u Apple App Storeu"
+        "Preuzmi u Apple App Storeu"
       ],
       "Download on the Google Play Store": [
         "Preuzmite u trgovini Google Play Store"
@@ -4501,7 +4509,7 @@
         "Firefox"
       ],
       "Get the app": [
-        "Preuzmite apl."
+        "Preuzmite aplikaciju"
       ],
       "Get the extension": [
         "Preuzmite proširenje"
@@ -5377,7 +5385,7 @@
         "Nije moguće preimenovati pristupnik"
       ],
       "Incorrect backup password. Please try again.": [
-        "Lozinka sigurnosne kopije nije ispravna. Pokušajte ponovno."
+        "Pričuvna lozinka nije ispravna. Pokušajte ponovno."
       ],
       "Incorrect file type. Upload a file in PNG or JPEG format.": [
         "Vrsta datoteke nije ispravna. Učitajte datoteku u PNG ili JPEG formatu."
@@ -6063,7 +6071,7 @@
     },
     "Error message": {
       "App currently unavailable": [
-        "Apl. trenutačno nije dostupna"
+        "Aplikacija trenutačno nije dostupna"
       ],
       "Ask your administrator to enable Account monitor.": [
         "Zatražite od administratora da omogući nadzor korisničkog računa."
@@ -8076,10 +8084,10 @@
         "Potrebna pozornost"
       ],
       "Authenticator app 2FA disabled": [
-        "Onemogućen je 2FA putem autentifikatora apl."
+        "Onemogućen je 2FA putem aplikacije za autentifikaciju"
       ],
       "Authenticator app 2FA enabled": [
-        "Omogućena je 2FA putem autentifikatora apl."
+        "Omogućen je 2FA putem aplikacije za autentifikaciju"
       ],
       "Available on VPN Professional": [
         "Dostupno u paketu VPN Professional"
@@ -8088,10 +8096,10 @@
         "Čekanje transakcije"
       ],
       "Backup password disabled": [
-        "Lozinka sigurnosne kopije je onemogućena"
+        "Pričuvna lozinka je onemogućena"
       ],
       "Backup password enabled": [
-        "Lozinka sigurnosne kopije je omogućena"
+        "Pričuvna lozinka je omogućena"
       ],
       "Balance from your previous subscription": [
         "Stanje od vaše prethodne pretplate"
@@ -8407,7 +8415,7 @@
         "Ako onemogućite ${ name }, taj račun više neće moći pristupati uslugama ${ BRAND_NAME }."
       ],
       "Disabling authenticator app 2FA will make your account less secure. Only proceed if absolutely necessary.": [
-        "Ako onemogućite 2FA putem autentifikatora apl., korisnički račun će biti manje siguran. Nastavite samo ako je to nužno."
+        "Ako onemogućite 2FA putem aplikacije za autentifikaciju, korisnički račun će biti manje siguran. Nastavite samo ako je to nužno."
       ],
       "Disabling the data backup on this device will prevent you from automatically unlocking your encrypted data after a password reset.": [
         "Ako na ovom uređaju onemogućite sigurnosnu kopiju podataka, nakon ponovnog postavljanja lozinke nećete moći automatski otključati šifrirane podatke."
@@ -8472,28 +8480,28 @@
         "Prijelaz na niži plan"
       ],
       "Download ${ mobileConfigArtifact } and open it on each Mac to install the profile, then approve it in System Settings.": [
-        "Učitajte ${ mobileConfigArtifact } i otvorite datoteku na svakom Macu kako biste instalirali profil. Zatim ga odobrite u aplikaciji Postavke sustava."
+        "Preuzmite ${ mobileConfigArtifact } i otvorite datoteku na svakom Macu kako biste instalirali profil. Zatim ga odobrite u aplikaciji Postavke sustava."
       ],
       "Download ${ powershellArtifact } and run on each device as the system user to automatically place the device profile.": [
-        "Učitajte ${ powershellArtifact } i pokrenite je na svakom uređaju kao korisnik sustava kako bi se profil uređaja automatski postavio."
+        "Preuzmite ${ powershellArtifact } i pokrenite je na svakom uređaju kao korisnik sustava kako bi se profil uređaja automatski postavio."
       ],
       "Download ${ removeScriptLink } and run it on each device as the system user to delete the profile automatically.": [
-        "Učitajte ${ removeScriptLink } i pokrenite je na svakom uređaju kao korisnik sustava kako bi se profil automatski izbrisao."
+        "Preuzmite ${ removeScriptLink } i pokrenite je na svakom uređaju kao korisnik sustava kako bi se profil automatski izbrisao."
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Učitaj ${ VPN_APP_NAME }"
+        "Preuzmi ${ VPN_APP_NAME }"
       ],
       "Download current logs": [
-        "Učitaj trenutačne zapisnike"
+        "Preuzmi trenutačne zapisnike"
       ],
       "Download our CSV template, fill in the user details, and then upload your completed CSV file to create accounts for these users.": [
-        "Učitajte naš predložak u formatu CSV, unesite podatke o korisnicima i zatim učitajte ispunjenu datoteku u formatu CSV kako biste za njih izradili korisničke račune."
+        "Preuzmite naš predložak u formatu CSV, unesite pojedinosti o korisnicima i zatim učitajte ispunjenu datoteku u formatu CSV kako biste za njih izradili korisničke račune."
       ],
       "Download the app and import existing codes.": [
-        "Učitajte aplikaciju i uvezite postojeće kôdove."
+        "Preuzmite aplikaciju i uvezite postojeće kôdove."
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Učitajte svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
+        "Preuzmite svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
       ],
       "Drop file here to upload": [
         "Ispustite datoteku ovdje za učitavanje"
@@ -8733,7 +8741,7 @@
         "Pristupnike"
       ],
       "Generate the device profile and download a configuration file.": [
-        "Generirajte profil uređaja i učitajte konfiguracijsku datoteku."
+        "Generirajte profil uređaja i preuzmite konfiguracijsku datoteku."
       ],
       "Generating a new recovery phrase will deactivate your current recovery phrase.": [
         "Generiranje nove fraze za oporavak deaktivirat će Vašu trenutnu frazu za oporavak."
@@ -8796,7 +8804,7 @@
         "Kako vaš kontakt za hitne slučajeve može promijeniti lozinku umjesto vas:"
       ],
       "Identity provider’s public key to sign authentication assertions. There should be a place to download or copy the certificate hash from the identity provider. Just paste the certificate hash in the text area field.": [
-        "Javni ključ davatelja identiteta za potpisivanje tvrdnji o autentifikaciji. Trebalo bi postojati mjesto za učitavanje ili kopiranje hasha certifikata od davatelja identiteta. Samo zalijepite hash certifikata u polje tekstualnog područja."
+        "Javni ključ davatelja identiteta za potpisivanje tvrdnji o autentifikaciji. Trebalo bi postojati mjesto za preuzimanje ili kopiranje hasha certifikata od davatelja identiteta. Samo zalijepite hash certifikata u polje tekstualnog područja."
       ],
       "If another administrator changed this password, you will need to ask them for the new Organization Password.": [
         "Ako je drugi administrator promijenio ovu lozinku, morat ćete od tog administratora zatražiti novu lozinku organizacije."
@@ -8814,7 +8822,7 @@
         "Ako je moguće, pri prijavi upotrijebite uređaj ili preglednik na kojem ste se već prije prijavili."
       ],
       "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
-        "Ako se zahtjev ne prikaže, otvorite postavke računa u bilo kojem od gore navedenih apl. ili web preglednika."
+        "Ako se zahtjev ne prikaže, otvorite postavke računa u bilo kojoj od gore navedenih aplikacija ili web preglednika."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Ako imate poteškoća s otvaranjem korisničkog računa, zatražite pozivnicu i odgovorit ćemo vam u roku jednog radnog dana."
@@ -8847,7 +8855,7 @@
         "Ako izgubite uređaj za dvofaktorsku autentikaciju, za prijavu na korisnički račun umjesto šesteroznamenkastog kôda dvofaktorske autentikacije možete upotrijebiti ove kôdove. Svaki kôd možete upotrijebiti samo jednom."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Ako ste izgubili pristup autentifikatoru apl., možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
+        "Ako ste izgubili pristup aplikaciji za autentifikaciju, možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
       ],
       "If you previously had a personal ${ BRAND_NAME } account with this address, you can recover your data separately.": [
         "Ako ste prije s ovom adresom imali osobni račun za ${ BRAND_NAME }, svoje podatke možete oporaviti zasebno."
@@ -9085,7 +9093,7 @@
         "Upravljajte značajkama kojima članovi Vaše organizacije mogu pristupiti."
       ],
       "Manually enter this information into your authenticator app to set up your account. ${ switchButton }.": [
-        "Ručno unesite ove informacije u autentifikator apl. da biste postavili korisnički račun. ${ switchButton }."
+        "Ručno unesite ove informacije u aplikaciju za autentifikaciju da biste postavili korisnički račun. ${ switchButton }."
       ],
       "Mastercard SecureCode logo": [
         "Logotip Mastercard SecureCode"
@@ -9393,7 +9401,7 @@
         "Pokušajte ponovno koristeći drugi način plaćanja ili kontaktirajte svoju banku."
       ],
       "Please use another browser or download the file.": [
-        "Koristite drugi preglednik ili učitajte datoteku."
+        "Koristite drugi preglednik ili preuzmite datoteku."
       ],
       "Please wait till your changes are synced with the server.": [
         "Pričekajte dok se promjene ne sinkroniziraju s poslužiteljem."
@@ -9546,7 +9554,7 @@
         "Skenirajte QR kôd"
       ],
       "Scan this code with your authenticator app to set up your account. ${ switchButton }.": [
-        "Da biste postavili korisnički račun, skenirajte ovaj kôd pomoću autentifikatora apl. ${ switchButton }."
+        "Da biste postavili korisnički račun, skenirajte ovaj kôd pomoću aplikacije za autentifikaciju. ${ switchButton }."
       ],
       "SCIM integration disabled": [
         "SCIM integracija je onemogućena."
@@ -9662,7 +9670,7 @@
         "Smart Routing"
       ],
       "Some ${ BRAND_NAME } apps may not support security keys yet. If you turn off authenticator app 2FA, you may not be able to sign in to those apps.": [
-        "Neke aplikacije tvrtke ${ BRAND_NAME } možda još ne podržavaju sigurnosne ključeve. Ako isključite 2FA putem autentifikatora apl., možda se nećete moći prijaviti u te aplikacije."
+        "Neke aplikacije tvrtke ${ BRAND_NAME } možda još ne podržavaju sigurnosne ključeve. Ako isključite 2FA putem aplikacije za autentifikaciju, možda se nećete moći prijaviti u te aplikacije."
       ],
       "Some keys successfully reactivated": [
         "Neki su ključevi ponovno aktivirani"
@@ -9769,7 +9777,7 @@
         "Dark web je skriveni dio interneta gdje se ukradeni osobni podaci poput identiteta mogu kupiti i prodati."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "Broj učitavanja uključuje stvarna učitavanja i slučajeve kada se datoteke pregledavaju."
+        "Broj preuzimanja uključuje stvarna preuzimanja i slučajeve kada se datoteke pregledavaju."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "Šifrirani podaci zauzimaju nešto više prostora zbog dodatnih podataka potrebnih za šifriranje i potpise koji štite Vaše podatke."
@@ -9846,7 +9854,7 @@
         "Sada se ovom adresom prijavljujete putem davatelja identiteta svoje organizacije."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Ovaj preglednik ne podržava pregled PDF dokumenata. Učitajte datoteku."
+        "Ovaj preglednik ne podržava pregled PDF dokumenata. Preuzmite datoteku."
       ],
       "This can take a few seconds or a few minutes depending on your device": [
         "Ovo može potrajati nekoliko sekundi ili nekoliko minuta, ovisno o uređaju"
@@ -9924,7 +9932,7 @@
         "Time ćete odbiti pristup korisniku **${ email }**. Jeste li sigurni da želite nastaviti?"
       ],
       "This will disable two-factor authentication, including both the authenticator app and security key methods.": [
-        "Ovo će onemogućiti dvofaktorsku autentikaciju, uključujući metode autentifikatora apl. i sigurnosnog ključa."
+        "Ovo će onemogućiti dvofaktorsku autentikaciju, uključujući metode aplikacije za autentifikaciju i sigurnosnog ključa."
       ],
       "This will disable your current recovery phrase. You won't be able to use it to access your account or decrypt your data.": [
         "Ovo će onemogućiti trenutnu frazu za oporavak. Nećete je moći koristiti za pristup korisničkom računu ili za dešifriranje podataka."
@@ -10056,7 +10064,7 @@
         "Da biste uklonili uvijek uključen VPN, izbrišite ${ profileFile } s putanje ${ policiesPath } na svakom uređaju. Klijent ${ VPN_APP_NAME } prestat će primjenjivati profil čim utvrdi da datoteke više nema."
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
-        "Da biste osigurali svoju internetsku vezu, učitajte i instalirajte aplikaciju ${ VPN_APP_NAME } za svoj uređaj i povežite se s poslužiteljem."
+        "Da biste osigurali svoju internetsku vezu, preuzmite i instalirajte aplikaciju ${ VPN_APP_NAME } za svoj uređaj i povežite se s poslužiteljem."
       ],
       "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
         "Za početak praćenja detaljne aktivnosti korisničkog računa omogućite ${ PROTON_SENTINEL_NAME }."
@@ -10185,7 +10193,7 @@
         "Koristite najbolji poslužitelj prema trenutnom opterećenju i položaju: ${ formattedBestServerName }"
       ],
       "Use the following credentials when connecting to ${ VPN_APP_NAME } servers without application. Example use cases include: Tunnelblick on macOS, OpenVPN on GNU/Linux.": [
-        "Koristite sljedeće vjerodajnice kada se povezujete na poslužitelje ${ VPN_APP_NAME }-a bez apl. Primjeri upotrebe uključuju: Tunnelblick na macOS-u, OpenVPN na GNU/Linuxu."
+        "Koristite sljedeće vjerodajnice kada se povezujete na poslužitelje ${ VPN_APP_NAME }-a bez aplikacije. Primjeri upotrebe uključuju: Tunnelblick na macOS-u, OpenVPN na GNU/Linuxu."
       ],
       "Use your MDM to delete the file, or run ${ removeScriptLink } via your MDM's script execution. Any MDM that supports deploying files or running scripts will work.": [
         "Izbrišite datoteku putem MDM-a ili pokrenite ${ removeScriptLink } putem mogućnosti izvršavanja skripti u MDM-u. Može se koristiti bilo koji MDM koji podržava distribuciju datoteka ili pokretanje skripti."
@@ -10203,7 +10211,7 @@
         "Korisnici"
       ],
       "Users create a backup password the first time they sign in with single sign-on. When they later sign in on a new device, they can enter this password to complete the sign-in themselves, without needing an already signed-in device or an administrator to assist.": [
-        "Korisnici stvaraju lozinku sigurnosne kopije pri prvoj jedinstvenoj prijavi. Pri kasnijoj prijavi na novom uređaju mogu sami dovršiti prijavu tom lozinkom, bez prethodno prijavljenog uređaja ili pomoći administratora."
+        "Korisnici stvaraju pričuvnu lozinku pri prvoj jedinstvenoj prijavi. Pri kasnijoj prijavi na novom uređaju mogu unijeti ovu lozinku kako bi sami dovršili prijavu, bez prethodno prijavljenog uređaja ili pomoći administratora."
       ],
       "Using a different MDM? Any MDM that supports deploying a configuration profile will work. Refer to your MDM's documentation on how to upload and assign it to your device fleet.": [
         "Koristite drugi MDM? Možete koristiti bilo koji MDM koji podržava implementaciju konfiguracijskog profila. U dokumentaciji svojeg MDM-a provjerite kako učitati profil i dodijeliti ga uređajima."
@@ -10236,7 +10244,7 @@
         "Pregledajte pojedinosti o VPN sesiji Vaše organizacije."
       ],
       "View, download, and manage your invoices.": [
-        "Pregledajte i učitajte račune te upravljajte njima."
+        "Pregledajte i preuzmite račune te upravljajte njima."
       ],
       "Visa Secure logo": [
         "Logotip Visa Secure"
@@ -10543,7 +10551,7 @@
         "Nemate preporuka."
       ],
       "You don’t need to open or read the file—just download it and store it somewhere safe.": [
-        "Datoteku ne morate otvoriti ni pročitati. Samo je učitajte i spremite na sigurno mjesto."
+        "Datoteku ne morate otvoriti ni pročitati. Samo je preuzmite i spremite na sigurno mjesto."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Primit ćete obavijest ako iz usluge treće strane procuri Vaša lozinka ili neki drugi podatak."
@@ -10779,7 +10787,7 @@
         "Nakon ponovnog postavljanja lozinke datoteka za oporavak vratit će Vam pristup e-pošti, kontaktima, datotekama, lozinkama i svim drugim šifriranim podacima na korisničkom računu."
       ],
       "Your recovery phrase will allow you to sign in and recover your data if you get locked out of your ${ BRAND_NAME } Account. It is composed of 12 words and acts like a backup password.": [
-        "Fraza za oporavak omogućit će Vam da se prijavite i oporavite svoje podatke ako izgubite pristup korisničkom računu za ${ BRAND_NAME }. Sastoji se od 12 riječi i djeluje kao lozinka sigurnosne kopije."
+        "Fraza za oporavak omogućit će Vam da se prijavite i oporavite svoje podatke ako izgubite pristup korisničkom računu za ${ BRAND_NAME }. Sastoji se od 12 riječi i djeluje kao pričuvna lozinka."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "Vaš zakazani plan počinje vrijediti ${ renewalTime } i automatski će se obnavljati u razmacima od ${ cycle } mjeseca.",
@@ -11121,7 +11129,7 @@
         "Omogući oporavak putem pouzdanog uređaja"
       ],
       "Allow users to set a backup password": [
-        "Dopusti korisnicima postavljanje lozinke sigurnosne kopije"
+        "Dopusti korisnicima postavljanje pričuvne lozinke"
       ],
       "Allowed Domain": [
         "Dopuštena domena"
@@ -11160,7 +11168,7 @@
         "Priložite jednu ili više snimaka zaslona"
       ],
       "Authenticator app": [
-        "Autentifikator apl."
+        "Aplikacija za autentifikaciju"
       ],
       "Automatic email forwarding": [
         "Automatsko prosljeđivanje e-pošte"
@@ -11172,7 +11180,7 @@
         "Dodijeljeno"
       ],
       "Backup password": [
-        "Lozinka sigurnosne kopije"
+        "Pričuvna lozinka"
       ],
       "Billing cycle": [
         "Ciklus naplate"
@@ -11537,7 +11545,7 @@
         "Uvoz u:"
       ],
       "Include application logs in bug report": [
-        "U prijavu pogreške uključi zapisnike apl."
+        "U prijavu pogreške uključi zapisnike aplikacije"
       ],
       "Integrated 2FA authenticator": [
         "Integrirani 2FA autentifikator"
@@ -11840,7 +11848,7 @@
         "Ukloni"
       ],
       "Repeat backup password": [
-        "Ponovite lozinku sigurnosne kopije"
+        "Ponovite pričuvnu lozinku"
       ],
       "Reply (ACS) URL": [
         "URL odgovora (ACS)"
@@ -12523,13 +12531,13 @@
         "Ponovno postavljanje lozinke"
       ],
       "Second factor disabled (authenticator app)": [
-        "Onemogućen drugi faktor (autentifikator apl.)"
+        "Onemogućen drugi faktor (aplikacija za autentifikaciju)"
       ],
       "Second factor disabled (security key)": [
         "Onemogućen je drugi faktor (sigurnosni ključ)"
       ],
       "Second factor enabled (authenticator app)": [
-        "Omogućen drugi faktor (autentifikator apl.)"
+        "Omogućen drugi faktor (aplikacija za autentifikaciju)"
       ],
       "Second factor enabled (security key)": [
         "Omogućen drugi faktor (sigurnosni ključ)"
@@ -12866,7 +12874,7 @@
         "Dodaj adresu"
       ],
       "Change backup password": [
-        "Promijeni lozinku sigurnosne kopije"
+        "Promijeni pričuvnu lozinku"
       ],
       "Change password": [
         "Promjena lozinke"
@@ -13177,7 +13185,7 @@
         "Izbriši korisnički račun"
       ],
       "Downgrade account": [
-        "Unazadi korisnički račun"
+        "Prijeđi na niži plan korisničkog računa"
       ],
       "Get ${ BRAND_NAME } for free": [
         "Nabavite ${ BRAND_NAME } besplatno"
@@ -13814,7 +13822,7 @@
         "Ako izbrišete svoj korisnički račun, izgubit ćete sve pogodnosti plana ${ visionary } i on neće biti dostupan ako kreirate novi korisnički račun."
       ],
       "If you downgrade your account, you lose all ${ visionary } plan benefits and it won’t be available if you try to subscribe again.": [
-        "Ako unazadite korisnički račun, izgubit ćete sve pogodnosti plana ${ visionary } i on neće biti dostupan ako se pokušate ponovno pretplatiti."
+        "Ako prijeđete na niži plan korisničkog računa, izgubit ćete sve pogodnosti plana ${ visionary } i on neće biti dostupan ako se pokušate ponovno pretplatiti."
       ],
       "If you switch to a different plan, you lose all ${ visionary } plan benefits and won’t be able to switch back to ${ visionary }.": [
         "Ako se prebacite na drugi plan, gubite sve pogodnosti plana ${ visionary } i nećete se moći vratiti na ${ visionary }."
@@ -13859,7 +13867,7 @@
         "Uživate u promotivnoj cijeni na Vašem trenutnom planu. Ako izbrišete svoj korisnički račun, izgubit ćete svoju promotivnu cijenu i ona neće biti dostupna ako stvorite novi korisnički račun."
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
-        "Uživate u promotivnoj cijeni na Vašem trenutnom planu. Ako unazadite svoj korisnički račun, izgubit ćete svoju promotivnu cijenu i ona neće biti dostupna ako se pokušate ponovno pretplatiti."
+        "Uživate u promotivnoj cijeni na Vašem trenutnom planu. Ako prijeđete na niži plan korisničkog računa, izgubit ćete svoju promotivnu cijenu i ona neće biti dostupna ako se pokušate ponovno pretplatiti."
       ]
     },
     "new_plans: Info": {
@@ -13907,7 +13915,7 @@
         "Želite li izbrisati korisnički račun?"
       ],
       "Downgrade account?": [
-        "Unazaditi korisnički račun?"
+        "Prijeći na niži plan korisničkog računa?"
       ],
       "Review subscription": [
         "Pregledaj pretplatu"
@@ -14399,7 +14407,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i učitavati vaše kontakte, pregledavati i učitavati sve rasporede kojima pristupate iz Google Calendara."
+        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i preuzimati vaše kontakte, pregledavati i preuzimati sve rasporede kojima pristupate iz Google Calendara."
       ]
     },
     "Offer": {
@@ -14590,6 +14598,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Do isteka probne verzije možete se koristiti uslugom ${ planTitle } bez naplate."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Probno razdoblje za plan ${ planTitle } završava ${ boldEndDate }."
       ],
       "Your free trial has started": [
         "Započeo je Vaš besplatni probni period"
@@ -14983,7 +14994,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Potvrdi unazađenje"
+        "Potvrdi prijelaz na niži plan"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Zadrži ${ passBusinessPlanTitle }"
@@ -15077,7 +15088,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Unazadi na ${ passBasicPlanTitle }"
+        "Prijeđi na niži plan ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15160,7 +15171,7 @@
         "Privatni korisnici mogu biti promovirani u administratore kada se prijave prvi put."
       ],
       "Reset organization key": [
-        "Ponovno pokreni ključ organizacije"
+        "Ponovno postavi ključ organizacije"
       ],
       "The following administrators could not be restored.": [
         "Sljedeći administratori nisu mogli biti vraćeni."
@@ -16253,7 +16264,7 @@
         "Oporavak podataka dopušten je na ovom uređaju"
       ],
       "Download recovery file": [
-        "Učitaj datoteku za oporavak"
+        "Preuzmi datoteku za oporavak"
       ],
       "Email recovery enabled": [
         "Oporavak putem e-pošte je omogućen"
@@ -16317,10 +16328,10 @@
         "kopiraj frazu za oporavak"
       ],
       "Download PDF": [
-        "Učitaj PDF"
+        "Preuzmi PDF"
       ],
       "download PDF": [
-        "učitaj PDF"
+        "preuzmi PDF"
       ],
       "Or ${ copyRecoverySwitchButton } as text.": [
         "Ili ${ copyRecoverySwitchButton } kao tekst."
@@ -16744,13 +16755,13 @@
         "Gotovo"
       ],
       "Download": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Download recovery file": [
-        "Učitaj datoteku za oporavak"
+        "Preuzmi datoteku za oporavak"
       ],
       "Downloaded recovery file": [
-        "Datoteka za oporavak je učitana"
+        "Datoteka za oporavak je preuzeta"
       ],
       "Emergency contacts enabled": [
         "Omogućeni kontakti za hitne slučajeve"
@@ -16918,7 +16929,7 @@
         "Ako zaboravite lozinku, pristup korisničkom računu možete vratiti pomoću telefonskog broja za oporavak."
       ],
       "You don’t need to open or read the file—just download it and store it somewhere safe.": [
-        "Datoteku ne morate otvarati ni čitati. Samo je učitajte i spremite na sigurno mjesto."
+        "Datoteku ne morate otvarati ni čitati. Samo je preuzmite i spremite na sigurno mjesto."
       ],
       "Your recovery checklist": [
         "Kontrolni popis za oporavak"
@@ -17235,7 +17246,7 @@
         "Kako biste osigurali najvišu moguću sigurnost svog korisničkog računa, onemogućite oporavak putem e-pošte i SMS-a."
       ],
       "To make sure that you can always access your ${ BRAND_NAME } Account, download your recovery phrase.": [
-        "Učitajte frazu za oporavak kako biste uvijek mogli pristupiti svojem korisničkom računu za ${ BRAND_NAME }."
+        "Preuzmite frazu za oporavak kako biste uvijek mogli pristupiti svojem korisničkom računu za ${ BRAND_NAME }."
       ],
       "You have recommended actions from ${ PROTON_SENTINEL_NAME }": [
         "${ PROTON_SENTINEL_NAME } preporučuje da poduzmete određene radnje"
@@ -17934,16 +17945,16 @@
         "Želite li zatražiti pristup od administratora?"
       ],
       "Backup password": [
-        "Lozinka sigurnosne kopije"
+        "Pričuvna lozinka"
       ],
       "Cancel": [
         "Poništi"
       ],
       "Change backup password": [
-        "Promijeni lozinku sigurnosne kopije"
+        "Promijeni pričuvnu lozinku"
       ],
       "Confirm backup password": [
-        "Potvrdite lozinku sigurnosne kopije"
+        "Potvrdite pričuvnu lozinku"
       ],
       "Confirmation code": [
         "Kôd za potvrdu"
@@ -17992,7 +18003,7 @@
         "Unesite kôd za potvrdu koji smo poslali ovom korisniku."
       ],
       "Enter your backup password": [
-        "Unesite lozinku sigurnosne kopije"
+        "Unesite pričuvnu lozinku"
       ],
       "Enter your password": [
         "Unesite lozinku"
@@ -18001,7 +18012,7 @@
         "Radi vaše sigurnosti odjavljeni ste sa svih drugih aktivnih uređaja."
       ],
       "For your security, you have been signed out of all your other active devices. Before accessing your account, you’ll need to enter a new backup password.": [
-        "Radi Vaše sigurnosti odjavljeni ste sa svih ostalih aktivnih uređaja. Prije pristupa korisničkom računu morat ćete unijeti novu lozinku sigurnosne kopije."
+        "Radi Vaše sigurnosti odjavljeni ste sa svih ostalih aktivnih uređaja. Prije pristupa korisničkom računu morat ćete unijeti novu pričuvnu lozinku."
       ],
       "Grant": [
         "Dozvoli"
@@ -18022,7 +18033,7 @@
         "Ako niste poslali ovaj zahtjev, otkažite ga sada."
       ],
       "If you get locked out of your ${ BRAND_NAME } Account, your backup password will allow you to sign in and recover your data.": [
-        "Ako izgubite pristup korisničkom računu za ${ BRAND_NAME }, s pomoću lozinke sigurnosne kopije moći ćete se prijaviti i oporaviti podatke."
+        "Ako izgubite pristup korisničkom računu za ${ BRAND_NAME }, s pomoću pričuvne lozinke moći ćete se prijaviti i oporaviti podatke."
       ],
       "Invalid confirmation code": [
         "Kôd za potvrdu nije ispravan."
@@ -18037,7 +18048,7 @@
         "Obavezno spremite ovu lozinku na sigurno mjesto kako biste mogli ponovno pristupiti svom korisničkom računu u slučaju da izgubite pristup vjerodajnicama svog davatelja identiteta."
       ],
       "New backup password": [
-        "Nova lozinka sigurnosne kopije"
+        "Nova pričuvna lozinka"
       ],
       "No, it wasn’t me": [
         "Ne, to nisam ja"
@@ -18064,13 +18075,13 @@
         "Ukloniti jedinstvenu prijavu za svoju organizaciju?"
       ],
       "Set a backup password to add an extra layer of protection. It will allow you to sign in if you get locked out, so make sure to keep it somewhere safe.": [
-        "Za dodatnu zaštitu postavite lozinku sigurnosne kopije. Omogućit će Vam prijavu ako izgubite pristup korisničkom računu pa je čuvajte na sigurnom mjestu."
+        "Za dodatnu zaštitu postavite pričuvnu lozinku. Omogućit će Vam prijavu ako izgubite pristup korisničkom računu pa je čuvajte na sigurnom mjestu."
       ],
       "Set identity": [
         "Postavi identitet"
       ],
       "Set your backup password": [
-        "Postavite lozinku sigurnosne kopije"
+        "Postavite pričuvnu lozinku"
       ],
       "Share the confirmation code with your administrator": [
         "Podijelite kôd za potvrdu s administratorom"
@@ -18082,7 +18093,7 @@
         "Prijavite se u organizaciju"
       ],
       "Sign out and in again to change your backup password": [
-        "Odjavite se i ponovno se prijavite kako biste promijenili lozinku sigurnosne kopije."
+        "Odjavite se i ponovno se prijavite kako biste promijenili pričuvnu lozinku."
       ],
       "Sign-in confirmed": [
         "Prijava je potvrđena"
@@ -18103,16 +18114,16 @@
         "Jedinstvena prijava je uklonjena."
       ],
       "The user ${ user } is now a single sign-on account. Their previous password became their backup password.": [
-        "Korisnik ${ user } sada ima račun s jedinstvenom prijavom. Prethodna lozinka postala je lozinka sigurnosne kopije."
+        "Korisnik ${ user } sada ima korisnički račun s jedinstvenom prijavom. Prethodna lozinka postala je pričuvna lozinka."
       ],
       "They will have to sign in again with your identity provider to access ${ BRAND_NAME } services. For this user to be able to sign in, make sure that they exist in your identity provider.": [
         "Za pristup uslugama ${ BRAND_NAME } korisnik će se morati ponovno prijaviti putem Vašeg davatelja identiteta. Provjerite postoji li kod tog davatelja kako bi se mogao prijaviti."
       ],
       "This will sign the user out of their other devices and they will have to create a new backup password.": [
-        "Korisnik će biti odjavljen s ostalih uređaja i morat će stvoriti novu lozinku sigurnosne kopije."
+        "Korisnik će biti odjavljen s ostalih uređaja i morat će stvoriti novu pričuvnu lozinku."
       ],
       "This will sign you out of your other devices and you will have to create a new backup password.": [
-        "Odjavit ćete se s drugih uređaja i morat ćete postaviti novu lozinku sigurnosne kopije."
+        "Odjavit ćete se s drugih uređaja i morat ćete postaviti novu pričuvnu lozinku."
       ],
       "This will sign you out of your other devices.": [
         "Time ćete se odjaviti sa svih drugih uređaja."
@@ -18121,7 +18132,7 @@
         "Kako bismo bili sigurni da se doista Vi pokušavate prijaviti na **${ email }**, provjerite kôd za potvrdu i odobrite zahtjev na drugom uređaju."
       ],
       "To make sure it's really you trying to sign-in, please enter your backup password.": [
-        "Kako bismo provjerili pokušavate li se doista Vi prijaviti, unesite lozinku sigurnosne kopije."
+        "Kako bismo provjerili pokušavate li se doista Vi prijaviti, unesite pričuvnu lozinku."
       ],
       "To make sure it's really you trying to sign-in, please enter your password.": [
         "Unesite svoju lozinku kako bismo potvrdili da se prijavljujete vi."
@@ -18133,7 +18144,7 @@
         "Pokušaj prijave u"
       ],
       "Use backup password instead": [
-        "Umjesto toga upotrijebi lozinku sigurnosne kopije"
+        "Umjesto toga upotrijebi pričuvnu lozinku"
       ],
       "User details:": [
         "Pojedinosti o korisniku:"
@@ -18154,7 +18165,7 @@
         "Preusmjerit ćete se na svog pružatelja SSO usluga treće strane."
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
-        "Stara lozinka postat će Vaša **lozinka sigurnosne kopije**. Moći ćete je koristiti za odobravanje jedinstvene prijave (SSO) na novim uređajima."
+        "Stara lozinka postat će Vaša **pričuvna lozinka**. Moći ćete je koristiti za odobravanje jedinstvene prijave (SSO) na novim uređajima u budućnosti."
       ],
       "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
         "Prijavu u organizaciju nije moguće vratiti u prozor aplikacije ${ BRAND_NAME } koji ju je zatražio. Vratite se u taj prozor i pokušajte ponovno."
@@ -18524,7 +18535,7 @@
         "Vaš plan je kupljen putem aplikacije za Android. Stoga ćete za izmjene plana ili ažuriranje podataka o plaćanju morati otići u Google Play Store."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Vaš plan je kupljen pomoću iOS apl. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
+        "Vaš plan je kupljen pomoću iOS aplikacije. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "Vaši su planovi kupljeni putem aplikacija za Android i iOS. Za promjenu planova ili ažuriranje podataka o plaćanju otvorite trgovinu u kojoj ste kupili pojedini plan."
@@ -18896,7 +18907,7 @@
         "Zadrži automatsko plaćanje"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
+        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite prijeći na niži plan ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski prebaciti Vaš korisnički račun na niži plan što će dovesti do gubitka mnogih značajki."
       ]
     },
     "Subscription saving": {
@@ -18987,7 +18998,7 @@
         "Administratorske su ovlasti vraćene."
       ],
       "Backup password updated": [
-        "Lozinka sigurnosne kopije je ažurirana"
+        "Pričuvna lozinka je ažurirana"
       ],
       "Billing details updated": [
         "Pojedinosti o naplati su ažurirane."
@@ -19213,7 +19224,7 @@
         "Certifikat produžen do ${ formattedExpirationDate }"
       ],
       "Config \"${ name }\" created, note that the private key is not stored and won't be shown again, you should copy or download this config.": [
-        "Konfiguracija \"${ name }\" je stvorena. Imajte na umu da privatni ključ nije spremljen i neće biti ponovno prikazan. Trebali biste kopirati ili učitati ovu konfiguraciju."
+        "Konfiguracija \"${ name }\" je stvorena. Imajte na umu da privatni ključ nije spremljen i neće biti ponovno prikazan. Trebali biste kopirati ili preuzeti ovu konfiguraciju."
       ],
       "Creating config file for ${ serverName }": [
         "Stvaranje konfiguracijske datoteke za ${ serverName }"
@@ -19479,7 +19490,7 @@
         "2. Odaberite protokol"
       ],
       "3. Select config file and download": [
-        "3. Odaberite konfiguracijsku datoteku i učitajte"
+        "3. Odaberite konfiguracijsku datoteku i preuzmite"
       ],
       "3. Select VPN options": [
         "3. Odaberite VPN opcije"
@@ -19640,7 +19651,7 @@
         "Upotreba API-ja"
       ],
       "App": [
-        "Apl."
+        "Aplikacija"
       ],
       "Appearance": [
         "Izgled"
@@ -20022,7 +20033,7 @@
         "Onemogući dvofaktorsku autentikaciju"
       ],
       "Disable two-factor authentication app?": [
-        "Onemogućiti apl. za dvofaktorsku autentikaciju?"
+        "Onemogućiti aplikaciju za dvofaktorsku autentikaciju?"
       ],
       "Disable two-factor authentication?": [
         "Onemogućiti dvofaktorsku autentikaciju?"
@@ -20046,22 +20057,22 @@
         "Ne prikazuj ponovno?"
       ],
       "Downgrade account": [
-        "Unazadi korisnički račun"
+        "Prijeđi na niži plan za korisnički račun"
       ],
       "Download ${ app }": [
-        "Učitaj ${ app }"
+        "Preuzmi ${ app }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download apps": [
-        "Učitaj apl."
+        "Preuzmi aplikacije"
       ],
       "Download your recovery phrase": [
-        "Učitajte frazu za oporavak"
+        "Preuzmite frazu za oporavak"
       ],
       "Downloads": [
-        "Učitavanja"
+        "Preuzimanja"
       ],
       "Edit admin role": [
         "Uredi administratorsku ulogu"
@@ -20644,7 +20655,7 @@
         "Postavi metode oporavka"
       ],
       "Set up authenticator app": [
-        "Postavite autentifikator apl."
+        "Postavite aplikaciju za autentifikaciju"
       ],
       "Set up email forwarding": [
         "Postavi prosljeđivanje e-pošte"
@@ -20695,7 +20706,7 @@
         "Prijavljeni ste na korisnički račun člana"
       ],
       "Signed-in reset": [
-        "Ponovno pokretanje dok ste prijavljeni"
+        "Ponovno postavljanje dok ste prijavljeni"
       ],
       "Simplify email distribution": [
         "Pojednostavite distribuciju e-pošte"
@@ -20796,7 +20807,7 @@
         "Za pregled ove proračunske tablice, preuzmite je."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Da biste pregledali ovu proračunsku tablicu, otvorite je u aplikaciji ${ SHEETS_APP_NAME } ili je učitajte."
+        "Da biste pregledali ovu proračunsku tablicu, otvorite je u aplikaciji ${ SHEETS_APP_NAME } ili je preuzmite."
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Rješavanje problema uz ${ LUMO_SHORT_APP_NAME }"
@@ -21148,7 +21159,7 @@
         "Prilagodite uvoz da biste smanjili broj oznaka"
       ],
       "Device name and app version": [
-        "Naziv uređaja i verzija apl."
+        "Naziv uređaja i verzija aplikacije"
       ],
       "Display name for the entity in the eduGAIN database": [
         "Zaslonski naziv za entitet u bazi podataka eduGAIN"
@@ -21306,7 +21317,7 @@
         "Vaša je organizacija dosegnula ograničenje od ${ maxServiceAccounts } servisnih računa."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Vaša je datoteka za oporavak zastarjela. Učitajte novu kako biste i dalje mogli oporaviti podatke."
+        "Vaša je datoteka za oporavak zastarjela. Preuzmite novu kako biste i dalje mogli oporaviti podatke."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Vaša je fraza za oporavak zastarjela. Nabavite novu kako biste i dalje mogli oporaviti podatke."
@@ -21573,7 +21584,7 @@
         "Ovo će opozvati administratorsku dozvolu za upravljanje korisničkim računom ovog korisnika."
       ],
       "To gain administrator rights, they will have to set a backup password the next time they sign in to ${ BRAND_NAME }.": [
-        "Da bi stekli administratorska prava, pri sljedećoj prijavi u ${ BRAND_NAME } morat će postaviti lozinku sigurnosne kopije."
+        "Da bi stekli administratorska prava, pri sljedećoj prijavi u ${ BRAND_NAME } morat će postaviti pričuvnu lozinku."
       ],
       "To proceed, you'll need to request the user's permission to access their data or reset their password.": [
         "Za nastavak morate od korisnika zatražiti dopuštenje za pristup njegovim podacima ili za ponovno postavljanje njegove lozinke."
@@ -21786,10 +21797,10 @@
         "Korisnik je omogućio dvofaktorsku autentikaciju sa sigurnosnim ključem."
       ],
       "User has enabled two-factor authentication with an authenticator app and a security key.": [
-        "Korisnik je omogućio dvofaktorsku autentikaciju pomoću autentifikator apl. i sigurnosnog ključa."
+        "Korisnik je omogućio dvofaktorsku autentikaciju pomoću aplikacije za autentifikaciju i sigurnosnog ključa."
       ],
       "User has enabled two-factor authentication with an authenticator app.": [
-        "Korisnik je omogućio dvofaktorsku autentikaciju pomoću autentifikator apl."
+        "Korisnik je omogućio dvofaktorsku autentikaciju pomoću aplikacije za autentifikaciju."
       ],
       "Writing assistant": [
         "Pomoćnik za pisanje"
@@ -22064,7 +22075,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Pristup poslužiteljima Secure Core, brza učitavanja putem P2P-a i BitTorrenta, Tor over VPN itd."
+        "Pristup poslužiteljima Secure Core, brza preuzimanja putem P2P-a i BitTorrenta, Tor over VPN itd."
       ]
     },
     "vpn_signup_three_plans: Info": {

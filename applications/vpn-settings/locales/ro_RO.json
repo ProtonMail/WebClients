@@ -37,7 +37,7 @@
         "Frază de 12 cuvinte"
       ],
       "Access tokens": [
-        "Coduri de acces"
+        "Tokenuri de acces"
       ],
       "Account events": [
         "Evenimente cont"
@@ -2482,7 +2482,7 @@
         "Protejați-vă toate dispozitivele de acasă în același timp cu ${ PLAN_NAMES[PLANS.BUNDLE] }."
       ],
       "Protect your company from data breaches and make remote work safer with an enterprise VPN.": [
-        "Protejați-vă compania împotriva încălcărilor de date și faceți munca de la distanță mai sigură cu un VPN corporativ."
+        "Protejați-vă compania împotriva breșelor de date și faceți munca de la distanță mai sigură cu un VPN corporativ."
       ],
       "Protect your whole household with 1 device": [
         "Protejați-vă întreaga casă cu un singur dispozitiv"
@@ -7827,7 +7827,7 @@
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
-        "Un cont de serviciu este o identitate de mașină care aparține organizației, nu unui utilizator individual. Utilizați-l pentru a automatiza serviciile ${ BRAND_NAME } prin intermediul CLI sau API. Nimeni nu se poate conecta la un cont de serviciu; acesta acționează exclusiv prin intermediul codurilor de acces."
+        "Un cont de serviciu este o identitate de mașină care aparține organizației, nu unui utilizator individual. Utilizați-l pentru a automatiza serviciile ${ BRAND_NAME } prin intermediul CLI sau API. Nimeni nu se poate conecta la un cont de serviciu; acesta acționează exclusiv prin intermediul tokenurilor de acces."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
         "S-a făcut o încercare de conectare la contul ${ BRAND_NAME } folosind parola. Confirmați că ați fost dumneavoastră pentru a continua."
@@ -7848,7 +7848,7 @@
         "activ"
       ],
       "Active service accounts have a valid access token. Service accounts without a token or manager are marked accordingly.": [
-        "Conturile de serviciu active dețin un cod de acces valid. Conturile de serviciu care nu au un token sau un manager sunt marcate ca atare."
+        "Conturile de serviciu active dețin un token de acces valid. Conturile de serviciu care nu au un token sau un manager sunt marcate ca atare."
       ],
       "Activity Monitor": [
         "Monitorizare activitate"
@@ -8385,7 +8385,7 @@
         "Se șterg ${ deletedServerCount } de servere gateway"
       ],
       "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
-        "Ștergerea ${ name } va revoca toate codurile sale de acces și va elimina managerii săi."
+        "Ștergerea ${ name } va revoca toate tokenurile sale de acces și va elimina managerii săi."
       ],
       "Depending on your settings, they may receive access immediately, or after a designated **waiting period.**": [
         "În funcție de setări, contactele pot primi acces imediat sau după o **perioadă de așteptare** stabilită."
@@ -9822,7 +9822,7 @@
         "Creditul de recomandare poate fi acordat până la două luni după încheierea versiunii de încercare a persoanei recomandate, numai dacă aceasta s-a abonat la un plan."
       ],
       "The securest way to browse, stream, and be online.": [
-        "Cea mai sigură cale de a naviga, de a viziona transmisii în flux și de a fi conectat."
+        "Cea mai sigură cale de a naviga, de a viziona transmisii în flux și de a fi online."
       ],
       "The service account was created. Retry saving to finish setting up its keys and managers.": [
         "Contul de serviciu a fost creat. Reîncercați salvarea pentru a finaliza configurarea cheilor și a managerilor acestuia."
@@ -10746,7 +10746,7 @@
         "Următoarea dată de facturare este ${ renewalTime }. Puteți anula oricând. Contactați asistența dacă aveți nevoie de o schimbare imediată a planului."
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
-        "Organizația a dezactivat crearea de coduri de acces personale. Activați această opțiune înainte de a adăuga conturi de serviciu."
+        "Organizația a dezactivat crearea de tokenuri de acces personale. Activați această opțiune înainte de a adăuga conturi de serviciu."
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Organizația vă gestionează contul. Comunicați acest cod de confirmare unui administrator din cadrul organizației, pentru ca acesta să poată aproba resetarea parolei."
@@ -11061,7 +11061,7 @@
         "Accesați ${ PASS_APP_NAME } în siguranță de la terminal, ideal pentru scriptare, automatizare și fluxuri de lucru de dezvoltare."
       ],
       "Access tokens": [
-        "Coduri de acces"
+        "Tokenuri de acces"
       ],
       "Access:": [
         "Accesare:"
@@ -18213,9 +18213,9 @@
         "${ count } de sesiuni active"
       ],
       "${ count } data breach": [
-        "${ count } încălcare de date",
-        "${ count } încălcări de date",
-        "${ count } de încălcări de date"
+        "${ count } breșă de date",
+        "${ count } breșe de date",
+        "${ count } de breșe de date"
       ],
       "${ count } person": [
         "${ count } persoană",
@@ -18589,7 +18589,7 @@
         "${ planName } oferă mai mult decât elementele de bază, pentru a vă ajuta să lucrați mai eficient, să vă organizați mai bine și să aveți controlul asupra inboxului, identității de e-mail și multe altele."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } vă ajută să vă asigurați că fiecare membru al familiei — și datele sale — este protejat ori de câte ori este conectat."
+        "${ planName } vă ajută să vă asigurați că fiecare membru al familiei — și datele sale — este protejat ori de câte ori este online."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } oferă spațiu de stocare ${ planMaxSpace } pentru e-mailuri, atașamente, evenimente, parole și fișiere. Puteți beneficia și de bonusuri anuale de stocare."
@@ -18961,7 +18961,7 @@
         "${ planTitle } depășește funcțiile de bază și vă ajută să aveți o productivitate mai mare, o mai bună organizare și control asupra inboxului, identității de e-mail și multe altele."
       ],
       "${ planTitle } helps you ensure that each of your family members — and their data — are protected whenever they’re online.": [
-        "${ planTitle } vă ajută să vă asigurați că fiecare dintre membrii familiei — și datele acestora — sunt protejați ori de câte ori sunt conectați."
+        "${ planTitle } vă ajută să vă asigurați că fiecare dintre membrii familiei — și datele acestora — sunt protejați ori de câte ori sunt online."
       ],
       "Compare the key differences that matter for your business.": [
         "Comparați diferențele cheie care contează pentru afacerea proprie."
@@ -20371,7 +20371,7 @@
         "Temă de noapte"
       ],
       "No account information was found in any data breaches": [
-        "Nu s-au găsit informații despre cont în nicio încălcare a datelor."
+        "Nu s-au găsit informații despre cont în nicio breșă de date."
       ],
       "No events": [
         "Nu există evenimente"
@@ -21622,10 +21622,10 @@
         "Suită de confidențialitate cu e-mail securizat, ${ VPN_SHORT_APP_NAME }, stocare în cloud și manager de parole într-un singur pachet. Doar cu **${ priceString }** în plus în fiecare lună."
       ],
       "Protect your organization from data breaches with ${ PLAN_NAMES[plan] }.": [
-        "Protejați-vă organizația împotriva încălcărilor de date cu ${ PLAN_NAMES[plan] }."
+        "Protejați-vă organizația împotriva breșelor de date cu ${ PLAN_NAMES[plan] }."
       ],
       "Protect your organization from data breaches with ${ VPN_APP_NAME } for Business.": [
-        "Protejați-vă organizația împotriva încălcărilor de date cu ${ VPN_APP_NAME } for Business."
+        "Protejați-vă organizația împotriva breșelor de date cu ${ VPN_APP_NAME } for Business."
       ],
       "Unlimited privacy for up to ${ FAMILY_MAX_USERS } people. From only ${ priceString }/month.": [
         "Confidențialitate nelimitată pentru până la ${ FAMILY_MAX_USERS } persoane. De la doar ${ priceString }/lună."
@@ -22192,7 +22192,7 @@
         "Această importare poate depăși spațiul de stocare disponibil în prezent în contul ${ BRAND_NAME }. Luați în considerare personalizarea importării."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Din păcate, nu suntem conectați în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom fi din nou conectați."
+        "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom fi din nou online."
       ],
       "We couldn't verify the mail server. If you trust it, you can skip this verification.": [
         "Nu s-a putut verifica serverul de e-mail. Dacă aveți încredere în el, puteți omite această verificare."

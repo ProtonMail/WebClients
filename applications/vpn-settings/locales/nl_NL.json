@@ -2082,7 +2082,7 @@
         "Wees"
       ],
       "Permission revoked": [
-        "Toestemming onderbroken"
+        "Toestemming ingetrokken"
       ],
       "Sign-in": [
         "Inloggen"
@@ -2461,7 +2461,7 @@
         "Bescherm alle apparaten in uw huishouden tegelijkertijd met ${ PLAN_NAMES[PLANS.BUNDLE] }."
       ],
       "Protect your company from data breaches and make remote work safer with an enterprise VPN.": [
-        "Bescherm uw bedrijf tegen gegevensschendingen en maak werken op afstand veiliger met een zakelijke VPN."
+        "Bescherm uw bedrijf tegen datalekken en maak werken op afstand veiliger met een zakelijke VPN."
       ],
       "Protect your whole household with 1 device": [
         "Bescherm uw hele huishouden met 1 apparaat"
@@ -4902,7 +4902,7 @@
         "Noodtoegang aangevraagd"
       ],
       "Emergency access revoked": [
-        "Noodtoegang onderbroken"
+        "Noodtoegang ingetrokken"
       ],
       "Emergency contact added": [
         "Noodcontact toegevoegd"
@@ -6056,7 +6056,7 @@
     },
     "Error notification": {
       "Certificate ${ name } not found or already revoked": [
-        "Certificaat ${ name } niet gevonden of reeds onderbroken"
+        "Certificaat ${ name } niet gevonden of reeds ingetrokken"
       ],
       "Display name cannot be empty": [
         "Weergavenaam kan niet leeg zijn"
@@ -7722,7 +7722,7 @@
         "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, postvak IN en persoon"
+        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
       ],
       "Account monitor": [
         "Accountmonitor"
@@ -8413,7 +8413,7 @@
         "E-mail en agenda, geïntegreerd met ${ CONTACTS_APP_NAME }"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke domeinregistrar."
+        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke registrar."
       ],
       "Emailing preference saved": [
         "E-mailvoorkeuren opgeslagen"
@@ -8740,7 +8740,7 @@
         "Als u onlangs uw wachtwoord hebt gereset, kunt u ${ recoveryMethodLink } om uw gegevens te ontgrendelen. Als dit komt door een eerdere wachtwoordreset, kunt u voorkomen dat het bericht opnieuw wordt weergegeven."
       ],
       "If you've already sent a payment, cancel and wait here until it's confirmed.": [
-        "Als u al een betaling hebt verstuurd, annuleer dan en wacht hier tot deze is bevestigd."
+        "Als u al een betaling hebt verzonden, annuleer dan en wacht hier tot deze is bevestigd."
       ],
       "If your account is managed by an organization, contact your administrator to reset your password.": [
         "Als uw account door een organisatie wordt beheerd, neem dan contact op met uw beheerder om uw wachtwoord opnieuw in te stellen."
@@ -8765,7 +8765,7 @@
         "Bezig met importeren"
       ],
       "Import mailbox": [
-        "Postvak IN importeren"
+        "Mailbox importeren"
       ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "BELANGRIJK: Als uw DNS-console niet toestaat dat CNAME-waarden eindigen met een punt, kunt u de laatste punt in de CNAME-waarden verwijderen."
@@ -9466,7 +9466,7 @@
         "Selecteer welke agenda's u wilt importeren. Voor elke geïmporteerde agenda wordt een nieuwe agenda aangemaakt afhankelijk van het aantal beschikbare agenda's binnen uw abonnement."
       ],
       "Self-custodial crypto wallet": [
-        "Cryptoportemonnee in zelfbehoud"
+        "Cryptoportemonnee in eigen beheer"
       ],
       "Send emails to encourage your members to protect their accounts with 2FA.": [
         "E-mails verzenden om uw leden aan te moedigen om hun accounts te beschermen met 2FA."
@@ -13792,7 +13792,7 @@
         "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JanShopper@${ domain } voor shoppingaccounts."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Aangepaste domeinen voor aliassen, extra postvakken IN, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
+        "Aangepaste domeinen voor aliassen, extra mailboxen, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Toegewijde servers met toegewijde IP-adressen kunnen toegevoegd worden aan private gateways om nauwkeurige toegangscontrole mogelijk te maken"
@@ -15465,7 +15465,7 @@
         "Domeinen toevoegen en verifiëren, catch-all-adres instellen"
       ],
       "Choose which apps and features can be used": [
-        "Kies welke apps en functies kunnen worden gebruikt"
+        "Kiezen welke apps en functies kunnen worden gebruikt"
       ],
       "Control how long your organization's emails are kept": [
         "Bepalen hoe lang e-mails van uw organisatie worden bewaard"
@@ -15474,7 +15474,7 @@
         "Beheerdersfuncties aanmaken, bewerken en toewijzen"
       ],
       "Manage groups of your organization": [
-        "Beheer groepen van uw organisatie"
+        "Groepen van uw organisatie beheren"
       ],
       "Manage service accounts and their access": [
         "Serviceaccounts en hun toegang beheren"
@@ -15486,10 +15486,10 @@
         "Sites beheren waar het automatisch aanvullen van ${ PASS_SHORT_APP_NAME } is gepauzeerd"
       ],
       "Manage spam, block and allow lists for all members": [
-        "Beheer spam-, blokkeer- en acceptatielijsten voor alle leden"
+        "Spam-, blokkeer- en acceptatielijsten voor alle leden beheren"
       ],
       "Manage the key that protects your organization's data": [
-        "Beheer de sleutel die de gegevens van uw organisatie beschermt"
+        "De sleutel beheren die de gegevens van uw organisatie beschermt"
       ],
       "Manage users of your organization": [
         "Gebruikers van uw organisatie beheren"
@@ -15501,16 +15501,16 @@
         "Apparaten waarmee gebruikers inloggen bekijken en verwijderen"
       ],
       "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
-        "Bekijk verbindingen en wijzigingen op uw ${ VPN_SHORT_APP_NAME }-gateways"
+        "Verbindingen en wijzigingen op uw ${ VPN_SHORT_APP_NAME }-gateways bekijken"
       ],
       "See how your team uses ${ PASS_SHORT_APP_NAME }": [
         "Bekijken hoe uw team ${ PASS_SHORT_APP_NAME } gebruikt"
       ],
       "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
-        "Wachtwoord gezondheid en gebruik van ${ PASS_SHORT_APP_NAME } bekijken"
+        "Wachtwoordgezondheid en gebruik van ${ PASS_SHORT_APP_NAME } bekijken"
       ],
       "See who signed in to your accounts and when": [
-        "Bekijk wie op uw accounts heeft ingelogd en wanneer"
+        "Bekijken wie op uw accounts heeft ingelogd en wanneer"
       ],
       "Set password rules and two-factor requirements": [
         "Wachtwoordregels en tweestapsvereisten instellen"
@@ -15519,7 +15519,7 @@
         "Regels instellen voor het maken, vergrendelen en delen van kluizen"
       ],
       "Set the rules for passwords generated by members": [
-        "Stel de regels in voor wachtwoorden die door leden worden gegenereerd"
+        "De regels instellen voor wachtwoorden die door leden worden gegenereerd"
       ],
       "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
         "${ VPN_SHORT_APP_NAME }-gateways instellen, servers toevoegen en gebruikers toewijzen"
@@ -17946,8 +17946,8 @@
         "${ count } actieve sessies"
       ],
       "${ count } data breach": [
-        "${ count } gegevensschending",
-        "${ count } gegevensschendingen"
+        "${ count } datalek",
+        "${ count } datalekken"
       ],
       "${ count } person": [
         "${ count } persoon",
@@ -18848,10 +18848,10 @@
         "Serviceaccount opgeslagen"
       ],
       "Session revoked": [
-        "Sessie onderbroken"
+        "Sessie ingetrokken"
       ],
       "Sessions revoked": [
-        "Sessies onderbroken"
+        "Sessies ingetrokken"
       ],
       "SPF value copied to clipboard": [
         "SPF-waarde gekopieerd naar klembord"
@@ -18921,7 +18921,7 @@
         "Adres ingeschakeld"
       ],
       "Certificate ${ name } revoked": [
-        "Certificaat ${ name } onderbroken"
+        "Certificaat ${ name } ingetrokken"
       ],
       "Certificate extended until ${ formattedExpirationDate }": [
         "Certificaat verlengd tot ${ formattedExpirationDate }"
@@ -21314,10 +21314,10 @@
         "Privacysuite met beveiligde e-mail, ${ VPN_SHORT_APP_NAME }, cloudopslag en wachtwoordbeheerder in één bundel. Slechts **${ priceString }** meer per maand."
       ],
       "Protect your organization from data breaches with ${ PLAN_NAMES[plan] }.": [
-        "Bescherm uw organisatie tegen dataschendingen met ${ PLAN_NAMES[plan] }."
+        "Bescherm uw organisatie tegen datalekken met ${ PLAN_NAMES[plan] }."
       ],
       "Protect your organization from data breaches with ${ VPN_APP_NAME } for Business.": [
-        "Bescherm uw organisatie tegen dataschendingen met ${ VPN_APP_NAME } voor Bedrijven."
+        "Bescherm uw organisatie tegen datalekken met ${ VPN_APP_NAME } voor Bedrijven."
       ],
       "Unlimited privacy for up to ${ FAMILY_MAX_USERS } people. From only ${ priceString }/month.": [
         "Onbeperkte privacy voor maximaal ${ FAMILY_MAX_USERS } personen. Vanaf slechts ${ priceString }/maand."
