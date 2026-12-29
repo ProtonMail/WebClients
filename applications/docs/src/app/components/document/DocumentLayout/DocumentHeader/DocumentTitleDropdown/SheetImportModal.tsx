@@ -4,7 +4,7 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal'
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent'
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'
-import Option from '@proton/components/components/option/Option'
+import { Option } from '@proton/atoms/Option/Option'
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo'
 import {
   SheetImportDestination,
