@@ -1123,7 +1123,7 @@
         "Todas as funcionalidades premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar e regredir"
+        "Cancelar e mudar para um plano inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Armazenamento na nuvem e partilha de ficheiros grandes"
@@ -2432,7 +2432,7 @@
         "Não foi possível carregar os dados da subscrição. Tente novamente mais tarde."
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
         "A palavra-passe está incorreta. Tente novamente."
@@ -2975,7 +2975,7 @@
         "Não está a ver nada? Lembre-se de desativar os bloqueadores de pop-ups."
       ],
       "Downgrade": [
-        "Regredir"
+        "Mudar para um plano inferior"
       ],
       "Download current logs": [
         "Transferir os registos atuais"
@@ -3279,7 +3279,7 @@
         "Já tem uma conta gratuita."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para regredir."
+        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para mudar para um plano inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas Definições."
@@ -5574,7 +5574,7 @@
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao regredir, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
+        "Ao mudar para um plano inferior, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
       ],
       "For all ${ BRAND_NAME } services": [
         "Para todos os serviços da ${ BRAND_NAME }"
@@ -5722,7 +5722,7 @@
         "Manter o pagamento automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender regredir ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos regredir automaticamente a sua conta, o que implicará a perda de muitas funcionalidades."
+        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender mudar para um plano inferior ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos mudar automaticamente a sua conta para um plano inferior, o que implicará a perda de muitas funcionalidades."
       ]
     },
     "Subscription saving": {
@@ -5910,7 +5910,7 @@
         "Já possui um domínio?"
       ],
       "Downgrade account": [
-        "Regredir a conta"
+        "Mudar a conta para um plano inferior"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
         "Transferir as aplicações do ${ DRIVE_APP_NAME }"

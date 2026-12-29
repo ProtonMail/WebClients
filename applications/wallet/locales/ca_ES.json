@@ -724,16 +724,16 @@
     },
     "bitcoin buy": {
       "${ serviceFeePercentage }% Azteco service fee": [
-        "Càrrega del servei d'Azteco del ${ serviceFeePercentage }%"
+        "Comissió del servei d'Azteco del ${ serviceFeePercentage }%"
       ],
       "${ WALLET_APP_NAME } has partnered with ${ rampLink }, ${ banxaLink } and ${ moonpayLink }, three registered crypto asset services, to facilitate the purchase of BTC. Please enter your region to see the available providers and payment methods.": [
         "${ WALLET_APP_NAME } s'ha associat amb ${ rampLink }, ${ banxaLink } i ${ moonpayLink }, tres serveis d'actius criptogràfics registrats, per facilitar la compra de BTC. Introduïu la vostra regió per veure els proveïdors i els mètodes de pagament disponibles."
       ],
       "2% bank transfer fee": [
-        "Càrrega del 2% per transferència bancària"
+        "Comissió del 2% per transferència bancària"
       ],
       "4% credit card fee": [
-        "4% de càrrega de targeta de crèdit"
+        "4% de comissió de targeta de crèdit"
       ],
       "Amount": [
         "Quantitat"
@@ -742,7 +742,7 @@
         "S'ha produït un error en confirmar aquesta cotització. Seleccioneu un altre proveïdor i torneu-ho a provar."
       ],
       "As a paid user, you are saving ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } on Azteco service fee!": [
-        "Com a usuari de pagament, esteu estalviant ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } en la càrrega del servei d'Azteco!"
+        "Com a usuari de pagament, esteu estalviant ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } en la comissió del servei d'Azteco!"
       ],
       "Bank transfer": [
         "Transferència bancària"
@@ -754,7 +754,7 @@
         "Binance"
       ],
       "BTC network fee": [
-        "Càrrega de la xarxa BTC"
+        "Comissió de la xarxa BTC"
       ],
       "Buy": [
         "Compra"
@@ -826,7 +826,7 @@
         "Aquesta cotització serà vàlida per als pròxims 5 minuts."
       ],
       "Upgrade to Visionary plan to reduce Azteco service fee to 3%": [
-        "Milloreu el pla a Visionary per reduir la càrrega del servei d'Azteco al 3%"
+        "Milloreu el pla a Visionary per reduir la comissió del servei d'Azteco al 3%"
       ],
       "You can also buy BTC on exchanges like ${ binanceLink }, ${ coinbaseLink }, or ${ krakenLink } and then send the BTC to your Receive address.": [
         "També podeu comprar BTC a les plataformes d'intercanvi com ${ binanceLink }, ${ coinbaseLink } o ${ krakenLink }, i després enviar-los a la vostra adreça de recepció."
@@ -874,13 +874,13 @@
         "Format més recent amb privacitat millorada, però no tan estès. L'adreça comença amb «bc1p»."
       ],
       "Lower fees and compatible with older systems. Address starts with \"3\".": [
-        "Càrregues més baixes i compatibilitat amb sistemes més antics. L'adreça comença amb «3»."
+        "Comissions més baixes i compatibilitat amb sistemes més antics. L'adreça comença amb «3»."
       ],
       "Original format. Most widely supported but higher fees. Address starts with \"1\".": [
-        "Format original. El més compatible, però amb càrregues més altes. L'adreça comença amb «1»."
+        "Format original. El més compatible, però amb comissions més altes. L'adreça comença amb «1»."
       ],
       "Recommended format with lowest fees. Address starts with \"bc1q\".": [
-        "Format recomanat amb les càrregues més baixes. L'adreça comença amb «bc1q»."
+        "Format recomanat amb les comissions més baixes. L'adreça comença amb «bc1q»."
       ]
     },
     "Bitcoin send": {
@@ -2754,7 +2754,7 @@
         "Suport per a ${ WALLET_APP_NAME }"
       ],
       "As soon as your payment is received, ${ WALLET_APP_NAME } will redeem the voucher according to the market price of BTC and network fee at that time.\nThe redeemed BTC will then be sent by ${ azteco } to your wallet.\nFor any questions related to Azteco bitcoin vouchers, please contact ${ support }.": [
-        "Tan bon punt es rebi el pagament, ${ WALLET_APP_NAME } bescanviarà el cupó segons el preu de mercat de BTC i la càrrega de xarxa en aquell moment.\nAleshores, ${ azteco } enviarà el BTC bescanviat a la vostra cartera.\nPer a qualsevol pregunta relacionada amb els cupons de bitcoin d'Azteco, poseu-vos en contacte amb ${ support }."
+        "Tan bon punt es rebi el pagament, ${ WALLET_APP_NAME } bescanviarà el cupó segons el preu de mercat de BTC i la comissió de xarxa en aquell moment.\nAleshores, ${ azteco } enviarà el BTC bescanviat a la vostra cartera.\nPer a qualsevol pregunta relacionada amb els cupons de bitcoin d'Azteco, poseu-vos en contacte amb ${ support }."
       ],
       "Confirm": [
         "Confirma"
@@ -2775,7 +2775,7 @@
         "Ara esteu sortint de ${ WALLET_APP_NAME } cap a ${ providerName } (${ websiteLink }).\nEls serveis relacionats amb els pagaments amb targeta, les transferències bancàries i qualsevol altra transacció fiduciària els proporciona ${ providerName },\nuna plataforma independent de tercers. En procedir i adquirir serveis de ${ providerName },\nreconeixeu que heu llegit i acceptat les condicions del servei de ${ providerName } (${ termOfUseLink })\ni la política de privacitat i galetes (${ privacyAndCookiesPolicyLink }).\nPer a qualsevol pregunta relacionada amb els serveis de ${ providerName }, poseu-vos en contacte amb ${ providerName } a ${ supportEmailLink }."
       ],
       "You will now buy an Azteco bitcoin voucher with ${ WALLET_APP_NAME }. This works similar to a gift card and is one of the easiest and most private way to obtain BTC.": [
-        "Ara comprareu un cupó de bitcoins d'Azteco amb ${ WALLET_APP_NAME }. Funciona de manera semblant a un regal i és una de les maneres més fàcils i privades d'obtenir BTC."
+        "Ara comprareu un cupó de bitcoins d'Azteco amb ${ WALLET_APP_NAME }. Funciona de manera semblant a una targeta regal i és una de les maneres més fàcils i privades d'obtenir BTC."
       ]
     },
     "Group": {
@@ -4234,7 +4234,7 @@
         "Gestió dels permisos i l'accés dels usuaris"
       ],
       "Multiple admin roles": [
-        "Varis càrrecs d'administrador"
+        "Varis rols d'administrador"
       ],
       "No streaming support": [
         "Sense suport d'estríming"
@@ -6168,16 +6168,16 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per a utilitzar càrrecs d'administrador."
+        "Milloreu a un pla compatible per a utilitzar rols d'administrador."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "No podeu canviar el càrrec d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
+        "No podeu canviar el rol d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "No podeu canviar els vostres propis càrrecs. Demaneu a un altre administrador que ho faci."
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Podreu assignar càrrecs un cop l'usuari hagi acceptat la invitació."
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ]
     },
     "Validation": {
@@ -6394,7 +6394,7 @@
         "Aquest compte ja està creat."
       ],
       "We default to Native Segwit, which has the lowest network fees. You can change this to receive bitcoin from other services that only support other types.": [
-        "Per defecte, utilitzem Native Segwit, que ofereix les càrregues de xarxa més baixes. Podeu canviar-ho per rebre bitcoins d'altres serveis que només admeten altres tipus d'adreça."
+        "Per defecte, utilitzem Native Segwit, que ofereix les comissions de xarxa més baixes. Podeu canviar-ho per rebre bitcoins d'altres serveis que només admeten altres tipus d'adreça."
       ],
       "We default to the next unused index. You can change this to recover or to skip a previous account.": [
         "Per defecte, fem servir l'índex següent no utilitzat. Podeu canviar-ho per recuperar o ometre un compte anterior."
@@ -6491,7 +6491,7 @@
     },
     "Wallet info": {
       "This fee incentivizes Bitcoin miners to include your transaction in the blockchain. None of the fee goes to ${ BRAND_NAME }.": [
-        "Aquesta càrrega incentiva els miners de Bitcoin a incloure la vostra transacció a la cadena de blocs. Cap part d'aquesta càrrega no va a ${ BRAND_NAME }."
+        "Aquesta comissió incentiva els miners de Bitcoin a incloure la vostra transacció a la cadena de blocs. Cap part d'aquesta comissió no va a ${ BRAND_NAME }."
       ]
     },
     "Wallet information": {
@@ -6749,7 +6749,7 @@
         "Augmenta la prioritat de la transacció"
       ],
       "By increasing the network fee, you can prioritize your transaction's speed, helping it get processed and confirmed faster.": [
-        "En augmentar la càrrega de xarxa, podeu prioritzar la velocitat de la transacció i ajudar a fer que es processi i es confirmi més ràpidament."
+        "En augmentar la comissió de xarxa, podeu prioritzar la velocitat de la transacció i ajudar a fer que es processi i es confirmi més ràpidament."
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
         "No es pot utilitzar l'escàner de codis QR. Comproveu la compatibilitat del navegador."
@@ -6770,7 +6770,7 @@
         "No s'ha pogut accelerar la transacció. Sincronitzeu la cartera i torneu-ho a provar."
       ],
       "Current fee": [
-        "Càrrega actual"
+        "Comissió actual"
       ],
       "Edit": [
         "Editar"
@@ -6803,10 +6803,10 @@
         "Missatge al destinatari (opcional)"
       ],
       "Network fees": [
-        "Càrregues de xarxa"
+        "Comissions de xarxa"
       ],
       "New network fee": [
-        "Nova càrrega de la xarxa"
+        "Nova comissió de la xarxa"
       ],
       "Normal": [
         "Normal"
@@ -6863,10 +6863,10 @@
         "Esteu enviant"
       ],
       "You do not have enough BTC in this account to fund the transaction and the required network fee of ${ feesToReserveElement }.": [
-        "No teniu prou BTC en aquest compte per a cobrir la transacció i la càrrega de xarxa requerida de ${ feesToReserveElement }."
+        "No teniu prou BTC en aquest compte per a cobrir la transacció i la comissió de xarxa requerida de ${ feesToReserveElement }."
       ],
       "You do not have enough funds. Please choose a lower network fee and try again": [
-        "No teniu suficients fons. Escolliu una càrrega de xarxa més baixa i torneu-ho a provar."
+        "No teniu suficients fons. Escolliu una comissió de xarxa més baixa i torneu-ho a provar."
       ],
       "Your Bitcoin is on its way!": [
         "El vostre Bitcoin està en camí!"
@@ -7230,7 +7230,7 @@
         "Missatge al destinatari"
       ],
       "Network fee": [
-        "Càrrega de la xarxa"
+        "Comissió de la xarxa"
       ],
       "Note": [
         "Nota"
@@ -7260,10 +7260,10 @@
         "Per a: ${ senderOrRecipientName }"
       ],
       "Total (Amount + fee)": [
-        "Total (import + càrrega)"
+        "Total (import + comissió)"
       ],
       "Total (sent amount + fee)": [
-        "Total (import enviat + càrrega)"
+        "Total (import enviat + comissió)"
       ],
       "Transaction note": [
         "Nota de la transacció"
@@ -7275,7 +7275,7 @@
         "Mostra'n més"
       ],
       "We are currently experiencing difficulties in calculating network fees. Please try again later. If the issue persists, contact our support team for assistance.": [
-        "Actualment estem tenint dificultats per a calcular les càrregues de xarxa. Proveu de nou més tard. Si el problema continua, poseu-vos en contacte amb el nostre equip de suport per a obtenir ajuda."
+        "Actualment estem tenint dificultats per a calcular les comissions de xarxa. Proveu de nou més tard. Si el problema continua, poseu-vos en contacte amb el nostre equip de suport per a obtenir ajuda."
       ],
       "You received": [
         "Heu rebut"

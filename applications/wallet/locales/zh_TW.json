@@ -215,7 +215,7 @@
         "加"
       ],
       "Input passphrase": [
-        "輸入助記詞"
+        "輸入密碼片語"
       ],
       "Keep my subscription": [
         "保留訂閱"
@@ -419,7 +419,7 @@
         "立即升級"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ address.Email }": [
         "使用 ${ address.Email }"
@@ -463,7 +463,7 @@
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "${ BRAND_NAME } 抄寫寫作助理（供 ${ quantity } 位使用者使用）"
+        "${ BRAND_NAME } Scribe 寫作助理（供 ${ quantity } 位使用者使用）"
       ],
       "${ domains } additional custom domain": [
         "${ domains } 額外自訂網域"
@@ -597,7 +597,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } Scribe 協助您撰寫、回覆及校閱電子郵件。"
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
@@ -1192,7 +1192,7 @@
         "具備搜尋功能的完整聊天記錄"
       ],
       "Large file upload support": [
-        "大型檔案上載支援"
+        "大型檔案上傳支援"
       ],
       "Limited daily chats": [
         "每日聊天次數有限"
@@ -1210,10 +1210,10 @@
         "無限收藏，方便快速存取"
       ],
       "Upload and query multiple large files": [
-        "上載及查詢多個大型檔案"
+        "上傳及查詢多個大型檔案"
       ],
       "Upload and query small files": [
-        "上載及查詢小型檔案"
+        "上傳及查詢小型檔案"
       ],
       "Web search access": [
         "網頁搜尋存取"
@@ -2522,7 +2522,7 @@
         "可加值的最低可用額度為 ${ price }"
       ],
       "The passphrases do not match": [
-        "助記詞不相符"
+        "密碼片語不相符"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "此欄位超過 ${ maximumLength } 個字元的上限。"
@@ -2793,13 +2793,13 @@
     },
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } 標記"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } 抄寫寫作助理"
+        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } 包含撰寫幫手"
@@ -3294,7 +3294,7 @@
         "屆時將每 ${ renewCycle } 個月收取 ${ renewAmountStr } 的訂閱費用。您可隨時取消。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上傳新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 訂閱將改為 ${ PASS_SHORT_APP_NAME } 終身方案。訂閱中剩餘的餘額將新增至您的帳號。${ PASS_SHORT_APP_NAME } 終身方案無續約價格，只需一次付款即可終身使用 ${ PASS_SHORT_APP_NAME }。"
@@ -3815,13 +3815,13 @@
     },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
-        "新增 ${ BRAND_NAME } 抄寫寫作助理"
+        "新增 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
         "新增 ${ LUMO_SHORT_APP_NAME } 撰寫幫手"
@@ -3946,7 +3946,7 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助手"
+        "${ BRAND_NAME } Scribe 寫作助手"
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 與 ${ PROTON_SENTINEL_NAME }"
@@ -4643,7 +4643,7 @@
         "支援檔案分享協定，例如 BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "上載您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
+        "上傳您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
@@ -4701,7 +4701,7 @@
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上傳。"
       ]
     },
     "Onboarding Trial": {
@@ -5150,7 +5150,7 @@
         "公司名稱"
       ],
       "Confirm passphrase or leave empty": [
-        "確認助記詞或留空"
+        "確認密碼片語或留空"
       ],
       "Cortex Inc.": [
         "Cortex Inc."
@@ -5162,7 +5162,7 @@
         "輸入名稱"
       ],
       "Enter a passphrase or leave empty": [
-        "輸入助記詞或留空"
+        "輸入密碼片語或留空"
       ],
       "Gift code": [
         "禮品代碼"
@@ -5745,7 +5745,7 @@
     },
     "Title": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ feature } is now active": [
         "${ feature } 現已啟用"
@@ -5940,7 +5940,7 @@
         "升級完成！"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 維護資料隱私"
@@ -6369,10 +6369,10 @@
         "確保錢包安全"
       ],
       "The passphrase is incorrect. Please try again.": [
-        "助記詞不正確。請再試一次。"
+        "密碼片語不正確。請再試一次。"
       ],
       "This wallet needs a passphrase to be used.": [
-        "此錢包需要助記詞才能使用。"
+        "此錢包需要密碼片語才能使用。"
       ],
       "Upgrade": [
         "升級"
@@ -6399,13 +6399,13 @@
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "錢包助記詞是您建立的額外密碼，用於為加密貨幣錢包增添安全性。它與種子短語協同工作。請安全儲存它，因為遺失它可能會導致無法存取錢包。"
+        "錢包密碼片語是您建立的額外密碼，用於為加密貨幣錢包增添安全性。它與種子短語協同工作。請安全儲存它，因為遺失它可能會導致無法存取錢包。"
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
         "錢包種子短語是由您的錢包產生、包含 12 到 24 個單字的序列。它可作為主金鑰，讓您能復原您的資金。請安全保管，切勿與他人共享，因其可用於存取您的資金。"
       ],
       "What’s a wallet passphrase?": [
-        "什麼是錢包助記詞？"
+        "什麼是錢包密碼片語？"
       ],
       "What’s a wallet seed phrase?": [
         "什麼是錢包種子短語？"
@@ -6471,13 +6471,13 @@
         "指紋與已儲存的指紋不相符"
       ],
       "My wallet passphrase": [
-        "我的錢包助記詞"
+        "我的錢包密碼片語"
       ],
       "To use this wallet, you need to input the passphrase": [
-        "若要使用此錢包，您需要輸入助記詞"
+        "若要使用此錢包，您需要輸入密碼片語"
       ],
       "Wallet passphrase": [
-        "錢包助記詞"
+        "錢包密碼片語"
       ]
     },
     "Wallet preference": {
@@ -6879,13 +6879,13 @@
     },
     "Wallet setup": {
       "A passphrase acts as a second password. It cannot be changed or added later. Back it up safely to unlock your wallet each time you log in.": [
-        "助記詞的作用就像第二密碼。之後無法更改或新增。請安全備份它，以便在每次登入時解鎖您的錢包。"
+        "密碼片語的作用就像第二密碼。之後無法更改或新增。請安全備份它，以便在每次登入時解鎖您的錢包。"
       ],
       "Add a passphrase": [
-        "新增助記詞"
+        "新增密碼片語"
       ],
       "Add a passphrase (optional)": [
-        "新增助記詞（選填）"
+        "新增密碼片語（選填）"
       ],
       "Bitcoin via Email": [
         "Bitcoin (透過電子郵件)"
@@ -6897,7 +6897,7 @@
         "確認"
       ],
       "Confirm Passphrase": [
-        "確認助記詞"
+        "確認密碼片語"
       ],
       "Create new wallet": [
         "建立新錢包"
@@ -6933,7 +6933,7 @@
         "進一步瞭解"
       ],
       "My wallet had a passphrase": [
-        "我的錢包有助記詞"
+        "我的錢包有密碼片語"
       ],
       "Name": [
         "名稱"
@@ -6945,7 +6945,7 @@
         "現在不要"
       ],
       "Passphrase": [
-        "助記詞"
+        "密碼片語"
       ],
       "Pick a default currency so we can display the value of your Bitcoin transactions using the latest market data at transaction time.": [
         "選擇預設貨幣，以便我們在交易時使用最新的市場數據顯示您的 Bitcoin 交易價值。"
@@ -7005,7 +7005,7 @@
         "錢包設定"
       ],
       "What's a wallet passphrase?": [
-        "什麼是錢包助記詞？"
+        "什麼是錢包密碼片語？"
       ],
       "What's a wallet seed phrase?": [
         "什麼是錢包種子短語？"
