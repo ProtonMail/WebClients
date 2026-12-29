@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { CHANGE_VIEW_TARGET } from '@proton/desktop/desktopTypes';
 import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
@@ -15,7 +16,6 @@ import { metaKey } from '@proton/shared/lib/helpers/browser';
 import { isElectronOnMac } from '@proton/shared/lib/helpers/desktop';
 import clsx from '@proton/utils/clsx';
 
-import SimpleDropdown from '../../components/dropdown/SimpleDropdown';
 import ProductIcon from '../app/ProductIcon';
 
 const showShortcutTooltips = hasInboxDesktopFeature('SwitchViewShortcuts');

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import outlookLogo from '@proton/styles/assets/img/import/providers/outlook.svg';
 import clsx from '@proton/utils/clsx';
 

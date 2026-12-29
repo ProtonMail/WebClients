@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import LabelsUpsellModal from '@proton/components/components/upsell/modals/LabelsUpsellModal';
 import { IcThreeDotsHorizontal } from '@proton/icons/icons/IcThreeDotsHorizontal';

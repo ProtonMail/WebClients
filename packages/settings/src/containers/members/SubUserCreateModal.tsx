@@ -16,13 +16,13 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';

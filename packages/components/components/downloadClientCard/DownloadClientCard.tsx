@@ -6,13 +6,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Href } from '@proton/atoms/Href/Href';
 import type { IconComponent } from '@proton/icons/component';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import clsx from '@proton/utils/clsx';
-
-import DropdownMenu from '../dropdown/DropdownMenu';
-import SimpleDropdown from '../dropdown/SimpleDropdown';
 
 interface Props {
     title: ReactNode;

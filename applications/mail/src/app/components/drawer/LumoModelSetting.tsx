@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import useLumoInMailPreference from '@proton/components/components/drawer/views/lumoAgent/useLumoInMailPreference';
 import QuickSettingsSectionRow from '@proton/components/components/drawer/views/quickSettings/QuickSettingsSectionRow';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';

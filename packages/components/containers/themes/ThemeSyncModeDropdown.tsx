@@ -1,16 +1,16 @@
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { IcMoon } from '@proton/icons/icons/IcMoon';
 import { IcSun } from '@proton/icons/icons/IcSun';
 import type { ThemeTypes } from '@proton/theme/constants';
 import { PROTON_THEMES_MAP } from '@proton/theme/themes';
 import clsx from '@proton/utils/clsx';
 
-import DropdownMenu from '../../components/dropdown/DropdownMenu';
-import DropdownMenuButton from '../../components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '../../components/dropdown/SimpleDropdown';
-import { DropdownSizeUnit } from '../../components/dropdown/utils';
 import ThemeCard from '../../containers/themes/ThemeCard';
 import type { Theme } from './ThemeCards';
 

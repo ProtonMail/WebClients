@@ -1,11 +1,11 @@
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import type { IconComponent } from '@proton/icons/component';
 import { IcArrowRightArrowLeft } from '@proton/icons/icons/IcArrowRightArrowLeft';
 import { IcEnvelopeOpen } from '@proton/icons/icons/IcEnvelopeOpen';

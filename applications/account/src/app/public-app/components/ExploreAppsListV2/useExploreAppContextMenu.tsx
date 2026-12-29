@@ -3,9 +3,9 @@ import { useCallback, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownBorderRadius } from '@proton/atoms/Dropdown/Dropdown';
 import ContextMenu from '@proton/components/components/contextMenu/ContextMenu';
 import ContextMenuButton from '@proton/components/components/contextMenu/ContextMenuButton';
-import { DropdownBorderRadius } from '@proton/components/components/dropdown/Dropdown';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import type { APP_NAMES } from '@proton/shared/lib/constants';

@@ -1,13 +1,14 @@
 import type { MutableRefObject } from 'react';
 
-import { tabbable } from '@proton/atoms/helpers/tabbable';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
+
+import { tabbable } from '../helpers/tabbable';
 
 interface Context {
     rootRef: MutableRefObject<HTMLDivElement | null>;
 }
 
-const useDropdownArrowNavigation = ({ rootRef }: Context) => {
+export const useDropdownArrowNavigation = ({ rootRef }: Context) => {
     const getDropdownMenuItems = () => {
         if (!rootRef.current) {
             return [];
@@ -100,5 +101,3 @@ const useDropdownArrowNavigation = ({ rootRef }: Context) => {
         shortcutHandlers,
     };
 };
-
-export default useDropdownArrowNavigation;

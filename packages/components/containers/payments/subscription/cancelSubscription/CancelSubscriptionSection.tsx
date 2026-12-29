@@ -7,6 +7,10 @@ import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { getCancellableSubscriptions } from '@proton/payments/core/subscription/cancellable-subscriptions';
 import { getSubscriptionPlanTitle, isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -14,10 +18,6 @@ import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials'
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { BRAND_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 
-import DropdownMenu from '../../../../components/dropdown/DropdownMenu';
-import DropdownMenuButton from '../../../../components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '../../../../components/dropdown/SimpleDropdown';
-import { DropdownSizeUnit } from '../../../../components/dropdown/utils';
 import getBoldFormattedText from '../../../../helpers/getBoldFormattedText';
 import SettingsParagraph from '../../../account/SettingsParagraph';
 import SettingsSection from '../../../account/SettingsSection';

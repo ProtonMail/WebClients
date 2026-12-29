@@ -3,8 +3,8 @@ import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';

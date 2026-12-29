@@ -5,9 +5,9 @@ import { addDays, addSeconds, format, fromUnixTime, getUnixTime, isEqual, nextMo
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';
 import { FUTURE_MESSAGES_BUFFER } from '@proton/mail-message/constants';

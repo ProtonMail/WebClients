@@ -3,6 +3,8 @@ import type { ReactElement } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { IcArrowOutFromRectangle } from '@proton/icons/icons/IcArrowOutFromRectangle';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
@@ -10,9 +12,6 @@ import { AccessType } from '@proton/shared/lib/authentication/accessType';
 import type { ActiveSessionLite } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { getSessionDisplayData } from '@proton/shared/lib/authentication/sessionDisplay';
 import clsx from '@proton/utils/clsx';
-
-import DropdownMenuButton from '../../components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '../../components/dropdown/SimpleDropdown';
 
 interface Props {
     sessions: ActiveSessionLite[];

@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { Href } from '@proton/atoms/Href/Href';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
 import { FeatureCode } from '@proton/features/interface';

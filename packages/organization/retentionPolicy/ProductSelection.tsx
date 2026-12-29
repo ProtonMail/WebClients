@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import Logo from '@proton/components/components/logo/Logo';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';

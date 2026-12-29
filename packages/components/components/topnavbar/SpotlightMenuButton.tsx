@@ -2,6 +2,9 @@ import { useMemo } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import useToggle from '@proton/hooks/useToggle';
 import type { IconComponent } from '@proton/icons/component';
@@ -9,9 +12,6 @@ import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 
-import Dropdown from '../dropdown/Dropdown';
-import DropdownMenu from '../dropdown/DropdownMenu';
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 import SettingsLink from '../link/SettingsLink';
 import Spotlight from '../spotlight/Spotlight';
 import { GetStartedButton } from './GetStartedButton';

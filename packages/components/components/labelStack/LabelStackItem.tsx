@@ -3,12 +3,12 @@ import type { MouseEvent } from 'react';
 import tinycolor from 'tinycolor2';
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import genAccentShades from '@proton/colors/gen-accent-shades';
 
-import Dropdown from '../dropdown/Dropdown';
-import DropdownMenu from '../dropdown/DropdownMenu';
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 import type { LabelDescription } from './LabelStack';
 
 interface Props {

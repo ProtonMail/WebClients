@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Info } from '@proton/atoms/Info/Info';
 import clsx from '@proton/utils/clsx';
 
 import type { DropdownActionProps } from './DropdownActions';
-import DropdownMenu from './DropdownMenu';
-import DropdownMenuButton from './DropdownMenuButton';
-import SimpleDropdown from './SimpleDropdown';
 
 interface Props extends ButtonProps {
     list: DropdownActionProps[];

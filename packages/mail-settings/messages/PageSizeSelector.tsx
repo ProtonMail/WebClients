@@ -1,4 +1,4 @@
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';

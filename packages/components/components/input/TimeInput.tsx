@@ -5,6 +5,9 @@ import type { Locale } from 'date-fns';
 import { addMinutes, format, parse, startOfDay } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import type { InputProps } from '@proton/atoms/Input/Input';
 import { Input } from '@proton/atoms/Input/Input';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
@@ -14,10 +17,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import generateUID from '@proton/utils/generateUID';
 import noop from '@proton/utils/noop';
 import withDecimalPrecision from '@proton/utils/withDecimalPrecision';
-
-import Dropdown from '../dropdown/Dropdown';
-import DropdownMenu from '../dropdown/DropdownMenu';
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 
 const toFormatted = (value: Date, locale: Locale) => {
     return format(value, 'p', { locale });

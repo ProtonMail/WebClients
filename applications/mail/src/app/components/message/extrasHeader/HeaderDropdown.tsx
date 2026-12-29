@@ -2,13 +2,13 @@ import type { MutableRefObject, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import type { DropdownButtonProps } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import type { DropdownButtonProps } from '@proton/components/components/dropdown/DropdownButton';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import generateUID from '@proton/utils/generateUID';
 
 interface DropdownRenderProps {

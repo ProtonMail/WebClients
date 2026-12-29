@@ -5,13 +5,13 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { BookingsLimitReached } from '@proton/calendar-settings/BookingsLimitReached';
 import { useGetInternalBooking } from '@proton/calendar/bookings/store/hooks';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import UpsellModal from '@proton/components/components/upsell/UpsellModal/UpsellModal';

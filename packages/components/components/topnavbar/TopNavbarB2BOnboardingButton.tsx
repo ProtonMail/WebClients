@@ -7,6 +7,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
@@ -23,7 +24,6 @@ import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import useIsB2BAdmin from '../../hooks/useIsB2BAdmin';
 import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
 import ContextMenu from '../contextMenu/ContextMenu';
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 import useModalState from '../modalTwo/useModalState';
 import Spotlight from '../spotlight/Spotlight';
 import useSpotlightShow from '../spotlight/useSpotlightShow';

@@ -23,9 +23,8 @@ const render = (ui: ReactElement) => {
     });
 };
 
-vi.mock('@proton/components/components/dropdown/Dropdown', () => ({
-    __esModule: true,
-    default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+vi.mock('@proton/atoms/Dropdown/Dropdown', () => ({
+    Dropdown: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 const members = [

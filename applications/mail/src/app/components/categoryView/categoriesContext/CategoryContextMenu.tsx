@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { ContextMenuSubButton } from '@proton/components/components/contextMenu/ContextMenuSubButton';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import { IcCheckmarkStrong } from '@proton/icons/icons/IcCheckmarkStrong';
 import { IcDrawerDividers } from '@proton/icons/icons/IcDrawerDividers';
 import { CategoryIcon } from '@proton/mail/features/categoriesView/CategoryIcon';

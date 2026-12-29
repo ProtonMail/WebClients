@@ -3,6 +3,10 @@ import { useState } from 'react';
 import tinycolor from 'tinycolor2';
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import type { DropdownButtonProps } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
 import { ACCENT_COLORS_MAP, getColorName } from '@proton/shared/lib/colors';
@@ -11,10 +15,6 @@ import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 
 import ColorSelector from '../color/ColorSelector';
-import Dropdown from '../dropdown/Dropdown';
-import DropdownButton from '../dropdown/DropdownButton';
-import type { DropdownButtonProps } from '../dropdown/DropdownButton';
-import { DropdownSizeUnit } from '../dropdown/utils';
 
 interface OwnProps {
     color?: string;

@@ -1,10 +1,9 @@
 import type { ReactNode, Ref } from 'react';
 import { forwardRef } from 'react';
 
+import type { DropdownMenuButtonProps } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import clsx from '@proton/utils/clsx';
-
-import type { Props as DropdownMenuButtonProps } from './DropdownMenuButton';
-import DropdownMenuButton from './DropdownMenuButton';
 
 interface Props extends DropdownMenuButtonProps {
     buttonContent?: ReactNode;

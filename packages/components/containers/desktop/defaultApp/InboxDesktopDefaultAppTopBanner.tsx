@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
@@ -10,7 +11,6 @@ import { getInboxDesktopInfo, hasInboxDesktopFeature, invokeInboxDesktopIPC } fr
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
-import Dropdown from '../../../components/dropdown/Dropdown';
 import TopBanner from '../../topBanners/TopBanner';
 import { useElectronDefaultApp } from './useElectronDefaultApp';
 

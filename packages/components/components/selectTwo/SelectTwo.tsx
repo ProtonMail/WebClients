@@ -1,13 +1,13 @@
 import type { KeyboardEvent, MutableRefObject, ReactNode } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { normalize } from '@proton/shared/lib/helpers/string';
 import clsx from '@proton/utils/clsx';
 
-import type { DropdownProps } from '../dropdown/Dropdown';
-import Dropdown from '../dropdown/Dropdown';
-import { DropdownSizeUnit } from '../dropdown/utils';
 import Option from '../option/Option';
 import SelectButton from './SelectButton';
 import { SelectDisplayValue } from './SelectDisplayValue';

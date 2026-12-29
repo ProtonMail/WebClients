@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 
-import DropdownMenuButton from '../dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 
 type Props = {
     id?: string;
