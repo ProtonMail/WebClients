@@ -1,5 +1,5 @@
 import { InputField } from '@proton/atoms/InputField/InputField'
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput'
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 
