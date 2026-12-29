@@ -2,15 +2,15 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
-import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import type { ModalSize } from '@proton/components/components/modalTwo/Modal';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Price from '@proton/components/components/price/Price';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import type { Currency } from '@proton/payments/core/interface';
+import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
 import type { DriveUpsellModalViewProps } from './DriveUpsellModalView';
 
@@ -45,11 +45,12 @@ export const useDriveUpsellModalState = ({
 }: UseDriveUpsellModalStateProps): DriveUpsellModalViewProps => {
     const [user] = useUser();
 
-    const currency: Currency = user?.Currency || 'USD';
     const upgradePlan = user.isFree ? PLANS.DRIVE : PLANS.BUNDLE;
 
-    const [plansResult] = usePlans();
-    const plan = plansResult?.plans?.find(({ Name }) => Name === upgradePlan);
+    const { getPlansMap } = usePreferredPlansMap();
+    const { plansMap, preferredCurrency } = getPlansMap({ paramPlanName: upgradePlan });
+    const plan: Plan | undefined = plansMap[upgradePlan];
+    const currency = plan?.Currency ?? preferredCurrency;
     const amount = (plan?.DefaultPricing?.[CYCLE.YEARLY] || 0) / CYCLE.YEARLY;
 
     const handleUpgrade = () => {

@@ -32,6 +32,7 @@ import { type EffectiveRole, getNodeEffectiveRole, getNodeName } from '../../../
 import { getDisplayName } from './DirectSharing/helpers/userNames';
 import type { SharingModalViewProps } from './SharingModalView';
 import { type DirectMember, MemberType } from './interfaces';
+import { isPublicEditLimitForFreeUserError } from './isPublicEditLimitForFreeUserError';
 
 type Drive = Pick<
     ProtonDriveClient,
@@ -243,6 +244,9 @@ export const useSharingModalState = ({
 
             await updateSharingState(updatedShareResult);
         } catch (e) {
+            if (publicLinkSettings.role && isPublicEditLimitForFreeUserError(e)) {
+                throw e;
+            }
             if (e instanceof ValidationError) {
                 createNotification({ type: 'error', text: e.message });
             }

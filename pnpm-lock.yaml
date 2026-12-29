@@ -8316,6 +8316,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/raw-images':
         specifier: workspace:^
         version: link:../raw-images
