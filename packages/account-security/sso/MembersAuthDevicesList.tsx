@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableHeader from '@proton/components/components/table/TableHeader';
-import TableRow from '@proton/components/components/table/TableRow';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';

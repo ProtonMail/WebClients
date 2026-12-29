@@ -7,11 +7,11 @@ import { format, isValid } from 'date-fns';
 import { c } from 'ttag';
 
 import { Badge } from '@proton/atoms/Badge/Badge';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import ContactKeyWarningIcon from '@proton/components/components/icon/ContactKeyWarningIcon';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableRow from '@proton/components/components/table/TableRow';
 import KeyVersionBadge from '@proton/components/containers/keys/KeyVersionBadge';
 import { API_KEY_SOURCE } from '@proton/shared/lib/constants';
 import downloadFile from '@proton/shared/lib/helpers/downloadFile';

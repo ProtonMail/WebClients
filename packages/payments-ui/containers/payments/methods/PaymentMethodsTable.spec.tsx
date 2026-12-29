@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import TableBody from '@proton/components/components/table/TableBody';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Autopay, PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type {
     PayPalDetails,
@@ -15,8 +15,8 @@ import { APPS } from '@proton/shared/lib/constants';
 import { formattedSavedSepaDetails } from '../../../payment-methods/sepa/sepa';
 import PaymentMethodsTable from './PaymentMethodsTable';
 
-vi.mock('@proton/components/components/table/TableRow', () => ({ default: vi.fn() }));
-vi.mock('@proton/components/components/table/TableBody', () => ({ default: vi.fn() }));
+vi.mock('@proton/atoms/Table/TableRow', () => ({ TableRow: vi.fn() }));
+vi.mock('@proton/atoms/Table/TableBody', () => ({ TableBody: vi.fn() }));
 vi.mock('./PaymentMethodActions', () => ({ default: vi.fn().mockReturnValue(null) }));
 
 describe('PaymentMethodsTable', () => {

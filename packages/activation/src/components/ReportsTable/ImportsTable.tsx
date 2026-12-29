@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 import { c } from 'ttag';
 
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import { BRAND_NAME } from '@proton/shared/lib/constants';

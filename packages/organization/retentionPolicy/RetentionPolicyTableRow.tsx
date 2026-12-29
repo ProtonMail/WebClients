@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import Logo from '@proton/components/components/logo/Logo';
-import TableRow from '@proton/components/components/table/TableRow';
 import type { RetentionRule, RetentionRuleScope } from '@proton/shared/lib/interfaces/RetentionRule';
 import isTruthy from '@proton/utils/isTruthy';
 

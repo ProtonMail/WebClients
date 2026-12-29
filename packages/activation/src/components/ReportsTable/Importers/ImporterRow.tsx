@@ -2,8 +2,8 @@ import { memo } from 'react';
 
 import { c } from 'ttag';
 
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { shortHumanSize } from '@proton/shared/lib/helpers/humanSize';
 
 import type { ActiveImporter, Importer } from '../../../logic/importers/importers.interface';

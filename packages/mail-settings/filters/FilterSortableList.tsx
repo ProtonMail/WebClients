@@ -3,10 +3,10 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { SortableList } from '@proton/components/components/dnd/SortableList';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableHeader from '@proton/components/components/table/TableHeader';
 import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import type { Filter } from '@proton/sieve/filterModel';

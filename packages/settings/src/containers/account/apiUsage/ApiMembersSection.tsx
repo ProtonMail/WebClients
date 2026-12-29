@@ -11,12 +11,12 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Input } from '@proton/atoms/Input/Input';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableHeader from '@proton/components/components/table/TableHeader';
-import TableRow from '@proton/components/components/table/TableRow';
 import { getUsersPageAvailability } from '@proton/console/organization/getUsersPageAvailability';
 import useLoading from '@proton/hooks/useLoading';
 import {

@@ -5,11 +5,11 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Table } from '@proton/atoms/Table/Table';
 import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import Table from '@proton/components/components/table/Table';
 import { ImportFatalError } from '@proton/shared/lib/contacts/errors/ImportFatalError';
 import { toVCardContacts } from '@proton/shared/lib/contacts/helpers/csv';
 import { getHasPreVcardsContacts } from '@proton/shared/lib/contacts/helpers/import';

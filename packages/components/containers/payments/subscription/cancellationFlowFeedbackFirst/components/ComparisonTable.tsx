@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/prefer-tag-over-role */
 import type { ReactNode } from 'react';
 
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import clsx from '@proton/utils/clsx';
 
-import Table from '../../../../../components/table/Table';
-import TableBody from '../../../../../components/table/TableBody';
-import TableCell from '../../../../../components/table/TableCell';
-import TableRow from '../../../../../components/table/TableRow';
 import useActiveBreakpoint from '../../../../../hooks/useActiveBreakpoint';
 
 const CURRENT_PLAN_COLUMN_BG = 'bg-weak';

@@ -1,4 +1,4 @@
-import TableCell from '@proton/components/components/table/TableCell';
+import { TableCell } from '@proton/atoms/Table/TableCell';
 
 import type { ApiImportProvider } from '../../api/api.interface';
 import type { ImportType } from '../../interface';

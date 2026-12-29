@@ -4,13 +4,13 @@ import { format, isValid } from 'date-fns';
 import { c } from 'ttag';
 
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import ContactKeyWarningIcon from '@proton/components/components/icon/ContactKeyWarningIcon';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
-import TableRow from '@proton/components/components/table/TableRow';
 import KeyVersionBadge from '@proton/components/containers/keys/KeyVersionBadge';
 import useLoading from '@proton/hooks/useLoading';
 import { dateLocale } from '@proton/shared/lib/i18n';

@@ -6,16 +6,15 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Info } from '@proton/atoms/Info/Info';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { MAX_SIZE_SCREENSHOT } from '@proton/shared/lib/constants';
 import { resize, toBlob } from '@proton/shared/lib/helpers/image';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import removeItem from '@proton/utils/removeIndex';
-
-import Table from '../../components/table/Table';
-import TableBody from '../../components/table/TableBody';
-import TableCell from '../../components/table/TableCell';
-import TableRow from '../../components/table/TableRow';
 
 export interface Screenshot {
     name: string;

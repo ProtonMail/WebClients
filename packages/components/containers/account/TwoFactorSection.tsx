@@ -12,6 +12,10 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationTriangleFilled } from '@proton/icons/icons/IcExclamationTriangleFilled';
 import { IcLock } from '@proton/icons/icons/IcLock';
@@ -31,10 +35,6 @@ import { getId } from '@proton/shared/lib/webauthn/id';
 import { Fido2CredentialFlags } from '@proton/shared/lib/webauthn/interface';
 
 import useModalState from '../../components/modalTwo/useModalState';
-import Table from '../../components/table/Table';
-import TableBody from '../../components/table/TableBody';
-import TableCell from '../../components/table/TableCell';
-import TableRow from '../../components/table/TableRow';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import { StatusBadge, StatusBadgeStatus } from '../layout/StatusBadge';
 import LostTwoFAModal from './LostTwoFAModal';
