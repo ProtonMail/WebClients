@@ -3,8 +3,8 @@ import { Redirect, useParams } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import Alert from '@proton/components/components/alert/Alert';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcPassTrash } from '@proton/icons/icons/IcPassTrash';
 
@@ -58,8 +58,8 @@ export const LockedWalletContainer = () => {
                         </CoreButton>
                     </div>
 
-                    <Alert type="warning">{c('Wallet setup')
-                        .t`This wallet is not decryptable anymore. To get it decryptable again, you need to recover the keys used during its creation in your account. Else you can also remove it to free one wallet space.`}</Alert>
+                    <Banner variant="warning-outline">{c('Wallet setup')
+                        .t`This wallet is not decryptable anymore. To get it decryptable again, you need to recover the keys used during its creation in your account. Else you can also remove it to free one wallet space.`}</Banner>
 
                     <WalletDeletionModal wallet={wallet} {...walletDeletionModalState} />
                 </div>
