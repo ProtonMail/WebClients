@@ -13,6 +13,5 @@
         },
         "ignore": ["node_modules/(?!@proton)"]
     },
-    "include": ["src/**/*", "vitest.config.mts"],
-    "exclude": ["src/**/*.test.ts", "src/**/*.spec.ts"]
+    "include": ["src/**/*", "vitest.config.mts"]
 }

@@ -2,7 +2,7 @@ import { getCalendarOldGenRedirectURL } from "./calendarOldGen";
 
 const mockIsEnabled = vi.fn();
 
-vi.mock("../config", () => {});
+vi.mock("../config", () => ({}));
 
 vi.mock("../../store/urlStore", () => ({
     getAppURL: () => ({
