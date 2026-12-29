@@ -1,3 +1,5 @@
+import React, { useMemo } from 'react';
+
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -82,23 +84,30 @@ const DownloadButton = ({ link }: { link: string }) => {
     );
 };
 
-const DisplayTopBanner = ({
-    displayTopBanner,
-    link,
-    className,
-}: {
+type DisplayTopBannerProps = {
     displayTopBanner: boolean;
     link?: string;
     className?: string;
-}) => {
-    if (!link || !displayTopBanner) {
+    version?: string;
+};
+
+const DisplayTopBanner: React.FC<DisplayTopBannerProps> = ({ displayTopBanner, link, className, version }) => {
+    const downloadUpdate = useMemo(() => {
+        if (!link) {
+            return null;
+        }
+        return <DownloadButton link={link} key="download-update" />;
+    }, [link]);
+
+    if (!link || !displayTopBanner || !version) {
         return null;
     }
 
-    const downloadUpdate = <DownloadButton link={link} key="download-update" />;
     return (
-        <TopBanner className={clsx('bg-info', className)}>{c('Action')
-            .jt`Important update available. To continue to use the app, please update to the latest version. ${downloadUpdate}`}</TopBanner>
+        <TopBanner className={clsx('bg-info', className)}>
+            {c('Action')
+                .jt`Important update available. To continue to use the app, please update to the latest version (v${version}). ${downloadUpdate}`}
+        </TopBanner>
     );
 };
 
@@ -136,46 +145,90 @@ const isMacSigningMigrationVersion = (version?: string) => {
 };
 
 const InboxDesktopOutdatedAppTopBanner = ({ className }: { className?: string }) => {
-    const version = electronAppVersion;
+    const currentVersion = electronAppVersion;
     const { windowsApp, macosApp, linuxApp, isSnapPackage, loading } = useInboxDesktopVersion();
     const isUpdateBannerDisabled = useFlag('InboxDesktopManualUpdateBannerDisabled');
     const isMacSigningMigrationEnabled = useFlag('InboxDesktopMacSigningMigrationBanner');
 
-    if (isElectronMail && isMacSigningMigrationEnabled && isMac && isMacSigningMigrationVersion(version)) {
+    const settingsSlug = getSlugFromApp(APPS.PROTONMAIL);
+
+    const shouldDisplay = useMemo(() => {
+        if (!currentVersion) {
+            return false;
+        }
+        if (isMac) {
+            return (macosApp && doesEarlyVersionNeedsManualUpdate(macosApp, currentVersion)) || false;
+        }
+
+        if (isWindows) {
+            return (windowsApp && doesEarlyVersionNeedsManualUpdate(windowsApp, currentVersion)) || false;
+        }
+
+        if (isLinux) {
+            return (!isSnapPackage && linuxApp && isLinuxOutdated(linuxApp, currentVersion)) || false;
+        }
+
+        return false;
+    }, [currentVersion, macosApp, windowsApp, isSnapPackage, linuxApp]);
+
+    const downloadLink = useMemo(() => {
+        if (isMac && macosApp) {
+            return macosApp.File[0].Url;
+        }
+
+        if (isWindows && windowsApp) {
+            return windowsApp.File[0].Url;
+        }
+
+        if (isLinux && linuxApp) {
+            return getAppHref(`/${settingsSlug}/get-the-apps#proton-mail-desktop-apps`, APPS.PROTONACCOUNT);
+        }
+    }, [isMac, macosApp, isWindows, windowsApp, isLinux, linuxApp, settingsSlug, getAppHref]);
+
+    const newVersion = useMemo(() => {
+        if (isMac) {
+            return macosApp.Version;
+        }
+
+        if (isWindows) {
+            return windowsApp.Version;
+        }
+
+        if (isLinux) {
+            return linuxApp.Version;
+        }
+    }, [isMac, isWindows, isLinux, linuxApp, macosApp, windowsApp]);
+
+    const bannerKey = useMemo(() => {
+        const base = 'download-update-';
+        if (isMac) {
+            return base + 'macos';
+        }
+        if (isWindows) {
+            return base + 'windows';
+        }
+
+        if (isLinux) {
+            return base + 'linux';
+        }
+    }, [isMac, isWindows, isLinux]);
+
+    if (isElectronMail && isMacSigningMigrationEnabled && isMac && isMacSigningMigrationVersion(currentVersion)) {
         return <MacSigningMigrationTopBanner className={className} />;
     }
 
-    if (!isElectronMail || isUpdateBannerDisabled || !version || loading) {
+    if (!isElectronMail || isUpdateBannerDisabled || !currentVersion || loading) {
         return null;
     }
 
-    const displayMac = (isMac && macosApp && doesEarlyVersionNeedsManualUpdate(macosApp, version)) || false;
-    const displayWindows = (isWindows && windowsApp && doesEarlyVersionNeedsManualUpdate(windowsApp, version)) || false;
-    const displayLinux = (isLinux && !isSnapPackage && linuxApp && isLinuxOutdated(linuxApp, version)) || false;
-
-    const settingsSlug = getSlugFromApp(APPS.PROTONMAIL);
-
     return (
-        <>
-            <DisplayTopBanner
-                className={className}
-                displayTopBanner={displayMac}
-                link={macosApp?.File?.[0].Url}
-                key="download-update-macos"
-            />
-            <DisplayTopBanner
-                className={className}
-                displayTopBanner={displayWindows}
-                link={windowsApp?.File?.[0].Url}
-                key="download-update-windows"
-            />
-            <DisplayTopBanner
-                className={className}
-                displayTopBanner={displayLinux}
-                link={getAppHref(`/${settingsSlug}/get-the-apps#proton-mail-desktop-apps`, APPS.PROTONACCOUNT)}
-                key="download-update-linux"
-            />
-        </>
+        <DisplayTopBanner
+            className={className}
+            displayTopBanner={shouldDisplay}
+            link={downloadLink}
+            version={newVersion}
+            key={bannerKey}
+        />
     );
 };
 
