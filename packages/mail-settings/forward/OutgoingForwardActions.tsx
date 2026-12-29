@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -55,7 +55,7 @@ const OutgoingForwardActions = ({
     const dispatch = useDispatch();
     const handleError = useErrorHandler();
     const { createNotification } = useNotifications();
-    const [forwardModal, showForwardModal] = useModalTwoStatic(ForwardModal);
+    const [forwardModal, showForwardModal] = useModalStatic(ForwardModal);
     const [confirmDeleteModalProps, setConfirmDeleteModalOpen, renderConfirmDeleteModal] = useModalState();
 
     const handleDeleteForwarding = async () => {

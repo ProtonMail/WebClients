@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { BLOCK_SENDER_CONFIRMATION } from '@proton/shared/lib/mail/constants';
@@ -32,7 +32,7 @@ const useBlockSender = ({ elements, onCloseDropdown }: Props) => {
     const incomingDefaultsAddresses = useIncomingDefaultsAddresses();
     const incomingDefaultsStatus = useIncomingDefaultsStatus();
 
-    const [blockSenderModal, handleShowBlockSenderModal] = useModalTwo(BlockSenderModal);
+    const [blockSenderModal, handleShowBlockSenderModal] = useModal(BlockSenderModal);
 
     const senders = useMemo(() => {
         return getSendersToBlock(elements, incomingDefaultsAddresses, addresses || []);

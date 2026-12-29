@@ -13,7 +13,7 @@ import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import Prompt from '@proton/components/components/prompt/Prompt';
@@ -82,7 +82,7 @@ const LogsSection = ({ app = APPS.PROTONACCOUNT, sentinelPath, headingLevel = 2 
     const [loadingDownload, withLoadingDownload] = useLoading();
     const [error, setError] = useState(false);
     const [loadingWipe, withLoadingWipe] = useLoading();
-    const [confirmModal, showConfirmModal] = useModalTwoPromise();
+    const [confirmModal, showConfirmModal] = useModalPromise();
     const { save: saveLogAuth, loading: savingLogAuth } = useLogAuthSetting();
     const logsHeadingId = useId();
 

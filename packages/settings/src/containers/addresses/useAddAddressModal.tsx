@@ -5,7 +5,7 @@ import { getDomainAddressError } from '@proton/account/members/validateAddUser';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import BYOEClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProtonAddressModal';
 import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
 import AddressModal from '@proton/mail-settings/addresses/AddressModal';
@@ -25,8 +25,8 @@ export const useAddAddressModal = (members: Member[] | undefined) => {
     const [{ premiumDomains, protonDomains }] = useProtonDomains();
     const [{ useEmail }] = useMemberAddressRules();
     const { createNotification } = useNotifications();
-    const [addressModal, showAddressModal] = useModalTwoStatic(AddressModal);
-    const [claimModal, showClaimModal] = useModalTwoStatic(BYOEClaimProtonAddressModal);
+    const [addressModal, showAddressModal] = useModalStatic(AddressModal);
+    const [claimModal, showClaimModal] = useModalStatic(BYOEClaimProtonAddressModal);
 
     // In email mode members get an external email, otherwise they need a domain to add the address on
     const canGetAddress = (member: Member) =>

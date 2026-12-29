@@ -8,8 +8,8 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import MailUpsellButton from '@proton/components/components/upsell/MailUpsellButton';
 import LabelsUpsellModal from '@proton/components/components/upsell/modals/LabelsUpsellModal';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
@@ -59,7 +59,7 @@ function LabelsSection({ showPromptOnAction, variant = SettingsLayoutVariant.Def
 
     const [editLabelProps, setEditLabelModalOpen, renderEditLabelModal] = useModalState();
     const [upsellModalProps, handleUpsellModalDisplay, renderUpsellModal] = useModalState();
-    const [confirmModal, showConfirmModal] = useModalTwoPromise();
+    const [confirmModal, showConfirmModal] = useModalPromise();
 
     /**
      * Refresh the list + update API and call event, it can be slow.

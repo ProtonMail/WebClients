@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { useFolders } from '@proton/mail/store/labels/hooks';
 import { TelemetryMailSelectAllEvents } from '@proton/shared/lib/api/telemetry';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
@@ -35,7 +35,7 @@ export const useApplyLabelsToAll = (setContainFocus?: Dispatch<SetStateAction<bo
     const dispatch = useMailDispatch();
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');
 
-    const [applyLabelsToAllModal, handleShowApplyLabelsToAllModal] = useModalTwo(SelectAllLabelModal);
+    const [applyLabelsToAllModal, handleShowApplyLabelsToAllModal] = useModal(SelectAllLabelModal);
 
     const applyLabelsToAll = async ({ elements, changes, fromLabelID, onCheckAll }: ApplyLabelsToAllParams) => {
         if (!elements.length) {

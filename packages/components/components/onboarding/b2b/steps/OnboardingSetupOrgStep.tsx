@@ -10,7 +10,7 @@ import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldSta
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -32,7 +32,7 @@ const OnboardingSetupOrgStep = ({ onNextStep }: Props) => {
     const [orgName, setOrgName] = useState('');
     const [error, setError] = useState('');
 
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
         setOrgName(target.value);

@@ -11,7 +11,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import useSearchParamsEffect from '@proton/components/hooks/useSearchParamsEffect';
@@ -27,7 +27,7 @@ import { usePostQuantumOptInAvailability } from './usePostQuantumOptInAvailabili
 const PostQuantumKeysOptInSection = () => {
     const [userSettings] = useUserSettings(); // loading state not needed since settings are prefetched in bootstrap
     const { loading, canOptIn, incompatibilityReason } = usePostQuantumOptInAvailability();
-    const [optInModal, showOptInModal] = useModalTwoStatic(PostQuantumOptInModal);
+    const [optInModal, showOptInModal] = useModalStatic(PostQuantumOptInModal);
     const { createNotification } = useNotifications();
     const [userKeys = [], loadingUserKeys] = useUserKeys();
     const [addresses = [], loadingAddressesKeys] = useAddressesKeys();

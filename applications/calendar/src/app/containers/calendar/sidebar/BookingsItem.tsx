@@ -9,7 +9,7 @@ import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Info } from '@proton/atoms/Info/Info';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { getIsCalendarDisabled } from '@proton/calendar/calendar';
@@ -46,7 +46,7 @@ export const BookingItem = ({ canShowSpotlight, page, calendars }: Props) => {
     const { openBookingSidebarEdition } = useBookings();
     const spotlight = useBookingPageLocationSpotlight();
 
-    const [deleteBookingModal, showDeleteModal] = useModalTwo(DeleteBookingModal);
+    const [deleteBookingModal, showDeleteModal] = useModal(DeleteBookingModal);
 
     const bookingCalendar = calendars.find((calendar) => calendar.ID === page.calendarID);
     const isCalendarDisabled = getIsCalendarDisabled(bookingCalendar);

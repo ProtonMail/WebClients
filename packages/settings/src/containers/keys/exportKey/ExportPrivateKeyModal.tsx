@@ -13,7 +13,7 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
 import useLoading from '@proton/hooks/useLoading';
@@ -41,7 +41,7 @@ interface Props extends ModalProps {
 const ExportPrivateKeyModal = ({ name, privateKey, onSuccess, onClose, ...rest }: Props) => {
     const [loading, withLoading] = useLoading();
     const { validator, onFormSubmit } = useFormErrors();
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
 
     const [id] = useState(() => generateUID('exportKey'));
     const [password, setPassword] = useState('');

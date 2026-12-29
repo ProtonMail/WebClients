@@ -11,8 +11,8 @@ import {
 } from '@proton/account/recovery/accountRecoveryActions';
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
 import useLoading from '@proton/hooks/useLoading';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -40,7 +40,7 @@ export const useUpdateAccountRecovery = ({
     const dispatch = useDispatch();
     const accountRecoveryData = useSelector(selectAccountRecovery);
 
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
     const [renderProps, showRecoveryContactWarning, renderModal] = useModalState();
 
     const [verifyRecoveryEmailModal, setVerifyRecoveryEmailModalOpen, renderVerifyRecoveryEmailModal] = useModalState();

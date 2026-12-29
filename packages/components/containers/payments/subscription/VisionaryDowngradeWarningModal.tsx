@@ -8,8 +8,8 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -68,7 +68,7 @@ export const useVisionaryDowngradeWarningModal = ({
 }) => {
     const { APP_NAME } = useConfig();
 
-    const [visionaryDowngradeModalPromise, showVisionaryDowngradeModal] = useModalTwoPromise();
+    const [visionaryDowngradeModalPromise, showVisionaryDowngradeModal] = useModalPromise();
     const [renderVisionaryDowngradeWarningText, setRenderVisionaryDowngradeWarningText] = useState(false);
 
     const [modalWasPreviouslyActivated, setModalWasPreviouslyActivated] = useState(false);

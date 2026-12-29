@@ -4,7 +4,7 @@ import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import ContactImportModal from '@proton/contacts/import/ContactImportModal';
 import { IcCardIdentity } from '@proton/icons/icons/IcCardIdentity';
@@ -17,7 +17,7 @@ import EasySwitchOauthImportButton from '../OAuthImportButton/EasySwitchOAuthImp
 const ContactsTabImportDropdown = () => {
     const { anchorRef, isOpen, close, toggle } = usePopperAnchor<HTMLButtonElement>();
     const isImporterInMaintenance = useFlag('MaintenanceImporter');
-    const [importModal, onImport] = useModalTwoStatic(ContactImportModal);
+    const [importModal, onImport] = useModalStatic(ContactImportModal);
 
     return (
         <EasySwitchProvider>

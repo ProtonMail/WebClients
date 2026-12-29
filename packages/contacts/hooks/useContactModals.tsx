@@ -1,4 +1,4 @@
-import { useModalTwo, useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
+import { useModal, useModalStatic } from '@proton/atoms/Modal/useModal';
 import type { ContactGroupLimitReachedProps } from '@proton/shared/lib/contacts/helpers/contactGroup';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import noop from '@proton/utils/noop';
@@ -38,46 +38,45 @@ interface Props {
 }
 
 export const useContactModals = ({ onMailTo = noop, onCompose, onChange }: Props = {}) => {
-    const [contactDetailsModal, handleShowContactDetailsModal] = useModalTwoStatic(ContactDetailsModal);
+    const [contactDetailsModal, handleShowContactDetailsModal] = useModalStatic(ContactDetailsModal);
 
-    const [contactEditModal, handleShowContactEditModal] = useModalTwoStatic(ContactEditModal);
+    const [contactEditModal, handleShowContactEditModal] = useModalStatic(ContactEditModal);
 
-    const [contactDeleteModal, handleShowContactDeleteModal] = useModalTwoStatic(ContactDeleteModal);
+    const [contactDeleteModal, handleShowContactDeleteModal] = useModalStatic(ContactDeleteModal);
 
-    const [contactEmailSettingsModal, handleShowContactEmailSettingsModal] =
-        useModalTwoStatic(ContactEmailSettingsModal);
+    const [contactEmailSettingsModal, handleShowContactEmailSettingsModal] = useModalStatic(ContactEmailSettingsModal);
 
-    const [contactExportingModal, handleShowContactExportingModal] = useModalTwoStatic(ContactExportingModal);
+    const [contactExportingModal, handleShowContactExportingModal] = useModalStatic(ContactExportingModal);
 
-    const [contactGroupDeleteModal, handleShowContactGroupDeleteModal] = useModalTwoStatic(ContactGroupDeleteModal);
+    const [contactGroupDeleteModal, handleShowContactGroupDeleteModal] = useModalStatic(ContactGroupDeleteModal);
 
-    const [contactGroupEditModal, handleShowContactGroupEditModal] = useModalTwoStatic(ContactGroupEditModal);
+    const [contactGroupEditModal, handleShowContactGroupEditModal] = useModalStatic(ContactGroupEditModal);
 
-    const [contactGroupDetailsModal, handleShowContactGroupDetailsModal] = useModalTwoStatic(ContactGroupDetailsModal);
+    const [contactGroupDetailsModal, handleShowContactGroupDetailsModal] = useModalStatic(ContactGroupDetailsModal);
 
-    const [contactUpgradeModal, handleShowContactUpgradeModal] = useModalTwoStatic(ContactUpgradeModal);
+    const [contactUpgradeModal, handleShowContactUpgradeModal] = useModalStatic(ContactUpgradeModal);
 
-    const [contactImageModal, handleShowContactImageModal] = useModalTwoStatic(ContactImageModal);
+    const [contactImageModal, handleShowContactImageModal] = useModalStatic(ContactImageModal);
 
     const [contactSignatureErrorModal, handleShowContactSignatureErrorModal] =
-        useModalTwoStatic(ContactSignatureErrorModal);
+        useModalStatic(ContactSignatureErrorModal);
 
     const [contactResignExecutionModal, handleShowContactResignExecutionModal] =
-        useModalTwoStatic(ContactResignExecutionModal);
+        useModalStatic(ContactResignExecutionModal);
 
     const [contactDecryptionErrorModal, handleShowContactDecryptionErrorModal] =
-        useModalTwoStatic(ContactDecryptionErrorModal);
+        useModalStatic(ContactDecryptionErrorModal);
 
     const [contactClearDataConfirmModal, handleShowContactClearDataConfirmModal] =
-        useModalTwoStatic(ContactClearDataConfirmModal);
+        useModalStatic(ContactClearDataConfirmModal);
 
     const [contactClearDataExecutionModal, handleShowContactClearDataExecutionModal] =
-        useModalTwoStatic(ContactClearDataExecutionModal);
+        useModalStatic(ContactClearDataExecutionModal);
 
-    const [contactSelectEmailsModal, handleShowContactSelectEmailsModal] = useModalTwo(SelectEmailsModal);
+    const [contactSelectEmailsModal, handleShowContactSelectEmailsModal] = useModal(SelectEmailsModal);
 
     const [contactGroupLimitReachedModal, handleShowContactGroupLimitReachedModal] =
-        useModalTwoStatic(ContactGroupLimitReachedModal);
+        useModalStatic(ContactGroupLimitReachedModal);
 
     const handleUpgrade = () => {
         handleShowContactUpgradeModal({});

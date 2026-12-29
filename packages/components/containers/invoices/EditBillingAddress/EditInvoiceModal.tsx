@@ -12,7 +12,7 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '@proton/atoms/Modal/useModalTwo';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { useVatPrefixSync } from '@proton/payments-hooks/ui/billing-address/hooks/useVatPrefixSync';
@@ -31,7 +31,7 @@ export type EditInvoiceModalInputs = {
     invoice: Invoice;
 };
 
-type Props = ModalProps & ModalTwoPromiseHandlers<void> & EditInvoiceModalInputs;
+type Props = ModalProps & ModalPromiseHandlers<void> & EditInvoiceModalInputs;
 
 export const EditInvoiceModal = (props: Props) => {
     const { initialInvoiceBillingAddress, initialFullBillingAddress, onReject, onResolve, ...rest } = props;

@@ -1,5 +1,5 @@
 import { useSubscription } from '@proton/account/subscription/hooks';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
@@ -8,7 +8,7 @@ import type { CancelSubscriptionResult } from '../../cancelSubscription/types';
 import { useCancelConfirmationStep } from '../useCancelConfirmationStep';
 
 vi.mock('@proton/account/subscription/hooks');
-vi.mock('@proton/atoms/Modal/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModal');
 
 const mockShowModal = vi.fn();
 const mailSubscription = { ...buildSubscription(PLANS.MAIL), ID: 'sub-mail' };
@@ -17,7 +17,7 @@ const lumoSubscription = { ...buildSubscription(PLANS.LUMO), ID: 'sub-lumo' };
 describe('useCancelConfirmationStep', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        vi.mocked(useModalTwoPromise).mockReturnValue([() => null, mockShowModal]);
+        vi.mocked(useModalPromise).mockReturnValue([() => null, mockShowModal]);
         vi.mocked(useSubscription).mockReturnValue([mailSubscription, false]);
     });
 

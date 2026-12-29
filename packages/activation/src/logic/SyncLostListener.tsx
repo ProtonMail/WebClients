@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
 import { APPS } from '@proton/shared/lib/constants';
 
@@ -16,7 +16,7 @@ const SyncLostListener = () => {
     const [addresses] = useAddresses();
     const { APP_NAME } = useConfig();
     const isBYOESyncModalOpenRef = useRef(false);
-    const [byoeSyncLostModal, handleShowBYOESyncLostModal] = useModalTwo(BYOESyncLostModal);
+    const [byoeSyncLostModal, handleShowBYOESyncLostModal] = useModal(BYOESyncLostModal);
     const [hasAccessToBYOE] = useBYOEFeatureStatus();
 
     const openSyncLostModal = (disconnectedEmails: string[]) => {

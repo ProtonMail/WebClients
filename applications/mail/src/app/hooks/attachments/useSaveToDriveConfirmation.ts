@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useIsMounted from '@proton/hooks/useIsMounted';
 
 import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';
 
 /** The signature warning a save to Drive asks before saving a badly signed attachment. */
 export const useSaveToDriveConfirmation = () => {
-    const [confirmSaveModal, showConfirmSave] = useModalTwo(ConfirmSaveToDrive);
+    const [confirmSaveModal, showConfirmSave] = useModal(ConfirmSaveToDrive);
     const isMounted = useIsMounted();
     const declinePendingConfirmationsRef = useRef(new Set<() => void>());
 

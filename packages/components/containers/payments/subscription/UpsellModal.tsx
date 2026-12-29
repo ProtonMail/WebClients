@@ -4,7 +4,7 @@ import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '@proton/atoms/Modal/useModalTwo';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -17,7 +17,7 @@ type UpsellResult = {
     status: 'cancelled' | 'kept' | 'upsold';
 };
 
-type PromiseHandlers = ModalTwoPromiseHandlers<UpsellResult>;
+type PromiseHandlers = ModalPromiseHandlers<UpsellResult>;
 
 export type PlanProps = {
     freePlan: FreePlanDefault;

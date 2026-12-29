@@ -1,5 +1,5 @@
 import { useUser } from '@proton/account/user/hooks';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import type { FeedbackDowngradeData } from '@proton/payments/core/api/api';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
@@ -10,7 +10,7 @@ import { useFeedbackStep } from '../useFeedbackStep';
 import type { FeedbackStepResult } from '../useFeedbackStep';
 
 vi.mock('@proton/account/user/hooks');
-vi.mock('@proton/atoms/Modal/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModal');
 
 const mockSendFeedbackModalCancelReport = vi.fn();
 const mockSendFeedbackModalSubmitReport = vi.fn();
@@ -29,7 +29,7 @@ const lumoSubscription = { ...buildSubscription(PLANS.LUMO), ID: 'sub-lumo' };
 describe('useFeedbackStep', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        vi.mocked(useModalTwoPromise).mockReturnValue([() => null, mockShowModal]);
+        vi.mocked(useModalPromise).mockReturnValue([() => null, mockShowModal]);
         vi.mocked(useUser).mockReturnValue([{ ID: 'user-123' } as any, false]);
     });
     it('should return kept when canShow returns false', async () => {
@@ -70,7 +70,7 @@ describe('useFeedbackStep', () => {
 
     it('should render the feedback form for the subscription it was shown for', () => {
         let modalElement: any;
-        vi.mocked(useModalTwoPromise).mockReturnValue([
+        vi.mocked(useModalPromise).mockReturnValue([
             (cb: any) => {
                 modalElement = cb({
                     subscription: lumoSubscription,
@@ -97,7 +97,7 @@ describe('useFeedbackStep telemetry', () => {
     const getHandleResolve = (): ((result: FeedbackDowngradeResult) => void) => {
         let modalElement: any;
 
-        vi.mocked(useModalTwoPromise).mockReturnValue([
+        vi.mocked(useModalPromise).mockReturnValue([
             (cb: any) => {
                 modalElement = cb({ onResolve: mockOnResolve, onReject: vi.fn(), onClose: vi.fn() });
                 return null;

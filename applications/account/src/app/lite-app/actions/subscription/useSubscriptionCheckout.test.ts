@@ -11,7 +11,7 @@ vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ Credit: 0 }] })
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification: vi.fn() }) }));
 vi.mock('@proton/calendar/calendars/hooks', () => ({ useGetCalendars: () => vi.fn() }));
-vi.mock('@proton/atoms/Modal/useModalTwo', () => ({ useModalTwoPromise: () => [null, vi.fn()] }));
+vi.mock('@proton/atoms/Modal/useModal', () => ({ useModalPromise: () => [null, vi.fn()] }));
 vi.mock('@proton/components/containers/payments/DefaultPaymentMethodMessage', () => ({
     changeDefaultPaymentMethodBeforePayment: vi.fn(),
 }));

@@ -9,8 +9,8 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { KeyboardKey } from '@proton/shared/lib/interfaces/Hotkeys';
 
@@ -109,7 +109,7 @@ const ConfirmActionModal = ({
 };
 
 export const useConfirmActionModal = () => {
-    return useModalTwoStatic(ConfirmActionModal);
+    return useModalStatic(ConfirmActionModal);
 };
 
 export default ConfirmActionModal;

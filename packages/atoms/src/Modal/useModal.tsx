@@ -3,12 +3,12 @@ import { useCallback, useRef, useState } from 'react';
 
 import noop from '@proton/utils/noop';
 
-import type { ModalStateProps } from '../Modal/useModalState';
-import { useModalState } from '../Modal/useModalState';
+import type { ModalStateProps } from './useModalState';
+import { useModalState } from './useModalState';
 
 type PartialModalStateProps = Partial<ModalStateProps>;
 
-export const useModalTwoStatic = <
+export const useModalStatic = <
     OwnProps extends PartialModalStateProps,
     PassedProps = Omit<OwnProps, keyof PartialModalStateProps> & PartialModalStateProps,
 >(
@@ -30,17 +30,17 @@ export const useModalTwoStatic = <
     return [render ? <Modal {...props} /> : null, handleShowModal] as const;
 };
 
-export interface ModalTwoPromiseHandlers<ReturnValue> {
+export interface ModalPromiseHandlers<ReturnValue> {
     onResolve: (value: ReturnValue) => void;
     onReject: (reason?: any) => void;
 }
 
 type Return<PassedProps, ReturnValue> = [
-    (cb: (props: PassedProps & ModalTwoPromiseHandlers<ReturnValue> & ModalStateProps) => ReactNode) => ReactNode,
+    (cb: (props: PassedProps & ModalPromiseHandlers<ReturnValue> & ModalStateProps) => ReactNode) => ReactNode,
     (props: PassedProps) => Promise<ReturnValue>,
 ];
 
-type PromiseRef<ReturnValue> = ModalTwoPromiseHandlers<ReturnValue> & {
+type PromiseRef<ReturnValue> = ModalPromiseHandlers<ReturnValue> & {
     promise: Promise<ReturnValue>;
 };
 
@@ -58,24 +58,24 @@ const getPromiseRef = <ReturnValue,>(): PromiseRef<ReturnValue> => {
     };
 };
 
-export function useModalTwoPromise<PassedProps, ReturnValue = void>(
+export function useModalPromise<PassedProps, ReturnValue = void>(
     initialState: PassedProps | (() => PassedProps)
 ): Return<PassedProps, ReturnValue>;
 
-export function useModalTwoPromise<PassedProps = undefined, ReturnValue = void>(
+export function useModalPromise<PassedProps = undefined, ReturnValue = void>(
     initialState?: PassedProps | undefined
 ): [
     (
         cb: (
             props: PassedProps extends undefined
-                ? ModalTwoPromiseHandlers<ReturnValue> & ModalStateProps
-                : PassedProps & ModalTwoPromiseHandlers<ReturnValue> & ModalStateProps
+                ? ModalPromiseHandlers<ReturnValue> & ModalStateProps
+                : PassedProps & ModalPromiseHandlers<ReturnValue> & ModalStateProps
         ) => ReactNode
     ) => ReactNode,
     PassedProps extends undefined ? () => Promise<ReturnValue> : (props: PassedProps) => Promise<ReturnValue>,
 ];
 
-export function useModalTwoPromise<PassedProps, ReturnValue = void>(
+export function useModalPromise<PassedProps, ReturnValue = void>(
     initialState: PassedProps | (() => PassedProps)
 ): Return<PassedProps, ReturnValue> {
     const [modalStateProps, setOpen, render] = useModalState();
@@ -129,16 +129,16 @@ export function useModalTwoPromise<PassedProps, ReturnValue = void>(
     ] as const;
 }
 
-type RequiredModalTwoProps<Value> = ModalTwoPromiseHandlers<Value> & PartialModalStateProps;
+type RequiredModalProps<Value> = ModalPromiseHandlers<Value> & PartialModalStateProps;
 
-export const useModalTwo = <
-    OwnProps extends RequiredModalTwoProps<ReturnValue>,
+export const useModal = <
+    OwnProps extends RequiredModalProps<ReturnValue>,
     ReturnValue = void,
     PassedProps = Omit<OwnProps, keyof PartialModalStateProps | 'onResolve' | 'onReject'> & PartialModalStateProps,
 >(
-    Modal: ComponentType<OwnProps & RequiredModalTwoProps<ReturnValue>>
+    Modal: ComponentType<OwnProps & RequiredModalProps<ReturnValue>>
 ) => {
-    const [renderCallback, handleShowModal] = useModalTwoPromise<PassedProps, ReturnValue>();
+    const [renderCallback, handleShowModal] = useModalPromise<PassedProps, ReturnValue>();
     return [
         renderCallback((props: any) => {
             return <Modal {...props} />;

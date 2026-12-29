@@ -28,8 +28,8 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Prompt from '@proton/components/components/prompt/Prompt';
@@ -151,7 +151,7 @@ const SubUserEditModal = ({
         renderConfirmRemoveUnprivatization,
     ] = useModalState();
     const [confirmPrivatizationProps, setConfirmPrivatizationModal, renderConfirmPrivatization] = useModalState();
-    const [roleChangePrompt, showRoleChangePrompt] = useModalTwo(MemberRoleChangePrompt);
+    const [roleChangePrompt, showRoleChangePrompt] = useModal(MemberRoleChangePrompt);
     const passwordlessMode = getIsPasswordless(organizationKey?.Key);
 
     // We want to keep AI enabled if all seats are taken but the user already has a seat

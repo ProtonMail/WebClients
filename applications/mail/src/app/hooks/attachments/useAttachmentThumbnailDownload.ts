@@ -1,5 +1,5 @@
 import { useApi } from '@proton/app-context/useApi';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
 import type { Download } from '@proton/mail-message/helpers/attachment/attachmentDownloader';
 import { generateDownload } from '@proton/mail-message/helpers/attachment/attachmentDownloader';
@@ -46,7 +46,7 @@ export const useAttachmentThumbnailDownload = () => {
     const getAttachment = useGetAttachment();
     const getMessageKeys = useGetMessageKeys();
     const dispatch = useMailDispatch();
-    const [confirmDownloadModal, handleShowModal] = useModalTwo(ConfirmDownloadAttachments);
+    const [confirmDownloadModal, handleShowModal] = useModal(ConfirmDownloadAttachments);
     const getVerificationPreferences = useGetVerificationPreferences();
     const contactsMap = useContactsMap();
 

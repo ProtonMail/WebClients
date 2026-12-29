@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useHandler } from '@proton/hooks/useHandler';
 import type { MESSAGE_ACTIONS } from '@proton/mail-message/constants';
@@ -142,7 +142,7 @@ export const useCompose = ({
         []
     );
 
-    const [sendingOriginalMessageModal, handleSendingOriginalMessage] = useModalTwo(SendingOriginalMessageModal);
+    const [sendingOriginalMessageModal, handleSendingOriginalMessage] = useModal(SendingOriginalMessageModal);
 
     const handleCompose = useHandler(async (composeArgs: ComposeArgs) => {
         const addresses = await getAddresses();

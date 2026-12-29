@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
-import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+import { useModal } from '@proton/atoms/Modal/useModal';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import type { Download } from '@proton/mail-message/helpers/attachment/attachmentDownloader';
@@ -49,7 +49,7 @@ export const useDownload = () => {
     const getAttachment = useGetAttachment();
     const dispatch = useMailDispatch();
     const getMessageKeys = useSyncedMessageKeys();
-    const [confirmDownloadModal, handleShowModal] = useModalTwo(ConfirmDownloadAttachments);
+    const [confirmDownloadModal, handleShowModal] = useModal(ConfirmDownloadAttachments);
 
     const onUpdateAttachment = (ID: string, attachment: DecryptedAttachment) => {
         dispatch(updateAttachment({ ID, attachment }));
@@ -138,7 +138,7 @@ export const useDownloadAll = () => {
     const dispatch = useMailDispatch();
     const getMessageKeys = useSyncedMessageKeys();
     const isNumAttachmentsWithoutEmbedded = useFeature(FeatureCode.NumAttachmentsWithoutEmbedded).feature?.Value;
-    const [confirmDownloadModal, handleShowModal] = useModalTwo(ConfirmDownloadAttachments);
+    const [confirmDownloadModal, handleShowModal] = useModal(ConfirmDownloadAttachments);
 
     const onUpdateAttachment = (ID: string, attachment: DecryptedAttachment) => {
         dispatch(updateAttachment({ ID, attachment }));
@@ -196,7 +196,7 @@ export const usePreview = () => {
     const getAttachment = useGetAttachment();
     const dispatch = useMailDispatch();
     const getMessageKeys = useSyncedMessageKeys();
-    const [confirmDownloadModal, handleShowModal] = useModalTwo(ConfirmDownloadAttachments);
+    const [confirmDownloadModal, handleShowModal] = useModal(ConfirmDownloadAttachments);
 
     const onUpdateAttachment = (ID: string, attachment: DecryptedAttachment) => {
         dispatch(updateAttachment({ ID, attachment }));

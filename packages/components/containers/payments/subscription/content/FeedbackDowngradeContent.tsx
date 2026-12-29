@@ -13,7 +13,7 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '@proton/atoms/Modal/useModalTwo';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
@@ -61,7 +61,7 @@ export function isKeepSubscription(data: FeedbackDowngradeResult): data is KeepS
 type FeedbackDowngradeContentProps = {
     user: UserModel;
     subscription: Subscription;
-    onResolve: ModalTwoPromiseHandlers<FeedbackDowngradeResult>['onResolve'];
+    onResolve: ModalPromiseHandlers<FeedbackDowngradeResult>['onResolve'];
     onClose?: () => void;
 };
 

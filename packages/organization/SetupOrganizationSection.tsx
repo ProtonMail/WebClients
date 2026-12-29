@@ -5,8 +5,8 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -36,7 +36,7 @@ export const SetupOrganizationSection = ({ app, organization, onSetup }: Props) 
     const [setupOrganizationModalProps, setSetupOrganizationModal, renderSetupOrganizationModal] = useModalState();
     const errorHandler = useErrorHandler();
 
-    const [authModal, showAuthModal] = useModalTwoPromise<undefined, AuthModalResult>();
+    const [authModal, showAuthModal] = useModalPromise<undefined, AuthModalResult>();
 
     const isOrgActive = organization?.State === ORGANIZATION_STATE.ACTIVE;
 
