@@ -53,7 +53,7 @@ const setup = (app: ApiUsageApp, { canOpenUsersPage = true }: { canOpenUsersPage
             {
                 MemberID: 'alice',
                 Totals: {} as any,
-                Usage: [entry('api_translate', 'translate', 1_000, 1_000), entry('api', 'lumo-max', 40_000, 10_000)],
+                Usage: [entry('api_translate', 'lumo-translate', 6_000, 0), entry('api', 'lumo-max', 40_000, 10_000)],
             },
         ],
         isLoading: false,
@@ -70,20 +70,20 @@ const setup = (app: ApiUsageApp, { canOpenUsersPage = true }: { canOpenUsersPage
 };
 
 describe('ApiMembersSection', () => {
-    it("shows Translate's usage in estimated characters, leaving out the Lumo API's", () => {
+    it("shows the credits Translate used, leaving out the Lumo API's, and no tokens or characters", () => {
         setup(APPS.PROTONTRANSLATE);
 
-        expect(screen.getAllByText('Characters').length).toBeGreaterThan(0);
-        // 2,000 Translate tokens at 3 characters a token
-        expect(screen.getByText('6.0k')).toBeInTheDocument();
-        expect(screen.queryByText('50.0k')).not.toBeInTheDocument();
+        // Alice's one Translate call, at the ledger's 1 credit; her Lumo API call is left out
+        expect(screen.getByText('1 credit')).toBeInTheDocument();
+        expect(screen.queryByText('2 credits')).not.toBeInTheDocument();
+        expect(screen.queryAllByText(/^(Tokens|Characters)$/)).toHaveLength(0);
     });
 
-    it("shows the Lumo API's own usage in tokens on Lumo's page", () => {
+    it("shows the credits the Lumo API's own calls used on Lumo's page", () => {
         setup(APPS.PROTONLUMO);
 
-        expect(screen.getAllByText('Tokens').length).toBeGreaterThan(0);
-        expect(screen.getByText('50.0k')).toBeInTheDocument();
+        expect(screen.getByText('1 credit')).toBeInTheDocument();
+        expect(screen.queryAllByText(/^(Tokens|Characters)$/)).toHaveLength(0);
     });
 
     it('lists members without usage, so their access can be turned on', async () => {

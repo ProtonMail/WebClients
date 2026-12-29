@@ -25,10 +25,20 @@ const UsageSection = ({ app }: { app: ApiUsageApp }) => {
     return <ApiUsageSection app={app} summary={summary} />;
 };
 vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({
-    ApiTokenUsageChart: ({ days }: { days: { date: string; apiOutputTokens?: number }[] }) => (
+    ApiTokenUsageChart: ({
+        days,
+        series,
+    }: {
+        days: { date: string; apiUncachedInputTokens?: number; cost?: number | null }[];
+        series: { getLabel: () => string }[];
+    }) => (
         <div data-testid="chart">
             <span data-testid="chart-days">{days.length}</span>
-            <span data-testid="chart-api-output">{days.reduce((sum, day) => sum + (day.apiOutputTokens ?? 0), 0)}</span>
+            <span data-testid="chart-api-input">
+                {days.reduce((sum, day) => sum + (day.apiUncachedInputTokens ?? 0), 0)}
+            </span>
+            <span data-testid="chart-cost">{days.reduce((sum, day) => sum + (day.cost ?? 0), 0)}</span>
+            <span data-testid="chart-series">{series.map(({ getLabel }) => getLabel()).join(',')}</span>
         </div>
     ),
 }));
@@ -37,16 +47,26 @@ vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({
 const dates = Array.from({ length: 90 }, (_, i) => new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10));
 const lastDate = dates[dates.length - 1];
 
-const entry = (ClientType: string, Model: string, Date: string, OutputTokens: number) => ({
+const entry = (
+    ClientType: string,
+    Model: string,
+    Date: string,
+    OutputTokens: number,
+    { InputTokens = 1_000, CostMicros = 2_000_000 as number | null } = {}
+) => ({
     ClientType,
     Model,
     Date,
-    InputTokens: 1_000,
+    InputTokens,
     CachedInputTokens: 0,
     OutputTokens,
     Calls: 1,
-    CostMicros: 2_000_000,
+    CostMicros,
 });
+
+/** A Translate API call as the backend records it: its characters as input tokens, no output */
+const translateEntry = (Date: string, characters: number, CostMicros: number | null = 2_000_000) =>
+    entry('api_translate', 'lumo-translate', Date, 0, { InputTokens: characters, CostMicros });
 
 const mockSummary = (rows: ReturnType<typeof entry>[]) =>
     vi.mocked(useApiUsageSummary).mockReturnValue({
@@ -64,31 +84,39 @@ describe('ApiUsageSection', () => {
         vi.mocked(getIsLumoOrganizationAdmin).mockReturnValue(false);
     });
 
-    it("shows only the Translate API's usage, not Lumo's", () => {
+    it("shows only the Translate API's usage, not Lumo's, in exact characters", () => {
         mockSummary([
-            entry('api', 'translate', lastDate, 3_000),
-            entry('api_translate', 'lumo-lite', lastDate, 2_000),
+            translateEntry(lastDate, 4_000),
+            translateEntry(lastDate, 3_000),
             entry('api', 'lumo-max', lastDate, 50_000),
             entry('frontend', 'lumo-lite', lastDate, 70_000),
         ]);
 
         render(<UsageSection app={APPS.PROTONTRANSLATE} />);
 
-        // Two Translate calls of 1,000 input tokens and 3,000 and 2,000 output tokens, shown as characters at 3 a
-        // token; the Lumo calls are left out
-        expect(screen.getByText('Characters out')).toBeInTheDocument();
-        expect(screen.getByText('15.0k')).toBeInTheDocument();
-        expect(screen.getByText('6.0k')).toBeInTheDocument();
-        expect(screen.queryByText('Output tokens')).not.toBeInTheDocument();
-        expect(screen.getByText(/Characters are estimated from the tokens billed/)).toBeInTheDocument();
+        // The characters the backend billed, as they are; the Lumo calls are left out
+        expect(screen.getByText('7.0k')).toBeInTheDocument();
+        // The ledger's cost of two calls at 2 credits each
+        expect(screen.getByText('4 credits')).toBeInTheDocument();
+        // Nothing Translate never has: tokens, output or cached input
+        expect(screen.queryByText(/Characters out|Output|Cached|tokens/)).not.toBeInTheDocument();
         expect(useApiUsageSummary).toHaveBeenCalledWith('self');
-        // Both are drawn as API usage, though one has the Translate API's own client type
-        expect(screen.getByTestId('chart-api-output')).toHaveTextContent('15000');
-        // Translate's price: input characters only, 5 credits ($5) per 1M
-        const pricing = screen.getByRole('region', { name: 'Pay as you go' });
-        expect(pricing).toHaveTextContent('Input5 credits');
-        expect(pricing).not.toHaveTextContent('Output');
-        expect(pricing).not.toHaveTextContent('Cached');
+        expect(screen.getByTestId('chart-api-input')).toHaveTextContent('7000');
+        expect(screen.getByTestId('chart-series')).toHaveTextContent('Characters translated');
+        // Translate's price: one rate, 5 credits per 1M characters
+        const pricing = screen.getByRole('region', { name: 'Pricing' });
+        expect(pricing).toHaveTextContent('5 credits per 1 million characters');
+    });
+
+    it("works the cost out from the price when the ledger hasn't priced it", () => {
+        mockSummary([translateEntry(lastDate, 2_000_000, null)]);
+
+        render(<UsageSection app={APPS.PROTONTRANSLATE} />);
+
+        // 2M characters at 5 credits per 1M
+        expect(screen.getByText('10 credits')).toBeInTheDocument();
+        expect(screen.queryByText('Not priced yet')).not.toBeInTheDocument();
+        expect(screen.getByTestId('chart-cost')).toHaveTextContent('10');
     });
 
     it("shows only the Lumo API's own usage on Lumo's page", () => {
@@ -104,12 +132,12 @@ describe('ApiUsageSection', () => {
         expect(screen.getByText('Output tokens')).toBeInTheDocument();
         expect(screen.getByText('50.0k')).toBeInTheDocument();
         expect(screen.queryByText('3.0k')).not.toBeInTheDocument();
-        expect(screen.queryByText(/Characters are estimated/)).not.toBeInTheDocument();
-        expect(screen.queryByRole('region', { name: 'Pay as you go' })).not.toBeInTheDocument();
+        expect(screen.queryByText('Characters translated')).not.toBeInTheDocument();
+        expect(screen.queryByRole('region', { name: 'Pricing' })).not.toBeInTheDocument();
     });
 
     it('keeps to the chosen period', () => {
-        mockSummary([entry('api', 'translate', dates[0], 3_000)]);
+        mockSummary([translateEntry(dates[0], 9_000)]);
 
         render(<UsageSection app={APPS.PROTONTRANSLATE} />);
         expect(screen.getByText('No API calls in this period.')).toBeInTheDocument();

@@ -27,10 +27,10 @@ import {
 import { isLumoNativeMobileApp } from '@proton/lumo-usage/nativeMobileApp';
 import type { PersonalAccessToken } from '@proton/lumo-usage/personalAccessToken';
 import { usePersonalAccessTokens } from '@proton/lumo-usage/usePersonalAccessTokens';
-import { LUMO_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, LUMO_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
 
 import CreateApiKeyModal from './CreateApiKeyModal';
-import { type ApiUsageApp, getShowsCharacters } from './apiUsageApp';
+import type { ApiUsageApp } from './apiUsageApp';
 
 const STATUS_BADGES: Record<TokenStatus, { status: StatusBadgeStatus; getText: () => string }> = {
     active: { status: StatusBadgeStatus.Success, getText: () => c('collider_2025: Status').t`Active` },
@@ -40,7 +40,7 @@ const STATUS_BADGES: Record<TokenStatus, { status: StatusBadgeStatus; getText: (
 
 const getIntro = (app: ApiUsageApp) =>
     // The Translate API is part of the Lumo API, so it takes the same keys
-    getShowsCharacters(app)
+    app === APPS.PROTONTRANSLATE
         ? c('Info')
               .t`Keys give your scripts and tools access to the ${LUMO_APP_NAME} API, the ${TRANSLATE_APP_NAME} API included. Each key is shown only once, when you create it.`
         : c('Info')

@@ -12,19 +12,17 @@ import {
     sumUsage,
 } from '@proton/lumo-usage/apiUsage';
 import {
-    ESTIMATED_CHARACTERS_PER_TOKEN,
-    estimateCharacters,
-    isLumoApiUsage,
-    isTranslateUsage,
-    toEstimatedCharacterDay,
-} from '@proton/lumo-usage/productUsage';
-import { type TokenSeries, USAGE_TOKEN_SERIES, getSwatchStyle } from '@proton/lumo-usage/tokenSeries';
+    TRANSLATE_CHARACTER_SERIES,
+    type TokenSeries,
+    USAGE_TOKEN_SERIES,
+    getSwatchStyle,
+} from '@proton/lumo-usage/tokenSeries';
 import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
 import type { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
-import { APPS, LUMO_APP_NAME, LUMO_SHORT_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, LUMO_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
 
 import TranslatePricingCard from './TranslatePricingCard';
-import { type ApiUsageApp, getShowsCharacters } from './apiUsageApp';
+import { type ApiUsageApp, getAppUsage } from './apiUsageApp';
 
 const PERIODS: UsagePeriod[] = ['last-7-days', 'last-30-days', 'last-90-days'];
 
@@ -74,14 +72,32 @@ const UsageLegend = ({ series }: { series: TokenSeries[] }) => (
     </ul>
 );
 
+/**
+ * The totals shown above the chart, credits first: they're what's paid. Translate's usage is in characters, which
+ * its API reports as input tokens, with no output.
+ */
+const getMetrics = (app: ApiUsageApp, totals: ReturnType<typeof sumUsage>) => {
+    const creditsUsed = { label: c('Label').t`Credits used`, value: getCostLabel(totals.cost) };
+    if (app === APPS.PROTONTRANSLATE) {
+        return [
+            creditsUsed,
+            { label: c('Label').t`Characters translated`, value: formatTokenCount(totals.inputTokens) },
+        ];
+    }
+    return [
+        creditsUsed,
+        { label: c('Label').t`Input tokens`, value: formatTokenCount(totals.inputTokens) },
+        { label: c('Label').t`Output tokens`, value: formatTokenCount(totals.outputTokens) },
+    ];
+};
+
 /** The page's description: whose calls to which API the page shows */
 export const getApiUsageIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
+    // Translate's pricing card says where its credits come from
     if (app === APPS.PROTONTRANSLATE) {
         return isOrganizationAdmin
-            ? c('Info')
-                  .t`Calls to the ${TRANSLATE_APP_NAME} API by your organization. They're paid from the same credits as the ${LUMO_SHORT_APP_NAME} API.`
-            : c('Info')
-                  .t`Your calls to the ${TRANSLATE_APP_NAME} API. They're paid from the same credits as the ${LUMO_SHORT_APP_NAME} API.`;
+            ? c('Info').t`Calls to the ${TRANSLATE_APP_NAME} API by your organization.`
+            : c('Info').t`Your calls to the ${TRANSLATE_APP_NAME} API.`;
     }
     return isOrganizationAdmin
         ? c('Info').t`Calls to the ${LUMO_APP_NAME} API by your organization.`
@@ -89,25 +105,20 @@ export const getApiUsageIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean)
 };
 
 /**
- * Usage of one product's API: Lumo's or Translate's, which are recorded and billed together and picked apart here.
- * An organization's admins see the whole organization's usage, everyone else their own: the page's description says which.
+ * Usage of one product's API: Lumo's or Translate's. An organization's admins see the whole organization's usage, everyone else their own: the page's description says which.
  */
 const ApiUsageSection = ({ app, summary }: { app: ApiUsageApp; summary: ReturnType<typeof useApiUsageSummary> }) => {
     const { dates, rows, isLoading, error } = summary;
-    const showsCharacters = getShowsCharacters(app);
     const [period, setPeriod] = useState<UsagePeriod>('last-30-days');
 
     const periodDates = getPeriodDates(dates, period);
-    const periodRows = rows
-        .filter(
-            (row) =>
-                (app === APPS.PROTONTRANSLATE ? isTranslateUsage(row) : isLumoApiUsage(row)) &&
-                periodDates.includes(row.Date)
-        )
+    const periodRows = getAppUsage(rows, app)
+        .filter((row) => periodDates.includes(row.Date))
         // Every row left is a call to this product's API, which the chart draws as API usage whatever its client
         // type: Translate API calls have their own, which Lumo's dashboard doesn't count as API usage
         .map((row) => ({ ...row, ClientType: 'api' }));
     const totals = sumUsage(periodRows);
+    const series = app === APPS.PROTONTRANSLATE ? TRANSLATE_CHARACTER_SERIES : USAGE_TOKEN_SERIES.api;
 
     const getContent = () => {
         if (isLoading) {
@@ -119,42 +130,18 @@ const ApiUsageSection = ({ app, summary }: { app: ApiUsageApp; summary: ReturnTy
         if (!periodRows.length) {
             return <p className="m-0 color-weak">{c('Info').t`No API calls in this period.`}</p>;
         }
-        const days = getSourceUsageDays(periodRows, periodDates);
         return (
             <>
                 <div className="flex flex-wrap gap-4 mb-6">
-                    <Metric label={c('Label').t`Credits used`} value={getCostLabel(totals.cost)} />
-                    {showsCharacters ? (
-                        <>
-                            <Metric
-                                label={c('Label').t`Characters in`}
-                                value={formatTokenCount(estimateCharacters(totals.inputTokens))}
-                            />
-                            <Metric
-                                label={c('Label').t`Characters out`}
-                                value={formatTokenCount(estimateCharacters(totals.outputTokens))}
-                            />
-                        </>
-                    ) : (
-                        <>
-                            <Metric label={c('Label').t`Input tokens`} value={formatTokenCount(totals.inputTokens)} />
-                            <Metric label={c('Label').t`Output tokens`} value={formatTokenCount(totals.outputTokens)} />
-                        </>
-                    )}
+                    {getMetrics(app, totals).map(({ label, value }) => (
+                        <Metric key={label} label={label} value={value} />
+                    ))}
                 </div>
-                {showsCharacters && (
-                    <p className="m-0 mb-4 text-sm color-weak">
-                        {
-                            // translator: ${ESTIMATED_CHARACTERS_PER_TOKEN} is a small number, 3
-                            c('Info')
-                                .t`Characters are estimated from the tokens billed, at ${ESTIMATED_CHARACTERS_PER_TOKEN} characters a token. The credits used are exact.`
-                        }
-                    </p>
-                )}
-                <UsageLegend series={USAGE_TOKEN_SERIES.api} />
+                {/* A single series is named by the metric above it */}
+                {series.length > 1 && <UsageLegend series={series} />}
                 <ApiTokenUsageChart
-                    days={showsCharacters ? days.map(toEstimatedCharacterDay) : days}
-                    series={USAGE_TOKEN_SERIES.api}
+                    days={getSourceUsageDays(periodRows, periodDates)}
+                    series={series}
                     formatBalance={getCostLabel}
                 />
             </>
