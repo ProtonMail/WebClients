@@ -15,12 +15,12 @@ import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APPS, SHARED_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
-import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 import drivePlusUpgrade from '@proton/styles/assets/img/drive/drive-plus-upsell-banner.svg';
 import clsx from '@proton/utils/clsx';
 
+import { isPublicEditLimitForFreeUserError } from '../isPublicEditLimitForFreeUserError';
 import { CopyPublicLink } from './CopyPublicLink';
 import { useDriveUpsellModal } from './DriveUpsellModal';
 import { usePublickLinkSettingsModal } from './PublicLinkSettingsModal';
@@ -75,7 +75,7 @@ export const PublicSharing = ({ publicLink, onUpdate, onCreate, onDelete, isLoad
 
     const handleChangeRole = (role: MemberRole) => {
         return onUpdate({ role }).catch((error) => {
-            if (error.data.Code === API_CUSTOM_ERROR_CODES.MAX_PUBLIC_EDIT_MODE_FOR_FREE_USER) {
+            if (isPublicEditLimitForFreeUserError(error)) {
                 const planName = PLAN_NAMES[user.isFree ? PLANS.DRIVE : PLANS.BUNDLE];
                 return showDriveUpsellModal({
                     size: 'large',

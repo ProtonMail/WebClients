@@ -940,6 +940,75 @@ describe('useSharingModalState', () => {
             });
         });
 
+        describe('when the free-user limit on public links with edit access refuses the change', () => {
+            const publicEditLimitMessage =
+                'Max amount of editable public urls limited to 3 on your plan. Please upgrade.';
+            const buildValidationError = () =>
+                Object.assign(new ValidationError(publicEditLimitMessage), {
+                    message: publicEditLimitMessage,
+                    code: 200004,
+                });
+            const buildApiError = () => ({ status: 422, data: { Code: 200004, Error: publicEditLimitMessage } });
+
+            const renderWithShareNodeRefusal = async (error: unknown) => {
+                const onShareSnapshot = vi.fn();
+                mockDrive.shareNode.mockRejectedValue(error);
+                const { result } = renderHook(() => useSharingModalState({ ...mockProps, onShareSnapshot }));
+                await waitFor(() => {
+                    expect(result.current.publicLink).toBeDefined();
+                });
+                mockHandleError.mockClear();
+                mockedCreateNotification.mockClear();
+                onShareSnapshot.mockClear();
+                return { result, onShareSnapshot };
+            };
+
+            it.each([
+                { source: 'an SDK ValidationError', buildError: buildValidationError },
+                { source: 'an API error', buildError: buildApiError },
+            ])(
+                'should pass the refusal to the caller without a toast when the role changes, as $source',
+                async ({ buildError }) => {
+                    const error = buildError();
+                    const { result, onShareSnapshot } = await renderWithShareNodeRefusal(error);
+
+                    await act(async () => {
+                        await expect(
+                            result.current.actions.updateSharePublic({ role: MemberRole.Editor })
+                        ).rejects.toBe(error);
+                    });
+
+                    expect(mockDrive.shareNode).toHaveBeenCalledWith(mockNodeUid, {
+                        urlAccess: {
+                            role: MemberRole.Editor,
+                            expiration: new Date('2025-04-25T12:17:56.000Z'),
+                            customPassword: 'test-password',
+                        },
+                    });
+                    expect(mockedCreateNotification).not.toHaveBeenCalled();
+                    expect(mockHandleError).not.toHaveBeenCalled();
+                    expect(onShareSnapshot).not.toHaveBeenCalled();
+                }
+            );
+
+            it('should keep the toast and error handling when only the password changes', async () => {
+                const error = buildValidationError();
+                const { result, onShareSnapshot } = await renderWithShareNodeRefusal(error);
+
+                await act(async () => {
+                    await result.current.actions.updateSharePublic({ customPassword: 'new-password' });
+                });
+
+                expect(mockedCreateNotification).toHaveBeenCalledWith({ type: 'error', text: publicEditLimitMessage });
+                expect(mockHandleError).toHaveBeenCalledWith(error, {
+                    fallbackMessage: 'Failed to update public share node',
+                    extra: { nodeUid: mockNodeUid },
+                    showNotification: true,
+                });
+                expect(onShareSnapshot).toHaveBeenCalledWith({ ok: false, error: expect.any(Error) });
+            });
+        });
+
         it('should handle error when resendInvitation fails', async () => {
             const error = new Error('Resend invitation failed');
             when(mockDrive.resendInvitation).calledWith(mockNodeUid, mockInvitationUid).mockRejectedValue(error);
