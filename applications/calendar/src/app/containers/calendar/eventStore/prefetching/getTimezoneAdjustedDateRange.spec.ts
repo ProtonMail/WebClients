@@ -1,5 +1,4 @@
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
-
+import type { DateTuple } from '../interface';
 import { getTimezoneAdjustedDateRange } from './getTimezoneAdjustedDateRange';
 
 const dateRange: DateTuple = [new Date('2024-10-27T00:00:00.000Z'), new Date('2024-11-30T23:59:59.000Z')];

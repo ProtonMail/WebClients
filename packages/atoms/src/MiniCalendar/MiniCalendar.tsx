@@ -4,23 +4,23 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { addMonths, endOfMonth, isSameMonth, startOfMonth } from 'date-fns';
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { Vr } from '@proton/atoms/Vr/Vr';
 import { createObserver } from '@proton/hooks/useElementRect';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import clsx from '@proton/utils/clsx';
 
-import TodayIcon from '../icon/TodayIcon';
-import MonthDays from './MonthDays';
-import WeekDays from './WeekDays';
-import WeekNumbers from './WeekNumbers';
+import { Button } from '../Button/Button';
+import { Tooltip } from '../Tooltip/Tooltip';
+import { Vr } from '../Vr/Vr';
+import { MonthDays } from './MonthDays';
+import { TodayIcon } from './TodayIcon';
+import { WeekDays } from './WeekDays';
+import { WeekNumbers } from './WeekNumbers';
 import { getDateTupleFromMonday, getDaysInMonth } from './helper';
 import type { DateTuple } from './interface';
 
-export interface Props {
+export interface MiniCalendarProps {
     hasCursors?: boolean;
     hasToday?: boolean;
     now?: Date;
@@ -50,7 +50,7 @@ export interface Props {
     disableNonHighlightedDates?: boolean;
 }
 
-const MiniCalendar = ({
+export const MiniCalendar = ({
     hasCursors = true,
     hasToday = false,
     now = new Date(),
@@ -91,7 +91,7 @@ const MiniCalendar = ({
     miniCalendarNextPrevButtonsColor = 'weak',
     highlightedDates,
     disableNonHighlightedDates = false,
-}: Props) => {
+}: MiniCalendarProps) => {
     const [temporaryDate, setTemporaryDate] = useState<Date | undefined>();
     const [cellWidth, setCellWidth] = useState(0);
     const unsubscribeRef = useRef<() => void | undefined>(undefined);
@@ -279,5 +279,3 @@ const MiniCalendar = ({
         </div>
     );
 };
-
-export default MiniCalendar;

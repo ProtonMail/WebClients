@@ -7,6 +7,7 @@ import { c } from 'ttag';
 
 import type { InputProps } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { LocalizedMiniCalendar } from '@proton/atoms/MiniCalendar/LocalizedMiniCalendar';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import { fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
@@ -14,7 +15,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import generateUID from '@proton/utils/generateUID';
 
 import Dropdown from '../dropdown/Dropdown';
-import LocalizedMiniCalendar from '../miniCalendar/LocalizedMiniCalendar';
 
 const toFormatted = (value: Date, locale: Locale) => {
     return format(value, 'PP', { locale });

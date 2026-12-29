@@ -6,18 +6,16 @@ import { c } from 'ttag';
 import { getFormattedMonths, getFormattedWeekdays, getWeekStartsOn } from '@proton/shared/lib/date/date';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
-import type { Props as MiniCalProps } from './MiniCalendar';
-import MiniCalendar from './MiniCalendar';
+import type { MiniCalendarProps } from './MiniCalendar';
+import { MiniCalendar } from './MiniCalendar';
 
-type Props = MiniCalProps;
-
-const LocalizedMiniCalendar = ({
+export const LocalizedMiniCalendar = ({
     weekStartsOn,
     now,
     todayTitle: todayTitleProp,
     disableNonHighlightedDates,
     ...rest
-}: Props) => {
+}: MiniCalendarProps) => {
     const weekdaysLong = useMemo(() => {
         return getFormattedWeekdays('cccc', { locale: dateLocale });
     }, [dateLocale]);
@@ -65,5 +63,3 @@ const LocalizedMiniCalendar = ({
         />
     );
 };
-
-export default LocalizedMiniCalendar;

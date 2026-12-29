@@ -1,9 +1,10 @@
 import type { Ref } from 'react';
 import { memo } from 'react';
 
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import clsx from '@proton/utils/clsx';
+
+import { Tooltip } from '../Tooltip/Tooltip';
 
 interface Props {
     weekStartsOn: WeekStartsOn;
@@ -14,7 +15,14 @@ interface Props {
     cellRef?: Ref<HTMLSpanElement>;
 }
 
-const WeekDays = ({ cellRef, weekdaysShort, weekdaysLong, weekStartsOn = 1, numberOfDays, activeDateDay }: Props) => {
+export const WeekDays = memo(function WeekDays({
+    cellRef,
+    weekdaysShort,
+    weekdaysLong,
+    weekStartsOn = 1,
+    numberOfDays,
+    activeDateDay,
+}: Props) {
     const style = {
         '--weekdays-count': numberOfDays,
     };
@@ -41,6 +49,4 @@ const WeekDays = ({ cellRef, weekdaysShort, weekdaysLong, weekStartsOn = 1, numb
             })}
         </div>
     );
-};
-
-export default memo(WeekDays);
+});

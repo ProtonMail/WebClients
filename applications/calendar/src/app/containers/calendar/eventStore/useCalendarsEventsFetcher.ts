@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
 import useLoading from '@proton/hooks/useLoading';
 import { getSilentApi, getSilentApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
@@ -16,7 +15,7 @@ import type { CalendarViewEvent } from '../interface';
 import { fetchCalendarEvents } from './cache/fetchCalendarEvents';
 import getCalendarEventsCache from './cache/getCalendarEventsCache';
 import { getCalendarEvents } from './getCalendarEvents';
-import type { CalendarsEventsCache } from './interface';
+import type { CalendarsEventsCache, DateTuple } from './interface';
 import { getNextDateRange } from './prefetching/getNextDateRange';
 import { getPreviousDateRange } from './prefetching/getPreviousDateRange';
 

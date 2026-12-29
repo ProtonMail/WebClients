@@ -1,12 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import MiniCalendar from './MiniCalendar';
+import { MiniCalendar } from './MiniCalendar';
 
 describe('MiniCalendar', () => {
     const getFakeNow = () => new Date(Date.UTC(2021, 0, 1, 0, 0, 0));
 
     beforeAll(() => {
         vi.useFakeTimers().setSystemTime(getFakeNow().getTime());
+    });
+
+    afterAll(() => {
+        vi.useRealTimers();
     });
 
     it('disables today button when out of range', async () => {
@@ -70,6 +74,17 @@ describe('MiniCalendar', () => {
 
         const calledDate = onMonthChange.mock.calls[0][0];
         expect(calledDate.getMonth()).toBe((getFakeNow().getMonth() + 1) % 12);
+    });
+
+    it('selects a range of weeks by dragging across their buttons', () => {
+        const onSelectDateRange = vi.fn();
+        render(<MiniCalendar date={new Date(2021, 0, 12)} displayWeekNumbers onSelectDateRange={onSelectDateRange} />);
+
+        fireEvent.mouseDown(screen.getByRole('button', { name: '1' }));
+        fireEvent.mouseOver(screen.getByRole('button', { name: '2' }));
+        fireEvent.mouseUp(document);
+
+        expect(onSelectDateRange).toHaveBeenCalledWith([new Date(2021, 0, 4), new Date(2021, 0, 17, 23, 59, 59, 999)]);
     });
 
     it('applies custom className from getDayClassName', () => {

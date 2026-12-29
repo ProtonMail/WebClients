@@ -1,6 +1,6 @@
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 
+import type { DateTuple } from '../interface';
 import { getMonthDateRange } from './getMonthDateRange';
 import { getTimezoneAdjustedDateRange } from './getTimezoneAdjustedDateRange';
 

@@ -1,6 +1,6 @@
 import { subMinutes } from 'date-fns';
 
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
+import type { DateTuple } from '../interface';
 
 export const getOffsetAdjustedRange = (date0: Date, date1: Date): DateTuple => {
     const offset0 = date0.getTimezoneOffset();
