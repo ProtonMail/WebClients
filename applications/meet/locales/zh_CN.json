@@ -751,7 +751,7 @@
         "重试"
       ],
       "Try another method": [
-        "更换验证方式"
+        "尝试其他验证方式"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "保存失败，请重试。失败原因：${ saveError }"
@@ -1047,9 +1047,6 @@
       ],
       "Payments problem": [
         "支付问题"
-      ],
-      "Sheets problem": [
-        "表格问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -2008,9 +2005,6 @@
       "Couldn’t play the test sound on this speaker.": [
         "无法在此扬声器上播放测试声音。"
       ],
-      "Couldn’t start the microphone test.": [
-        "无法测试麦克风。"
-      ],
       "Creating documents in non-folders is not allowed": [
         "不允许在非文件夹中创建文档"
       ],
@@ -2209,9 +2203,6 @@
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
       ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
-      ],
       "The selected microphone is no longer available.": [
         "所选麦克风已不再可用。"
       ],
@@ -2307,9 +2298,6 @@
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "您的浏览器存储空间已满，我们已保存截至目前的录制。"
-      ],
-      "Your device's clock appears to be out of sync. Please check your system time and try again.": [
-        "您的设备时钟似乎不同步。请检查您的系统时间并重试。"
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "您的麦克风正忙，请关闭正在使用它的其他应用或标签页，然后重试。"
@@ -2410,9 +2398,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font size option": {
@@ -2806,9 +2791,6 @@
       "Loading ${ appName }": [
         "正在加载 ${ appName }"
       ],
-      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
-      ],
       "Loading meeting details...": [
         "正在加载会议详情..."
       ],
@@ -2992,9 +2974,6 @@
       "Preview for this file type is currently not supported on this browser.": [
         "此浏览器当前不支持此文件类型的预览。"
       ],
-      "Preview for this file type is not supported": [
-        "此文件类型暂不支持预览"
-      ],
       "Preview of documents is not yet supported.": [
         "暂不支持文档预览。"
       ],
@@ -3048,9 +3027,6 @@
       ],
       "Rejecting": [
         "正在拒绝"
-      ],
-      "Restore": [
-        "还原"
       ],
       "Returning to the main room…": [
         "正在返回主会议室…"
@@ -3113,7 +3089,7 @@
         "感谢加入！"
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "下载次数是在线预览和实际下载的总次数。"
+        "下载计数包括实际下载和预览文件时的实例。"
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
@@ -3152,7 +3128,7 @@
         "这将为所有参与者结束会议"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "此操作将退出当前登录的所有账户。"
+        "这将使您从当前登录的所有账户中登出。"
       ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
         "要创建会议室，您需要**一个免费的 ${ BRAND_NAME } 账户**，以便我们保存该会议室。这仅需几秒钟。"
@@ -3208,9 +3184,6 @@
       "View ": [
         "查看 "
       ],
-      "Virtual background initializing": [
-        "初始化虚拟背景中"
-      ],
       "Waiting for the host to admit you. The host has been notified that you're waiting.": [
         "等待主持人批准您的加入，已通知主持人您正在等待。"
       ],
@@ -3239,7 +3212,7 @@
         "您想重新获取验证码还是更换验证方式？"
       ],
       "Would you like to receive a new verification code?": [
-        "要重新发送验证码吗？"
+        "要重新获取验证码吗？"
       ],
       "Yesterday — ${ absoluteDate }": [
         "昨天 — ${ absoluteDate }"
@@ -3251,7 +3224,7 @@
         "快要完成了"
       ],
       "You can now return to the application to continue": [
-        "您现在可以返回到应用程序以继续"
+        "您现在可以返回应用继续操作"
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "您最多可保存 ${ max } 个自定义背景。"
@@ -3278,13 +3251,13 @@
         "您的永久可用会议室"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的邮箱将只会用于此一次性验证。"
+        "您的邮箱仅用于本次一次性验证。"
       ],
       "Your meeting is ready": [
         "您的会议已准备就绪"
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "您的电话号码将只会用于此一次性验证。"
+        "您的电话号码仅用于本次一次性验证。"
       ]
     },
     "Label": {
@@ -3361,7 +3334,7 @@
         "客户端版本"
       ],
       "Code is 6 digits without spaces": [
-        "验证码是无空格的六位数"
+        "验证码为 6 位数字，不含空格"
       ],
       "Connection Quality": [
         "连接质量"
@@ -3581,9 +3554,6 @@
       ],
       "System information": [
         "系统信息"
-      ],
-      "Track SID": [
-        "跟踪 SID"
       ],
       "unknown": [
         "未知"
@@ -3897,14 +3867,6 @@
       ],
       "Upcoming": [
         "即将开始"
-      ]
-    },
-    "specialoffer: Link": {
-      "Go to subscription plans": [
-        "查看账户等级"
-      ],
-      "Upgrade": [
-        "升级账户"
       ]
     },
     "sso": {

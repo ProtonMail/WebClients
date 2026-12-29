@@ -34,7 +34,7 @@
         "Meetingsteuerung"
       ],
       "microphone muted": [
-        "Mikrofon stumm geschaltet"
+        "Mikrofon stummgeschaltet"
       ],
       "Microphone muted": [
         "Mikrofon stummgeschaltet"
@@ -45,6 +45,9 @@
       "microphone on": [
         "Mikrofon an"
       ],
+      "Participants": [
+        "Teilnehmende"
+      ],
       "speaking": [
         "spricht"
       ],
@@ -54,10 +57,10 @@
     },
     "Accessibility announcement": {
       "${ file.name } attached": [
-        "${ file.name } angehangen"
+        "${ file.name } angehängt"
       ],
       "${ file.name } ready to send": [
-        "${ file.name } kann gesendet werden"
+        "${ file.name } kann gesendet werden."
       ],
       "${ name } joined the meeting": [
         "${ name } ist dem Meeting beigetreten"
@@ -117,6 +120,12 @@
       "Blurred office background applied": [
         "Unscharfer Bürohintergrund angewendet"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Breakout-Räume schließen in weniger als 10 Sekunden."
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Breakout-Räume schließen in weniger als einer Minute."
+      ],
       "Connection lost. Reconnecting…": [
         "Verbindung verloren. Wiederverbinden…"
       ],
@@ -133,16 +142,16 @@
         "Heller ${ BRAND_NAME }-Hintergrund angewendet"
       ],
       "Live captions allowed for this meeting": [
-        "Automatische Übersetzung wurde für diese Sitzung erlaubt"
+        "Live-Untertitel für dieses Meeting erlaubt"
       ],
       "Live captions turned off": [
-        "Automatische Übersetzung wurde deaktiviert"
+        "Live-Untertitel deaktiviert"
       ],
       "Live captions turned off for this meeting": [
-        "Automatische Übersetzung wurde für diese Sitzung deaktiviert"
+        "Live-Untertitel für dieses Meeting deaktiviert"
       ],
       "Live captions turned on": [
-        "Automatische Übersetzung wurde aktiviert"
+        "Live-Untertitel aktiviert"
       ],
       "Mountain landscape background applied": [
         "Hintergrund mit Berglandschaft angewendet"
@@ -160,7 +169,7 @@
         "Aufzeichnung gespeichert"
       ],
       "Recording started. By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Die Aufzeichnung hat begonnen. Indem du am Meeting teilnimmst, bestätigst du, dass du über die Aufzeichnung informiert bist, und erklärst dich damit einverstanden."
+        "Die Aufzeichnung hat begonnen. Indem du im Meeting bleibst, bestätigst du, dass du aufgezeichnet wirst, und erklärst dich damit einverstanden."
       ],
       "Recording stopped": [
         "Aufzeichnung beendet"
@@ -172,13 +181,13 @@
         "Bildschirmfreigabe von ${ name } gestartet"
       ],
       "Screen share stopped": [
-        "Bildschirmfreigabe angehalten"
+        "Bildschirmfreigabe beendet"
       ],
       "Screen share stopped by ${ name }": [
-        "Bildschirmfreigabe von ${ name } angehalten"
+        "Bildschirmfreigabe von ${ name } beendet"
       ],
       "The meeting will close in 1 minute": [
-        "Das Meeting wird in 1 Minute geschlossen"
+        "Das Meeting wird in 1 Minute geschlossen."
       ],
       "The meeting will close in 15 seconds": [
         "Das Meeting wird in 15 Sekunden geschlossen."
@@ -187,22 +196,22 @@
         "Das Meeting wird in 30 Sekunden geschlossen."
       ],
       "The meeting will end in 1 minute": [
-        "Das Meeting wird in 1 Minute beendet"
+        "Das Meeting wird in 1 Minute beendet."
       ],
       "The meeting will end in 10 minutes": [
-        "Das Meeting wird in 10 Minuten beendet"
+        "Das Meeting wird in 10 Minuten beendet."
       ],
       "The meeting will end in 15 seconds": [
-        "Das Meeting wird in 15 Sekunden beendet"
+        "Das Meeting wird in 15 Sekunden beendet."
       ],
       "The meeting will end in 5 minutes": [
-        "Das Meeting wird in 5 Minuten beendet"
+        "Das Meeting wird in 5 Minuten beendet."
       ],
       "This meeting is being recorded. By joining, you acknowledge and consent to being recorded.": [
-        "Das Meeting wird aufgezeichnet. Mit deiner Teilnahme erklärst du dich damit einverstanden, dass es aufgezeichnet wird."
+        "Das Meeting wird aufgezeichnet. Mit deiner Teilnahme bestätigst du, dass du aufgezeichnet wirst, und erklärst dich damit einverstanden."
       ],
       "You are the only participant. The meeting will close in 2 minutes unless someone joins.": [
-        "Du bist der einzige Teilnehmer. Das Meeting wird in 2 Minuten beendet, sofern nicht noch jemand hinzukommt."
+        "Du bist die einzige Person im Meeting. Das Meeting wird in 2 Minuten geschlossen, sofern nicht noch jemand hinzukommt."
       ],
       "You have been muted by the host": [
         "Der Organisator hat dich stummgeschaltet"
@@ -215,6 +224,12 @@
       ],
       "Your own background applied": [
         "Dein eigener Hintergrund angewendet"
+      ],
+      "You’re back in the main room": [
+        "Du bist wieder im Hauptraum."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du bist in ${ roomLabel }"
       ]
     },
     "Action": {
@@ -226,8 +241,8 @@
         "${ newMentionCount } neue Erwähnungen"
       ],
       "${ newMessageCount } new": [
-        "${ newMessageCount } neu",
-        "${ newMessageCount } neu"
+        "${ newMessageCount } neue Nachricht",
+        "${ newMessageCount } neue Nachrichten"
       ],
       "Add account": [
         "Konto hinzufügen"
@@ -236,7 +251,7 @@
         "Weiteres Konto hinzufügen"
       ],
       "Add your own background": [
-        "Dein eigener Hintergrund hinzufügen"
+        "Eigenen Hintergrund hinzufügen"
       ],
       "Admit ${ participantName }": [
         "${ participantName } zulassen"
@@ -250,8 +265,11 @@
       "Allow live captions": [
         "Live-Untertitel zulassen"
       ],
+      "Allow whiteboard": [
+        "Whiteboard erlauben"
+      ],
       "Anyone with the link can join immediately": [
-        "Jeder mit dem Link, kann sofort beitreten"
+        "Jeder mit dem Link kann sofort beitreten"
       ],
       "Applied": [
         "Angewendet"
@@ -283,6 +301,9 @@
       "Blur background": [
         "Hintergrund unscharf machen"
       ],
+      "Breakout rooms": [
+        "Breakout-Räume"
+      ],
       "Cancel": [
         "Abbrechen"
       ],
@@ -296,22 +317,37 @@
         "Unterhaltung"
       ],
       "Chat with us": [
-        "Chatte mit uns"
+        "Mit uns chatten"
+      ],
+      "Clear whiteboard": [
+        "Whiteboard-Inhalt entfernen"
       ],
       "Close": [
         "Schließen"
+      ],
+      "Close breakout rooms": [
+        "Breakout-Räume schließen"
       ],
       "Close preview": [
         "Vorschau schließen"
       ],
       "Close reply composer": [
-        "Antwort-Editor schließen"
+        "Verfassen-Fenster für Antworten schließen"
       ],
       "Close this banner": [
         "Dieses Banner schließen"
       ],
+      "Close whiteboard": [
+        "Whiteboard schließen"
+      ],
       "Continue": [
         "Weiter"
+      ],
+      "Continue without it": [
+        "Ohne Gerät fortfahren"
+      ],
+      "Continue without them": [
+        "Ohne Kamera und Mikrofon fortfahren"
       ],
       "Copy address": [
         "Adresse kopieren"
@@ -350,19 +386,19 @@
         "Löschen"
       ],
       "Deny": [
-        "Ablehnen"
+        "Verweigern"
       ],
       "Deny ${ participantName }": [
-        "${ participantName } ablehnen"
+        "Zugang für ${ participantName } verweigern"
       ],
       "Desync audio output": [
-        "Asynchrone Audioausgabe"
+        "Audioausgabe desynchronisieren"
       ],
       "Details": [
         "Details"
       ],
       "Disable ${ participantName }'s video": [
-        "${ participantName }s Kamera deaktivieren"
+        "Kamera von ${ participantName } deaktivieren"
       ],
       "Disable camera": [
         "Kamera deaktivieren"
@@ -376,6 +412,9 @@
       "Dismiss": [
         "Verwerfen"
       ],
+      "Dismiss message from the host": [
+        "Nachricht vom Host verwerfen"
+      ],
       "Dismiss new mentions": [
         "Neue Erwähnungen verwerfen"
       ],
@@ -383,7 +422,7 @@
         "Neue Nachrichten verwerfen"
       ],
       "Dismiss notification": [
-        "Benachrichtigung schließen"
+        "Benachrichtigung verwerfen"
       ],
       "Don't show this again": [
         "Nicht mehr anzeigen"
@@ -442,8 +481,11 @@
       "End meeting for all": [
         "Meeting für alle beenden"
       ],
+      "Export image": [
+        "Bild exportieren"
+      ],
       "Fail audio output pin": [
-        "Audioausgabeanschluss fehlschlagen lassen"
+        "Audioausgabe-Pin fehlschlagen lassen"
       ],
       "Fit to window": [
         "An das Fenster anpassen"
@@ -457,17 +499,20 @@
       "Gallery": [
         "Galerie"
       ],
+      "Generate a new meeting link": [
+        "Neuen Meeting-Link generieren"
+      ],
       "Generate a new meeting link.": [
         "Neuen Meeting-Link generieren."
       ],
       "Get Meet Professional": [
-        "Hol dir Meet Professional"
+        "Meet Professional holen"
       ],
       "Get verification code": [
-        "Verifizierungscode anfordern"
+        "Bestätigungscode anfordern"
       ],
       "Getting ready...": [
-        "Wird vorbereitet ..."
+        "Wird vorbereitet..."
       ],
       "Go to today": [
         "Zu heute"
@@ -491,7 +536,7 @@
         "Zeitzonen ausblenden"
       ],
       "Incoming video": [
-        "Eingehender Videoanruf"
+        "Eingehendes Video"
       ],
       "Insert emoji": [
         "Emoji einfügen"
@@ -499,8 +544,11 @@
       "Join": [
         "Beitreten"
       ],
+      "Join ${ roomLabel }": [
+        "Beitreten: ${ roomLabel }"
+      ],
       "Join and leave sounds": [
-        "Sounds für Beitritt und Austritt"
+        "Töne beim Beitreten und Verlassen"
       ],
       "Join from ${ MEET_APP_NAME } app": [
         "Über die App ${ MEET_APP_NAME } beitreten"
@@ -548,7 +596,7 @@
         "Als Favorit markieren"
       ],
       "Meeting debug": [
-        "Meeting-Fehlersuche"
+        "Meeting-Fehler beheben"
       ],
       "Meeting info": [
         "Meeting-Information"
@@ -560,7 +608,7 @@
         "Vorschau minimieren"
       ],
       "Mirror self view": [
-        "Spiegelbild"
+        "Eigenes Bild spiegeln"
       ],
       "More info": [
         "Weitere Informationen"
@@ -579,6 +627,9 @@
       ],
       "Move": [
         "Verschieben"
+      ],
+      "Move ${ participantName }": [
+        "${ participantName } verschieben"
       ],
       "Mute ${ participantName }": [
         "${ participantName } stummschalten"
@@ -604,14 +655,20 @@
       "Open ${ name }": [
         "${ name } öffnen"
       ],
+      "Open breakout rooms": [
+        "Breakout-Räume öffnen"
+      ],
       "Open link": [
         "Link öffnen"
       ],
       "Open mention from ${ senderName } in chat": [
-        "Offene Erwähnung von ${ senderName } im Chat"
+        "Erwähnung von ${ senderName } im Chat öffnen"
       ],
       "Open picture-in-picture": [
         "Bild-in-Bild öffnen"
+      ],
+      "Open whiteboard": [
+        "Whiteboard öffnen"
       ],
       "Participants": [
         "Teilnehmer"
@@ -669,7 +726,7 @@
         "Aufnahme über dein Mikrofon..."
       ],
       "Refer a friend": [
-        "Wirb einen Freund"
+        "Freund werben"
       ],
       "Refresh audio and video tracks": [
         "Audio- und Videospuren aktualisieren"
@@ -738,6 +795,9 @@
       "Return to dashboard": [
         "Zurück zum Dashboard"
       ],
+      "Return to main room": [
+        "Zum Hauptraum zurückkehren"
+      ],
       "Room": [
         "Raum"
       ],
@@ -763,7 +823,7 @@
         "Länder durchsuchen"
       ],
       "Self view": [
-        "Selbstdarstellung"
+        "Selbstansicht"
       ],
       "Send an encrypted message": [
         "Eine verschlüsselte Nachricht senden"
@@ -771,8 +831,11 @@
       "Send reply": [
         "Antwort senden"
       ],
+      "Send to all rooms": [
+        "An alle Räume senden"
+      ],
       "Set as album cover": [
-        "Setze als Album-Titelbild"
+        "Als Album-Titelbild festlegen"
       ],
       "Settings": [
         "Einstellungen"
@@ -781,13 +844,17 @@
         "Teilen"
       ],
       "Share screen": [
-        "Fenster teilen"
+        "Bildschirm teilen"
       ],
       "Share via link": [
         "Als Link teilen"
       ],
       "Sharing options": [
         "Freigabeoptionen"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "${ hiddenReplyCount } frühere Antwort anzeigen",
+        "${ hiddenReplyCount } frühere Antworten anzeigen"
       ],
       "Show captions": [
         "Untertitel anzeigen"
@@ -883,7 +950,7 @@
         "Konto wechseln oder hinzufügen"
       ],
       "Tap to unblock audio playback": [
-        "Tippe, um die Audiowiedergabe zu entsperren"
+        "Tippen, um die Audiowiedergabe zu entsperren"
       ],
       "Test microphone": [
         "Mikrofon testen"
@@ -910,7 +977,7 @@
         "Versuche erneut zu speichern. Das Speichern ist fehlgeschlagen aufgrund von: ${ saveError }"
       ],
       "Upgrade": [
-        "Wechseln"
+        "Upgraden"
       ],
       "Upgrade now": [
         "Jetzt upgraden"
@@ -937,7 +1004,7 @@
         "Mikrofon benutzen"
       ],
       "Use recovery code": [
-        "Wiederherstellungsschlüssel verwenden"
+        "Wiederherstellungscode verwenden"
       ],
       "Use waiting room with a paid plan": [
         "Wartebereich mit einem kostenpflichtigen Abonnement nutzen"
@@ -951,14 +1018,26 @@
       "View": [
         "Anzeigen"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Präsentation von ${ presenterName } ansehen"
+      ],
       "View invoice": [
         "Rechnung anzeigen"
       ],
       "View security details": [
         "Sicherheitsdetails anzeigen"
       ],
+      "View the presentation": [
+        "Präsentation ansehen"
+      ],
+      "View whiteboard": [
+        "Whiteboard anzeigen"
+      ],
+      "View your presentation": [
+        "Deine Präsentation ansehen"
+      ],
       "Virtual backgrounds": [
-        "Virtueller Hintergrund"
+        "Virtuelle Hintergründe"
       ],
       "Waiting room": [
         "Wartebereich"
@@ -969,11 +1048,24 @@
       "Waiting room enabled": [
         "Wartebereich aktiviert"
       ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
       "Zoom in": [
         "Vergrößern"
       ],
       "Zoom out": [
         "Verkleinern"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Ohne Kamera fortfahren"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Ohne Mikrofon fortfahren"
       ]
     },
     "Action: Sheets": {
@@ -989,6 +1081,9 @@
     "Alt": {
       "Allow live captions": [
         "Live-Untertitel zulassen"
+      ],
+      "Allow whiteboard": [
+        "Whiteboard erlauben"
       ],
       "Audio settings": [
         "Audio-Einstellungen"
@@ -1018,10 +1113,10 @@
         "Zum Dashboard gehen"
       ],
       "Incoming video": [
-        "Eingehender Videoanruf"
+        "Eingehendes Video"
       ],
       "Join and leave sounds": [
-        "Sounds für Beitritt und Austritt"
+        "Töne beim Beitreten und Verlassen"
       ],
       "Leave Meeting": [
         "Meeting verlassen"
@@ -1036,7 +1131,7 @@
         "Meeting-Timer"
       ],
       "Mirror self view": [
-        "Spiegelbild"
+        "Eigenes Bild spiegeln"
       ],
       "More options": [
         "Weitere Optionen"
@@ -1060,7 +1155,7 @@
         "Meinen Namen auf diesem Gerät speichern"
       ],
       "Self view": [
-        "Selbstdarstellung"
+        "Selbstansicht"
       ],
       "Stop recording and download.": [
         "Aufzeichnung stoppen und herunterladen."
@@ -1154,7 +1249,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "${ LUMO_SHORT_APP_NAME } Problem"
+        "${ LUMO_SHORT_APP_NAME }-Problem"
       ],
       "Admin Console problem": [
         "Problem mit der Admin-Konsole"
@@ -1175,7 +1270,7 @@
         "Verbindungsproblem"
       ],
       "Contacts problem": [
-        "Probleme mit Kontakten"
+        "Problem mit Kontakten"
       ],
       "Custom domain problem": [
         "Problem mit eigener Domain"
@@ -1187,7 +1282,7 @@
         "Problem mit Drive"
       ],
       "Feature request": [
-        "Funktionswünsche"
+        "Funktionswunsch"
       ],
       "Import / export problem": [
         "Im-/Exportproblem"
@@ -1205,7 +1300,7 @@
         "Meet-Problem"
       ],
       "Other": [
-        "Andere"
+        "Sonstiges"
       ],
       "Pass problem": [
         "Problem mit Pass"
@@ -1232,7 +1327,7 @@
         "Geschwindigkeitsproblem"
       ],
       "Streaming problem": [
-        "Streaming‐Problem"
+        "Streaming-Problem"
       ],
       "Update problem": [
         "Aktualisierungsproblem"
@@ -1252,10 +1347,10 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Reduzieren"
+        "Einklappen"
       ],
       "Expand": [
-        "Erweitern"
+        "Ausklappen"
       ]
     },
     "color": {
@@ -1290,10 +1385,10 @@
         "Pazifikblau"
       ],
       "pickle": [
-        "Moosgrün"
+        "Gurkengrün"
       ],
       "pine": [
-        "Kiefernfarben"
+        "Kieferngrün"
       ],
       "pink": [
         "Rosa"
@@ -1322,7 +1417,7 @@
     },
     "Country name": {
       "Abkhazia": [
-        "Abkhazia"
+        "Abchasien"
       ],
       "Afghanistan": [
         "Afghanistan"
@@ -1334,7 +1429,7 @@
         "Algerien"
       ],
       "American Samoa": [
-        "Amerikanisch‐Samoa"
+        "Amerikanisch-Samoa"
       ],
       "Andorra": [
         "Andorra"
@@ -1361,7 +1456,7 @@
         "Aruba"
       ],
       "Ascension Island": [
-        "Ascension‐Inseln"
+        "Ascension"
       ],
       "Australia": [
         "Australien"
@@ -1448,7 +1543,7 @@
         "Kap Verde"
       ],
       "Cayman Islands": [
-        "Cayman-Inseln"
+        "Kaimaninseln"
       ],
       "Central African Republic": [
         "Zentralafrikanische Republik"
@@ -1466,7 +1561,7 @@
         "Weihnachtsinsel"
       ],
       "Cocos (Keeling) Islands": [
-        "Kokos‐/Keelingsinseln"
+        "Kokosinseln (Keelinginseln)"
       ],
       "Colombia": [
         "Kolumbien"
@@ -1535,7 +1630,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Königreich Eswatini"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Äthiopien"
@@ -1559,13 +1654,13 @@
         "Frankreich"
       ],
       "French Guiana": [
-        "Französisch‐Guayana"
+        "Französisch-Guayana"
       ],
       "French Polynesia": [
-        "Französisch‐Polynesien"
+        "Französisch-Polynesien"
       ],
       "French Southern Territories": [
-        "Französische Südgebiete"
+        "Französische Süd- und Antarktisgebiete"
       ],
       "Gabon": [
         "Gabun"
@@ -1610,7 +1705,7 @@
         "Guinea"
       ],
       "Guinea-Bissau": [
-        "Guinea‐Bissau"
+        "Guinea-Bissau"
       ],
       "Guyana": [
         "Guyana"
@@ -1844,7 +1939,7 @@
         "Panama"
       ],
       "Papua New Guinea": [
-        "Papua‐Neuguinea"
+        "Papua-Neuguinea"
       ],
       "Paraguay": [
         "Paraguay"
@@ -1871,7 +1966,7 @@
         "Katar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumänien"
@@ -1883,10 +1978,10 @@
         "Ruanda"
       ],
       "Saint Barthélemy": [
-        "Saint‐Barthélemy"
+        "Saint-Barthélemy"
       ],
       "Saint Helena": [
-        "St. Helena (Insel)"
+        "St. Helena"
       ],
       "Saint Kitts and Nevis": [
         "St. Kitts und Nevis"
@@ -1913,7 +2008,7 @@
         "São Tomé und Príncipe"
       ],
       "Saudi Arabia": [
-        "Saudi‐Arabien"
+        "Saudi-Arabien"
       ],
       "Senegal": [
         "Senegal"
@@ -1940,7 +2035,7 @@
         "Slowenien"
       ],
       "Solomon Islands": [
-        "Salomon‐Inseln"
+        "Salomonen"
       ],
       "Somalia": [
         "Somalia"
@@ -1955,7 +2050,7 @@
         "Südkorea"
       ],
       "South Ossetia": [
-        "Süd-Ossetien"
+        "Südossetien"
       ],
       "South Sudan": [
         "Südsudan"
@@ -2024,7 +2119,7 @@
         "Turkmenistan"
       ],
       "Turks and Caicos Islands": [
-        "Turks‐ und Caicosinseln"
+        "Turks- und Caicosinseln"
       ],
       "Tuvalu": [
         "Tuvalu"
@@ -2084,7 +2179,7 @@
         "Simbabwe"
       ],
       "Åland Islands": [
-        "Åland‐Inseln"
+        "Åland-Inseln"
       ]
     },
     "Delinquent modal title": {
@@ -2100,15 +2195,15 @@
         "Rotierender Gruppen-Verschlüsselungsschlüssel für optimale Sicherheit"
       ],
       "Try a different name.": [
-        "Mit einem anderen Namen versuchen."
+        "Versuche es mit einem anderen Namen."
       ],
       "You'll see people here when they join the meeting.": [
-        "Du siehst die Teilnehmer hier, sobald sie der Besprechung beitreten."
+        "Du siehst die Teilnehmenden hier, sobald sie der Besprechung beitreten."
       ]
     },
     "Display name": {
       "Loading…": [
-        "Wird geladen …"
+        "Wird geladen…"
       ]
     },
     "emergency_access": {
@@ -2121,7 +2216,7 @@
         "Bei der Meldung von Urheberrechtsverletzungen oder gestohlenen Daten ist eine Nachricht erforderlich."
       ],
       "An error occurred": [
-        "Ein Fehler ist aufgetreten"
+        "Ein Fehler ist aufgetreten."
       ],
       "Background blur failed. Turn it off and on again.": [
         "Hintergrundunschärfe fehlgeschlagen. Schalte sie aus und wieder ein."
@@ -2153,8 +2248,20 @@
       "Background not saved in this browser.": [
         "Hintergrund wurde in diesem Browser nicht gespeichert."
       ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Hintergründe wurden nicht geladen. Du kannst jetzt keine neuen hinzufügen."
+      ],
       "Bookmark password is not available": [
         "Lesezeichen-Passwort nicht verfügbar"
+      ],
+      "Breakout rooms are already open": [
+        "Breakout-Räume sind bereits geöffnet."
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Breakout-Räume konnten nicht geschlossen werden. Versuche es erneut."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Breakout-Räume konnten nicht geöffnet werden. Versuche es erneut."
       ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Kamera und Mikrofon wurden nicht gestartet. Versuche, sie erneut einzuschalten."
@@ -2169,13 +2276,13 @@
         "Ohne einen gültigen Namen kann kein Foto zum Album hinzugefügt werden"
       ],
       "Cannot download a folder": [
-        "Ordner kann nicht heruntergeladen werden"
+        "Ordner kann nicht heruntergeladen werden."
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Der Eintrag kann ohne gültigen Namen nicht verschoben werden. Bitte benenne den Eintrag zunächst um."
       ],
       "Cannot share root folder": [
-        "Der Stammordner konnte nicht geteilt werden"
+        "Der Stammordner kann nicht geteilt werden."
       ],
       "Cannot verify the author of this file": [
         "Der Urheber dieser Datei kann nicht überprüft werden"
@@ -2188,6 +2295,12 @@
       ],
       "Character limit reached. Remove some text to add a mention.": [
         "Zeichenlimit erreicht. Entferne etwas Text, um eine Erwähnung hinzuzufügen."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "Zeichenlimit erreicht. Entferne etwas Text, um ein Emoji hinzuzufügen."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Chat nicht verfügbar. Aktualisiere die Seite, um ihn wieder zu verwenden."
       ],
       "Check your audio settings and try again.": [
         "Überprüfe deine Audioeinstellungen und versuche es erneut."
@@ -2202,13 +2315,13 @@
         "Das Kopieren eines Eintrags nach außerhalb eines Ordners ist nicht zulässig"
       ],
       "Could not download the file": [
-        "Datei konnte nicht heruntergeladen werden"
+        "Datei konnte nicht heruntergeladen werden."
       ],
       "Could not find an available name": [
-        "Es konnte kein verfügbarer Name gefunden werden"
+        "Es konnte kein verfügbarer Name gefunden werden."
       ],
       "Could not load sharing details": [
-        "Freigabeinformationen konnten nicht geladen werden"
+        "Freigabedetails konnten nicht geladen werden"
       ],
       "Could not load the image preview: ${ message }": [
         "Bildvorschau konnte nicht geladen werden: ${ message }"
@@ -2222,8 +2335,14 @@
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
       ],
+      "Couldn’t admit participant. Try again.": [
+        "Die teilnehmende Person konnte nicht zugelassen werden. Versuche es erneut."
+      ],
       "Couldn’t admit participants. Try again.": [
-        "Die Teilnehmer konnten nicht zugelassen werden. Bitte versuche es erneut."
+        "Die Teilnehmer konnten nicht zugelassen werden. Versuche es erneut."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Dem Teilnehmenden konnte der Zutritt nicht verweigert werden. Versuche es erneut."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Die Aufnahme konnte über diesen Lautsprecher nicht abgespielt werden."
@@ -2241,16 +2360,19 @@
         "Datei konnte nicht hochgeladen werden."
       ],
       "Creating documents in non-folders is not allowed": [
-        "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
+        "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig."
       ],
       "Creating files in non-folders is not allowed": [
-        "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
+        "Das Erstellen von Dateien außerhalb von Ordnern ist nicht zulässig"
       ],
       "Creating folders in non-folders is not allowed": [
         "Das Erstellen von Ordnern außerhalb von Ordnern ist nicht zulässig."
       ],
       "Device not found": [
         "Gerät nicht gefunden"
+      ],
+      "Download failed. Try again.": [
+        "Download fehlgeschlagen. Versuche es erneut."
       ],
       "Email is not valid": [
         "E-Mail-Adresse ungültig"
@@ -2265,19 +2387,25 @@
         "Datum eingeben"
       ],
       "Enter a meeting name": [
-        "Namen des Meetings festlegen"
+        "Namen des Meetings eingeben"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Gib eine Zahl von 1 bis ${ maxRooms } ein."
       ],
       "Enter a time": [
         "Uhrzeit eingeben"
       ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Gib die Minuten als ganze Zahl ein oder lass das Feld leer."
+      ],
       "Enter your username without the domain (@example.com)": [
-        "Deinen Benutzernamen ohne die Domain (@example.com) eingeben"
+        "Gib deinen Benutzernamen ohne die Domain (@example.com) ein."
       ],
       "Event not deleted. Try again.": [
-        "Termin wurde nicht gelöscht. Bitte versuche es erneut."
+        "Termin wurde nicht gelöscht. Versuche es erneut."
       ],
       "Expiration date cannot be in the past": [
-        "Ablaufdatum darf nicht in der Vergangenheit liegen"
+        "Ablaufdatum darf nicht in der Vergangenheit liegen."
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Lesezeichenschlüssel konnte nicht entschlüsselt werden: ${ message }"
@@ -2298,13 +2426,13 @@
         "Entschlüsselung des Knotenschlüssels fehlgeschlagen: ${ message }"
       ],
       "Failed to decrypt revision metadata": [
-        "Die Entschlüsselung der Versionsmetadaten ist fehlgeschlagen"
+        "Die Entschlüsselung der Versionsmetadaten ist fehlgeschlagen."
       ],
       "Failed to decrypt session key": [
         "Entschlüsselung des Sitzungsschlüssels fehlgeschlagen"
       ],
       "Failed to get invitee keys": [
-        "Einladeschlüssel konnten nicht abgerufen werden"
+        "Schlüssel der Eingeladenen konnten nicht abgerufen werden"
       ],
       "Failed to get inviter keys": [
         "Schlüssel des Einladers konnten nicht abgerufen werden"
@@ -2319,13 +2447,13 @@
         "Daten der Mitgliedschaft konnten nicht geladen werden"
       ],
       "Failed to load the STL preview": [
-        "Das Laden der STL-Vorschau ist fehlgeschlagen"
+        "Das Laden der STL-Vorschau ist fehlgeschlagen."
       ],
       "Failed to rotate personal meeting link": [
-        "Fehler beim Neugenerieren des persönlichen Meeting-Links"
+        "Der persönliche Meeting-Link konnte nicht neu generiert werden."
       ],
       "Failed to verify invitation": [
-        "Einladung konnte nicht verifiziert werden"
+        "Einladung konnte nicht verifiziert werden."
       ],
       "Failed to verify membership": [
         "Mitgliedschaft konnte nicht geprüft werden"
@@ -2338,6 +2466,9 @@
       ],
       "File has no revision": [
         "Datei hat keine Versionen"
+      ],
+      "Host not changed. Try again.": [
+        "Host nicht geändert. Versuche es erneut."
       ],
       "If you think this was a mistake, try joining again.": [
         "Wenn du glaubst, dass das ein Fehler war, versuche erneut beizutreten."
@@ -2352,13 +2483,13 @@
         "Ungültiges Passwort. Bitte versuche es erneut."
       ],
       "Incorrect second password. Please try again.": [
-        "Falsches zusätzliches Passwort. Bitte versuche es erneut."
+        "Falsches zweites Passwort. Bitte versuche es erneut."
       ],
       "Invalid URL": [
         "Ungültige URL"
       ],
       "Invalid verification code": [
-        "Ungültiger Verifizierungscode"
+        "Ungültiger Bestätigungscode"
       ],
       "Invitation not found": [
         "Einladung nicht gefunden"
@@ -2367,7 +2498,13 @@
         "Eintrag nicht gefunden"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Der alte öffentliche Link kann nicht aktualisiert werden. Bitte erstelle einen neuen öffentlichen Link."
+        "Der öffentliche Vorgänger-Link kann nicht aktualisiert werden. Bitte erstelle einen neuen öffentlichen Link."
+      ],
+      "Link removed": [
+        "Link entfernt"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Live-Untertitel wurden nicht gestartet. Schalte sie ein, um es erneut zu versuchen."
       ],
       "Live captions failed": [
         "Live-Untertitel fehlgeschlagen"
@@ -2387,6 +2524,9 @@
       "Meeting full": [
         "Meeting voll"
       ],
+      "Meeting link not found": [
+        "Meeting-Link nicht gefunden"
+      ],
       "Meeting not created. Try again.": [
         "Meeting nicht erstellt. Versuche es erneut."
       ],
@@ -2402,11 +2542,17 @@
       "Message not sent. Check your connection and try again.": [
         "Nachricht nicht gesendet. Überprüfe deine Verbindung und versuche es erneut."
       ],
+      "Message too long. Remove some text and try again.": [
+        "Nachricht zu lang. Entferne etwas Text und versuche es erneut."
+      ],
       "Microphone blocked": [
         "Mikrofon blockiert"
       ],
       "Microphone blocked. Allow it in your browser settings.": [
         "Mikrofon blockiert. Erlaube es in deinen Browsereinstellungen."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Das Mikrofon wurde nicht gestartet. Versuche, es erneut einzuschalten."
       ],
       "Microphone not detected": [
         "Kein Mikrofon erkannt"
@@ -2418,13 +2564,13 @@
         "Fehlende Signatur"
       ],
       "Missing signature for ${ signatureType }": [
-        "Signatur für ${ signatureType } fehlt"
+        "Signatur für ${ signatureType } fehlt."
       ],
       "Move operation aborted": [
         "Verschiebevorgang abgebrochen"
       ],
       "Moving item to a non-folder is not allowed": [
-        "Das Verschieben eines Eintrags nach außerhalb eines Ordners ist nicht zulässig"
+        "Das Verschieben eines Eintrags in einen Nicht-Ordner ist nicht zulässig."
       ],
       "Moving root item is not allowed": [
         "Das Verschieben des Stammeintrags ist nicht zulässig"
@@ -2442,6 +2588,15 @@
       "No file data was received. Please try again.": [
         "Es wurden keine Dateidaten empfangen. Bitte versuche es erneut."
       ],
+      "No microphone detected": [
+        "Kein Mikrofon erkannt"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Rauschunterdrückung konnte für den Mikrofontest nicht geladen werden, daher wird die Aufnahme ohne sie wiedergegeben."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Die Geräuschunterdrückung funktioniert nicht mehr und wurde ausgeschaltet. Schalte sie in den Audioeinstellungen wieder ein."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "Die Rauschunterdrückung wurde deaktiviert, weil dein Gerät langsam läuft. Aktiviere sie in den Audioeinstellungen wieder."
       ],
@@ -2454,8 +2609,11 @@
       "Not enough storage space to record. Free up space and try again.": [
         "Nicht genügend Speicherplatz für die Aufzeichnung. Gib Speicherplatz frei und versuche es erneut."
       ],
+      "Not sent. Check your connection.": [
+        "Nicht gesendet. Überprüfe deine Verbindung."
+      ],
       "Only admins can convert external invitations": [
-        "Nur Administratoren können externe Einladungen umwandeln"
+        "Nur Administratoren können externe Einladungen umwandeln."
       ],
       "Only part of the meeting was recorded.": [
         "Nur ein Teil des Meetings wurde aufgezeichnet."
@@ -2475,6 +2633,9 @@
       "Paste the full meeting link": [
         "Vollständigen Link zum Meeting einfügen"
       ],
+      "Personal meeting not created.": [
+        "Persönliches Meeting wurde nicht erstellt."
+      ],
       "Photo is already in the target album": [
         "Foto befindet sich bereits im Zielalbum"
       ],
@@ -2482,10 +2643,10 @@
         "Foto nicht gefunden"
       ],
       "Pick a JPEG, PNG or WebP image.": [
-        "Ein JPEG-, PNG- oder WebP-Bild auswählen."
+        "Wähle ein JPEG-, PNG- oder WebP-Bild aus."
       ],
       "Picture-in-picture failed. Try again.": [
-        "Bild-im-Bild fehlgeschlagen. Versuche es erneut."
+        "Bild-in-Bild fehlgeschlagen. Versuche es erneut."
       ],
       "Reaction not sent. Try again.": [
         "Reaktion nicht gesendet. Versuche es erneut."
@@ -2493,8 +2654,11 @@
       "Recording didn’t start. Try again.": [
         "Die Aufnahme wurde nicht gestartet. Versuche es erneut."
       ],
+      "Recording not deleted. Try again.": [
+        "Aufnahme nicht gelöscht. Versuche es erneut."
+      ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
-        "Die Aufzeichnung wurde beendet, da sie nicht gespeichert werden konnte. Bis zu diesem Zeitpunkt wurden sie behalten."
+        "Die Aufzeichnung wurde beendet, da sie nicht gespeichert werden konnte. Der bisherige Teil wurde beibehalten."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
         "Die Aufnahme wurde unerwartet beendet. Starte eine neue Aufnahme, um fortzufahren."
@@ -2511,14 +2675,17 @@
       "Room name not updated. Try again.": [
         "Raumname nicht aktualisiert. Versuche es erneut."
       ],
+      "Room not deleted. Try again.": [
+        "Raum nicht gelöscht. Versuche es erneut."
+      ],
       "Screen share is not supported on mobile browsers": [
         "Bildschirmteilen wird auf mobilen Browsern nicht unterstützt."
       ],
       "Screen share is not supported on your device": [
-        "Bildschirmteilen wird auf deinem Gerät nicht unterstützt"
+        "Bildschirmfreigabe wird auf deinem Gerät nicht unterstützt"
       ],
       "Send or remove the attached file first": [
-        "Sende oder entferne zuerst die angehängte Datei"
+        "Sende oder entferne zuerst die angehängte Datei."
       ],
       "Setting not saved. Try again.": [
         "Einstellung nicht gespeichert. Versuche es erneut."
@@ -2551,19 +2718,22 @@
         "Einige Einträge konnten nicht geladen werden"
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
+      ],
+      "Something went wrong while saving it.": [
+        "Beim Speichern ist etwas schiefgelaufen."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "Ein Problem ist aufgetreten. Bitte ${ refresh }, um fortzufahren. Wenn dir diese Fehlermeldung weiterhin angezeigt wird, wende dich bitte an unser ${ supportTeam }."
+        "Etwas ist schiefgelaufen. Bitte ${ refresh }, um fortzufahren. Wenn dir diese Fehlermeldung weiterhin angezeigt wird, wende dich bitte an unser ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "Etwas ist schief gelaufen. Bitte versuche es später erneut."
+        "Etwas ist schiefgelaufen. Bitte versuche es erneut."
       ],
       "The email addresses do not match": [
-        "Die E-Mail-Adressen stimmen nicht überein"
+        "Die E-Mail-Adressen stimmen nicht überein."
       ],
       "The file is empty": [
-        "Datei ist leer"
+        "Datei ist leer."
       ],
       "The host didn’t admit you": [
         "Der Host hat dich nicht eingelassen"
@@ -2572,7 +2742,16 @@
         "Der Host hat dich nicht rechtzeitig eingelassen. Sende eine neue Beitrittsanfrage."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "Der Link ist möglicherweise unvollständig oder abgelaufen. Bitte überprüfe ihn oder starte eine neue Besprechung."
+        "Der Link ist möglicherweise unvollständig oder abgelaufen. Überprüfe ihn oder starte ein neues Meeting."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Das Meeting konnte nicht beendet werden. Überprüfe deine Verbindung und versuche es erneut."
+      ],
+      "The message could not be sent. Try again.": [
+        "Die Nachricht konnte nicht gesendet werden. Versuche es erneut."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Die teilnehmende Person konnte nicht verschoben werden. Versuche es erneut."
       ],
       "The selected microphone is no longer available.": [
         "Ausgewähltes Mikrofon nicht mehr verfügbar."
@@ -2611,7 +2790,7 @@
         "Diese Dateiversion konnte nicht hochgeladen werden"
       ],
       "This image can’t be opened. Pick another one.": [
-        "ieses Bild kann nicht geöffnet werden. Wähle ein anderes aus."
+        "Dieses Bild kann nicht geöffnet werden. Wähle ein anderes aus."
       ],
       "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
         "Dieses Bild ist zu groß. Wähle eines aus, das in der Breite und Höhe maximal ${ maxEdge } Pixel misst."
@@ -2625,6 +2804,12 @@
       "This item is not shared": [
         "Dieser Eintrag wird nicht geteilt"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Dieses Meeting erfordert die neueste Version von ${ MEET_APP_NAME }. Lade die Seite neu und versuche es erneut. Falls das nicht funktioniert, muss der Host das Meeting beenden und neu starten."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Diese Nachricht ist zu lang. Kürze sie und versuche es erneut."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Um deinen Bildschirm zu teilen, erlaube es in deinen Browsereinstellungen und tritt dem Anruf dann erneut bei."
       ],
@@ -2634,14 +2819,23 @@
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
         "Um deine Kamera zu verwenden, erlaube sie in deinen Browsereinstellungen und tritt dem Anruf dann erneut bei."
       ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Um dein Mikrofon zu verwenden, erlaube es in den Browsereinstellungen und tritt dann dem Anruf erneut bei."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Zu viele Nachrichten. Warte einen Moment und versuche es erneut."
+      ],
       "Too many server errors, please try again later": [
         "Zu viele Server-Fehler, bitte versuche es später erneut"
       ],
       "Too many server requests, please try again later": [
-        "Zu viele Server-Anfragen bitte versuche es später erneut"
+        "Zu viele Server-Anfragen. Bitte versuche es später erneut."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Bitte nur Buchstaben, Ziffern und die Zeichen _ . - verwenden"
+        "Bitte nur Buchstaben, Ziffern und die Zeichen _.- verwenden"
       ],
       "Turn live captions off and on again.": [
         "Schalte die Live-Untertitel aus und wieder ein."
@@ -2662,13 +2856,16 @@
         "Verifizierungsschlüssel für ${ signatureType } sind nicht verfügbar"
       ],
       "Wait for the attached file to be sent": [
-        "Bitte warten, bis die Datei gesendet wurde"
+        "Bitte warten, bis die angehängte Datei gesendet wurde."
       ],
       "Waiting room setting not saved. Try again.": [
         "Einstellung für den Warteraum nicht gespeichert. Versuche es erneut."
       ],
       "We couldn’t send a verification code using this method.": [
         "Wir konnten mit dieser Methode keinen Bestätigungscode senden."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Whiteboard konnte nicht geöffnet werden. Versuche es erneut."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Wiederherstellungsphrase ungültig. Versuche es erneut oder verwende eine andere Wiederherstellungsmethode."
@@ -2677,10 +2874,13 @@
         "Du kannst öffentliche Links nur für deine eigenen Dateien erstellen"
       ],
       "You can only leave items that are shared with you": [
-        "Du kannst nur Einträge verlassen, die für dich freigegeben sind"
+        "Du kannst nur Einträge verlassen, die für dich freigegeben sind."
       ],
       "You can only upload a new version to a file": [
-        "Du kannst nur eine neue Version einer Datei hochladen"
+        "Du kannst nur eine neue Version einer Datei hochladen."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Du kannst nur Feedback zu Meetings senden, an denen du teilgenommen hast."
       ],
       "You can update a public link for your own files only": [
         "Du kannst einen öffentlichen Link nur für deine eigenen Dateien aktualisieren"
@@ -2692,7 +2892,7 @@
         "Du hast keinen Zugriff auf diesen geteilten Eintrag"
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
-        "Der Speicherplatz deines Browsers ist erschöpft. Wir haben die Aufzeichnung bis zu diesem Zeitpunkt gespeichert."
+        "Der Speicherplatz deines Browsers ist erschöpft. Wir haben die Aufnahme bis zu diesem Zeitpunkt gespeichert."
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Die Uhr deines Geräts scheint nicht synchron zu sein. Bitte überprüfe die Systemzeit und versuche es erneut."
@@ -2712,19 +2912,19 @@
         "Fehler: ${ errorMessage }"
       ],
       "Oops, something went wrong": [
-        "Es ist ein Problem aufgetreten"
+        "Ups, etwas ist schiefgelaufen"
       ],
       "Open in browser": [
         "Im Browser öffnen"
       ],
       "Please refresh the page or try again later.": [
-        "Aktualisiere die Seite oder versuche es später erneut."
+        "Bitte aktualisiere die Seite oder versuche es später erneut."
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "Bitte wechsle zur Webversion, um ${ MAIL_APP_NAME } oder ${ CALENDAR_APP_NAME } zu verwenden."
+        "Wechsle zur Webversion, um ${ MAIL_APP_NAME } oder ${ CALENDAR_APP_NAME } zu verwenden."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Diese Seite konnte nicht geladen werden. Bitte aktualisiere die Seite oder überprüfe deine Internetverbindung."
@@ -2737,21 +2937,21 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Bei der Authentifizierung mit deinem Sicherheitsschlüssel ist ein Fehler aufgetreten. Bitte versuche es erneut."
+        "Bei der Authentifizierung mit deinem Sicherheitsschlüssel ist etwas schiefgelaufen. Bitte versuche es erneut."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Die Anforderung des Sicherheitsschlüssels wurde abgebrochen oder ist abgelaufen. Bitte versuche es erneut."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Dieser Browser unterstützt keine Sicherheitsschlüssel. Bitte versuchen Sie es mit einem anderen Browser."
+        "Dieser Browser unterstützt keine Sicherheitsschlüssel. Bitte versuche es mit einem anderen Browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "Dein Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Ihr Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Versuche es erneut oder verwende eine andere Anmeldemethode."
+        "Dein Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Versuche es erneut oder verwende eine andere Anmeldemethode."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Füge einen Sicherheitsschlüssel ein, der mit Ihrem ${ BRAND_NAME }-Konto verknüpft ist."
+        "Füge einen Sicherheitsschlüssel ein, der mit deinem ${ BRAND_NAME }-Konto verknüpft ist."
       ],
       "Security key": [
         "Sicherheitsschlüssel"
@@ -2813,7 +3013,7 @@
         "Systemstandard"
       ],
       "Theme font": [
-        "Design-Schriftart"
+        "Schriftart des Farbschemas"
       ]
     },
     "Font size option": {
@@ -2862,7 +3062,7 @@
     },
     "Headline": {
       "${ createAnActionAction } or ${ signInAction } to access your personal room and create new rooms": [
-        "${ createAnActionAction } oder ${ signInAction } verwenden, um auf deinen persönlichen Raum zuzugreifen und neue Räume zu erstellen"
+        "${ createAnActionAction } oder ${ signInAction }, um auf deinen persönlichen Raum zuzugreifen und neue Räume zu erstellen"
       ],
       "${ createAnActionAction } or ${ signInAction } to schedule meetings": [
         "${ createAnActionAction } oder ${ signInAction } zum Planen von Meetings"
@@ -2873,7 +3073,7 @@
     },
     "Human verification method": {
       "${ BRAND_NAME } apps": [
-        "${ BRAND_NAME } Apps"
+        "${ BRAND_NAME }-Apps"
       ],
       "CAPTCHA": [
         "CAPTCHA"
@@ -2895,6 +3095,10 @@
       " and ": [
         " und "
       ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } Person hat Zugriff, nimmt aber nicht am Anruf teil",
+        "${ count } Personen haben Zugriff, nehmen aber nicht am Anruf teil"
+      ],
       "${ fileName }: full-size image": [
         "${ fileName }: Bild in voller Größe"
       ],
@@ -2902,7 +3106,7 @@
         "${ fileName }: Vorschau in niedriger Auflösung"
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
-        "${ firstSpeakerName } und ${ secondSpeakerName } sprechen gerade"
+        "${ firstSpeakerName } und ${ secondSpeakerName } sprechen gerade."
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Meeting fast voll"
@@ -2911,7 +3115,7 @@
         "${ hiddenParticipantTitle }. Meeting voll"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "Emoji-Reaktionen von ${ LUMO_SHORT_APP_NAME } sind für dich noch nicht verfügbar"
+        "Emoji-Reaktionen von ${ LUMO_SHORT_APP_NAME } sind für dich noch nicht verfügbar."
       ],
       "${ maxParticipants } participant limit reached": [
         "${ maxParticipants } Teilnehmerlimit erreicht"
@@ -2942,11 +3146,11 @@
         "${ mlsMemberCount } Mitglieder"
       ],
       "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
-        "Es sind ${ participantCount } Teilnehmer verbunden, während die sichere Gruppe ${ mlsMemberCountText } Mitglieder umfasst. Dies kann gelegentlich vorkommen, wenn jemand beitritt oder die Gruppe verlässt.",
-        "Es sind ${ participantCount } Teilnehmer verbunden, während die sichere Gruppe ${ mlsMemberCountText } Mitglieder umfasst. Dies kann gelegentlich vorkommen, wenn jemand beitritt oder die Gruppe verlässt."
+        "Es ist ${ participantCount } Teilnehmer verbunden, während die sichere Gruppe ${ mlsMemberCountText } umfasst. Dies kann vorübergehend vorkommen, wenn jemand beitritt oder die Gruppe verlässt.",
+        "Es sind ${ participantCount } Teilnehmer verbunden, während die sichere Gruppe ${ mlsMemberCountText } umfasst. Dies kann vorübergehend vorkommen, wenn jemand beitritt oder die Gruppe verlässt."
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
-        "${ participantName } und ${ otherParticipantsCount } weitere nehmen auf"
+        "Aufzeichnung durch ${ participantName } und ${ otherParticipantsCount } weitere"
       ],
       "${ participantName } is recording": [
         "${ participantName } nimmt auf"
@@ -2956,6 +3160,12 @@
       ],
       "${ participantName } left": [
         "${ participantName } hat das Meeting verlassen"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } wurde nach ${ roomLabel } verschoben."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } hat das Whiteboard gestartet."
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (du) präsentiert"
@@ -2967,7 +3177,7 @@
         "${ reactorNames } und andere reagierten mit ${ emoji }"
       ],
       "${ reactorNames } reacted with ${ emoji }": [
-        "${ reactorNames } hat mit ${ emoji } reagiert"
+        "Reaktion von ${ reactorNames } mit ${ emoji }"
       ],
       "${ replyCount } reply": [
         "${ replyCount } Antwort",
@@ -2991,10 +3201,13 @@
         "${ waitingRoomParticipantsCount } Personen warten"
       ],
       "(You)": [
-        "(Du)"
+        "(du)"
       ],
       "1 reply draft": [
         "1 Antwortentwurf"
+      ],
+      "A participant is presenting": [
+        "Eine teilnehmende Person präsentiert."
       ],
       "A participant joined": [
         "Ein Teilnehmer ist beigetreten"
@@ -3002,8 +3215,17 @@
       "A participant left": [
         "Ein Teilnehmer hat das Meeting verlassen"
       ],
+      "A participant started the whiteboard": [
+        "Eine teilnehmende Person hat das Whiteboard gestartet."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Eine Telefonnummer kann nur zum Verifizieren eines ${ BRAND_NAME }-Kontos verwendet werden."
+        "Eine Telefonnummer kann nur ein ${ BRAND_NAME }-Konto verifizieren."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Ein VPN, eine Browsererweiterung oder ein Arbeits- oder Schulnetzwerk verursacht das oft."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Ein VPN, eine Firewall oder dein Netzwerk blockiert es möglicherweise, oder unser Dienst ist gerade ausgelastet."
       ],
       "Adding ${ name }": [
         "${ name } wird hinzugefügt"
@@ -3015,28 +3237,28 @@
         "Wird zugelassen"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Erweiterter Modus: Passe jede Unschärfekonstante an und wähle dann „Anwenden\", um die Vorschau neu zu erstellen. Überschreibungen haben Vorrang vor Datei- und Unleash-Werten."
+        "Erweiterter Modus: Passe jede Unschärfekonstante an und wähle dann „Anwenden“, um die Vorschau neu zu erstellen. Überschreibungen haben Vorrang vor Datei- und Unleash-Werten."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
-        "Nach dem Aktualisieren werden Sie möglicherweise aufgefordert, ein Passwort einzugeben. Geben Sie das Passwort ein, mit dem Sie Ihren Mac entsperren, und klicken Sie anschließend auf „Immer zulassen“, um angemeldet zu bleiben. ${ learnMore }"
+        "Nach dem Aktualisieren kann dein Mac nach einem Passwort fragen. Gib das Passwort ein, mit dem du deinen Mac entsperrst, und klicke anschließend auf „Immer erlauben“, um angemeldet zu bleiben. ${ learnMore }"
       ],
       "All your changes will be lost.": [
-        "Alle deine Änderungen gehen dabei verloren."
+        "Alle deine Änderungen gehen verloren."
       ],
       "Allow camera access to preview your background": [
-        "Der Kamera den Zugriff erlauben, um eine Vorschau deines Hintergrunds anzuzeigen"
+        "Erlaube den Kamerazugriff, um eine Vorschau deines Hintergrunds anzuzeigen."
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anonym ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
-        "Jeder mit dem Link, kann sofort beitreten"
+        "Jeder mit dem Link kann sofort beitreten."
       ],
       "App didn't open?": [
         "App wurde nicht geöffnet?"
       ],
       "Approve participants before they can join": [
-        "Teilnehmer genehmigen, bevor sie beitreten können"
+        "Teilnehmer müssen genehmigt werden, bevor sie beitreten können."
       ],
       "Are you sure you want to discard your changes?": [
         "Möchtest du deine Änderungen wirklich verwerfen?"
@@ -3048,10 +3270,13 @@
         "Möchtest du die Aufzeichnung wirklich beenden?"
       ],
       "Ask the host to unlock it so you can join.": [
-        "Bitte den Veranstalter, den Raum freizuschalten, damit du teilnehmen kannst."
+        "Bitte den Host, es zu entsperren, damit du beitreten kannst."
       ],
       "Attention required": [
         "Aufmerksamkeit erforderlich"
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Audio funktioniert nicht mehr. Du kannst andere nicht hören und sie können dich nicht hören."
       ],
       "Author is not provided on public link": [
         "Urheber wird unter dem öffentlichen Link nicht angegeben"
@@ -3060,19 +3285,28 @@
         "Verfügbar mit einem kostenpflichtigen Abonnement"
       ],
       "Background blur initializing": [
-        "Hintergrundunschärfe wird initialisiert"
+        "Hintergrundunschärfe wird initialisiert."
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
-        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen menschlichen Berater weiterleitet. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Bevor du einen neuen Bestätigungscode anforderst, überprüfe deinen Spam-Ordner und stelle sicher, dass ${ strong } die richtige Adresse ist."
+        "Bevor du einen neuen Verifizierungscode anforderst, überprüfe deinen Spam-Ordner und stelle sicher, dass ${ strong } die richtige Adresse ist."
+      ],
+      "Breakout rooms are closing": [
+        "Breakout-Räume werden geschlossen."
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Breakout-Räume schließen in ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Breakout-Räume wurden geöffnet."
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Wenn du im Meeting bleibst, erklärst du dich damit einverstanden, dass es aufgezeichnet wird."
+        "Wenn du im Meeting bleibst, nimmst du zur Kenntnis und erklärst dich damit einverstanden, dass es aufgezeichnet wird."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "Mit der Teilnahme stimmst du unseren ${ termsLink } und ${ privacyLink } zu."
+        "Mit der Teilnahme stimmst du unseren ${ termsLink } und unserer ${ privacyLink } zu."
       ],
       "camera": [
         "Kamera"
@@ -3087,7 +3321,7 @@
         "Untertitel ein"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
-        "Änderungen wurden zwischengespeichert. Wende sie an, um die Vorschau mit den neuen Konstanten neu zu erstellen."
+        "Änderungen sind vorgemerkt. Wende sie an, um die Vorschau mit den neuen Konstanten neu zu erstellen."
       ],
       "Chat with everyone": [
         "Mit allen chatten"
@@ -3095,14 +3329,26 @@
       "Check that you copied the full meeting link and try again.": [
         "Überprüfe, ob der vollständige Link zum Meeting kopiert wurde, und versuche es erneut."
       ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Überprüfe dein WLAN oder deine mobilen Daten und versuche es dann erneut."
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klicke auf „Neuen Code anfordern“, um einen neuen Verifizierungscode an ${ strong } senden zu lassen. Wenn diese Telefonnummer nicht stimmt, klicke auf „Bearbeiten“, um sie zu korrigieren."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Verbinde eine Kamera oder überprüfe deine Systemeinstellungen."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Verbinde ein Mikrofon oder überprüfe deine Systemeinstellungen."
       ],
       "Connection lost": [
         "Verbindung unterbrochen"
       ],
       "Connection lost. Reconnecting…": [
         "Verbindung verloren. Erneut verbinden…"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Verbindung unterbrochen. Das Whiteboard ist schreibgeschützt, bis du wieder verbunden bist."
       ],
       "Copied to clipboard": [
         "In die Zwischenablage kopiert"
@@ -3111,7 +3357,7 @@
         "Es konnte nicht auf die Kamera zugegriffen werden."
       ],
       "Could not load the file": [
-        "Datei konnte nicht geladen werden"
+        "Datei konnte nicht geladen werden."
       ],
       "Could not start recording.": [
         "Aufnahme konnte nicht gestartet werden."
@@ -3123,13 +3369,16 @@
         "Konto erstellen"
       ],
       "Create an account to host meetings with up to 50 participants.": [
-        "Erstelle ein Konto, um Meetings mit bis zu 50 Teilnehmern abzuhalten."
+        "Erstelle ein Konto, um Meetings mit bis zu 50 Teilnehmenden abzuhalten."
       ],
       "Created on ${ formattedDate }": [
         "Erstellt am ${ formattedDate }"
       ],
       "Custom combination": [
         "Benutzerdefinierte Kombination"
+      ],
+      "Debug": [
+        "Fehler beheben"
       ],
       "Decrypting meetings...": [
         "Meetings werden entschlüsselt..."
@@ -3138,7 +3387,7 @@
         "Standard – ${ systemDefault.label }"
       ],
       "Default - System Default": [
-        "Standard - Systemstandard"
+        "Standard – Systemstandard"
       ],
       "Delete event": [
         "Termin löschen"
@@ -3153,13 +3402,13 @@
         "Aktuelle Protokolle herunterladen"
       ],
       "Each code can only be used once": [
-        "Jeder Code kann nur ein Mal verwendet werden"
+        "Jeder Code kann nur ein Mal verwendet werden."
       ],
       "Edit email address": [
         "E-Mail-Adresse bearbeiten"
       ],
       "Enable the camera to preview the custom background.": [
-        "Vorschau des benutzerdefinierten Hintergrunds in der Kamera aktivieren."
+        "Kamera aktivieren, um den benutzerdefinierten Hintergrund in der Vorschau anzuzeigen."
       ],
       "End Meeting for everyone?": [
         "Meeting für alle beenden?"
@@ -3186,16 +3435,16 @@
         "Code eingeben"
       ],
       "Enter the code from your authenticator app": [
-        "Code aus deiner Authentifizierungs-App eingeben"
+        "Gib den Code aus deiner Authenticator-App ein."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Gib den an ${ destinationText } gesendeten Verifizierungscode ein."
+        "Gib den an ${ destinationText } gesendeten Bestätigungscode ein."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Bestätigungscode eingeben. ${ digit } Ziffern."
+        "Bestätigungscode eingeben. Ziffer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Eigenes Passwort (als Organisationsadministrator) eingeben."
+        "Gib dein eigenes Passwort ein (als Organisationsadministrator)."
       ],
       "Enter your own password (as trusted contact).": [
         "Gib dein eigenes Passwort ein (als vertrauenswürdiger Kontakt)."
@@ -3213,7 +3462,13 @@
         "Termin gelöscht"
       ],
       "Everyone has been disconnected from the call.": [
-        "Alle wurden vom Anfruf getrennt."
+        "Alle wurden vom Anruf getrennt."
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Alle im Meeting können das Whiteboard nutzen."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Alles auf dem Whiteboard wird für alle im Meeting gelöscht."
       ],
       "Expires in ${ formattedCountdown }": [
         "Läuft in ${ formattedCountdown } ab"
@@ -3222,7 +3477,7 @@
         "Hintergrundunschärfe konnte nicht angewendet werden"
       ],
       "Failed to apply custom background": [
-        "Das Anwenden des benutzerdefinierten Hintergrunds ist fehlgeschlagen"
+        "Das Anwenden des benutzerdefinierten Hintergrunds ist fehlgeschlagen."
       ],
       "Failed to update meeting name": [
         "Fehler beim Aktualisieren der Besprechungsbezeichnung"
@@ -3237,19 +3492,19 @@
         "Kostenloses Meeting"
       ],
       "Free meetings are limited to 1 hour. This call will disconnect soon.": [
-        "Kostenlose Meetings sind auf 1 Stunde begrenzt. Dieses Gespräch wird bald beendet."
+        "Kostenlose Meetings sind auf 1 Stunde begrenzt. Dieses Gespräch wird bald getrennt."
       ],
       "Get a personal meeting room. Create an account to have a personal meeting link that you can use at any time.": [
-        "Richte einen persönlichen Meeting-Raum ein. Erstelle ein Konto, um einen persönlichen Meeting-Link zu erhalten, den du jederzeit nutzen kannst."
+        "Hol dir einen persönlichen Meeting-Raum. Erstelle ein Konto, um einen persönlichen Meeting-Link zu erhalten, den du jederzeit nutzen kannst."
       ],
       "Get a secure meeting link then add it to your calendar": [
         "Hole dir einen geschützten Meeting-Link und füge ihn deinem Kalender hinzu"
       ],
       "Get the ${ protonMeet } desktop app": [
-        "${ protonMeet }-Desktop-App herunterladen"
+        "Desktop-App von ${ protonMeet } herunterladen"
       ],
       "Get the best experience with the ${ protonMeet } desktop app": [
-        "Erlebe das beste Nutzererlebnis mit der Desktop-App ${ protonMeet }"
+        "Erlebe das beste Erlebnis mit der Desktop-App von ${ protonMeet }"
       ],
       "Get the desktop app": [
         "Desktop-App herunterladen"
@@ -3258,10 +3513,10 @@
         "Organisator"
       ],
       "Host has another meeting in progress": [
-        "Der Veranstalter ist gerade in einem anderen Meeting"
+        "Der Gastgeber ist gerade in einem anderen Meeting."
       ],
       "Host has disabled live captions for this meeting.": [
-        "Organisator hat die Live-Untertitel für dieses Meeting deaktiviert."
+        "Der Organisator hat die Live-Untertitel für dieses Meeting deaktiviert."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "Halte dein eigenes sicheres Meeting ab. Starte einen Anruf in ${ MEET_APP_NAME } und teile den Link, um jeden zum Beitritt einzuladen. Einfach, sicher und kostenlos."
@@ -3275,6 +3530,12 @@
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Wenn du den Zugriff auf deine Authenticator-App verloren hast, kannst du 1 der 16 Wiederherstellungscodes verwenden, die du beim Einrichten der Zwei-Faktor-Authentifizierung erhalten hast. ${ learnMoreLink }"
       ],
+      "In a breakout room": [
+        "In einem Breakout-Raum"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "In einem Breakout-Raum · ${ roomLabel }"
+      ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Öffne in Firefox ${ configPage } und setze den Wert von ${ preference } auf ${ value }."
       ],
@@ -3285,7 +3546,7 @@
         "Internetverbindung unterbrochen"
       ],
       "Joined ${ roomNameLabel }": [
-        "${ roomNameLabel } beigetreten"
+        "Ist ${ roomNameLabel } beigetreten"
       ],
       "Learn more": [
         "Mehr erfahren"
@@ -3294,7 +3555,7 @@
         "Meeting verlassen und Teilen beenden?"
       ],
       "Leaving the meeting will stop your screen sharing.": [
-        "Bei Verlassen des Meetings wird das Teilen des Bildschirms beendet"
+        "Beim Verlassen des Meetings wird das Teilen des Bildschirms beendet."
       ],
       "Left ${ roomNameLabel }": [
         "Hat ${ roomNameLabel } verlassen"
@@ -3315,7 +3576,7 @@
         "Anhang wird geladen"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Kalender wird geladen, bitte warte. Du wirst in einer neuen Registerkarte zu unserer Terminplanungsplattform Calendly weitergeleitet."
+        "Kalender wird geladen, bitte warte. Du wirst in einem neuen Tab zu unserer Terminplanungsplattform Calendly weitergeleitet."
       ],
       "Loading captions…": [
         "Untertitel werden geladen …"
@@ -3324,7 +3585,7 @@
         "Details zur Besprechung werden geladen..."
       ],
       "Loading meetings...": [
-        "Meetings werden geladen ..."
+        "Meetings werden geladen..."
       ],
       "Loading preview": [
         "Vorschau wird geladen"
@@ -3332,11 +3593,14 @@
       "Loading recordings…": [
         "Aufzeichnungen werden geladen…"
       ],
+      "Loading video…": [
+        "Video wird geladen …"
+      ],
       "Loading...": [
         "Wird geladen..."
       ],
       "Loading…": [
-        "Wird geladen …"
+        "Wird geladen…"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Protokolle helfen uns dabei, zu verstehen, was vor dem Auftreten des Problems geschehen ist. Sie enthalten App-Aktionen und Fehlermeldungen, jedoch keine Nachrichteninhalte."
@@ -3351,7 +3615,7 @@
         "Meetings ohne Einschränkungen"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Triff dich ohne Einschränkungen. Upgrade, um die 1-Stunden-Beschränkung aufzuheben und bis zu 100 Teilnehmer zuzulassen."
+        "Triff dich ohne Einschränkungen. Upgrade, um die 1-Stunden-Beschränkung aufzuheben und bis zu 100 Teilnehmern zuzulassen."
       ],
       "Meeting almost full": [
         "Meeting fast ausgebucht"
@@ -3372,10 +3636,10 @@
         "Meeting-Link"
       ],
       "Meeting locked. No new participants can join.": [
-        "Meeting gesperrt. Es können keine neuen Teilnehmer beitreten."
+        "Meeting gesperrt. Es können keine neuen Teilnehmenden beitreten."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
-        "Besprechungsaufzeichnungen sind in Firefox nicht unterstützt."
+        "Meetingaufzeichnungen werden in Firefox nicht unterstützt."
       ],
       "Meeting recordings aren’t supported in Safari private mode.": [
         "Im privaten Modus von Safari wird das Aufzeichnen von Meetings nicht unterstützt."
@@ -3401,6 +3665,9 @@
       "Message from ${ participantName }": [
         "Nachricht von ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Nachricht an alle Räume gesendet"
+      ],
       "microphone": [
         "Mikrofon"
       ],
@@ -3412,6 +3679,9 @@
       ],
       "More options": [
         "Weitere Optionen"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Wechsel zu ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Mikrofon stummschalten"
@@ -3432,13 +3702,16 @@
         "Neue Antwort"
       ],
       "No ${ microphoneLinkButton }${ andString }${ cameraLinkButton } detected.": [
-        "Kein ${ microphoneLinkButton }${ andString }${ cameraLinkButton } erkannt."
+        "Nicht erkannt: ${ microphoneLinkButton }${ andString }${ cameraLinkButton }."
       ],
       "No camera detected": [
         "Keine Kamera erkannt"
       ],
       "No microphone detected": [
         "Kein Mikrofon erkannt"
+      ],
+      "No one can use the whiteboard": [
+        "Niemand kann das Whiteboard nutzen."
       ],
       "No publications": [
         "Keine Veröffentlichungen"
@@ -3468,10 +3741,13 @@
         "Jetzt werden ${ first }, ${ second } und ${ third } verwendet."
       ],
       "Now using ${ first }.": [
-        "Jetzt verwendet ${ first }."
+        "Jetzt wird ${ first } verwendet."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "In einem Arbeits- oder Schulnetzwerk bitte die IT, ${ MEET_APP_NAME }-Anrufe zuzulassen"
       ],
       "Only meetings you created appear here": [
-        "Nur Meetings, die du erstellt hast, werden hier angezeigt"
+        "Nur Meetings, die du erstellt hast, werden hier angezeigt."
       ],
       "Open the window you want to share, then try again.": [
         "Öffne das Fenster, das du teilen möchtest, und versuche es dann erneut."
@@ -3485,6 +3761,12 @@
       "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
         "Andere können deinen Bildschirm bereits sehen. Wenn du dir eine Vorschau davon anzeigen lässt, kann ein endloser Spiegeleffekt entstehen."
       ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Andere hören dich. Du kannst es jederzeit ausschalten."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Andere sehen dich. Du kannst es jederzeit ausschalten."
+      ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Unsere Ende-zu-Ende-verschlüsselten Meetings schützen deine Privatsphäre und ermöglichen wirklich freie Meinungsäußerung."
       ],
@@ -3495,28 +3777,40 @@
         "Teilnehmer"
       ],
       "Participant counts don’t match": [
-        "Anzahl der Teilnehmer stimmt nicht überein"
+        "Teilnehmerzahlen stimmen nicht überein"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Die Teilnehmenden sind gleichmäßig auf die Räume verteilt."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
-        "Teilnehmer können Live-Untertitel einschalten. Schalte deine eigenen unter «Anzeige» ein."
+        "Teilnehmer können Live-Untertitel einschalten. Schalte deine eigenen unter „Anzeige“ ein."
       ],
       "Participants can’t use live captions": [
-        "Teilnehmer können Live-Untertitel nicht nutzen"
+        "Teilnehmende können Live-Untertitel nicht nutzen."
       ],
       "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
-        "Unter „Teilnehmer“ wird angezeigt, wer derzeit verbunden ist. Unter „MLS-Mitglieder“ wird angezeigt, wer zur Sicherheitsgruppe der Besprechung gehört. Diese Zahlen können kurzzeitig voneinander abweichen, doch diese Abweichung dauert länger als erwartet an."
+        "Unter „Teilnehmer“ wird angezeigt, wer derzeit verbunden ist. Unter „MLS-Mitglieder“ wird angezeigt, wer zur Sicherheitsgruppe des Meetings gehört. Diese Zahlen können kurzzeitig voneinander abweichen, doch diese Abweichung dauert länger als erwartet an."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
-        "Deinen ${ MEET_APP_NAME }-Link einfügen, um einem sicheren Meeting beizutreten."
+        "Füge deinen Link zu ${ MEET_APP_NAME } ein, um einem sicheren Meeting beizutreten."
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
-        "Bitte klicke auf ${ downloadLink } und installiere die App. Klicke anschließend erneut in der ${ MEET_APP_NAME }-App auf „Beitreten“."
+        "Bitte ${ downloadLink } und installiere die App. Klicke anschließend in der App von ${ MEET_APP_NAME } erneut auf „Beitreten“."
       ],
       "Please ask the owner to directly invite you to the document.": [
         "Bitte den Eigentümer, dich direkt zu dem Dokument einzuladen."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
-        "Bitte aktiviere den Zugriff auf dein ${ microphoneLinkButton }${ andString }${ cameraLinkButton } für das beste Erlebnis."
+        "Bitte aktiviere den Zugriff auf ${ microphoneLinkButton }${ andString }${ cameraLinkButton } für das beste Erlebnis."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Bitte aktiviere den Zugriff auf deine Kamera für das beste Erlebnis."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Bitte aktiviere den Zugriff auf dein Mikrofon und deine Kamera für das beste Erlebnis."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Bitte aktiviere den Zugriff auf dein Mikrofon für das beste Erlebnis."
       ],
       "Please open the document to view it.": [
         "Bitte öffne das Dokument, um es anzusehen."
@@ -3537,7 +3831,7 @@
         "Premium-Meeting"
       ],
       "Presenting": [
-        "Wir präsentieren"
+        "Präsentiert"
       ],
       "Preview failed to be loaded": [
         "Vorschau konnte nicht geladen werden"
@@ -3570,7 +3864,7 @@
         "Erneut verbunden"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Fehler beim erneuten Verbinden. Überprüfe deine Internetverbindung und versuche es anschließend erneut."
+        "Fehler beim erneuten Verbinden. Überprüfe deine Internetverbindung und tritt dann erneut bei."
       ],
       "Reconnecting…": [
         "Verbindung wird wiederhergestellt …"
@@ -3579,7 +3873,7 @@
         "Meetings aufzeichnen"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Nimm deinen rohen Kamera-Feed und die produktive Hintergrundunschärfe nebeneinander auf. Das Beenden lädt beide Clips herunter."
+        "Nimm deinen RAW-Kamera-Feed und die Produktions-Hintergrundunschärfe nebeneinander auf. Das Beenden lädt beide Clips herunter."
       ],
       "Recording": [
         "Aufnahme"
@@ -3614,6 +3908,9 @@
       "Restore": [
         "Wiederherstellen"
       ],
+      "Returning to the main room…": [
+        "Zurückkehren zum Hauptraum…"
+      ],
       "Room deleted": [
         "Raum gelöscht"
       ],
@@ -3627,7 +3924,7 @@
         "Kamera auswählen"
       ],
       "Select a microphone": [
-        "Wähle ein Mikrofon aus"
+        "Mikrofon auswählen"
       ],
       "Select a participant to assign as the new host before you go: ": [
         "Wähle einen Teilnehmer aus, den du als neuen Organisator zuweisen möchtest, bevor du gehst: "
@@ -3651,7 +3948,7 @@
         "Die Verbindung zum ausgewählten Mikrofon wurde getrennt."
       ],
       "Selected speaker and camera have disconnected.": [
-        "Die Verbindung zum gewählten Lautsprecher und zur Kamera wurde getrennt."
+        "Die Verbindungen zum ausgewählten Lautsprecher und zur ausgewählten Kamera wurden getrennt."
       ],
       "Selected speaker has disconnected.": [
         "Die Verbindung zum ausgewählten Lautsprecher wurde getrennt."
@@ -3660,7 +3957,7 @@
         "Datei wurde gesendet"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut"
+        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut."
       ],
       "Session timed out": [
         "Zeitüberschreitung der Sitzung"
@@ -3675,7 +3972,7 @@
         "Bildschirm teilen"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Teile diesen Link, um andere einzuladen. Du findest ihn außerdem jederzeit unter «Meeting-Informationen» im Menü «Weitere Optionen»."
+        "Teile diesen Link, um andere einzuladen. Du findest ihn außerdem jederzeit unter „Meeting-Information“ im Menü „Weitere Optionen“."
       ],
       "Show live captions?": [
         "Live-Untertitel anzeigen?"
@@ -3684,7 +3981,10 @@
         "Anmelden"
       ],
       "Sign in and rejoin the call to share files": [
-        "Anmelden und dem Anruf wieder beitreten um Dateien zu teilen."
+        "Melde dich an und tritt dem Anruf wieder bei, um Dateien zu teilen."
+      ],
+      "Something went wrong. Please try again.": [
+        "Etwas ist schiefgelaufen. Bitte versuche es erneut."
       ],
       "Sort by": [
         "Sortieren nach"
@@ -3705,7 +4005,7 @@
         "Support-Team"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Screen Recording → Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme"
+        "Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme"
       ],
       "Thank you for hosting a premium meeting.": [
         "Danke fürs Abhalten eines Premium-Meetings."
@@ -3726,10 +4026,19 @@
         "Der Veranstalter befindet sich gerade in einem anderen Meeting."
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
-        "Der Organisator hat dich von diesem Meeting ausgeschlossen. Sollte dies ein Fehler gewesen sein, bitte den Organisator, dich erneut einzuladen."
+        "Der Organisator hat dich aus diesem Meeting entfernt. Sollte dies ein Fehler gewesen sein, bitte den Organisator, dich erneut einzuladen."
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
-        "Der Veranstalter nimmt derzeit nicht an der Besprechung teil. Die Teilnehmerzahlen stimmen wieder überein, sobald der Veranstalter wieder beigetreten ist."
+        "Der Veranstalter ist derzeit nicht im Meeting. Die Teilnehmerzahlen stimmen wieder überein, sobald der Veranstalter beitritt."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Der Host hat das Whiteboard für dieses Meeting deaktiviert."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Das Meeting wird für alle Teilnehmenden beendet und das Whiteboard gelöscht."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Das Whiteboard ist voll. Lösche einige Formen, um neue hinzuzufügen."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
         "Dieser Browser unterstützt keine Vorschau von PDF-Dokumenten. Bitte lade die Datei herunter."
@@ -3750,19 +4059,25 @@
         "Dies ist ein Ende-zu-Ende-verschlüsselter Chat mit temporären Nachrichten, die am Ende des Anrufs verschwinden."
       ],
       "This is too large to add to the whiteboard. Try adding less at a time.": [
-        "Der Inhalt ist zu umfangreich, um ihn zum Whiteboard hinzuzufügen. Versuche, kürzere Abschnitte hinzuzufügen."
+        "Der Inhalt ist zu umfangreich, um ihn zum Whiteboard hinzuzufügen. Versuche, weniger auf einmal hinzuzufügen."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Dieser Link wird in einem neuen Tab geöffnet. Fahre nur fort, wenn du der Website vertraust."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Dieses Meeting ist zeitlich begrenzt. Die Verbindung wird in Kürze getrennt."
       ],
       "This meeting has a waiting room": [
-        "Dieses Meeting hat einen Warteraum"
+        "Dieses Meeting hat einen Warteraum."
       ],
       "This meeting is being recorded": [
         "Dieses Meeting wird aufgezeichnet"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Dieses Meeting erfordert die neueste Version von ${ MEET_APP_NAME }. Lade die Seite neu und versuche es erneut. Falls das nicht funktioniert, bitte den Host, das Meeting zu beenden und neu zu starten."
+      ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Dieses Meeting hat die Zeitbegrenzung des kostenlosen Tarifs erreicht. Führe ein Upgrade durch, um die Dauer deiner zukünftigen Meetings zu verlängern"
+        "Dieses Meeting hat die Zeitbegrenzung eines Free-Abonnements erreicht. Führe ein Upgrade durch, um die Dauer deiner zukünftigen Meetings zu verlängern."
       ],
       "This meeting reached the time limit.": [
         "Dieses Meeting hat die vorgesehene Dauer erreicht."
@@ -3774,13 +4089,13 @@
         "Das bedeutet meist, dass die Verbindung unterbrochen wurde. Es sollte sich von selbst beheben."
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
-        "Dies beendet das Meeting für alle Teilnehmer und beendet das Teilen des Bildschirms"
+        "Dies beendet das Meeting für alle Teilnehmer und stoppt das Teilen des Bildschirms."
       ],
       "This will end the meeting for all participants.": [
         "Dadurch wird das Meeting für alle Teilnehmer beendet."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Dadurch wirst du auf allen derzeit angemeldeten Geräten abgemeldet."
+        "Dadurch wirst du aus allen derzeit angemeldeten Konten abgemeldet."
       ],
       "Time is up for ${ meetingName }": [
         "Die Zeit für ${ meetingName } ist abgelaufen"
@@ -3792,10 +4107,13 @@
         "Bitte beweise, dass du ein Mensch bist, um Spam und Missbrauch zu vermeiden."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Um die Sicherheit deines Kontos zu gewährleisten, bestätige bitte, dass es wirklich du bist der versucht sich anzumelden, bevor du fortfährst."
+        "Um die Sicherheit deines Kontos zu unterstützen, bestätige, dass du es wirklich bist, bevor du fortfährst."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "Um beizutreten, verwende einen anderen Browser oder ein anderes Gerät oder die ${ MEET_APP_NAME }-App auf deinem Smartphone."
+        "Um beizutreten, verwende einen anderen Browser oder ein anderes Gerät oder die App von ${ MEET_APP_NAME } auf deinem Smartphone."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Um dich zu bewegen, ziehe mit dem Handwerkzeug oder halte beim Ziehen die Leertaste gedrückt."
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Um einen Termin zu planen, benötigst du **ein kostenloses ${ BRAND_NAME }-Konto**, damit wir den Termin speichern können. Das dauert nur wenige Sekunden."
@@ -3804,10 +4122,22 @@
         "Um deinen persönlichen Besprechungsraum zu nutzen, benötigst du **ein kostenloses ${ BRAND_NAME }-Konto**. Das dauert nur wenige Sekunden."
       ],
       "Today — ${ absoluteDate }": [
-        "Heute — ${ absoluteDate }"
+        "Heute – ${ absoluteDate }"
       ],
       "Tomorrow — ${ absoluteDate }": [
-        "Morgen — ${ absoluteDate }"
+        "Morgen – ${ absoluteDate }"
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Versuche es mit einem anderen Netzwerk, zum Beispiel dem Hotspot deines Telefons"
+      ],
+      "Try these:": [
+        "Probiere Folgendes:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Schalte VPN oder Proxy aus"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Schalte Browser-Erweiterungen aus, zum Beispiel Werbeblocker."
       ],
       "Turn off camera": [
         "Kamera ausschalten"
@@ -3837,10 +4167,10 @@
         "Upgraden, um deine Meetings lokal aufzuzeichnen."
       ],
       "Upgrade to remove the 1-hour limit and skip the countdown. Enjoy meetings up to 24 hours.": [
-        "Upgrade, um die 1-Stunden-Begrenzung zu entfernen und den Countdown zu überspringen. Genieße Meetings von bis zu 24 Stunden."
+        "Upgraden, um das Limit von 1 Stunde zu entfernen und den Countdown zu überspringen. Genieße Meetings von bis zu 24 Stunden."
       ],
       "Upload an image to preview it as the background.": [
-        "Ein Bild hochladen, um eine Vorschau als Hintergrund anzuzeigen."
+        "Lade ein Bild hoch, um es als Hintergrund in der Vorschau anzuzeigen."
       ],
       "View ": [
         "Anzeigen "
@@ -3848,14 +4178,17 @@
       "Virtual background initializing": [
         "Virtueller Hintergrund wird initialisiert"
       ],
+      "Wait a few minutes in case it’s on our side": [
+        "Warte ein paar Minuten, falls das Problem bei uns liegt."
+      ],
       "Waiting for speech…": [
-        "Auf Sprechen wird gewartet …"
+        "Warten auf Sprache …"
       ],
       "Waiting for the host to admit you. The host has been notified that you're waiting.": [
-        "Warten bis der Organisator dich zulässt. Er wurde darüber informiert, dass du wartest."
+        "Warten, bis der Organisator dich zulässt. Er wurde darüber informiert, dass du wartest."
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
-        "Warten bis der Organisator das Meeting startet. Du nimmst teil, sobald der Organisator das Meeting startet und dich zulässt."
+        "Warten, bis der Organisator das Meeting startet. Du nimmst teil, sobald der Organisator das Meeting startet und dich zulässt."
       ],
       "Waiting since ${ receivedTime }": [
         "Wartet seit ${ receivedTime }"
@@ -3882,13 +4215,16 @@
         "Möchtest du einen neuen Verifizierungscode erhalten?"
       ],
       "Yesterday — ${ absoluteDate }": [
-        "Gestern — ${ absoluteDate }"
+        "Gestern – ${ absoluteDate }"
       ],
       "You": [
         "Du"
       ],
       "You are almost there": [
         "Du bist fast fertig"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Sobald du wieder verbunden bist, kannst du das Meeting für alle beenden."
       ],
       "You can now return to the application to continue": [
         "Du kannst jetzt zur Anwendung zurückkehren, um fortzufahren."
@@ -3912,13 +4248,13 @@
         "Für diese Funktion benötigst du ein kostenpflichtiges ${ MEET_SHORT_APP_NAME }- oder Workspace-Abonnement. Kontaktiere deinen Organisationsadministrator, um ein Upgrade durchzuführen."
       ],
       "You were removed from ${ meetingName }": [
-        "Du wurdest aus ${ meetingName } entfernt."
+        "Du wurdest aus ${ meetingName } entfernt"
       ],
       "You were removed from the meeting": [
         "Du wurdest aus dem Meeting entfernt"
       ],
       "You will leave the meeting. Others will continue.": [
-        "Du wirst das Meeting verlassen. Die andere werden fortfahren."
+        "Du wirst das Meeting verlassen. Die anderen werden fortfahren."
       ],
       "You've been invited to join a secure meeting. Confirm your name and click below to enter.": [
         "Du wurdest eingeladen, an einem sicheren Meeting teilzunehmen. Bestätige deinen Namen und klicke unten, um beizutreten."
@@ -3944,8 +4280,103 @@
       "Your phone number will only be used for this one-time verification.": [
         "Deine Telefonnummer wird nur für diese einmalige Überprüfung verwendet."
       ],
+      "You’re here": [
+        "Du bist hier"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du bist in ${ roomLabel }."
+      ],
       "You’re sharing your screen": [
         "Du teilst deinen Bildschirm"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Du bist die letzte Person im Meeting. Wenn du das Meeting verlässt, wird das Whiteboard gelöscht."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Du bist die letzte Person mit dem Whiteboard. Wenn du gehst, wird es gelöscht."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Entf"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } oder ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Pfeil"
+      ],
+      "Delete": [
+        "Löschen"
+      ],
+      "Diamond": [
+        "Raute"
+      ],
+      "Draw": [
+        "Zeichnen"
+      ],
+      "Ellipse": [
+        "Ellipse"
+      ],
+      "Eraser": [
+        "Radierer"
+      ],
+      "Frame tool": [
+        "Rahmenwerkzeug"
+      ],
+      "Hand": [
+        "Hand"
+      ],
+      "Laser pointer": [
+        "Laserpointer"
+      ],
+      "Line": [
+        "Linie"
+      ],
+      "Rectangle": [
+        "Rechteck"
+      ],
+      "Redo": [
+        "Wiederholen"
+      ],
+      "Select all": [
+        "Alle auswählen"
+      ],
+      "Selection": [
+        "Auswahl"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Rückgängig"
+      ],
+      "Zoom in": [
+        "Vergrößern"
+      ],
+      "Zoom out": [
+        "Verkleinern"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Aktionen"
+      ],
+      "Tools": [
+        "Werkzeuge"
       ]
     },
     "Label": {
@@ -3974,8 +4405,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Teilnehmenden die Rückkehr in den Hauptraum erlauben"
+      ],
       "Anyone with the link can join": [
-        "Jeder mit dem Link kann beitreten"
+        "Jeder mit dem Link kann beitreten."
+      ],
+      "Assignment": [
+        "Zuweisung"
       ],
       "Attach screenshot(s)": [
         "Screenshot(s) anhängen"
@@ -3987,10 +4424,13 @@
         "Audio: ${ microphoneLabel }"
       ],
       "Authenticator app": [
-        "Authentifizierungs-App"
+        "Authenticator-App"
       ],
       "Auto-detect": [
         "Automatische Erkennung"
+      ],
+      "Automatic": [
+        "Automatisch"
       ],
       "Automatic picture-in-picture": [
         "Automatisches Bild-in-Bild"
@@ -4003,6 +4443,9 @@
       ],
       "Blurred office background": [
         "Unscharfer Bürohintergrund"
+      ],
+      "Breakout room": [
+        "Breakout-Raum"
       ],
       "Browser": [
         "Browser"
@@ -4035,13 +4478,16 @@
         "Einladungslink kopieren"
       ],
       "Create meeting options": [
-        "Besprechungsoptionen erstellen"
+        "Optionen zum Erstellen eines Meetings"
       ],
       "Created": [
         "Erstellt"
       ],
       "Dark ${ BRAND_NAME } background": [
         "Dunkler ${ BRAND_NAME }-Hintergrund"
+      ],
+      "Debug": [
+        "Fehler beheben"
       ],
       "Delete": [
         "Löschen"
@@ -4101,10 +4547,13 @@
         "Jedes Jahr"
       ],
       "everyone": [
-        "Jeder"
+        "alle"
+      ],
+      "Fill": [
+        "Füllung"
       ],
       "Google Calendar": [
-        "Google-Kalender"
+        "Google Calendar"
       ],
       "Hide password": [
         "Passwort ausblenden"
@@ -4125,10 +4574,10 @@
         "Zuletzt genutzt"
       ],
       "Leave meeting options": [
-        "Besprechungsoptionen verlassen"
+        "Optionen zum Verlassen des Meetings"
       ],
       "Let our AI help with this request": [
-        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
+        "Unsere KI bei dieser Anfrage helfen lassen"
       ],
       "Library background": [
         "Bibliothekshintergrund"
@@ -4142,8 +4591,14 @@
       "Live captions": [
         "Live-Untertitel"
       ],
+      "Main room": [
+        "Hauptraum"
+      ],
       "Manage recordings": [
         "Aufnahmen verwalten"
+      ],
+      "Manual": [
+        "Manuell"
       ],
       "Meeting ID": [
         "Meeting-ID"
@@ -4156,6 +4611,9 @@
       ],
       "Message": [
         "Nachricht"
+      ],
+      "Message to all rooms": [
+        "Nachricht an alle Räume"
       ],
       "Microphone Active": [
         "Mikrofon aktiv"
@@ -4175,6 +4633,9 @@
       "Name": [
         "Name"
       ],
+      "Number of rooms": [
+        "Anzahl der Räume"
+      ],
       "Operating system": [
         "Betriebssystem"
       ],
@@ -4182,13 +4643,13 @@
         "Version des Betriebssystems"
       ],
       "Outlook Calendar": [
-        "Outlook-Kalender"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Teilnehmersteuerung"
       ],
       "Participants join after you approve them": [
-        "Teilnehmer treten bei, nachdem du sie genehmigt hast"
+        "Teilnehmer treten bei, nachdem du sie genehmigt hast."
       ],
       "Phone number": [
         "Telefonnummer"
@@ -4197,10 +4658,10 @@
         "Vorschau"
       ],
       "Raw": [
-        "Roh"
+        "RAW"
       ],
       "Reaction picker": [
-        "Emoji auswählen"
+        "Reaktionsauswahl"
       ],
       "Reactions": [
         "Reaktionen"
@@ -4216,6 +4677,12 @@
       ],
       "Reveal password": [
         "Passwort anzeigen"
+      ],
+      "Room ${ roomNumber }": [
+        "Raum ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Name von Raum ${ roomNumber }"
       ],
       "Save my name on this device": [
         "Meinen Namen auf diesem Gerät speichern"
@@ -4236,7 +4703,7 @@
         "Ausgewähltes Mikrofon"
       ],
       "Selected Speaker": [
-        "Ausgewählter Sprecher"
+        "Ausgewählter Lautsprecher"
       ],
       "Spoken language": [
         "Gesprochene Sprache"
@@ -4253,11 +4720,14 @@
       "System information": [
         "Systeminformationen"
       ],
+      "Timer in minutes": [
+        "Timer in Minuten"
+      ],
       "Track SID": [
-        "SID nachverfolgen"
+        "Track-SID"
       ],
       "unknown": [
-        "Unbekannt"
+        "unbekannt"
       ],
       "Uploaded image": [
         "Hochgeladenes Bild"
@@ -4272,10 +4742,10 @@
         "Einfache Selfie-Segmentierung verwenden"
       ],
       "Use waiting room with a paid plan": [
-        "Wartebereich mit einem kostenpflichtigen Abonnement nutzen"
+        "Warteraum mit einem kostenpflichtigen Abonnement nutzen"
       ],
       "Verification code": [
-        "Verifizierungscode"
+        "Bestätigungscode"
       ],
       "Video": [
         "Video"
@@ -4286,8 +4756,14 @@
       "What happened?": [
         "Problembeschreibung"
       ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
+      "Whiteboard menu": [
+        "Whiteboard-Menü"
+      ],
       "Your password (admin)": [
-        "Dein Passwort (Admin)"
+        "Dein Passwort (Administrator)"
       ],
       "Your password (trusted contact)": [
         "Dein Passwort (vertrauenswürdiger Kontakt)"
@@ -4295,7 +4771,7 @@
     },
     "Link": {
       "clearing your browser cache": [
-        "Leeren des Browser-Cache"
+        "Leeren des Browser-Caches"
       ],
       "download": [
         "herunterladen"
@@ -4333,7 +4809,7 @@
         "Feiern"
       ],
       "Cheers": [
-        "Jubel"
+        "Prost"
       ],
       "Chef's kiss": [
         "Kochkuss"
@@ -4387,10 +4863,10 @@
         "Schrödinger in der Kiste"
       ],
       "Schrödinger out of the box": [
-        "Schrödinger mal ganz anders"
+        "Schrödinger aus der Box"
       ],
       "Search": [
-        "Suche"
+        "Suchen"
       ],
       "Sit": [
         "Sitzen"
@@ -4411,7 +4887,7 @@
         "Denken"
       ],
       "This is fine": [
-        "Dies ist in Ordnung"
+        "Das ist in Ordnung"
       ],
       "Watch left": [
         "Nach links schauen"
@@ -4431,10 +4907,10 @@
         "Neuen Raum erstellen"
       ],
       "Meeting rooms can be used at any time": [
-        "Meeting-Räume können jederzeit genutzt werden"
+        "Meeting-Räume können jederzeit genutzt werden."
       ],
       "Save and copy link": [
-        "Link speichern und kopieren"
+        "Speichern und Link kopieren"
       ]
     },
     "meet_2025": {
@@ -4464,19 +4940,19 @@
         "Wiederholt sich täglich"
       ],
       "Repeats every ${ interval } day": [
-        "Wiederholt sich alle ${ interval } Tage",
+        "Wiederholt sich jeden ${ interval } Tag",
         "Wiederholt sich alle ${ interval } Tage"
       ],
       "Repeats every ${ interval } month on the ${ ordinalDay }": [
-        "Wiederholt sich alle ${ interval } Monat am ${ ordinalDay }",
-        "Wiederholt sich alle ${ interval } Monaten am ${ ordinalDay }"
+        "Wiederholt sich jeden ${ interval } Monat am ${ ordinalDay }",
+        "Wiederholt sich alle ${ interval } Monate am ${ ordinalDay }"
       ],
       "Repeats every ${ interval } week on ${ weekdayName }": [
-        "Wiederholt sich alle ${ interval } Woche am ${ weekdayName }",
+        "Wiederholt sich jede ${ interval } Woche am ${ weekdayName }",
         "Wiederholt sich alle ${ interval } Wochen am ${ weekdayName }"
       ],
       "Repeats every ${ interval } year on ${ monthDay }": [
-        "Wiederholt sich alle ${ interval } Jahre am ${ monthDay }",
+        "Wiederholt sich jedes ${ interval } Jahr am ${ monthDay }",
         "Wiederholt sich alle ${ interval } Jahre am ${ monthDay }"
       ],
       "Repeats every ${ weekdayName }": [
@@ -4509,11 +4985,11 @@
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ interval } week on ${ weekdayList }": [
-        "Wiederholt sich alle ${ interval } Wochen an ${ weekdayList }",
+        "Wiederholt sich jede ${ interval } Woche an ${ weekdayList }",
         "Wiederholt sich alle ${ interval } Wochen an ${ weekdayList }"
       ],
       "Repeats every ${ weekdayList }": [
-        "Wiederholt sich alle ${ weekdayList }"
+        "Wiederholt sich jeden ${ weekdayList }"
       ]
     },
     "Notification": {
@@ -4526,11 +5002,17 @@
       "Link copied to clipboard": [
         "Link in die Zwischenablage kopiert"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Link konnte nicht kopiert werden. Kopiere ihn unter „Meine Räume“."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Raum erstellt, aber der Link konnte nicht kopiert werden. Kopiere ihn unter „Meine Räume“."
+      ],
       "Room name updated": [
         "Raumname aktualisiert"
       ],
       "Successfully rotated your personal meeting": [
-        "Dein persönliches Meeting wurde erfolgreich rotiert"
+        "Persönliches Meeting erfolgreich rotiert"
       ],
       "Thanks! Your feedback has been submitted.": [
         "Danke, dein Feedback wurde übermittelt."
@@ -4584,16 +5066,16 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Nicht-private Benutzer können zu Administratoren befördert werden, wenn sie Setup-Schlüssel haben"
+        "Nicht-private Benutzer können zu Administratoren befördert werden, wenn sie Schlüssel eingerichtet haben."
       ],
       "Organization key does not exist.": [
-        "Organisation-Schlüssel ist nicht vorhanden."
+        "Der Organisationsschlüssel existiert nicht."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Der Organisationsschlüssel muss aktiviert sein, um Admin-Rechte zu erhalten"
+        "Der Organisationsschlüssel muss aktiviert sein, um Administratorberechtigungen zu vergeben."
       ],
       "Permission denied, administrator privileges have been restricted.": [
-        "Berechtigung verweigert, Administrationsprivilegien wurden eingeschränkt."
+        "Berechtigung verweigert, Administratorberechtigungen wurden eingeschränkt."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
         "Private Benutzer können zum Administrator befördert werden, wenn sie sich zum ersten Mal angemeldet haben."
@@ -4661,7 +5143,7 @@
         "Mehr Details teilen"
       ],
       "Type an encrypted message...": [
-        "Eine verschlüsselte Nachricht eingeben ..."
+        "Eine verschlüsselte Nachricht eingeben..."
       ]
     },
     "Property": {
@@ -4738,7 +5220,7 @@
     },
     "session_recovery:sign_out:link": {
       "Password reset": [
-        "Passwort zurücksetzen"
+        "Passwortzurücksetzung"
       ]
     },
     "session_recovery:sign_out:title": {
@@ -4773,7 +5255,7 @@
         "Zu Abonnements wechseln"
       ],
       "Upgrade": [
-        "Upgrade durchführen"
+        "Upgraden"
       ]
     },
     "sso": {
@@ -4784,7 +5266,7 @@
         "Bei deiner Organisation anmelden"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du wirst zu deinem SSO-Anbieter weitergeleitet."
+        "Du wirst zu deinem SSO-Drittanbieter weitergeleitet."
       ]
     },
     "Status": {
@@ -4853,7 +5335,7 @@
         "Aktivitäten"
       ],
       "All participants": [
-        "Alle Teilnehmer"
+        "Alle Teilnehmenden"
       ],
       "Allow camera ": [
         "Kamera zulassen "
@@ -4875,6 +5357,9 @@
       ],
       "Assign a new host": [
         "Neuen Organisator zuweisen"
+      ],
+      "Audio and video are blocked": [
+        "Audio und Video sind blockiert"
       ],
       "Audio Output Testing": [
         "Prüfung der Audioausgabe"
@@ -4900,6 +5385,9 @@
       "Blur and personal": [
         "Unschärfe und Persönliches"
       ],
+      "Breakout rooms": [
+        "Breakout-Räume"
+      ],
       "Browser not supported": [
         "Nicht unterstützter Browser"
       ],
@@ -4908,6 +5396,9 @@
       ],
       "Camera is blocked": [
         "Kamera ist gesperrt"
+      ],
+      "Can’t connect to the call": [
+        "Keine Verbindung zum Anruf möglich"
       ],
       "Can’t join from this browser": [
         "Mit diesem Browser ist das Beitreten nicht möglich"
@@ -4918,11 +5409,14 @@
       "Chat": [
         "Chat"
       ],
+      "Clear whiteboard?": [
+        "Whiteboard entfernen?"
+      ],
       "Constants": [
         "Konstanten"
       ],
       "Couldn’t join the meeting": [
-        "Konnte nicht am Meeting teilnehmen"
+        "Beitritt zum Meeting fehlgeschlagen"
       ],
       "Couldn’t start the meeting": [
         "Meeting konnte nicht gestartet werden"
@@ -4944,6 +5438,9 @@
       ],
       "Display": [
         "Anzeige"
+      ],
+      "End meeting for everyone?": [
+        "Meeting für alle beenden?"
       ],
       "Epoch": [
         "Epoche"
@@ -4967,7 +5464,7 @@
         "Einstellungen des Organisators"
       ],
       "Human verification": [
-        "Captcha"
+        "Menschliche Verifizierung"
       ],
       "Incorrect date and time": [
         "Datum und Uhrzeit ungültig"
@@ -4979,7 +5476,7 @@
         "Info"
       ],
       "Invalid verification code": [
-        "Ungültiger Verifizierungscode"
+        "Ungültiger Bestätigungscode"
       ],
       "Invite link": [
         "Einladungslink"
@@ -4994,17 +5491,20 @@
         "Teilnahmeanfrage ist abgelaufen"
       ],
       "Joined at epoch ${ log.epoch }": [
-        "Mit Epoche ${ log.epoch } beigetreten"
+        "Bei Epoche ${ log.epoch } beigetreten"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
-        "Teilnahme an Meeting mit ${ participantCount } weiterem Teilnehmer…",
-        "Teilnahme an Meeting mit ${ participantCount } weiteren Teilnehmern …"
+        "Teilnahme an einem Meeting mit ${ participantCount } weiterem Teilnehmer…",
+        "Teilnahme an einem Meeting mit ${ participantCount } weiteren Teilnehmern…"
       ],
       "Keyboard shortcuts": [
         "Tastaturkürzel"
       ],
       "Launching Meeting...": [
         "Meeting wird gestartet..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Meeting verlassen und Whiteboard löschen?"
       ],
       "Local Participant": [
         "Lokaler Teilnehmer"
@@ -5013,7 +5513,7 @@
         "Meeting"
       ],
       "Meeting actions": [
-        "Maßnahmen aus Meeting"
+        "Aktionen im Meeting"
       ],
       "Meeting created": [
         "Meeting erstellt"
@@ -5027,6 +5527,9 @@
       "Meeting locked": [
         "Meeting gesperrt"
       ],
+      "Message from the host": [
+        "Nachricht vom Host"
+      ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
       ],
@@ -5039,6 +5542,12 @@
       "MLS members": [
         "MLS-Mitglieder"
       ],
+      "No camera detected": [
+        "Keine Kamera erkannt"
+      ],
+      "No microphone detected": [
+        "Kein Mikrofon erkannt"
+      ],
       "No one is waiting": [
         "Niemand wartet"
       ],
@@ -5048,8 +5557,11 @@
       "No screen or window found": [
         "Kein Bildschirm oder Fenster gefunden"
       ],
+      "Open external link": [
+        "Externen Link öffnen"
+      ],
       "Participant counts don’t match": [
-        "Anzahl der Teilnehmer stimmt nicht überein"
+        "Teilnehmerzahlen stimmen nicht überein"
       ],
       "Participants": [
         "Teilnehmer"
@@ -5064,7 +5576,7 @@
         "Persönlicher Meeting-Raum"
       ],
       "Preparing your recording…": [
-        "Deine Aufnahme wird vorbereitet…"
+        "Aufnahme wird vorbereitet…"
       ],
       "Preview": [
         "Vorschau"
@@ -5076,7 +5588,7 @@
         "Schnelle Reaktionen"
       ],
       "Reconnection Testing": [
-        "Wiederherstellung der Verbindung prüfen"
+        "Test der Wiederverbindung"
       ],
       "Record raw vs blurred camera": [
         "Kamera roh vs. unscharf aufnehmen"
@@ -5121,7 +5633,7 @@
         "Sonderangebot"
       ],
       "Starting meeting as the first participant…": [
-        "Startet das Meeting als erster Teilnehmer …"
+        "Du startest das Meeting als erster Teilnehmer…"
       ],
       "Stop recording": [
         "Aufzeichnung stoppen"
@@ -5145,7 +5657,16 @@
         "Um diese Tabelle in der Vorschau anzuzeigen, öffne sie in ${ SHEETS_APP_NAME } oder lade sie herunter."
       ],
       "Two-factor authentication": [
-        "Zwei‐Faktor‐Authentifizierung"
+        "Zwei-Faktor-Authentifizierung"
+      ],
+      "Update required": [
+        "Update erforderlich"
+      ],
+      "Use your camera?": [
+        "Kamera verwenden?"
+      ],
+      "Use your microphone?": [
+        "Mikrofon verwenden?"
       ],
       "Verify it’s you": [
         "Überprüfe, ob du es bist"
@@ -5154,7 +5675,7 @@
         "Video und Audio"
       ],
       "Virtual backgrounds": [
-        "Virtueller Hintergrund"
+        "Virtuelle Hintergründe"
       ],
       "Waiting for the host": [
         "Auf den Organisator warten"
@@ -5169,7 +5690,10 @@
         "Deine Änderungen wurden noch nicht synchronisiert"
       ],
       "Your recording is ready": [
-        "Deine Aufnahme ist fertig"
+        "Die Aufnahme ist fertig"
+      ],
+      "You’re offline": [
+        "Du bist offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5182,19 +5706,19 @@
         "Erstelle einen neuen Meeting-Link. Der aktuelle Link wird ungültig."
       ],
       "Instant AI assistance, human expert on hand!": [
-        "Sofortige KI-Unterstützung, menschliche Experten stehen bereit."
+        "Sofortige KI-Unterstützung, menschliche Experten stehen bereit!"
       ],
       "People currently connected to the meeting": [
         "Personen, die derzeit am Meeting teilnehmen"
       ],
       "People included in meeting's MLS group": [
-        "Personen, die zur MLS-Gruppe der Sitzung gehören"
+        "Personen, die zur MLS-Gruppe des Meetings gehören"
       ],
       "Recurring meeting": [
         "Wiederkehrendes Meeting"
       ],
       "Stop sharing your screen to change this setting": [
-        "Bildschirmfreigabe beenden, um diese Einstellung zu ändern"
+        "Beende die Bildschirmfreigabe, um diese Einstellung zu ändern."
       ],
       "You can generate a new meeting link once per day.": [
         "Du kannst einmal täglich einen neuen Meeting-Link generieren."
@@ -5202,18 +5726,21 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Admins haben keinen Zugriff auf die Daten privater Nutzer und können deren Passwort nicht zurücksetzen."
+        "Administratoren haben keinen Zugriff auf die Daten privater Benutzer und können deren Passwort nicht zurücksetzen."
       ]
     },
     "user_modal": {
       "This user gets administrator rights the next time they sign in.": [
-        "Dieser Nutzer erhält bei seiner nächsten Anmeldung Administratorrechte."
+        "Dieser Benutzer erhält bei seiner nächsten Anmeldung Administratorrechte."
       ],
       "Upgrade to a supported plan to use admin roles.": [
         "Zu einem unterstützten Abonnement upgraden, um Administratorrollen nutzen zu können."
       ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Du kannst die Rolle „Organisationsadministrator“ nicht ändern, solange du mit einem anderen Benutzerkonto angemeldet bist. Melde dich bei deinem eigenen Konto an, um die Rolle zu ändern."
+      ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Du kannst deine eigene Funktion nicht ändern. Bitte einen anderen Administrator, dies zu tun."
+        "Du kannst deine eigenen Rollen nicht ändern. Bitte einen anderen Administrator, sie zu ändern."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Sobald der Benutzer die Einladung angenommen hat, kannst du ihm Rollen zuweisen."
@@ -5222,7 +5749,7 @@
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten.",
-        "Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
+        "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
       ],
       "Try a shorter username (${ n } character max)": [
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)",
@@ -5242,10 +5769,10 @@
         "Berichte sind nicht Ende-zu-Ende-verschlüsselt. Bitte sende daher keine sensiblen Informationen."
       ],
       "Trying another route…": [
-        "Wir versuchen es mit einem anderen Weg …"
+        "Wir versuchen es mit einem anderen Weg…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Leider sind wir derzeit nicht verfügbar. Bitte fülle das nachstehende Formular aus, um dein Problem zu beschreiben. Wir werden es prüfen und uns melden, sobald wir wieder verfügbar sind."
+        "Leider sind wir derzeit nicht online. Bitte fülle das nachstehende Formular aus, um dein Problem zu beschreiben. Wir werden es prüfen und uns melden, sobald wir wieder online sind."
       ]
     }
   }

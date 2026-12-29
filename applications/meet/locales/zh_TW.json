@@ -5,14 +5,29 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "還有 ${ hiddenCount } 位參與者"
+      ],
       "(opens in new tab)": [
-        "(於新分頁開啟)"
+        "（於新索引標籤開啟）"
+      ],
+      "Camera off": [
+        "相機已關閉"
       ],
       "camera off": [
         "相機已關閉"
       ],
+      "Camera on": [
+        "攝影機已開啟"
+      ],
       "camera on": [
         "相機已開啟"
+      ],
+      "hand raised": [
+        "已舉手"
+      ],
+      "host": [
+        "主持人"
       ],
       "Meeting controls": [
         "會議控制項"
@@ -20,11 +35,32 @@
       "microphone muted": [
         "麥克風已靜音"
       ],
+      "Microphone muted": [
+        "麥克風已靜音"
+      ],
+      "Microphone on": [
+        "麥克風已開啟"
+      ],
       "microphone on": [
         "麥克風已開啟"
+      ],
+      "Participants": [
+        "參與者"
+      ],
+      "speaking": [
+        "發言中"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "您的自我檢視畫面。使用方向鍵或輕點它，即可將它移到其他角落。"
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "已附加 ${ file.name }"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } 已可傳送"
+      ],
       "${ name } joined the meeting": [
         "${ name } 加入了會議"
       ],
@@ -33,6 +69,9 @@
       ],
       "${ name } lowered their hand": [
         "${ name } 放下了手"
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } 提及您：${ message }"
       ],
       "${ name } raised their hand": [
         "${ name } 舉手了"
@@ -45,6 +84,9 @@
       ],
       "${ name }: ${ message }": [
         "${ name }：${ message }"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "有 ${ suggestionCount } 則提及建議可用"
       ],
       "A participant joined the meeting": [
         "一名參與者加入了會議"
@@ -61,14 +103,65 @@
       "A participant reacted with ${ emoji }": [
         "一名參與者以 ${ emoji } 做出反應"
       ],
+      "Background effect turned off": [
+        "已關閉背景效果"
+      ],
+      "Background removed": [
+        "已移除背景"
+      ],
+      "Beach landscape background applied": [
+        "已套用海灘風景背景"
+      ],
+      "Blurred background applied": [
+        "已套用模糊背景"
+      ],
+      "Blurred office background applied": [
+        "已套用模糊辦公室背景"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "分組討論室將在不到 10 秒後關閉"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "分組討論室將在不到一分鐘後關閉"
+      ],
       "Connection lost. Reconnecting…": [
         "連線中斷。正在重新連線…"
+      ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "已套用深色 ${ BRAND_NAME } 背景"
+      ],
+      "Disconnected from the meeting": [
+        "已與會議中斷連線"
+      ],
+      "Library background applied": [
+        "已套用圖庫背景"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "已套用淺色 ${ BRAND_NAME } 背景"
+      ],
+      "Live captions allowed for this meeting": [
+        "此會議已允許使用即時字幕"
+      ],
+      "Live captions turned off": [
+        "即時字幕已關閉"
+      ],
+      "Live captions turned off for this meeting": [
+        "此會議的即時字幕已關閉"
+      ],
+      "Live captions turned on": [
+        "即時字幕已開啟"
+      ],
+      "Mountain landscape background applied": [
+        "已套用山景背景"
       ],
       "New chat message: ${ message }": [
         "新聊天訊息：${ message }"
       ],
       "Now starting recording": [
         "現在開始錄影"
+      ],
+      "Reconnected": [
+        "已重新連線"
       ],
       "Recording saved": [
         "錄影已儲存"
@@ -83,7 +176,7 @@
         "螢幕共享已開始"
       ],
       "Screen share started by ${ name }": [
-        "螢幕共享由 ${ name } 開始"
+        "${ name } 已開始螢幕共享"
       ],
       "Screen share stopped": [
         "螢幕共享已停止"
@@ -92,25 +185,25 @@
         "螢幕共享已被 ${ name } 停止"
       ],
       "The meeting will close in 1 minute": [
-        "會議將在 1 分鐘內關閉"
+        "會議將在 1 分鐘後關閉"
       ],
       "The meeting will close in 15 seconds": [
-        "會議將在 15 秒內關閉"
+        "會議將在 15 秒後關閉"
       ],
       "The meeting will close in 30 seconds": [
-        "會議將在 30 秒內關閉"
+        "會議將在 30 秒後關閉"
       ],
       "The meeting will end in 1 minute": [
-        "會議將在 1 分鐘內結束"
+        "會議將在 1 分鐘後結束"
       ],
       "The meeting will end in 10 minutes": [
-        "會議將在 10 分鐘內結束"
+        "會議將在 10 分鐘後結束"
       ],
       "The meeting will end in 15 seconds": [
         "會議將在 15 秒內結束"
       ],
       "The meeting will end in 5 minutes": [
-        "會議將在 5 分鐘內結束"
+        "會議將在 5 分鐘後結束"
       ],
       "This meeting is being recorded. By joining, you acknowledge and consent to being recorded.": [
         "此會議正在錄影中。加入即表示您知悉並同意被錄影。"
@@ -121,13 +214,28 @@
       "You have been muted by the host": [
         "您已被主持人靜音"
       ],
+      "You were mentioned: ${ message }": [
+        "有人提及您：${ message }"
+      ],
       "Your camera has been turned off by the host": [
         "您的相機已被主持人關閉"
+      ],
+      "Your own background applied": [
+        "已套用自己的背景"
+      ],
+      "You’re back in the main room": [
+        "您已回到主會議室"
+      ],
+      "You’re in ${ roomLabel }": [
+        "您位於 ${ roomLabel }"
       ]
     },
     "Action": {
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 商店"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } 則新提及"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } 個新訊息"
@@ -138,6 +246,9 @@
       "Add another account": [
         "新增其它帳號"
       ],
+      "Add your own background": [
+        "新增自己的背景"
+      ],
       "Admit ${ participantName }": [
         "准許 ${ participantName }"
       ],
@@ -146,6 +257,9 @@
       ],
       "Allow access": [
         "允許存取"
+      ],
+      "Allow live captions": [
+        "允許即時字幕"
       ],
       "Allow whiteboard": [
         "允許使用白板"
@@ -165,8 +279,11 @@
       "Assign new host": [
         "指派新主持人"
       ],
+      "Attach a file": [
+        "附加檔案"
+      ],
       "Attach screenshot(s)": [
-        "貼附螢幕截圖"
+        "附加螢幕擷取畫面"
       ],
       "Authenticate": [
         "驗證"
@@ -174,20 +291,38 @@
       "Back": [
         "返回"
       ],
+      "Backgrounds and effects": [
+        "背景與特效"
+      ],
+      "Blur background": [
+        "模糊背景"
+      ],
+      "Breakout rooms": [
+        "分組討論室"
+      ],
       "Cancel": [
         "取消"
+      ],
+      "Cancel upload": [
+        "取消上載"
       ],
       "Change password": [
         "變更密碼"
       ],
+      "Chat": [
+        "聊天"
+      ],
       "Chat with us": [
-        "與我們往來對話"
+        "與我們對話"
       ],
       "Clear whiteboard": [
-        "清空白板"
+        "清除白板"
       ],
       "Close": [
         "關閉"
+      ],
+      "Close breakout rooms": [
+        "關閉分組討論室"
       ],
       "Close preview": [
         "關閉預覽"
@@ -198,11 +333,20 @@
       "Close this banner": [
         "關閉此橫幅"
       ],
+      "Close whiteboard": [
+        "關閉白板"
+      ],
       "Continue": [
         "繼續"
       ],
+      "Continue without it": [
+        "不使用並繼續"
+      ],
+      "Continue without them": [
+        "不使用攝影機和麥克風並繼續"
+      ],
       "Copy address": [
-        "複製電子郵件地址"
+        "複製位址"
       ],
       "Copy invite link": [
         "複製邀請連結"
@@ -220,16 +364,19 @@
         "複製會議室連結"
       ],
       "Create a free account": [
-        "建立一個免費帳戶"
+        "建立免費帳號"
       ],
       "Create a room": [
-        "創建房間"
+        "建立會議室"
       ],
       "Create an account": [
-        "創建新帳號"
+        "建立帳號"
       ],
       "Create meeting": [
         "新增會議"
+      ],
+      "Debug overlay": [
+        "偵錯疊層"
       ],
       "Delete": [
         "刪除"
@@ -240,8 +387,11 @@
       "Deny ${ participantName }": [
         "拒絕 ${ participantName }"
       ],
+      "Desync audio output": [
+        "使音訊輸出不同步"
+      ],
       "Details": [
-        "詳細資訊"
+        "詳細資料"
       ],
       "Disable ${ participantName }'s video": [
         "停用 ${ participantName } 的視訊"
@@ -253,13 +403,22 @@
         "停用等候室"
       ],
       "Discard": [
-        "放棄"
+        "捨棄"
       ],
       "Dismiss": [
-        "忽略"
+        "關閉"
+      ],
+      "Dismiss message from the host": [
+        "關閉來自主持人的訊息"
+      ],
+      "Dismiss new mentions": [
+        "關閉新提及"
       ],
       "Dismiss new messages": [
         "關閉新訊息"
+      ],
+      "Dismiss notification": [
+        "關閉通知"
       ],
       "Don't show this again": [
         "不再顯示此內容"
@@ -270,6 +429,12 @@
       "Download": [
         "下載"
       ],
+      "Download ${ attachment.name }": [
+        "下載 ${ attachment.name }"
+      ],
+      "Download app": [
+        "下載應用程式"
+      ],
       "Download local participant report": [
         "下載本地參與者報告"
       ],
@@ -277,7 +442,7 @@
         "下載日誌"
       ],
       "Download now": [
-        "现在下载"
+        "立即下載"
       ],
       "Download participant report": [
         "下載參與者報告"
@@ -298,10 +463,10 @@
         "編輯手機號碼"
       ],
       "Edit sign-in details": [
-        "編輯登入詳細資訊"
+        "編輯登入詳細資料"
       ],
       "Enable camera": [
-        "啟用相機"
+        "啟用攝影機"
       ],
       "Enable waiting room": [
         "啟用等候室"
@@ -312,14 +477,23 @@
       "End meeting for all": [
         "為所有人結束會議"
       ],
+      "Export image": [
+        "匯出圖片"
+      ],
+      "Fail audio output pin": [
+        "使音訊輸出釘選失敗"
+      ],
       "Fit to window": [
-        "貼齊視窗邊沿"
+        "符合視窗大小"
       ],
       "Forgot password?": [
-        "忘記密碼?"
+        "忘記密碼？"
       ],
       "Full size": [
         "完整大小"
+      ],
+      "Gallery": [
+        "畫廊"
       ],
       "Generate a new meeting link.": [
         "產生新的會議連結。"
@@ -330,11 +504,17 @@
       "Get verification code": [
         "取得驗證碼"
       ],
+      "Getting ready...": [
+        "準備中…"
+      ],
+      "Go to today": [
+        "前往今天"
+      ],
       "Help and feedback": [
-        "尋求協助與反映意見"
+        "協助與意見回饋"
       ],
       "Help and resources": [
-        "尋求協助與資源"
+        "協助與資源"
       ],
       "Hide options": [
         "隱藏選項"
@@ -342,8 +522,14 @@
       "Hide participants": [
         "隱藏參與者"
       ],
+      "Hide preview": [
+        "隱藏預覽"
+      ],
       "Hide timezones": [
         "隱藏時區"
+      ],
+      "Incoming video": [
+        "接收視訊"
       ],
       "Insert emoji": [
         "插入表情符號"
@@ -351,11 +537,23 @@
       "Join": [
         "加入"
       ],
+      "Join ${ roomLabel }": [
+        "加入 ${ roomLabel }"
+      ],
+      "Join and leave sounds": [
+        "加入與離開音效"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "從 ${ MEET_APP_NAME } 應用程式加入"
+      ],
+      "Join in browser": [
+        "在瀏覽器中加入"
+      ],
       "Join meeting": [
         "加入會議"
       ],
       "Join with a link": [
-        "加入連結"
+        "透過連結加入"
       ],
       "Kick out": [
         "踢出"
@@ -363,8 +561,11 @@
       "Kick out ${ participantName }": [
         "將 ${ participantName } 踢出"
       ],
+      "Layout": [
+        "版面配置"
+      ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "Leave": [
         "離開"
@@ -372,8 +573,14 @@
       "Leave meeting": [
         "離開會議"
       ],
+      "Live captions": [
+        "即時字幕"
+      ],
       "Lock meeting": [
         "鎖定會議"
+      ],
+      "Log audio output state": [
+        "記錄音訊輸出狀態"
       ],
       "Lower hand": [
         "取消舉手"
@@ -381,8 +588,20 @@
       "Mark as favorite": [
         "標記為最愛"
       ],
+      "Meeting debug": [
+        "會議偵錯"
+      ],
+      "Meeting info": [
+        "會議資訊"
+      ],
+      "Meeting timer": [
+        "會議計時器"
+      ],
       "Minimize preview": [
         "最小化預覽"
+      ],
+      "Mirror self view": [
+        "鏡像自我畫面"
       ],
       "More info": [
         "更多資訊"
@@ -396,8 +615,14 @@
       "More options for accounts": [
         "更多帳號選項"
       ],
+      "More reactions": [
+        "更多回應"
+      ],
       "Move": [
         "移動"
+      ],
+      "Move ${ participantName }": [
+        "移動 ${ participantName }"
       ],
       "Mute ${ participantName }": [
         "將 ${ participantName } 靜音"
@@ -408,6 +633,9 @@
       "Next page": [
         "下一頁"
       ],
+      "No effect": [
+        "無效果"
+      ],
       "Noise cancellation": [
         "噪音抑制"
       ],
@@ -417,8 +645,26 @@
       "Open": [
         "開啟"
       ],
+      "Open ${ name }": [
+        "開啟 ${ name }"
+      ],
+      "Open breakout rooms": [
+        "開啟分組討論室"
+      ],
       "Open link": [
-        "開啟檢視"
+        "開啟連結"
+      ],
+      "Open mention from ${ senderName } in chat": [
+        "在聊天中開啟 ${ senderName } 的提及"
+      ],
+      "Open picture-in-picture": [
+        "開啟子母畫面"
+      ],
+      "Open whiteboard": [
+        "開啟白板"
+      ],
+      "Participants": [
+        "參與者"
       ],
       "Participants join after you approve them": [
         "參與者在您批准後加入"
@@ -429,6 +675,18 @@
       "Pause": [
         "暫停"
       ],
+      "Play ${ name }": [
+        "播放 ${ name }"
+      ],
+      "Playing back...": [
+        "正在播放…"
+      ],
+      "Playing sound...": [
+        "正在播放音效…"
+      ],
+      "Preview logs": [
+        "預覽日誌"
+      ],
       "Previous month": [
         "上個月"
       ],
@@ -437,6 +695,9 @@
       ],
       "Raise hand": [
         "舉手"
+      ],
+      "Re-apply audio output": [
+        "重新套用音訊輸出"
       ],
       "React with ${ emoji }": [
         "使用 ${ emoji } 進行回應"
@@ -450,14 +711,23 @@
       "Record": [
         "錄製"
       ],
+      "Recording": [
+        "錄製"
+      ],
+      "Recording your microphone...": [
+        "正在錄製麥克風…"
+      ],
       "Refer a friend": [
         "推薦好友"
       ],
       "Refresh audio and video tracks": [
         "重新整理音訊與視訊軌道"
       ],
+      "Refresh page": [
+        "重新整理頁面"
+      ],
       "Refresh screen share track": [
-        "重新整理畫面共用追蹤"
+        "重新整理螢幕共享軌道"
       ],
       "Refresh the page": [
         "重新整理此頁面"
@@ -470,6 +740,12 @@
       ],
       "Reload": [
         "重新載入"
+      ],
+      "Remove ${ name }": [
+        "移除 ${ name }"
+      ],
+      "Remove attachment": [
+        "移除附件"
       ],
       "Remove from favorites": [
         "從我的最愛移除"
@@ -484,7 +760,7 @@
         "回報問題"
       ],
       "Request a call": [
-        "請求呼叫"
+        "申請通話"
       ],
       "Request a feature": [
         "提出新功能建議"
@@ -510,6 +786,9 @@
       "Return to dashboard": [
         "返回儀表板"
       ],
+      "Return to main room": [
+        "返回主會議室"
+      ],
       "Room": [
         "會議室"
       ],
@@ -528,8 +807,14 @@
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "在 ${ CALENDAR_APP_NAME } 中安排"
       ],
+      "Screen share": [
+        "螢幕共享"
+      ],
       "Search countries": [
-        "搜尋國家與地區"
+        "搜尋國家"
+      ],
+      "Self view": [
+        "自我檢視"
       ],
       "Send an encrypted message": [
         "傳送加密訊息"
@@ -537,20 +822,32 @@
       "Send reply": [
         "傳送回覆"
       ],
+      "Send to all rooms": [
+        "傳送給所有討論室"
+      ],
       "Set as album cover": [
         "設定相簿封面"
       ],
       "Settings": [
-        "各項設定"
+        "設定"
       ],
       "Share": [
-        "分享"
+        "共享"
+      ],
+      "Share screen": [
+        "共享螢幕"
       ],
       "Share via link": [
-        "透過連結分享"
+        "透過連結共享"
       ],
       "Sharing options": [
-        "分享可用選項"
+        "共享選項"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "顯示 ${ hiddenReplyCount } 則較早的回覆"
+      ],
+      "Show captions": [
+        "顯示字幕"
       ],
       "Show options": [
         "顯示選項"
@@ -560,6 +857,9 @@
       ],
       "Show preview": [
         "顯示預覽"
+      ],
+      "Show preview anyway": [
+        "仍顯示預覽"
       ],
       "Show timezones": [
         "顯示時區"
@@ -573,6 +873,9 @@
       "Sign out of all accounts": [
         "登出所有帳號"
       ],
+      "Simulate output device loss": [
+        "模擬輸出裝置遺失"
+      ],
       "Simulate reconnection": [
         "模擬重新連線"
       ],
@@ -582,6 +885,9 @@
       "Skip to main content": [
         "跳至主要內容"
       ],
+      "Speaker": [
+        "發言者"
+      ],
       "Special Offer": [
         "特別優惠"
       ],
@@ -590,6 +896,9 @@
       ],
       "Start meeting": [
         "開始會議"
+      ],
+      "Start meeting in browser": [
+        "在瀏覽器中開始會議"
       ],
       "Start new meeting": [
         "發起新會議"
@@ -601,7 +910,7 @@
         "開始記錄軌道統計資料"
       ],
       "Start your own meeting": [
-        "開始您自己的會議"
+        "開始自己的會議"
       ],
       "Starting…": [
         "正在啟動…"
@@ -619,7 +928,7 @@
         "停止錄製並下載影片"
       ],
       "Stop Recording Track Stats": [
-        "停止錄製軌道統計資料"
+        "停止記錄軌道統計資料"
       ],
       "Stop sharing": [
         "停止分享"
@@ -628,16 +937,25 @@
         "送出"
       ],
       "Switch or add account": [
-        "切換或是添加帳號"
+        "切換或新增帳號"
       ],
       "Tap to unblock audio playback": [
-        "輕點以解除阻擋音訊播放"
+        "輕點以解除音訊播放封鎖"
+      ],
+      "Test microphone": [
+        "測試麥克風"
+      ],
+      "Test speakers": [
+        "測試喇叭"
       ],
       "The current link will stop working.": [
         "目前的連結將停止運作。"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "變更 ${ LUMO_SHORT_APP_NAME }"
+        "切換 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Transcription": [
+        "轉錄"
       ],
       "Try again": [
         "再試一次"
@@ -654,11 +972,17 @@
       "Upgrade now": [
         "立即升級"
       ],
+      "Upload another image": [
+        "上載其它圖片"
+      ],
       "Upload another video": [
-        "上傳另一個影片"
+        "上載另一個影片"
+      ],
+      "Upload image": [
+        "上載圖片"
       ],
       "Upload video": [
-        "上傳影片"
+        "上載影片"
       ],
       "Use authentication code": [
         "使用驗證代碼"
@@ -670,7 +994,7 @@
         "使用麥克風"
       ],
       "Use recovery code": [
-        "使用復原碼"
+        "使用復原代碼"
       ],
       "Use waiting room with a paid plan": [
         "透過付費方案使用等候室"
@@ -684,11 +1008,26 @@
       "View": [
         "檢視"
       ],
+      "View ${ presenterName }’s presentation": [
+        "檢視 ${ presenterName } 的簡報"
+      ],
       "View invoice": [
         "查看帳單"
       ],
+      "View security details": [
+        "檢視安全性詳細資料"
+      ],
+      "View the presentation": [
+        "檢視簡報"
+      ],
       "View whiteboard": [
         "顯示白板"
+      ],
+      "View your presentation": [
+        "檢視您的簡報"
+      ],
+      "Virtual backgrounds": [
+        "虛擬背景"
       ],
       "Waiting room": [
         "等候室"
@@ -699,6 +1038,9 @@
       "Waiting room enabled": [
         "等候室已啟用"
       ],
+      "Whiteboard": [
+        "白板"
+      ],
       "Zoom in": [
         "放大"
       ],
@@ -706,17 +1048,38 @@
         "縮小"
       ]
     },
+    "Action for camera": {
+      "Continue without it": [
+        "不使用攝影機並繼續"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "不使用並繼續"
+      ]
+    },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "於 ${ SHEETS_APP_NAME } 開啟"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copy of ${ translatedName }"
+      ]
+    },
     "Alt": {
+      "Allow live captions": [
+        "允許即時字幕"
+      ],
       "Allow whiteboard": [
         "允許使用白板"
       ],
       "Audio settings": [
         "音訊設定"
+      ],
+      "Backgrounds": [
+        "背景"
       ],
       "Blur background": [
         "模糊背景"
@@ -733,14 +1096,32 @@
       "Copy meeting link": [
         "複製會議連結"
       ],
+      "Debug": [
+        "偵錯"
+      ],
       "Go to dashboard": [
         "前往儀表板"
+      ],
+      "Incoming video": [
+        "接收視訊"
+      ],
+      "Join and leave sounds": [
+        "加入與離開音效"
       ],
       "Leave Meeting": [
         "離開會議"
       ],
+      "Live captions": [
+        "即時字幕"
+      ],
       "Lock meeting": [
         "鎖定會議"
+      ],
+      "Meeting timer": [
+        "會議計時器"
+      ],
+      "Mirror self view": [
+        "鏡像自我畫面"
       ],
       "More options": [
         "更多選項"
@@ -763,6 +1144,9 @@
       "Save my name on this device": [
         "在此裝置上儲存我的名稱"
       ],
+      "Self view": [
+        "自我檢視"
+      ],
       "Stop recording and download.": [
         "停止錄製並下載。"
       ],
@@ -773,13 +1157,13 @@
         "切換表情符號回應"
       ],
       "Toggle participants": [
-        "移除參與者"
+        "顯示或隱藏參與者"
       ],
       "Toggle screen share": [
         "切換螢幕共享"
       ],
       "Video settings": [
-        "視頻設定"
+        "視訊設定"
       ],
       "Waiting room": [
         "等候室"
@@ -797,6 +1181,12 @@
       "Audio settings": [
         "音訊設定"
       ],
+      "Backgrounds": [
+        "背景"
+      ],
+      "Blur and personal": [
+        "模糊與個人背景"
+      ],
       "Chat": [
         "聊天"
       ],
@@ -806,11 +1196,17 @@
       "Device settings": [
         "裝置設定"
       ],
+      "Layouts": [
+        "版面配置"
+      ],
       "Meeting details": [
         "會議詳細資料"
       ],
       "Meeting rooms": [
         "會議室"
+      ],
+      "Microphone input level": [
+        "麥克風輸入音量"
       ],
       "Participants": [
         "參與者"
@@ -826,16 +1222,27 @@
       ],
       "Video settings": [
         "視訊設定"
+      ],
+      "Virtual backgrounds": [
+        "虛擬背景"
       ]
     },
     "Badge": {
       "Active": [
-        "生效"
+        "使用中"
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 桌面應用程式"
       ]
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 疑難問題"
+      ],
+      "Admin Console problem": [
+        "Admin Console 問題"
       ],
       "Application problem": [
         "應用程式問題"
@@ -862,10 +1269,10 @@
         "Docs 問題"
       ],
       "Drive problem": [
-        "雲端硬碟問題"
+        "Drive 問題"
       ],
       "Feature request": [
-        "提出新功能建議"
+        "功能建議"
       ],
       "Import / export problem": [
         "匯入/匯出問題"
@@ -877,10 +1284,10 @@
         "郵件問題"
       ],
       "Manual setup problem": [
-        "手動設置問題"
+        "手動設定問題"
       ],
       "Meet problem": [
-        "遇到問題"
+        "Meet 問題"
       ],
       "Other": [
         "其它"
@@ -904,7 +1311,7 @@
         "註冊問題"
       ],
       "Slow speed problem": [
-        "速度缓慢"
+        "速度緩慢問題"
       ],
       "Speed problem": [
         "速度問題"
@@ -1026,7 +1433,7 @@
         "南極洲"
       ],
       "Antigua and Barbuda": [
-        "安提瓜和巴布達"
+        "安地卡及巴布達"
       ],
       "Argentina": [
         "阿根廷"
@@ -1218,13 +1625,13 @@
         "衣索比亞"
       ],
       "Falkland Islands": [
-        "福克蘭群島 (馬維納斯群島)"
+        "福克蘭群島"
       ],
       "Faroe Islands": [
         "法羅群島"
       ],
       "Federated States of Micronesia": [
-        "密克羅尼西亞"
+        "密克羅尼西亞聯邦"
       ],
       "Fiji": [
         "斐濟"
@@ -1449,7 +1856,7 @@
         "蒙特內哥羅"
       ],
       "Montserrat": [
-        "蒙哲臘"
+        "蒙特塞拉特"
       ],
       "Morocco": [
         "摩洛哥"
@@ -1488,7 +1895,7 @@
         "奈及利亞"
       ],
       "Niue": [
-        "紐埃島"
+        "紐埃"
       ],
       "Norfolk Island": [
         "諾福克島"
@@ -1746,7 +2153,7 @@
         "美屬維京群島"
       ],
       "Wallis and Futuna": [
-        "瓦利斯群島和富圖那群島"
+        "瓦利斯和富圖那群島"
       ],
       "Western Sahara": [
         "西撒哈拉"
@@ -1794,68 +2201,239 @@
       ]
     },
     "Error": {
+      "A message is required when reporting copyright infringement or stolen data": [
+        "回報著作權侵害或資料遭竊時，必須填寫訊息"
+      ],
       "An error occurred": [
         "發生錯誤"
       ],
+      "Background blur failed. Turn it off and on again.": [
+        "背景模糊失敗。請將其關閉後再開啟。"
+      ],
+      "Background blur isn’t supported in this browser": [
+        "此瀏覽器不支援背景模糊"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "此瀏覽器不支援背景效果"
+      ],
+      "Background failed. Pick it again.": [
+        "背景效果失敗。請重新選擇。"
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "已達背景數量上限。請移除一個，才能再新增一個。"
+      ],
+      "Background not added. Check your connection and try again.": [
+        "背景未新增。請檢查連線，然後再試一次。"
+      ],
+      "Background not added. Try again.": [
+        "未新增背景。請再試一次。"
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "背景未移除。請檢查連線，然後再試一次。"
+      ],
+      "Background not removed. Try again.": [
+        "背景未移除。請再試一次。"
+      ],
+      "Background not saved in this browser.": [
+        "背景未儲存在此瀏覽器中。"
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "背景未載入。您目前無法新增背景。"
+      ],
+      "Bookmark password is not available": [
+        "書籤密碼無法使用"
+      ],
+      "Breakout rooms are already open": [
+        "分組討論室已開啟"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "無法關閉分組討論室。請再試一次。"
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "無法開啟分組討論室。請再試一次。"
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "相機與麥克風未啟動。請嘗試重新開啟。"
+      ],
+      "Camera blocked": [
+        "攝影機已封鎖"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "相機未啟動。請嘗試重新開啟。"
+      ],
+      "Cannot add photo to album without a valid name": [
+        "若沒有有效的名稱，無法將相片加入相簿"
+      ],
       "Cannot download a folder": [
-        "無法下載個資料夾"
+        "無法下載資料夾"
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "項目沒有有效的名稱，無法移動。請先將項目重新命名。"
       ],
       "Cannot share root folder": [
-        "無法複製根資料夾"
+        "無法共享根資料夾"
       ],
       "Cannot verify the author of this file": [
         "無法驗證此檔案的作者"
       ],
       "Cannot verify who uploaded this file": [
-        "無法驗證上傳此檔案的人"
+        "無法驗證誰上載了此檔案"
+      ],
+      "Caption language not changed. Try again.": [
+        "字幕語言未變更。請再試一次。"
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "已達字元上限。請移除部分文字，才能新增提及。"
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "已達字元上限。請移除部分文字以新增表情符號。"
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "聊天功能無法使用。請重新整理頁面以再次使用。"
+      ],
+      "Check your audio settings and try again.": [
+        "請檢查音訊設定，然後再試一次。"
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "連線中斷。重新連線後，字幕會再次開始。"
       ],
       "Copy operation aborted": [
-        "以放棄移動操作"
+        "複製操作已中止"
       ],
       "Copying item to a non-folder is not allowed": [
         "不允許將項目複製到非資料夾"
       ],
+      "Could not download the file": [
+        "無法下載檔案。"
+      ],
+      "Could not find an available name": [
+        "找不到可用的名稱"
+      ],
+      "Could not load sharing details": [
+        "無法載入共享詳細資料"
+      ],
       "Could not load the image preview: ${ message }": [
-        "無法載入照片預覽: ${ message }"
+        "無法載入圖片預覽：${ message }"
+      ],
+      "Could not read part of this file: ${ message }": [
+        "無法讀取此檔案的部分內容：${ message }"
+      ],
+      "Could not unlock the parent folder": [
+        "無法解鎖上層資料夾"
       ],
       "Could not unlock this item": [
         "無法解鎖此項目"
       ],
+      "Couldn’t admit participant. Try again.": [
+        "無法允許參與者加入。請再試一次。"
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "無法允許參與者加入。請再試一次。"
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "無法拒絕參與者。請再試一次。"
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "無法透過此喇叭播放錄音。"
+      ],
+      "Couldn’t play the test sound on this speaker.": [
+        "無法透過此喇叭播放測試音效。"
+      ],
+      "Couldn’t prepare the recording": [
+        "無法準備錄製內容"
+      ],
+      "Couldn’t start the microphone test.": [
+        "無法開始麥克風測試。"
+      ],
+      "Couldn’t upload the file.": [
+        "無法上載檔案。"
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "不允許在非資料夾中建立檔案"
+      ],
       "Creating files in non-folders is not allowed": [
-        "允許於非資料夾內創建檔案"
+        "不允許在非資料夾中建立檔案"
       ],
       "Creating folders in non-folders is not allowed": [
-        "不允許於非資料夾內創建資料夾"
+        "不允許在非資料夾中建立資料夾"
       ],
       "Device not found": [
         "找不到裝置"
       ],
+      "Download failed. Try again.": [
+        "下載失敗。請再試一次。"
+      ],
       "Email is not valid": [
-        "電郵無效"
+        "電子郵件無效"
+      ],
+      "End time must be after start time": [
+        "結束時間必須晚於開始時間"
       ],
       "Enter 6 digits": [
         "請輸入 6 位驗證碼"
       ],
+      "Enter a date": [
+        "請輸入日期"
+      ],
+      "Enter a meeting name": [
+        "請輸入會議名稱"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "請輸入 1 至 ${ maxRooms } 的數字"
+      ],
+      "Enter a time": [
+        "請輸入時間"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "請輸入整數分鐘，或留空"
+      ],
       "Enter your username without the domain (@example.com)": [
         "輸入不包含網域 (@example.com) 的使用者名稱"
       ],
+      "Event not deleted. Try again.": [
+        "事件未刪除。請再試一次。"
+      ],
+      "Expiration date cannot be in the past": [
+        "過期日期不能早於今天"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
-        "解密書籤金鑰失敗: ${ message }"
+        "解密書籤金鑰失敗：${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "無法解密書籤名稱：${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "解密書籤密碼失敗: ${ message }"
+        "解密書籤密碼失敗：${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
-        "解密內容金鑰失敗: ${ message }"
+        "解密內容金鑰失敗：${ message }"
       ],
       "Failed to decrypt item name: ${ message }": [
-        "解密失敗的項目名稱: ${ message }"
+        "無法解密項目名稱：${ message }"
+      ],
+      "Failed to decrypt node key: ${ message }": [
+        "無法解密節點金鑰：${ message }"
+      ],
+      "Failed to decrypt revision metadata": [
+        "無法解密修訂版本的中繼資料"
       ],
       "Failed to decrypt session key": [
         "解密工作階段金鑰失敗"
       ],
+      "Failed to get invitee keys": [
+        "無法取得受邀者的金鑰"
+      ],
+      "Failed to get inviter keys": [
+        "無法取得邀請者金鑰"
+      ],
       "Failed to join meeting. Please try again.": [
         "無法加入會議。請再試一次。"
+      ],
+      "Failed to load the membership": [
+        "無法載入成員資格"
+      ],
+      "Failed to load the membership data": [
+        "無法載入成員資格資料"
       ],
       "Failed to load the STL preview": [
         "無法載入 STL 預覽"
@@ -1863,41 +2441,128 @@
       "Failed to rotate personal meeting link": [
         "無法輪換個人會議連結"
       ],
+      "Failed to verify invitation": [
+        "無法驗證邀請"
+      ],
+      "Failed to verify membership": [
+        "無法驗證成員資格"
+      ],
+      "Feedback not sent. Try again.": [
+        "意見回饋未傳送。請再試一次。"
+      ],
+      "File download failed due to empty response": [
+        "因回應內容為空，檔案下載失敗"
+      ],
+      "File has no revision": [
+        "檔案沒有修訂版本"
+      ],
+      "Host not changed. Try again.": [
+        "主持人未變更。請再試一次。"
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "若您認為這是誤判，請再次嘗試加入。"
+      ],
       "Image preview not found": [
-        "查無照片預覽"
+        "查無圖片預覽"
       ],
       "Incorrect backup password. Please try again.": [
-        "備份密碼錯誤。請重新再試。"
+        "備份密碼錯誤。請再試一次。"
       ],
       "Incorrect password. Please try again.": [
         "密碼不正確。請再試一次。"
       ],
       "Incorrect second password. Please try again.": [
-        "第二密碼錯誤。請重新再試。"
+        "第二密碼錯誤。請再試一次。"
       ],
       "Invalid URL": [
-        "URL 無效"
+        "網址無效"
       ],
       "Invalid verification code": [
         "驗證碼無效"
       ],
       "Invitation not found": [
-        "未找到邀請"
+        "找不到邀請"
       ],
       "Item not found": [
         "找不到項目"
       ],
+      "Legacy public link cannot be updated. Please re-create a new public link.": [
+        "舊版公開連結無法更新。請重新建立新的公開連結。"
+      ],
+      "Link removed": [
+        "已移除連結"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "即時字幕未啟動。請開啟字幕以再試一次。"
+      ],
+      "Live captions failed": [
+        "即時字幕無法使用"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "即時字幕失敗。請開啟即時字幕再試一次。"
+      ],
+      "Live captions not updated. Try again.": [
+        "即時字幕未更新。請再試一次。"
+      ],
+      "Live captions paused": [
+        "即時字幕已暫停"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "即時字幕已停止。請開啟字幕以再試一次。"
+      ],
+      "Meeting full": [
+        "會議已滿"
+      ],
+      "Meeting link not found": [
+        "找不到會議連結"
+      ],
+      "Meeting not created. Try again.": [
+        "會議未建立。請再試一次。"
+      ],
+      "Meeting not locked. Try again.": [
+        "會議未鎖定。請再試一次。"
+      ],
+      "Meeting not unlocked. Try again.": [
+        "會議未解鎖。請再試一次。"
+      ],
+      "Meeting not updated. Try again.": [
+        "會議未更新。請再試一次。"
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "訊息未傳送。請檢查連線，然後再試一次。"
+      ],
+      "Message too long. Remove some text and try again.": [
+        "訊息過長。請移除部分文字，然後再試一次。"
+      ],
+      "Microphone blocked": [
+        "麥克風已封鎖"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "麥克風已封鎖。請在瀏覽器設定中允許使用麥克風。"
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "麥克風未啟動。請嘗試重新開啟。"
+      ],
+      "Microphone not detected": [
+        "未偵測到麥克風"
+      ],
       "Missing inviter email": [
-        "缺少邀請電子郵件"
+        "缺少邀請者電子郵件"
       ],
       "Missing signature": [
-        "簽章遺失"
+        "缺少簽名"
+      ],
+      "Missing signature for ${ signatureType }": [
+        "缺少 ${ signatureType } 的簽名"
       ],
       "Move operation aborted": [
-        "以終止移動操作"
+        "移動操作已中止"
       ],
       "Moving item to a non-folder is not allowed": [
         "不允許將項目移動到非資料夾"
+      ],
+      "Moving root item is not allowed": [
+        "不允許移動根項目"
       ],
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "名稱長度最多為 ${ MAX_NODE_NAME_LENGTH } 個字元"
@@ -1905,17 +2570,59 @@
       "Name must not be empty": [
         "名稱不得留空"
       ],
+      "No camera detected": [
+        "未偵測到相機"
+      ],
+      "No file data was received. Please try again.": [
+        "未收到檔案資料。請再試一次。"
+      ],
+      "No microphone detected": [
+        "未偵測到麥克風"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "麥克風測試無法載入雜訊消除功能，因此播放錄音時不會套用。"
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "雜訊消除功能已停止運作並關閉。請在音訊設定中重新開啟。"
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "由於裝置執行緩慢，雜訊消除已關閉。請在音訊設定中重新開啟。"
+      ],
       "Not a valid number": [
         "號碼無效"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "您的 ${ DRIVE_APP_NAME } 儲存空間不足。"
+      ],
+      "Not enough storage space to record. Free up space and try again.": [
+        "儲存空間不足，無法錄製。請釋放空間，然後再試一次。"
+      ],
+      "Not sent. Check your connection.": [
+        "未傳送。請檢查您的連線。"
+      ],
+      "Only admins can convert external invitations": [
+        "只有管理員可以轉換外部邀請"
+      ],
+      "Only part of the meeting was recorded.": [
+        "這場會議只有部分內容被錄製下來。"
+      ],
       "Operation aborted": [
-        "操作取消"
+        "操作已中止"
       ],
       "Operation failed, try again later": [
         "作業失敗。稍後再試。"
       ],
+      "Part of the file appears to be corrupted": [
+        "檔案的部分內容似乎已損毀"
+      ],
       "Passwords do not match": [
         "密碼不一致"
+      ],
+      "Paste the full meeting link": [
+        "請貼上完整的會議連結"
+      ],
+      "Personal meeting not created.": [
+        "無法建立個人會議。"
       ],
       "Photo is already in the target album": [
         "照片已存在於目標相簿中"
@@ -1923,14 +2630,53 @@
       "Photo not found": [
         "找不到照片"
       ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "請選擇 JPEG、PNG 或 WebP 圖片。"
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "子母畫面失敗。請再試一次。"
+      ],
+      "Reaction not sent. Try again.": [
+        "表情回應未傳送。請再試一次。"
+      ],
+      "Recording didn’t start. Try again.": [
+        "錄製未開始。請再試一次。"
+      ],
+      "Recording not deleted. Try again.": [
+        "錄製內容未刪除。請再試一次。"
+      ],
+      "Recording stopped because it could not be saved. We kept it up to this point.": [
+        "錄製已停止，因為無法儲存。到目前為止的內容已保留。"
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "錄製意外停止。請開始新的錄製以繼續。"
+      ],
+      "Renaming root item is not allowed": [
+        "不允許重新命名根項目"
+      ],
       "Request aborted": [
         "請求已中止"
       ],
       "Request timed out": [
-        "需求逾時"
+        "請求逾時"
+      ],
+      "Room name not updated. Try again.": [
+        "會議室名稱未更新。請再試一次。"
+      ],
+      "Room not deleted. Try again.": [
+        "會議室未刪除。請再試一次。"
       ],
       "Screen share is not supported on mobile browsers": [
         "行動瀏覽器不支援畫面共享"
+      ],
+      "Screen share is not supported on your device": [
+        "您的裝置不支援螢幕共享"
+      ],
+      "Send or remove the attached file first": [
+        "請先傳送或移除附加的檔案"
+      ],
+      "Setting not saved. Try again.": [
+        "設定未儲存。請再試一次。"
       ],
       "Signature is missing": [
         "缺少簽名"
@@ -1938,17 +2684,23 @@
       "Signature verification failed": [
         "簽名驗證失敗"
       ],
+      "Signature verification failed: ${ errorMessage }": [
+        "簽名驗證失敗：${ errorMessage }"
+      ],
       "Signature verification for ${ signatureType } failed": [
-        "失敗替 ${ signatureType } 簽名驗證"
+        "${ signatureType } 的簽名驗證失敗"
       ],
       "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
-        "失敗替 ${ signatureType } 簽名驗證: ${ errorMessage }"
+        "${ signatureType } 的簽名驗證失敗：${ errorMessage }"
       ],
       "Some file data failed to upload. Please try again.": [
-        "部分檔案上載失敗。請稍後再試。"
+        "部分檔案資料上載失敗。請再試一次。"
       ],
       "Some file parts failed to upload. Please try again.": [
-        "檔案部分上傳失敗。請稍後再試。"
+        "部分檔案內容上載失敗。請再試一次。"
+      ],
+      "Some invitations could not be loaded": [
+        "無法載入部分邀請"
       ],
       "Some items could not be loaded": [
         "無法載入部分項目"
@@ -1956,17 +2708,50 @@
       "Something went wrong": [
         "發生錯誤"
       ],
+      "Something went wrong while saving it.": [
+        "儲存時發生錯誤。"
+      ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "發生錯誤，請${ refresh }以繼續。如果您仍看到此錯誤訊息，請聯絡我們的${ supportTeam }。"
       ],
       "Something went wrong. Please try again.": [
-        "發生錯誤，請稍後再試。"
+        "發生錯誤，請再試一次。"
       ],
       "The email addresses do not match": [
-        "電子郵件位址不相符"
+        "電子郵件地址不相符"
+      ],
+      "The file is empty": [
+        "檔案是空的"
+      ],
+      "The host didn’t admit you": [
+        "主持人未允許您加入"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "主持人未及時准許您加入。請傳送新的加入要求。"
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "連結可能不完整或已過期。請檢查連結，或開始新會議。"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "無法結束會議。請檢查連線，然後再試一次。"
+      ],
+      "The message could not be sent. Try again.": [
+        "無法傳送訊息。請再試一次。"
+      ],
+      "The participant could not be moved. Try again.": [
+        "無法移動參與者。請再試一次。"
+      ],
+      "The selected microphone is no longer available.": [
+        "所選的麥克風已無法使用。"
+      ],
+      "The uploaded file does not match the original. Please try again.": [
+        "上傳的檔案與原始檔案不符。請再試一次。"
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "此表情符號無法作為回應。請選擇另一個。"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "此欄位還剩下 ${ maximumLength } 個字元。"
+        "此欄位超過 ${ maximumLength } 個字元的上限。"
       ],
       "This field is required": [
         "此欄位必填"
@@ -1975,31 +2760,73 @@
         "此欄位至少須有 ${ minimumLength } 個字元。"
       ],
       "This file has missing crypto material": [
-        "此檔案缺乏密鑰元件"
+        "此檔案缺少加密資料"
       ],
       "This file has no version available to download": [
         "此檔案無可下載版本"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "此檔案太大。檔案大小上限為 ${ maxSize }。"
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "此檔案太大。請選擇小於 ${ maxMegabytes } MB 的檔案。"
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "檔案名稱過長。請重新命名圖片，然後再試一次。"
+      ],
       "This file version could not be uploaded": [
-        "此檔案的版本紀錄無法被上傳"
+        "無法上傳此檔案版本"
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "無法開啟這張圖片。請選擇其它圖片。"
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "這張圖片太大。請選擇寬度和高度不超過 ${ maxEdge } 像素的圖片。"
       ],
       "This item has no image preview": [
-        "此項目無可預覽的項目"
+        "此項目沒有圖片預覽"
       ],
       "This item is no longer shared": [
         "此項目已停止共享"
       ],
       "This item is not shared": [
-        "此項目未被共享"
+        "此項目未共享"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "此會議需要最新版本的 ${ MEET_APP_NAME }。請重新載入頁面並再試一次。如果仍無法解決，主持人必須結束會議並重新開始。"
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "此訊息太長。請縮短內容，然後再試一次。"
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "若要共享螢幕，請在瀏覽器設定中允許，然後重新加入通話。"
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "如要使用，請在瀏覽器設定中允許使用，然後重新加入通話。"
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "若要使用相機，請在瀏覽器設定中允許，然後重新加入通話。"
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "若要使用麥克風，請在瀏覽器設定中允許麥克風存取，然後重新加入通話。"
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "嘗試次數過多。請稍等片刻，然後再試一次。"
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "訊息過多。請稍候片刻，然後再試一次。"
       ],
       "Too many server errors, please try again later": [
         "太多伺服器錯誤，請稍後再試"
       ],
       "Too many server requests, please try again later": [
-        "太多伺服器查詢，請稍後再試"
+        "伺服器請求過多，請稍後再試"
       ],
       "Try using only letters, numerals, and _.-": [
         "嘗試僅使用字母、數字與 _.-"
+      ],
+      "Turn live captions off and on again.": [
+        "請關閉即時字幕，然後再開啟。"
       ],
       "Unknown error": [
         "未知錯誤"
@@ -2010,34 +2837,64 @@
       "Username must end with a letter or digit": [
         "使用者名稱的結尾必須為字母或數字"
       ],
+      "Verification keys are not available": [
+        "驗證金鑰無法使用"
+      ],
       "Verification keys for ${ signatureType } are not available": [
-        "無可用於 ${ signatureType } 種類的金鑰驗證"
+        "沒有可用於 ${ signatureType } 的驗證金鑰"
+      ],
+      "Wait for the attached file to be sent": [
+        "請等待附加檔案傳送完成"
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "等候室設定未儲存。請再試一次。"
       ],
       "We couldn’t send a verification code using this method.": [
         "我們無法使用此方法傳送驗證碼。"
       ],
+      "Whiteboard could not be opened. Try again.": [
+        "無法開啟白板。請再試一次。"
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "錯誤的恢復短語。重試或使用其它復原方法。"
+        "復原短語錯誤。請再試一次或改用其它復原方法。"
+      ],
+      "You can create public links for your own files only": [
+        "您只能為自己的檔案建立公開連結"
+      ],
+      "You can only leave items that are shared with you": [
+        "只能退出與您共享的項目"
+      ],
+      "You can only upload a new version to a file": [
+        "您只能為檔案上載新版本"
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "僅能為您加入過的會議傳送意見回饋。"
       ],
       "You can update a public link for your own files only": [
         "您只能更新您的檔案公開連結"
       ],
       "You do not have access to this item": [
-        "您沒有權限訪問此項目"
+        "您沒有存取此項目的權限"
       ],
       "You do not have access to this shared item": [
-        "您沒有權限訪問此共享的項目"
+        "您沒有此共享項目的存取權限"
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "您的瀏覽器儲存空間不足。我們已將錄影儲存至此時間點。"
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
-        "您裝置的時鐘似乎不同步。請檢查您的系統時間，然後再試一次。"
+        "您裝置的時鐘似乎不同步。請檢查系統時間，然後再試一次。"
+      ],
+      "Your microphone is busy. Close other apps or tabs using it, then try again.": [
+        "麥克風忙碌中。請關閉正在使用麥克風的其它應用程式或索引標籤，然後再試一次。"
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "您傳送檔案的速度太快。請稍等片刻，然後再試一次。"
       ]
     },
     "Error message": {
       "App currently unavailable": [
-        "App 目前無法使用"
+        "應用程式目前無法使用"
       ],
       "Error: ${ errorMessage }": [
         "錯誤：${ errorMessage }"
@@ -2055,7 +2912,7 @@
         "發生錯誤"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "切換至網頁版，以使用${ MAIL_APP_NAME }或${ CALENDAR_APP_NAME }。"
+        "切換至網頁版，以使用 ${ MAIL_APP_NAME } 或 ${ CALENDAR_APP_NAME }。"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "我們無法載入此頁面。請重新整理頁面或檢查您的網際網路連線。"
@@ -2068,15 +2925,30 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "使用您的安全金鑰進行身份驗證時出現問題。請再試一次。"
+        "使用您的安全金鑰驗證時發生錯誤。請再試一次。"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "安全性金鑰要求已取消或逾時。請再試一次。"
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "此瀏覽器不支援安全性金鑰。請改用其它瀏覽器。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "您的裝置無法完成安全性金鑰要求。請再試一次，或改用其它登入方式。"
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "插入連結到您 ${ BRAND_NAME } 帳號的安全金鑰。"
+        "插入連結到您的 ${ BRAND_NAME } 帳號的安全金鑰。"
       ],
       "Security key": [
         "安全金鑰"
+      ],
+      "Still waiting?": [
+        "還在等待嗎？"
+      ],
+      "Touch your security key to continue.": [
+        "請觸碰您的安全性金鑰以繼續。"
       ]
     },
     "fido2: Label": {
@@ -2106,16 +2978,16 @@
         "位元組"
       ],
       "Gigabyte": [
-        "Gigabytes"
+        "十億位元組"
       ],
       "Kilobyte": [
         "千位元組"
       ],
       "Megabyte": [
-        "Megabytes"
+        "百萬位元組"
       ],
       "Terabyte": [
-        "Terabytes"
+        "兆位元組"
       ]
     },
     "Font face option": {
@@ -2123,7 +2995,7 @@
         "系統預設值"
       ],
       "Theme font": [
-        "選擇布景主題字體"
+        "布景主題字型"
       ]
     },
     "Font size option": {
@@ -2182,11 +3054,14 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 應用程式"
+      ],
       "CAPTCHA": [
-        "CAPTCHA 驗證碼"
+        "CAPTCHA"
       ],
       "Email": [
-        "電郵"
+        "電子郵件"
       ],
       "Manual": [
         "手動"
@@ -2202,29 +3077,74 @@
       " and ": [
         " 及 "
       ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } 人具有存取權，但未加入通話"
+      ],
       "${ fileName }: full-size image": [
         "${ fileName }：完整大小圖片"
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }：低解析度預覽"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } 與 ${ secondSpeakerName } 為目前的發言者"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }。會議人數即將額滿"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }。會議人數已滿"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "您尚無法使用 ${ LUMO_SHORT_APP_NAME } 表情符號回應"
+      ],
       "${ maxParticipants } participant limit reached": [
         "已達 ${ maxParticipants } 位參與者限制"
       ],
       "${ MEET_APP_NAME } needs access so others can see and hear you during the call. You can turn your camera or microphone off at any time.": [
-        "${ MEET_APP_NAME } 需要存取權限，以便他人在通話期間能看到您並聽到您的聲音。您隨時可以關閉您的相機或麥克風。"
+        "${ MEET_APP_NAME } 需要存取權限，以便他人在通話期間看到您並聽到您的聲音。您隨時可以關閉相機或麥克風。"
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME } 需要相機存取權限，以便其他人在通話期間看到您。您可以隨時關閉此權限。"
+        "${ MEET_APP_NAME } 需要相機存取權限，以便其他人在通話期間看到您。您可以隨時關閉相機。"
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
         "${ MEET_APP_NAME } 需要麥克風存取權限，以便其他人在通話期間聽到您的聲音。您可以隨時關閉此權限。"
+      ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "${ MEET_APP_NAME } 需要螢幕錄製存取權限，才能在通話期間共享螢幕。允許後，macOS 會要求您重新開啟應用程式。"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } 需要 WebAssembly，但此瀏覽器已將其關閉或無法使用。請開啟它，或改用其它瀏覽器。"
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } 需要使用 WebRTC，但此瀏覽器已停用或封鎖了 WebRTC。請將其開啟、關閉會封鎖它的延伸功能，或改用其它瀏覽器。"
+      ],
+      "${ meetingName } has ended": [
+        "${ meetingName } 已結束"
+      ],
+      "${ mlsMemberCount } member": [
+        "${ mlsMemberCount } 位成員"
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "${ participantCount } 位參與者已連線，但安全性群組中有 ${ mlsMemberCountText }。這可能是有人加入或離開時暫時發生的情況。"
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
         "${ participantName } 和其他 ${ otherParticipantsCount } 人正在錄製"
       ],
       "${ participantName } is recording": [
         "${ participantName } 正在錄製"
+      ],
+      "${ participantName } joined": [
+        "${ participantName } 加入"
+      ],
+      "${ participantName } left": [
+        "${ participantName } 離開"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "已將 ${ participantName } 移至 ${ roomLabel }"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } 啟動了白板"
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (您) 正在進行簡報"
@@ -2241,26 +3161,80 @@
       "${ replyCount } reply": [
         "${ replyCount } 個回覆"
       ],
+      "${ senderNameNode } mentioned you": [
+        "${ senderNameNode } 提及您"
+      ],
+      "${ spotlightParticipantName } is the active speaker": [
+        "${ spotlightParticipantName } 是目前的發言者"
+      ],
       "${ totalParticipantCount } of up to ${ maxParticipants } participants": [
         "${ totalParticipantCount } 位，最多 ${ maxParticipants } 位參與者"
       ],
       "${ totalParticipantCount } participant": [
         "${ totalParticipantCount } 位參與者"
       ],
+      "${ waitingRoomParticipantsCount } person is waiting": [
+        "${ waitingRoomParticipantsCount } 位正在等候"
+      ],
       "(You)": [
-        "(您)"
+        "（您）"
       ],
       "1 reply draft": [
         "1 個回覆草稿"
       ],
+      "A participant is presenting": [
+        "有參與者正在簡報"
+      ],
+      "A participant joined": [
+        "有參與者加入"
+      ],
+      "A participant left": [
+        "有參與者離開"
+      ],
+      "A participant started the whiteboard": [
+        "有參與者開啟了白板"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "電話號碼僅能用於驗證一組 ${ BRAND_NAME } 帳號"
+        "電話號碼僅能用於驗證一個 ${ BRAND_NAME } 帳號"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "VPN、瀏覽器延伸功能或公司、學校網路經常會造成此問題。"
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "可能是 VPN、防火牆或您的網路封鎖了連線，或我們的服務目前忙碌。"
+      ],
+      "Adding ${ name }": [
+        "正在新增 ${ name }"
+      ],
+      "Admit": [
+        "允許"
+      ],
+      "Admitting": [
+        "允許中"
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "進階模式：調整每個模糊常數，然後按一下「套用」重建預覽。覆寫值優先於檔案與 Unleash 的值。"
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "更新後，您的 Mac 可能會要求輸入密碼。請輸入用於解鎖 Mac 的密碼，然後按一下「Always Allow」以保持登入。${ learnMore }"
       ],
       "All your changes will be lost.": [
         "一切您所作的變更將會消失。"
       ],
+      "Allow camera access to preview your background": [
+        "允許相機存取以預覽您的背景"
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "匿名 ${ particle } ${ participantNumber }"
+      ],
+      "Anyone with the link can join immediately": [
+        "任何擁有連結的人都可以立即加入"
+      ],
+      "App didn't open?": [
+        "應用程式未開啟？"
+      ],
+      "Approve participants before they can join": [
+        "參與者必須先經過核准才能加入"
       ],
       "Are you sure you want to discard your changes?": [
         "您確定要捨棄所作的變更嗎？"
@@ -2269,22 +3243,58 @@
         "您確定要離開嗎？"
       ],
       "Are you sure you want to stop recording?": [
-        "你確定你想要停止錄製？"
+        "您確定要停止錄製嗎？"
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "請要求主持人解鎖會議，以便您加入。"
       ],
       "Attention required": [
-        "需要您的處理"
+        "需要注意"
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "音訊已停止運作。您與其他參與者都無法聽見彼此。"
+      ],
+      "Author is not provided on public link": [
+        "公開連結未提供作者"
+      ],
+      "Available with a paid plan": [
+        "適用於付費方案"
+      ],
+      "Background blur initializing": [
+        "背景模糊初始化中"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "根據您的問題，AI 助理可能會先詢問更多資訊或提供解決方案，再將您轉接給真人顧問。${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "在申請一組新的驗證碼之前，請檢查您的垃圾郵件資料夾以及 ${ strong } 的位址正確無誤。"
+        "在要求新驗證碼之前，請檢查您的垃圾郵件資料夾，並確認 ${ strong } 是正確的位址。"
+      ],
+      "Breakout rooms are closing": [
+        "分組討論室即將關閉"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "分組討論室將於 ${ countdown } 後關閉"
+      ],
+      "Breakout rooms opened": [
+        "分組討論室已開啟"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "繼續留在會議中，即代表您確認並同意被錄製。"
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "即表示您同意我們的${ termsLink }和${ privacyLink }。"
+        "即表示您同意我們的 ${ termsLink } 和 ${ privacyLink }。"
       ],
       "camera": [
         "相機"
+      ],
+      "Camera effects": [
+        "相機效果"
+      ],
+      "Camera is starting": [
+        "相機正在啟動"
+      ],
+      "Captions on": [
+        "字幕已開啟"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "變更已暫存。套用以使用新的常數重建預覽。"
@@ -2292,17 +3302,38 @@
       "Chat with everyone": [
         "與所有人聊天"
       ],
+      "Check that you copied the full meeting link and try again.": [
+        "請確認已複製完整的會議連結，然後再試一次。"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "請檢查 Wi-Fi 或行動數據，然後再試一次。"
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "按一下「重新傳送驗證碼」向 ${ strong } 傳送新的驗證碼。如此手機號碼不正確，請按一下「編輯」作出修正。"
+        "按一下「要求新驗證碼」，即可將新驗證碼傳送至 ${ strong }。若此手機號碼不正確，請按一下「編輯」加以更正。"
+      ],
+      "Connect a camera or check your system settings.": [
+        "請連接攝影機或檢查系統設定。"
+      ],
+      "Connect a microphone or check your system settings.": [
+        "連接麥克風或檢查系統設定。"
+      ],
+      "Connection lost": [
+        "連線中斷"
       ],
       "Connection lost. Reconnecting…": [
         "連線已中斷。正在重新連線…"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "連線中斷。重新連線前，白板為唯讀狀態。"
       ],
       "Copied to clipboard": [
         "已複製到剪貼簿"
       ],
       "Could not access the camera.": [
         "無法存取相機。"
+      ],
+      "Could not load the file": [
+        "無法載入檔案"
       ],
       "Could not start recording.": [
         "無法開始錄製。"
@@ -2311,10 +3342,10 @@
         "國家代碼"
       ],
       "Create an account": [
-        "創建帳戶"
+        "建立帳號"
       ],
       "Create an account to host meetings with up to 50 participants.": [
-        "創建帳號以主持最多 50 位參與者的會議。"
+        "建立帳號以主持最多 50 位參與者的會議。"
       ],
       "Created on ${ formattedDate }": [
         "建立於 ${ formattedDate }"
@@ -2322,8 +3353,11 @@
       "Custom combination": [
         "自訂組合"
       ],
+      "Debug": [
+        "偵錯"
+      ],
       "Decrypting meetings...": [
-        "正在解密會議……"
+        "正在解密會議…"
       ],
       "Default - ${ systemDefault.label }": [
         "預設 - ${ systemDefault.label }"
@@ -2332,25 +3366,34 @@
         "預設 - 系統預設"
       ],
       "Delete event": [
-        "刪除活動"
+        "刪除事件"
       ],
       "Delete room": [
-        "刪除房間"
+        "要刪除會議室嗎？"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "折扣以標準月繳價格計算。帳單週期結束時，訂閱將以標準年繳價格續訂。"
       ],
       "Download current logs": [
-        "下載最近的日誌"
+        "下載目前的日誌"
       ],
       "Each code can only be used once": [
         "每個代碼都只能使用一次"
       ],
       "Edit email address": [
-        "編輯電子郵件位址"
+        "編輯電子郵件地址"
+      ],
+      "Enable the camera to preview the custom background.": [
+        "啟用攝影機以預覽自訂背景。"
       ],
       "End Meeting for everyone?": [
         "為所有人結束會議？"
       ],
       "End the meeting for everyone?": [
         "要為所有人結束會議嗎？"
+      ],
+      "End to end encrypted chat": [
+        "端對端加密的聊天"
       ],
       "End-to-end encryption is active for audio and video.": [
         "音訊與視訊已啟用端對端加密。"
@@ -2361,35 +3404,65 @@
       "End-to-end encryption is active for this chat.": [
         "此聊天已啟用端對端加密。"
       ],
+      "enter": [
+        "Enter"
+      ],
       "Enter code": [
         "輸入代碼"
       ],
       "Enter the code from your authenticator app": [
-        "輸入驗證應用程式中的驗證代碼"
+        "輸入驗證 app 中的代碼"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "驗證碼已傳送至 ${ destinationText }，請在下方輸入。"
+        "請輸入傳送至 ${ destinationText } 的驗證碼。"
       ],
       "Enter verification code. Digit ${ digit }.": [
         "輸入驗證碼。第 ${ digit } 位數字。"
       ],
       "Enter your own password (as organization admin).": [
-        "輸入您的個人密碼 (組織機構管理員身份)。"
+        "輸入您自己的密碼（作為組織管理員）。"
       ],
       "Enter your own password (as trusted contact).": [
         "輸入您自己的密碼（作為受信任聯絡人）。"
       ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Epoch ${ epoch } 發生錯誤"
+      ],
+      "Event deleted": [
+        "事件已刪除"
+      ],
       "Everyone has been disconnected from the call.": [
         "所有人的通話連線皆已中斷。"
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "會議中的每個人都能使用白板。"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "會議中所有人的白板內容都會被刪除。"
+      ],
+      "Expires in ${ formattedCountdown }": [
+        "將於 ${ formattedCountdown } 後過期"
+      ],
       "Failed to apply background blur": [
         "無法套用背景模糊"
+      ],
+      "Failed to apply custom background": [
+        "無法套用自訂背景"
       ],
       "Failed to update meeting name": [
         "更新會議名稱失敗"
       ],
       "Failed to update meeting schedule": [
         "無法更新會議排程"
+      ],
+      "File no longer available": [
+        "檔案已無法使用"
       ],
       "Free meeting": [
         "免費會議"
@@ -2403,17 +3476,47 @@
       "Get a secure meeting link then add it to your calendar": [
         "取得安全會議連結，然後將其新增至您的行事曆"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "取得 ${ protonMeet } 桌面應用程式"
+      ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "使用 ${ protonMeet } 桌面應用程式以獲得最佳體驗"
+      ],
+      "Get the desktop app": [
+        "取得桌面應用程式"
+      ],
       "Host": [
-        "主持"
+        "主持人"
+      ],
+      "Host has another meeting in progress": [
+        "主持人有另一場會議正在進行"
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "主持人已為此會議停用即時字幕。"
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "主持您自己的安全會議。在 ${ MEET_APP_NAME } 中開始通話並共享連結，即可邀請任何人加入。簡單、安全且免費。"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "若您在創建帳號時遇上問題，請聯絡我們。我們將會於一個工作天內處理您的申請。"
+        "若您在建立帳號時遇到問題，請提出邀請申請，我們會在一個工作天內回覆。"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "若您在收件匣中找不到該電郵，請查看「垃圾郵件」資料夾。"
+        "若您在收件匣中找不到這封電子郵件，請檢查垃圾郵件資料夾。"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "如果您無法存取驗證 app，可使用設定雙重身分驗證時提供的 16 組備份復原代碼中的 1 組。 ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "在分組討論室中"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "在分組討論室 · ${ roomLabel }"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "在 Firefox 中，開啟 ${ configPage } 並將 ${ preference } 設為 ${ value }。"
+      ],
+      "Incoming video off": [
+        "接收視訊已關閉"
       ],
       "Internet connection lost": [
         "網際網路連線中斷"
@@ -2445,11 +3548,20 @@
       "Loading ${ appName }": [
         "正在載入 ${ appName }"
       ],
+      "Loading attachment": [
+        "正在載入附件"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加載行事曆，請稍後。你將會在新的瀏覽視窗中連接到我們的行程平臺。"
+        "正在載入行事曆，請稍候。您將在新的索引標籤中重新導向至我們的行程安排平台 Calendly。"
+      ],
+      "Loading captions…": [
+        "正在載入字幕…"
+      ],
+      "Loading meeting details...": [
+        "正在載入會議詳細資料…"
       ],
       "Loading meetings...": [
-        "正在載入會議……"
+        "正在載入會議…"
       ],
       "Loading preview": [
         "正在載入預覽"
@@ -2457,11 +3569,20 @@
       "Loading recordings…": [
         "正在載入錄影…"
       ],
+      "Loading video…": [
+        "正在載入影片…"
+      ],
       "Loading...": [
-        "載入中‧‧‧"
+        "載入中…"
       ],
       "Loading…": [
         "正在載入…"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "日誌可協助我們瞭解問題發生前的情況。日誌會包含應用程式動作和錯誤訊息，但不會包含訊息內容。"
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "讓已上載的影片或您的即時攝影機畫面循環播放，並經過背景模糊處理。"
       ],
       "Lower participant's hand": [
         "放下參與者的手"
@@ -2472,14 +3593,20 @@
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
         "無限制地召開會議。升級以移除 1 小時限制並主持最多 100 位參與者的會議。"
       ],
+      "Meeting almost full": [
+        "會議人數即將額滿"
+      ],
       "Meeting ended": [
         "會議已結束"
+      ],
+      "Meeting full": [
+        "會議人數已額滿"
       ],
       "Meeting full (${ maxParticipants } participants)": [
         "會議已滿（${ maxParticipants } 位參與者）"
       ],
       "Meeting is decrypting...": [
-        "會議正在解密……"
+        "會議正在解密…"
       ],
       "Meeting link": [
         "會議連結"
@@ -2489,6 +3616,9 @@
       ],
       "Meeting recordings aren’t supported in Firefox.": [
         "Firefox 不支援會議錄製。"
+      ],
+      "Meeting recordings aren’t supported in Safari private mode.": [
+        "Safari 私有模式不支援會議錄製。"
       ],
       "Meeting time is up": [
         "會議時間已到"
@@ -2502,17 +3632,32 @@
       "Member": [
         "成員"
       ],
+      "Mention from ${ senderName }": [
+        "來自 ${ senderName } 的提及"
+      ],
       "Message actions": [
         "訊息動作"
       ],
       "Message from ${ participantName }": [
         "來自 ${ participantName } 的訊息"
       ],
+      "Message sent to all rooms": [
+        "訊息已傳送至所有討論室"
+      ],
       "microphone": [
         "麥克風"
       ],
       "Microphone effects": [
         "麥克風效果"
+      ],
+      "Microphone is starting": [
+        "麥克風正在啟動"
+      ],
+      "More options": [
+        "更多選項"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "正在前往 ${ roomLabel }…"
       ],
       "Mute microphone": [
         "靜音麥克風"
@@ -2521,13 +3666,13 @@
         "我的會議"
       ],
       "My rooms": [
-        "我的房間"
+        "我的會議室"
       ],
       "New": [
-        "加入"
+        "新增"
       ],
       "New host": [
-        "新主机"
+        "新主持人"
       ],
       "New reply": [
         "新回覆"
@@ -2541,8 +3686,11 @@
       "No microphone detected": [
         "未偵測到麥克風"
       ],
+      "No one can use the whiteboard": [
+        "沒有人可以使用白板。"
+      ],
       "No publications": [
-        "無相關論文發表"
+        "無發布項目"
       ],
       "No recordings found on this device.": [
         "在此裝置上找不到任何錄影。"
@@ -2554,19 +3702,46 @@
         "找不到相符的結果"
       ],
       "No search results": [
-        "沒有可顯示的搜索結果"
+        "沒有搜尋結果"
       ],
       "No speaker detected": [
         "未偵測到揚聲器"
       ],
+      "notify everyone here": [
+        "通知這裡所有人"
+      ],
+      "Now using ${ first } and ${ second }.": [
+        "現在使用 ${ first } 和 ${ second }。"
+      ],
+      "Now using ${ first }, ${ second } and ${ third }.": [
+        "現在使用 ${ first }、${ second } 和 ${ third }。"
+      ],
+      "Now using ${ first }.": [
+        "現在使用 ${ first }。"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "在公司或學校網路上，請洽 IT 人員允許 ${ MEET_APP_NAME } 通話"
+      ],
       "Only meetings you created appear here": [
         "只有您建立的會議會顯示在此處"
       ],
+      "Open the window you want to share, then try again.": [
+        "開啟您要共享的視窗，然後再試一次。"
+      ],
       "Optional": [
-        "選項"
+        "選填"
       ],
       "Other accounts": [
-        "其他帳號"
+        "其它帳號"
+      ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "其他人已經可以看到您的螢幕。顯示預覽可能會產生無限鏡像效果。"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "其他與會者會聽到您。可隨時關閉麥克風。"
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "其他與會者會看到您。可隨時關閉攝影機。"
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "我們端對端加密的會議可保護隱私並賦予真正自由的表達。"
@@ -2577,20 +3752,50 @@
       "Participant": [
         "參與者"
       ],
+      "Participant counts don’t match": [
+        "參與者人數不符"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "參與者會平均分配到各討論室。"
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "參與者可以開啟即時字幕。您可在「顯示」中開啟自己的字幕。"
+      ],
+      "Participants can’t use live captions": [
+        "參與者無法使用即時字幕"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "「參與者」顯示目前已連線的人員。「MLS 成員」顯示會議安全性群組中包含的成員。這些數字可能短暫不同，但這次差異持續的時間比預期更久。"
+      ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "貼上您的 ${ MEET_APP_NAME } 連結以加入安全會議"
       ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "請${ downloadLink }並安裝應用程式，然後在 ${ MEET_APP_NAME } 應用程式中再按一下「加入」。"
+      ],
       "Please ask the owner to directly invite you to the document.": [
-        "請詢問擁有者直接邀請至文件。"
+        "請要求擁有者直接邀請您加入文件。"
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "請啟用您 ${ microphoneLinkButton }${ andString }${ cameraLinkButton } 的存取權以獲得最佳體驗。"
       ],
+      "Please enable access to your camera for the best experience.": [
+        "請啟用相機的存取權限，以獲得最佳體驗。"
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "請啟用麥克風與相機的存取權限，以獲得最佳體驗。"
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "請啟用麥克風存取權限，以獲得最佳體驗。"
+      ],
       "Please open the document to view it.": [
         "請開啟文件以瀏覽。"
       ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "請更新 ${ MEET_APP_NAME } 以繼續使用應用程式。 ${ downloadUpdate }"
+      ],
       "Please use another browser or download the file.": [
-        "請使用其他瀏覽器或下載檔案。"
+        "請使用其它瀏覽器或下載檔案。"
       ],
       "Please wait till your changes are synced with the server.": [
         "請等待您的變更與伺服器同步。"
@@ -2599,13 +3804,13 @@
         "連線品質不佳"
       ],
       "Premium meeting": [
-        "頂級質子版會議"
+        "進階版會議"
       ],
       "Presenting": [
         "正在簡報"
       ],
       "Preview failed to be loaded": [
-        "連結載入失敗"
+        "預覽載入失敗"
       ],
       "Preview for this file type is currently not supported on this browser.": [
         "目前不支援在這個瀏覽器中預覽這個類型的檔案。"
@@ -2614,13 +3819,16 @@
         "不支援預覽此檔案類型"
       ],
       "Preview of documents is not yet supported.": [
-        "預覽分享尚未支援。"
+        "尚未支援文件預覽。"
+      ],
+      "Preview unavailable": [
+        "無法預覽"
       ],
       "privacy": [
         "隱私"
       ],
       "Public sharing of documents is not yet supported.": [
-        "公開分享尚未支援。"
+        "尚未支援公開分享文件。"
       ],
       "Quick reactions": [
         "快速反應"
@@ -2628,11 +3836,20 @@
       "Reactions": [
         "反應"
       ],
+      "Reconnected": [
+        "已重新連線"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "重新連線失敗。請檢查網路連線，然後重新加入。"
+      ],
+      "Reconnecting…": [
+        "正在重新連線…"
+      ],
       "Record your meetings": [
         "錄製您的會議"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "並排錄製您的原始相機摘要與產品背景模糊畫面。停止錄製會下載這兩個片段。"
+        "並排錄製您的原始相機畫面與正式環境的背景模糊效果。停止錄製會下載這兩段影片。"
       ],
       "Recording": [
         "錄製中"
@@ -2644,7 +3861,7 @@
         "正在錄製"
       ],
       "Recording will begin and attendees will be notified.": [
-        "將會開始錄製，並通知與會者。"
+        "將會開始錄製，並通知參與者。"
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
         "錄影已儲存在您的瀏覽器中。下載任何您想保留的內容，它們會在 30 天後被自動刪除。"
@@ -2656,13 +3873,25 @@
         "重新整理音訊與視訊軌道"
       ],
       "Refresh screen share track": [
-        "重新整理螢幕共享軌道"
+        "重新整理螢幕共享軌"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "重新整理此頁面或${ link }將自動解決大部分問題。"
       ],
+      "Rejecting": [
+        "拒絕中"
+      ],
       "Restore": [
         "還原"
+      ],
+      "Returning to the main room…": [
+        "正在返回主會議室…"
+      ],
+      "Room deleted": [
+        "會議室已刪除"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "讓您的即時攝影機畫面經過自訂背景處理器。上載圖片以作為背景。"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "安排您的下次會議。建立一個帳號，以便使用您的行事曆安排會議。"
@@ -2674,13 +3903,37 @@
         "選取麥克風"
       ],
       "Select a participant to assign as the new host before you go: ": [
-        "在您離開前，請選取一位參與者指派為新 host "
+        "在您離開前，請選取一位參與者指派為新主持人： "
       ],
       "Select a speaker": [
         "選取揚聲器"
       ],
+      "Selected camera has disconnected.": [
+        "所選的相機已中斷連線。"
+      ],
+      "Selected devices have disconnected.": [
+        "所選的裝置已中斷連線。"
+      ],
+      "Selected microphone and camera have disconnected.": [
+        "所選的麥克風和相機已中斷連線。"
+      ],
+      "Selected microphone and speaker have disconnected.": [
+        "所選的麥克風和喇叭已中斷連線。"
+      ],
+      "Selected microphone has disconnected.": [
+        "所選的麥克風已中斷連線。"
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "所選的喇叭和相機已中斷連線。"
+      ],
+      "Selected speaker has disconnected.": [
+        "所選的喇叭已中斷連線。"
+      ],
+      "Sent a file": [
+        "已傳送檔案"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "無法連線至伺服器。請過幾分鐘後再試"
+        "無法連線至伺服器。請在幾分鐘後再試一次"
       ],
       "Session timed out": [
         "工作階段已逾時"
@@ -2688,11 +3941,26 @@
       "Set up a permanent meeting room for your team or clients": [
         "為您的團隊或客戶設定永久會議室"
       ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "請將裝置的日期與時間設為自動更新，然後再試一次。"
+      ],
       "Share screen": [
-        "分享畫面"
+        "共享畫面"
+      ],
+      "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
+        "共享此連結以邀請其他人。您也可以隨時在「更多選項」選單的「會議資訊」中找到此連結。"
+      ],
+      "Show live captions?": [
+        "要顯示即時字幕嗎？"
       ],
       "Sign in": [
         "登入"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "登入並重新加入通話以共享檔案"
+      ],
+      "Something went wrong. Please try again.": [
+        "發生錯誤，請再試一次。"
       ],
       "Sort by": [
         "排列方式"
@@ -2712,26 +3980,53 @@
       "support team": [
         "支援團隊"
       ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "系統設定 → 隱私權與安全性 → 螢幕錄製"
+      ],
       "Thank you for hosting a premium meeting.": [
-        "感謝您舉辦頂級質子版會議。"
+        "感謝您舉辦進階版會議。"
       ],
       "Thank you for joining.": [
         "感謝您的加入。"
       ],
+      "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
+        "字幕服務會使用會議音訊。字幕僅您可見，且不會儲存。"
+      ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "下載數量包含實際下載與預覽檔案時的實體。"
+        "下載次數包含實際下載與檔案預覽的次數。"
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "因為加密與簽章的開銷，加密後的資料會較大，保證了您資料的安全。"
+        "由於加密與簽名的額外負擔，已加密的資料會稍微大一些；加密與簽名可確保您的資料安全。"
+      ],
+      "The host has another meeting in progress.": [
+        "主持人正在進行另一場會議。"
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "主持人已將您從此會議中移除。如果這是個錯誤，請要求主持人再次邀請您。"
       ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "主持人目前不在會議中。主持人加入後，參與者人數就會再次相符。"
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "主持人已關閉此會議的白板。"
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "所有參與者的會議都將結束，白板也會一併刪除。"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "白板已滿。請刪除部分圖形以新增圖形。"
+      ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "此瀏覽器不支援預覽 PDF 文件。請下載該檔案。"
+        "此瀏覽器不支援預覽 PDF 檔案。請下載該檔案。"
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "此瀏覽器不支援 ${ MEET_APP_NAME } 用於保護每場會議的端對端加密。"
       ],
       "This conversation started before you joined.": [
         "此對話在您加入前便已開始。"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "此檔案超過 ${ limit }，無法在通話中下載。"
       ],
       "This file is too large to preview": [
         "此檔案太大無法預覽"
@@ -2739,14 +4034,35 @@
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "這是一個端對端加密的聊天，並含有在通話結束時便會消失的臨時訊息。"
       ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "內容過大，無法新增至白板。請嘗試一次新增較少內容。"
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "此連結會在新的索引標籤中開啟。僅在您信任該網站時才繼續。"
+      ],
+      "This meeting has a time limit. This call will disconnect soon.": [
+        "此會議有時間限制。通話即將中斷連線。"
+      ],
+      "This meeting has a waiting room": [
+        "此會議設有等候室。"
+      ],
       "This meeting is being recorded": [
         "本次會議正在錄製中"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "此會議需要最新版本的 ${ MEET_APP_NAME }。請重新載入頁面並再試一次。如果仍無法解決，請要求主持人結束會議並重新開始。"
+      ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "此會議已達到免費方案的時間限制。升級方案可在未來的通話中延長您的會議長度。"
+        "此會議已達到 Free 方案的時間限制。升級後即可延長未來通話的會議長度。"
+      ],
+      "This meeting reached the time limit.": [
+        "此會議已達到時間上限。"
       ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
         "此錄影將從此裝置中永久刪除。此操作無法復原。"
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "這通常表示連線中斷。應會自行恢復。"
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
         "這將為所有參與者結束會議，並停止您的螢幕共享。"
@@ -2757,11 +4073,23 @@
       "This will sign you out of all accounts currently logged in.": [
         "這麼做會把您所有已登入的帳號登出。"
       ],
+      "Time is up for ${ meetingName }": [
+        "${ meetingName } 的時間已到"
+      ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
         "若要建立會議室，您將需要**免費的 ${ BRAND_NAME } 帳號**以供我們儲存該會議室。這只需幾秒鐘的時間。"
       ],
       "To fight spam and abuse, please verify you are human.": [
         "為防止垃圾郵件及濫用行為，請驗證您是真人。"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "為協助確保帳號安全，請先確認是您本人再繼續。"
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "若要加入，請使用其它瀏覽器或裝置，或使用手機上的 ${ MEET_APP_NAME } 應用程式。"
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "若要四處移動，請使用手形工具拖曳，或按住空格鍵拖曳。"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "若要安排事件，您將需要**免費的 ${ BRAND_NAME } 帳號**以供我們儲存該事件。這只需幾秒鐘的時間。"
@@ -2775,17 +4103,32 @@
       "Tomorrow — ${ absoluteDate }": [
         "明天 — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "改用其它網路，例如手機熱點"
+      ],
+      "Try these:": [
+        "請嘗試以下方法："
+      ],
+      "Turn off any VPN or proxy": [
+        "關閉任何 VPN 或代理伺服器"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "關閉瀏覽器延伸功能，例如廣告封鎖程式"
+      ],
       "Turn off camera": [
         "關閉相機"
       ],
       "Turn on camera": [
         "開啟相機"
       ],
+      "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
+        "請在 ${ settingsPath } 中開啟 Firefox，然後重新啟動 Firefox 並重新加入通話。"
+      ],
       "unlimited meeting": [
         "無限次會議"
       ],
       "Unlock ${ unlimitedMeeting } and premium features": [
-        "Unlock ${ unlimitedMeeting } 與頂級質子版功能"
+        "解鎖 ${ unlimitedMeeting } 與進階版功能"
       ],
       "Unmute microphone": [
         "取消靜音麥克風"
@@ -2800,22 +4143,43 @@
         "升級以在本機錄製您的會議。"
       ],
       "Upgrade to remove the 1-hour limit and skip the countdown. Enjoy meetings up to 24 hours.": [
-        "升級以移除 1 小時限制並跳過倒計時。享受長達 24 小時的會議。"
+        "升級以移除 1 小時限制並略過倒數計時。享受長達 24 小時的會議。"
+      ],
+      "Upload an image to preview it as the background.": [
+        "上載圖片即可預覽其作為背景的效果。"
       ],
       "View ": [
         "檢視 "
+      ],
+      "Virtual background initializing": [
+        "虛擬背景初始化中"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "請稍等幾分鐘，問題或許出在我們這邊"
+      ],
+      "Waiting for speech…": [
+        "等待語音…"
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "正在等候主持人允許加入。已通知主持人您正在等候。"
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "正在等候主持人開始。當主持人開始會議並允許您加入時，即可加入。"
+      ],
+      "Waiting since ${ receivedTime }": [
+        "自 ${ receivedTime } 起等候"
       ],
       "Warning": [
         "注意"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "我們將會向 ${ strong } 傳送新的驗證碼"
+        "我們將傳送新驗證碼至 ${ strong }"
       ],
       "Week": [
         "週"
       ],
       "Would you like to delete this event?": [
-        "您確定要刪除此活動？"
+        "您要刪除此事件嗎？"
       ],
       "Would you like to delete this room?": [
         "您想要刪除此會議室嗎？"
@@ -2829,17 +4193,38 @@
       "Yesterday — ${ absoluteDate }": [
         "昨天 — ${ absoluteDate }"
       ],
+      "You": [
+        "您"
+      ],
       "You are almost there": [
-        "快完成了。"
+        "快完成了"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "重新連線後，您即可為所有人結束會議。"
       ],
       "You can now return to the application to continue": [
         "您現在可以返回應用程式並繼續"
+      ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "您最多可儲存 ${ max } 個自己的背景。"
+      ],
+      "You have too many meetings in progress": [
+        "您進行中的會議過多"
+      ],
+      "You joined": [
+        "您已加入"
+      ],
+      "You left ${ meetingName }": [
+        "您已離開 ${ meetingName }"
       ],
       "You left the meeting": [
         "您已離開會議"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
         "您需要付費的 ${ MEET_SHORT_APP_NAME } 或 Workspace 方案才能使用此功能。請聯絡您的組織管理員以進行升級。"
+      ],
+      "You were removed from ${ meetingName }": [
+        "您已從 ${ meetingName } 被移除"
       ],
       "You were removed from the meeting": [
         "您已被移出會議"
@@ -2848,25 +4233,43 @@
         "您將會離開會議。其他人將會繼續。"
       ],
       "You've been invited to join a secure meeting. Confirm your name and click below to enter.": [
-        "您已被邀請加入安全會議。請確認您的姓名，然後點擊下方進入。"
+        "您已被邀請加入安全會議。請確認姓名，然後按一下下方按鈕進入。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "已凍結您的 ${ BRAND_NAME } 帳號 。 28 日後，收件匣停收電郵，磁碟機共享連結失效，您無法再上載新檔案。 如欲恢復正常服務，請支付所有逾期繳款單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your always available meeting room": [
-        "您的專屬會議室"
+        "您隨時可用的會議室"
+      ],
+      "Your camera is still starting": [
+        "您的相機仍在啟動中"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的電郵只會用於此一次性驗證。"
+        "您的電子郵件只會用於此一次性驗證。"
       ],
       "Your meeting is ready": [
         "您的會議已準備就緒"
+      ],
+      "Your microphone is still starting": [
+        "您的麥克風仍在啟動中"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
       ],
       "You’re here": [
-        "你在這裡"
+        "您在這裡"
+      ],
+      "You’re in ${ roomLabel }": [
+        "您在 ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "您正在分享螢幕"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "您是會議中最後一位成員。離開後，白板將一併刪除。"
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "您是最後一位持有白板的人。離開後，白板將被刪除。"
       ]
     },
     "Keyboard key": {
@@ -2874,7 +4277,7 @@
         "Cmd"
       ],
       "Ctrl": [
-        "ctrl"
+        "Ctrl"
       ],
       "Delete": [
         "刪除"
@@ -2883,12 +4286,38 @@
         "Shift"
       ]
     },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } 或 ${ secondKeys }"
+      ]
+    },
     "Keyboard shortcut name": {
       "Arrow": [
         "箭頭"
       ],
       "Delete": [
         "刪除"
+      ],
+      "Diamond": [
+        "菱形"
+      ],
+      "Draw": [
+        "繪圖"
+      ],
+      "Ellipse": [
+        "橢圓形"
+      ],
+      "Eraser": [
+        "橡皮擦"
+      ],
+      "Frame tool": [
+        "畫框工具"
+      ],
+      "Hand": [
+        "手形工具"
+      ],
+      "Laser pointer": [
+        "雷射筆"
       ],
       "Line": [
         "線"
@@ -2903,7 +4332,10 @@
         "選取全部"
       ],
       "Selection": [
-        "選擇"
+        "選取"
+      ],
+      "Text": [
+        "文字"
       ],
       "Undo": [
         "復原"
@@ -2915,15 +4347,29 @@
         "縮小"
       ]
     },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "動作"
+      ],
+      "Tools": [
+        "工具"
+      ]
+    },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 帳號密碼"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 使用者名稱"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } 個字元"
       ],
       "${ numberOfStars } star": [
         "${ numberOfStars } 顆星"
       ],
       "Add optional details": [
-        "加入可選詳細資料"
+        "加入選填詳細資料"
       ],
       "Add to calendar": [
         "新增至行事曆"
@@ -2931,20 +4377,50 @@
       "Advanced mode": [
         "進階模式"
       ],
+      "Agent": [
+        "代理"
+      ],
+      "Allow participants to return to the main room": [
+        "允許參與者返回主會議室"
+      ],
       "Anyone with the link can join": [
         "任何擁有連結的人均可加入"
       ],
+      "Assignment": [
+        "指派方式"
+      ],
       "Attach screenshot(s)": [
-        "附加螢幕截圖"
+        "附加螢幕擷取畫面"
       ],
       "Audio": [
-        "音頻"
+        "音訊"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "音訊：${ microphoneLabel }"
       ],
       "Authenticator app": [
         "驗證 app"
       ],
+      "Auto-detect": [
+        "自動偵測"
+      ],
+      "Automatic": [
+        "自動"
+      ],
+      "Automatic picture-in-picture": [
+        "自動子母畫面"
+      ],
+      "Beach landscape background": [
+        "海灘風景背景"
+      ],
       "Blurred (next)": [
-        "已模糊 (下一個)"
+        "已模糊（下一個）"
+      ],
+      "Blurred office background": [
+        "模糊辦公室背景"
+      ],
+      "Breakout room": [
+        "分組討論室"
       ],
       "Browser": [
         "瀏覽器"
@@ -2957,6 +4433,12 @@
       ],
       "Category": [
         "類別"
+      ],
+      "Client": [
+        "用戶端"
+      ],
+      "Client version": [
+        "用戶端版本"
       ],
       "Code is 6 digits without spaces": [
         "驗證碼為六位數且無空格"
@@ -2974,7 +4456,13 @@
         "建立會議選項"
       ],
       "Created": [
-        "已創建"
+        "建立於"
+      ],
+      "Dark ${ BRAND_NAME } background": [
+        "深色 ${ BRAND_NAME } 背景"
+      ],
+      "Debug": [
+        "偵錯"
       ],
       "Delete": [
         "刪除"
@@ -2988,11 +4476,17 @@
       "Does not repeat": [
         "不重複"
       ],
+      "Don’t show this message again": [
+        "不再顯示此訊息"
+      ],
       "Download .ics": [
         "下載 .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "正在下載 ${ attachment.name }"
+      ],
       "Email address": [
-        "電郵位址"
+        "電子郵件地址"
       ],
       "Emoji picker": [
         "表情符號選擇器"
@@ -3022,16 +4516,19 @@
         "每週"
       ],
       "Every weekday": [
-        "每週日子"
+        "每個平日"
       ],
       "Every year": [
         "每年"
       ],
+      "everyone": [
+        "所有人"
+      ],
       "Fill": [
-        "填入"
+        "填色"
       ],
       "Google Calendar": [
-        "Google 行事曆"
+        "Google Calendar"
       ],
       "Hide password": [
         "隱藏密碼"
@@ -3042,8 +4539,11 @@
       "Identity": [
         "身分"
       ],
+      "Image": [
+        "圖片"
+      ],
       "Include application logs in bug report": [
-        "在錯誤報告中納入應用程式日誌"
+        "在錯誤回報中納入應用程式日誌"
       ],
       "Last used": [
         "最後使用"
@@ -3051,8 +4551,29 @@
       "Leave meeting options": [
         "離開會議選項"
       ],
+      "Let our AI help with this request": [
+        "讓我們的 AI 協助處理此請求"
+      ],
+      "Library background": [
+        "圖庫背景"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "淺色 ${ BRAND_NAME } 背景"
+      ],
+      "Live caption agent": [
+        "即時字幕代理"
+      ],
+      "Live captions": [
+        "即時字幕"
+      ],
+      "Main room": [
+        "主會議室"
+      ],
       "Manage recordings": [
         "管理錄影"
+      ],
+      "Manual": [
+        "手動"
       ],
       "Meeting ID": [
         "會議識別碼"
@@ -3060,8 +4581,14 @@
       "Meeting link": [
         "會議連結"
       ],
+      "Mention a participant": [
+        "提及參與者"
+      ],
       "Message": [
         "訊息"
+      ],
+      "Message to all rooms": [
+        "傳送給所有討論室的訊息"
       ],
       "Microphone Active": [
         "麥克風使用中"
@@ -3072,11 +4599,17 @@
       "More options": [
         "更多選項"
       ],
+      "Mountain landscape background": [
+        "山景背景"
+      ],
       "Muted": [
         "已靜音"
       ],
       "Name": [
         "名稱"
+      ],
+      "Number of rooms": [
+        "討論室數量"
       ],
       "Operating system": [
         "作業系統"
@@ -3085,7 +4618,7 @@
         "作業系統版本"
       ],
       "Outlook Calendar": [
-        "Outlook 行事曆"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "參與者控制項"
@@ -3094,10 +4627,19 @@
         "參與者在您批准後加入"
       ],
       "Phone number": [
-        "手機號碼"
+        "電話號碼"
+      ],
+      "Preview": [
+        "預覽"
       ],
       "Raw": [
         "原始"
+      ],
+      "Reaction picker": [
+        "表情回應選擇器"
+      ],
+      "Reactions": [
+        "表情回應"
       ],
       "Remember my name on this device": [
         "在此裝置上記住我的姓名"
@@ -3111,6 +4653,12 @@
       "Reveal password": [
         "顯示密碼"
       ],
+      "Room ${ roomNumber }": [
+        "討論室 ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "討論室 ${ roomNumber } 名稱"
+      ],
       "Save my name on this device": [
         "在此裝置上儲存我的名稱"
       ],
@@ -3120,14 +4668,20 @@
       "Screen share": [
         "螢幕共享"
       ],
+      "Scrollable content": [
+        "可捲動內容"
+      ],
       "Selected Camera": [
-        "所選攝像頭"
+        "所選相機"
       ],
       "Selected Microphone": [
         "選取的麥克風"
       ],
       "Selected Speaker": [
         "所選揚聲器"
+      ],
+      "Spoken language": [
+        "口說語言"
       ],
       "Start date": [
         "開始日期"
@@ -3141,8 +4695,20 @@
       "System information": [
         "系統資訊"
       ],
+      "Timer in minutes": [
+        "計時器（分鐘）"
+      ],
       "Track SID": [
-        "追蹤 SID"
+        "媒體軌 SID"
+      ],
+      "unknown": [
+        "未知"
+      ],
+      "Uploaded image": [
+        "已上載圖片"
+      ],
+      "Uploading ${ file.name }": [
+        "正在上載 ${ file.name }"
       ],
       "Use live camera feed": [
         "使用即時相機畫面"
@@ -3150,43 +4716,162 @@
       "Use simple selfie segmentation": [
         "使用簡易自拍分割"
       ],
+      "Use waiting room with a paid plan": [
+        "需付費方案才能使用等候室"
+      ],
       "Verification code": [
         "驗證碼"
       ],
       "Video": [
-        "視頻"
+        "視訊"
+      ],
+      "Video: ${ cameraLabel }": [
+        "視訊：${ cameraLabel }"
       ],
       "What happened?": [
-        "發生了甚麼問題？"
+        "發生了什麼問題？"
+      ],
+      "Whiteboard": [
+        "白板"
+      ],
+      "Whiteboard menu": [
+        "白板選單"
       ],
       "Your password (admin)": [
         "您的密碼（管理員）"
       ],
       "Your password (trusted contact)": [
-        "您的密碼 (信任的內容)"
+        "您的密碼（受信任聯絡人）"
       ]
     },
     "Link": {
       "clearing your browser cache": [
         "清除瀏覽器快取"
       ],
+      "download": [
+        "下載"
+      ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "privacy policy": [
         "隱私權政策"
       ],
       "Request an invite": [
-        "需求邀請"
+        "申請邀請"
       ],
       "Sign in": [
         "登入"
       ],
       "terms and conditions": [
-        "合約條款"
+        "條款及細則"
       ],
       "What’s this?": [
         "這是什麼？"
+      ]
+    },
+    "Lumo emoji name": {
+      "Alert": [
+        "警示"
+      ],
+      "Browse folders": [
+        "瀏覽資料夾"
+      ],
+      "Cash": [
+        "現金"
+      ],
+      "Celebrate": [
+        "慶祝"
+      ],
+      "Cheers": [
+        "乾杯"
+      ],
+      "Chef's kiss": [
+        "完美"
+      ],
+      "Coffee": [
+        "咖啡"
+      ],
+      "Cowboy": [
+        "牛仔"
+      ],
+      "Encrypt": [
+        "加密"
+      ],
+      "Gaming": [
+        "遊戲"
+      ],
+      "Halo": [
+        "光環"
+      ],
+      "Happy": [
+        "開心"
+      ],
+      "Love": [
+        "愛心"
+      ],
+      "Mild panic": [
+        "輕微恐慌"
+      ],
+      "Mind blown": [
+        "大開眼界"
+      ],
+      "Nine lives": [
+        "九條命"
+      ],
+      "Party": [
+        "派對"
+      ],
+      "Perk": [
+        "福利"
+      ],
+      "Popcorn": [
+        "爆米花"
+      ],
+      "Rocket": [
+        "火箭"
+      ],
+      "Sad": [
+        "難過"
+      ],
+      "Schrödinger in a box": [
+        "薛丁格在箱中"
+      ],
+      "Schrödinger out of the box": [
+        "薛丁格出箱"
+      ],
+      "Search": [
+        "搜尋"
+      ],
+      "Sit": [
+        "坐下"
+      ],
+      "Slay": [
+        "超殺"
+      ],
+      "Sleepy": [
+        "想睡"
+      ],
+      "Sweep": [
+        "打掃"
+      ],
+      "Thank you": [
+        "謝謝"
+      ],
+      "Think": [
+        "思考"
+      ],
+      "This is fine": [
+        "一切都好"
+      ],
+      "Watch left": [
+        "向左看"
+      ],
+      "Watch right": [
+        "向右看"
+      ],
+      "Write": [
+        "寫字"
       ]
     },
     "meet": {
@@ -3194,7 +4879,7 @@
         "建立並複製連結"
       ],
       "Create new room": [
-        "建立新協作會議室"
+        "建立新會議室"
       ],
       "Meeting rooms can be used at any time": [
         "會議室可隨時使用"
@@ -3216,9 +4901,70 @@
         "留在會議中"
       ]
     },
+    "Meeting schedule": {
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } 和 ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "${ startDateLabel } ${ startTimeLabel } 至 ${ endDateLabel } ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel } ${ startTimeLabel } 至 ${ endTimeLabel }"
+      ],
+      "Repeats daily": [
+        "每日重複"
+      ],
+      "Repeats every ${ interval } day": [
+        "每 ${ interval } 天重複"
+      ],
+      "Repeats every ${ interval } month on the ${ ordinalDay }": [
+        "每 ${ interval } 個月於 ${ ordinalDay } 重複"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "每 ${ interval } 週於 ${ weekdayName } 重複"
+      ],
+      "Repeats every ${ interval } year on ${ monthDay }": [
+        "每 ${ interval } 年於 ${ monthDay } 重複"
+      ],
+      "Repeats every ${ weekdayName }": [
+        "每週於 ${ weekdayName } 重複"
+      ],
+      "Repeats every weekday": [
+        "每週一至週五重複"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "每年於 ${ monthDay } 重複"
+      ],
+      "Repeats monthly": [
+        "每月重複"
+      ],
+      "Repeats on the ${ ordinalDay } of each month": [
+        "每月於 ${ ordinalDay } 重複"
+      ],
+      "Repeats weekly": [
+        "每週重複"
+      ],
+      "Repeats yearly": [
+        "每年重複"
+      ],
+      "Today · ${ monthDay }": [
+        "今天 · ${ monthDay }"
+      ],
+      "Tomorrow · ${ monthDay }": [
+        "明天 · ${ monthDay }"
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "每 ${ interval } 週於 ${ weekdayList } 重複"
+      ],
+      "Repeats every ${ weekdayList }": [
+        "每週於 ${ weekdayList } 重複"
+      ]
+    },
     "Notification": {
       "Coming soon": [
-        "正在開發中，敬請期待"
+        "即將推出"
       ],
       "Copied to clipboard": [
         "已複製到剪貼簿"
@@ -3226,24 +4972,36 @@
       "Link copied to clipboard": [
         "已複製連結到剪貼簿"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "無法複製連結。請從「我的會議室」複製。"
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "已建立會議室，但無法複製連結。請從「我的會議室」複製連結。"
+      ],
       "Room name updated": [
         "會議室名稱已更新"
       ],
       "Successfully rotated your personal meeting": [
-        "已成功輪換您的個人會議"
+        "個人會議已更換"
+      ],
+      "Thanks! Your feedback has been submitted.": [
+        "感謝您。意見回饋已送出。"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "因為檔案名稱重複，上傳列表中的一些圖片未被上傳"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
       ]
     },
     "Option": {
+      "Always": [
+        "一律"
+      ],
       "Audio was breaking up": [
         "音訊斷斷續續"
       ],
       "I couldn't hear others": [
-        "聽不到其他人"
+        "我聽不到其他人"
       ],
       "I couldn't present ": [
         "我無法進行簡報 "
@@ -3268,11 +5026,17 @@
       ],
       "Video quality was poor": [
         "視訊品質不佳"
+      ],
+      "When I share my screen": [
+        "當我共享螢幕時"
+      ],
+      "When I switch tabs": [
+        "當我切換索引標籤時"
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "如取有設定金鑰, 非私人用戶便可以提升至管理員"
+        "非私有使用者設定金鑰後，即可提升至管理員。"
       ],
       "Organization key does not exist.": [
         "組織金鑰不存在。"
@@ -3281,7 +5045,7 @@
         "需啟用組織金鑰才能授予管理員權限"
       ],
       "Permission denied, administrator privileges have been restricted.": [
-        "權限被拒，系統管理員權限受限。"
+        "權限遭拒，管理員權限已受限。"
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
         "私有使用者首次登入後即可提升至管理員"
@@ -3293,15 +5057,18 @@
         "在產生新的組織金鑰前，您必須刪除所有群組"
       ],
       "You must privatize all users before generating a new organization key": [
-        "在產生新的組織金鑰前，用戶必須將所有使用者私有化"
+        "您必須先將所有使用者私有化，才能產生新的組織金鑰。"
       ],
       "You need access to the organization key to perform this operation.": [
-        "您要先存取至組織金鑰以完成此操作"
+        "您需要組織金鑰的存取權限才能執行此操作。"
       ]
     },
     "Placeholder": {
       "A way to contact you": [
         "您的聯絡方式"
+      ],
+      "Add a caption...": [
+        "新增說明文字…"
       ],
       "E.g., ": [
         "例如： "
@@ -3309,11 +5076,14 @@
       "Enter time": [
         "輸入時間"
       ],
+      "Enter your name to join": [
+        "輸入您的名稱以加入"
+      ],
       "Find...": [
         "搜尋…"
       ],
       "Loading...": [
-        "正在載入……"
+        "正在載入…"
       ],
       "Meeting name, e.g. team sync, project update, etc": [
         "會議名稱，例如：團隊同步、專案更新等"
@@ -3322,10 +5092,10 @@
         "密碼"
       ],
       "Please describe the problem and include any error messages": [
-        "請描述問題並附上相關的錯誤訊息 (如有)"
+        "請描述問題，並附上任何錯誤訊息"
       ],
       "Reply...": [
-        "回覆……"
+        "回覆…"
       ],
       "Room name, e.g. team sync, project update, etc": [
         "會議室名稱，例如：團隊同步、專案更新等"
@@ -3340,15 +5110,15 @@
         "選取"
       ],
       "Share more details": [
-        "分享更多詳情"
+        "共享更多詳細資料"
       ],
       "Type an encrypted message...": [
-        "輸入加密訊息……"
+        "輸入加密訊息…"
       ]
     },
     "Property": {
       "attributes": [
-        "属性"
+        "屬性"
       ],
       "content key": [
         "內容金鑰"
@@ -3360,13 +5130,16 @@
         "金鑰"
       ],
       "membership": [
-        "會員資格"
+        "成員資格"
       ],
       "name": [
         "名稱"
       ]
     },
     "Role": {
+      "Organization Admin": [
+        "組織管理員"
+      ],
       "Security Admin": [
         "安全管理員"
       ],
@@ -3391,27 +5164,27 @@
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "退出"
+        "登出"
       ],
       "Stay signed in": [
-        "保存登錄"
+        "保持登入"
       ]
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining }小時"
+        "${ gracePeriodHoursRemaining } 小時"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } 現在可用。"
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "若您在重設密碼前登出，您可能會遺失對您帳號的存取權。"
+        "若您在重設密碼前登出，可能會失去帳號的存取權。"
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "若您並未重設密碼而登出，您可能會遺失對您帳號的存取權。"
+        "若您未重設密碼就登出，可能會失去帳號的存取權。"
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "您將可以在${ boldTimeLeft }重設您的密碼。"
+        "您將可以在 ${ boldTimeLeft } 後重設密碼。"
       ]
     },
     "session_recovery:sign_out:link": {
@@ -3429,7 +5202,7 @@
         "於 ${ appName } 開啟"
       ],
       "Open in ${ appName } (Beta)": [
-        "於 ${ appName } (測驗)"
+        "在 ${ appName } 中開啟（測試版）"
       ]
     },
     "Sort option": {
@@ -3443,12 +5216,12 @@
         "過去的會議"
       ],
       "Upcoming": [
-        "即將播出"
+        "即將舉行"
       ]
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "查看訂購授權"
+        "前往訂閱方案"
       ],
       "Upgrade": [
         "升級"
@@ -3462,15 +5235,23 @@
         "登入您的組織"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "您將被重新導向至您的第三方單一登入提供者。"
+        "您將被重新導向至第三方 SSO 提供者。"
       ]
     },
     "Status": {
       "No": [
         "否"
       ],
+      "Transcribing...": [
+        "正在轉錄…"
+      ],
       "Yes": [
         "是"
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "此系統代理會建立即時字幕。它不是參與者，也無法傳送訊息。"
       ]
     },
     "Success": {
@@ -3481,10 +5262,10 @@
         "驗證碼已發送至 ${ methodTo }"
       ],
       "Email address copied to clipboard": [
-        "電郵位址已複製到剪貼簿"
+        "電子郵件地址已複製到剪貼簿"
       ],
       "Problem reported": [
-        "以回報問題"
+        "問題已回報"
       ],
       "Verification successful": [
         "驗證成功"
@@ -3495,7 +5276,7 @@
         "/月"
       ],
       "/user per month": [
-        "/ 每使用者每月"
+        "/每位使用者每月"
       ]
     },
     "Table header": {
@@ -3534,6 +5315,9 @@
       "Allow microphone": [
         "允許使用麥克風"
       ],
+      "Allow screen recording": [
+        "允許螢幕錄製"
+      ],
       "Are you sure you want to close the preview?": [
         "您確定要關閉預覽嗎？"
       ],
@@ -3542,6 +5326,12 @@
       ],
       "Assign a new host": [
         "指派新主持人"
+      ],
+      "Audio and video are blocked": [
+        "音訊和視訊遭到封鎖"
+      ],
+      "Audio Output Testing": [
+        "音訊輸出測試"
       ],
       "Available Cameras": [
         "可用的相機"
@@ -3552,20 +5342,59 @@
       "Available Speakers": [
         "可使用的揚聲器"
       ],
+      "Background": [
+        "背景"
+      ],
+      "Background blur preview": [
+        "背景模糊預覽"
+      ],
+      "Backgrounds": [
+        "背景"
+      ],
+      "Blur and personal": [
+        "模糊與個人背景"
+      ],
+      "Breakout rooms": [
+        "分組討論室"
+      ],
+      "Browser not supported": [
+        "瀏覽器不受支援"
+      ],
       "Camera and microphone are blocked": [
         "相機與麥克風已被阻擋"
       ],
       "Camera is blocked": [
         "相機已被阻擋"
       ],
+      "Can’t connect to the call": [
+        "無法連線至通話"
+      ],
+      "Can’t join from this browser": [
+        "無法從此瀏覽器加入"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Chat": [
         "聊天"
+      ],
+      "Clear whiteboard?": [
+        "要清除白板嗎？"
       ],
       "Constants": [
         "常數"
       ],
+      "Couldn’t join the meeting": [
+        "無法加入會議"
+      ],
+      "Couldn’t start the meeting": [
+        "無法開始會議"
+      ],
       "Create new room": [
-        "建立新協作會議室"
+        "建立新會議室"
+      ],
+      "Custom background tester": [
+        "自訂背景測試工具"
       ],
       "Date": [
         "日期"
@@ -3574,7 +5403,13 @@
         "偵錯覆疊"
       ],
       "Delete recording?": [
-        "刪除錄影？"
+        "要刪除錄影嗎？"
+      ],
+      "Display": [
+        "顯示"
+      ],
+      "End meeting for everyone?": [
+        "要為所有人結束會議嗎？"
       ],
       "Epoch": [
         "Epoch"
@@ -3585,14 +5420,26 @@
       "Error at epoch ${ log.epoch }": [
         "錯誤發生於 epoch ${ log.epoch }"
       ],
+      "Firefox can’t record your screen": [
+        "Firefox 無法錄製您的螢幕"
+      ],
       "Help and feedback": [
-        "尋求協助與反映意見"
+        "協助與意見回饋"
       ],
       "Help center": [
         "說明中心"
       ],
+      "Host settings": [
+        "主持人設定"
+      ],
       "Human verification": [
-        "真人身分驗證"
+        "真人驗證"
+      ],
+      "Incorrect date and time": [
+        "日期與時間不正確"
+      ],
+      "Incorrect meeting password": [
+        "會議密碼不正確"
       ],
       "Info": [
         "資訊"
@@ -3609,6 +5456,9 @@
       "Join meeting": [
         "加入會議"
       ],
+      "Join request expired": [
+        "加入要求已過期"
+      ],
       "Joined at epoch ${ log.epoch }": [
         "已於 Epoch ${ log.epoch } 加入"
       ],
@@ -3619,13 +5469,19 @@
         "鍵盤快速鍵"
       ],
       "Launching Meeting...": [
-        "正在啟動會議……"
+        "正在啟動會議…"
+      ],
+      "Leave and delete the whiteboard?": [
+        "要離開並刪除白板嗎？"
       ],
       "Local Participant": [
         "本地參與者"
       ],
       "Meeting": [
         "會議"
+      ],
+      "Meeting actions": [
+        "會議動作"
       ],
       "Meeting created": [
         "會議已建立"
@@ -3636,6 +5492,12 @@
       "Meeting edited": [
         "會議已編輯"
       ],
+      "Meeting locked": [
+        "會議已鎖定"
+      ],
+      "Message from the host": [
+        "主持人訊息"
+      ],
       "Messaging Layer Security": [
         "訊息層安全性"
       ],
@@ -3645,17 +5507,38 @@
       "Minicalendar": [
         "小型行事曆"
       ],
+      "MLS members": [
+        "MLS 成員"
+      ],
+      "No camera detected": [
+        "未偵測到攝影機"
+      ],
+      "No microphone detected": [
+        "未偵測到麥克風"
+      ],
       "No one is waiting": [
         "無人在等候"
       ],
       "No results found": [
         "查無結果"
       ],
+      "No screen or window found": [
+        "找不到螢幕或視窗"
+      ],
+      "Open external link": [
+        "開啟外部連結"
+      ],
+      "Participant counts don’t match": [
+        "參與者人數不一致"
+      ],
       "Participants": [
         "參與者"
       ],
       "Participants (${ filteredParticipants.length })": [
         "參與者 (${ filteredParticipants.length })"
+      ],
+      "People": [
+        "人員"
       ],
       "Personal meeting room": [
         "個人會議室"
@@ -3667,7 +5550,10 @@
         "預覽"
       ],
       "Publications": [
-        "論文發表"
+        "發布項目"
+      ],
+      "Quick reactions": [
+        "快速回應"
       ],
       "Reconnection Testing": [
         "重新連線測試"
@@ -3693,6 +5579,9 @@
       "Schedule a meeting": [
         "安排會議"
       ],
+      "Screen share failed": [
+        "螢幕共享失敗"
+      ],
       "Screen share is blocked": [
         "螢幕共享已被阻擋"
       ],
@@ -3700,7 +5589,7 @@
         "安全會議"
       ],
       "Security code": [
-        "安全碼"
+        "安全代碼"
       ],
       "Settings": [
         "設定"
@@ -3717,6 +5606,9 @@
       "Stop recording": [
         "停止錄製"
       ],
+      "System": [
+        "系統"
+      ],
       "Talk confidentially": [
         "秘密交談"
       ],
@@ -3730,13 +5622,31 @@
         "若要預覽此試算表，請下載它。"
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "若要預覽此試算表， 於 ${ SHEETS_APP_NAME } 開啟並下載它。"
+        "若要預覽此試算表，請在 ${ SHEETS_APP_NAME } 中開啟或下載。"
       ],
       "Two-factor authentication": [
-        "兩步驟驗證"
+        "雙重身分驗證"
+      ],
+      "Update required": [
+        "需要更新"
+      ],
+      "Use your camera?": [
+        "要使用攝影機嗎？"
+      ],
+      "Use your microphone?": [
+        "要使用麥克風嗎？"
       ],
       "Verify it’s you": [
         "驗證是您本人"
+      ],
+      "Video and audio": [
+        "視訊與音訊"
+      ],
+      "Virtual backgrounds": [
+        "虛擬背景"
+      ],
+      "Waiting for the host": [
+        "正在等候主持人"
       ],
       "Waiting room": [
         "等候室"
@@ -3766,8 +5676,17 @@
       "Instant AI assistance, human expert on hand!": [
         "即時 AI 協助，真人專家隨時待命！"
       ],
+      "People currently connected to the meeting": [
+        "目前已連線至會議的人員"
+      ],
+      "People included in meeting's MLS group": [
+        "會議的 MLS 群組中包含的人員"
+      ],
       "Recurring meeting": [
         "重複性會議"
+      ],
+      "Stop sharing your screen to change this setting": [
+        "請停止分享螢幕以變更此設定"
       ],
       "You can generate a new meeting link once per day.": [
         "您每天可以產生一次新的會議連結。"
@@ -3779,8 +5698,17 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "此使用者下次登入時將取得管理員權限。"
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "升級到支援使用管理員角色的方案。"
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "以其他使用者身分登入時，無法變更組織管理員角色。請登入自己的帳號以進行變更。"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "您無法變更自己的角色。請洽其他管理員代為變更。"
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "一旦使用者接受邀請，您便能分配角色。"
@@ -3791,7 +5719,7 @@
         "密碼至少必須包含 ${ MIN_PASSWORD_LENGTH } 個字元"
       ],
       "Try a shorter username (${ n } character max)": [
-        "請輸入一個更短的使用者名稱 (${ n } characters max)"
+        "請嘗試使用更短的使用者名稱（最多 ${ n } 個字元）"
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -3804,10 +5732,10 @@
         "連線比預期花費更長的時間"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "回報未使用端到端加密，請不要傳送任何敏感資訊。"
+        "回報未使用端對端加密，請不要傳送任何敏感資訊。"
       ],
       "Trying another route…": [
-        "正在嘗試其他路由…"
+        "正在嘗試其它路由…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "不幸的是，我們目前不在線上。請填寫下面的表單來描述您的問題，我們將會進行調查並在我們重新上線後與您聯絡。"

@@ -91,7 +91,7 @@
         "Hi ha ${ suggestionCount } suggeriments de menció disponibles"
       ],
       "A participant joined the meeting": [
-        "Un assistent s'ha afegit a la reunió"
+        "Un participant s'ha unit a la reunió"
       ],
       "A participant left the meeting": [
         "Un participant ha abandonat la reunió"
@@ -211,7 +211,7 @@
         "Aquesta reunió s'està enregistrant. En unir-vos-hi, reconeixeu i consentiu que us gravin."
       ],
       "You are the only participant. The meeting will close in 2 minutes unless someone joins.": [
-        "Sou l'únic participant. La reunió es tancarà en 2 minuts si no s'hi uneix ningú més."
+        "Sou l'única persona a la reunió. La reunió es tancarà en 2 minuts si no s'hi uneix algú."
       ],
       "You have been muted by the host": [
         "L'amfitrió us ha silenciat"
@@ -220,10 +220,10 @@
         "Us han esmentat: ${ message }"
       ],
       "Your camera has been turned off by the host": [
-        "L'amfitrió us ha desconnectat la càmera"
+        "L'amfitrió us ha apagat la càmera"
       ],
       "Your own background applied": [
-        "S'ha aplicat el vostre propi fons"
+        "S'ha aplicat el fons propi"
       ],
       "You’re back in the main room": [
         "Heu tornat a la sala principal"
@@ -237,8 +237,8 @@
         "Botiga de ${ BRAND_NAME }"
       ],
       "${ newMentionCount } new mention": [
-        "Hi ha ${ newMentionCount } menció nova",
-        "Hi ha ${ newMentionCount } mencions noves"
+        "${ newMentionCount } menció nova",
+        "${ newMentionCount } mencions noves"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } nou",
@@ -251,7 +251,7 @@
         "Afegeix un altre compte"
       ],
       "Add your own background": [
-        "Afegiu el vostre propi fons"
+        "Afegeix un fons propi"
       ],
       "Admit ${ participantName }": [
         "Admet ${ participantName }"
@@ -266,7 +266,7 @@
         "Permet els subtítols en directe"
       ],
       "Allow whiteboard": [
-        "Permeteu la pissarra"
+        "Permet la pissarra"
       ],
       "Anyone with the link can join immediately": [
         "Qualsevol persona amb l'enllaç s'hi pot unir immediatament"
@@ -317,7 +317,7 @@
         "Xat"
       ],
       "Chat with us": [
-        "Xategeu amb nosaltres"
+        "Xateja amb nosaltres"
       ],
       "Clear whiteboard": [
         "Neteja la pissarra"
@@ -380,16 +380,16 @@
         "Crea una reunió"
       ],
       "Debug overlay": [
-        "Depura la superposició"
+        "Superposició per a la depuració"
       ],
       "Delete": [
         "Elimina"
       ],
       "Deny": [
-        "Refusa"
+        "Denega"
       ],
       "Deny ${ participantName }": [
-        "Refusa ${ participantName }"
+        "Denega ${ participantName }"
       ],
       "Desync audio output": [
         "Dessincronitza la sortida d'àudio"
@@ -404,7 +404,7 @@
         "Desactiva la càmera"
       ],
       "Disable waiting room": [
-        "Deshabilita la sala d'espera"
+        "Desactiva la sala d'espera"
       ],
       "Discard": [
         "Descarta"
@@ -416,7 +416,7 @@
         "Descarta el missatge de l'amfitrió"
       ],
       "Dismiss new mentions": [
-        "Ignora les mencions noves"
+        "Descarta les mencions noves"
       ],
       "Dismiss new messages": [
         "Descarta els missatges nous"
@@ -431,7 +431,7 @@
         "Fet"
       ],
       "Download": [
-        "Baixa"
+        "Descarrega"
       ],
       "Download ${ attachment.name }": [
         "Descarrega ${ attachment.name }"
@@ -440,28 +440,28 @@
         "Descarrega l'aplicació"
       ],
       "Download local participant report": [
-        "Descarrega l'informe de participants locals"
+        "Descarrega l'informe sobre el participant local"
       ],
       "Download logs": [
         "Descarrega els registres"
       ],
       "Download now": [
-        "Descarrega"
+        "Descarrega ara"
       ],
       "Download participant report": [
-        "Descarrega l'informe de participants"
+        "Descarrega l'informe del participant"
       ],
       "Download recording": [
         "Descarrega l'enregistrament"
       ],
       "Download room level report": [
-        "Descarrega l'informe del nivell de la sala"
+        "Descarrega l'informe de nivell de sala"
       ],
       "Edit": [
         "Edita"
       ],
       "Edit email address": [
-        "Edita l'adreça de correu"
+        "Edita l'adreça de correu electrònic"
       ],
       "Edit phone number": [
         "Edita el número de telèfon"
@@ -485,7 +485,7 @@
         "Exporta la imatge"
       ],
       "Fail audio output pin": [
-        "Ha fallat el pin de sortida d'àudio"
+        "Fes fallar el pin de sortida d'àudio"
       ],
       "Fit to window": [
         "Ajusta a la finestra"
@@ -499,20 +499,23 @@
       "Gallery": [
         "Galeria"
       ],
+      "Generate a new meeting link": [
+        "Genera un nou enllaç per a la reunió"
+      ],
       "Generate a new meeting link.": [
-        "Genera un enllaç de reunió."
+        "Genera un nou enllaç per a la reunió."
       ],
       "Get Meet Professional": [
-        "Obtingueu Meet Professional"
+        "Aconsegueix Meet Professional"
       ],
       "Get verification code": [
-        "Obtenir codi de verificació"
+        "Obtén el codi de verificació"
       ],
       "Getting ready...": [
         "S'està preparant..."
       ],
       "Go to today": [
-        "Ves a avui"
+        "Vés a avui"
       ],
       "Help and feedback": [
         "Ajuda i comentaris"
@@ -548,7 +551,7 @@
         "Sons d'entrada i sortida"
       ],
       "Join from ${ MEET_APP_NAME } app": [
-        "Uniu-vos-hi des de l'aplicació ${ MEET_APP_NAME }"
+        "Uneix-t'hi des de l'aplicació ${ MEET_APP_NAME }"
       ],
       "Join in browser": [
         "Uneix-m'hi al navegador"
@@ -566,10 +569,10 @@
         "Expulsa ${ participantName }"
       ],
       "Layout": [
-        "Disposició"
+        "Disseny"
       ],
       "Learn more": [
-        "Més informació"
+        "Saber-ne més"
       ],
       "Leave": [
         "Surt"
@@ -584,7 +587,7 @@
         "Bloqueja la reunió"
       ],
       "Log audio output state": [
-        "Registrar l'estat de la sortida d'àudio"
+        "Registra l'estat de la sortida d'àudio"
       ],
       "Lower hand": [
         "Abaixa la mà"
@@ -626,7 +629,7 @@
         "Mou"
       ],
       "Move ${ participantName }": [
-        "Moveu ${ participantName }"
+        "Mou ${ participantName }"
       ],
       "Mute ${ participantName }": [
         "Silencia ${ participantName }"
@@ -653,7 +656,7 @@
         "Obre ${ name }"
       ],
       "Open breakout rooms": [
-        "Obriu les sales per a grups reduïts"
+        "Obre les sales per a grups reduïts"
       ],
       "Open link": [
         "Obre l'enllaç"
@@ -717,13 +720,13 @@
         "Enregistra"
       ],
       "Recording": [
-        "S'està enregistrant"
+        "Enregistrament"
       ],
       "Recording your microphone...": [
         "S'està enregistrant el micròfon..."
       ],
       "Refer a friend": [
-        "Recomana una amistat"
+        "Recomana un amic"
       ],
       "Refresh audio and video tracks": [
         "Actualitza les pistes d'àudio i vídeo"
@@ -735,10 +738,10 @@
         "Actualitza la pista de compartició de pantalla"
       ],
       "Refresh the page": [
-        "Refresca la pàgina"
+        "Actualitza la pàgina"
       ],
       "refresh the page": [
-        "refresca la pàgina"
+        "actualitzeu la pàgina"
       ],
       "Rejoin meeting": [
         "Torna a unir-te a la reunió"
@@ -753,7 +756,7 @@
         "Esborra l'adjunt"
       ],
       "Remove from favorites": [
-        "Suprimeix dels preferits"
+        "Esborra dels preferits"
       ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Esborra la reacció ${ emoji }, ${ identities.length } reacció",
@@ -769,7 +772,7 @@
         "Sol·licita una trucada"
       ],
       "Request a feature": [
-        "Demaneu una nova característica"
+        "Demana una característica"
       ],
       "Request new code": [
         "Demana un nou codi"
@@ -778,13 +781,13 @@
         "Reenvia el codi"
       ],
       "Reset to defaults": [
-        "Restableix els valors predeterminats"
+        "Restableix els valors per defecte"
       ],
       "Restore": [
         "Restaura"
       ],
       "Resume": [
-        "Continuar"
+        "Reprèn"
       ],
       "Retry": [
         "Reintenta"
@@ -793,13 +796,13 @@
         "Torna al tauler de control"
       ],
       "Return to main room": [
-        "Torneu a la sala principal"
+        "Torna a la sala principal"
       ],
       "Room": [
         "Sala"
       ],
       "Rotate personal meeting link": [
-        "Renoveu l'enllaç personal de la reunió"
+        "Renova l'enllaç personal de la reunió"
       ],
       "Save": [
         "Desa"
@@ -811,7 +814,7 @@
         "Programa una reunió"
       ],
       "Schedule in ${ CALENDAR_APP_NAME }": [
-        "Programa-la a ${ CALENDAR_APP_NAME }"
+        "Programa-ho a ${ CALENDAR_APP_NAME }"
       ],
       "Screen share": [
         "Compartició de pantalla"
@@ -829,7 +832,7 @@
         "Envia la resposta"
       ],
       "Send to all rooms": [
-        "Envieu-ho a totes les sales"
+        "Envia-ho a totes les sales"
       ],
       "Set as album cover": [
         "Estableix com a portada de l'àlbum"
@@ -838,7 +841,7 @@
         "Preferències"
       ],
       "Share": [
-        "Compartir"
+        "Comparteix"
       ],
       "Share screen": [
         "Comparteix la pantalla"
@@ -863,7 +866,7 @@
         "Mostra els participants"
       ],
       "Show preview": [
-        "Mostra visualització prèvia"
+        "Mostra la previsualització"
       ],
       "Show preview anyway": [
         "Mostra la previsualització igualment"
@@ -878,7 +881,7 @@
         "Tanca la sessió"
       ],
       "Sign out of all accounts": [
-        "Tanca tots els comptes"
+        "Tanca la sessió de tots els comptes"
       ],
       "Simulate output device loss": [
         "Simula la pèrdua del dispositiu de sortida"
@@ -893,7 +896,7 @@
         "Ves al contingut principal"
       ],
       "Speaker": [
-        "Altaveu"
+        "Orador"
       ],
       "Special Offer": [
         "Oferta especial"
@@ -917,7 +920,7 @@
         "Inicia l'enregistrament de les estadístiques de pista"
       ],
       "Start your own meeting": [
-        "Comenceu la vostra pròpia reunió"
+        "Comença la teva pròpia reunió"
       ],
       "Starting…": [
         "S'està iniciant…"
@@ -947,7 +950,7 @@
         "Canvia o afegeix un compte"
       ],
       "Tap to unblock audio playback": [
-        "Toqueu per desbloquejar la reproducció d'àudio"
+        "Toca per desbloquejar la reproducció d'àudio"
       ],
       "Test microphone": [
         "Comprova el micròfon"
@@ -965,10 +968,10 @@
         "Transcripció"
       ],
       "Try again": [
-        "Proveu de nou"
+        "Torna-ho a provar"
       ],
       "Try another method": [
-        "Proveu amb un altre mètode"
+        "Prova amb un altre mètode"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "Intenteu tornar a desar. No s'ha pogut desar a causa de: ${ saveError }"
@@ -1010,7 +1013,7 @@
         "Verifica"
       ],
       "Verify account": [
-        "Verifiqueu el compte"
+        "Verifica el compte"
       ],
       "View": [
         "Mostra"
@@ -1031,7 +1034,7 @@
         "Mostra la pissarra"
       ],
       "View your presentation": [
-        "Visualitzeu la vostra presentació"
+        "Visualitza la presentació"
       ],
       "Virtual backgrounds": [
         "Fons virtuals"
@@ -1040,10 +1043,10 @@
         "Sala d'espera"
       ],
       "Waiting room disabled": [
-        "S'ha desactivat la sala d'espera"
+        "Sala d'espera desactivada"
       ],
       "Waiting room enabled": [
-        "S'ha habilitat la sala d'espera"
+        "Sala d'espera activada"
       ],
       "Whiteboard": [
         "Pissarra"
@@ -1052,7 +1055,7 @@
         "Apropa"
       ],
       "Zoom out": [
-        "Allunyar"
+        "Allunya"
       ]
     },
     "Action for camera": {
@@ -1080,7 +1083,7 @@
         "Permet els subtítols en directe"
       ],
       "Allow whiteboard": [
-        "Permeteu la pissarra"
+        "Permet la pissarra"
       ],
       "Audio settings": [
         "Preferències d'àudio"
@@ -1095,7 +1098,7 @@
         "Tanca"
       ],
       "Close search": [
-        "Tanca cerca"
+        "Tanca la cerca"
       ],
       "Copy link": [
         "Copia l'enllaç"
@@ -1204,7 +1207,7 @@
         "Preferències del dispositiu"
       ],
       "Layouts": [
-        "Disposicions"
+        "Dissenys"
       ],
       "Meeting details": [
         "Detalls de la reunió"
@@ -1252,7 +1255,7 @@
         "Problema a la consola d'administració"
       ],
       "Application problem": [
-        "Problema d’aplicació"
+        "Problema d'aplicació"
       ],
       "Authenticator problem": [
         "Hi ha hagut un problema amb l'autenticador"
@@ -1261,22 +1264,22 @@
         "Problema a Bridge"
       ],
       "Calendar problem": [
-        "Problemes del calendari"
+        "Problema del calendari"
       ],
       "Connection problem": [
         "Problema de connexió"
       ],
       "Contacts problem": [
-        "Problemes de contactes"
+        "Problema de contactes"
       ],
       "Custom domain problem": [
-        "Problema als dominis personalitzats"
+        "Problema de domini personalitzat"
       ],
       "Docs problem": [
         "Problema amb Docs"
       ],
       "Drive problem": [
-        "Problemes de Drive"
+        "Problema de Drive"
       ],
       "Feature request": [
         "Petició d'una característica"
@@ -1288,7 +1291,7 @@
         "Problema d'instal·lació"
       ],
       "Mail problem": [
-        "Problemes de correu"
+        "Problema de correu"
       ],
       "Manual setup problem": [
         "Problema de configuració manual"
@@ -1333,7 +1336,7 @@
         "Problema de VPN"
       ],
       "Website access problem": [
-        "Problema d'acces a la web"
+        "Problema d'accés al lloc web"
       ]
     },
     "Checkout row": {
@@ -1344,10 +1347,10 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Replega"
+        "Plega"
       ],
       "Expand": [
-        "Amplia"
+        "Desplega"
       ]
     },
     "color": {
@@ -1397,10 +1400,10 @@
         "porpra"
       ],
       "reef": [
-        "corall"
+        "escull"
       ],
       "sahara": [
-        "sahara"
+        "sàhara"
       ],
       "slateblue": [
         "blau pissarra"
@@ -1435,7 +1438,7 @@
         "Angola"
       ],
       "Anguilla": [
-        "Anguila"
+        "Anguilla"
       ],
       "Antarctica": [
         "Antàrtida"
@@ -1540,7 +1543,7 @@
         "Cap Verd"
       ],
       "Cayman Islands": [
-        "Illes Caimà"
+        "Illes Caiman"
       ],
       "Central African Republic": [
         "República Centreafricana"
@@ -1570,7 +1573,7 @@
         "República del Congo"
       ],
       "Congo, Democratic Republic of the": [
-        "Congo, República Democràtica del"
+        "República Democràtica del Congo"
       ],
       "Cook Islands": [
         "Illes Cook"
@@ -1600,7 +1603,7 @@
         "Dinamarca"
       ],
       "Djibouti": [
-        "Gibuti"
+        "Djibouti"
       ],
       "Dominica": [
         "Dominica"
@@ -1615,7 +1618,7 @@
         "Egipte"
       ],
       "El Salvador": [
-        "el Salvador"
+        "El Salvador"
       ],
       "Equatorial Guinea": [
         "Guinea Equatorial"
@@ -1633,7 +1636,7 @@
         "Etiòpia"
       ],
       "Falkland Islands": [
-        "Illes Flkland"
+        "Illes Falkland"
       ],
       "Faroe Islands": [
         "Illes Fèroe"
@@ -1684,7 +1687,7 @@
         "Groenlàndia"
       ],
       "Grenada": [
-        "Granada"
+        "Grenada"
       ],
       "Guadeloupe": [
         "Guadalupe"
@@ -1768,7 +1771,7 @@
         "Jordània"
       ],
       "Kazakhstan": [
-        "Casaquistan"
+        "Kazakhstan"
       ],
       "Kenya": [
         "Kènia"
@@ -1780,7 +1783,7 @@
         "Kosovo"
       ],
       "Kuwait": [
-        "Al-Kuwait"
+        "Kuwait"
       ],
       "Kyrgyzstan": [
         "Kirguizstan"
@@ -1825,7 +1828,7 @@
         "Malàisia"
       ],
       "Maldives": [
-        "Illes Maldives"
+        "Maldives"
       ],
       "Mali": [
         "Mali"
@@ -1843,7 +1846,7 @@
         "Mauritània"
       ],
       "Mauritius": [
-        "Illes Maurici"
+        "Maurici"
       ],
       "Mayotte": [
         "Mayotte"
@@ -1873,7 +1876,7 @@
         "Moçambic"
       ],
       "Myanmar": [
-        "Mianmar"
+        "Myanmar"
       ],
       "Namibia": [
         "Namíbia"
@@ -1924,7 +1927,7 @@
         "Oman"
       ],
       "Pakistan": [
-        "Paquiistan"
+        "Pakistan"
       ],
       "Palau": [
         "Palau"
@@ -1945,7 +1948,7 @@
         "Perú"
       ],
       "Philippines": [
-        "Illes Filipines"
+        "Filipines"
       ],
       "Pitcairn": [
         "Illes Pitcairn"
@@ -1987,7 +1990,7 @@
         "Santa Llúcia"
       ],
       "Saint Martin (French Part)": [
-        "Saint Martin (Part Francesa)"
+        "Saint Martin (part francesa)"
       ],
       "Saint Pierre and Miquelon": [
         "Sant Pere i Miquelon"
@@ -2023,7 +2026,7 @@
         "Singapur"
       ],
       "Sint Maarten": [
-        "Saint-Martin"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Eslovàquia"
@@ -2116,7 +2119,7 @@
         "Turcmenistan"
       ],
       "Turks and Caicos Islands": [
-        "Illes de Turks i Caicos"
+        "Illes Turks i Caicos"
       ],
       "Tuvalu": [
         "Tuvalu"
@@ -2155,10 +2158,10 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Illes Verges, Britàniques"
+        "Illes Verges Britàniques"
       ],
       "Virgin Islands, U.S.": [
-        "Illes Verges, Americanes"
+        "Illes Verges, Estats Units"
       ],
       "Wallis and Futuna": [
         "Wallis i Futuna"
@@ -2176,7 +2179,7 @@
         "Zimbàbue"
       ],
       "Åland Islands": [
-        "Illes Aland"
+        "Illes Åland"
       ]
     },
     "Delinquent modal title": {
@@ -2186,21 +2189,21 @@
     },
     "Description": {
       "Encrypting with Messaging Layer Security (MLS)": [
-        "S'està xifrant amb seguretat de la capa de missatgeria (MLS)"
+        "S'està xifrant mitjançant Messaging Layer Security (MLS)"
       ],
       "Rotating group encryption key for best security": [
         "S'està rotant la clau de xifratge de grup per millorar la seguretat"
       ],
       "Try a different name.": [
-        "Proveu amb un altre nom"
+        "Proveu amb un altre nom."
       ],
       "You'll see people here when they join the meeting.": [
-        "Veureu la gent aquí quan s'uneixin a la reunió."
+        "Veureu aquí les persones quan s'uneixin a la reunió."
       ]
     },
     "Display name": {
       "Loading…": [
-        "S'està carregant..."
+        "S'està carregant…"
       ]
     },
     "emergency_access": {
@@ -2210,7 +2213,7 @@
     },
     "Error": {
       "A message is required when reporting copyright infringement or stolen data": [
-        "El missatge és requerit quan s'informa d'una infracció de drets d'autor o de dades robades"
+        "Es requereix un missatge quan s'informa d'una infracció de drets d'autor o de dades robades"
       ],
       "An error occurred": [
         "S'ha produït un error"
@@ -2225,10 +2228,10 @@
         "Els efectes de fons no són compatibles amb aquest navegador"
       ],
       "Background failed. Pick it again.": [
-        "Ha fallat el fons. Torneu-lo a seleccionar."
+        "No s'ha pogut carregar el fons. Torneu-lo a seleccionar."
       ],
       "Background limit reached. Remove one to add another.": [
-        "S'ha arribat al límit de fons. Esborreu-ne un per a afegir-ne un altre."
+        "S'ha arribat al límit de fons. Esborreu-ne un per afegir-ne un altre."
       ],
       "Background not added. Check your connection and try again.": [
         "No s'ha pogut afegir el fons. Comproveu la connexió i torneu-ho a provar."
@@ -2291,19 +2294,19 @@
         "No s'ha canviat l'idioma dels subtítols. Torneu-ho a provar."
       ],
       "Character limit reached. Remove some text to add a mention.": [
-        "S'ha arribat al límit de caràcters. Esborreu text per a afegir una menció."
+        "S'ha arribat al límit de caràcters. Esborreu text per afegir una menció."
       ],
       "Character limit reached. Remove some text to add an emoji.": [
         "S'ha arribat al límit de caràcters. Esborreu text per a afegir un emoji."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
-        "El xat no està disponible. Actualitzeu la pàgina per a tornar-lo a utilitzar."
+        "El xat no està disponible. Actualitzeu la pàgina per tornar-lo a utilitzar."
       ],
       "Check your audio settings and try again.": [
         "Comproveu les preferències d'àudio i torneu-ho a provar."
       ],
       "Connection lost. Captions will start again when you’re reconnected.": [
-        "S'ha perdut la connexió. Els subtítols es reprendran quan torneu a estar connectats."
+        "S'ha perdut la connexió. Els subtítols es reprendran quan torneu a connectar-vos."
       ],
       "Copy operation aborted": [
         "S'ha cancel·lat l'operació de còpia"
@@ -2321,7 +2324,7 @@
         "No s'han pogut carregar els detalls de compartició"
       ],
       "Could not load the image preview: ${ message }": [
-        "No s'ha pogut carregar la vista prèvia de la imatge: ${ message }"
+        "La previsualització de la imatge no s'ha pogut carregar: ${ message }"
       ],
       "Could not read part of this file: ${ message }": [
         "No s'ha pogut llegir una part d'aquest fitxer: ${ message }"
@@ -2369,7 +2372,7 @@
         "No s'ha trobat el dispositiu"
       ],
       "Download failed. Try again.": [
-        "La descàrrega ha fallat. Torneu-ho a provar."
+        "No s'ha pogut completar la descàrrega. Torneu-ho a provar."
       ],
       "Email is not valid": [
         "El correu electrònic no és vàlid"
@@ -2438,10 +2441,10 @@
         "No us heu pogut unir a la reunió. Torneu-ho a provar."
       ],
       "Failed to load the membership": [
-        "No s'ha pogut carregar l'afiliació"
+        "No s'ha pogut carregar la pertinença"
       ],
       "Failed to load the membership data": [
-        "No s'han pogut carregar les dades d'afiliació"
+        "No s'han pogut carregar les dades de pertinença"
       ],
       "Failed to load the STL preview": [
         "No s'ha pogut carregar la previsualització STL."
@@ -2453,13 +2456,13 @@
         "No s'ha pogut verificar la invitació"
       ],
       "Failed to verify membership": [
-        "No s'ha pogut verificar l'afiliació"
+        "No s'ha pogut verificar la pertinença"
       ],
       "Feedback not sent. Try again.": [
-        "No s'ha pogut enviar el comentari. Torneu-ho a provar."
+        "No s'han pogut enviar els comentaris. Torneu-ho a provar."
       ],
       "File download failed due to empty response": [
-        "Ha fallat la descàrrega del fitxer perquè la resposta era buida"
+        "No s'ha pogut descarregar el fitxer perquè la resposta era buida"
       ],
       "File has no revision": [
         "El fitxer no té cap revisió"
@@ -2471,13 +2474,13 @@
         "Si creieu que és un error, torneu a provar d'unir-vos-hi."
       ],
       "Image preview not found": [
-        "No s’ha trobat la vista prèvia de la imatge"
+        "No s'ha trobat la previsualització de la imatge"
       ],
       "Incorrect backup password. Please try again.": [
         "La contrasenya de recuperació no és correcta. Torneu-ho a intentar."
       ],
       "Incorrect password. Please try again.": [
-        "Contrasenya incorrecta, torneu-ho a intentar."
+        "Contrasenya incorrecta. Torneu-ho a intentar."
       ],
       "Incorrect second password. Please try again.": [
         "La segona contrasenya no és correcta. Torneu-ho a intentar."
@@ -2495,7 +2498,7 @@
         "No s'ha trobat l'element"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "L'enllaç públic antic no es pot actualitzar. Torneu-ne a crear un de nou."
+        "L'enllaç públic heretat no es pot actualitzar. Torneu-ne a crear un de nou."
       ],
       "Link removed": [
         "S'ha esborrat l'enllaç"
@@ -2504,10 +2507,10 @@
         "No s'han pogut iniciar els subtítols en directe. Activeu-los per a tornar-ho a provar."
       ],
       "Live captions failed": [
-        "Han fallat els subtítols en directe"
+        "No funcionen els subtítols en directe"
       ],
       "Live captions failed. Turn them on to try again.": [
-        "Han fallat els subtítols en directe. Activeu-los per a tornar-ho a provar."
+        "No s'han pogut iniciar els subtítols en directe. Activeu-los per a tornar-ho a provar."
       ],
       "Live captions not updated. Try again.": [
         "No s'han actualitzat els subtítols en directe. Torneu-ho a provar."
@@ -2516,7 +2519,7 @@
         "S'han posat en pausa els subtítols en directe"
       ],
       "Live captions stopped. Turn them on to try again.": [
-        "S'han aturat els subtítols en directe. Activeu-los per a tornar-ho a provar."
+        "S'han aturat els subtítols en directe. Activeu-los per tornar-ho a provar."
       ],
       "Meeting full": [
         "La reunió està plena"
@@ -2531,7 +2534,7 @@
         "No s'ha pogut bloquejar la reunió. Torneu-ho a provar."
       ],
       "Meeting not unlocked. Try again.": [
-        "La reunió no està desbloquejada. Torneu-ho a provar."
+        "No s'ha pogut desbloquejar la reunió. Torneu-ho a provar."
       ],
       "Meeting not updated. Try again.": [
         "No s'ha pogut actualitzar la reunió. Torneu-ho a provar."
@@ -2555,7 +2558,7 @@
         "No s'ha detectat el micròfon"
       ],
       "Missing inviter email": [
-        "Falta l'adreça electrònica de qui convida"
+        "Falta el correu electrònic de qui convida"
       ],
       "Missing signature": [
         "Signatura no trobada"
@@ -2619,13 +2622,13 @@
         "S'ha cancel·lat l'operació"
       ],
       "Operation failed, try again later": [
-        "Ha fallat l'operació. Torneu-ho a provar més tard"
+        "No s'ha pogut completar l'operació. Torneu-ho a provar més tard."
       ],
       "Part of the file appears to be corrupted": [
         "Sembla que una part del fitxer està malmesa"
       ],
       "Passwords do not match": [
-        "Les contrasenyes no coincideixen."
+        "Les contrasenyes no coincideixen"
       ],
       "Paste the full meeting link": [
         "Enganxeu l'enllaç complet de la reunió"
@@ -2637,13 +2640,13 @@
         "La foto ja és a l'àlbum de destí"
       ],
       "Photo not found": [
-        "No s’ha trobat la foto"
+        "No s'ha trobat la foto"
       ],
       "Pick a JPEG, PNG or WebP image.": [
         "Seleccioneu una imatge JPEG, PNG o WebP."
       ],
       "Picture-in-picture failed. Try again.": [
-        "La imatge sobre imatge ha fallat. Torneu-ho a provar."
+        "No s'ha pogut activar la imatge sobre imatge. Torneu-ho a provar."
       ],
       "Reaction not sent. Try again.": [
         "No s'ha pogut enviar la reacció. Torneu-ho a provar."
@@ -2658,7 +2661,7 @@
         "La gravació s'ha aturat perquè no es podia desar. L'hem mantinguda fins a aquest punt."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
-        "L'enregistrament s'ha aturat de manera inesperada. Inicieu-ne un de nou per a continuar."
+        "L'enregistrament s'ha aturat de manera inesperada. Inicieu-ne un de nou per continuar."
       ],
       "Renaming root item is not allowed": [
         "No es permet canviar el nom de l'element arrel"
@@ -2667,7 +2670,7 @@
         "Sol·licitud cancel·lada"
       ],
       "Request timed out": [
-        "La sol·licitud ha caducat"
+        "S'ha exhaurit el temps d'espera de la sol·licitud"
       ],
       "Room name not updated. Try again.": [
         "No s'ha pogut actualitzar el nom de la sala. Torneu-ho a provar."
@@ -2694,7 +2697,7 @@
         "No s'ha pogut verificar la signatura."
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Ha fallat la verificació de la signatura: ${ errorMessage }"
+        "No s'ha pogut verificar la signatura: ${ errorMessage }"
       ],
       "Signature verification for ${ signatureType } failed": [
         "No s'ha pogut verificar la signatura per a ${ signatureType }"
@@ -2718,13 +2721,13 @@
         "S'ha produït un error."
       ],
       "Something went wrong while saving it.": [
-        "Alguna cosa ha anat malament en desar-lo."
+        "S'ha produït un error en desar-lo."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "S'ha produït un error, ${ refresh } per continuar. Si continueu veient aquest missatge d'error, poseu-vos en contacte amb el nostre ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "Alguna cosa ha anat malament. Torneu a provar-ho."
+        "S'ha produït un error. Torneu-ho a provar."
       ],
       "The email addresses do not match": [
         "Les adreces de correu electrònic no coincideixen."
@@ -2736,13 +2739,13 @@
         "L'amfitrió no us ha admès"
       ],
       "The host didn’t admit you in time. Send a new request to join.": [
-        "L'amfitrió no us ha admès a temps. Envieu una sol·licitud nova per a unir-vos-hi."
+        "L'amfitrió no us ha admès a temps. Envieu una sol·licitud nova per unir-vos-hi."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "L'enllaç pot estar incomplet o caducat. Comproveu-lo o inicieu una reunió nova."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
-        "No s'ha pogut finalitzar la reunió. Reviseu la connexió i torneu-ho a provar."
+        "No s'ha pogut finalitzar la reunió. Comproveu la connexió i torneu-ho a provar."
       ],
       "The message could not be sent. Try again.": [
         "No s'ha pogut enviar el missatge. Torneu-ho a provar."
@@ -2772,7 +2775,7 @@
         "Falta material criptogràfic en aquest fitxer"
       ],
       "This file has no version available to download": [
-        "Aquest fitxer no té cap versió disponible per a descarregar"
+        "Aquest fitxer no té cap versió disponible per descarregar"
       ],
       "This file is too big. Files can be up to ${ maxSize }.": [
         "Aquest fitxer és massa gran. Els fitxers poden fer fins a ${ maxSize }."
@@ -2793,7 +2796,7 @@
         "Aquesta imatge és massa gran. Trieu-ne una de fins a ${ maxEdge } píxels d'amplada i d'alçada."
       ],
       "This item has no image preview": [
-        "Aquest element no té cap vista prèvia de la imatge"
+        "Aquest element no té previsualització de la imatge"
       ],
       "This item is no longer shared": [
         "Aquest element ja no està compartit"
@@ -2811,13 +2814,13 @@
         "Per a compartir la pantalla, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Per a utilitzar-los, activeu-los a les preferències del navegador i torneu a unir-vos a la trucada."
+        "Per a utilitzar-los, permeteu-los a les preferències del navegador i torneu a unir-vos a la trucada."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Per a utilitzar la càmera, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
+        "Per utilitzar la càmera, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
-        "Per a utilitzar el micròfon, permeteu-ho a les preferències del navegador i torneu a unir-vos a la trucada."
+        "Per utilitzar el micròfon, permeteu-ho a les preferències del navegador i torneu a unir-vos a la trucada."
       ],
       "Too many attempts. Wait a moment and try again.": [
         "Massa intents. Espereu un moment i torneu-ho a provar."
@@ -2877,7 +2880,7 @@
         "Només podeu carregar una nova versió a un fitxer"
       ],
       "You can send feedback only for meetings you joined.": [
-        "Només podeu enviar comentaris sobre les reunions a les quals us hàgiu unit."
+        "Només podeu enviar comentaris de les reunions a les quals us hagueu unit."
       ],
       "You can update a public link for your own files only": [
         "Només podeu actualitzar un enllaç públic per als vostres propis fitxers"
@@ -2886,7 +2889,7 @@
         "No teniu accés a aquest element"
       ],
       "You do not have access to this shared item": [
-        "No teniu accés a aquest element compartit"
+        "No podeu accedir a aquest element compartit"
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "El vostre navegador s'ha quedat sense espai d'emmagatzematge. S'ha desat l'enregistrament fins a aquest punt."
@@ -2895,7 +2898,7 @@
         "Sembla que el rellotge del dispositiu no està sincronitzat. Comproveu l'hora del sistema i torneu-ho a intentar."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
-        "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+        "El micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Esteu enviant fitxers massa ràpid. Espereu un moment i torneu-ho a provar."
@@ -2909,13 +2912,13 @@
         "Error: ${ errorMessage }"
       ],
       "Oops, something went wrong": [
-        "Vaja, alguna cosa ha anat malament"
+        "S'ha produït un error"
       ],
       "Open in browser": [
         "Obre al navegador"
       ],
       "Please refresh the page or try again later.": [
-        "Refresqueu la pàgina o proveu de nou més tard."
+        "Actualitzeu la pàgina o proveu de nou més tard."
       ],
       "Something went wrong": [
         "S'ha produït un error."
@@ -2924,7 +2927,7 @@
         "Per a utilitzar ${ MAIL_APP_NAME } o ${ CALENDAR_APP_NAME }, canvieu a la versió web."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "No hem pogut carregar aquesta pàgina. Refresqueu la pàgina o comproveu la connexió a Internet."
+        "No hem pogut carregar aquesta pàgina. Actualitzeu la pàgina o comproveu la connexió a internet."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -2934,7 +2937,7 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Alguna cosa ha anat malament en autenticar-vos amb la clau de seguretat. Torneu-ho a provar."
+        "S'ha produït un error en autenticar-vos amb la clau de seguretat. Torneu-ho a provar."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "S'ha cancel·lat la sol·licitud de clau de seguretat o s'ha esgotat el temps d'espera. Torneu-ho a provar."
@@ -2989,16 +2992,16 @@
         "Bytes"
       ],
       "Gigabyte": [
-        "gigabyte",
-        "gigabytes"
+        "Gigabyte",
+        "Gigabytes"
       ],
       "Kilobyte": [
         "Kilobyte",
         "Kilobytes"
       ],
       "Megabyte": [
-        "megabyte",
-        "megabytes"
+        "Megabyte",
+        "Megabytes"
       ],
       "Terabyte": [
         "Terabyte",
@@ -3007,10 +3010,10 @@
     },
     "Font face option": {
       "System default": [
-        "Valor per defecte del sistema"
+        "Font per defecte del sistema"
       ],
       "Theme font": [
-        "Família tipogràfica del tema"
+        "Tipus de lletra del tema"
       ]
     },
     "Font size option": {
@@ -3054,7 +3057,7 @@
     },
     "Header": {
       "Protect your conversations with end-to-end encryption": [
-        "Protegiu les vostres converses amb xifratge d’extrem a extrem"
+        "Protegiu les vostres converses amb xifratge d'extrem a extrem"
       ]
     },
     "Headline": {
@@ -3065,7 +3068,7 @@
         "${ createAnActionAction } o ${ signInAction } per a programar reunions"
       ],
       "Talk in total ${ privacyWord }": [
-        "Parleu amb una ${ privacyWord } total"
+        "Parleu amb total ${ privacyWord }"
       ]
     },
     "Human verification method": {
@@ -3100,7 +3103,7 @@
         "${ fileName }: imatge a mida completa"
       ],
       "${ fileName }: low-resolution preview": [
-        "${ fileName }: vista prèvia de baixa resolució"
+        "${ fileName }: previsualització de baixa resolució"
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
         "${ firstSpeakerName } i ${ secondSpeakerName } estan parlant actualment"
@@ -3147,7 +3150,7 @@
         "${ participantCount } participants estan connectats, mentre que el grup segur en té ${ mlsMemberCountText }. Això pot passar temporalment quan algú s'hi afegeix o en surt."
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
-        "${ participantName } i ${ otherParticipantsCount } persones més estan enregistrant"
+        "${ participantName } i ${ otherParticipantsCount } més estan enregistrant"
       ],
       "${ participantName } is recording": [
         "${ participantName } està enregistrant"
@@ -3174,7 +3177,7 @@
         "${ reactorNames } i d'altres han reaccionat amb ${ emoji }"
       ],
       "${ reactorNames } reacted with ${ emoji }": [
-        "${ reactorNames } ha reaccionat amb ${ emoji }"
+        "Reacció amb ${ emoji } feta per ${ reactorNames }"
       ],
       "${ replyCount } reply": [
         "${ replyCount } resposta",
@@ -3234,19 +3237,19 @@
         "S'està admetent"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Mode avançat: ajusteu cada constant de difuminació i, tot seguit, apliqueu per tornar a generar la previsualització. Les superposicions tenen prioritat sobre els valors del fitxer i d'Unleash."
+        "Mode avançat: ajusteu cada constant de difuminació i, tot seguit, apliqueu per tornar a generar la previsualització. Els valors sobreescrits tenen prioritat sobre els valors del fitxer i d'Unleash."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Després de l'actualització, pot ser que el vostre Mac us demani una contrasenya. Escriviu la que feu servir per desbloquejar-lo i, a continuació, feu clic a «Permet sempre» per a mantenir la sessió iniciada. ${ learnMore }"
       ],
       "All your changes will be lost.": [
-        "Tots els vostres canvis es perdran."
+        "Tots els canvis es perdran."
       ],
       "Allow camera access to preview your background": [
         "Permeteu l'accés a la càmera per a previsualitzar el fons"
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
-        "${ particle } anònim ${ participantNumber }"
+        "Anònim ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
         "Qualsevol persona amb l'enllaç s'hi pot unir immediatament"
@@ -3255,10 +3258,10 @@
         "No s'ha obert l'aplicació?"
       ],
       "Approve participants before they can join": [
-        "Aprova els participants abans que puguin unir-s'hi"
+        "Aproveu els participants abans que puguin unir-s'hi"
       ],
       "Are you sure you want to discard your changes?": [
-        "N'estás segur que desitges descartar els teus canvis?"
+        "Segur que voleu descartar els canvis?"
       ],
       "Are you sure you want to leave?": [
         "Segur que voleu sortir?"
@@ -3270,7 +3273,7 @@
         "Demaneu a l'amfitrió que la desbloquegi perquè pugueu unir-vos-hi."
       ],
       "Attention required": [
-        "Es requereix la vostra atenció"
+        "Es requereix atenció"
       ],
       "Audio stopped working. You can’t hear others and they can’t hear you.": [
         "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells tampoc no us poden sentir."
@@ -3288,7 +3291,7 @@
         "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Abans de sol·licitar un nou codi de verificació, reviseu la carpeta de correu brossa i si ${ strong } és l'adreça correcta."
+        "Abans de sol·licitar un nou codi de verificació, reviseu la carpeta de correu brossa i comproveu que ${ strong } és l'adreça correcta."
       ],
       "Breakout rooms are closing": [
         "S'estan tancant les sales per a grups reduïts"
@@ -3303,7 +3306,7 @@
         "En continuar a la reunió, reconeixeu i consentiu que se us enregistri."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "En unir-vos-hi, accepteu els nostres ${ termsLink } i ${ privacyLink }."
+        "En unir-vos-hi, accepteu els nostres ${ termsLink } i la nostra ${ privacyLink }."
       ],
       "camera": [
         "càmera"
@@ -3330,7 +3333,7 @@
         "Reviseu la connexió Wi-Fi o les dades mòbils i torneu-ho a provar."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Feu clic a \"Sol·licitar un nou codi\" per rebre un codi de verificació nou a ${ strong }. Si aquest número de telèfon és incorrecte, feu clic a \"Editar\" per corregir-lo."
+        "Feu clic a «Sol·licita un nou codi» per rebre un codi de verificació nou a ${ strong }. Si aquest número de telèfon és incorrecte, feu clic a «Editar» per corregir-lo."
       ],
       "Connect a camera or check your system settings.": [
         "Connecteu una càmera o reviseu les preferències del sistema."
@@ -3369,7 +3372,7 @@
         "Creeu un compte per a organitzar reunions amb fins a 50 participants."
       ],
       "Created on ${ formattedDate }": [
-        "Creat el ${ formattedDate }"
+        "Creada el ${ formattedDate }"
       ],
       "Custom combination": [
         "Combinació personalitzada"
@@ -3402,7 +3405,7 @@
         "Cada codi només es pot utilitzar una vegada"
       ],
       "Edit email address": [
-        "Edita l'adreça de correu"
+        "Edita l'adreça de correu electrònic"
       ],
       "Enable the camera to preview the custom background.": [
         "Habiliteu la càmera per previsualitzar el fons personalitzat."
@@ -3432,16 +3435,16 @@
         "Introduïu el codi"
       ],
       "Enter the code from your authenticator app": [
-        "Introduïu el codi de la vostra aplicació d'autenticació."
+        "Introduïu el codi de la vostra aplicació d'autenticació"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Introduïu el codi de verificació que s’ha enviat a ${ destinationText }."
+        "Introduïu el codi de verificació que s'ha enviat a ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
         "Introduïu el codi de verificació. Dígit ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Introduïu la vostra contrasenya (com a administrador de l'organització)."
+        "Introduïu la vostra pròpia contrasenya (com a administrador/a de l'organització)."
       ],
       "Enter your own password (as trusted contact).": [
         "Introduïu la vostra contrasenya (com a contacte de confiança)."
@@ -3468,7 +3471,7 @@
         "Tot el que hi ha a la pissarra s'eliminarà per a tothom a la reunió."
       ],
       "Expires in ${ formattedCountdown }": [
-        "Caduca el ${ formattedCountdown }"
+        "Caduca d'aquí a ${ formattedCountdown }"
       ],
       "Failed to apply background blur": [
         "No s'ha pogut aplicar la difuminació de fons"
@@ -3525,7 +3528,7 @@
         "Si no trobeu el correu electrònic a la safata d'entrada, comproveu la vostra carpeta de correu brossa."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Si heu perdut l'accés a la vostra aplicació d'autenticació, podeu fer servir 1 dels 16 codis de recuperació de seguretat que se us van proporcionar quan vau configurar l'autenticació de doble factor. ${ learnMoreLink }"
+        "Si heu perdut l'accés a la vostra aplicació d'autenticació, podeu fer servir 1 dels 16 codis de recuperació de còpia de seguretat que se us van proporcionar quan vau configurar l'autenticació de doble factor. ${ learnMoreLink }"
       ],
       "In a breakout room": [
         "En una sala per a grups reduïts"
@@ -3540,13 +3543,13 @@
         "S'ha desactivat el vídeo entrant"
       ],
       "Internet connection lost": [
-        "S'ha perdut la connexió a Internet"
+        "S'ha perdut la connexió a internet"
       ],
       "Joined ${ roomNameLabel }": [
-        "Us heu unit a ${ roomNameLabel }"
+        "S'ha unit a ${ roomNameLabel }"
       ],
       "Learn more": [
-        "Més informació"
+        "Saber-ne més"
       ],
       "Leave meeting and stop sharing?": [
         "Voleu sortir de la reunió i deixar de compartir?"
@@ -3555,7 +3558,7 @@
         "Si sortiu de la reunió, es deixarà de compartir la pantalla."
       ],
       "Left ${ roomNameLabel }": [
-        "Heu sortit de ${ roomNameLabel }"
+        "Ha marxat de ${ roomNameLabel }"
       ],
       "Left by mistake?": [
         "Heu sortit per error?"
@@ -3564,10 +3567,10 @@
         "S'ha copiat l'enllaç al porta-retalls."
       ],
       "Loading": [
-        "Carregant"
+        "S'està carregant"
       ],
       "Loading ${ appName }": [
-        "Carregant ${ appName }"
+        "S'està carregant ${ appName }"
       ],
       "Loading attachment": [
         "S'està carregant l'adjunt"
@@ -3589,6 +3592,9 @@
       ],
       "Loading recordings…": [
         "S'estan carregant els enregistraments…"
+      ],
+      "Loading video…": [
+        "S'està carregant el vídeo…"
       ],
       "Loading...": [
         "S'està carregant..."
@@ -3621,7 +3627,7 @@
         "La reunió està plena"
       ],
       "Meeting full (${ maxParticipants } participants)": [
-        "La reunió està completa (${ maxParticipants } participants)"
+        "La reunió és plena (${ maxParticipants } participants)"
       ],
       "Meeting is decrypting...": [
         "S'està desxifrant la reunió..."
@@ -3630,7 +3636,7 @@
         "Enllaç de la reunió"
       ],
       "Meeting locked. No new participants can join.": [
-        "La reunió està bloquejada. No s'hi poden uniir participants nous."
+        "La reunió està bloquejada. No s'hi poden unir participants nous."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
         "Les gravacions de les reunions no són compatibles amb Firefox."
@@ -3687,7 +3693,7 @@
         "Les meves sales"
       ],
       "New": [
-        "Nova"
+        "Nou"
       ],
       "New host": [
         "Amfitrió nou"
@@ -3696,7 +3702,7 @@
         "Resposta nova"
       ],
       "No ${ microphoneLinkButton }${ andString }${ cameraLinkButton } detected.": [
-        "No s'han detectat ${ microphoneLinkButton }${ andString }${ cameraLinkButton }."
+        "No hi ha ${ microphoneLinkButton }${ andString }${ cameraLinkButton }."
       ],
       "No camera detected": [
         "No s'ha detectat cap càmera"
@@ -3783,28 +3789,28 @@
         "Els participants no poden fer servir els subtítols en directe"
       ],
       "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
-        "Participants mostra qui està connectat en aquest moment. Membres d'MLS mostra qui està inclòs en el grup de seguretat de la reunió. Aquests nombres poden diferir breument, però la diferència ha durat més de l'esperat."
+        "«Participants» mostra qui està connectat en aquest moment. «Membres d'MLS» mostra qui està inclòs en el grup de seguretat de la reunió. Aquests nombres poden diferir breument, però la diferència ha durat més de l'esperat."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Enganxeu l'enllaç de ${ MEET_APP_NAME } per unir-vos a una reunió segura"
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
-        "Feu clic a ${ downloadLink } i instal·leu l'aplicació. Després, torneu a fer clic a Uneix-me a l'aplicació ${ MEET_APP_NAME }."
+        "${ downloadLink } i instal·leu l'aplicació. Després, torneu a fer clic a Uneix-t'hi a l'aplicació ${ MEET_APP_NAME }."
       ],
       "Please ask the owner to directly invite you to the document.": [
         "Demaneu al propietari que us convidi directament al document."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
-        "Habiliteu l'accés al ${ microphoneLinkButton }${ andString }a la ${ cameraLinkButton } per a una experiència òptima."
+        "Habiliteu l'accés: ${ microphoneLinkButton }${ andString }${ cameraLinkButton } per a una experiència òptima."
       ],
       "Please enable access to your camera for the best experience.": [
-        "Permeteu l'accés a la càmera per a obtenir la millor experiència."
+        "Habiliteu l'accés a la càmera per obtenir la millor experiència."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
-        "Permeteu l'accés al micròfon i a la càmera per a obtenir la millor experiència."
+        "Habiliteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
       ],
       "Please enable access to your microphone for the best experience.": [
-        "Permeteu l'accés al micròfon per a obtenir la millor experiència."
+        "Habiliteu l'accés al micròfon per obtenir la millor experiència."
       ],
       "Please open the document to view it.": [
         "Obriu el document per visualitzar-lo."
@@ -3825,13 +3831,13 @@
         "Reunió prèmium"
       ],
       "Presenting": [
-        "Us presentem"
+        "Presenta"
       ],
       "Preview failed to be loaded": [
         "La previsualització no s'ha pogut carregar."
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "La vista prèvia per a aquest tipus de fitxer no és compatible actualment amb aquest navegador."
+        "La previsualització d'aquest tipus de fitxer no és compatible actualment amb aquest navegador."
       ],
       "Preview for this file type is not supported": [
         "La previsualització d'aquest tipus de fitxers no és compatible."
@@ -3846,7 +3852,7 @@
         "privacitat"
       ],
       "Public sharing of documents is not yet supported.": [
-        "Encara no s'admet l'intercanvi públic de documents."
+        "Encara no s'admet la compartició pública de documents."
       ],
       "Quick reactions": [
         "Reaccions ràpides"
@@ -3864,13 +3870,13 @@
         "S'està tornant a connectar…"
       ],
       "Record your meetings": [
-        "Enregistreu les vostres reunions"
+        "Enregistreu les reunions"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Enregistreu la transmissió de la càmera sense processar i la difuminació de fons de producció l'un al costat de l'altre. Si atureu l'enregistrament, es descarregaran tots dos clips."
+        "Enregistreu la transmissió de la càmera sense processar i la difuminació de fons de producció l'una al costat de l'altra. Si atureu l'enregistrament, es descarregaran tots dos clips."
       ],
       "Recording": [
-        "S'està enregistrant"
+        "Està enregistrant"
       ],
       "Recording deleted": [
         "S'ha eliminat l'enregistrament"
@@ -3879,13 +3885,13 @@
         "L'enregistrament està en curs"
       ],
       "Recording will begin and attendees will be notified.": [
-        "S'iniciarà l'enregistrament i es notificarà els assistents."
+        "S'iniciarà l'enregistrament i s'avisaran els assistents."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Els enregistraments s'emmagatzemen localment al vostre navegador. Descarregueu els que vulgueu conservar; ja que s'eliminaran automàticament al cap de 30 dies."
+        "Els enregistraments s'emmagatzemen localment al vostre navegador. Descarregueu els que vulgueu conservar; s'eliminaran automàticament al cap de 30 dies."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "La informació de recuperació es mantindrà en aquest dispositiu llevat que escolliu eliminar-la."
+        "La informació de recuperació es mantindrà en aquest dispositiu llevat que seleccioneu eliminar-la."
       ],
       "Refresh audio and video tracks": [
         "Actualitza les pistes d'àudio i vídeo"
@@ -3918,7 +3924,7 @@
         "Selecciona una càmera"
       ],
       "Select a microphone": [
-        "Selecciona un micròfon"
+        "Seleccioneu un micròfon"
       ],
       "Select a participant to assign as the new host before you go: ": [
         "Abans de marxar seleccioneu un participant per assignar com a nou amfitrió: "
@@ -3972,13 +3978,13 @@
         "Voleu que es mostrin els subtítols en directe?"
       ],
       "Sign in": [
-        "Inicieu la sessió"
+        "Inicia la sessió"
       ],
       "Sign in and rejoin the call to share files": [
         "Inicieu la sessió i torneu a unir-vos a la trucada per a compartir fitxers"
       ],
       "Something went wrong. Please try again.": [
-        "Alguna cosa ha anat malament. Torneu-ho a provar."
+        "S'ha produït un error. Torneu-ho a provar."
       ],
       "Sort by": [
         "Ordena per"
@@ -3990,7 +3996,7 @@
         "S'està iniciant la càmera…"
       ],
       "Stop sharing your screen": [
-        "Deixeu de compartir la pantalla"
+        "Deixa de compartir la pantalla"
       ],
       "Successfully deleted meeting": [
         "Reunió eliminada correctament"
@@ -4011,10 +4017,10 @@
         "El servei de subtitulació utilitza l'àudio de la reunió. Els subtítols només són visibles per a vós i no es desen."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "El recompte de descàrregues inclou tant les descàrregues reals com les instàncies en què els fitxers es previsualitzen."
+        "El recompte de descàrregues inclou tant les descàrregues reals com les ocasions en què els fitxers es previsualitzen."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Les dades xifrades són lleugerament més grans a causa de la sobrecàrrega del xifratge i les signatures, els quals garanteixen la seguretat de les vostres dades."
+        "Les dades xifrades són lleugerament més grans a causa del sobrecost del xifratge i les signatures, que garanteixen la seguretat de les vostres dades."
       ],
       "The host has another meeting in progress.": [
         "L'amfitrió té una altra reunió en curs."
@@ -4035,7 +4041,7 @@
         "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Aquest navegador no suporta la previsualització de documents PDF. Descarregueu-vos l'arxiu."
+        "Aquest navegador no suporta la previsualització de documents PDF. Descarregueu el fitxer."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Aquest navegador no admet el xifratge d'extrem a extrem que utilitza ${ MEET_APP_NAME } per a protegir totes les reunions."
@@ -4071,13 +4077,13 @@
         "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, demaneu a l'amfitrió que finalitzi la reunió i que la torni a iniciar."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Aquesta reunió ha assolit el límit de temps d'un pla gratuït. Milloreu de pla per ampliar la durada de la reunió en futures trucades."
+        "Aquesta reunió ha assolit el límit de temps del pla Free. Milloreu el pla per ampliar la durada de la reunió en futures trucades."
       ],
       "This meeting reached the time limit.": [
         "Aquesta reunió ha arribat al límit de temps."
       ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
-        "Aquest enregistrament s'eliminarà permanentment del dispositiu. Aquesta acció no es podrà desfer."
+        "Aquest enregistrament s'eliminarà permanentment d'aquest dispositiu. Aquesta acció no es podrà desfer."
       ],
       "This usually means a lost connection. It should clear on its own.": [
         "Normalment això indica que s'ha perdut la connexió. S'hauria de resoldre tot sol."
@@ -4089,7 +4095,7 @@
         "Això finalitzarà la reunió per a tots els participants."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Això tancarà la sessió de tots els comptes als quals teniu sessió iniciada actualment"
+        "Això tancarà la sessió de tots els comptes als quals teniu sessió iniciada actualment."
       ],
       "Time is up for ${ meetingName }": [
         "S'ha acabat el temps per a ${ meetingName }"
@@ -4116,10 +4122,10 @@
         "Per utilitzar la vostra sala de reunions personal, necessitareu **un compte gratuït de ${ BRAND_NAME }**. Només us portarà uns segons."
       ],
       "Today — ${ absoluteDate }": [
-        "Avui — ${ absoluteDate }"
+        "Avui, ${ absoluteDate }"
       ],
       "Tomorrow — ${ absoluteDate }": [
-        "Demà — ${ absoluteDate }"
+        "Demà, ${ absoluteDate }"
       ],
       "Try another network, like your phone’s hotspot": [
         "Proveu una altra xarxa, com ara el punt d'accés del telèfon"
@@ -4146,7 +4152,7 @@
         "reunions il·limitades"
       ],
       "Unlock ${ unlimitedMeeting } and premium features": [
-        "Desbloquegeu les ${ unlimitedMeeting } i les funcions prèmium"
+        "Desbloquegeu les ${ unlimitedMeeting } i les característiques prèmium"
       ],
       "Unmute microphone": [
         "Activa el micròfon"
@@ -4179,7 +4185,7 @@
         "S'està esperant la veu…"
       ],
       "Waiting for the host to admit you. The host has been notified that you're waiting.": [
-        "S'està esperant que l'amfitrió us admeti. Se l'ha notificat que esteu esperant."
+        "S'està esperant que l'amfitrió us admeti. Se li ha notificat que esteu esperant."
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
         "S'està esperant que l'amfitrió comenci. Us unireu quan l'amfitrió comenci la reunió i us admeti."
@@ -4197,19 +4203,19 @@
         "Setmana"
       ],
       "Would you like to delete this event?": [
-        "Voleu suprimir aquest esdeveniment?"
+        "Voleu eliminar aquest esdeveniment?"
       ],
       "Would you like to delete this room?": [
         "Voleu eliminar aquesta sala?"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Voleu rebre un codi de verificació nou o utilitzar un mètode de verificació alternatiu?"
+        "Voleu rebre un nou codi de verificació o utilitzar un mètode de verificació alternatiu?"
       ],
       "Would you like to receive a new verification code?": [
-        "Voleu rebre un codi de verificació nou?"
+        "Voleu rebre un nou codi de verificació?"
       ],
       "Yesterday — ${ absoluteDate }": [
-        "Ahir — ${ absoluteDate }"
+        "Ahir, ${ absoluteDate }"
       ],
       "You": [
         "Vós"
@@ -4218,7 +4224,7 @@
         "Ja gairebé ho teniu"
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
-        "Podreu finalitzar la reunió per a tothom un cop us hàgiu tornat a connectar"
+        "Podreu finalitzar la reunió per a tothom un cop us hàgiu tornat a connectar."
       ],
       "You can now return to the application to continue": [
         "Ara podeu tornar a l'aplicació per continuar."
@@ -4254,7 +4260,7 @@
         "Us han convidat a unir-vos a una reunió segura. Confirmeu el vostre nom i feu clic a continuació per entrar."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "El vostre compte de ${ BRAND_NAME } actualment està suspès. Passats 28 dies, els correus electrònics deixaran de lliurar-se a la vostra safata d'entrada, els enllaços compartits de Drive es bloquejaran i no podreu carregar-hi fitxers nous. Per a restablir el servei normal, pagueu les factures vençudes."
+        "El vostre compte de ${ BRAND_NAME } actualment està suspès. Passats 28 dies, els correus electrònics deixaran de lliurar-se a la vostra safata d'entrada, els enllaços compartits de Drive es bloquejaran i no podreu carregar-hi fitxers nous. Per reprendre el servei normal, pagueu les factures vençudes."
       ],
       "Your always available meeting room": [
         "La vostra sala de reunions sempre disponible"
@@ -4263,7 +4269,7 @@
         "La càmera encara s'està iniciant"
       ],
       "Your email will only be used for this one-time verification.": [
-        "El vostre correu electrònic només s’utilitzarà per a aquesta única verificació."
+        "El vostre correu electrònic només s'utilitzarà per a aquesta única verificació."
       ],
       "Your meeting is ready": [
         "La reunió està a punt"
@@ -4272,7 +4278,7 @@
         "El micròfon encara s'està iniciant"
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
+        "El vostre número de telèfon només s'utilitzarà per a aquesta única verificació."
       ],
       "You’re here": [
         "Sou aquí"
@@ -4301,7 +4307,7 @@
         "Supr"
       ],
       "Shift": [
-        "Majúscules"
+        "Shift"
       ]
     },
     "Keyboard shortcut": {
@@ -4400,7 +4406,7 @@
         "Agent"
       ],
       "Allow participants to return to the main room": [
-        "Permeteu que els participants tornin a la sala principal"
+        "Permet que els participants tornin a la sala principal"
       ],
       "Anyone with the link can join": [
         "Qualsevol persona amb l'enllaç s'hi podrà unir"
@@ -4448,7 +4454,7 @@
         "Versió del navegador"
       ],
       "Camera Active": [
-        "La càmera és activa"
+        "Càmera activa"
       ],
       "Category": [
         "Categoria"
@@ -4490,7 +4496,7 @@
         "Elimina la informació de recuperació."
       ],
       "Disabled": [
-        "Desactivada"
+        "Desactivat"
       ],
       "Does not repeat": [
         "No es repeteix"
@@ -4502,7 +4508,7 @@
         "Descarrega .ics"
       ],
       "Downloading ${ attachment.name }": [
-        "S'està descarregant ${ attachment.name } "
+        "S'està descarregant ${ attachment.name }"
       ],
       "Email address": [
         "Adreça de correu electrònic"
@@ -4544,10 +4550,10 @@
         "tothom"
       ],
       "Fill": [
-        "Omple"
+        "Emplenament"
       ],
       "Google Calendar": [
-        "Calendari de Google"
+        "Google Calendar"
       ],
       "Hide password": [
         "Amaga la contrasenya"
@@ -4562,7 +4568,7 @@
         "Imatge"
       ],
       "Include application logs in bug report": [
-        "Inclou els registres de l'aplicació a l'informe d'errors"
+        "Inclou els registres de l'aplicació a l'informe d'error"
       ],
       "Last used": [
         "Darrer ús"
@@ -4601,7 +4607,7 @@
         "Enllaç de la reunió"
       ],
       "Mention a participant": [
-        "Esmenta un participant"
+        "Menció a un participant"
       ],
       "Message": [
         "Missatge"
@@ -4637,10 +4643,10 @@
         "Versió del sistema operatiu"
       ],
       "Outlook Calendar": [
-        "Calendari d'Outlook"
+        "Outlook Calendar"
       ],
       "Participant controls": [
-        "Controls dels participants"
+        "Controls del participant"
       ],
       "Participants join after you approve them": [
         "Els participants s'hi podran unir un cop els aproveu"
@@ -4718,7 +4724,7 @@
         "Temporitzador en minuts"
       ],
       "Track SID": [
-        "Rastreja el SID"
+        "SID de la pista"
       ],
       "unknown": [
         "desconegut"
@@ -4757,7 +4763,7 @@
         "Menú de la pissarra"
       ],
       "Your password (admin)": [
-        "La vostra contrasenya (administrador)"
+        "Contrasenya (administrador)"
       ],
       "Your password (trusted contact)": [
         "La vostra contrasenya (contacte de confiança)"
@@ -4768,10 +4774,10 @@
         "buidar la memòria cau del navegador"
       ],
       "download": [
-        "descarrega"
+        "Descarregueu"
       ],
       "Learn more": [
-        "Més informació"
+        "Saber-ne més"
       ],
       "privacy policy": [
         "política de privacitat"
@@ -4800,13 +4806,13 @@
         "Efectiu"
       ],
       "Celebrate": [
-        "Celebració"
+        "Celebra"
       ],
       "Cheers": [
         "Salut"
       ],
       "Chef's kiss": [
-        "Petó del Xef"
+        "Petó del xef"
       ],
       "Coffee": [
         "Cafè"
@@ -4898,7 +4904,7 @@
         "Crea i copia l'enllaç"
       ],
       "Create new room": [
-        "Crea una sala"
+        "Crea una sala nova"
       ],
       "Meeting rooms can be used at any time": [
         "Les sales de reunions es poden utilitzar en qualsevol moment"
@@ -4953,7 +4959,7 @@
         "Es repeteix cada ${ weekdayName }"
       ],
       "Repeats every weekday": [
-        "Es repeteix cada dia de la setmana"
+        "Es repeteix cada dia feiner"
       ],
       "Repeats every year on ${ monthDay }": [
         "Es repeteix cada any el ${ monthDay }"
@@ -5006,7 +5012,7 @@
         "S'ha actualitzat el nom de la sala"
       ],
       "Successfully rotated your personal meeting": [
-        "S'ha restablert la vostra reunió personal"
+        "S'ha renovat la reunió personal"
       ],
       "Thanks! Your feedback has been submitted.": [
         "Gràcies. S'han enviat els vostres comentaris."
@@ -5028,7 +5034,7 @@
         "No podia sentir els altres"
       ],
       "I couldn't present ": [
-        "No s'ha pogut presentar "
+        "No he pogut presentar "
       ],
       "I couldn't see others' video": [
         "No podia veure el vídeo dels altres"
@@ -5055,12 +5061,12 @@
         "Quan comparteixo la pantalla"
       ],
       "When I switch tabs": [
-        "Quan canvieu de pestanya"
+        "Quan canvio de pestanya"
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Els usuaris no privats es poden promocionar a administrador quan tenen claus de configuració"
+        "Els usuaris no privats es poden promocionar a administradors quan tenen claus de configuració"
       ],
       "Organization key does not exist.": [
         "La clau de l'organització no existeix."
@@ -5078,7 +5084,7 @@
         "S'ha d'activar primer la clau de l'organització."
       ],
       "You must delete all groups before generating a new organization key": [
-        "Heu d'eliminar tots els grups abans de generar una clau d'organització nova."
+        "Heu d'eliminar tots els grups abans de generar una nova clau d'organització."
       ],
       "You must privatize all users before generating a new organization key": [
         "Heu de privatitzar tots els usuaris abans de generar una clau d'organització nova"
@@ -5089,7 +5095,7 @@
     },
     "Placeholder": {
       "A way to contact you": [
-        "Una manera de contactar amb tu"
+        "Una manera de contactar amb vós"
       ],
       "Add a caption...": [
         "Afegir un subtítol..."
@@ -5101,7 +5107,7 @@
         "Introduïu l'hora"
       ],
       "Enter your name to join": [
-        "Introduïu el nom per a unir-vos-hi"
+        "Introduïu el nom per unir-vos-hi"
       ],
       "Find...": [
         "Cerca..."
@@ -5131,7 +5137,7 @@
         "Cerca"
       ],
       "Select": [
-        "Seleccionar"
+        "Seleccioneu"
       ],
       "Share more details": [
         "Compartiu més detalls"
@@ -5148,13 +5154,13 @@
         "clau de contingut"
       ],
       "hash key": [
-        "empremta electrònica"
+        "Clau de l'empremta electrònica"
       ],
       "key": [
         "clau"
       ],
       "membership": [
-        "subscripció"
+        "pertinença"
       ],
       "name": [
         "nom"
@@ -5173,7 +5179,7 @@
     },
     "Safety review": {
       "Review account safety": [
-        "Reviseu la seguretat del compte"
+        "Revisa la seguretat del compte"
       ]
     },
     "saml: Error": {
@@ -5200,7 +5206,7 @@
         "${ gracePeriodHoursRemaining } hores"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } està disponible."
+        "${ passwordReset } ja està disponible."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
         "Si tanqueu la sessió abans de restablir la contrasenya, podríeu perdre l'accés al vostre compte."
@@ -5227,7 +5233,7 @@
         "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Obre-ho a ${ appName } (Beta)"
+        "Obre-ho a ${ appName } (beta)"
       ]
     },
     "Sort option": {
@@ -5246,7 +5252,7 @@
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "Ves als plans de subscripció"
+        "Vés als plans de subscripció"
       ],
       "Upgrade": [
         "Millora el pla"
@@ -5257,7 +5263,7 @@
         "Inicia la sessió"
       ],
       "Sign in to your organization": [
-        "Inicieu la sessió a la vostra organització"
+        "Inicieu la sessió a l'organització"
       ],
       "You'll be redirected to your third-party SSO provider.": [
         "Se us redirigirà al vostre proveïdor d'SSO de tercers."
@@ -5287,13 +5293,13 @@
         "Codi enviat a ${ methodTo }"
       ],
       "Email address copied to clipboard": [
-        "Correu electronic copiat al porta-retalls"
+        "Adreça de correu electrònic copiada al porta-retalls"
       ],
       "Problem reported": [
         "S'ha notificat el problema."
       ],
       "Verification successful": [
-        "Èxit de verificació"
+        "Verificació correcta"
       ]
     },
     "Suffix": {
@@ -5320,19 +5326,19 @@
     },
     "Title": {
       "Account restricted": [
-        "S'ha restringit el compte"
+        "Compte restringit"
       ],
       "Account temporarily locked": [
         "El compte s'ha bloquejat temporalment"
       ],
       "Activity events": [
-        "Esdeveniments d'activitats"
+        "Esdeveniments de l'activitat"
       ],
       "All participants": [
         "Tots els participants"
       ],
       "Allow camera ": [
-        "Permet la càmera "
+        "Permeteu l'accés a la càmera "
       ],
       "Allow camera and microphone": [
         "Permeteu l'accés a la càmera i al micròfon"
@@ -5341,13 +5347,13 @@
         "Permeteu l'accés al micròfon"
       ],
       "Allow screen recording": [
-        "Permet l'enregistrament de la pantalla"
+        "Permís per a l'enregistrament de la pantalla"
       ],
       "Are you sure you want to close the preview?": [
         "Segur que voleu tancar la previsualització?"
       ],
       "Are you sure?": [
-        "N'esteu segur?"
+        "Segur?"
       ],
       "Assign a new host": [
         "Assigna un nou amfitrió"
@@ -5398,7 +5404,7 @@
         "No us hi podeu unir des d'aquest navegador."
       ],
       "Captcha": [
-        "Captcha"
+        "CAPTCHA"
       ],
       "Chat": [
         "Xat"
@@ -5416,7 +5422,7 @@
         "No s'ha pogut iniciar la reunió"
       ],
       "Create new room": [
-        "Crea una sala"
+        "Crea una sala nova"
       ],
       "Custom background tester": [
         "Provador de fons personalitzats"
@@ -5428,7 +5434,7 @@
         "Superposició de depuració"
       ],
       "Delete recording?": [
-        "Voleu eliminar la gravació?"
+        "Voleu eliminar l'enregistrament?"
       ],
       "Display": [
         "Visualització"
@@ -5476,7 +5482,7 @@
         "Enllaç d'invitació"
       ],
       "Join a meeting": [
-        "Unió a una reunió"
+        "Uneix-te a una reunió"
       ],
       "Join meeting": [
         "Uniu-vos a la reunió"
@@ -5525,7 +5531,7 @@
         "Missatge de l'amfitrió"
       ],
       "Messaging Layer Security": [
-        "Seguretat de la capa de missatgeria"
+        "Messaging Layer Security"
       ],
       "Microphone is blocked": [
         "El micròfon està bloquejat"
@@ -5546,13 +5552,13 @@
         "No hi ha ningú en espera"
       ],
       "No results found": [
-        "No s'ha trobat cap resultat."
+        "No s'ha trobat cap resultat"
       ],
       "No screen or window found": [
         "No s'ha trobat cap pantalla ni finestra"
       ],
       "Open external link": [
-        "Obre un enllaç extern"
+        "Obrir un enllaç extern"
       ],
       "Participant counts don’t match": [
         "El nombre de participants no coincideix"
@@ -5561,7 +5567,7 @@
         "Participants"
       ],
       "Participants (${ filteredParticipants.length })": [
-        "Participants ${ filteredParticipants.length }"
+        "Participants (${ filteredParticipants.length })"
       ],
       "People": [
         "Persones"
@@ -5573,7 +5579,7 @@
         "S'està preparant l'enregistrament..."
       ],
       "Preview": [
-        "Vista prèvia"
+        "Previsualització"
       ],
       "Publications": [
         "Publicacions"
@@ -5597,7 +5603,7 @@
         "Participants remots"
       ],
       "Report a problem": [
-        "Notifica un problema"
+        "Notificar un problema"
       ],
       "Request new code": [
         "Demana un codi nou"
@@ -5606,7 +5612,7 @@
         "Programa una reunió"
       ],
       "Screen share failed": [
-        "La compartició de pantalla ha fallat"
+        "No s'ha pogut compartir la pantalla"
       ],
       "Screen share is blocked": [
         "La compartició de pantalla està bloquejada"
@@ -5627,10 +5633,10 @@
         "Oferta especial"
       ],
       "Starting meeting as the first participant…": [
-        "S'està iniciant la reunió com a primer participant..."
+        "S'està iniciant la reunió com a primer participant…"
       ],
       "Stop recording": [
-        "Atura l'enregistrament"
+        "Voleu aturar l'enregistrament?"
       ],
       "System": [
         "Sistema"
@@ -5728,13 +5734,16 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
+        "Milloreu a un pla compatible per a utilitzar càrrecs d'administrador."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "No podeu canviar el càrrec d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
+        "No podeu canviar els vostres propis càrrecs. Demaneu a un altre administrador que ho faci."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
+        "Podreu assignar càrrecs un cop l'usuari hagi acceptat la invitació."
       ]
     },
     "Validation": {

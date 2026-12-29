@@ -5,8 +5,12 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } deelnemer meer",
+        "${ hiddenCount } deelnemers meer"
+      ],
       "(opens in new tab)": [
-        "(opent in nieuw tabblad)"
+        "(opent in een nieuw tabblad)"
       ],
       "Camera off": [
         "Camera uit"
@@ -20,11 +24,14 @@
       "camera on": [
         "camera aan"
       ],
+      "hand raised": [
+        "hand opgestoken"
+      ],
       "host": [
         "host"
       ],
       "Meeting controls": [
-        "Vergaderingbeheer"
+        "Vergaderingsbediening"
       ],
       "microphone muted": [
         "microfoon gedempt"
@@ -45,7 +52,7 @@
         "spreekt"
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
-        "Uw eigen afbeelding. Gebruik de pijltjestoetsen of tik erop om deze naar een andere hoek te verplaatsen."
+        "Uw eigen beeld. Gebruik de pijltjestoetsen of tik erop om het naar een andere hoek te verplaatsen."
       ]
     },
     "Accessibility announcement": {
@@ -56,13 +63,13 @@
         "${ file.name } klaar om te verzenden"
       ],
       "${ name } joined the meeting": [
-        "${ name } neemt deel aan de vergadering"
+        "${ name } is de vergadering binnengekomen"
       ],
       "${ name } left the meeting": [
         "${ name } heeft de vergadering verlaten"
       ],
       "${ name } lowered their hand": [
-        "${ name } heeft de hand omlaag gedaan"
+        "${ name } heeft de hand laten zakken"
       ],
       "${ name } mentioned you: ${ message }": [
         "${ name } heeft u vermeld: ${ message }"
@@ -80,17 +87,17 @@
         "${ name }: ${ message }"
       ],
       "${ suggestionCount } mention suggestion available": [
-        "${ suggestionCount } vermelding suggestie beschikbaar",
-        "${ suggestionCount } vermelding suggesties beschikbaar"
+        "${ suggestionCount } vermeldingssuggestie beschikbaar",
+        "${ suggestionCount } vermeldingssuggesties beschikbaar"
       ],
       "A participant joined the meeting": [
-        "Een deelnemer is aan de vergadering toegevoegd"
+        "Een deelnemer is de vergadering binnengekomen"
       ],
       "A participant left the meeting": [
         "Een deelnemer heeft de vergadering verlaten"
       ],
       "A participant lowered their hand": [
-        "Een deelnemer heeft de hand omlaag gedaan"
+        "Een deelnemer heeft de hand laten zakken"
       ],
       "A participant raised their hand": [
         "Een deelnemer heeft de hand opgestoken"
@@ -102,10 +109,10 @@
         "Achtergrondeffect uitgeschakeld"
       ],
       "Background removed": [
-        "Achtergrond verwijderd."
+        "Achtergrond verwijderd"
       ],
       "Beach landscape background applied": [
-        "Strandlandschap achtergrond toegepast"
+        "Strandlandschapsachtergrond toegepast"
       ],
       "Blurred background applied": [
         "Vervaagde achtergrond toegepast"
@@ -129,7 +136,7 @@
         "Verbinding met de vergadering verbroken"
       ],
       "Library background applied": [
-        "Bibliotheek achtergrond toegepast"
+        "Bibliotheekachtergrond toegepast"
       ],
       "Light ${ BRAND_NAME } background applied": [
         "Lichte ${ BRAND_NAME }-achtergrond toegepast"
@@ -147,7 +154,7 @@
         "Live ondertiteling ingeschakeld"
       ],
       "Mountain landscape background applied": [
-        "Berglandschap achtergrond toegepast"
+        "Berglandschapsachtergrond toegepast"
       ],
       "New chat message: ${ message }": [
         "Nieuw chatbericht: ${ message }"
@@ -162,7 +169,7 @@
         "Opname opgeslagen"
       ],
       "Recording started. By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Opname gestart. Door in de vergadering te blijven, erkent u en stemt u ermee in dat u wordt opgenomen."
+        "Opname gestart. Door in de vergadering te blijven, erkent u dat u wordt opgenomen en stemt u daarmee in."
       ],
       "Recording stopped": [
         "Opname gestopt"
@@ -174,7 +181,7 @@
         "Scherm delen gestart door ${ name }"
       ],
       "Screen share stopped": [
-        "Scherm delen gestopt"
+        "Scherm delen is gestopt."
       ],
       "Screen share stopped by ${ name }": [
         "Scherm delen gestopt door ${ name }"
@@ -192,7 +199,7 @@
         "De vergadering eindigt over 1 minuut"
       ],
       "The meeting will end in 10 minutes": [
-        "De vergadering eindigt over 10 minutes"
+        "De vergadering eindigt over 10 minuten"
       ],
       "The meeting will end in 15 seconds": [
         "De vergadering eindigt over 15 seconden"
@@ -201,7 +208,7 @@
         "De vergadering eindigt over 5 minuten"
       ],
       "This meeting is being recorded. By joining, you acknowledge and consent to being recorded.": [
-        "Deze vergadering wordt opgenomen. Door deel te nemen, erkent u en stemt u ermee in dat u wordt opgenomen."
+        "Deze vergadering wordt opgenomen. Door deel te nemen, erkent u dat u wordt opgenomen en stemt u daarmee in."
       ],
       "You are the only participant. The meeting will close in 2 minutes unless someone joins.": [
         "U bent de enige deelnemer. De vergadering sluit over 2 minuten tenzij er iemand deelneemt."
@@ -210,7 +217,7 @@
         "U bent gedempt door de host"
       ],
       "You were mentioned: ${ message }": [
-        "Je werd vermeld: ${ message }"
+        "U werd vermeld: ${ message }"
       ],
       "Your camera has been turned off by the host": [
         "Uw camera is uitgeschakeld door de host"
@@ -227,21 +234,21 @@
     },
     "Action": {
       "${ BRAND_NAME } shop": [
-        "${ BRAND_NAME } winkel"
+        "${ BRAND_NAME }-winkel"
       ],
       "${ newMentionCount } new mention": [
         "${ newMentionCount } nieuwe vermelding",
         "${ newMentionCount } nieuwe vermeldingen"
       ],
       "${ newMessageCount } new": [
-        "${ newMessageCount } nieuwe",
+        "${ newMessageCount } nieuw",
         "${ newMessageCount } nieuwe"
       ],
       "Add account": [
         "Account toevoegen"
       ],
       "Add another account": [
-        "Voeg een account toe"
+        "Nog een account toevoegen"
       ],
       "Add your own background": [
         "Eigen achtergrond toevoegen"
@@ -256,13 +263,13 @@
         "Toegang verlenen"
       ],
       "Allow live captions": [
-        "Sta live ondertiteling toe"
+        "Live ondertiteling toestaan"
       ],
       "Allow whiteboard": [
         "Whiteboard toestaan"
       ],
       "Anyone with the link can join immediately": [
-        "Iedereen met de koppeling kan direct deelnemen"
+        "Iedereen met de koppeling kan direct deelnemen."
       ],
       "Applied": [
         "Toegepast"
@@ -280,10 +287,10 @@
         "Bestand bijvoegen"
       ],
       "Attach screenshot(s)": [
-        "Schermafdruk(ken) toevoegen"
+        "Schermafbeelding(en) toevoegen"
       ],
       "Authenticate": [
-        "Authenticeren"
+        "Verifiëren"
       ],
       "Back": [
         "Terug"
@@ -325,7 +332,7 @@
         "Voorbeeld sluiten"
       ],
       "Close reply composer": [
-        "Antwoordvenster sluiten"
+        "Antwoordopstelvenster sluiten"
       ],
       "Close this banner": [
         "Sluit deze banner"
@@ -340,40 +347,40 @@
         "Doorgaan zonder"
       ],
       "Continue without them": [
-        "Doorgaan zonder hen"
+        "Doorgaan zonder deze"
       ],
       "Copy address": [
         "Adres kopiëren"
       ],
       "Copy invite link": [
-        "Uitnodigingslink kopiëren"
+        "Uitnodigingskoppeling kopiëren"
       ],
       "Copy link": [
-        "Link kopiëren"
+        "Koppeling kopiëren"
       ],
       "Copy link and close": [
         "Koppeling kopiëren en sluiten"
       ],
       "Copy meeting link": [
-        "Vergaderlink kopiëren"
+        "Vergaderkoppeling kopiëren"
       ],
       "Copy room link": [
-        "Kopieer de link naar de ruimte"
+        "Kopieer de koppeling naar de ruimte"
       ],
       "Create a free account": [
         "Maak een gratis account aan"
       ],
       "Create a room": [
-        "Maak een ruimte aan"
+        "Ruimte aanmaken"
       ],
       "Create an account": [
         "Een account aanmaken"
       ],
       "Create meeting": [
-        "Maak vergadering aan"
+        "Vergadering aanmaken"
       ],
       "Debug overlay": [
-        "Debug-overlay"
+        "Foutopsporingsoverlay"
       ],
       "Delete": [
         "Verwijderen"
@@ -385,10 +392,10 @@
         "${ participantName } weigeren"
       ],
       "Desync audio output": [
-        "Simuleer verlies van uitvoerapparaat"
+        "Desynchroniseer audio-uitvoer"
       ],
       "Details": [
-        "Details"
+        "Gegevens"
       ],
       "Disable ${ participantName }'s video": [
         "Video van ${ participantName } uitschakelen"
@@ -400,13 +407,13 @@
         "Wachtruimte uitschakelen"
       ],
       "Discard": [
-        "Verwijderen"
+        "Weggooien"
       ],
       "Dismiss": [
         "Negeren"
       ],
       "Dismiss message from the host": [
-        "Bericht van de host sluiten"
+        "Bericht van de host negeren"
       ],
       "Dismiss new mentions": [
         "Nieuwe vermeldingen negeren"
@@ -415,7 +422,7 @@
         "Nieuwe berichten negeren"
       ],
       "Dismiss notification": [
-        "Melding sluiten"
+        "Melding negeren"
       ],
       "Don't show this again": [
         "Laat dit niet meer zien"
@@ -454,13 +461,13 @@
         "Bewerken"
       ],
       "Edit email address": [
-        "Wijzig e-mailadres"
+        "E-mailadres bewerken"
       ],
       "Edit phone number": [
-        "Wijzig telefoonnummer"
+        "Telefoonnummer bewerken"
       ],
       "Edit sign-in details": [
-        "Bewerk aanmeldgegevens"
+        "Inloggegevens bewerken"
       ],
       "Enable camera": [
         "Camera inschakelen"
@@ -469,7 +476,7 @@
         "Wachtruimte inschakelen"
       ],
       "End meeting": [
-        "Beëindig vergadering"
+        "Vergadering beëindigen"
       ],
       "End meeting for all": [
         "Vergadering voor iedereen beëindigen"
@@ -478,10 +485,10 @@
         "Afbeelding exporteren"
       ],
       "Fail audio output pin": [
-        "Vastzetten audio-uitvoer mislukt"
+        "Vastzetten van audio-uitvoer laten mislukken"
       ],
       "Fit to window": [
-        "Passend in venster"
+        "Aanpassen aan venster"
       ],
       "Forgot password?": [
         "Wachtwoord vergeten?"
@@ -492,14 +499,17 @@
       "Gallery": [
         "Galerij"
       ],
+      "Generate a new meeting link": [
+        "Genereer een nieuwe koppeling naar de vergadering"
+      ],
       "Generate a new meeting link.": [
-        "Genereer een nieuwe link naar de vergadering"
+        "Genereer een nieuwe koppeling naar de vergadering."
       ],
       "Get Meet Professional": [
-        "Krijg Meet Professional"
+        "Meet Professional nemen"
       ],
       "Get verification code": [
-        "Krijg verificatie code"
+        "Verificatiecode aanvragen"
       ],
       "Getting ready...": [
         "Voorbereiden..."
@@ -526,7 +536,7 @@
         "Tijdzones verbergen"
       ],
       "Incoming video": [
-        "Inkomend videogesprek"
+        "Inkomende video"
       ],
       "Insert emoji": [
         "Emoji invoegen"
@@ -541,7 +551,7 @@
         "Geluiden bij deelnemen en verlaten"
       ],
       "Join from ${ MEET_APP_NAME } app": [
-        "Deelnemen met de ${ MEET_APP_NAME } app"
+        "Deelnemen via de ${ MEET_APP_NAME }-app"
       ],
       "Join in browser": [
         "Deelnemen in de browser"
@@ -550,22 +560,22 @@
         "Deelnemen aan vergadering"
       ],
       "Join with a link": [
-        "Deelnemen via link"
+        "Deelnemen via een koppeling"
       ],
       "Kick out": [
         "Verwijderen"
       ],
       "Kick out ${ participantName }": [
-        "Verwijder ${ participantName }"
+        "${ participantName } verwijderen"
       ],
       "Layout": [
-        "Opmaak"
+        "Lay-out"
       ],
       "Learn more": [
         "Meer informatie"
       ],
       "Leave": [
-        "Verlaat"
+        "Verlaten"
       ],
       "Leave meeting": [
         "Vergadering verlaten"
@@ -577,7 +587,7 @@
         "Vergadering vergrendelen"
       ],
       "Log audio output state": [
-        "Log status audio-uitvoer"
+        "Log de status van de audio-uitvoer"
       ],
       "Lower hand": [
         "Hand laten zakken"
@@ -586,10 +596,10 @@
         "Markeer als favoriet"
       ],
       "Meeting debug": [
-        "Vergadering debug"
+        "Fouten opsporen in vergadering"
       ],
       "Meeting info": [
-        "Vergaderinginfo"
+        "Vergaderingsinfo"
       ],
       "Meeting timer": [
         "Vergadertimer"
@@ -622,7 +632,7 @@
         "${ participantName } verplaatsen"
       ],
       "Mute ${ participantName }": [
-        "Demp ${ participantName }"
+        "${ participantName } dempen"
       ],
       "Next month": [
         "Volgende maand"
@@ -649,10 +659,13 @@
         "Groepsruimten openen"
       ],
       "Open link": [
-        "Link openen"
+        "Koppeling openen"
       ],
       "Open mention from ${ senderName } in chat": [
         "Vermelding van ${ senderName } openen in chat"
+      ],
+      "Open picture-in-picture": [
+        "Beeld-in-beeld openen"
       ],
       "Open whiteboard": [
         "Whiteboard openen"
@@ -661,7 +674,7 @@
         "Deelnemers"
       ],
       "Participants join after you approve them": [
-        "Deelnemers nemen deel nadat u ze heeft goedgekeurd"
+        "Deelnemers nemen deel nadat u ze heeft goedgekeurd."
       ],
       "Paste": [
         "Plakken"
@@ -679,7 +692,7 @@
         "Geluid afspelen..."
       ],
       "Preview logs": [
-        "Logboeken bekijken"
+        "Voorbeeld van logboeken bekijken"
       ],
       "Previous month": [
         "Vorige maand"
@@ -701,7 +714,7 @@
         "Reageren met ${ emoji }, ${ identities.length } reacties"
       ],
       "Receive video": [
-        "Ontvang video"
+        "Video ontvangen"
       ],
       "Record": [
         "Opnemen"
@@ -713,7 +726,7 @@
         "Uw microfoon wordt opgenomen..."
       ],
       "Refer a friend": [
-        "Verwijs een vriend door"
+        "Vrienden aanbrengen"
       ],
       "Refresh audio and video tracks": [
         "Vernieuw audio- en videotracks"
@@ -731,7 +744,7 @@
         "pagina vernieuwen"
       ],
       "Rejoin meeting": [
-        "Opnieuw deelnemen aan vergadering"
+        "Opnieuw deelnemen aan de vergadering"
       ],
       "Reload": [
         "Opnieuw laden"
@@ -750,25 +763,25 @@
         "Reactie ${ emoji } verwijderen, ${ identities.length } reacties"
       ],
       "Reply": [
-        "Antwoord"
+        "Beantwoorden"
       ],
       "Report a problem": [
-        "Meld een probleem"
+        "Een probleem melden"
       ],
       "Request a call": [
         "Telefoongesprek aanvragen"
       ],
       "Request a feature": [
-        "Vraag een functie aan"
+        "Een functie aanvragen"
       ],
       "Request new code": [
         "Nieuwe code aanvragen"
       ],
       "Resend code": [
-        "Verstuur code opnieuw"
+        "Code opnieuw versturen"
       ],
       "Reset to defaults": [
-        "Terugzetten naar standaardwaarden"
+        "Resetten naar standaardwaarden"
       ],
       "Restore": [
         "Herstellen"
@@ -786,19 +799,19 @@
         "Terugkeren naar de hoofdruimte"
       ],
       "Room": [
-        "Ruimte"
+        "Vergaderruimte"
       ],
       "Rotate personal meeting link": [
-        "Roteer persoonlijke vergaderingslink"
+        "Persoonlijke vergaderingskoppeling roteren"
       ],
       "Save": [
         "Opslaan"
       ],
       "Schedule": [
-        "Planning"
+        "Plannen"
       ],
       "Schedule a meeting": [
-        "Plan een vergadering"
+        "Een vergadering plannen"
       ],
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "Inplannen in ${ CALENDAR_APP_NAME }"
@@ -813,7 +826,7 @@
         "Eigen weergave"
       ],
       "Send an encrypted message": [
-        "Stuur een versleuteld bericht"
+        "Verzend een versleuteld bericht"
       ],
       "Send reply": [
         "Antwoord verzenden"
@@ -822,7 +835,7 @@
         "Naar alle ruimtes verzenden"
       ],
       "Set as album cover": [
-        "Instellen als omslag"
+        "Instellen als albumomslag"
       ],
       "Settings": [
         "Instellingen"
@@ -834,7 +847,7 @@
         "Scherm delen"
       ],
       "Share via link": [
-        "Deel via link"
+        "Delen via koppeling"
       ],
       "Sharing options": [
         "Opties voor delen"
@@ -844,7 +857,7 @@
         "${ hiddenReplyCount } eerdere antwoorden tonen"
       ],
       "Show captions": [
-        "Ondertitels weergeven"
+        "Ondertitels tonen"
       ],
       "Show options": [
         "Opties tonen"
@@ -854,6 +867,9 @@
       ],
       "Show preview": [
         "Voorbeeld tonen"
+      ],
+      "Show preview anyway": [
+        "Voorbeeld toch tonen"
       ],
       "Show timezones": [
         "Tijdzones tonen"
@@ -871,7 +887,7 @@
         "Simuleer verlies van uitvoerapparaat"
       ],
       "Simulate reconnection": [
-        "Simuleer opnieuw verbinden"
+        "Opnieuw verbinden simuleren"
       ],
       "Skip": [
         "Overslaan"
@@ -883,25 +899,25 @@
         "Spreker"
       ],
       "Special Offer": [
-        "Speciale Aanbieding"
+        "Speciale aanbieding"
       ],
       "Start an instant meeting": [
-        "Start een directe vergadering"
+        "Directe vergadering starten"
       ],
       "Start meeting": [
-        "Start vergadering"
+        "Vergadering starten"
       ],
       "Start meeting in browser": [
-        "Start vergadering in browser"
+        "Start vergadering in de browser"
       ],
       "Start new meeting": [
-        "Start een nieuwe vergadering"
+        "Nieuwe vergadering starten"
       ],
       "Start recording": [
-        "Start opname"
+        "Opname starten"
       ],
       "Start Recording Track Stats": [
-        "Start met het registreren van Track Statistieken"
+        "Starten met het registreren van trackstatistieken"
       ],
       "Start your own meeting": [
         "Start uw eigen vergadering"
@@ -916,13 +932,13 @@
         "Video-ontvangst stoppen"
       ],
       "Stop recording": [
-        "Stop opname"
+        "Opname stoppen"
       ],
       "Stop recording and download video": [
-        "Stop met opnemen en download de video"
+        "Opname stoppen en video downloaden"
       ],
       "Stop Recording Track Stats": [
-        "Stop met het registreren van Track Statistieken"
+        "Stoppen met het registreren van trackstatistieken"
       ],
       "Stop sharing": [
         "Delen stoppen"
@@ -937,13 +953,13 @@
         "Tik om audio te deblokkeren"
       ],
       "Test microphone": [
-        "Test microfoon"
+        "Microfoon testen"
       ],
       "Test speakers": [
         "Luidsprekers testen"
       ],
       "The current link will stop working.": [
-        "De huidige koppeling zal stoppen met werken"
+        "De huidige koppeling zal stoppen met werken."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Schakel ${ LUMO_SHORT_APP_NAME } in/uit"
@@ -979,13 +995,13 @@
         "Video uploaden"
       ],
       "Use authentication code": [
-        "Authenticatiecode gebruiken"
+        "Verificatiecode gebruiken"
       ],
       "Use camera": [
-        "Gebruik camera"
+        "Camera gebruiken"
       ],
       "Use microphone": [
-        "Gebruik microfoon"
+        "Microfoon gebruiken"
       ],
       "Use recovery code": [
         "Herstelcode gebruiken"
@@ -997,7 +1013,7 @@
         "Verifiëren"
       ],
       "Verify account": [
-        "Verifieer account"
+        "Account verifiëren"
       ],
       "View": [
         "Bekijken"
@@ -1009,7 +1025,7 @@
         "Factuur bekijken"
       ],
       "View security details": [
-        "Beveiligingsdetails bekijken"
+        "Beveiligingsgegevens bekijken"
       ],
       "View the presentation": [
         "Presentatie bekijken"
@@ -1044,7 +1060,7 @@
     },
     "Action for camera": {
       "Continue without it": [
-        "Doorgaan zonder"
+        "Doorgaan zonder camera"
       ]
     },
     "Action for microphone": {
@@ -1082,22 +1098,22 @@
         "Sluiten"
       ],
       "Close search": [
-        "Zoekfunctie sluiten"
+        "Zoeken sluiten"
       ],
       "Copy link": [
-        "Kopieer link"
+        "Koppeling kopiëren"
       ],
       "Copy meeting link": [
-        "Vergadering link kopiëren"
+        "Vergaderkoppeling kopiëren"
       ],
       "Debug": [
-        "Debug"
+        "Fouten opsporen"
       ],
       "Go to dashboard": [
         "Ga naar dashboard"
       ],
       "Incoming video": [
-        "Inkomend videogesprek"
+        "Inkomende video"
       ],
       "Join and leave sounds": [
         "Geluiden bij deelnemen en verlaten"
@@ -1139,13 +1155,13 @@
         "Mijn naam opslaan op dit apparaat"
       ],
       "Self view": [
-        "Eigen perspectief"
+        "Eigen weergave"
       ],
       "Stop recording and download.": [
-        "Stop met opnemen en download de video."
+        "Stop met opnemen en download."
       ],
       "Toggle chat": [
-        "Chat aan/uit"
+        "Chat in-/uitschakelen"
       ],
       "Toggle emoji reactions": [
         "Emoji's in- of uitschakelen"
@@ -1165,7 +1181,7 @@
     },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
-        "${ BRAND_NAME }-applicaties"
+        "${ BRAND_NAME }-toepassingen"
       ]
     },
     "Aria": {
@@ -1179,7 +1195,7 @@
         "Achtergronden"
       ],
       "Blur and personal": [
-        "Vervagen en persoonlijk"
+        "Vervagen en persoonlijke achtergronden"
       ],
       "Chat": [
         "Chat"
@@ -1191,7 +1207,7 @@
         "Apparaatinstellingen"
       ],
       "Layouts": [
-        "Indelingen"
+        "Lay-outs"
       ],
       "Meeting details": [
         "Vergaderingsgegevens"
@@ -1228,7 +1244,7 @@
     },
     "Browser": {
       "${ appName } Desktop application": [
-        "${ appName } Desktop-applicatie"
+        "${ appName }-desktoptoepassing"
       ]
     },
     "Bug category": {
@@ -1239,7 +1255,7 @@
         "Probleem met de beheerconsole"
       ],
       "Application problem": [
-        "Applicatieprobleem"
+        "Toepassingsprobleem"
       ],
       "Authenticator problem": [
         "Authenticatieprobleem"
@@ -1257,7 +1273,7 @@
         "Probleem met contacten"
       ],
       "Custom domain problem": [
-        "Probleem met eigen domeinnaam"
+        "Probleem met aangepast domein"
       ],
       "Docs problem": [
         "Probleem met Docs"
@@ -1266,7 +1282,7 @@
         "Probleem met Drive"
       ],
       "Feature request": [
-        "Feature-verzoek"
+        "Functieverzoek"
       ],
       "Import / export problem": [
         "Probleem met importeren / exporteren"
@@ -1275,13 +1291,13 @@
         "Installatieprobleem"
       ],
       "Mail problem": [
-        "E-mailproblemen"
+        "Probleem met Mail"
       ],
       "Manual setup problem": [
-        "Probleem met eigen setup"
+        "Probleem met handmatige setup"
       ],
       "Meet problem": [
-        "Meet probleem"
+        "Meet-probleem"
       ],
       "Other": [
         "Anders"
@@ -1293,25 +1309,25 @@
         "Probleem met betalingen"
       ],
       "Sheets problem": [
-        "Werkblad probleem"
+        "Werkbladprobleem"
       ],
       "Sign in problem": [
         "Inlogprobleem"
       ],
       "Sign up problem": [
-        "Aanmeldprobleem"
+        "Inschrijfprobleem"
       ],
       "Signup problem": [
-        "Aanmeldprobleem"
+        "Inschrijfprobleem"
       ],
       "Slow speed problem": [
-        "Snelheidsprobleem"
+        "Probleem met trage snelheid"
       ],
       "Speed problem": [
         "Snelheidsprobleem"
       ],
       "Streaming problem": [
-        "Streamingproblemen"
+        "Streamingprobleem"
       ],
       "Update problem": [
         "Updateprobleem"
@@ -1366,7 +1382,7 @@
         "olijf"
       ],
       "pacific": [
-        "stille oceaan"
+        "oceaanblauw"
       ],
       "pickle": [
         "augurk"
@@ -1413,7 +1429,7 @@
         "Algerije"
       ],
       "American Samoa": [
-        "Amerikaans Samoa"
+        "Amerikaans-Samoa"
       ],
       "Andorra": [
         "Andorra"
@@ -1455,7 +1471,7 @@
         "Bahama's"
       ],
       "Bahrain": [
-        "Bahrain"
+        "Bahrein"
       ],
       "Bangladesh": [
         "Bangladesh"
@@ -1494,13 +1510,13 @@
         "Botswana"
       ],
       "Bouvet Island": [
-        "Bouvet Eiland"
+        "Bouveteiland"
       ],
       "Brazil": [
         "Brazilië"
       ],
       "British Indian Ocean Territory": [
-        "Brits Indische Oceaan Territorium"
+        "Brits Indische Oceaanterritorium"
       ],
       "Brunei Darussalam": [
         "Brunei Darussalam"
@@ -1512,7 +1528,7 @@
         "Burkina Faso"
       ],
       "Burundi": [
-        "Boeroendi"
+        "Burundi"
       ],
       "Cambodia": [
         "Cambodja"
@@ -1527,10 +1543,10 @@
         "Kaapverdië"
       ],
       "Cayman Islands": [
-        "Kaaiman Eilanden"
+        "Kaaimaneilanden"
       ],
       "Central African Republic": [
-        "Centraal Afrikaanse Republiek"
+        "Centraal-Afrikaanse Republiek"
       ],
       "Chad": [
         "Tsjaad"
@@ -1542,7 +1558,7 @@
         "China"
       ],
       "Christmas Island": [
-        "Kersteiland"
+        "Christmaseiland"
       ],
       "Cocos (Keeling) Islands": [
         "Cocoseilanden"
@@ -1560,7 +1576,7 @@
         "Congo, Democratische Republiek"
       ],
       "Cook Islands": [
-        "Cook Eilanden"
+        "Cookeilanden"
       ],
       "Costa Rica": [
         "Costa Rica"
@@ -1605,7 +1621,7 @@
         "El Salvador"
       ],
       "Equatorial Guinea": [
-        "Equatoriaal Guinea"
+        "Equatoriaal-Guinea"
       ],
       "Eritrea": [
         "Eritrea"
@@ -1614,7 +1630,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Swaziland"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Ethiopië"
@@ -1623,7 +1639,7 @@
         "Falklandeilanden"
       ],
       "Faroe Islands": [
-        "Faeröer Eilanden"
+        "Faeröer"
       ],
       "Federated States of Micronesia": [
         "Federale Staten van Micronesië"
@@ -1638,7 +1654,7 @@
         "Frankrijk"
       ],
       "French Guiana": [
-        "Franse Guinee"
+        "Frans-Guyana"
       ],
       "French Polynesia": [
         "Frans-Polynesië"
@@ -1698,7 +1714,7 @@
         "Haïti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard- en MacDonaldeilanden"
+        "Heard- en McDonaldeilanden"
       ],
       "Holy See (Vatican City State)": [
         "Heilige Stoel (Vaticaanstad)"
@@ -1707,7 +1723,7 @@
         "Honduras"
       ],
       "Hong Kong": [
-        "Hong Kong"
+        "Hongkong"
       ],
       "Hungary": [
         "Hongarije"
@@ -1821,7 +1837,7 @@
         "Malta"
       ],
       "Marshall Islands": [
-        "Marshall Eilanden"
+        "Marshalleilanden"
       ],
       "Martinique": [
         "Martinique"
@@ -1893,7 +1909,7 @@
         "Niue"
       ],
       "Norfolk Island": [
-        "Norfolk eiland"
+        "Norfolkeiland"
       ],
       "North Korea": [
         "Noord-Korea"
@@ -1974,7 +1990,7 @@
         "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
-        "Sint Maarten (Frans deel)"
+        "Saint-Martin (Frans deel)"
       ],
       "Saint Pierre and Miquelon": [
         "Saint-Pierre en Miquelon"
@@ -1992,7 +2008,7 @@
         "Sao Tomé en Principe"
       ],
       "Saudi Arabia": [
-        "Saudi-Arabië"
+        "Saoedi-Arabië"
       ],
       "Senegal": [
         "Senegal"
@@ -2010,7 +2026,7 @@
         "Singapore"
       ],
       "Sint Maarten": [
-        "Sint-Maarten"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Slowakije"
@@ -2067,7 +2083,7 @@
         "Taiwan"
       ],
       "Tajikistan": [
-        "Tadjikistan"
+        "Tadzjikistan"
       ],
       "Tanzania": [
         "Tanzania"
@@ -2103,7 +2119,7 @@
         "Turkmenistan"
       ],
       "Turks and Caicos Islands": [
-        "De Turks- en Caicoseilanden"
+        "Turks- en Caicoseilanden"
       ],
       "Tuvalu": [
         "Tuvalu"
@@ -2124,7 +2140,7 @@
         "Verenigde Staten"
       ],
       "United States Minor Outlying Islands": [
-        "Amerikaanse ondergeschikte afgelegen eilanden"
+        "Kleinere afgelegen eilanden van de Verenigde Staten"
       ],
       "Uruguay": [
         "Uruguay"
@@ -2142,10 +2158,10 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Maagdeneilanden, Verenigd Koninkrijk"
+        "Britse Maagdeneilanden"
       ],
       "Virgin Islands, U.S.": [
-        "Maagdeneilanden, Verenigde Staten."
+        "Maagdeneilanden, Verenigde Staten"
       ],
       "Wallis and Futuna": [
         "Wallis en Futuna"
@@ -2163,12 +2179,12 @@
         "Zimbabwe"
       ],
       "Åland Islands": [
-        "Aland Eilanden"
+        "Ålandseilanden"
       ]
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Onbetaalde factuur"
+        "Achterstallige factuur"
       ]
     },
     "Description": {
@@ -2176,7 +2192,7 @@
         "Versleutelen met Messaging Layer Security (MLS)"
       ],
       "Rotating group encryption key for best security": [
-        "Roterende groep encryptie sleutel voor optimale beveiliging"
+        "Groepsencryptiesleutel roteren voor optimale beveiliging"
       ],
       "Try a different name.": [
         "Probeer een andere naam."
@@ -2200,10 +2216,10 @@
         "Bij het melden van inbreuk op auteursrechten of gestolen gegevens is een bericht vereist"
       ],
       "An error occurred": [
-        "Er is een fout opgetreden"
+        "Er is een fout opgetreden."
       ],
       "Background blur failed. Turn it off and on again.": [
-        "Achtergrond vervaging mislukt. Zet het uit en opnieuw aan."
+        "Achtergrondvervaging mislukt. Zet deze uit en weer aan."
       ],
       "Background blur isn’t supported in this browser": [
         "Achtergrondvervaging wordt niet ondersteund in deze browser"
@@ -2212,22 +2228,22 @@
         "Achtergrondeffecten worden niet ondersteund in deze browser"
       ],
       "Background failed. Pick it again.": [
-        "Achtergrond gefaald. Probeer opnieuw."
+        "Achtergrond mislukt. Kies deze opnieuw."
       ],
       "Background limit reached. Remove one to add another.": [
-        "Achtergronden limiet bereikt. Verwijder één om een andere toe te voegen."
+        "Limiet voor achtergronden bereikt. Verwijder er één om een andere toe te voegen."
       ],
       "Background not added. Check your connection and try again.": [
-        "Achtergrond niet toegevoegd. Controleer uw verbinding en probeer opnieuw."
+        "Achtergrond niet toegevoegd. Controleer uw verbinding en probeer het opnieuw."
       ],
       "Background not added. Try again.": [
-        "Achtergrond niet toegevoegd. Probeer opnieuw."
+        "Achtergrond niet toegevoegd. Probeer het opnieuw."
       ],
       "Background not removed. Check your connection and try again.": [
-        "Achtergrond niet verwijderd. Controleer uw verbinding en probeer opnieuw."
+        "Achtergrond niet verwijderd. Controleer uw verbinding en probeer het opnieuw."
       ],
       "Background not removed. Try again.": [
-        "Achtergrond niet verwijderd. Probeer opnieuw."
+        "Achtergrond niet verwijderd. Probeer het opnieuw."
       ],
       "Background not saved in this browser.": [
         "Achtergrond niet opgeslagen in deze browser."
@@ -2254,10 +2270,10 @@
         "Camera geblokkeerd"
       ],
       "Camera didn’t start. Try turning it on again.": [
-        "Camera startte niet. Probeer deze opnieuw aan te zetten."
+        "De camera is niet gestart. Probeer deze opnieuw aan te zetten."
       ],
       "Cannot add photo to album without a valid name": [
-        "Kan geen foto aan album toevoegen zonder een geldige naam"
+        "Kan geen foto aan een album toevoegen zonder een geldige naam"
       ],
       "Cannot download a folder": [
         "Kan een map niet downloaden"
@@ -2266,7 +2282,7 @@
         "Kan het item niet verplaatsen zonder een geldige naam. Hernoem het item eerst"
       ],
       "Cannot share root folder": [
-        "Kan hoofdmap niet delen"
+        "Kan de hoofdmap niet delen"
       ],
       "Cannot verify the author of this file": [
         "Kan de auteur van dit bestand niet verifiëren"
@@ -2275,22 +2291,22 @@
         "Kan niet verifiëren wie dit bestand heeft geüpload"
       ],
       "Caption language not changed. Try again.": [
-        "Ondertitellingstaal niet gewijzigd. Probeer opnieuw."
+        "Ondertitelingstaal niet gewijzigd. Probeer het opnieuw."
       ],
       "Character limit reached. Remove some text to add a mention.": [
-        "Teken limiet bereikt. Verwijder wat tekst om een vermelding toe te voegen."
+        "Tekenlimiet bereikt. Verwijder wat tekst om een vermelding toe te voegen."
       ],
       "Character limit reached. Remove some text to add an emoji.": [
-        "Teken limiet bereikt. Verwijder wat tekst om een emoji toe te voegen."
+        "Tekenlimiet bereikt. Verwijder wat tekst om een emoji toe te voegen."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
-        "Gesprek niet beschikbaar. Herlaad de pagina om deze opnieuw te gebruiken."
+        "Chat niet beschikbaar. Vernieuw de pagina om de chat opnieuw te gebruiken."
       ],
       "Check your audio settings and try again.": [
         "Controleer uw audio-instellingen en probeer het opnieuw."
       ],
       "Connection lost. Captions will start again when you’re reconnected.": [
-        "Verbinding verloren. Ondertiteling zal opnieuw starten wanneer u terug verbonden bent."
+        "Verbinding verloren. Ondertiteling zal opnieuw starten wanneer u weer verbonden bent."
       ],
       "Copy operation aborted": [
         "Kopieerbewerking afgebroken"
@@ -2302,7 +2318,7 @@
         "Kan het bestand niet downloaden"
       ],
       "Could not find an available name": [
-        "Kon geen beschikbare naam vinden"
+        "Kon geen beschikbare naam vinden."
       ],
       "Could not load sharing details": [
         "Kan de deelgegevens niet laden"
@@ -2323,22 +2339,22 @@
         "Kan de deelnemer niet toelaten. Probeer het opnieuw."
       ],
       "Couldn’t admit participants. Try again.": [
-        "Kon deelnemers niet toelaten. Probeer opnieuw."
+        "Kon deelnemers niet toelaten. Probeer het opnieuw."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Kon deelnemer niet weigeren. Probeer opnieuw."
+        "Kan de deelnemer niet weigeren. Probeer het opnieuw."
       ],
       "Couldn’t play the recording on this speaker.": [
         "De opname kon niet worden afgespeeld op deze luidspreker."
       ],
       "Couldn’t play the test sound on this speaker.": [
-        "Kon het test geluid niet afspelen op deze luidspreker."
+        "Kon het testgeluid niet afspelen op deze luidspreker."
       ],
       "Couldn’t prepare the recording": [
         "Kon de opname niet voorbereiden"
       ],
       "Couldn’t start the microphone test.": [
-        "Kon de microfoon test niet starten."
+        "Kon de microfoontest niet starten."
       ],
       "Couldn’t upload the file.": [
         "Het uploaden van het bestand is mislukt."
@@ -2356,7 +2372,7 @@
         "Apparaat niet gevonden"
       ],
       "Download failed. Try again.": [
-        "Downloaden is mislukt. Probeer opnieuw."
+        "Downloaden is mislukt. Probeer het opnieuw."
       ],
       "Email is not valid": [
         "E-mailadres is ongeldig"
@@ -2365,7 +2381,7 @@
         "De eindtijd moet na de starttijd liggen"
       ],
       "Enter 6 digits": [
-        "Voer 6 cijfers in"
+        "Voer 6 cijfers in."
       ],
       "Enter a date": [
         "Voer een datum in"
@@ -2383,58 +2399,58 @@
         "Voer een geheel aantal minuten in of laat het leeg"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Voer uw gebruikersnaam in zonder het domein (@example.com)"
+        "Voer uw gebruikersnaam in zonder het domein (@voorbeeld.com)"
       ],
       "Event not deleted. Try again.": [
-        "Evenement niet verwijderd. Probeer opnieuw."
+        "Afspraak niet verwijderd. Probeer het opnieuw."
       ],
       "Expiration date cannot be in the past": [
-        "De vervaldatum mag niet in het verleden liggen"
+        "De verloopdatum mag niet in het verleden liggen"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
-        "Kan de bladwijzersleutel niet decoderen: ${ message }"
+        "Kan de bladwijzersleutel niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt bookmark name: ${ message }": [
-        "Kan bladwijzernaam niet decoderen: ${ message }"
+        "Kan de bladwijzernaam niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Kan bladwijzerwachtwoord niet decoderen: ${ message }"
+        "Kan het bladwijzerwachtwoord niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
-        "Kan inhoudssleutel niet decoderen: ${ message }"
+        "Kan de inhoudssleutel niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt item name: ${ message }": [
         "Kan itemnaam niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt node key: ${ message }": [
-        "Kan sleutel knooppunt niet decoderen: ${ message }"
+        "Kan de sleutel van het knooppunt niet ontsleutelen: ${ message }"
       ],
       "Failed to decrypt revision metadata": [
-        "Kan de metagegevens van de revisie niet ontsleutelen"
+        "Kan de metagegevens van de revisie niet ontsleutelen."
       ],
       "Failed to decrypt session key": [
-        "Decoderen van de sessiesleutel mislukt."
+        "Ontsleutelen van de sessiesleutel mislukt."
       ],
       "Failed to get invitee keys": [
         "Kan de sleutels van de genodigden niet ophalen"
       ],
       "Failed to get inviter keys": [
-        "Kan uitnodigingssleutels niet ophalen"
+        "Kan de sleutels van de uitnodiger niet ophalen."
       ],
       "Failed to join meeting. Please try again.": [
         "Deelnemen aan de vergadering mislukt. Probeer het opnieuw."
       ],
       "Failed to load the membership": [
-        "Kan de lidmaatschapsgegevens niet laden"
+        "Kan het lidmaatschap niet laden"
       ],
       "Failed to load the membership data": [
         "Kan de lidmaatschapsgegevens niet laden"
       ],
       "Failed to load the STL preview": [
-        "Fout bij het laden van de STL-preview"
+        "Fout bij het laden van het STL-voorbeeld"
       ],
       "Failed to rotate personal meeting link": [
-        "Roteren van de persoonlijke vergadering link is mislukt."
+        "De persoonlijke vergaderkoppeling kon niet worden geroteerd."
       ],
       "Failed to verify invitation": [
         "Kan de uitnodiging niet verifiëren"
@@ -2443,16 +2459,16 @@
         "Kan het lidmaatschap niet verifiëren"
       ],
       "Feedback not sent. Try again.": [
-        "Feedback niet verstuurt. Probeer opnieuw."
+        "Feedback niet verzonden. Probeer het opnieuw."
       ],
       "File download failed due to empty response": [
-        "Het downloaden van bestanden is mislukt vanwege een leeg antwoord"
+        "Het downloaden van het bestand is mislukt vanwege een leeg antwoord"
       ],
       "File has no revision": [
         "Bestand heeft geen revisie"
       ],
       "Host not changed. Try again.": [
-        "Host niet verandert. Probeer opnieuw."
+        "Host niet veranderd. Probeer het opnieuw."
       ],
       "If you think this was a mistake, try joining again.": [
         "Als u denkt dat dit een fout was, probeer opnieuw deel te nemen."
@@ -2473,7 +2489,7 @@
         "Ongeldige URL"
       ],
       "Invalid verification code": [
-        "De ingevoerde code is ongeldig"
+        "De verificatiecode is ongeldig."
       ],
       "Invitation not found": [
         "Uitnodiging niet gevonden"
@@ -2482,10 +2498,10 @@
         "Item niet gevonden"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Verouderde openbare link kan niet worden bijgewerkt. Maak opnieuw een nieuwe openbare link."
+        "Verouderde openbare koppeling kan niet worden bijgewerkt. Maak opnieuw een nieuwe openbare koppeling."
       ],
       "Link removed": [
-        "Link verwijderd"
+        "Koppeling verwijderd"
       ],
       "Live captions didn’t start. Turn them on to try again.": [
         "Live ondertiteling is niet gestart. Schakel deze in om het opnieuw te proberen."
@@ -2494,10 +2510,10 @@
         "Live ondertiteling mislukt"
       ],
       "Live captions failed. Turn them on to try again.": [
-        "Live ondertiteling mislukt. Zet ze aan om opnieuw te proberen."
+        "Live ondertiteling mislukt. Zet deze aan om het opnieuw te proberen."
       ],
       "Live captions not updated. Try again.": [
-        "Live ondertiteling niet bijgewerkt. Probeer opnieuw."
+        "Live ondertiteling niet bijgewerkt. Probeer het opnieuw."
       ],
       "Live captions paused": [
         "Live ondertiteling gepauzeerd"
@@ -2506,25 +2522,25 @@
         "Live ondertiteling is gestopt. Schakel deze in om het opnieuw te proberen."
       ],
       "Meeting full": [
-        "Vergadering volzet"
+        "Vergadering vol"
       ],
       "Meeting link not found": [
-        "Vergaderlink niet gevonden"
+        "Vergaderkoppeling niet gevonden"
       ],
       "Meeting not created. Try again.": [
         "Vergadering niet aangemaakt. Probeer het opnieuw."
       ],
       "Meeting not locked. Try again.": [
-        "Vergadering niet ontgrendeld. Probeer opnieuw."
+        "Vergadering niet vergrendeld. Probeer het opnieuw."
       ],
       "Meeting not unlocked. Try again.": [
-        "Vergadering niet ontgrendeld. Probeer opnieuw."
+        "Vergadering niet ontgrendeld. Probeer het opnieuw."
       ],
       "Meeting not updated. Try again.": [
         "Vergadering niet bijgewerkt. Probeer het opnieuw."
       ],
       "Message not sent. Check your connection and try again.": [
-        "Bericht niet verzonden. Controleer uw internetverbinding en probeer opnieuw."
+        "Bericht niet verzonden. Controleer uw verbinding en probeer het opnieuw."
       ],
       "Message too long. Remove some text and try again.": [
         "Bericht te lang. Verwijder wat tekst en probeer het opnieuw."
@@ -2542,7 +2558,7 @@
         "Microfoon niet gedetecteerd"
       ],
       "Missing inviter email": [
-        "Ontbrekende e-mail uitnodiger"
+        "E-mail van uitnodiger ontbreekt"
       ],
       "Missing signature": [
         "Handtekening ontbreekt"
@@ -2554,13 +2570,13 @@
         "Verplaatsingsbewerking afgebroken"
       ],
       "Moving item to a non-folder is not allowed": [
-        "Het is niet toegestaan ​​om een ​​item naar een niet-map te verplaatsen"
+        "Het verplaatsen van een item naar een niet-map is niet toegestaan"
       ],
       "Moving root item is not allowed": [
         "Het verplaatsen van het hoofditem is niet toegestaan"
       ],
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
-        "De naam mag maximaal ${ MAX_NODE_NAME_LENGTH } tekens lang zijn",
+        "De naam mag maximaal ${ MAX_NODE_NAME_LENGTH } teken lang zijn",
         "De naam mag maximaal ${ MAX_NODE_NAME_LENGTH } tekens lang zijn"
       ],
       "Name must not be empty": [
@@ -2579,7 +2595,7 @@
         "Ruisonderdrukking kon niet worden geladen voor de microfoontest, dus de opname wordt zonder ruisonderdrukking afgespeeld."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
-        "Ruisonderdrukking werkt niet meer en is uitgeschakeld. Schakel het opnieuw in via de audio-instellingen."
+        "Ruisonderdrukking werkt niet meer en is uitgeschakeld. Schakel deze opnieuw in via de audio-instellingen."
       ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "Ruisonderdrukking is uitgeschakeld omdat uw apparaat traag werkt. U kunt deze weer inschakelen in de audio-instellingen."
@@ -2588,7 +2604,7 @@
         "Geen geldig getal"
       ],
       "Not enough storage in your ${ DRIVE_APP_NAME }.": [
-        "Onvoldoende opslagruimte in uw ${ DRIVE_APP_NAME }."
+        "Onvoldoende opslag in uw ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Onvoldoende opslagruimte om op te nemen. Maak ruimte vrij en probeer het opnieuw."
@@ -2597,7 +2613,7 @@
         "Niet verzonden. Controleer uw verbinding."
       ],
       "Only admins can convert external invitations": [
-        "Alleen beheerders kunnen externe uitnodigingen converteren"
+        "Alleen beheerders kunnen externe uitnodigingen converteren."
       ],
       "Only part of the meeting was recorded.": [
         "De vergadering is slechts gedeeltelijk opgenomen."
@@ -2615,7 +2631,7 @@
         "Wachtwoorden komen niet overeen"
       ],
       "Paste the full meeting link": [
-        "Plak de volledige vergaderlink"
+        "Plak de volledige vergaderkoppeling"
       ],
       "Personal meeting not created.": [
         "Persoonlijke vergadering niet aangemaakt."
@@ -2630,49 +2646,49 @@
         "Kies een JPEG-, PNG- of WebP-afbeelding."
       ],
       "Picture-in-picture failed. Try again.": [
-        "Picture-in-picture mislukt. Probeer opnieuw."
+        "Picture-in-picture mislukt. Probeer het opnieuw."
       ],
       "Reaction not sent. Try again.": [
-        "Reactie niet verstuurt. Probeer opnieuw."
+        "Reactie niet verzonden. Probeer het opnieuw."
       ],
       "Recording didn’t start. Try again.": [
-        "Opname niet gestart. Probeer opnieuw."
+        "Opname niet gestart. Probeer het opnieuw."
       ],
       "Recording not deleted. Try again.": [
-        "Opname niet verwijderd. Probeer opnieuw."
+        "Opname niet verwijderd. Probeer het opnieuw."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
-        "Opname gestopt omdat het niet kon worden opgeslagen. We hebben het tot dit punt bijgehouden."
+        "Opname gestopt omdat het niet kon worden opgeslagen. We hebben het tot dit punt bewaard."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
         "Opname onverwacht gestopt. Start een nieuwe opname om verder te gaan."
       ],
       "Renaming root item is not allowed": [
-        "Het hernoemen van het rootitem is niet toegestaan"
+        "Het hernoemen van het hoofditem is niet toegestaan"
       ],
       "Request aborted": [
         "Verzoek afgebroken"
       ],
       "Request timed out": [
-        "Reactietijd verzoek overschreden"
+        "Time-out van het verzoek"
       ],
       "Room name not updated. Try again.": [
         "Naam van de ruimte niet bijgewerkt. Probeer het opnieuw."
       ],
       "Room not deleted. Try again.": [
-        "Ruimte niet verwijderd. Probeer opnieuw."
+        "Ruimte niet verwijderd. Probeer het opnieuw."
       ],
       "Screen share is not supported on mobile browsers": [
         "Scherm delen wordt niet ondersteund op mobiele browsers"
       ],
       "Screen share is not supported on your device": [
-        "Scherm delen wordt niet ondersteund op uw apparaat"
+        "Scherm delen wordt niet ondersteund op uw apparaat."
       ],
       "Send or remove the attached file first": [
         "Verzend of verwijder eerst het bijgevoegde bestand"
       ],
       "Setting not saved. Try again.": [
-        "Instelling niet opgeslagen. Probeer opnieuw."
+        "Instelling niet opgeslagen. Probeer het opnieuw."
       ],
       "Signature is missing": [
         "Handtekening ontbreekt"
@@ -2681,13 +2697,13 @@
         "Controle van handtekening mislukt"
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Verificatie handtekening mislukt: ${ errorMessage }"
+        "Verificatie van handtekening mislukt: ${ errorMessage }"
       ],
       "Signature verification for ${ signatureType } failed": [
-        "Handtekeningverificatie voor ${ signatureType } mislukt"
+        "Handtekeningverificatie voor ${ signatureType } is mislukt"
       ],
       "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
-        "Handtekeningverificatie voor ${ signatureType } mislukt: ${ errorMessage }"
+        "Handtekeningverificatie voor ${ signatureType } is mislukt: ${ errorMessage }"
       ],
       "Some file data failed to upload. Please try again.": [
         "Sommige bestandsgegevens konden niet worden geüpload. Probeer het opnieuw."
@@ -2699,19 +2715,19 @@
         "Sommige uitnodigingen konden niet worden geladen"
       ],
       "Some items could not be loaded": [
-        "Sommige items konden niet worden geladen"
+        "Sommige items konden niet worden geladen."
       ],
       "Something went wrong": [
-        "Er is iets fout gegaan."
+        "Er is iets misgegaan."
       ],
       "Something went wrong while saving it.": [
         "Er is iets misgegaan tijdens het opslaan."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "Er ging iets mis, gelieve ${ refresh } om door te gaan. Als u dit foutbericht nog steeds ziet, neem dan contact op met onze ${ supportTeam }."
+        "Er is iets misgegaan. Om door te gaan, ${ refresh }. Als u dit foutbericht nog steeds ziet, neem dan contact op met ons ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "Er is iets fout gegaan. Probeer het later nog eens."
+        "Er is iets misgegaan. Probeer het opnieuw."
       ],
       "The email addresses do not match": [
         "De e-mailadressen komen niet overeen"
@@ -2723,10 +2739,10 @@
         "De host heeft u niet toegelaten"
       ],
       "The host didn’t admit you in time. Send a new request to join.": [
-        "De host heeft u niet op tijd toegelaten. Stuur een nieuw verzoek om deel te nemen."
+        "De host heeft u niet op tijd toegelaten. Verzend een nieuw verzoek om deel te nemen."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "De link is onvolledig of vervallen. Controleer deze, of start een nieuwe vergadering."
+        "De koppeling is mogelijk onvolledig of verlopen. Controleer deze, of start een nieuwe vergadering."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
         "De vergadering kon niet worden beëindigd. Controleer uw verbinding en probeer het opnieuw."
@@ -2756,10 +2772,10 @@
         "Dit veld vereist een minimum van ${ minimumLength } tekens."
       ],
       "This file has missing crypto material": [
-        "Dit bestand bevat ontbrekend cryptomateriaal"
+        "Dit bestand mist cryptomateriaal"
       ],
       "This file has no version available to download": [
-        "Er is geen versie beschikbaar om te downloaden van dit bestand"
+        "Er is geen versie van dit bestand beschikbaar om te downloaden."
       ],
       "This file is too big. Files can be up to ${ maxSize }.": [
         "Dit bestand is te groot. Bestanden mogen maximaal ${ maxSize } groot zijn."
@@ -2768,7 +2784,7 @@
         "Dit bestand is te groot. Kies een kleiner dan ${ maxMegabytes } MB."
       ],
       "This file name is too long. Rename the image and try again.": [
-        "Deze bestandsnaam is te lang. Hernoem de afbeelding en probeer opnieuw."
+        "Deze bestandsnaam is te lang. Hernoem de afbeelding en probeer het opnieuw."
       ],
       "This file version could not be uploaded": [
         "Deze bestandsversie kan niet worden geüpload"
@@ -2798,7 +2814,7 @@
         "Om uw scherm te delen, sta dit toe in uw browserinstellingen en neem dan opnieuw deel aan de vergadering."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Om ze te gebruiken, sta ze toe in je browser instelling, neem dan opnieuw deel aan het gesprek."
+        "Om ze te gebruiken, sta ze toe in uw browserinstellingen en neem dan opnieuw deel aan het gesprek."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
         "Om uw camera te gebruiken, sta dit toe in uw browserinstellingen en neem dan opnieuw deel aan de vergadering."
@@ -2819,10 +2835,10 @@
         "Te veel serververzoeken. Probeer het later opnieuw"
       ],
       "Try using only letters, numerals, and _.-": [
-        "Probeer enkel letters, nummers en _.- te gebruiken"
+        "Probeer enkel letters, cijfers en _.- te gebruiken"
       ],
       "Turn live captions off and on again.": [
-        "Zet live ondertiteling uit en opnieuw aan."
+        "Zet de live ondertiteling uit en weer aan."
       ],
       "Unknown error": [
         "Onbekende fout"
@@ -2843,7 +2859,7 @@
         "Wacht tot het bijgevoegde bestand is verzonden"
       ],
       "Waiting room setting not saved. Try again.": [
-        "Wachtruimte instellingen niet opgeslagen. Probeer opnieuw."
+        "Wachtruimte-instelling niet opgeslagen. Probeer het opnieuw."
       ],
       "We couldn’t send a verification code using this method.": [
         "We konden via deze methode geen verificatiecode verzenden."
@@ -2852,10 +2868,10 @@
         "Whiteboard kon niet worden geopend. Probeer het opnieuw."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Verkeerde herstelzijn. Probeer opnieuw of probeer een andere herstelmethode."
+        "Verkeerde herstelzin. Probeer het opnieuw of gebruik een andere herstelmethode."
       ],
       "You can create public links for your own files only": [
-        "U kunt alleen openbare links voor uw eigen bestanden maken"
+        "U kunt alleen openbare koppelingen voor uw eigen bestanden maken"
       ],
       "You can only leave items that are shared with you": [
         "U kunt alleen items achterlaten die met u gedeeld zijn"
@@ -2864,10 +2880,10 @@
         "U kunt alleen een nieuwe versie naar een bestand uploaden"
       ],
       "You can send feedback only for meetings you joined.": [
-        "U kunt alleen feedback sturen voor vergaderingen waaraan u hebt deelgenomen."
+        "U kunt alleen feedback verzenden voor vergaderingen waaraan u hebt deelgenomen."
       ],
       "You can update a public link for your own files only": [
-        "U kunt een openbare link alleen voor uw eigen bestanden bijwerken"
+        "U kunt een openbare koppeling alleen voor uw eigen bestanden updaten"
       ],
       "You do not have access to this item": [
         "U heeft geen toegang tot dit item"
@@ -2882,7 +2898,7 @@
         "De klok van uw apparaat lijkt niet gesynchroniseerd te zijn. Controleer de systeemtijd en probeer het opnieuw."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
-        "Uw microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken, probeer dan opnieuw."
+        "Uw microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken en probeer het dan opnieuw."
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "U verstuurt bestanden te snel. Wacht even en probeer het opnieuw."
@@ -2902,16 +2918,16 @@
         "Openen in de browser"
       ],
       "Please refresh the page or try again later.": [
-        "Ververs de pagina of probeer het later opnieuw."
+        "Vernieuw de pagina of probeer het later opnieuw."
       ],
       "Something went wrong": [
-        "Er is iets fout gegaan"
+        "Er is iets misgegaan"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
         "Om ${ MAIL_APP_NAME } of ${ CALENDAR_APP_NAME } te gebruiken, wissel naar de webversie."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "We konden deze pagina niet laden. Ververs de pagina of controleer uw internetverbinding."
+        "We konden deze pagina niet laden. Vernieuw de pagina of controleer uw internetverbinding."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -2921,7 +2937,7 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+        "Er is iets misgegaan bij de verificatie met uw beveiligingssleutel. Probeer het opnieuw."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Het verzoek voor de beveiligingssleutel is geannuleerd of verlopen. Probeer het opnieuw."
@@ -2935,7 +2951,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Plaats een beveiligingssleutel die is gekoppeld aan uw ${ BRAND_NAME }-account."
+        "Voeg een beveiligingssleutel in die is gekoppeld aan uw ${ BRAND_NAME }-account."
       ],
       "Security key": [
         "Beveiligingssleutel"
@@ -2984,7 +3000,7 @@
         "Kilobytes"
       ],
       "Megabyte": [
-        "Megabyt",
+        "Megabyte",
         "Megabytes"
       ],
       "Terabyte": [
@@ -2994,10 +3010,10 @@
     },
     "Font face option": {
       "System default": [
-        "Systeem standaard"
+        "Systeemstandaard"
       ],
       "Theme font": [
-        "Thema lettertype"
+        "Themalettertype"
       ]
     },
     "Font size option": {
@@ -3041,7 +3057,7 @@
     },
     "Header": {
       "Protect your conversations with end-to-end encryption": [
-        "Bescherm uw gesprekken met end-to-end-versleuteling"
+        "Bescherm uw gesprekken met end-to-end versleuteling"
       ]
     },
     "Headline": {
@@ -3052,7 +3068,7 @@
         "${ createAnActionAction } of ${ signInAction } om vergaderingen te plannen"
       ],
       "Talk in total ${ privacyWord }": [
-        "Praat in alle ${ privacyWord }"
+        "Praat in volledige ${ privacyWord }"
       ]
     },
     "Human verification method": {
@@ -3063,7 +3079,7 @@
         "CAPTCHA"
       ],
       "Email": [
-        "E-mailadres"
+        "E-mail"
       ],
       "Manual": [
         "Handmatig"
@@ -3102,16 +3118,16 @@
         "${ LUMO_SHORT_APP_NAME }-emojireacties zijn nog niet voor u beschikbaar"
       ],
       "${ maxParticipants } participant limit reached": [
-        "${ maxParticipants } deelnemerslimiet bereikt"
+        "Deelnemerslimiet van ${ maxParticipants } bereikt"
       ],
       "${ MEET_APP_NAME } needs access so others can see and hear you during the call. You can turn your camera or microphone off at any time.": [
         "${ MEET_APP_NAME } heeft toegang nodig zodat anderen u kunnen zien en horen tijdens het gesprek. U kunt uw camera of microfoon op elk gewenst moment uitschakelen."
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME } heeft cameratoegang nodig zodat anderen u kunnen zien tijdens het gesprek. U kunt het op elk gewenst moment uitschakelen."
+        "${ MEET_APP_NAME } heeft cameratoegang nodig zodat anderen u kunnen zien tijdens het gesprek. U kunt de camera op elk gewenst moment uitschakelen."
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME } heeft microfoontoegang nodig zodat anderen u kunnen horen tijdens het gesprek. U kunt het op elk gewenst moment uitschakelen."
+        "${ MEET_APP_NAME } heeft microfoontoegang nodig zodat anderen u kunnen horen tijdens het gesprek. U kunt de microfoon op elk moment uitschakelen."
       ],
       "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
         "${ MEET_APP_NAME } heeft toegang tot schermopname nodig zodat u uw scherm kunt delen tijdens het gesprek. Nadat u toegang hebt gegeven, vraagt macOS u de app opnieuw te openen."
@@ -3126,8 +3142,8 @@
         "${ meetingName } is beëindigd"
       ],
       "${ mlsMemberCount } member": [
-        "${ mlsMemberCount } deelnemer",
-        "${ mlsMemberCount } deelnemers"
+        "${ mlsMemberCount } lid",
+        "${ mlsMemberCount } leden"
       ],
       "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
         "${ participantCount } deelnemer is verbonden, terwijl de beveiligde groep ${ mlsMemberCountText } heeft. Dit kan tijdelijk voorvallen als iemand deelneemt of weggaat.",
@@ -3140,7 +3156,7 @@
         "${ participantName } is aan het opnemen"
       ],
       "${ participantName } joined": [
-        "${ participantName } neemt nu deel"
+        "${ participantName } is toegetreden"
       ],
       "${ participantName } left": [
         "${ participantName } is vertrokken"
@@ -3161,7 +3177,7 @@
         "${ reactorNames } en anderen reageerden met ${ emoji }"
       ],
       "${ reactorNames } reacted with ${ emoji }": [
-        "${ reactorNames } reageerde met ${ emoji }"
+        "Reactie van ${ reactorNames } met ${ emoji }"
       ],
       "${ replyCount } reply": [
         "${ replyCount } antwoord",
@@ -3185,7 +3201,7 @@
         "${ waitingRoomParticipantsCount } personen wachten"
       ],
       "(You)": [
-        "(U)"
+        "(u)"
       ],
       "1 reply draft": [
         "1 conceptantwoord"
@@ -3194,7 +3210,7 @@
         "Een deelnemer presenteert"
       ],
       "A participant joined": [
-        "Een deelnemer is aangesloten"
+        "Een deelnemer is toegetreden"
       ],
       "A participant left": [
         "Een deelnemer is vertrokken"
@@ -3203,7 +3219,7 @@
         "Een deelnemer heeft het whiteboard gestart"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Een telefoonnummer kan gebruikt worden ter verificatie van één ${ BRAND_NAME } account"
+        "Een telefoonnummer kan alleen worden gebruikt om één ${ BRAND_NAME }-account te verifiëren."
       ],
       "A VPN, a browser extension or a work or school network often causes this.": [
         "Een VPN, een browserextensie of een werk- of schoolnetwerk is vaak de oorzaak."
@@ -3215,7 +3231,7 @@
         "${ name } toevoegen"
       ],
       "Admit": [
-        "Toestaan"
+        "Toelaten"
       ],
       "Admitting": [
         "Toelaten"
@@ -3224,19 +3240,19 @@
         "Geavanceerde modus: stem elke vervagingsconstante af en pas vervolgens toe om het voorbeeld opnieuw op te bouwen. Overschrijvingen hebben voorrang op bestands- en Unleash-waarden."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
-        "Na de update kan uw Mac om een ​​wachtwoord vragen. Typ het wachtwoord dat u gebruikt om uw Mac te ontgrendelen en klik vervolgens op Altijd toestaan ​​om aangemeld te blijven. ${ learnMore }"
+        "Na de update kan uw Mac om een wachtwoord vragen. Typ het wachtwoord dat u gebruikt om uw Mac te ontgrendelen en klik vervolgens op Altijd toestaan om aangemeld te blijven. ${ learnMore }"
       ],
       "All your changes will be lost.": [
         "Alle wijzigingen gaan verloren."
       ],
       "Allow camera access to preview your background": [
-        "Sta cameratoegang toe om een voorbeeld van uw achtergrond te zien"
+        "Sta cameratoegang toe om een voorbeeld van uw achtergrond te zien."
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anoniem ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
-        "Iedereen met de link kan direct deelnemen"
+        "Iedereen met de koppeling kan direct deelnemen"
       ],
       "App didn't open?": [
         "App niet geopend?"
@@ -3245,7 +3261,7 @@
         "Deelnemers goedkeuren voordat ze kunnen deelnemen"
       ],
       "Are you sure you want to discard your changes?": [
-        "Weet u zeker dat u uw wijzigingen ongedaan wilt maken?"
+        "Weet u zeker dat u uw wijzigingen wilt weggooien?"
       ],
       "Are you sure you want to leave?": [
         "Weet u zeker dat u wilt verlaten?"
@@ -3254,7 +3270,7 @@
         "Weet u zeker dat u de opname wilt stoppen?"
       ],
       "Ask the host to unlock it so you can join.": [
-        "Vraag de beheerder te ontgrendelen zodat u kan deelnemen."
+        "Vraag de host om deze te ontgrendelen, zodat u kunt deelnemen."
       ],
       "Attention required": [
         "Aandacht vereist"
@@ -3263,10 +3279,10 @@
         "Audio werkt niet meer. U kunt anderen niet horen en zij u ook niet."
       ],
       "Author is not provided on public link": [
-        "De auteur wordt niet vermeld op de openbare link"
+        "De auteur wordt niet vermeld op de openbare koppeling"
       ],
       "Available with a paid plan": [
-        "Beschikbaar met een betalend plan"
+        "Beschikbaar met een betaald abonnement"
       ],
       "Background blur initializing": [
         "Initialisatie van achtergrondonscherpte"
@@ -3287,7 +3303,7 @@
         "Groepsruimten geopend"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Vervolg met de vergadering, erkent en stemt u in met de opname."
+        "Door in de vergadering te blijven, erkent u dat u wordt opgenomen en stemt u daarmee in."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
         "Door deel te nemen, gaat u akkoord met onze ${ termsLink } en ${ privacyLink }."
@@ -3302,7 +3318,7 @@
         "Camera start op"
       ],
       "Captions on": [
-        "Onderschriften aan"
+        "Ondertiteling aan"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "Wijzigingen zijn klaargezet. Toepassen om het voorbeeld opnieuw op te bouwen met de nieuwe constanten."
@@ -3311,7 +3327,7 @@
         "Chat met iedereen"
       ],
       "Check that you copied the full meeting link and try again.": [
-        "Controleer of u de volledige vergaderlink hebt gekopieerd en probeer het opnieuw."
+        "Controleer of u de volledige vergaderkoppeling hebt gekopieerd en probeer het opnieuw."
       ],
       "Check your Wi-Fi or mobile data, then try again.": [
         "Controleer uw wifi of mobiele data en probeer het opnieuw."
@@ -3329,7 +3345,7 @@
         "Verbinding verbroken"
       ],
       "Connection lost. Reconnecting…": [
-        "Verbinding verbroken. Opnieuw verbinden"
+        "Verbinding verbroken. Opnieuw verbinden…"
       ],
       "Connection lost. The whiteboard is read-only until you reconnect.": [
         "Verbinding verbroken. Het whiteboard is alleen-lezen totdat u opnieuw verbinding maakt."
@@ -3350,7 +3366,7 @@
         "Landcode"
       ],
       "Create an account": [
-        "Maak een account aan"
+        "Een account aanmaken"
       ],
       "Create an account to host meetings with up to 50 participants.": [
         "Maak een account aan om vergaderingen met maximaal 50 deelnemers te hosten."
@@ -3362,22 +3378,22 @@
         "Aangepaste combinatie"
       ],
       "Debug": [
-        "Debug"
+        "Fouten opsporen"
       ],
       "Decrypting meetings...": [
         "Vergaderingen ontsleutelen..."
       ],
       "Default - ${ systemDefault.label }": [
-        "Standaard - ${ systemDefault.label }"
+        "Standaard – ${ systemDefault.label }"
       ],
       "Default - System Default": [
         "Standaard - Systeemstandaard"
       ],
       "Delete event": [
-        "Verwijder afspraak"
+        "Afspraak verwijderen"
       ],
       "Delete room": [
-        "Verwijder ruimte"
+        "Ruimte verwijderen"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Kortingen zijn gebaseerd op de standaard maandelijkse prijzen. Uw abonnement wordt verlengd tegen het standaard jaartarief wanneer de factureringscyclus eindigt."
@@ -3389,10 +3405,10 @@
         "Elke code kan slechts één keer worden gebruikt"
       ],
       "Edit email address": [
-        "Wijzig e-mailadres"
+        "E-mailadres bewerken"
       ],
       "Enable the camera to preview the custom background.": [
-        "Schakel de camera in om een ​​voorbeeld van de aangepaste achtergrond te bekijken."
+        "Schakel de camera in om een voorbeeld van de aangepaste achtergrond te bekijken."
       ],
       "End Meeting for everyone?": [
         "Vergadering voor iedereen beëindigen?"
@@ -3404,13 +3420,13 @@
         "End-to-end versleutelde chat"
       ],
       "End-to-end encryption is active for audio and video.": [
-        "End-to-end encryptie is actief voor audio en video."
+        "End-to-end versleuteling is actief voor audio en video."
       ],
       "End-to-end encryption is active for screen share": [
-        "End-to-end encryptie is actief voor schermdeling"
+        "End-to-end versleuteling is actief voor schermdeling"
       ],
       "End-to-end encryption is active for this chat.": [
-        "End-to-end encryptie is actief voor deze chat."
+        "End-to-end versleuteling is actief voor deze chat."
       ],
       "enter": [
         "enter"
@@ -3419,13 +3435,13 @@
         "Voer code in"
       ],
       "Enter the code from your authenticator app": [
-        "Voer de code van uw authenticatie app in"
+        "Voer de code van uw authenticatie-app in"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Vul de verificatiecode in die naar ${ destinationText } verzonden is."
+        "Voer de verificatiecode in die naar ${ destinationText } verzonden is."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Voer verificatiecode in. Cijfer ${ digit }."
+        "Voer de verificatiecode in. Cijfer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Voer uw eigen wachtwoord in (als organisatiebeheerder)."
@@ -3443,13 +3459,13 @@
         "Fout bij epoch ${ epoch }"
       ],
       "Event deleted": [
-        "Evenement verwijderd"
+        "Afspraak verwijderd"
       ],
       "Everyone has been disconnected from the call.": [
         "De verbinding met iedereen is verbroken."
       ],
       "Everyone in the meeting can use the whiteboard": [
-        "Iedereen in de vergadering kan het whiteboard gebruiken"
+        "Iedereen in de vergadering kan het whiteboard gebruiken."
       ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Alles op het whiteboard wordt voor iedereen in de vergadering verwijderd."
@@ -3458,16 +3474,16 @@
         "Verloopt over ${ formattedCountdown }"
       ],
       "Failed to apply background blur": [
-        "Toepassen van achtergrondvervaging mislukt"
+        "Toepassen van achtergrondvervaging mislukt."
       ],
       "Failed to apply custom background": [
         "Kan aangepaste achtergrond niet toepassen"
       ],
       "Failed to update meeting name": [
-        "Naam vergadering bijwerken mislukt"
+        "Naam van de vergadering updaten mislukt"
       ],
       "Failed to update meeting schedule": [
-        "Bijwerken vergaderingsschema mislukt"
+        "Het updaten van het vergaderingsschema is mislukt."
       ],
       "File no longer available": [
         "Bestand niet meer beschikbaar"
@@ -3476,22 +3492,22 @@
         "Gratis vergadering"
       ],
       "Free meetings are limited to 1 hour. This call will disconnect soon.": [
-        "Gratis vergaderingen zijn beperkt tot 1 uur. Dit gesprek zal binnenkort worden verbroken."
+        "Gratis vergaderingen zijn beperkt tot 1 uur. Dit gesprek wordt binnenkort losgekoppeld."
       ],
       "Get a personal meeting room. Create an account to have a personal meeting link that you can use at any time.": [
-        "Krijg een persoonlijke vergaderruimte. Maak een account aan om een persoonlijke vergaderingslink te krijgen die u op elk moment kunt gebruiken."
+        "Krijg een persoonlijke vergaderruimte. Maak een account aan om een persoonlijke vergaderingskoppeling te hebben die u op elk moment kunt gebruiken."
       ],
       "Get a secure meeting link then add it to your calendar": [
-        "Krijg een beveiligde vergaderingslink en voeg deze vervolgens toe aan uw agenda"
+        "Krijg een beveiligde vergaderingskoppeling en voeg deze vervolgens toe aan uw agenda."
       ],
       "Get the ${ protonMeet } desktop app": [
         "Download de ${ protonMeet }-desktopapp"
       ],
       "Get the best experience with the ${ protonMeet } desktop app": [
-        "Geniet van de beste ervaring met de ${ protonMeet } desktop-app"
+        "Geniet van de beste ervaring met de ${ protonMeet }-desktopapp"
       ],
       "Get the desktop app": [
-        "Download de desktop-app"
+        "Download de desktopapp"
       ],
       "Host": [
         "Host"
@@ -3500,19 +3516,19 @@
         "De host is bezig met een andere vergadering."
       ],
       "Host has disabled live captions for this meeting.": [
-        "Host heeft live vertalingen uitgeschakeld voor deze vergadering."
+        "De host heeft live ondertiteling uitgeschakeld voor deze vergadering."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
-        "Host uw eigen veilige vergadering. Start een gesprek in ${ MEET_APP_NAME } en deel de link om iedereen uit te nodigen. Eenvoudig, veilig en gratis."
+        "Host uw eigen veilige vergadering. Start een gesprek in ${ MEET_APP_NAME } en deel de koppeling om iedereen uit te nodigen. Eenvoudig, veilig en gratis."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Als u problemen ondervindt met het aanmaken van uw account, vraag dan een uitnodiging aan. Wij reageren op uw verzoek binnen een werkdag."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Als u de e-mail niet in de inbox kan vinden, check dan uw map met spam."
+        "Als u de e-mail niet in uw inbox kunt vinden, controleer dan uw spammap."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Als u de toegang tot uw authenticator-app bent kwijtgeraakt, kunt u 1 van de 16 back-upherstelcodes gebruiken die u krijgt bij het instellen van tweefactorauthenticatie. ${ learnMoreLink }"
+        "Als u de toegang tot uw authenticatie-app bent kwijtgeraakt, kunt u 1 van de 16 back-upherstelcodes gebruiken die u krijgt bij het instellen van tweestapsverificatie. ${ learnMoreLink }"
       ],
       "In a breakout room": [
         "In een groepsruimte"
@@ -3521,7 +3537,7 @@
         "In een groepsruimte · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
-        "Open in Firefox ${ configPage } en stel ${ preference } in op ${ value }."
+        "Open ${ configPage } in Firefox en stel ${ preference } in op ${ value }."
       ],
       "Incoming video off": [
         "Binnenkomende video uit"
@@ -3530,7 +3546,7 @@
         "Internetverbinding verbroken"
       ],
       "Joined ${ roomNameLabel }": [
-        "Deelname aan ${ roomNameLabel }"
+        "${ roomNameLabel } is toegetreden"
       ],
       "Learn more": [
         "Meer informatie"
@@ -3542,13 +3558,13 @@
         "Het verlaten van de vergadering stopt uw schermdeling."
       ],
       "Left ${ roomNameLabel }": [
-        "${ roomNameLabel } verlaten"
+        "${ roomNameLabel } is vertrokken"
       ],
       "Left by mistake?": [
         "Per ongeluk vertrokken?"
       ],
       "Link copied to clipboard": [
-        "Link gekopieerd naar klembord"
+        "Koppeling gekopieerd naar klembord"
       ],
       "Loading": [
         "Laden"
@@ -3560,7 +3576,7 @@
         "Bijlage laden"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Laden van kalender, gelieve te wachten. U wordt automatisch doorverwezen naar onze agendaplanner Calendly in een nieuw tabblad."
+        "Agenda laden, even geduld. U wordt doorgestuurd naar ons planningsplatform Calendly in een nieuw tabblad."
       ],
       "Loading captions…": [
         "Ondertiteling laden…"
@@ -3577,6 +3593,9 @@
       "Loading recordings…": [
         "Opnames laden…"
       ],
+      "Loading video…": [
+        "Video laden…"
+      ],
       "Loading...": [
         "Laden..."
       ],
@@ -3587,16 +3606,16 @@
         "Logboeken helpen ons te begrijpen wat er gebeurde voordat het probleem optrad. Ze bevatten acties in de app en foutmeldingen, maar geen berichtinhoud."
       ],
       "Loop an uploaded video or your live camera through background blur.": [
-        "Herhaal een geüploade video of uw live camera door middel van achtergrondvervaging."
+        "Laat een geüploade video of uw livecamera in een lus door achtergrondvervaging lopen."
       ],
       "Lower participant's hand": [
-        "Hand deelnemers laten zakken"
+        "Hand van de deelnemer laten zakken"
       ],
       "Meet without restrictions": [
         "Meet zonder beperkingen"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Vergader zonder beperkingen. Upgrade om de limiet van 1 uur te verwijderen en host tot 100 deelnemers."
+        "Vergader zonder beperkingen. Upgrade om de limiet van 1 uur te verwijderen en tot 100 deelnemers te hosten."
       ],
       "Meeting almost full": [
         "Vergadering bijna vol"
@@ -3605,7 +3624,7 @@
         "Vergadering beëindigd"
       ],
       "Meeting full": [
-        "Vergadering volzet"
+        "Vergadering vol"
       ],
       "Meeting full (${ maxParticipants } participants)": [
         "Vergadering vol (${ maxParticipants } deelnemers)"
@@ -3614,16 +3633,16 @@
         "Vergadering wordt ontsleuteld..."
       ],
       "Meeting link": [
-        "Vergadering link"
+        "Vergaderkoppeling"
       ],
       "Meeting locked. No new participants can join.": [
-        "Vergadering afgesloten. Geen nieuwe deelnemers toegestaan."
+        "Vergadering vergrendeld. Nieuwe deelnemers kunnen niet deelnemen."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
-        "Video-opnames worden niet ondersteund in Firefox."
+        "Vergaderopnames worden niet ondersteund in Firefox."
       ],
       "Meeting recordings aren’t supported in Safari private mode.": [
-        "Video-opnames worden niet ondersteund in Safari privé-modus."
+        "Vergaderopnames worden niet ondersteund in de privémodus van Safari."
       ],
       "Meeting time is up": [
         "De vergadertijd is voorbij"
@@ -3653,7 +3672,7 @@
         "microfoon"
       ],
       "Microphone effects": [
-        "Microfoon effecten"
+        "Microfooneffecten"
       ],
       "Microphone is starting": [
         "Microfoon wordt gestart"
@@ -3692,7 +3711,7 @@
         "Geen microfoon gedetecteerd"
       ],
       "No one can use the whiteboard": [
-        "Niemand kan het whiteboard gebruiken"
+        "Niemand kan het whiteboard gebruiken."
       ],
       "No publications": [
         "Geen publicaties"
@@ -3713,31 +3732,34 @@
         "Geen luidspreker gedetecteerd"
       ],
       "notify everyone here": [
-        "Iedereen een melding sturen"
+        "iedereen hier een melding sturen"
       ],
       "Now using ${ first } and ${ second }.": [
-        "Gebruikt nu ${ first } en ${ second }."
+        "Nu worden ${ first } en ${ second } gebruikt."
       ],
       "Now using ${ first }, ${ second } and ${ third }.": [
-        "Gebruikt nu ${ first }, ${ second } en ${ third }."
+        "Nu worden ${ first }, ${ second } en ${ third } gebruikt."
       ],
       "Now using ${ first }.": [
-        "Nu ${ first } gebruiken."
+        "Nu wordt ${ first } gebruikt."
       ],
       "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
-        "Vraag bij een werk- of schoolnetwerk de IT-afdeling om ${ MEET_APP_NAME }-gesprekken toe te staan"
+        "Vraag bij een werk- of schoolnetwerk de IT-afdeling om ${ MEET_APP_NAME }-gesprekken toe te staan."
       ],
       "Only meetings you created appear here": [
-        "Alleen vergaderingen die u hebt aangemaakt, worden hier weergegeven"
+        "Alleen vergaderingen die u hebt aangemaakt, worden hier weergegeven."
       ],
       "Open the window you want to share, then try again.": [
-        "Open het venster dat u wil delen, probeer dan opnieuw."
+        "Open het venster dat u wilt delen en probeer het dan opnieuw."
       ],
       "Optional": [
         "Optioneel"
       ],
       "Other accounts": [
         "Andere accounts"
+      ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "Anderen kunnen uw scherm al zien. Als u uw voorbeeld toont, kan er een oneindig spiegeleffect ontstaan."
       ],
       "Others will hear you. You can turn it off anytime.": [
         "Anderen kunnen u horen. U kunt dit op elk moment uitschakelen."
@@ -3755,7 +3777,7 @@
         "Deelnemer"
       ],
       "Participant counts don’t match": [
-        "Deelnemer hoeveelheid komt niet overeen"
+        "Deelnemersaantallen komen niet overeen"
       ],
       "Participants are spread evenly across the rooms.": [
         "Deelnemers worden gelijkmatig over de groepsruimten verdeeld."
@@ -3770,13 +3792,13 @@
         "Deelnemers toont wie momenteel verbonden is. MLS-leden toont wie is opgenomen in de beveiligingsgroep van de vergadering. Deze aantallen kunnen kort van elkaar verschillen, maar dit verschil duurt langer dan verwacht."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
-        "Plak uw ${ MEET_APP_NAME } link om deel te nemen aan een veilige vergadering"
+        "Plak uw ${ MEET_APP_NAME }-koppeling om deel te nemen aan een veilige vergadering"
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "${ downloadLink } en installeer de app. Klik daarna opnieuw op Deelnemen in de ${ MEET_APP_NAME }-app."
       ],
       "Please ask the owner to directly invite you to the document.": [
-        "Vraag aan de eigenaar om u rechtstreeks uit te nodigen voor het document."
+        "Vraag de eigenaar om u rechtstreeks uit te nodigen voor het document."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Schakel de toegang in tot uw ${ microphoneLinkButton }${ andString }${ cameraLinkButton } voor de beste ervaring."
@@ -3806,25 +3828,25 @@
         "Slechte verbinding"
       ],
       "Premium meeting": [
-        "Premium vergadering"
+        "Premiumvergadering"
       ],
       "Presenting": [
-        "Wij stellen u voor"
+        "Presenteert"
       ],
       "Preview failed to be loaded": [
-        "Voorvertoning kon niet worden geladen"
+        "Voorbeeld kon niet worden geladen"
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "Voorvertoning voor dit bestandstype wordt momenteel niet ondersteund in deze browser."
+        "Voorbeeld van dit bestandstype wordt momenteel niet ondersteund in deze browser."
       ],
       "Preview for this file type is not supported": [
         "Voorbeeld wordt niet ondersteund voor dit bestandstype"
       ],
       "Preview of documents is not yet supported.": [
-        "Voorbeelden van documenten is nog niet ondersteund."
+        "Voorbeeld van documenten is nog niet ondersteund."
       ],
       "Preview unavailable": [
-        "Voorbeeldweergave niet beschikbaar"
+        "Voorbeeld niet beschikbaar"
       ],
       "privacy": [
         "privacy"
@@ -3845,10 +3867,10 @@
         "Opnieuw verbinden is mislukt. Controleer uw internetverbinding en neem opnieuw deel."
       ],
       "Reconnecting…": [
-        "Bezig met verbinden..."
+        "Opnieuw verbinden…"
       ],
       "Record your meetings": [
-        "Neem uw vergaderingen op"
+        "Vergaderingen opnemen"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
         "Neem uw ruwe camerabeeld en de productie-achtergrondvervaging naast elkaar op. Stoppen downloadt beide clips."
@@ -3869,7 +3891,7 @@
         "Opnames worden lokaal in uw browser opgeslagen. Download de bestanden die u wilt behouden. Ze worden na 30 dagen automatisch verwijderd."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "Herstelinformatie blijft op dit toestel behalve wanneer u kiest om het te verwijderen."
+        "Herstelinformatie blijft op dit apparaat behalve wanneer u kiest om het te verwijderen."
       ],
       "Refresh audio and video tracks": [
         "Vernieuw audio- en videotracks"
@@ -3884,7 +3906,7 @@
         "Afwijzen"
       ],
       "Restore": [
-        "Herstel"
+        "Herstellen"
       ],
       "Returning to the main room…": [
         "Terugkeren naar de hoofdruimte…"
@@ -3902,55 +3924,55 @@
         "Selecteer een camera"
       ],
       "Select a microphone": [
-        "Selecteer een microfoon"
+        "Microfoon selecteren"
       ],
       "Select a participant to assign as the new host before you go: ": [
-        "Selecteer een deelnemer om toe te wijzen als de nieuwe host voordat u weggaat: "
+        "Selecteer een deelnemer om als de nieuwe host toe te wijzen voordat u weggaat: "
       ],
       "Select a speaker": [
         "Selecteer een luidspreker"
       ],
       "Selected camera has disconnected.": [
-        "Geselecteerde camera is losgekoppeld."
+        "De geselecteerde camera is losgekoppeld."
       ],
       "Selected devices have disconnected.": [
         "De geselecteerde apparaten zijn losgekoppeld."
       ],
       "Selected microphone and camera have disconnected.": [
-        "Geselecteerd microfoon en luidspreker zijn losgekoppeld."
+        "De geselecteerde microfoon en camera zijn losgekoppeld."
       ],
       "Selected microphone and speaker have disconnected.": [
-        "Geselecteerd microfoon en luidspreker zijn losgekoppeld"
+        "De geselecteerde microfoon en luidspreker zijn losgekoppeld."
       ],
       "Selected microphone has disconnected.": [
-        "Geselecteerd microfoon is losgekoppeld"
+        "De geselecteerde microfoon is losgekoppeld."
       ],
       "Selected speaker and camera have disconnected.": [
         "De geselecteerde luidspreker en camera zijn losgekoppeld."
       ],
       "Selected speaker has disconnected.": [
-        "Geselecteerde luidspreker is losgekoppeld."
+        "De geselecteerde luidspreker is losgekoppeld."
       ],
       "Sent a file": [
-        "Heeft een bestand verzonden"
+        "Bestand verzonden"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "De servers zijn onbereikbaar, probeer het over enkele minuten opnieuw"
+        "De servers zijn onbereikbaar. Probeer het over enkele minuten opnieuw."
       ],
       "Session timed out": [
         "Sessie verlopen"
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Stel een permanente vergaderruimte in voor uw team of klanten"
+        "Stel een permanente vergaderruimte in voor uw team of klanten."
       ],
       "Set your device’s date and time to update automatically, then try again.": [
-        "Stel de datum en tijd van uw apparaat in op automatisch bijwerken en probeer het opnieuw."
+        "Stel de datum en tijd van uw apparaat in op automatisch updaten en probeer het opnieuw."
       ],
       "Share screen": [
         "Scherm delen"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Deel deze link om andere uit te nodigen. U kunt deze ook steeds terugvinden onder Vergadering-info in het menu Meer opties."
+        "Deel deze koppeling om anderen uit te nodigen. U kunt deze ook altijd terugvinden onder Vergaderingsinfo in het menu Meer opties."
       ],
       "Show live captions?": [
         "Toon live ondertiteling?"
@@ -3968,7 +3990,7 @@
         "Sorteren op"
       ],
       "Speaker selection isn’t available in this browser. Use your system settings to choose a different speaker.": [
-        "Spreker is niet beschikbaar in deze browser. Gebruik de instellingen van uw systeem om een andere spreker te kiezen."
+        "Luidsprekerselectie is niet beschikbaar in deze browser. Gebruik de instellingen van uw systeem om een andere luidspreker te kiezen."
       ],
       "Starting camera…": [
         "Camera starten…"
@@ -3977,7 +3999,7 @@
         "Stop met het delen van uw scherm"
       ],
       "Successfully deleted meeting": [
-        "Vergadering succesvol verwijderd"
+        "Vergadering verwijderd"
       ],
       "support team": [
         "ondersteuningsteam"
@@ -3986,19 +4008,19 @@
         "Systeeminstellingen → Privacy en beveiliging → Schermopname"
       ],
       "Thank you for hosting a premium meeting.": [
-        "Bedankt voor het hosten van een premium vergadering."
+        "Bedankt voor het hosten van een premiumvergadering."
       ],
       "Thank you for joining.": [
         "Bedankt voor uw deelname."
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
-        "De ondertiteling service gebruikt vergadering audio. Ondertitels zijn enkel voor u zichtbaar en worden niet opgeslagen."
+        "De ondertitelingsservice gebruikt audio van de vergadering. Ondertitels zijn enkel voor u zichtbaar en worden niet opgeslagen."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "Het aantal downloads omvat zowel daadwerkelijke downloads als exemplaren waarin bestanden worden bekeken."
+        "Het aantal downloads omvat zowel daadwerkelijke downloads als gevallen waarin een voorbeeld van bestanden wordt bekeken."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekening, die de beveiliging van uw gegevens garanderen."
+        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekeningen, die de beveiliging van uw gegevens garanderen."
       ],
       "The host has another meeting in progress.": [
         "De organisator heeft nog een vergadering gaande."
@@ -4007,10 +4029,10 @@
         "De host heeft u uit deze vergadering verwijderd. Als dit een vergissing was, vraag de host dan om u opnieuw uit te nodigen."
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
-        "De organisator is momenteel niet aanwezig in de vergadering. Het aantal deelnemers zal weer overeen komen wanneer de organisator deelneemt."
+        "De organisator is momenteel niet aanwezig in de vergadering. Het aantal deelnemers zal weer overeenkomen wanneer de organisator deelneemt."
       ],
       "The host turned off the whiteboard for this meeting": [
-        "De host heeft het whiteboard voor deze vergadering uitgeschakeld"
+        "De host heeft het whiteboard voor deze vergadering uitgeschakeld."
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "De vergadering wordt voor alle deelnemers beëindigd en het whiteboard wordt verwijderd."
@@ -4019,10 +4041,10 @@
         "Het whiteboard is vol. Verwijder enkele vormen om nieuwe toe te voegen."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Deze browser ondersteunt geen voorbeeld PDF-documenten. Download het bestand."
+        "Deze browser ondersteunt geen PDF-voorbeeldweergave. Download het bestand."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
-        "Deze browser ondersteunt de end-to-end encryptie niet die ${ MEET_APP_NAME } gebruikt om deze vergadering te beveiligen."
+        "Deze browser ondersteunt niet de end-to-end versleuteling die ${ MEET_APP_NAME } gebruikt om elke vergadering te beveiligen."
       ],
       "This conversation started before you joined.": [
         "Dit gesprek is gestart voordat u deelnam."
@@ -4031,31 +4053,31 @@
         "Dit bestand is groter dan ${ limit } en kan niet worden gedownload tijdens het gesprek."
       ],
       "This file is too large to preview": [
-        "Dit bestand is te groot om het te kunnen tonen"
+        "Dit bestand is te groot om een voorbeeld te bekijken"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
-        "Dit is een begin-tot-eind versleutelde chat met vergankelijke berichten, die verdwijnen aan het einde van het gesprek."
+        "Dit is een end-to-end versleutelde chat met tijdelijke berichten, die verdwijnen aan het einde van het gesprek."
       ],
       "This is too large to add to the whiteboard. Try adding less at a time.": [
         "Dit is te groot om aan het whiteboard toe te voegen. Probeer minder tegelijk toe te voegen."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
-        "Deze link opent in een nieuw tabblad. Ga alleen verder als u de site vertrouwt."
+        "Deze koppeling opent in een nieuw tabblad. Ga alleen verder als u de site vertrouwt."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
-        "Deze vergadering heeft een tijdslimiet. Dit gesprek wordt binnenkort afgesloten."
+        "Deze vergadering heeft een tijdslimiet. Dit gesprek wordt binnenkort losgekoppeld."
       ],
       "This meeting has a waiting room": [
         "Deze vergadering heeft een wachtkamer"
       ],
       "This meeting is being recorded": [
-        "Deze sessie wordt opgenomen"
+        "Deze vergadering wordt opgenomen"
       ],
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
         "Voor deze vergadering is de nieuwste versie van ${ MEET_APP_NAME } nodig. Laad de pagina opnieuw en probeer het opnieuw. Als dat niet werkt, vraag de host de vergadering te beëindigen en opnieuw te starten."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Deze bijeenkomst bereikte de tijdslimiet van een gratis plan. Upgrade om de lengte van uw vergadering bij toekomstige gesprekken te verlengen."
+        "Deze vergadering heeft de tijdslimiet van het Free-abonnement bereikt. Upgrade om de lengte van uw vergadering in toekomstige gesprekken te verlengen."
       ],
       "This meeting reached the time limit.": [
         "Deze vergadering heeft de tijdslimiet bereikt."
@@ -4067,61 +4089,61 @@
         "Dit betekent meestal dat de verbinding is verbroken. Het zou vanzelf moeten herstellen."
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
-        "Dit beëindigt de vergadering voor alle deelnemers en stopt uw scherm delen."
+        "Dit beëindigt de vergadering voor alle deelnemers en stopt uw schermdeling."
       ],
       "This will end the meeting for all participants.": [
         "Dit beëindigt de vergadering voor alle deelnemers."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Dit zal u uitloggen uit alle accounts die momenteel zijn ingelogd."
+        "Hiermee wordt u uitgelogd bij alle accounts waarmee u momenteel bent ingelogd."
       ],
       "Time is up for ${ meetingName }": [
         "Tijd voor ${ meetingName } is om"
       ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
-        "Om een ruimte aan te maken, hebt u **een gratis ${ BRAND_NAME } Account** nodig, zodat we de ruimte kunnen opslaan. Dit duurt slechts enkele seconden."
+        "Om een ruimte aan te maken, hebt u **een gratis ${ BRAND_NAME }-account** nodig, zodat we de ruimte kunnen opslaan. Dit duurt slechts enkele seconden."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Bevestig dat u een natuurlijk persoon bent, om spam en misbruik tegen te gaan."
+        "Bevestig dat u een mens bent, om spam en misbruik tegen te gaan."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
+        "Bevestig dat u het echt bent voordat u doorgaat, om uw account veilig te helpen houden."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "Om deel te nemen, gebruik een andere browser of apparaat, of de ${ MEET_APP_NAME } app op uw telefoon."
+        "Om deel te nemen, gebruik een andere browser of apparaat, of de ${ MEET_APP_NAME }-app op uw telefoon."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
         "Om te navigeren sleept u met het handgereedschap of houdt u de spatiebalk ingedrukt terwijl u sleept"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
-        "Om een afspraak in te plannen, hebt u **een gratis ${ BRAND_NAME } Account** nodig, zodat we de afspraak kunnen opslaan. Dit duurt slechts enkele seconden."
+        "Om een afspraak in te plannen, hebt u **een gratis ${ BRAND_NAME }-account** nodig, zodat we de afspraak kunnen opslaan. Dit duurt slechts enkele seconden."
       ],
       "To use your personal meeting room, you'll need **a free ${ BRAND_NAME } Account**. This only takes a few seconds.": [
-        "Om uw persoonlijke vergaderruimte te gebruiken, hebt u **een gratis ${ BRAND_NAME } Account** nodig. Dit duurt slechts enkele seconden."
+        "Om uw persoonlijke vergaderruimte te gebruiken, hebt u **een gratis ${ BRAND_NAME }-account** nodig. Dit duurt slechts enkele seconden."
       ],
       "Today — ${ absoluteDate }": [
-        "Vandaag — ${ absoluteDate }"
+        "Vandaag – ${ absoluteDate }"
       ],
       "Tomorrow — ${ absoluteDate }": [
-        "Morgen — ${ absoluteDate }"
+        "Morgen – ${ absoluteDate }"
       ],
       "Try another network, like your phone’s hotspot": [
-        "Probeer een ander netwerk, zoals de hotspot van uw telefoon"
+        "Probeer een ander netwerk, zoals de hotspot van uw telefoon."
       ],
       "Try these:": [
         "Probeer deze:"
       ],
       "Turn off any VPN or proxy": [
-        "Schakel elke VPN of proxy uit"
+        "Schakel elk VPN of elke proxy uit"
       ],
       "Turn off browser extensions, like ad blockers": [
-        "Schakel browserextensies uit, zoals adblockers"
+        "Schakel browserextensies uit, zoals adblockers."
       ],
       "Turn off camera": [
         "Camera uitschakelen"
       ],
       "Turn on camera": [
-        "Zet camera aan"
+        "Camera aanzetten"
       ],
       "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
         "Activeer Firefox in ${ settingsPath }. Herstart Firefox dan en neem opnieuw deel aan het gesprek."
@@ -4133,7 +4155,7 @@
         "Ontgrendel ${ unlimitedMeeting } en premiumfuncties"
       ],
       "Unmute microphone": [
-        "Dempen microfoon opheffen"
+        "Microfoon inschakelen"
       ],
       "Unsaved changes": [
         "Niet-opgeslagen wijzigingen"
@@ -4151,7 +4173,7 @@
         "Upload een afbeelding om deze als achtergrond te bekijken."
       ],
       "View ": [
-        "Bekijken "
+        "Bekijk "
       ],
       "Virtual background initializing": [
         "Virtuele achtergrond initialiseren"
@@ -4166,7 +4188,7 @@
         "Wachten tot de host u toelaat. De host heeft een melding ontvangen dat u wacht."
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
-        "Wachten tot de host begint. U neemt deel wanneer de gastheer de vergadering start en u toelaat."
+        "Wachten tot de host begint. U neemt deel wanneer de host de vergadering start en u toelaat."
       ],
       "Waiting since ${ receivedTime }": [
         "Wachtend sinds ${ receivedTime }"
@@ -4175,7 +4197,7 @@
         "Waarschuwing"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "We verzenden een nieuwe verificatiecode naar ${ strong }"
+        "We verzenden een nieuwe verificatiecode naar ${ strong }."
       ],
       "Week": [
         "Week"
@@ -4190,10 +4212,10 @@
         "Wilt u een nieuwe verificatiecode ontvangen of een alternatieve verificatiemethode kiezen?"
       ],
       "Would you like to receive a new verification code?": [
-        "Wil u graag een nieuwe verificatiecode ontvangen?"
+        "Wilt u graag een nieuwe verificatiecode ontvangen?"
       ],
       "Yesterday — ${ absoluteDate }": [
-        "Gisteren — ${ absoluteDate }"
+        "Gisteren – ${ absoluteDate }"
       ],
       "You": [
         "U"
@@ -4205,16 +4227,16 @@
         "U kunt de vergadering voor iedereen beëindigen zodra u weer verbonden bent."
       ],
       "You can now return to the application to continue": [
-        "U kunt nu teruggaan naar het programma om door te gaan"
+        "U kunt nu teruggaan naar de toepassing om door te gaan."
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "U kunt tot ${ max } van uw eigen achtergronden opslaan."
       ],
       "You have too many meetings in progress": [
-        "U heeft te veel actieve vergaderingen"
+        "U heeft te veel actieve vergaderingen."
       ],
       "You joined": [
-        "U bent toegetreden tot"
+        "U bent toegetreden"
       ],
       "You left ${ meetingName }": [
         "U verliet ${ meetingName }"
@@ -4223,7 +4245,7 @@
         "U heeft de vergadering verlaten"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
-        "U heeft een betaald ${ MEET_SHORT_APP_NAME } of Workspace-abonnement nodig voor deze functie. Neem contact op met uw organisatiebeheerder om te upgraden."
+        "U heeft een betaald ${ MEET_SHORT_APP_NAME }- of Workspace-abonnement nodig voor deze functie. Neem contact op met uw organisatiebeheerder om te upgraden."
       ],
       "You were removed from ${ meetingName }": [
         "U bent uit ${ meetingName } verwijderd"
@@ -4238,10 +4260,10 @@
         "U bent uitgenodigd om deel te nemen aan een beveiligde vergadering. Bevestig uw naam en klik hieronder om deel te nemen."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Uw ${ BRAND_NAME } account is momenteel opgeschort. Na 28 dagen zullen e-mails niet meer afgeleverd worden in uw postvak-in, de deelkoppelingen van uw Drive zullen worden geblokkeerd, en u zal geen nieuwe bestanden meer kunnen opladen. Om normale diensten te hervatten dient u alle achterstallige facturen te betalen."
+        "Uw ${ BRAND_NAME }-account is momenteel opgeschort. Na 28 dagen worden e-mails niet meer afgeleverd in uw inbox, worden de deelkoppelingen van uw Drive geblokkeerd en kunt u geen nieuwe bestanden meer uploaden. Betaal alle achterstallige facturen om de normale dienstverlening te hervatten."
       ],
       "Your always available meeting room": [
-        "Uw vaste vergaderruimte"
+        "Uw altijd beschikbare vergaderruimte"
       ],
       "Your camera is still starting": [
         "Uw camera is nog aan het starten"
@@ -4359,7 +4381,7 @@
     },
     "Label": {
       "${ BRAND_NAME } Account password": [
-        "${ BRAND_NAME } Account-wachtwoord"
+        "${ BRAND_NAME }-accountwachtwoord"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } gebruikersnaam"
@@ -4375,7 +4397,7 @@
         "Optionele gegevens toevoegen"
       ],
       "Add to calendar": [
-        "Voeg toe aan de agenda"
+        "Toevoegen aan agenda"
       ],
       "Advanced mode": [
         "Geavanceerde modus"
@@ -4402,7 +4424,7 @@
         "Audio: ${ microphoneLabel }"
       ],
       "Authenticator app": [
-        "Authenticatie app"
+        "Authenticatie-app"
       ],
       "Auto-detect": [
         "Automatisch detecteren"
@@ -4414,10 +4436,10 @@
         "Automatisch beeld-in-beeld"
       ],
       "Beach landscape background": [
-        "Strandlandschap achtergrond"
+        "Strandlandschapsachtergrond"
       ],
       "Blurred (next)": [
-        "Vervagen (volgende)"
+        "Vervaagd (volgende)"
       ],
       "Blurred office background": [
         "Vervaagde kantoorachtergrond"
@@ -4438,10 +4460,10 @@
         "Categorie"
       ],
       "Client": [
-        "Klant"
+        "Client"
       ],
       "Client version": [
-        "Klantenversie"
+        "Clientversie"
       ],
       "Code is 6 digits without spaces": [
         "Code is 6 cijfers zonder spaties"
@@ -4450,13 +4472,13 @@
         "Verbindingskwaliteit"
       ],
       "Copy all activity events": [
-        "Kopieer alle activiteit evenementen"
+        "Alle activiteitsgebeurtenissen kopiëren"
       ],
       "Copy invite link": [
-        "Kopieer uitnodigingslink"
+        "Uitnodigingskoppeling kopiëren"
       ],
       "Create meeting options": [
-        "Opties voor aanmaken vergadering"
+        "Opties voor het aanmaken van een vergadering"
       ],
       "Created": [
         "Aangemaakt"
@@ -4465,13 +4487,13 @@
         "Donkere ${ BRAND_NAME }-achtergrond"
       ],
       "Debug": [
-        "Debug"
+        "Fouten opsporen"
       ],
       "Delete": [
         "Verwijderen"
       ],
       "Delete recovery-related information.": [
-        "Verwijder herstel-gerelateerde informatie."
+        "Verwijder herstelgerelateerde informatie."
       ],
       "Disabled": [
         "Uitgeschakeld"
@@ -4483,10 +4505,10 @@
         "Dit bericht niet meer tonen"
       ],
       "Download .ics": [
-        "Download .ics"
+        "Downloaden .ics"
       ],
       "Downloading ${ attachment.name }": [
-        "${ attachment.name } downloaden"
+        "Bezig met downloaden van ${ attachment.name }"
       ],
       "Email address": [
         "E-mailadres"
@@ -4531,7 +4553,7 @@
         "Vulling"
       ],
       "Google Calendar": [
-        "Google-agenda"
+        "Google Calendar"
       ],
       "Hide password": [
         "Wachtwoord verbergen"
@@ -4546,13 +4568,13 @@
         "Afbeelding"
       ],
       "Include application logs in bug report": [
-        "Applicatie logs toevoegen aan het foutenrapport"
+        "Logboeken van de toepassing toevoegen aan het bugrapport"
       ],
       "Last used": [
         "Laatst gebruikt"
       ],
       "Leave meeting options": [
-        "Opties voor verlaten vergadering"
+        "Opties voor het verlaten van de vergadering"
       ],
       "Let our AI help with this request": [
         "Laat onze AI u helpen met dit verzoek"
@@ -4573,7 +4595,7 @@
         "Hoofdruimte"
       ],
       "Manage recordings": [
-        "Beheer opnames"
+        "Opnames beheren"
       ],
       "Manual": [
         "Handmatig"
@@ -4582,10 +4604,10 @@
         "Vergaderingsnummer"
       ],
       "Meeting link": [
-        "Vergaderingkoppeling"
+        "Vergaderingskoppeling"
       ],
       "Mention a participant": [
-        "Vermeld een deelnemer"
+        "Deelnemer vermelden"
       ],
       "Message": [
         "Bericht"
@@ -4597,13 +4619,13 @@
         "Microfoon actief"
       ],
       "Monday to Friday": [
-        "Maandag t/m vrijdag"
+        "maandag t/m vrijdag"
       ],
       "More options": [
         "Meer opties"
       ],
       "Mountain landscape background": [
-        "Berglandschap achtergrond"
+        "Berglandschapsachtergrond"
       ],
       "Muted": [
         "Gedempt"
@@ -4618,10 +4640,10 @@
         "Besturingssysteem"
       ],
       "Operating system version": [
-        "Versie van besturingssysteem"
+        "Besturingssysteemversie"
       ],
       "Outlook Calendar": [
-        "Outlook agenda"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Deelnemersbeheer"
@@ -4639,7 +4661,7 @@
         "Ruw"
       ],
       "Reaction picker": [
-        "Reactie kiezer"
+        "Reactiekiezer"
       ],
       "Reactions": [
         "Reacties"
@@ -4666,16 +4688,16 @@
         "Mijn naam opslaan op dit apparaat"
       ],
       "Schedule meeting": [
-        "Plan vergadering"
+        "Vergadering plannen"
       ],
       "Screen share": [
         "Scherm delen"
       ],
       "Scrollable content": [
-        "Scrolbare inhoud"
+        "Scrollbare inhoud"
       ],
       "Selected Camera": [
-        "Selecteer camera"
+        "Geselecteerde camera"
       ],
       "Selected Microphone": [
         "Geselecteerde microfoon"
@@ -4711,7 +4733,7 @@
         "Geüploade afbeelding"
       ],
       "Uploading ${ file.name }": [
-        "${ file.name } uploaden"
+        "Bezig met uploaden van ${ file.name }"
       ],
       "Use live camera feed": [
         "Live camerabeeld gebruiken"
@@ -4720,7 +4742,7 @@
         "Eenvoudige selfie-segmentatie gebruiken"
       ],
       "Use waiting room with a paid plan": [
-        "Gebruik wachtkamer met een betaald abonnement"
+        "Gebruik de wachtkamer met een betaald abonnement"
       ],
       "Verification code": [
         "Verificatiecode"
@@ -4778,7 +4800,7 @@
         "Melding"
       ],
       "Browse folders": [
-        "Doorblader folders"
+        "Doorblader mappen"
       ],
       "Cash": [
         "Contant"
@@ -4799,7 +4821,7 @@
         "Cowboy"
       ],
       "Encrypt": [
-        "Encrypteren"
+        "Versleutelen"
       ],
       "Gaming": [
         "Gaming"
@@ -4826,7 +4848,7 @@
         "Feest"
       ],
       "Perk": [
-        "Opgewekt"
+        "Extraatje"
       ],
       "Popcorn": [
         "Popcorn"
@@ -4865,7 +4887,7 @@
         "Denken"
       ],
       "This is fine": [
-        "Dit is oke."
+        "Dit is oké"
       ],
       "Watch left": [
         "Kijk naar links"
@@ -4879,21 +4901,21 @@
     },
     "meet": {
       "Create and copy link": [
-        "Link aanmaken en kopiëren"
+        "Koppeling aanmaken en kopiëren"
       ],
       "Create new room": [
-        "Maak nieuwe ruimte aan"
+        "Nieuwe ruimte aanmaken"
       ],
       "Meeting rooms can be used at any time": [
-        "Vergaderruimtes kunnen op elk moment worden gebruikt"
+        "Vergaderruimtes kunnen op elk moment worden gebruikt."
       ],
       "Save and copy link": [
-        "Link opslaan en kopiëren"
+        "Opslaan en koppeling kopiëren"
       ]
     },
     "meet_2025": {
       "Since you are the only participant in this meeting, the meeting will automatically close. Do you want to stay in this meeting?": [
-        "Aangezien u de enige deelnemer bent in deze vergadering, zal de vergadering automatisch sluiten. Wilt u in deze vergadering blijven?"
+        "Aangezien u de enige deelnemer in deze vergadering bent, zal de vergadering automatisch sluiten. Wilt u in deze vergadering blijven?"
       ]
     },
     "meet_2025 Action": {
@@ -4930,8 +4952,8 @@
         "Herhaalt elke ${ interval } weken op ${ weekdayName }"
       ],
       "Repeats every ${ interval } year on ${ monthDay }": [
-        "Herhaalt elk ${ interval } jaar op ${ monthDay }",
-        "Herhaalt elke ${ interval } jaren op ${ monthDay }"
+        "Herhaalt elke ${ interval } jaar op ${ monthDay }",
+        "Herhaalt elke ${ interval } jaar op ${ monthDay }"
       ],
       "Repeats every ${ weekdayName }": [
         "Herhaalt elke ${ weekdayName }"
@@ -4940,13 +4962,13 @@
         "Herhaalt elke weekdag"
       ],
       "Repeats every year on ${ monthDay }": [
-        "Herhaald elk jaar op ${ monthDay }"
+        "Herhaalt elk jaar op ${ monthDay }"
       ],
       "Repeats monthly": [
-        "Herhaald maandelijks"
+        "Herhaalt maandelijks"
       ],
       "Repeats on the ${ ordinalDay } of each month": [
-        "Herhaald op de ${ ordinalDay } van iedere maand"
+        "Herhaalt op de ${ ordinalDay } van iedere maand"
       ],
       "Repeats weekly": [
         "Herhaalt wekelijks"
@@ -4978,19 +5000,19 @@
         "Gekopieerd naar het klembord"
       ],
       "Link copied to clipboard": [
-        "Link gekopieerd naar klembord"
+        "Koppeling gekopieerd naar klembord"
       ],
       "Link couldn’t be copied. Copy it from My rooms.": [
-        "De link kon niet worden gekopieerd. Kopieer de link vanuit Mijn ruimtes."
+        "De koppeling kon niet worden gekopieerd. Kopieer de koppeling vanuit Mijn ruimtes."
       ],
       "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
-        "Ruimte aangemaakt, maar de link kon niet worden gekopieerd. Kopieer de link vanuit Mijn ruimtes."
+        "Ruimte aangemaakt, maar de koppeling kon niet worden gekopieerd. Kopieer de koppeling vanuit Mijn ruimtes."
       ],
       "Room name updated": [
         "Ruimtenaam bijgewerkt"
       ],
       "Successfully rotated your personal meeting": [
-        "Uw persoonlijke vergadering is succesvol geroteerd"
+        "Persoonlijke vergadering geroteerd"
       ],
       "Thanks! Your feedback has been submitted.": [
         "Bedankt! Uw feedback is verzonden."
@@ -5030,7 +5052,7 @@
         "Anderen konden mijn video niet zien"
       ],
       "The presentation was blurry": [
-        "De presentatie was wazig"
+        "De presentatie was wazig."
       ],
       "Video quality was poor": [
         "De videokwaliteit was slecht"
@@ -5044,19 +5066,19 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Niet-privé gebruikers kunnen worden gepromoveerd tot admin wanneer ze de configuratiesleutels hebben"
+        "Niet-privégebruikers kunnen tot beheerder worden gepromoveerd wanneer ze sleutels hebben ingesteld."
       ],
       "Organization key does not exist.": [
         "Organisatiesleutel bestaat niet."
       ],
       "Organization key must be activated to give admin privileges": [
-        "De organisatiesleutel moet geactiveerd worden om admin rechten te geven"
+        "De organisatiesleutel moet worden geactiveerd om beheerdersbevoegdheden toe te kennen."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Toegang geweigerd, beheerdersbevoegdheden zijn beperkt."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Privégebruikers kunnen worden gepromoveerd tot admin wanneer ze voor de eerste keer zijn ingelogd"
+        "Privégebruikers kunnen worden gepromoveerd tot beheerder wanneer ze voor de eerste keer zijn ingelogd."
       ],
       "The organization key must be activated first.": [
         "De organisatiesleutel moet eerst geactiveerd worden."
@@ -5065,7 +5087,7 @@
         "U moet alle groepen verwijderen voordat u een nieuwe organisatiesleutel kunt genereren"
       ],
       "You must privatize all users before generating a new organization key": [
-        "U moet eerst alle gebruikers privatiseren voordat u een nieuwe organisatiesleutel genereert"
+        "U moet alle gebruikers privé maken voordat u een nieuwe organisatiesleutel genereert."
       ],
       "You need access to the organization key to perform this operation.": [
         "U heeft toegang nodig tot de organisatiesleutel om deze bewerking uit te voeren."
@@ -5079,13 +5101,13 @@
         "Een bijschrift toevoegen..."
       ],
       "E.g., ": [
-        "Bijv., "
+        "Bijv. "
       ],
       "Enter time": [
         "Voer tijd in"
       ],
       "Enter your name to join": [
-        "Geef uw naam in om deel te nemen"
+        "Voer uw naam in om deel te nemen"
       ],
       "Find...": [
         "Zoeken..."
@@ -5094,19 +5116,19 @@
         "Laden..."
       ],
       "Meeting name, e.g. team sync, project update, etc": [
-        "Naam van vergadering, bijv. team synchronisatie, project update, etc"
+        "Vergaderingsnaam, bijv. teamsynchronisatie, projectupdate, etc."
       ],
       "Password": [
         "Wachtwoord"
       ],
       "Please describe the problem and include any error messages": [
-        "Beschrijf het probleem alstublieft en vermeld ook eventuele foutmeldingen"
+        "Beschrijf het probleem en vermeld eventuele foutmeldingen."
       ],
       "Reply...": [
-        "Antwoorden..."
+        "Beantwoorden..."
       ],
       "Room name, e.g. team sync, project update, etc": [
-        "Naam ruimte, bijv. teamsynchronisatie, projectupdate, etc."
+        "Ruimtenaam, bijv. teamsynchronisatie, projectupdate, etc."
       ],
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "Inplannen in ${ CALENDAR_APP_NAME }"
@@ -5118,7 +5140,7 @@
         "Selecteer"
       ],
       "Share more details": [
-        "Meer details delen"
+        "Meer gegevens delen"
       ],
       "Type an encrypted message...": [
         "Typ een versleuteld bericht..."
@@ -5129,10 +5151,10 @@
         "attributen"
       ],
       "content key": [
-        "inhoud sleutel"
+        "inhoudsleutel"
       ],
       "hash key": [
-        "hash sleutel"
+        "hashsleutel"
       ],
       "key": [
         "sleutel"
@@ -5146,13 +5168,13 @@
     },
     "Role": {
       "Organization Admin": [
-        "Organisatie Beheerder"
+        "Organisatiebeheerder"
       ],
       "Security Admin": [
         "Beveiligingsbeheerder"
       ],
       "User Admin": [
-        "Gebruiker Beheerder"
+        "Gebruikersbeheerder"
       ]
     },
     "Safety review": {
@@ -5172,28 +5194,28 @@
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "Afmelden"
+        "Uitloggen"
       ],
       "Stay signed in": [
-        "Blijf ingelogd"
+        "Ingelogd blijven"
       ]
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
         "${ gracePeriodHoursRemaining } uur",
-        "${ gracePeriodHoursRemaining } uren"
+        "${ gracePeriodHoursRemaining } uur"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } is nu beschikbaar"
+        "${ passwordReset } is nu beschikbaar."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "Als u uitlogt voordat u uw wachtwoord reset, kan u de toegang tot uw account verliezen."
+        "Als u uitlogt voordat u uw wachtwoord reset, kunt u de toegang tot uw account verliezen."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "Als u uitlogt zonder uw wachtwoord te resetten, kan u de toegang tot uw account verliezen."
+        "Als u uitlogt zonder uw wachtwoord te resetten, kunt u de toegang tot uw account verliezen."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "U kan uw wachtwoord resetten in ${ boldTimeLeft }."
+        "U kunt uw wachtwoord over ${ boldTimeLeft } resetten."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5203,7 +5225,7 @@
     },
     "session_recovery:sign_out:title": {
       "Sign out without password reset?": [
-        "Uitloggen zonder wachtwoord reset?"
+        "Uitloggen zonder wachtwoordreset?"
       ]
     },
     "sheets_2025:Action": {
@@ -5211,12 +5233,12 @@
         "Openen in ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Openen in ${ appName } (Bèta)"
+        "Openen in ${ appName } (bèta)"
       ]
     },
     "Sort option": {
       "Alphabetical (A–Z)": [
-        "Alfabetisch (A-Z)"
+        "Alfabetisch (A–Z)"
       ],
       "Newly created": [
         "Nieuw aangemaakt"
@@ -5241,10 +5263,10 @@
         "Inloggen"
       ],
       "Sign in to your organization": [
-        "Aanmelden bij uw organisatie"
+        "Inloggen bij uw organisatie"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "U wordt doorgestuurd naar uw derde partij SSO-provider."
+        "U wordt doorgestuurd naar uw SSO-provider van derden."
       ]
     },
     "Status": {
@@ -5260,7 +5282,7 @@
     },
     "Subtitle": {
       "This system agent creates live captions. It is not a participant and cannot send messages.": [
-        "De systeemagent maakt live ondertiteling. Het is geen deelnemer en kan geen berichten verzetten."
+        "De systeemagent maakt live ondertiteling. Deze is geen deelnemer en kan geen berichten verzenden."
       ]
     },
     "Success": {
@@ -5328,7 +5350,7 @@
         "Schermopname toestaan"
       ],
       "Are you sure you want to close the preview?": [
-        "Weet u zeker dat u het voorbeeld wil sluiten?"
+        "Weet u zeker dat u het voorbeeld wilt sluiten?"
       ],
       "Are you sure?": [
         "Weet u het zeker?"
@@ -5340,7 +5362,7 @@
         "Audio en video zijn geblokkeerd"
       ],
       "Audio Output Testing": [
-        "Testen van Audio-Uitvoer"
+        "Testen van audio-uitvoer"
       ],
       "Available Cameras": [
         "Beschikbare camera's"
@@ -5355,13 +5377,13 @@
         "Achtergrond"
       ],
       "Background blur preview": [
-        "Voorbeeld van achtergrondonscherpte"
+        "Voorbeeld van achtergrondvervaging"
       ],
       "Backgrounds": [
         "Achtergronden"
       ],
       "Blur and personal": [
-        "Vervagen en persoonlijk"
+        "Vervagen en persoonlijke achtergronden"
       ],
       "Breakout rooms": [
         "Groepsruimten"
@@ -5370,7 +5392,7 @@
         "Browser wordt niet ondersteund"
       ],
       "Camera and microphone are blocked": [
-        "Camera en microfoon zijn geblokkeerd."
+        "Camera en microfoon zijn geblokkeerd"
       ],
       "Camera is blocked": [
         "Camera is geblokkeerd"
@@ -5400,7 +5422,7 @@
         "Kan de vergadering niet starten"
       ],
       "Create new room": [
-        "Maak nieuwe ruimte aan"
+        "Nieuwe ruimte aanmaken"
       ],
       "Custom background tester": [
         "Aangepaste achtergrondtester"
@@ -5409,7 +5431,7 @@
         "Datum"
       ],
       "Debug Overlay": [
-        "Foutopsporing overlay"
+        "Foutopsporingsoverlay"
       ],
       "Delete recording?": [
         "Opname verwijderen?"
@@ -5427,7 +5449,7 @@
         "Epoch ${ prevLog.epoch } → ${ log.epoch }"
       ],
       "Error at epoch ${ log.epoch }": [
-        "Fout bij epoch ${ log.epoch }"
+        "Fout bij Epoch ${ log.epoch }"
       ],
       "Firefox can’t record your screen": [
         "Firefox kan uw scherm niet opnemen"
@@ -5442,7 +5464,7 @@
         "Hostinstellingen"
       ],
       "Human verification": [
-        "Persoonsverificatie"
+        "Verificatie menselijke gebruiker"
       ],
       "Incorrect date and time": [
         "Onjuiste datum en tijd"
@@ -5454,10 +5476,10 @@
         "Informatie"
       ],
       "Invalid verification code": [
-        "De ingevoerde code is ongeldig"
+        "Ongeldige verificatiecode"
       ],
       "Invite link": [
-        "Uitnodigingslink"
+        "Koppeling voor uitnodiging"
       ],
       "Join a meeting": [
         "Deelnemen aan een vergadering"
@@ -5469,20 +5491,20 @@
         "Deelnameverzoek is verlopen"
       ],
       "Joined at epoch ${ log.epoch }": [
-        "Toegetreden op epoch ${ log.epoch }"
+        "Toegetreden bij Epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
         "U neemt deel aan de vergadering met ${ participantCount } andere deelnemer…",
         "U neemt deel aan de vergadering met ${ participantCount } andere deelnemers…"
       ],
       "Keyboard shortcuts": [
-        "Sneltoetsen"
+        "Toetsenbordsneltoetsen"
       ],
       "Launching Meeting...": [
         "Vergadering starten..."
       ],
       "Leave and delete the whiteboard?": [
-        "Het whiteboard verlaten en verwijderen?"
+        "Verlaten en het whiteboard verwijderen?"
       ],
       "Local Participant": [
         "Lokale deelnemer"
@@ -5491,7 +5513,7 @@
         "Vergadering"
       ],
       "Meeting actions": [
-        "Vergadering acties"
+        "Vergaderacties"
       ],
       "Meeting created": [
         "Vergadering aangemaakt"
@@ -5512,7 +5534,7 @@
         "Messaging Layer Security"
       ],
       "Microphone is blocked": [
-        "Microfoon is geblokkeerd."
+        "Microfoon is geblokkeerd"
       ],
       "Minicalendar": [
         "Mini-agenda"
@@ -5536,10 +5558,10 @@
         "Geen scherm of venster gevonden"
       ],
       "Open external link": [
-        "Externe link openen"
+        "Externe koppeling openen"
       ],
       "Participant counts don’t match": [
-        "Deelnemer hoeveelheid komt niet overeen"
+        "Deelnemersaantallen komen niet overeen"
       ],
       "Participants": [
         "Deelnemers"
@@ -5566,7 +5588,7 @@
         "Snelle reacties"
       ],
       "Reconnection Testing": [
-        "Testen opnieuw verbinden"
+        "Opnieuw verbinden testen"
       ],
       "Record raw vs blurred camera": [
         "Ruwe vs. vervaagde camera opnemen"
@@ -5629,10 +5651,10 @@
         "Titel"
       ],
       "To preview this spreadsheet, download it.": [
-        "Om een voorbeeld van dit spreadsheet te bekijken, download het."
+        "Download deze spreadsheet om er een voorbeeld van te bekijken."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Om een voorbeeld van dit rekenblad te bekijken, opent u het in ${ SHEETS_APP_NAME } of downloadt u het."
+        "Om een voorbeeld van deze spreadsheet te bekijken, opent u deze in ${ SHEETS_APP_NAME } of downloadt u deze."
       ],
       "Two-factor authentication": [
         "Tweestapsverificatie"
@@ -5696,7 +5718,7 @@
         "Terugkerende vergadering"
       ],
       "Stop sharing your screen to change this setting": [
-        "Stop uw schermdelen om deze instelling aan te passen"
+        "Stop met het delen van uw scherm om deze instelling aan te passen."
       ],
       "You can generate a new meeting link once per day.": [
         "U kunt één keer per dag een nieuwe vergaderlink genereren."
@@ -5709,13 +5731,16 @@
     },
     "user_modal": {
       "This user gets administrator rights the next time they sign in.": [
-        "Deze gebruiker krijgt beheerdersrechten bij de volgende aanmelding."
+        "Deze gebruiker krijgt beheerdersrechten de volgende keer dat deze inlogt."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Upgrade naar een ondersteund abonnement om beheerdersrollen te gebruiken."
+        "Upgrade naar een ondersteund abonnement om beheerdersfuncties te gebruiken."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "U kunt de functie Organisatiebeheerder niet wijzigen terwijl u bent ingelogd als een andere gebruiker. Log in op uw eigen account om deze te wijzigen."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "U kunt uw eigen rollen niet veranderen. Vraag een andere beheerder om deze te wijzigen."
+        "U kunt uw eigen functies niet veranderen. Vraag een andere beheerder om deze te wijzigen."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "U kunt functies toewijzen zodra de gebruiker de uitnodiging heeft geaccepteerd."
@@ -5727,8 +5752,8 @@
         "Wachtwoord moet ten minste ${ MIN_PASSWORD_LENGTH } tekens bevatten"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Probeer een kortere gebruikersnaam (maximum ${ n } teken)",
-        "Probeer een kortere gebruikersnaam (maximum ${ n } tekens)"
+        "Probeer een kortere gebruikersnaam (maximaal ${ n } teken)",
+        "Probeer een kortere gebruikersnaam (maximaal ${ n } tekens)"
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -5741,7 +5766,7 @@
         "De verbinding duurt langer dan verwacht"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Rapporten zijn niet versleuteld met end-to-end-versleuteling, stuur geen gevoelige informatie."
+        "Rapporten zijn niet end-to-end versleuteld. Stuur geen gevoelige informatie."
       ],
       "Trying another route…": [
         "Een andere route proberen…"

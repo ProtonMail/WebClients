@@ -6,9 +6,9 @@
   "contexts": {
     "Accessibility": {
       "${ hiddenCount } more participant": [
-        "Participanți: ${ hiddenCount }",
-        "Participanți: ${ hiddenCount }",
-        "Participanți: ${ hiddenCount }"
+        "${ hiddenCount } participant în plus",
+        "${ hiddenCount } participanți în plus",
+        "${ hiddenCount } de participanți în plus"
       ],
       "(opens in new tab)": [
         "(se deschide în filă nouă)"
@@ -53,7 +53,7 @@
         "vorbește"
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
-        "Imagine proprie. Folosiți tastele săgeată sau atingeți-l pentru a-l muta într-un alt colț."
+        "Imagine proprie. Folosiți tastele săgeată sau atingeți-o pentru a o muta într-un alt colț."
       ]
     },
     "Accessibility announcement": {
@@ -88,9 +88,9 @@
         "${ name }: ${ message }"
       ],
       "${ suggestionCount } mention suggestion available": [
-        "Mențiuni de sugestii disponibile: ${ suggestionCount }",
-        "Mențiuni de sugestii disponibile: ${ suggestionCount }",
-        "Mențiuni de sugestii disponibile: ${ suggestionCount }"
+        "${ suggestionCount } sugestie de mențiune disponibilă",
+        "${ suggestionCount } sugestii de mențiune disponibile",
+        "${ suggestionCount } de sugestii de mențiune disponibile"
       ],
       "A participant joined the meeting": [
         "Un participant s-a alăturat conferinței"
@@ -108,7 +108,7 @@
         "Un participant a reacționat cu ${ emoji }"
       ],
       "Background effect turned off": [
-        "Efect fundal oprit"
+        "Efectul de fundal a fost oprit"
       ],
       "Background removed": [
         "Fundal eliminat"
@@ -123,10 +123,10 @@
         "Fundal cu birou estompat aplicat."
       ],
       "Breakout rooms close in less than 10 seconds": [
-        "Sălile separate se închid în mai puțin de 10 minute."
+        "Sălile separate se închid în mai puțin de 10 secunde."
       ],
       "Breakout rooms close in less than a minute": [
-        "Sălile de grup se închid în mai puțin de un minut."
+        "Sălile separate se închid în mai puțin de un minut."
       ],
       "Connection lost. Reconnecting…": [
         "Conexiune pierdută. Se reconectează…"
@@ -135,7 +135,7 @@
         "Fundal ${ BRAND_NAME } întunecat aplicat."
       ],
       "Disconnected from the meeting": [
-        "Deconectat de la conferință"
+        "Conexiunea la conferință a fost întreruptă."
       ],
       "Library background applied": [
         "Fundalul cu biblioteca a fost aplicat."
@@ -159,7 +159,7 @@
         "Fundal cu peisaj montan aplicat."
       ],
       "New chat message: ${ message }": [
-        "Mesaj nou: ${ message }"
+        "Mesaj nou în chat: ${ message }"
       ],
       "Now starting recording": [
         "Acum începe înregistrarea"
@@ -168,16 +168,16 @@
         "Reconectat"
       ],
       "Recording saved": [
-        "Înregistrare a fost salvată"
+        "Înregistrare salvată"
       ],
       "Recording started. By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Înregistrarea a început. Prin participarea la conferință, ați luat la cunoștință și sunteți de acord cu înregistrarea."
+        "Înregistrarea a început. Prin continuarea participării la conferință, luați la cunoștință și sunteți de acord cu înregistrarea."
       ],
       "Recording stopped": [
         "Înregistrare oprită"
       ],
       "Screen share started": [
-        "Partajare ecran pornită"
+        "Partajarea ecranului a început."
       ],
       "Screen share started by ${ name }": [
         "${ name } a pornit partajarea ecranului"
@@ -213,7 +213,7 @@
         "Această conferință este înregistrată. Prin participare, luați la cunoștință și sunteți de acord cu înregistrarea acesteia."
       ],
       "You are the only participant. The meeting will close in 2 minutes unless someone joins.": [
-        "Ești singurul participant. Conferința se va încheia peste 2 minute, dacă nu se alătură cineva."
+        "Sunteți singura persoană din conferință. Conferința se va încheia peste 2 minute dacă nu se alătură cineva."
       ],
       "You have been muted by the host": [
         "Gazda v-a oprit microfonul"
@@ -228,7 +228,7 @@
         "Vi s-a aplicat fundalul personal."
       ],
       "You’re back in the main room": [
-        "Ați revenit în camera principală."
+        "Ați revenit în sala principală."
       ],
       "You’re in ${ roomLabel }": [
         "Sunteți în ${ roomLabel }"
@@ -239,9 +239,9 @@
         "Magazin ${ BRAND_NAME }"
       ],
       "${ newMentionCount } new mention": [
-        "Mențiuni noi: ${ newMentionCount }",
-        "Mențiuni noi: ${ newMentionCount }",
-        "Mențiuni noi: ${ newMentionCount }"
+        "${ newMentionCount } mențiune nouă",
+        "${ newMentionCount } mențiuni noi",
+        "${ newMentionCount } de mențiuni noi"
       ],
       "${ newMessageCount } new": [
         "Mesaje noi: ${ newMessageCount }",
@@ -258,10 +258,10 @@
         "Adăugați-vă propriul fundal"
       ],
       "Admit ${ participantName }": [
-        "Admitere pe ${ participantName }"
+        "Admiteți pe ${ participantName }"
       ],
       "Admit all": [
-        "Admitere toți"
+        "Admiterea tuturor"
       ],
       "Allow access": [
         "Permitere acces"
@@ -273,7 +273,7 @@
         "Permitere panou de desenare"
       ],
       "Anyone with the link can join immediately": [
-        "Oricine are legătura web se poate alătura imediat"
+        "Oricine are linkul se poate alătura imediat."
       ],
       "Applied": [
         "Aplicat"
@@ -324,7 +324,7 @@
         "Conversați cu noi"
       ],
       "Clear whiteboard": [
-        "Golire tablă"
+        "Golire panou de desenare"
       ],
       "Close": [
         "Închidere"
@@ -333,13 +333,13 @@
         "Închidere săli separate"
       ],
       "Close preview": [
-        "Închidere examinare"
+        "Închidere previzualizare"
       ],
       "Close reply composer": [
         "Închidere editor răspuns"
       ],
       "Close this banner": [
-        "Închidere norificare"
+        "Închidere banner"
       ],
       "Close whiteboard": [
         "Închidere panou de desenare"
@@ -348,7 +348,7 @@
         "Continuare"
       ],
       "Continue without it": [
-        "Continuă fără"
+        "Continuare fără dispozitiv"
       ],
       "Continue without them": [
         "Continuare fără ele"
@@ -357,34 +357,34 @@
         "Copiere adresă"
       ],
       "Copy invite link": [
-        "Copiere legătură web invitație"
+        "Copiere link de invitație"
       ],
       "Copy link": [
-        "Copiere legătură web"
+        "Copiere link"
       ],
       "Copy link and close": [
-        "Copiere legătură web și închidere"
+        "Copiere link și închidere"
       ],
       "Copy meeting link": [
-        "Copiere legătură web conferință"
+        "Copiere link conferință"
       ],
       "Copy room link": [
-        "Copiere legătură web sală"
+        "Copiere link sală"
       ],
       "Create a free account": [
-        "Creare cont gratuit"
+        "Creați un cont gratuit"
       ],
       "Create a room": [
         "Creare sală"
       ],
       "Create an account": [
-        "Creare cont"
+        "Creați un cont"
       ],
       "Create meeting": [
         "Creare conferință"
       ],
       "Debug overlay": [
-        "Panou de depanare"
+        "Panou de remediere erori"
       ],
       "Delete": [
         "Ștergere"
@@ -417,19 +417,19 @@
         "Renunțare"
       ],
       "Dismiss message from the host": [
-        "Închidere mesaj de la gazdă"
+        "Renunțare la mesajul gazdei"
       ],
       "Dismiss new mentions": [
-        "Ignorare mențiuni noi"
+        "Renunțare la mențiuni noi"
       ],
       "Dismiss new messages": [
-        "Închidere mesaje noi"
+        "Renunțare la mesajele noi"
       ],
       "Dismiss notification": [
-        "Închidere notificare"
+        "Renunțare la notificare"
       ],
       "Don't show this again": [
-        "Nu mai afișa asta"
+        "Nu mai afișați acest lucru"
       ],
       "Done": [
         "Gata"
@@ -447,10 +447,10 @@
         "Descărcare raport participant local"
       ],
       "Download logs": [
-        "Jurnal descărcare"
+        "Descărcare jurnale"
       ],
       "Download now": [
-        "Descărcare"
+        "Descărcați"
       ],
       "Download participant report": [
         "Descărcare raport participanți"
@@ -489,7 +489,7 @@
         "Exportare imagine"
       ],
       "Fail audio output pin": [
-        "Conexiune ieșire audio eșuată"
+        "Provocare eșec pentru ieșirea audio fixată"
       ],
       "Fit to window": [
         "Potrivire la fereastră"
@@ -503,8 +503,11 @@
       "Gallery": [
         "Galerie"
       ],
+      "Generate a new meeting link": [
+        "Generare legătură web nouă de conferință"
+      ],
       "Generate a new meeting link.": [
-        "Generare o legătură web de conferință."
+        "Generați un link nou de conferință."
       ],
       "Get Meet Professional": [
         "Luați Meet Professional"
@@ -513,7 +516,7 @@
         "Obținere cod de verificare"
       ],
       "Getting ready...": [
-        "Mă pregătesc..."
+        "Se pregătește..."
       ],
       "Go to today": [
         "Salt la astăzi"
@@ -531,7 +534,7 @@
         "Ascundere participanți"
       ],
       "Hide preview": [
-        "Ascundere vizualizare"
+        "Ascundere previzualizare"
       ],
       "Hide timezones": [
         "Ascundere fusuri orare"
@@ -555,13 +558,13 @@
         "Participați din aplicația ${ MEET_APP_NAME }"
       ],
       "Join in browser": [
-        "Participare în navigatorul web"
+        "Participare în browser"
       ],
       "Join meeting": [
         "Participare la conferință"
       ],
       "Join with a link": [
-        "Participare cu legătură web"
+        "Participare cu link"
       ],
       "Kick out": [
         "Eliminare"
@@ -570,13 +573,13 @@
         "Eliminare ${ participantName }"
       ],
       "Layout": [
-        "Aranjare"
+        "Aspect"
       ],
       "Learn more": [
-        "Detalii"
+        "Aflați mai multe"
       ],
       "Leave": [
-        "Lăsați"
+        "Părăsire"
       ],
       "Leave meeting": [
         "Părăsire conferință"
@@ -588,16 +591,16 @@
         "Blocare conferință"
       ],
       "Log audio output state": [
-        "Înregistrare stare ieșire audio"
+        "Jurnalizare stare ieșire audio"
       ],
       "Lower hand": [
-        "Mâna coborâtă"
+        "Coborâre mână"
       ],
       "Mark as favorite": [
-        "Marcare ca favorită"
+        "Marcare ca favorit"
       ],
       "Meeting debug": [
-        "Depanare conversație"
+        "Remediere erori conferință"
       ],
       "Meeting info": [
         "Informații conferință"
@@ -606,7 +609,7 @@
         "Cronometru conferință"
       ],
       "Minimize preview": [
-        "Micșorare examinare"
+        "Minimizare previzualizare"
       ],
       "Mirror self view": [
         "Autovizualizare în oglindă"
@@ -633,7 +636,7 @@
         "Mutare ${ participantName }"
       ],
       "Mute ${ participantName }": [
-        "Amuțire ${ participantName }"
+        "Oprire microfon pentru ${ participantName }"
       ],
       "Next month": [
         "Luna viitoare"
@@ -657,10 +660,10 @@
         "Deschidere ${ name }"
       ],
       "Open breakout rooms": [
-        "Deschidere săli de lucru în grup"
+        "Deschidere săli separate"
       ],
       "Open link": [
-        "Deschidere legătură web"
+        "Deschidere link"
       ],
       "Open mention from ${ senderName } in chat": [
         "Deschidere mențiune de la ${ senderName } în conversație"
@@ -693,7 +696,7 @@
         "Se redă sunetul..."
       ],
       "Preview logs": [
-        "Examinare jurnale"
+        "Previzualizare jurnale"
       ],
       "Previous month": [
         "Luna trecută"
@@ -702,7 +705,7 @@
         "Pagina anterioară"
       ],
       "Raise hand": [
-        "Mână ridicată"
+        "Ridicare mână"
       ],
       "Re-apply audio output": [
         "Reaplicare ieșire audio"
@@ -711,9 +714,9 @@
         "Reacționare cu ${ emoji }"
       ],
       "React with ${ emoji }, ${ identities.length } reaction": [
-        "Reacționează cu ${ emoji }, ${ identities.length } reacție",
-        "Reacționează cu ${ emoji }, ${ identities.length } reacții",
-        "Reacționează cu ${ emoji }, ${ identities.length } de reacții"
+        "Reacționați cu ${ emoji }, ${ identities.length } reacție",
+        "Reacționați cu ${ emoji }, ${ identities.length } reacții",
+        "Reacționați cu ${ emoji }, ${ identities.length } de reacții"
       ],
       "Receive video": [
         "Recepționare video"
@@ -722,7 +725,7 @@
         "Înregistrare"
       ],
       "Recording": [
-        "Se înregistrează"
+        "Înregistrare"
       ],
       "Recording your microphone...": [
         "Se înregistrează microfonul..."
@@ -734,7 +737,7 @@
         "Împrospătare piste audio și video"
       ],
       "Refresh page": [
-        "Reîncărcare pagină"
+        "Împrospătare pagină"
       ],
       "Refresh screen share track": [
         "Împrospătare partajare ecran"
@@ -743,7 +746,7 @@
         "Împrospătare pagină"
       ],
       "refresh the page": [
-        "Împrospătați pagina"
+        "împrospătați pagina"
       ],
       "Rejoin meeting": [
         "Revenire la conferință"
@@ -775,7 +778,7 @@
         "Solicitați un apel"
       ],
       "Request a feature": [
-        "Solicitare funcție"
+        "Solicitare de caracteristică"
       ],
       "Request new code": [
         "Solicitați un cod nou"
@@ -796,7 +799,7 @@
         "Reîncercare"
       ],
       "Return to dashboard": [
-        "Înapoi la panoul de control"
+        "Înapoi la tabloul de control"
       ],
       "Return to main room": [
         "Revenire la sala principală"
@@ -805,7 +808,7 @@
         "Sală"
       ],
       "Rotate personal meeting link": [
-        "Alternare legătura web personală conferință"
+        "Rotire link personal de conferință"
       ],
       "Save": [
         "Salvare"
@@ -826,7 +829,7 @@
         "Căutare țări"
       ],
       "Self view": [
-        "Privire proprie"
+        "Vizualizare proprie"
       ],
       "Send an encrypted message": [
         "Trimitere mesaj criptat"
@@ -838,7 +841,7 @@
         "Trimitere la toate sălile"
       ],
       "Set as album cover": [
-        "Setare ca o copertă de album"
+        "Setare ca copertă de album"
       ],
       "Settings": [
         "Setări"
@@ -850,15 +853,15 @@
         "Partajare ecran"
       ],
       "Share via link": [
-        "Partajare prin legătură web"
+        "Partajare prin link"
       ],
       "Sharing options": [
         "Opțiuni de partajare"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
-        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
-        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
-        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }"
+        "Afișare ${ hiddenReplyCount } răspuns anterior",
+        "Afișare ${ hiddenReplyCount } răspunsuri anterioare",
+        "Afișare ${ hiddenReplyCount } de răspunsuri anterioare"
       ],
       "Show captions": [
         "Afișare subtitrări"
@@ -873,13 +876,13 @@
         "Afișare previzualizare"
       ],
       "Show preview anyway": [
-        "Afișare examinare"
+        "Afișare previzualizare oricum"
       ],
       "Show timezones": [
         "Afișare fusuri orare"
       ],
       "Sign in": [
-        "Autentificare"
+        "Conectare"
       ],
       "Sign out": [
         "Deconectare"
@@ -897,10 +900,10 @@
         "Omitere"
       ],
       "Skip to main content": [
-        "Salt la conținutul principal"
+        "Săriți la conținutul principal"
       ],
       "Speaker": [
-        "Difuzor"
+        "Vorbitor"
       ],
       "Special Offer": [
         "Ofertă specială"
@@ -912,16 +915,16 @@
         "Începere conferință"
       ],
       "Start meeting in browser": [
-        "Pornire conferință în navigatorul web"
+        "Pornire conferință în browser"
       ],
       "Start new meeting": [
-        "Începere conferință"
+        "Începere conferință nouă"
       ],
       "Start recording": [
         "Pornire înregistrare"
       ],
       "Start Recording Track Stats": [
-        "Pornire înregistrare statistici urmărire"
+        "Pornire înregistrare statistici piste"
       ],
       "Start your own meeting": [
         "Începeți propria conferință"
@@ -942,7 +945,7 @@
         "Oprire înregistrare și descărcare videoclip"
       ],
       "Stop Recording Track Stats": [
-        "Oprire înregistrare statistici urmărire"
+        "Oprire înregistrare statistici piste"
       ],
       "Stop sharing": [
         "Oprire partajare"
@@ -960,10 +963,10 @@
         "Testare microfon"
       ],
       "Test speakers": [
-        "Difuzoare de test"
+        "Testare difuzoare"
       ],
       "The current link will stop working.": [
-        "Legătura web curentă nu va mai funcționa."
+        "Linkul curent nu va mai funcționa."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Comutare ${ LUMO_SHORT_APP_NAME }"
@@ -972,19 +975,19 @@
         "Transcriere"
       ],
       "Try again": [
-        "Reîncercați"
+        "Reîncercare"
       ],
       "Try another method": [
-        "Încercaţi o altă metodă"
+        "Încercați o altă metodă"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
-        "Reîncercați salvarea. Aceasta a eșuat deoarece: ${ saveError }"
+        "Reîncercați salvarea. Aceasta nu a reușit din următorul motiv: ${ saveError }"
       ],
       "Upgrade": [
-        "Modificare"
+        "Faceți upgrade"
       ],
       "Upgrade now": [
-        "Modificare"
+        "Faceți upgrade"
       ],
       "Upload another image": [
         "Încărcare altă imagine"
@@ -1011,10 +1014,10 @@
         "Folosire cod de recuperare"
       ],
       "Use waiting room with a paid plan": [
-        "Folosiți săli de așteptare cu un abonament plătit"
+        "Folosiți sala de așteptare cu un plan cu plată."
       ],
       "Verify": [
-        "Verifică"
+        "Verificare"
       ],
       "Verify account": [
         "Verificare cont"
@@ -1023,7 +1026,7 @@
         "Afișare"
       ],
       "View ${ presenterName }’s presentation": [
-        "Vizionare prezentarea lui ${ presenterName }"
+        "Vizionare prezentare: ${ presenterName }"
       ],
       "View invoice": [
         "Afișare factură"
@@ -1105,16 +1108,16 @@
         "Închidere căutare"
       ],
       "Copy link": [
-        "Copiere legătură web"
+        "Copiere link"
       ],
       "Copy meeting link": [
-        "Copiere legătură web conferință"
+        "Copiere link conferință"
       ],
       "Debug": [
-        "Depanare"
+        "Remediere erori"
       ],
       "Go to dashboard": [
-        "Spre panoul de control"
+        "Mergeți la tabloul de control"
       ],
       "Incoming video": [
         "Video de intrare"
@@ -1156,10 +1159,10 @@
         "Rotire cameră"
       ],
       "Save my name on this device": [
-        "Salvează-mi numele pe acest dispozitiv"
+        "Salvați numele meu pe acest dispozitiv"
       ],
       "Self view": [
-        "Privire proprie"
+        "Vizualizare proprie"
       ],
       "Stop recording and download.": [
         "Oprire înregistrare și descărcare."
@@ -1185,7 +1188,7 @@
     },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
-        "Aplicații ${ BRAND_NAME }"
+        "Aplicațiile ${ BRAND_NAME }"
       ]
     },
     "Aria": {
@@ -1199,19 +1202,19 @@
         "Fundaluri"
       ],
       "Blur and personal": [
-        "Estompare și personale"
+        "Estompare și fundaluri personale"
       ],
       "Chat": [
         "Conversație"
       ],
       "Chat messages": [
-        "Mesaje conversații"
+        "Mesaje de chat"
       ],
       "Device settings": [
         "Setări dispozitiv"
       ],
       "Layouts": [
-        "Aranjări"
+        "Aspecte"
       ],
       "Meeting details": [
         "Detalii conferință"
@@ -1256,7 +1259,7 @@
         "Problemă ${ LUMO_SHORT_APP_NAME }"
       ],
       "Admin Console problem": [
-        "Problemă consolă administrator"
+        "Problemă în consola de administrare"
       ],
       "Application problem": [
         "Problemă aplicație"
@@ -1265,28 +1268,28 @@
         "Problemă autentificator"
       ],
       "Bridge problem": [
-        "Problemă „Bridge”"
+        "Problemă Bridge"
       ],
       "Calendar problem": [
         "Problemă calendar"
       ],
       "Connection problem": [
-        "Problemă de conectare"
+        "Problemă de conexiune"
       ],
       "Contacts problem": [
         "Problemă contacte"
       ],
       "Custom domain problem": [
-        "Problemă domeniu personal"
+        "Problemă domeniu personalizat"
       ],
       "Docs problem": [
         "Problemă Docs"
       ],
       "Drive problem": [
-        "Problemă „Drive”"
+        "Problemă Drive"
       ],
       "Feature request": [
-        "Solicitare funcții noi"
+        "Solicitare de caracteristici noi"
       ],
       "Import / export problem": [
         "Problemă importare/exportare"
@@ -1298,7 +1301,7 @@
         "Problemă e-mail"
       ],
       "Manual setup problem": [
-        "Problemă setare manuală"
+        "Problemă configurare manuală"
       ],
       "Meet problem": [
         "Problemă Meet"
@@ -1307,7 +1310,7 @@
         "Altele"
       ],
       "Pass problem": [
-        "Problemă manager parole"
+        "Problemă cu Pass"
       ],
       "Payments problem": [
         "Problemă plăți"
@@ -1316,7 +1319,7 @@
         "Problemă foaie de calcul"
       ],
       "Sign in problem": [
-        "Problemă autentificare"
+        "Problemă de conectare"
       ],
       "Sign up problem": [
         "Problemă înregistrare"
@@ -1331,7 +1334,7 @@
         "Problemă viteză"
       ],
       "Streaming problem": [
-        "Problemă redare în flux"
+        "Problemă cu transmisia în flux"
       ],
       "Update problem": [
         "Problemă la actualizare"
@@ -1345,7 +1348,7 @@
     },
     "Checkout row": {
       "${ users } user": [
-        "un utilizator",
+        "${ users } utilizator",
         "${ users } utilizatori",
         "${ users } de utilizatori"
       ]
@@ -1500,7 +1503,7 @@
         "Bermuda"
       ],
       "Bhutan": [
-        "Butan"
+        "Bhutan"
       ],
       "Bolivia": [
         "Bolivia"
@@ -1521,7 +1524,7 @@
         "Brazilia"
       ],
       "British Indian Ocean Territory": [
-        "Teritoriul Britanic al Oceanului Indian"
+        "Teritoriul Britanic din Oceanul Indian"
       ],
       "Brunei Darussalam": [
         "Brunei Darussalam"
@@ -1551,13 +1554,13 @@
         "Insulele Caiman"
       ],
       "Central African Republic": [
-        "Republica Central Africană"
+        "Republica Centrafricană"
       ],
       "Chad": [
         "Ciad"
       ],
       "Chile": [
-        "Cile"
+        "Chile"
       ],
       "China": [
         "China"
@@ -1611,7 +1614,7 @@
         "Djibouti"
       ],
       "Dominica": [
-        "Republica Dominicană"
+        "Dominica"
       ],
       "Dominican Republic": [
         "Republica Dominicană"
@@ -1680,7 +1683,7 @@
         "Germania"
       ],
       "Ghana": [
-        "Gana"
+        "Ghana"
       ],
       "Gibraltar": [
         "Gibraltar"
@@ -1695,7 +1698,7 @@
         "Grenada"
       ],
       "Guadeloupe": [
-        "Guadalupe"
+        "Guadelupa"
       ],
       "Guam": [
         "Guam"
@@ -1722,7 +1725,7 @@
         "Insula Heard și Insulele McDonald"
       ],
       "Holy See (Vatican City State)": [
-        "Sfântul Scaun (Statul Orașului Vatican)"
+        "Sfântul Scaun (Statul Vatican)"
       ],
       "Honduras": [
         "Honduras"
@@ -1905,7 +1908,7 @@
         "Nicaragua"
       ],
       "Niger": [
-        "Nigeria"
+        "Niger"
       ],
       "Nigeria": [
         "Nigeria"
@@ -1965,13 +1968,13 @@
         "Portugalia"
       ],
       "Puerto Rico": [
-        "Porto Rico"
+        "Puerto Rico"
       ],
       "Qatar": [
         "Qatar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "România"
@@ -2040,7 +2043,7 @@
         "Slovenia"
       ],
       "Solomon Islands": [
-        "Insula Solomon"
+        "Insulele Solomon"
       ],
       "Somalia": [
         "Somalia"
@@ -2055,7 +2058,7 @@
         "Coreea de Sud"
       ],
       "South Ossetia": [
-        "Oseția de Sud"
+        "Osetia de Sud"
       ],
       "South Sudan": [
         "Sudanul de Sud"
@@ -2094,10 +2097,10 @@
         "Tanzania"
       ],
       "Thailand": [
-        "Tailanda"
+        "Thailanda"
       ],
       "Timor-Leste": [
-        "Timorul De Est"
+        "Timorul de Est"
       ],
       "Togo": [
         "Togo"
@@ -2163,7 +2166,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Insulele Virgine, Britania"
+        "Insulele Virgine Britanice"
       ],
       "Virgin Islands, U.S.": [
         "Insulele Virgine, S.U.A."
@@ -2194,10 +2197,10 @@
     },
     "Description": {
       "Encrypting with Messaging Layer Security (MLS)": [
-        "Criptare cu Messaging Layer Security (MLS)"
+        "Se criptează cu Messaging Layer Security (MLS)"
       ],
       "Rotating group encryption key for best security": [
-        "Rotirea cheii de criptare a grupului pentru cea mai bună securitate."
+        "Se rotește cheia de criptare a grupului pentru cea mai bună securitate."
       ],
       "Try a different name.": [
         "Încercați un nume diferit."
@@ -2218,22 +2221,22 @@
     },
     "Error": {
       "A message is required when reporting copyright infringement or stolen data": [
-        "Când se raportează încălcarea drepturilor de autor sau furtul de date este necesar un mesaj."
+        "Este necesar un mesaj când se raportează încălcarea drepturilor de autor sau furtul de date."
       ],
       "An error occurred": [
         "A apărut o eroare."
       ],
       "Background blur failed. Turn it off and on again.": [
-        "Estomparea fundalului a eșuat. Dezactivați-o și reactivați-o."
+        "Estomparea fundalului nu a putut fi activată. Dezactivați-o și reactivați-o."
       ],
       "Background blur isn’t supported in this browser": [
-        "Estomparea fundalului nu este acceptată în acest navigator web."
+        "Estomparea fundalului nu este acceptată în acest browser"
       ],
       "Background effects aren’t supported in this browser": [
-        "Efectele pentru fundal nu sunt suportate în acest navigator web."
+        "Efectele pentru fundal nu sunt acceptate în acest browser"
       ],
       "Background failed. Pick it again.": [
-        "Fundalul a eșuat. Realegeți-l."
+        "Fundalul nu a putut fi încărcat. Realegeți-l."
       ],
       "Background limit reached. Remove one to add another.": [
         "S-a atins limita pentru fundaluri. Eliminați unul pentru a adăuga altul."
@@ -2242,25 +2245,25 @@
         "Fundalul nu s-a adăugat. Verificați conexiunea și reîncercați."
       ],
       "Background not added. Try again.": [
-        "Fundal neadăugat. Reîncercați."
+        "Fundalul nu a fost adăugat. Reîncercați."
       ],
       "Background not removed. Check your connection and try again.": [
         "Fundalul nu a fost eliminat. Verificați conexiunea și reîncercați."
       ],
       "Background not removed. Try again.": [
-        "Fundal neeliminat. Reîncercați."
+        "Fundalul nu a fost eliminat. Reîncercați."
       ],
       "Background not saved in this browser.": [
-        "Fundalul nu s-a salvat în acest navigator web."
+        "Fundalul nu s-a salvat în acest browser."
       ],
       "Backgrounds didn’t load. You can’t add new ones right now.": [
         "Fundalurile nu s-au încărcat. Momentan nu puteți adăuga altele noi."
       ],
       "Bookmark password is not available": [
-        "Parola semnului de carte nu este disponibilă."
+        "Parola marcajului nu este disponibilă."
       ],
       "Breakout rooms are already open": [
-        "Sălile de grup sunt deja deschise."
+        "Sălile separate sunt deja deschise."
       ],
       "Breakout rooms could not be closed. Try again.": [
         "Sălile separate nu s-au putut închide. Reîncercați."
@@ -2284,7 +2287,7 @@
         "Nu se poate descărca un folder."
       ],
       "Cannot move item without a valid name, please rename the item first": [
-        "Nu se poate muta articolul fără un nume valid. Redenumiți-l mai întâi."
+        "Nu se poate muta elementul fără un nume valid. Redenumiți-l mai întâi."
       ],
       "Cannot share root folder": [
         "Folderul rădăcină nu se poate partaja."
@@ -2293,7 +2296,7 @@
         "Autorul acestui fișier nu poate fi verificat."
       ],
       "Cannot verify who uploaded this file": [
-        "Nu se poate verifica autorul care a încărcat acest fișier."
+        "Nu se poate verifica cine a încărcat acest fișier."
       ],
       "Caption language not changed. Try again.": [
         "Limba subtitrării nu a fost modificată. Reîncercați."
@@ -2302,10 +2305,10 @@
         "S-a atins limita de caractere. Eliminați o parte din text pentru a adăuga o mențiune."
       ],
       "Character limit reached. Remove some text to add an emoji.": [
-        "S-a atins limita de caractere. Eliminați o parte din text pentru a adăuga un emoticon."
+        "S-a atins limita de caractere. Eliminați o parte din text pentru a adăuga un emoji."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
-        "Conversația nu este disponibilă. Reîncărcați pagina pentru a o reutiliza."
+        "Conversația nu este disponibilă. Împrospătați pagina pentru a o folosi din nou."
       ],
       "Check your audio settings and try again.": [
         "Verificați setările audio și reîncercați."
@@ -2317,7 +2320,7 @@
         "Operația de copiere a fost anulată."
       ],
       "Copying item to a non-folder is not allowed": [
-        "Copierea articolului într-un alt folder nu este permisă."
+        "Copierea elementului într-un non-folder nu este permisă."
       ],
       "Could not download the file": [
         "Fișierul nu s-a putut descărca."
@@ -2338,10 +2341,10 @@
         "Nu s-a putut debloca folderul părinte."
       ],
       "Could not unlock this item": [
-        "Nu s-a putut debloca acest articol."
+        "Nu s-a putut debloca acest element."
       ],
       "Couldn’t admit participant. Try again.": [
-        "Participantul nu s-a putut admite. Reîncercați."
+        "Participantul nu a putut fi admis. Reîncercați."
       ],
       "Couldn’t admit participants. Try again.": [
         "Nu s-au putut admite participanții. Reîncercați."
@@ -2356,7 +2359,7 @@
         "Nu s-a putut reda sunetul de test pe această boxă."
       ],
       "Couldn’t prepare the recording": [
-        "Înregistrarea nu s-a putut pregăti."
+        "Înregistrarea nu s-a putut pregăti"
       ],
       "Couldn’t start the microphone test.": [
         "Nu s-a putut porni testul microfonului."
@@ -2365,7 +2368,7 @@
         "Nu s-a putut încărca fișierul."
       ],
       "Creating documents in non-folders is not allowed": [
-        "Crearea de documente în non-foldere nu este permisă."
+        "Crearea de documente în afara folderelor nu este permisă."
       ],
       "Creating files in non-folders is not allowed": [
         "Crearea de fișiere în non-foldere nu este permisă."
@@ -2377,16 +2380,16 @@
         "Dispozitivul nu a fost găsit."
       ],
       "Download failed. Try again.": [
-        "Descărcare eșuată. Reîncercați."
+        "Descărcarea nu a reușit. Reîncercați."
       ],
       "Email is not valid": [
-        "E-mailul nu este valid"
+        "E-mailul nu este valid."
       ],
       "End time must be after start time": [
         "Sfârșitul trebuie să fie după început."
       ],
       "Enter 6 digits": [
-        "Introduceți 6 cifre"
+        "Introduceți 6 cifre."
       ],
       "Enter a date": [
         "Introduceți o dată"
@@ -2425,7 +2428,7 @@
         "Nu s-a putut decripta cheia conținutului: ${ message }"
       ],
       "Failed to decrypt item name: ${ message }": [
-        "Decriptarea numelui articolului a eșuat: ${ message }"
+        "Nu s-a putut decripta numele elementului: ${ message }."
       ],
       "Failed to decrypt node key: ${ message }": [
         "Nu s-a putut decripta cheia nodului: ${ message }"
@@ -2440,40 +2443,40 @@
         "Nu s-au putut obține cheile persoanei invitate."
       ],
       "Failed to get inviter keys": [
-        "Eșuare obținere cheie a celui care a invitat."
+        "Nu s-au putut obține cheile celui care a invitat."
       ],
       "Failed to join meeting. Please try again.": [
-        "Eșuare participare la conferință. Reîncercați."
+        "Participarea la conferință nu a reușit. Reîncercați."
       ],
       "Failed to load the membership": [
-        "Încărcarea calității de membru a eșuat."
+        "Calitatea de membru nu a putut fi încărcată."
       ],
       "Failed to load the membership data": [
-        "Încărcarea datelor de membru a eșuat."
+        "Datele de membru nu au putut fi încărcate."
       ],
       "Failed to load the STL preview": [
-        "Nu s-a putut încărca examinarea STL."
+        "Nu s-a putut încărca previzualizarea STL."
       ],
       "Failed to rotate personal meeting link": [
-        "Nu s-a putut roti legătura web a conferinței personale."
+        "Nu s-a putut roti linkul conferinței personale."
       ],
       "Failed to verify invitation": [
-        "Verificarea invitației a eșuat."
+        "Invitația nu a putut fi verificată."
       ],
       "Failed to verify membership": [
-        "Verificarea calității de membru a eșuat."
+        "Calitatea de membru nu a putut fi verificată."
       ],
       "Feedback not sent. Try again.": [
         "Feedback netrimis. Reîncercați."
       ],
       "File download failed due to empty response": [
-        "Descărcarea fișierului a eșuat din cauza unui răspuns gol."
+        "Fișierul nu a putut fi descărcat din cauza unui răspuns gol."
       ],
       "File has no revision": [
         "Fișierul nu are nicio revizie."
       ],
       "Host not changed. Try again.": [
-        "Gazdă neschimbată. Reîncercați."
+        "Gazda nu a fost schimbată. Reîncercați."
       ],
       "If you think this was a mistake, try joining again.": [
         "Dacă credeți că a fost o greșeală, reîncercați să vă alăturați."
@@ -2482,16 +2485,16 @@
         "Previzualizarea imaginii nu a fost găsită."
       ],
       "Incorrect backup password. Please try again.": [
-        "Parolă de rezervă incorectă. Reîncercați."
+        "Parola de rezervă este incorectă. Reîncercați."
       ],
       "Incorrect password. Please try again.": [
-        "Parolă incorectă. Reîncercați."
+        "Parola este incorectă. Reîncercați."
       ],
       "Incorrect second password. Please try again.": [
-        "Parolă secundară incorectă. Încercați din nou."
+        "Parola secundară este incorectă. Încercați din nou."
       ],
       "Invalid URL": [
-        "Adresă URL nevalidă."
+        "URL nevalid"
       ],
       "Invalid verification code": [
         "Cod de verificare nevalid"
@@ -2500,22 +2503,22 @@
         "Invitația nu a fost găsită."
       ],
       "Item not found": [
-        "Articol negăsit."
+        "Elementul nu a fost găsit."
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Legătura web publică veche nu poate fi actualizată. Creați o legătură web publică nouă."
+        "Linkul public original nu poate fi actualizat. Creați un link public nou."
       ],
       "Link removed": [
-        "Legătură web eliminată"
+        "Link eliminat"
       ],
       "Live captions didn’t start. Turn them on to try again.": [
         "Subtitrările în timp real nu au pornit. Activați-le pentru a reîncerca."
       ],
       "Live captions failed": [
-        "Subtitrările în timp real nu au funcționat."
+        "Subtitrările în timp real nu au funcționat"
       ],
       "Live captions failed. Turn them on to try again.": [
-        "Subtitrările în timp real au eșuat. Activați-le pentru a reîncerca."
+        "Subtitrările în timp real nu au putut fi activate. Activați-le pentru a reîncerca."
       ],
       "Live captions not updated. Try again.": [
         "Subtitrările în timp real nu s-au actualizat. Reîncercați."
@@ -2530,7 +2533,7 @@
         "Conferință plină"
       ],
       "Meeting link not found": [
-        "Nu s-a găsit legătura web a conferinței."
+        "Linkul conferinței nu a fost găsit"
       ],
       "Meeting not created. Try again.": [
         "Conferința nu s-a creat. Reîncercați."
@@ -2554,13 +2557,13 @@
         "Microfon blocat"
       ],
       "Microphone blocked. Allow it in your browser settings.": [
-        "Microfonul este blocat. Permiteți-l în setările navigatorului web."
+        "Microfonul este blocat. Permiteți-l în setările browserului."
       ],
       "Microphone didn’t start. Try turning it on again.": [
         "Microfonul nu a pornit. Încercați să-l reporniți."
       ],
       "Microphone not detected": [
-        "Microfon nedetectat"
+        "Microfonul nu a fost detectat"
       ],
       "Missing inviter email": [
         "Lipsește adresa de e-mail a persoanei care a invitat."
@@ -2575,10 +2578,10 @@
         "Operația de mutare a fost anulată."
       ],
       "Moving item to a non-folder is not allowed": [
-        "Mutarea articolului într-un non-folder nu este permisă."
+        "Mutarea elementului într-un non-folder nu este permisă."
       ],
       "Moving root item is not allowed": [
-        "Mutarea articolului rădăcină nu este permisă."
+        "Mutarea elementului rădăcină nu este permisă."
       ],
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "Numele trebuie să aibă cel mult ${ MAX_NODE_NAME_LENGTH } caracter.",
@@ -2595,7 +2598,7 @@
         "Nu s-au primit date despre fișier. Reîncercați."
       ],
       "No microphone detected": [
-        "Nu a fost detectat niciun microfon."
+        "Nu a fost detectat niciun microfon"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
         "Anularea zgomotului nu a putut fi încărcată pentru testul microfonului, așa că înregistrarea este redată fără aceasta."
@@ -2607,13 +2610,13 @@
         "Anularea zgomotului a fost dezactivată deoarece dispozitivul funcționează lent. O puteți reactiva din setările audio."
       ],
       "Not a valid number": [
-        "Nu este un număr valid"
+        "Nu este un număr valid."
       ],
       "Not enough storage in your ${ DRIVE_APP_NAME }.": [
-        "Nu există spațiu suficient în ${ DRIVE_APP_NAME }."
+        "Nu există spațiu de stocare suficient în ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
-        "Spațiu de stocare insuficient pentru înregistrare. Eliberați spațiu și reîncercați."
+        "Nu există suficient spațiu de stocare pentru înregistrare. Eliberați spațiu și reîncercați."
       ],
       "Not sent. Check your connection.": [
         "Netrimis. Verificați conexiunea."
@@ -2628,16 +2631,16 @@
         "Operație anulată."
       ],
       "Operation failed, try again later": [
-        "Operația a eșuat. Reîncercați."
+        "Operația nu a reușit. Reîncercați mai târziu."
       ],
       "Part of the file appears to be corrupted": [
         "O parte a fișierului pare a fi coruptă."
       ],
       "Passwords do not match": [
-        "Parolele nu coincid"
+        "Parolele nu coincid."
       ],
       "Paste the full meeting link": [
-        "Lipiți legătura web completă a întâlnirii."
+        "Lipiți linkul complet al conferinței."
       ],
       "Personal meeting not created.": [
         "Conferința personală nu s-a creat."
@@ -2646,13 +2649,13 @@
         "Fotografia este deja în albumul țintă."
       ],
       "Photo not found": [
-        "Fotografie negăsită."
+        "Fotografia nu a fost găsită."
       ],
       "Pick a JPEG, PNG or WebP image.": [
         "Alegeți o imagine JPEG, PNG sau WebP."
       ],
       "Picture-in-picture failed. Try again.": [
-        "Funcția „imagine în imagine” a eșuat. Reîncercați."
+        "Funcția „imagine în imagine” nu a putut fi activată. Reîncercați."
       ],
       "Reaction not sent. Try again.": [
         "Reacție netrimisă. Reîncercați."
@@ -2670,10 +2673,10 @@
         "Înregistrarea s-a oprit în mod neașteptat. Începeți o nouă înregistrare pentru a continua."
       ],
       "Renaming root item is not allowed": [
-        "Redenumirea articolului rădăcină nu este permisă."
+        "Redenumirea elementului rădăcină nu este permisă."
       ],
       "Request aborted": [
-        "Solicitare anulată."
+        "Solicitarea a fost anulată."
       ],
       "Request timed out": [
         "Solicitarea a expirat"
@@ -2685,13 +2688,13 @@
         "Sala nu s-a șters. Reîncercați."
       ],
       "Screen share is not supported on mobile browsers": [
-        "Partajarea ecranului nu este acceptată pe navigatoarele web mobile."
+        "Partajarea ecranului nu este acceptată pe browserele mobile."
       ],
       "Screen share is not supported on your device": [
         "Partajarea ecranului nu este acceptată pe acest dispozitiv."
       ],
       "Send or remove the attached file first": [
-        "Trimiteți sau eliminați mai întâi fișierul atașat"
+        "Trimiteți sau eliminați mai întâi fișierul atașat."
       ],
       "Setting not saved. Try again.": [
         "Setarea nu a fost salvată. Reîncercați."
@@ -2700,16 +2703,16 @@
         "Semnătura lipsește."
       ],
       "Signature verification failed": [
-        "Eșuare verificare semnătură"
+        "Verificarea semnăturii nu a reușit."
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Verificarea semnăturii a eșuat: ${ errorMessage }"
+        "Semnătura nu a putut fi verificată: ${ errorMessage }"
       ],
       "Signature verification for ${ signatureType } failed": [
-        "Verificarea semnăturii pentru ${ signatureType } a eșuat."
+        "Verificarea semnăturii pentru ${ signatureType } nu a reușit."
       ],
       "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
-        "Verificarea semnăturii pentru ${ signatureType } a eșuat: ${ errorMessage }"
+        "Verificarea semnăturii pentru ${ signatureType } nu a reușit: ${ errorMessage }."
       ],
       "Some file data failed to upload. Please try again.": [
         "Unele date din fișier nu au putut fi încărcate. Reîncercați."
@@ -2721,16 +2724,16 @@
         "Unele invitații nu au putut fi încărcate."
       ],
       "Some items could not be loaded": [
-        "Unele articole nu au putut fi încărcate."
+        "Unele elemente nu au putut fi încărcate."
       ],
       "Something went wrong": [
         "Ceva nu a funcționat corect."
       ],
       "Something went wrong while saving it.": [
-        "Ceva nu a mers bine în timpul salvării sale."
+        "Ceva nu a mers bine la salvare."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "Ceva nu a funcționat bine, ${ refresh } pagina pentru a continua. Dacă mai vedeți acest mesaj de eroare contactați ${ supportTeam }."
+        "Ceva nu a funcționat bine, ${ refresh } pentru a continua. Dacă mai vedeți acest mesaj de eroare, contactați ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
         "Ceva nu a funcționat bine. Mai încercați."
@@ -2739,16 +2742,16 @@
         "Adresele de e-mail nu se potrivesc."
       ],
       "The file is empty": [
-        "Fișierul este gol"
+        "Fișierul este gol."
       ],
       "The host didn’t admit you": [
-        "Gazda nu v-a admis."
+        "Gazda nu v-a admis"
       ],
       "The host didn’t admit you in time. Send a new request to join.": [
         "Gazda nu v-a admis la timp. Trimiteți o nouă cerere de participare."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "Este posibil ca legătura web să fie incompletă sau expirată. Verificați-o sau începeți o nouă conferință."
+        "Este posibil ca linkul să fie incomplet sau expirat. Verificați-l sau începeți o nouă conferință."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
         "Conferința nu a putut fi încheiată. Verificați conexiunea și reîncercați."
@@ -2766,7 +2769,7 @@
         "Fișierul încărcat nu corespunde cu originalul. Reîncercați."
       ],
       "This emoji can’t be used as a reaction. Pick another one.": [
-        "Acest emoticon nu poate fi folosit ca reacție. Alegeți altul."
+        "Acest emoji nu poate fi folosit ca reacție. Alegeți altul."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Acest câmp depășește maximul de ${ maximumLength } de caractere."
@@ -2787,7 +2790,7 @@
         "Acest fișier este prea mare. Fișierele pot avea o dimensiune maximă de ${ maxSize }."
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
-        "Acest fișier este prea mare. Alegeți unul mai mic de ${ maxMegabytes } MiB."
+        "Acest fișier este prea mare. Alegeți unul sub ${ maxMegabytes } MB."
       ],
       "This file name is too long. Rename the image and try again.": [
         "Acest nume de fișier este prea lung. Redenumiți imaginea și reîncercați."
@@ -2802,13 +2805,13 @@
         "Această imagine este prea mare. Alegeți una cu lățimea și înălțimea maximă de ${ maxEdge } pixeli."
       ],
       "This item has no image preview": [
-        "Acest articol nu are o imagine de examinat."
+        "Acest element nu are o previzualizare a imaginii."
       ],
       "This item is no longer shared": [
-        "Acest articol nu mai este partajat."
+        "Acest element nu mai este partajat."
       ],
       "This item is not shared": [
-        "Acest articol nu este partajat."
+        "Acest element nu este partajat."
       ],
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, gazda trebuie să încheie conferința și să o repornească."
@@ -2817,16 +2820,16 @@
         "Acest mesaj este prea lung. Scurtați-l și reîncercați."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Pentru a partaja ecranul, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
+        "Pentru a partaja ecranul, permiteți acest lucru din setările browserului, apoi reveniți în apel."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Pentru a le utiliza, permiteți-le în setările navigatorului web, apoi reintrați în apel."
+        "Pentru a le utiliza, permiteți-le în setările browserului, apoi reintrați în apel."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Pentru a utiliza camera, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
+        "Pentru a utiliza camera, permiteți acest lucru din setările browserului, apoi reveniți în apel."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
-        "Pentru a utiliza microfonul, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
+        "Pentru a utiliza microfonul, permiteți-l în setările browserului, apoi reveniți în apel."
       ],
       "Too many attempts. Wait a moment and try again.": [
         "Prea multe încercări. Așteptați puțin și reîncercați."
@@ -2841,7 +2844,7 @@
         "Prea multe solicitări pentru server. Reîncercați mai târziu."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Folosiți doar litere, cifre și _ . -"
+        "Folosiți doar litere, cifre și _.-"
       ],
       "Turn live captions off and on again.": [
         "Opriți și reporniți subtitrările în timp real."
@@ -2877,10 +2880,10 @@
         "Frază de recuperare greșită. Încercați din nou sau utilizați o altă metodă de recuperare."
       ],
       "You can create public links for your own files only": [
-        "Puteți crea o legătură web publică doar pentru propriile fișiere."
+        "Puteți crea linkuri publice doar pentru propriile fișiere."
       ],
       "You can only leave items that are shared with you": [
-        "Puteți lăsa doar articolele care vă sunt partajate."
+        "Puteți părăsi doar elementele care vă sunt partajate."
       ],
       "You can only upload a new version to a file": [
         "Puteți încărca doar o versiune nouă a unui fișier."
@@ -2889,22 +2892,22 @@
         "Puteți trimite feedback doar pentru conferințele la care ați participat."
       ],
       "You can update a public link for your own files only": [
-        "Puteți actualiza o legătură web publică doar pentru propriile fișiere."
+        "Puteți actualiza un link public doar pentru propriile fișiere."
       ],
       "You do not have access to this item": [
-        "Nu aveți acces la acest articol."
+        "Nu aveți acces la acest element."
       ],
       "You do not have access to this shared item": [
-        "Nu aveți acces la acest articol."
+        "Nu aveți acces la acest element partajat."
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
-        "Navigatorul web nu mai are spațiu disponibil. Înregistrarea s-a salvat până în acest moment."
+        "Browserul nu mai are spațiu de stocare. Înregistrarea s-a salvat până în acest moment."
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Se pare că ceasul dispozitivului nu este sincronizat. Verificați ora sistemului și reîncercați."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
-        "Microfonul este ocupat. Închideți celelalte aplicații sau file web care îl folosesc, apoi reîncercați."
+        "Microfonul este ocupat. Închideți celelalte aplicații sau file care îl folosesc, apoi reîncercați."
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Trimiteți fișierele prea repede. Așteptați puțin și reîncercați."
@@ -2918,16 +2921,16 @@
         "Eroare: ${ errorMessage }"
       ],
       "Oops, something went wrong": [
-        "Hopa, ceva nu a mers bine!"
+        "Hopa, ceva nu a mers bine"
       ],
       "Open in browser": [
-        "Deschidere în navigator web"
+        "Deschidere în browser"
       ],
       "Please refresh the page or try again later.": [
         "Împrospătați pagina sau reîncercați mai târziu."
       ],
       "Something went wrong": [
-        "Ceva nu a funcționat corect."
+        "Ceva nu a funcționat corect"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
         "Pentru a folosi ${ MAIL_APP_NAME } sau ${ CALENDAR_APP_NAME }, comutați la versiunea web."
@@ -2938,7 +2941,7 @@
     },
     "Error notification in the bug report modal when the user upload file": {
       "No image selected": [
-        "Imagine neselectată"
+        "Nu a fost selectată nicio imagine."
       ]
     },
     "fido2: Error": {
@@ -2949,7 +2952,7 @@
         "Solicitarea cheii de securitate a fost anulată sau a expirat. Reîncercați."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Acest navigator web nu acceptă chei de securitate. Încercați un alt navigator web."
+        "Acest browser nu acceptă chei de securitate. Încercați un alt browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Dispozitivul nu v-a putut finaliza solicitarea cheii de securitate. Reîncercați sau folosiți o altă metodă de conectare."
@@ -2957,7 +2960,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Introduceți o cheie de securitate legată la contul ${ BRAND_NAME }."
+        "Introduceți o cheie de securitate legată de contul ${ BRAND_NAME }."
       ],
       "Security key": [
         "Cheie de securitate"
@@ -2981,16 +2984,16 @@
         "de baiți"
       ],
       "GB": [
-        "GiB"
+        "GB"
       ],
       "KB": [
-        "KiB"
+        "KB"
       ],
       "MB": [
-        "MiB"
+        "MB"
       ],
       "TB": [
-        "TiB"
+        "TB"
       ]
     },
     "file size format, long": {
@@ -3015,9 +3018,9 @@
         "Megabaiți"
       ],
       "Terabyte": [
-        "Tibibait",
-        "Tibibaiți",
-        "Tibibaiți"
+        "Terabyte",
+        "Terabyți",
+        "de Terabyți"
       ]
     },
     "Font face option": {
@@ -3055,7 +3058,7 @@
         "Cont"
       ],
       "Apps": [
-        "Aplicaţii"
+        "Aplicații"
       ],
       "Network": [
         "Rețea"
@@ -3069,7 +3072,7 @@
     },
     "Header": {
       "Protect your conversations with end-to-end encryption": [
-        "Protejați-vă conversațiile cu criptare bilaterală"
+        "Protejați-vă conversațiile cu criptare de la un capăt la altul"
       ]
     },
     "Headline": {
@@ -3077,7 +3080,7 @@
         "${ createAnActionAction } sau ${ signInAction } pentru a vă accesa sala personală și a crea săli noi"
       ],
       "${ createAnActionAction } or ${ signInAction } to schedule meetings": [
-        "${ createAnActionAction } sau ${ signInAction } pentru a putea accesa planificarea conferințelor"
+        "${ createAnActionAction } sau ${ signInAction } pentru a planifica conferințe"
       ],
       "Talk in total ${ privacyWord }": [
         "Discutați în totală ${ privacyWord }"
@@ -3097,7 +3100,7 @@
         "Manuală"
       ],
       "No verification method available": [
-        "Nu sunt metode de verificare disponibile"
+        "Nu sunt metode de verificare disponibile."
       ],
       "SMS": [
         "SMS"
@@ -3113,10 +3116,10 @@
         "${ count } de persoane au acces, dar nu sunt în apel."
       ],
       "${ fileName }: full-size image": [
-        "${ fileName }: imagine completă"
+        "${ fileName }: imagine la dimensiune completă"
       ],
       "${ fileName }: low-resolution preview": [
-        "${ fileName }: pictogramă cu rezoluție mică"
+        "${ fileName }: previzualizare cu rezoluție mică"
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
         "${ firstSpeakerName } și ${ secondSpeakerName } sunt vorbitorii activi"
@@ -3128,7 +3131,7 @@
         "${ hiddenParticipantTitle }. Conferință plină."
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "Reacțiile cu emoticoane în ${ LUMO_SHORT_APP_NAME } nu vă sunt încă disponibile."
+        "Reacțiile cu emoticoane ${ LUMO_SHORT_APP_NAME } nu vă sunt încă disponibile."
       ],
       "${ maxParticipants } participant limit reached": [
         "A fost atinsă limita de participanți: ${ maxParticipants }."
@@ -3137,7 +3140,7 @@
         "${ MEET_APP_NAME } are nevoie de acces pentru ca alte persoane să vă poată vedea și auzi pe durata apelului. Puteți dezactiva camera sau microfonul oricând."
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME } are nevoie de acces la cameră pentru ca ceilalți să vă poată vedea pe durata apelului. Puteți dezactiva opțiunea oricând."
+        "${ MEET_APP_NAME } are nevoie de acces la cameră pentru ca ceilalți să vă poată vedea pe durata apelului. Puteți dezactiva camera oricând."
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
         "${ MEET_APP_NAME } are nevoie de acces la microfon pentru ca ceilalți să vă poată auzi pe durata apelului. Puteți dezactiva opțiunea oricând."
@@ -3146,10 +3149,10 @@
         "${ MEET_APP_NAME } are nevoie de acces la înregistrarea ecranului pentru a vă permite să partajați ecranul pe durata apelului. După ce acordați permisiunea, macOS vă va solicita să redeschideți aplicația."
       ],
       "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
-        "${ MEET_APP_NAME } necesită WebAssembly, care este dezactivat sau indisponibil în acest navigator web. Activați-l sau utilizați un alt navigator web."
+        "${ MEET_APP_NAME } necesită WebAssembly, care este dezactivat sau indisponibil în acest browser. Activați-l sau utilizați un alt browser."
       ],
       "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
-        "${ MEET_APP_NAME } necesită WebRTC, care este dezactivat sau blocat în acest navigator web. Activați-l, dezactivați extensiile care îl blochează sau utilizați un alt navigator web."
+        "${ MEET_APP_NAME } necesită WebRTC, care este dezactivat sau blocat în acest browser. Activați-l, dezactivați extensiile care îl blochează sau utilizați un alt browser."
       ],
       "${ meetingName } has ended": [
         "${ meetingName } s-a încheiat"
@@ -3192,7 +3195,7 @@
         "${ reactorNames } și alții au reacționat cu ${ emoji }"
       ],
       "${ reactorNames } reacted with ${ emoji }": [
-        "${ reactorNames } a reacționat cu ${ emoji }"
+        "${ reactorNames } au reacționat cu ${ emoji }"
       ],
       "${ replyCount } reply": [
         "Răspunsuri: ${ replyCount }",
@@ -3203,7 +3206,7 @@
         "${ senderNameNode } v-a menționat"
       ],
       "${ spotlightParticipantName } is the active speaker": [
-        "${ spotlightParticipantName } este difuzorul activ"
+        "${ spotlightParticipantName } este vorbitorul activ"
       ],
       "${ totalParticipantCount } of up to ${ maxParticipants } participants": [
         "Participanți: ${ totalParticipantCount } din ${ maxParticipants }"
@@ -3219,7 +3222,7 @@
         "Persoane care așteaptă: ${ waitingRoomParticipantsCount }"
       ],
       "(You)": [
-        "(Eu)"
+        "(dvs.)"
       ],
       "1 reply draft": [
         "O ciornă de răspuns"
@@ -3240,10 +3243,10 @@
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
       "A VPN, a browser extension or a work or school network often causes this.": [
-        "Un VPN, o extensie pentru navigator web sau o rețea de la serviciu sau de la școală cauzează adesea acest lucru."
+        "Un VPN, o extensie de browser sau o rețea de la serviciu sau de la școală cauzează adesea acest lucru."
       ],
       "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
-        "Un VPN, un paravan de foc sau rețeaua ar putea bloca acest lucru sau serviciul nostru ar putea fi ocupat."
+        "Un VPN, un firewall sau rețeaua ar putea bloca acest lucru sau serviciul nostru ar putea fi ocupat."
       ],
       "Adding ${ name }": [
         "Se adaugă ${ name }"
@@ -3255,7 +3258,7 @@
         "Se admite"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Mod avansat: ajustați fiecare constantă de estompare, apoi folosiți butonul „Aplicare” pentru a reconstrui examinarea. Suprascrierile au prioritate față de valorile fișierului și Unleash."
+        "Mod avansat: ajustați fiecare constantă de estompare, apoi folosiți butonul „Aplicare” pentru a reconstrui previzualizarea. Suprascrierile au prioritate față de valorile fișierului și Unleash."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "După actualizare, este posibil ca Mac-ul să solicite o parolă. Introduceți parola pe care o folosiți pentru a debloca Mac-ul, apoi faceți clic pe „Permitere întotdeauna” pentru a păstra conexiunea. ${ learnMore }"
@@ -3264,19 +3267,19 @@
         "Toate modificările vor fi pierdute."
       ],
       "Allow camera access to preview your background": [
-        "Permiteți accesul camerei pentru examinarea fundalului"
+        "Permiteți accesul la cameră pentru a previzualiza fundalul"
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anonim ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
-        "Oricine are legătura web poate participa imediat"
+        "Oricine are linkul poate participa imediat."
       ],
       "App didn't open?": [
         "Aplicația nu s-a deschis?"
       ],
       "Approve participants before they can join": [
-        "Aprobare participanți înainte de participare"
+        "Participanții trebuie aprobați înainte de a se alătura."
       ],
       "Are you sure you want to discard your changes?": [
         "Renunțați la modificări?"
@@ -3288,7 +3291,7 @@
         "Sigur opriți înregistrarea?"
       ],
       "Ask the host to unlock it so you can join.": [
-        "Solicitați gazdei să deblocheze accesul, ca să puteți participa."
+        "Solicitați gazdei să deblocheze conferința, ca să puteți participa."
       ],
       "Attention required": [
         "Necesită atenție"
@@ -3297,19 +3300,19 @@
         "Sunetul a încetat să funcționeze. Nu îi puteți auzi pe ceilalți, iar ei nu vă pot auzi."
       ],
       "Author is not provided on public link": [
-        "Autorul nu este furnizat în legătura web publică."
+        "Autorul nu este furnizat pe linkul public."
       ],
       "Available with a paid plan": [
-        "Disponibil cu un plan plătit"
+        "Disponibil cu un plan cu plată"
       ],
       "Background blur initializing": [
         "Se inițializează estomparea fundalului"
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
-        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
+        "Pe baza solicitării dumneavoastră, un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Înainte de a solicita un cod nou de verificare, verificați-vă folderul de mesaje nedorite și verificați dacă ${ strong } este adresa corectă."
+        "Înainte de a solicita un cod de verificare nou, verificați folderul de spam și verificați dacă ${ strong } este adresa corectă."
       ],
       "Breakout rooms are closing": [
         "Sălile separate se închid."
@@ -3324,10 +3327,10 @@
         "Continuând conferința, luați la cunoștință și sunteți de acord cu înregistrarea sesiunii."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "Prin acceptare, sunteți de acord cu ${ termsLink } și ${ privacyLink }."
+        "Prin participare, sunteți de acord cu ${ termsLink } și ${ privacyLink }."
       ],
       "camera": [
-        "camera"
+        "cameră"
       ],
       "Camera effects": [
         "Efecte de cameră"
@@ -3339,19 +3342,19 @@
         "Subtitrări active"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
-        "Modificările sunt implementate în etape. Aplicați pentru a reconstrui examinarea cu noile constante."
+        "Modificările sunt în așteptare. Aplicați pentru a reconstrui previzualizarea cu noile constante."
       ],
       "Chat with everyone": [
         "Conversare cu toată lumea"
       ],
       "Check that you copied the full meeting link and try again.": [
-        "Verificați dacă ați copiat legătura web completă a conferinței și reîncercați."
+        "Verificați dacă ați copiat linkul complet al conferinței și reîncercați."
       ],
       "Check your Wi-Fi or mobile data, then try again.": [
         "Verificați datele mobile sau Wi-Fi, apoi reîncercați."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Faceți clic pe «Solicitare cod nou» pentru a primi un cod nou de verificare trimis la ${ strong }. Dacă această acest număr de telefon nu este corect, apăsați pe «Editare» pentru a-l corecta."
+        "Faceți clic pe „Solicitare cod nou” pentru a primi un cod de verificare nou trimis la ${ strong }. Dacă acest număr de telefon nu este corect, faceți clic pe „Editare” pentru a-l corecta."
       ],
       "Connect a camera or check your system settings.": [
         "Conectați o cameră sau verificați setările sistemului."
@@ -3366,10 +3369,10 @@
         "Conexiune pierdută. Se reconectează…"
       ],
       "Connection lost. The whiteboard is read-only until you reconnect.": [
-        "Conexiune pierdută. Panoul de desenare este în mod citire până la reconectare."
+        "S-a pierdut conexiunea. Panoul de desenare este doar pentru citire până la reconectare."
       ],
       "Copied to clipboard": [
-        "Copiat în memorie."
+        "Copiat în clipboard."
       ],
       "Could not access the camera.": [
         "Nu s-a putut accesa camera."
@@ -3393,10 +3396,10 @@
         "Creat la ${ formattedDate }"
       ],
       "Custom combination": [
-        "Combinație personală"
+        "Combinație personalizată"
       ],
       "Debug": [
-        "Depanare"
+        "Remediere erori"
       ],
       "Decrypting meetings...": [
         "Conferințele se decriptează..."
@@ -3411,7 +3414,7 @@
         "Ștergere eveniment"
       ],
       "Delete room": [
-        "Ștergere cameră"
+        "Ștergere sală"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Reducerile se bazează pe prețurile lunare standard. Abonamentul se va reînnoi la tariful anual standard la sfârșitul ciclului de facturare."
@@ -3426,7 +3429,7 @@
         "Editare adresă de e-mail"
       ],
       "Enable the camera to preview the custom background.": [
-        "Activați camera pentru a examina fundalul personal."
+        "Activați camera pentru a previzualiza fundalul personalizat."
       ],
       "End Meeting for everyone?": [
         "Încheiați conferința pentru toată lumea?"
@@ -3435,25 +3438,25 @@
         "Încheiați conferința pentru toată lumea?"
       ],
       "End to end encrypted chat": [
-        "Conversație cu criptare bilaterală"
+        "Conversație cu criptare de la un capăt la altul"
       ],
       "End-to-end encryption is active for audio and video.": [
-        "Criptarea bilaterală este activă pentru audio și video."
+        "Criptarea de la un capăt la altul este activă pentru audio și video."
       ],
       "End-to-end encryption is active for screen share": [
-        "Criptarea bilaterală este activă pentru partajarea ecranului."
+        "Criptarea de la un capăt la altul este activă pentru partajarea ecranului."
       ],
       "End-to-end encryption is active for this chat.": [
-        "Criptarea bilaterală este activă pentru această discuție."
+        "Criptarea de la un capăt la altul este activă pentru această discuție."
       ],
       "enter": [
-        "introduceți"
+        "Enter"
       ],
       "Enter code": [
         "Introduceți codul"
       ],
       "Enter the code from your authenticator app": [
-        "Introduceți codul din aplicația Authenticator."
+        "Introduceți codul din aplicația de autentificare."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Introduceți codul de verificare care a fost trimis la ${ destinationText }."
@@ -3462,19 +3465,19 @@
         "Introduceți codul de verificare. Cifra ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Introduceți parola (ca administrator al organizației)."
+        "Introduceți propria parolă în calitate de administrator al organizației."
       ],
       "Enter your own password (as trusted contact).": [
-        "Introduceți parola (ca și contact aprobat)."
+        "Introduceți propria parolă ca contact aprobat."
       ],
       "Epoch ${ epoch }": [
-        "Epoca ${ epoch }"
+        "Epoch ${ epoch }"
       ],
       "Epoch ${ previousEpoch } → ${ epoch }": [
-        "Epoca ${ previousEpoch } → ${ epoch }"
+        "Epoch ${ previousEpoch } → ${ epoch }"
       ],
       "Error at epoch ${ epoch }": [
-        "Eroare la epoca ${ epoch }"
+        "Eroare la Epoch ${ epoch }"
       ],
       "Event deleted": [
         "Eveniment șters"
@@ -3492,16 +3495,16 @@
         "Expiră peste ${ formattedCountdown }"
       ],
       "Failed to apply background blur": [
-        "Aplicarea fundalului estompat a eșuat."
+        "Nu s-a putut aplica estomparea fundalului."
       ],
       "Failed to apply custom background": [
-        "Eșuare aplicare culoare personală fundal."
+        "Nu s-a putut aplica fundalul personalizat."
       ],
       "Failed to update meeting name": [
-        "Actualizarea numelui conferinței a eșuat."
+        "Numele ședinței nu a putut fi actualizat."
       ],
       "Failed to update meeting schedule": [
-        "Actualizarea planificării conferinței a eșuat."
+        "Planificarea conferinței nu a putut fi actualizată."
       ],
       "File no longer available": [
         "Fișierul nu mai este disponibil"
@@ -3513,10 +3516,10 @@
         "Conferințele gratuite sunt limitate la o oră. Acest apel se va deconecta în curând."
       ],
       "Get a personal meeting room. Create an account to have a personal meeting link that you can use at any time.": [
-        "Obțineți o sală de conferințe personală. Creați un cont pentru a avea o legătură web personală pentru conferințe pe care o puteți folosi oricând."
+        "Obțineți o sală de conferințe personală. Creați un cont pentru a avea un link personal de conferință pe care îl puteți folosi oricând."
       ],
       "Get a secure meeting link then add it to your calendar": [
-        "Obțineți o legătură web securizată pentru conferință, apoi adăugați-o în calendarul personal."
+        "Obțineți un link securizat de conferință, apoi adăugați-l în calendar."
       ],
       "Get the ${ protonMeet } desktop app": [
         "Luați aplicația ${ protonMeet } pentru desktop"
@@ -3537,16 +3540,16 @@
         "Gazda a dezactivat subtitrările live pentru această conferință."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
-        "Găzduiți-vă propriile conferințe securizate. Începeți un apel în ${ MEET_APP_NAME } și partajați legătura web pentru a invita pe oricine să se alăture. Simplu, sigur și gratuit."
+        "Găzduiți-vă propriile conferințe securizate. Începeți un apel în ${ MEET_APP_NAME } și partajați linkul pentru a invita pe oricine să se alăture. Simplu, sigur și gratuit."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Dacă aveți probleme cu crearea contului, solicitați o invitație și vom răspunde în termen de o zi lucrătoare."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Dacă nu vedeți mesajul verificați în folderul de mesaje nedorite."
+        "Dacă nu găsiți e-mailul în inbox, verificați folderul de spam."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Dacă v-ați pierdut accesul la aplicația de autentificare, puteți utiliza unul din cele 16 coduri de recuperare de rezervă furnizate la configurarea autentificării cu doi factori. ${ learnMoreLink }"
+        "Dacă v-ați pierdut accesul la aplicația de autentificare, puteți utiliza unul dintre cele 16 coduri de recuperare backup furnizate la configurarea autentificării cu doi factori. ${ learnMoreLink }"
       ],
       "In a breakout room": [
         "Într-o sală separată"
@@ -3555,10 +3558,10 @@
         "Într-o sală separată · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
-        "În Firefox, deschideți ${ configPage } și setați ${ preference } cu ${ value }."
+        "În Firefox, deschideți ${ configPage } și setați ${ preference } la ${ value }."
       ],
       "Incoming video off": [
-        "Intrare video dezactivată"
+        "Video primit dezactivat"
       ],
       "Internet connection lost": [
         "Conexiunea la internet s-a întrerupt"
@@ -3567,7 +3570,7 @@
         "A intrat în ${ roomNameLabel }"
       ],
       "Learn more": [
-        "Detalii"
+        "Aflați mai multe"
       ],
       "Leave meeting and stop sharing?": [
         "Părăsiți conferința și opriți partajarea?"
@@ -3582,7 +3585,7 @@
         "Ați ieșit din greșeală?"
       ],
       "Link copied to clipboard": [
-        "Legătura a fost copiată în memorie."
+        "Link copiat în clipboard"
       ],
       "Loading": [
         "Se încarcă"
@@ -3611,6 +3614,9 @@
       "Loading recordings…": [
         "Se încarcă înregistrările…"
       ],
+      "Loading video…": [
+        "Se încarcă videoclipul…"
+      ],
       "Loading...": [
         "Se încarcă…"
       ],
@@ -3630,7 +3636,7 @@
         "Întâlniți-vă fără restricții"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Întâlniți-vă fără restricții. Treceți la un plan superior a elimina limita de o oră și găzduiți până la 100 de participanți."
+        "Întâlniți-vă fără restricții. Faceți upgrade pentru a elimina limita de o oră și a găzdui până la 100 de participanți."
       ],
       "Meeting almost full": [
         "Conferință aproape plină"
@@ -3648,13 +3654,13 @@
         "Conferința se decriptează..."
       ],
       "Meeting link": [
-        "Legătură web conferință"
+        "Link conferință"
       ],
       "Meeting locked. No new participants can join.": [
         "Conferința este blocată. Nu se mai pot alătura participanți."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
-        "Înregistrările conferințelor nu sunt suportate în Firefox."
+        "Înregistrările conferințelor nu sunt compatibile cu Firefox."
       ],
       "Meeting recordings aren’t supported in Safari private mode.": [
         "Înregistrările conferințelor nu sunt acceptate în modul de navigare privată din Safari."
@@ -3732,7 +3738,7 @@
         "Nu există publicări"
       ],
       "No recordings found on this device.": [
-        "Nu s-au găsit articole pe acest dispozitiv."
+        "Nu s-au găsit înregistrări pe acest dispozitiv."
       ],
       "No remote participants": [
         "Niciun participant la distanță"
@@ -3741,13 +3747,13 @@
         "Nu s-au găsit rezultate"
       ],
       "No search results": [
-        "Nu există rezultate."
+        "Nu există rezultate ale căutării."
       ],
       "No speaker detected": [
         "Niciun difuzor detectat"
       ],
       "notify everyone here": [
-        "notificare toți de aici"
+        "Anunțați-i pe toți cei prezenți"
       ],
       "Now using ${ first } and ${ second }.": [
         "Acum se utilizează ${ first } și ${ second }."
@@ -3774,7 +3780,7 @@
         "Alte conturi"
       ],
       "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
-        "Alții vă pot vedea deja ecranul. Afișarea examinării poate crea un efect de oglindă infinită."
+        "Alții vă pot vedea deja ecranul. Afișarea previzualizării poate crea un efect de oglindă infinit."
       ],
       "Others will hear you. You can turn it off anytime.": [
         "Alții vă vor auzi. Puteți să opriți asta oricând."
@@ -3783,7 +3789,7 @@
         "Alții vă vor vedea. Puteți dezactiva asta oricând."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
-        "Conferințele noastre criptate bilateral vă protejează confidențialitatea și vă permit o exprimare cu adevărat liberă."
+        "Conferințele noastre criptate de la un capăt la altul vă protejează confidențialitatea și vă permit o exprimare cu adevărat liberă."
       ],
       "Page ${ displayPage } of ${ totalPages }": [
         "Pagina ${ displayPage } din ${ totalPages }"
@@ -3807,7 +3813,7 @@
         "„Participanții” indică persoanele conectate în prezent. „Membri MLS” indică persoanele incluse în grupul de securitate al reuniunii. Aceste cifre pot diferi pentru scurt timp, însă această discrepanță a persistat mai mult decât era de așteptat."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
-        "Inserați legătura web ${ MEET_APP_NAME } pentru a vă alătura unei conferințe securizate."
+        "Inserați linkul ${ MEET_APP_NAME } pentru a vă alătura unei conferințe securizate."
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Trebuie să ${ downloadLink } și să instalați aplicația, apoi să apăsați din nou pe „Participare” în aplicația ${ MEET_APP_NAME }."
@@ -3819,13 +3825,13 @@
         "Activați accesul la ${ microphoneLinkButton }${ andString }${ cameraLinkButton } pentru cea mai bună experiență."
       ],
       "Please enable access to your camera for the best experience.": [
-        "Trebui să permiteți accesul la cameră pentru o experiență optimă."
+        "Activați accesarea camerei pentru o experiență optimă."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
-        "Trebui să permiteți accesul la microfon și cameră pentru o experiență optimă."
+        "Activați accesarea microfonului și a camerei pentru o experiență optimă."
       ],
       "Please enable access to your microphone for the best experience.": [
-        "Trebui să permiteți accesul la microfon pentru o experiență optimă."
+        "Activați accesarea microfonului pentru o experiență optimă."
       ],
       "Please open the document to view it.": [
         "Deschideți documentul pentru a-l vedea."
@@ -3834,7 +3840,7 @@
         "Actualizați ${ MEET_APP_NAME } pentru a o utiliza în continuare. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Folosiți alt tip de navigator web sau descărcați fișierul."
+        "Folosiți alt browser sau descărcați fișierul."
       ],
       "Please wait till your changes are synced with the server.": [
         "Așteptați până când modificările se sincronizează cu serverul."
@@ -3846,22 +3852,22 @@
         "Conferință premium"
       ],
       "Presenting": [
-        "Prezentare"
+        "Prezintă"
       ],
       "Preview failed to be loaded": [
-        "Examinarea nu a putut fi încărcată."
+        "Previzualizarea nu a putut fi încărcată"
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "Examinarea pentru acest tip de fișier nu este suportată de acest navigator web."
+        "Previzualizarea acestui tip de fișier nu este acceptată momentan în acest browser."
       ],
       "Preview for this file type is not supported": [
-        "Examinarea acestui tip de fișier nu este suportată."
+        "Previzualizarea acestui tip de fișier nu este acceptată"
       ],
       "Preview of documents is not yet supported.": [
-        "Examinarea documentelor nu este încă implementată."
+        "Previzualizarea documentelor nu este încă acceptată."
       ],
       "Preview unavailable": [
-        "Examinare indisponibilă"
+        "Previzualizare indisponibilă"
       ],
       "privacy": [
         "confidențialitate"
@@ -3879,7 +3885,7 @@
         "Reconectat"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Reconectarea nu a funcționat. Verificați conexiunea la internet, apoi realăturați-vă."
+        "Reconectarea nu a funcționat. Verificați conexiunea la internet, apoi reconectați-vă."
       ],
       "Reconnecting…": [
         "Se reconectează…"
@@ -3888,7 +3894,7 @@
         "Înregistrați-vă conferințele"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Înregistrare flux brut al camerei și estomparea fundalului de producție, unul lângă altul. Oprirea descarcă ambele clipuri."
+        "Înregistrați fluxul brut al camerei și estomparea fundalului de producție, unul lângă altul. Oprirea descarcă ambele clipuri."
       ],
       "Recording": [
         "Înregistrare"
@@ -3903,10 +3909,10 @@
         "Înregistrarea va începe și participanții vor fi notificați."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Înregistrările sunt stocate local în navigatorul web. Descărcați orice doriți să păstrați, acestea fiind șterse automat după 30 de zile."
+        "Înregistrările sunt stocate local în browser. Descărcați orice doriți să păstrați, acestea fiind șterse automat după 30 de zile."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "Informațiile de recuperare vor rămâne pe acest dispozitiv până când le selectați să fie șterse."
+        "Informațiile de recuperare vor rămâne pe acest dispozitiv dacă nu selectați ștergerea lor."
       ],
       "Refresh audio and video tracks": [
         "Împrospătare piste audio și video"
@@ -3915,7 +3921,7 @@
         "Împrospătare partajare ecran"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
-        "Reîmprospătând pagina sau ${ link } veți rezolva majoritatea problemelor."
+        "Reîmprospătarea paginii sau ${ link } va rezolva automat majoritatea problemelor."
       ],
       "Rejecting": [
         "Se respinge"
@@ -3924,7 +3930,7 @@
         "Restaurare"
       ],
       "Returning to the main room…": [
-        "Se revine în sala separată…"
+        "Se revine în sala principală…"
       ],
       "Room deleted": [
         "Sală ștearsă"
@@ -3933,7 +3939,7 @@
         "Rulați camera live prin procesorul de fundal personalizat. Încărcați o imagine pentru a o folosi ca fundal."
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
-        "Planificați-vă următoarea conferință. Creați un cont pentru a le planifica din calendarul personal."
+        "Planificați-vă următoarea conferință. Creați un cont pentru a planifica conferințe cu ajutorul calendarului."
       ],
       "Select a camera": [
         "Selectați o cameră"
@@ -3954,7 +3960,7 @@
         "Dispozitivele selectate s-au deconectat."
       ],
       "Selected microphone and camera have disconnected.": [
-        "Microfonul și difuzorul selectate s-au deconectat."
+        "Microfonul și camera selectate s-au deconectat."
       ],
       "Selected microphone and speaker have disconnected.": [
         "Microfonul și difuzorul selectate s-au deconectat."
@@ -3978,7 +3984,7 @@
         "Sesiunea a expirat"
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Configurați o sală permanentă pentru echipa sau clienții personali."
+        "Configurați o sală de conferințe permanentă pentru echipă sau clienți."
       ],
       "Set your device’s date and time to update automatically, then try again.": [
         "Setați data și ora dispozitivului să se actualizeze automat, apoi reîncercați."
@@ -3987,13 +3993,13 @@
         "Partajare ecran"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Partajați această legătură pentru a invita și alte persoane. O puteți găsi oricând la secțiunea „Informații conferință” din meniul „Mai multe opțiuni”."
+        "Partajați acest link pentru a invita alte persoane. Îl puteți găsi oricând la secțiunea „Informații conferință” din meniul „Mai multe opțiuni”."
       ],
       "Show live captions?": [
         "Afișați subtitrările live?"
       ],
       "Sign in": [
-        "înregistrați-vă"
+        "Conectați-vă"
       ],
       "Sign in and rejoin the call to share files": [
         "Conectați-vă și reintrați în apel pentru a partaja fișiere."
@@ -4005,7 +4011,7 @@
         "Sortare după"
       ],
       "Speaker selection isn’t available in this browser. Use your system settings to choose a different speaker.": [
-        "Selectarea difuzorului nu este disponibilă în acest navigator web. Folosiți setările sistemului pentru a alege un alt difuzor."
+        "Selectarea difuzorului nu este disponibilă în acest browser. Folosiți setările sistemului pentru a alege un alt difuzor."
       ],
       "Starting camera…": [
         "Se pornește camera…"
@@ -4020,7 +4026,7 @@
         "echipa de asistență"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Configurări sistem → Confidențialitate și securitate → Înregistrare ecran"
+        "Setări sistem → Confidențialitate și securitate → Înregistrare ecran"
       ],
       "Thank you for hosting a premium meeting.": [
         "Vă mulțumim că ați găzduit o conferință premium."
@@ -4032,7 +4038,7 @@
         "Serviciul de subtitrare utilizează sunetul din cadrul conferinței. Subtitrările sunt vizibile doar pentru dumneavoastră și nu sunt salvate."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "Numărul de descărcări include atât descărcările reale, cât și cazuri când fișierele sunt examinate."
+        "Numărul de descărcări include atât descărcările reale, cât și cazurile în care fișierele sunt previzualizate."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "Datele criptate ocupă puțin mai mult spațiu datorită criptării și a semnăturilor, ceea ce asigură securitatea acestora."
@@ -4056,10 +4062,10 @@
         "Panoul de desenare este plin. Ștergeți unele forme pentru a adăuga altele."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Acest navigator nu acceptă previzualizarea documentelor PDF. Descărcați fișierul."
+        "Acest browser nu acceptă previzualizarea documentelor PDF. Descărcați fișierul."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
-        "Acest navigator web nu acceptă criptarea bilaterală pe care ${ MEET_APP_NAME } o utilizează pentru a proteja fiecare conferință."
+        "Acest browser nu acceptă criptarea de la un capăt la altul pe care ${ MEET_APP_NAME } o utilizează pentru a proteja fiecare conferință."
       ],
       "This conversation started before you joined.": [
         "Această conversație a început înainte de a vă alătura."
@@ -4068,19 +4074,19 @@
         "Acest fișier depășește ${ limit } și nu poate fi descărcat în cadrul apelului."
       ],
       "This file is too large to preview": [
-        "Acest fișier este prea mare pentru a fi examinat."
+        "Acest fișier este prea mare pentru a fi previzualizat"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
-        "Aceasta este o conversație criptată bilateral cu mesaje efemere, care dispar la sfârșitul apelului."
+        "Aceasta este o conversație criptată de la un capăt la altul, cu mesaje efemere care dispar la sfârșitul apelului."
       ],
       "This is too large to add to the whiteboard. Try adding less at a time.": [
         "Acesta este prea mare pentru a fi adăugat pe panoul de desenare. Încercați să adăugați mai puțin deodată."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
-        "Această legătură web se deschide într-o filă nouă. Continuați doar dacă aveți încredere în site."
+        "Acest link se deschide într-o filă nouă. Continuați doar dacă aveți încredere în site."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
-        "Această conferință are o limită de timp. Apelul se va întrerupe în curând."
+        "Această conferință are o limită de timp. Apelul se va deconecta în curând."
       ],
       "This meeting has a waiting room": [
         "Această conferință are o sală de așteptare."
@@ -4092,7 +4098,7 @@
         "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, solicitați gazdei să încheie conferința și să o repornească."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Această conferință a atins limita de timp a unui abonament gratuit. Modificați planul pentru a prelungi durata conferințelor în apelurile viitoare."
+        "Această conferință a atins limita de timp a unui plan Free. Faceți upgrade pentru a prelungi durata conferinței în apelurile viitoare."
       ],
       "This meeting reached the time limit.": [
         "Această conferință a atins limita de timp."
@@ -4107,10 +4113,10 @@
         "Aceasta va încheia conferința pentru toți participanții și vă va opri partajarea ecranului."
       ],
       "This will end the meeting for all participants.": [
-        "Aceasta va încheia conferință pentru toți participanții."
+        "Aceasta va încheia conferința pentru toți participanții."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Aceasta vă va deconectat din toate conturile conectate acum."
+        "Aceasta vă va deconecta din toate conturile conectate în prezent."
       ],
       "Time is up for ${ meetingName }": [
         "A expirat timpul pentru ${ meetingName }"
@@ -4119,13 +4125,13 @@
         "Pentru a crea o sală, veți avea nevoie de **un cont gratuit ${ BRAND_NAME }** pentru a o putea salva. Acest lucru durează doar câteva secunde."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Pentru a combate abuzurile, dovediți că sunteți o persoană."
+        "Pentru a combate spamul și abuzurile, dovediți că sunteți o persoană."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Pentru a contribui la menținerea siguranței contului, confirmați-vă identitatea înainte de a continua."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "Pentru a vă alătura, folosiți un alt navigator web ori dispozitiv sau aplicația ${ MEET_APP_NAME } de pe telefon."
+        "Pentru a vă alătura, folosiți un alt browser ori dispozitiv sau aplicația ${ MEET_APP_NAME } de pe telefon."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
         "Pentru a vă deplasa, trageți folosind instrumentul mână sau țineți apăsată tasta Space în timp ce trageți."
@@ -4146,13 +4152,13 @@
         "Încercați o altă rețea, cum ar fi hotspot-ul telefonului"
       ],
       "Try these:": [
-        "Încercați asta:"
+        "Încercați următoarele:"
       ],
       "Turn off any VPN or proxy": [
         "Dezactivați orice VPN sau proxy"
       ],
       "Turn off browser extensions, like ad blockers": [
-        "Dezactivare extensii pentru navigatoare web, cum ar fi blocarea reclamelor."
+        "Dezactivați extensiile de browser, cum ar fi blocantele de reclame."
       ],
       "Turn off camera": [
         "Dezactivare cameră"
@@ -4167,7 +4173,7 @@
         "conferințe nelimitate"
       ],
       "Unlock ${ unlimitedMeeting } and premium features": [
-        "Deblocați ${ unlimitedMeeting } și funcțiile premium"
+        "Deblocați ${ unlimitedMeeting } și caracteristicile premium"
       ],
       "Unmute microphone": [
         "Activare microfon"
@@ -4176,16 +4182,16 @@
         "Modificări nesalvate"
       ],
       "Unsupported file": [
-        "Fişier nesuportat"
+        "Fișier nesuportat"
       ],
       "Upgrade to record your meetings locally.": [
-        "Schimbați-vă tipul planului pentru a putea înregistra local conferințele."
+        "Faceți upgrade pentru a putea înregistra local conferințele."
       ],
       "Upgrade to remove the 1-hour limit and skip the countdown. Enjoy meetings up to 24 hours.": [
         "Treceți la alt tip de plan pentru a elimina limita de o oră și a omite numărătoarea inversă. Bucurați-vă de conferințe de până la 24 de ore."
       ],
       "Upload an image to preview it as the background.": [
-        "Încărcați o imagine pentru a o examina ca fundal."
+        "Încărcați o imagine pentru a o previzualiza ca fundal."
       ],
       "View ": [
         "Afișare "
@@ -4212,7 +4218,7 @@
         "Avertizare"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Se va trimite trimite un nou cod de verificare la ${ strong }."
+        "Se va trimite un cod de verificare nou la ${ strong }."
       ],
       "Week": [
         "Săptămâna"
@@ -4224,16 +4230,16 @@
         "Doriți să ștergeți această sală de conferință?"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Doriți să primiți un cod nou de verificare sau să folosiți o metodă alternativă de verificare?"
+        "Doriți să primiți un cod de verificare nou sau să folosiți o metodă alternativă de verificare?"
       ],
       "Would you like to receive a new verification code?": [
-        "Doriți să primiți un cod nou de verificare?"
+        "Doriți să primiți un cod de verificare nou?"
       ],
       "Yesterday — ${ absoluteDate }": [
         "Ieri — ${ absoluteDate }"
       ],
       "You": [
-        "Eu"
+        "Dumneavoastră"
       ],
       "You are almost there": [
         "Aproape gata"
@@ -4242,7 +4248,7 @@
         "Puteți încheia conferința pentru toată lumea după ce v-ați reconectat."
       ],
       "You can now return to the application to continue": [
-        "Puteți reveni la aplicație pentru a continua"
+        "Acum puteți reveni la aplicație pentru a continua."
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Vă puteți salva până la ${ max } fundaluri."
@@ -4260,7 +4266,7 @@
         "Ați părăsit conferința"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
-        "Aveți nevoie de un plan cu plată ${ MEET_SHORT_APP_NAME } sau Workspace pentru această funcționalitate. Contactați administratorul organizației pentru a efectua modificarea planului."
+        "Aveți nevoie de un plan cu plată ${ MEET_SHORT_APP_NAME } sau Workspace pentru această caracteristică. Contactați administratorul organizației pentru a face upgrade."
       ],
       "You were removed from ${ meetingName }": [
         "Vi s-a eliminat dreptul de participare din ${ meetingName }"
@@ -4275,22 +4281,22 @@
         "Ați primit o invitație să vă alăturați unei conferințe securizate. Confirmați-vă numele și faceți clic mai jos pentru a intra."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Acest cont ${ BRAND_NAME } este în prezent suspendat. După 28 de zile, nu veți mai putea primi mesaje, legăturile web de partajare din Drive vor fi blocate și nu veți mai putea încărca fișiere noi. Pentru repornirea serviciului, trebuie să plătiți toate facturile restante."
+        "Acest cont ${ BRAND_NAME } este în prezent suspendat. După 28 de zile, e-mailurile nu vor mai fi livrate în inbox, linkurile de partajare din Drive vor fi blocate și nu veți mai putea încărca fișiere noi. Pentru reluarea serviciului normal, plătiți facturile restante."
       ],
       "Your always available meeting room": [
-        "Sala personală de conferințe disponibilă permanent"
+        "Sala de conferințe disponibilă permanent"
       ],
       "Your camera is still starting": [
-        "Camera încă pornește"
+        "Camera încă pornește."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Adresa va fi folosită doar pentru această verificare unică."
+        "Adresa de e-mail va fi folosită doar pentru această verificare unică."
       ],
       "Your meeting is ready": [
         "Conferința este pregătită"
       ],
       "Your microphone is still starting": [
-        "Microfonul încă pornește"
+        "Microfonul încă pornește."
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Numărul de telefon va fi folosit doar pentru această verificare unică."
@@ -4308,7 +4314,7 @@
         "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
-        "Sunteți ultimul participant care a rămas cu panoul de desenare. Când veți pleca, acesta va fi șters."
+        "Ați rămas ultima persoană care mai are panoul de desenare. Când plecați, acesta va fi șters."
       ]
     },
     "Keyboard key": {
@@ -4377,7 +4383,7 @@
         "Text"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ],
       "Zoom in": [
         "Mărire"
@@ -4425,7 +4431,7 @@
         "Permitere ca participanții să revină în sala principală"
       ],
       "Anyone with the link can join": [
-        "Oricine are legătura web poate participa"
+        "Oricine are linkul poate participa"
       ],
       "Assignment": [
         "Atribuire"
@@ -4440,7 +4446,7 @@
         "Audio: ${ microphoneLabel }"
       ],
       "Authenticator app": [
-        "Aplicația Authenticator"
+        "Aplicație de autentificare"
       ],
       "Auto-detect": [
         "Autodetectare"
@@ -4464,16 +4470,16 @@
         "Sală separată"
       ],
       "Browser": [
-        "Navigator"
+        "Browser"
       ],
       "Browser version": [
-        "Versiune navigator"
+        "Versiune browser"
       ],
       "Camera Active": [
         "Cameră activă"
       ],
       "Category": [
-        "Categoria"
+        "Categorie"
       ],
       "Client": [
         "Client"
@@ -4491,7 +4497,7 @@
         "Copiere toate evenimentele de activitate"
       ],
       "Copy invite link": [
-        "Copiere legătură web invitație"
+        "Copiere link invitație"
       ],
       "Create meeting options": [
         "Opțiuni de creare conferință"
@@ -4503,13 +4509,13 @@
         "Fundal ${ BRAND_NAME } întunecat"
       ],
       "Debug": [
-        "Depanare"
+        "Remediere erori"
       ],
       "Delete": [
         "Ștergere"
       ],
       "Delete recovery-related information.": [
-        "Ștergere informații privind recuperarea."
+        "Ștergere informații privind recuperarea"
       ],
       "Disabled": [
         "Dezactivat"
@@ -4518,7 +4524,7 @@
         "Nu se repetă"
       ],
       "Don’t show this message again": [
-        "Nu arătați din nou acest mesaj"
+        "Nu afișați din nou acest mesaj"
       ],
       "Download .ics": [
         "Descărcare .ics"
@@ -4527,22 +4533,22 @@
         "Se descarcă ${ attachment.name }"
       ],
       "Email address": [
-        "Adresă e-mail"
+        "Adresă de e-mail"
       ],
       "Emoji picker": [
-        "Selector emoticon"
+        "Selector de emoji"
       ],
       "Emoji reactions": [
         "Reacții cu emoticoane"
       ],
       "Enabled": [
-        "Activă"
+        "Active"
       ],
       "End date": [
-        "Dată sfârșit"
+        "Data de sfârșit"
       ],
       "End time": [
-        "Timp oprire"
+        "Ora de încheiere"
       ],
       "Ended": [
         "Încheiată"
@@ -4569,7 +4575,7 @@
         "Umplere"
       ],
       "Google Calendar": [
-        "Calendar Google"
+        "Google Calendar"
       ],
       "Hide password": [
         "Ascundere parolă"
@@ -4620,7 +4626,7 @@
         "ID conferință"
       ],
       "Meeting link": [
-        "Legătură web conferință"
+        "Link conferință"
       ],
       "Mention a participant": [
         "Menționare participant"
@@ -4659,7 +4665,7 @@
         "Versiune sistem de operare"
       ],
       "Outlook Calendar": [
-        "Calendar Outlook"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Control participanți"
@@ -4671,7 +4677,7 @@
         "Număr de telefon"
       ],
       "Preview": [
-        "Examinare"
+        "Previzualizare"
       ],
       "Raw": [
         "Brut"
@@ -4683,10 +4689,10 @@
         "Reacții"
       ],
       "Remember my name on this device": [
-        "Reține-mi numele pe acest dispozitiv"
+        "Rețineți numele meu pe acest dispozitiv"
       ],
       "Repeat event": [
-        "Eveniment repetat"
+        "Repetare eveniment"
       ],
       "Reply": [
         "Răspuns"
@@ -4701,7 +4707,7 @@
         "Numele sălii ${ roomNumber }"
       ],
       "Save my name on this device": [
-        "Salvează-mi numele pe acest dispozitiv"
+        "Salvați numele meu pe acest dispozitiv"
       ],
       "Schedule meeting": [
         "Planificare conferință"
@@ -4728,7 +4734,7 @@
         "Dată început"
       ],
       "Start time": [
-        "Timp activare"
+        "Ora de începere"
       ],
       "Subscribed": [
         "Abonat"
@@ -4737,10 +4743,10 @@
         "Informații sistem"
       ],
       "Timer in minutes": [
-        "Cronometru în minute"
+        "Temporizator în minute"
       ],
       "Track SID": [
-        "Urmărire SID"
+        "SID pistă"
       ],
       "unknown": [
         "necunoscut"
@@ -4755,10 +4761,10 @@
         "Folosire sursă cameră live"
       ],
       "Use simple selfie segmentation": [
-        "Folosire segmentată simplă a autoportretelor"
+        "Folosire segmentare simplă a autoportretelor"
       ],
       "Use waiting room with a paid plan": [
-        "Folosiți săli de așteptare cu un abonament plătit"
+        "Folosiți sala de așteptare cu un plan cu plată"
       ],
       "Verification code": [
         "Cod de verificare"
@@ -4779,7 +4785,7 @@
         "Meniu panou de desenare"
       ],
       "Your password (admin)": [
-        "Parola dvs. (administrator)"
+        "Parola dumneavoastră (administrator)"
       ],
       "Your password (trusted contact)": [
         "Parola dvs. (contact aprobat)"
@@ -4787,13 +4793,13 @@
     },
     "Link": {
       "clearing your browser cache": [
-        "golind bufferul navigatorului web"
+        "ștergerea memoriei cache a browserului"
       ],
       "download": [
         "descărcați"
       ],
       "Learn more": [
-        "Detalii"
+        "Aflați mai multe"
       ],
       "privacy policy": [
         "politica de confidențialitate"
@@ -4802,10 +4808,10 @@
         "Solicitați o invitație"
       ],
       "Sign in": [
-        "Autentificare"
+        "Conectare"
       ],
       "terms and conditions": [
-        "termenii și condițiile"
+        "condiții"
       ],
       "What’s this?": [
         "Ce este asta?"
@@ -4834,7 +4840,7 @@
         "Cafea"
       ],
       "Cowboy": [
-        "Văcar"
+        "Cowboy"
       ],
       "Encrypt": [
         "Criptare"
@@ -4885,10 +4891,10 @@
         "Căutare"
       ],
       "Sit": [
-        "Așază-te"
+        "Șezi"
       ],
       "Slay": [
-        "Ucigaş"
+        "Tare"
       ],
       "Sleepy": [
         "Somnoros"
@@ -4917,16 +4923,16 @@
     },
     "meet": {
       "Create and copy link": [
-        "Creare și copiere legătură web"
+        "Creare și copiere link"
       ],
       "Create new room": [
-        "Creare sală"
+        "Creare sală nouă"
       ],
       "Meeting rooms can be used at any time": [
-        "Sălile de conferințe pot fi folosite oricând"
+        "Sălile de conferințe pot fi folosite oricând."
       ],
       "Save and copy link": [
-        "Salvare și copiere legătură web"
+        "Salvare și copiere link"
       ]
     },
     "meet_2025": {
@@ -4988,7 +4994,7 @@
         "Repetare lunară"
       ],
       "Repeats on the ${ ordinalDay } of each month": [
-        "Repetare ${ ordinalDay } în fiecare lună"
+        "Se repetă în data de ${ ordinalDay } a fiecărei luni"
       ],
       "Repeats weekly": [
         "Repetare săptămânală"
@@ -5018,22 +5024,22 @@
         "În curând"
       ],
       "Copied to clipboard": [
-        "S-a copiat în memorie."
+        "Copiat în clipboard"
       ],
       "Link copied to clipboard": [
-        "Legătura a fost copiată în memorie."
+        "Link copiat în clipboard"
       ],
       "Link couldn’t be copied. Copy it from My rooms.": [
-        "Legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
+        "Linkul nu a putut fi copiat. Copiați-l din „Sălile mele”."
       ],
       "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
-        "Sala s-a creat, dar legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
+        "Sala s-a creat, dar linkul nu a putut fi copiat. Copiați-l din „Sălile mele”."
       ],
       "Room name updated": [
         "Numele sălii s-a actualizat."
       ],
       "Successfully rotated your personal meeting": [
-        "V-ați rotit cu succes conferința personală."
+        "Conferința personală a fost rotită."
       ],
       "Thanks! Your feedback has been submitted.": [
         "Vă mulțumim! Feedback-ul a fost trimis."
@@ -5070,7 +5076,7 @@
         "Alții nu m-au putut auzi"
       ],
       "Others couldn't see my video": [
-        "Ceilalți nu mi-ai putut vedea imaginea"
+        "Ceilalți nu mi-au putut vedea imaginea video"
       ],
       "The presentation was blurry": [
         "Prezentarea a fost neclară"
@@ -5087,13 +5093,13 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Utilizatorii neprivați pot fi promovați la funcția de administrator atunci când au chei de configurare."
+        "Utilizatorii neprivați pot fi promovați la funcția de administrator atunci când și-au configurat cheile."
       ],
       "Organization key does not exist.": [
         "Cheia organizației nu există."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Cheia organizației trebuie activată pentru a acorda drepturi administrative."
+        "Cheia organizației trebuie activată pentru a acorda drepturi de administrator."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Permisiune refuzată, drepturile de administrator au fost restricționate."
@@ -5108,10 +5114,10 @@
         "Trebuie să ștergeți toate grupurile înainte de a genera o cheie nouă pentru organizație."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Trebuie să faceți privați toți utilizatorii înainte de a genera o cheie nouă pentru organizație."
+        "Trebuie să setați toți utilizatorii ca privați înainte de a genera o cheie nouă pentru organizație."
       ],
       "You need access to the organization key to perform this operation.": [
-        "Aveți nevoie de accesul la cheia organizației pentru a efectua această operație."
+        "Aveți nevoie de acces la cheia organizației pentru a efectua această operație."
       ]
     },
     "Placeholder": {
@@ -5119,7 +5125,7 @@
         "Modalitate de contactare"
       ],
       "Add a caption...": [
-        "Adăugați un titlu..."
+        "Adăugați o legendă..."
       ],
       "E.g., ": [
         "Ex.: "
@@ -5143,7 +5149,7 @@
         "Parola"
       ],
       "Please describe the problem and include any error messages": [
-        "Descrieți problema incluzând și mesajele de eroare care apar."
+        "Descrieți problema și includeți orice mesaje de eroare."
       ],
       "Reply...": [
         "Răspuns..."
@@ -5195,7 +5201,7 @@
         "Administrator securitate"
       ],
       "User Admin": [
-        "Administrare utilizatori"
+        "Administrator utilizatori"
       ]
     },
     "Safety review": {
@@ -5205,7 +5211,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Înscrierea nu o fost finalizată corect."
+        "Conectarea nu a fost finalizată."
       ]
     },
     "Select search results": {
@@ -5218,7 +5224,7 @@
         "Deconectare"
       ],
       "Stay signed in": [
-        "Nu mă deconectez"
+        "Nu vă deconectați"
       ]
     },
     "session_recovery:sign_out:info": {
@@ -5274,10 +5280,10 @@
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "Accesare planuri abonamente"
+        "Accesați planurile de abonament"
       ],
       "Upgrade": [
-        "Modificare"
+        "Faceți upgrade"
       ]
     },
     "sso": {
@@ -5285,10 +5291,10 @@
         "Conectare"
       ],
       "Sign in to your organization": [
-        "Autentificare în organizație"
+        "Conectare la organizație"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Pagina va fi redirecționată spre furnizorul autentificării unice (SSO)."
+        "Vă redirecționăm către furnizorul terț de SSO."
       ]
     },
     "Status": {
@@ -5315,7 +5321,7 @@
         "Cod trimis la ${ methodTo }"
       ],
       "Email address copied to clipboard": [
-        "Adresa de e-mail a fost copiată în memorie"
+        "Adresa de e-mail a fost copiată în clipboard"
       ],
       "Problem reported": [
         "Problemă raportată"
@@ -5360,7 +5366,7 @@
         "Toți participanții"
       ],
       "Allow camera ": [
-        "Permitere cameră"
+        "Permitere cameră "
       ],
       "Allow camera and microphone": [
         "Permitere cameră și microfon"
@@ -5372,13 +5378,13 @@
         "Permitere înregistrare ecran"
       ],
       "Are you sure you want to close the preview?": [
-        "Închideți examinarea?"
+        "Sigur doriți să închideți previzualizarea?"
       ],
       "Are you sure?": [
         "Confirmați?"
       ],
       "Assign a new host": [
-        "Desemnare o gazdă nouă"
+        "Desemnare gazdă nouă"
       ],
       "Audio and video are blocked": [
         "Audio și video sunt blocate"
@@ -5399,19 +5405,19 @@
         "Fundal"
       ],
       "Background blur preview": [
-        "Examinare estompare fundal"
+        "Previzualizare estompare fundal"
       ],
       "Backgrounds": [
         "Fundaluri"
       ],
       "Blur and personal": [
-        "Estompare și personale"
+        "Estompare și fundaluri personale"
       ],
       "Breakout rooms": [
         "Săli separate"
       ],
       "Browser not supported": [
-        "Navigator web neacceptat"
+        "Browser neacceptat"
       ],
       "Camera and microphone are blocked": [
         "Camera și microfonul sunt blocate"
@@ -5423,7 +5429,7 @@
         "Apelul nu s-a putut conecta"
       ],
       "Can’t join from this browser": [
-        "Nu puteți participa din acest navigator web"
+        "Nu puteți participa din acest browser"
       ],
       "Captcha": [
         "CAPTCHA"
@@ -5432,7 +5438,7 @@
         "Conversație"
       ],
       "Clear whiteboard?": [
-        "Goliți tabla?"
+        "Goliți panoul de desenare?"
       ],
       "Constants": [
         "Constante"
@@ -5444,16 +5450,16 @@
         "Conferința nu a putut fi pornită"
       ],
       "Create new room": [
-        "Creare sală"
+        "Creare sală nouă"
       ],
       "Custom background tester": [
-        "Testare fundal personal"
+        "Testare fundal personalizat"
       ],
       "Date": [
         "Data"
       ],
       "Debug Overlay": [
-        "Panou de depanare"
+        "Panou de remediere erori"
       ],
       "Delete recording?": [
         "Ștergeți înregistrarea?"
@@ -5462,16 +5468,16 @@
         "Afișare"
       ],
       "End meeting for everyone?": [
-        "Încheiați conferința pentru toată lumea?"
+        "Încheiați întâlnirea pentru toată lumea?"
       ],
       "Epoch": [
-        "Epoca"
+        "Epoch"
       ],
       "Epoch ${ prevLog.epoch } → ${ log.epoch }": [
-        "Epoca ${ prevLog.epoch } → ${ log.epoch }"
+        "Epoch ${ prevLog.epoch } → ${ log.epoch }"
       ],
       "Error at epoch ${ log.epoch }": [
-        "Eroare la epoca ${ log.epoch }"
+        "Eroare la Epoch ${ log.epoch }"
       ],
       "Firefox can’t record your screen": [
         "Firefox nu vă poate înregistra ecranul"
@@ -5501,7 +5507,7 @@
         "Cod de verificare nevalid"
       ],
       "Invite link": [
-        "Link web de invitație"
+        "Link de invitație"
       ],
       "Join a meeting": [
         "Participare la conferință"
@@ -5513,7 +5519,7 @@
         "Solicitare de participare expirată"
       ],
       "Joined at epoch ${ log.epoch }": [
-        "Alăturat la epoca ${ log.epoch }"
+        "S-a alăturat la Epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
         "Vă alăturați conferinței cu încă ${ participantCount } participant…",
@@ -5554,7 +5560,7 @@
         "Mesaj de la gazdă"
       ],
       "Messaging Layer Security": [
-        "Securitatea stratului de mesagerie"
+        "Messaging Layer Security"
       ],
       "Microphone is blocked": [
         "Microfonul este blocat"
@@ -5575,16 +5581,16 @@
         "Nu așteaptă nimeni"
       ],
       "No results found": [
-        "Nu s-au găsit rezultate."
+        "Nu s-au găsit rezultate"
       ],
       "No screen or window found": [
         "Nu s-au găsit ecrane sau ferestre"
       ],
       "Open external link": [
-        "Deschidere legătură web externă"
+        "Deschidere link extern"
       ],
       "Participant counts don’t match": [
-        "Numărul de participanți nu corespunde."
+        "Numărul de participanți nu corespunde"
       ],
       "Participants": [
         "Participanți"
@@ -5602,7 +5608,7 @@
         "Se pregătește înregistrarea…"
       ],
       "Preview": [
-        "Examinare"
+        "Previzualizare"
       ],
       "Publications": [
         "Publicări"
@@ -5617,7 +5623,7 @@
         "Înregistrare cameră brută vs estompată"
       ],
       "Record this meeting": [
-        "Înregistrare această conferință"
+        "Înregistrarea acestei conferințe"
       ],
       "Recordings": [
         "Înregistrări"
@@ -5635,7 +5641,7 @@
         "Planificare conferință"
       ],
       "Screen share failed": [
-        "Partajarea ecranului a eșuat"
+        "Partajarea ecranului nu a reușit"
       ],
       "Screen share is blocked": [
         "Partajarea ecranului este blocată"
@@ -5674,10 +5680,10 @@
         "Titlu"
       ],
       "To preview this spreadsheet, download it.": [
-        "Pentru a examina această foaie de calcul, descărcați-o."
+        "Pentru a previzualiza această foaie de calcul, descărcați-o."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+        "Pentru a previzualiza această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
       ],
       "Two-factor authentication": [
         "Autentificare cu doi factori"
@@ -5692,7 +5698,7 @@
         "Folosiți microfonul?"
       ],
       "Verify it’s you": [
-        "Verificați-vă autenticitatea"
+        "Verificați-vă identitatea"
       ],
       "Video and audio": [
         "Video și audio"
@@ -5716,7 +5722,7 @@
         "Înregistrarea este pregătită"
       ],
       "You’re offline": [
-        "Conexiune lipsă"
+        "Dispozitivul este deconectat"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5726,7 +5732,7 @@
     },
     "Tooltip": {
       "Generate a new meeting link. The current link will stop working.": [
-        "Generați o legătură web pentru conferință. Legătura web actuală nu va mai funcționa."
+        "Generați un link nou pentru conferință. Linkul actual nu va mai funcționa."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Asistență instantanee prin IA, expert uman la îndemână!"
@@ -5744,7 +5750,7 @@
         "Opriți partajarea ecranului pentru a schimba această setare."
       ],
       "You can generate a new meeting link once per day.": [
-        "Puteți genera o legătură web de conferință o dată pe zi."
+        "Puteți genera un link nou pentru conferință o dată pe zi."
       ]
     },
     "unprivatization": {
@@ -5754,16 +5760,19 @@
     },
     "user_modal": {
       "This user gets administrator rights the next time they sign in.": [
-        "Acest utilizator primește drepturi de administrator la următoarea autentificare."
+        "Acest utilizator primește drepturi de administrator la următoarea conectare."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Treceți la un plan care suportă roluri de administrator."
+        "Faceți upgrade la un plan care acceptă roluri de administrator."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Nu puteți modifica rolul de administrator al organizației în timp ce v-ați conectat ca un alt utilizator. Conectați-vă la propriul cont pentru a efectua modificarea."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Nu vă puteți modifica propriile roluri. Rugați un alt administrator să le modifice."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Vei putea atribui roluri după ce utilizatorul a acceptat invitația."
+        "Veți putea atribui roluri după ce utilizatorul a acceptat invitația."
       ]
     },
     "Validation": {
@@ -5773,9 +5782,9 @@
         "Parola trebuie să conțină cel puțin ${ MIN_PASSWORD_LENGTH } de caractere"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Încercați un nume de utilizator mai scurt (max ${ n } caractere)",
-        "Încercați un nume de utilizator mai scurt (max ${ n } caractere)",
-        "Încercați un nume de utilizator mai scurt (max ${ n } caractere)"
+        "Încercați un nume de utilizator mai scurt (cel mult ${ n } caracter)",
+        "Încercați un nume de utilizator mai scurt (cel mult ${ n } caractere)",
+        "Încercați un nume de utilizator mai scurt (cel mult ${ n } de caractere)"
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -5788,13 +5797,13 @@
         "Conexiunea durează mai mult decât se aștepta"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Rapoartele nu sunt criptate bilateral. Nu trimiteți informații confidențiale."
+        "Rapoartele nu sunt criptate de la un capăt la altul. Nu trimiteți informații sensibile."
       ],
       "Trying another route…": [
         "Se încearcă altă rută…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom reveni online."
+        "Din păcate, nu suntem conectați în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom fi din nou conectați."
       ]
     }
   }

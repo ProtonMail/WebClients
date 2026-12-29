@@ -5,14 +5,32 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "ещё ${ hiddenCount } участник",
+        "ещё ${ hiddenCount } участника",
+        "ещё ${ hiddenCount } участников",
+        "ещё ${ hiddenCount } участника"
+      ],
       "(opens in new tab)": [
         "(открывается в новой вкладке)"
+      ],
+      "Camera off": [
+        "Камера выключена"
       ],
       "camera off": [
         "камера выключена"
       ],
+      "Camera on": [
+        "Камера включена"
+      ],
       "camera on": [
         "камера включена"
+      ],
+      "hand raised": [
+        "рука поднята"
+      ],
+      "host": [
+        "организатор"
       ],
       "Meeting controls": [
         "Элементы управления встречей"
@@ -20,31 +38,61 @@
       "microphone muted": [
         "микрофон выключен"
       ],
+      "Microphone muted": [
+        "Микрофон отключён"
+      ],
+      "Microphone on": [
+        "Микрофон включён"
+      ],
       "microphone on": [
-        "микрофон включен"
+        "микрофон включён"
+      ],
+      "Participants": [
+        "Участники"
+      ],
+      "speaking": [
+        "говорит"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Своё изображение. Используйте стрелки или касание, чтобы переместить его в другой угол."
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "Файл ${ file.name } прикреплён"
+      ],
+      "${ file.name } ready to send": [
+        "Файл ${ file.name } готов к отправке."
+      ],
       "${ name } joined the meeting": [
-        "${ name } присоединился к встрече"
+        "${ name } присоединяется к встрече"
       ],
       "${ name } left the meeting": [
-        "${ name } покинул встречу"
+        "${ name } покидает встречу"
       ],
       "${ name } lowered their hand": [
-        "${ name } опустил руку"
+        "${ name } опускает руку"
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } упоминает вас: ${ message }"
       ],
       "${ name } raised their hand": [
-        "${ name } поднял руку"
+        "${ name } поднимает руку"
       ],
       "${ name } reacted with ${ emoji }": [
-        "${ name } отреагировал: ${ emoji }"
+        "${ name } реагирует с помощью ${ emoji }"
       ],
       "${ name } says: ${ message }": [
         "${ name } говорит: ${ message }"
       ],
       "${ name }: ${ message }": [
         "${ name }: ${ message }"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "Доступен ${ suggestionCount } вариант упоминания",
+        "Доступно ${ suggestionCount } варианта упоминания",
+        "Доступно ${ suggestionCount } вариантов упоминания",
+        "Доступно ${ suggestionCount } варианта упоминания"
       ],
       "A participant joined the meeting": [
         "Участник присоединился к встрече"
@@ -61,14 +109,65 @@
       "A participant reacted with ${ emoji }": [
         "Участник отреагировал: ${ emoji }"
       ],
+      "Background effect turned off": [
+        "Эффект фона отключён"
+      ],
+      "Background removed": [
+        "Фон удалён"
+      ],
+      "Beach landscape background applied": [
+        "Применён фон «Пляжный пейзаж»"
+      ],
+      "Blurred background applied": [
+        "Размытие фона включено"
+      ],
+      "Blurred office background applied": [
+        "Применён размытый офисный фон"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Сессионные комнаты закроются менее чем через 10 секунд"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Сессионные залы закроются менее чем через минуту."
+      ],
       "Connection lost. Reconnecting…": [
         "Подключение прервано. Переподключение…"
+      ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "Применён тёмный фон ${ BRAND_NAME }"
+      ],
+      "Disconnected from the meeting": [
+        "Подключение к встрече потеряно"
+      ],
+      "Library background applied": [
+        "Применён фон из библиотеки"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "Применён светлый фон ${ BRAND_NAME }"
+      ],
+      "Live captions allowed for this meeting": [
+        "Живые субтитры разрешены для этой встречи"
+      ],
+      "Live captions turned off": [
+        "Субтитры в реальном времени отключены"
+      ],
+      "Live captions turned off for this meeting": [
+        "Живые субтитры отключены для этой встречи"
+      ],
+      "Live captions turned on": [
+        "Живые субтитры включены"
+      ],
+      "Mountain landscape background applied": [
+        "Применён фон «Горный пейзаж»"
       ],
       "New chat message: ${ message }": [
         "Новое сообщение в чате: ${ message }"
       ],
       "Now starting recording": [
         "Запуск записи"
+      ],
+      "Reconnected": [
+        "Подключение восстановлено"
       ],
       "Recording saved": [
         "Запись сохранена"
@@ -83,7 +182,7 @@
         "Демонстрация экрана запущена"
       ],
       "Screen share started by ${ name }": [
-        "Демонстрацию экрана запустил пользователь ${ name }"
+        "Демонстрацию экрана запустил пользователь ${ name }."
       ],
       "Screen share stopped": [
         "Демонстрация экрана остановлена"
@@ -107,7 +206,7 @@
         "Встреча завершится через 10 минут"
       ],
       "The meeting will end in 15 seconds": [
-        "Встреча завершится через 15 секунд"
+        "Встреча завершится через 15 секунд."
       ],
       "The meeting will end in 5 minutes": [
         "Встреча завершится через 5 минут"
@@ -121,13 +220,31 @@
       "You have been muted by the host": [
         "Ваш микрофон был выключен организатором"
       ],
+      "You were mentioned: ${ message }": [
+        "Вас упомянули: ${ message }"
+      ],
       "Your camera has been turned off by the host": [
         "Ваша камера была выключена организатором"
+      ],
+      "Your own background applied": [
+        "Применён собственный фон"
+      ],
+      "You’re back in the main room": [
+        "Вы вернулись в основной зал."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы в комнате ${ roomLabel }"
       ]
     },
     "Action": {
       "${ BRAND_NAME } shop": [
         "Магазин «${ BRAND_NAME }»"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } новое упоминание",
+        "${ newMentionCount } новых упоминания",
+        "${ newMentionCount } новых упоминаний",
+        "${ newMentionCount } нового упоминания"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } новое",
@@ -141,6 +258,9 @@
       "Add another account": [
         "Добавить другой аккаунт"
       ],
+      "Add your own background": [
+        "Добавить свой фон"
+      ],
       "Admit ${ participantName }": [
         "Допустить ${ participantName }"
       ],
@@ -150,8 +270,14 @@
       "Allow access": [
         "Разрешить доступ"
       ],
+      "Allow live captions": [
+        "Разрешить живые субтитры"
+      ],
+      "Allow whiteboard": [
+        "Разрешить использование доски"
+      ],
       "Anyone with the link can join immediately": [
-        "Любой пользователь со ссылкой может присоединиться сразу"
+        "Любой пользователь со ссылкой может присоединиться сразу."
       ],
       "Applied": [
         "Применено"
@@ -165,8 +291,11 @@
       "Assign new host": [
         "Назначить нового организатора"
       ],
+      "Attach a file": [
+        "Прикрепить файл"
+      ],
       "Attach screenshot(s)": [
-        "Вложить снимок(ки) экрана"
+        "Вложить снимки экрана"
       ],
       "Authenticate": [
         "Аутентификация"
@@ -174,17 +303,38 @@
       "Back": [
         "Назад"
       ],
+      "Backgrounds and effects": [
+        "Фоны и эффекты"
+      ],
+      "Blur background": [
+        "Размытие фона"
+      ],
+      "Breakout rooms": [
+        "Сессионные комнаты"
+      ],
       "Cancel": [
         "Отменить"
+      ],
+      "Cancel upload": [
+        "Отменить загрузку"
       ],
       "Change password": [
         "Изменить пароль"
       ],
+      "Chat": [
+        "Чат"
+      ],
       "Chat with us": [
-        "Поговорите с нами"
+        "Поговорить с нами"
+      ],
+      "Clear whiteboard": [
+        "Очистить доску"
       ],
       "Close": [
         "Закрыть"
+      ],
+      "Close breakout rooms": [
+        "Закрыть сессионные комнаты"
       ],
       "Close preview": [
         "Закрыть предпросмотр"
@@ -195,8 +345,17 @@
       "Close this banner": [
         "Закрыть этот баннер"
       ],
+      "Close whiteboard": [
+        "Закрыть доску"
+      ],
       "Continue": [
         "Продолжить"
+      ],
+      "Continue without it": [
+        "Продолжить без устройства"
+      ],
+      "Continue without them": [
+        "Продолжить без них"
       ],
       "Copy address": [
         "Копировать адрес"
@@ -228,14 +387,20 @@
       "Create meeting": [
         "Создать встречу"
       ],
+      "Debug overlay": [
+        "Оверлей отладки"
+      ],
       "Delete": [
         "Удалить"
       ],
       "Deny": [
-        "Отклонить"
+        "Запретить"
       ],
       "Deny ${ participantName }": [
-        "Отклонить ${ participantName }"
+        "Запретить: ${ participantName }"
+      ],
+      "Desync audio output": [
+        "Рассинхронизировать аудиовыход"
       ],
       "Details": [
         "Информация"
@@ -255,8 +420,17 @@
       "Dismiss": [
         "Отклонить"
       ],
+      "Dismiss message from the host": [
+        "Отклонить сообщение от организатора"
+      ],
+      "Dismiss new mentions": [
+        "Отклонить новые упоминания"
+      ],
       "Dismiss new messages": [
         "Скрыть новые сообщения"
+      ],
+      "Dismiss notification": [
+        "Отклонить уведомление"
       ],
       "Don't show this again": [
         "Больше не показывать это"
@@ -267,8 +441,14 @@
       "Download": [
         "Скачать"
       ],
+      "Download ${ attachment.name }": [
+        "Скачать ${ attachment.name }"
+      ],
+      "Download app": [
+        "Скачать приложение"
+      ],
       "Download local participant report": [
-        "Скачать отчет о локальном участнике"
+        "Скачать отчёт о локальном участнике"
       ],
       "Download logs": [
         "Скачать журналы"
@@ -289,7 +469,7 @@
         "Изменить"
       ],
       "Edit email address": [
-        "Изменить адрес эл. почты"
+        "Изменить адрес электронной почты"
       ],
       "Edit phone number": [
         "Изменить номер телефона"
@@ -309,6 +489,12 @@
       "End meeting for all": [
         "Завершить встречу для всех"
       ],
+      "Export image": [
+        "Экспортировать изображение"
+      ],
+      "Fail audio output pin": [
+        "Вызвать сбой привязки аудиовыхода"
+      ],
       "Fit to window": [
         "Вписать в окно"
       ],
@@ -318,6 +504,9 @@
       "Full size": [
         "Полный размер"
       ],
+      "Gallery": [
+        "Галерея"
+      ],
       "Generate a new meeting link.": [
         "Создать новую ссылку на встречу."
       ],
@@ -325,7 +514,13 @@
         "Перейти на Meet Professional"
       ],
       "Get verification code": [
-        "Получить проверочный код"
+        "Получить код подтверждения"
+      ],
+      "Getting ready...": [
+        "Подготовка…"
+      ],
+      "Go to today": [
+        "Перейти к сегодняшнему дню"
       ],
       "Help and feedback": [
         "Помощь и обратная связь"
@@ -339,8 +534,14 @@
       "Hide participants": [
         "Скрыть участников"
       ],
+      "Hide preview": [
+        "Скрыть предпросмотр"
+      ],
       "Hide timezones": [
         "Скрыть часовые пояса"
+      ],
+      "Incoming video": [
+        "Входящее видео"
       ],
       "Insert emoji": [
         "Вставить эмодзи"
@@ -348,11 +549,23 @@
       "Join": [
         "Присоединиться"
       ],
+      "Join ${ roomLabel }": [
+        "Присоединиться к сессионному залу «${ roomLabel }»"
+      ],
+      "Join and leave sounds": [
+        "Звуки входа и выхода"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "Присоединиться из приложения ${ MEET_APP_NAME }"
+      ],
+      "Join in browser": [
+        "Присоединиться в браузере"
+      ],
       "Join meeting": [
         "Присоединиться к встрече"
       ],
       "Join with a link": [
-        "Войти по ссылке"
+        "Присоединиться по ссылке"
       ],
       "Kick out": [
         "Удалить"
@@ -360,26 +573,47 @@
       "Kick out ${ participantName }": [
         "Удалить ${ participantName }"
       ],
+      "Layout": [
+        "Вид"
+      ],
       "Learn more": [
         "Подробнее"
       ],
       "Leave": [
-        "Оставить"
+        "Покинуть"
       ],
       "Leave meeting": [
         "Покинуть встречу"
       ],
+      "Live captions": [
+        "Субтитры в реальном времени"
+      ],
       "Lock meeting": [
         "Заблокировать встречу"
+      ],
+      "Log audio output state": [
+        "Записать состояние аудиовыхода в журнал"
       ],
       "Lower hand": [
         "Опустить руку"
       ],
       "Mark as favorite": [
-        "Отметить как избранное"
+        "Пометить как избранное"
+      ],
+      "Meeting debug": [
+        "Отладка встречи"
+      ],
+      "Meeting info": [
+        "Информация о встрече"
+      ],
+      "Meeting timer": [
+        "Таймер встречи"
       ],
       "Minimize preview": [
         "Свернуть предпросмотр"
+      ],
+      "Mirror self view": [
+        "Зеркально отражать своё изображение"
       ],
       "More info": [
         "Подробнее"
@@ -391,10 +625,16 @@
         "Дополнительные параметры"
       ],
       "More options for accounts": [
-        "Больше настроек для аккаунтов"
+        "Дополнительные действия с аккаунтами"
+      ],
+      "More reactions": [
+        "Другие реакции"
       ],
       "Move": [
         "Переместить"
+      ],
+      "Move ${ participantName }": [
+        "Переместить ${ participantName }"
       ],
       "Mute ${ participantName }": [
         "Выключить микрофон для ${ participantName }"
@@ -405,6 +645,9 @@
       "Next page": [
         "Следующая страница"
       ],
+      "No effect": [
+        "Без эффекта"
+      ],
       "Noise cancellation": [
         "Шумоподавление"
       ],
@@ -414,17 +657,47 @@
       "Open": [
         "Открыть"
       ],
+      "Open ${ name }": [
+        "Открыть ${ name }"
+      ],
+      "Open breakout rooms": [
+        "Открыть комнаты"
+      ],
       "Open link": [
         "Открыть ссылку"
       ],
+      "Open mention from ${ senderName } in chat": [
+        "Открыть упоминание от ${ senderName } в чате"
+      ],
+      "Open picture-in-picture": [
+        "Открыть картинку в картинке"
+      ],
+      "Open whiteboard": [
+        "Открыть доску"
+      ],
+      "Participants": [
+        "Участники"
+      ],
       "Participants join after you approve them": [
-        "Участники присоединяются после вашего одобрения"
+        "Участники присоединяются после вашего одобрения."
       ],
       "Paste": [
         "Вставить"
       ],
       "Pause": [
-        "Пауза"
+        "Приостановить"
+      ],
+      "Play ${ name }": [
+        "Воспроизвести ${ name }"
+      ],
+      "Playing back...": [
+        "Воспроизведение…"
+      ],
+      "Playing sound...": [
+        "Воспроизведение звука…"
+      ],
+      "Preview logs": [
+        "Предпросмотр журналов"
       ],
       "Previous month": [
         "Предыдущий месяц"
@@ -434,6 +707,9 @@
       ],
       "Raise hand": [
         "Поднять руку"
+      ],
+      "Re-apply audio output": [
+        "Повторно применить аудиовыход"
       ],
       "React with ${ emoji }": [
         "Отреагировать с помощью ${ emoji }"
@@ -450,11 +726,20 @@
       "Record": [
         "Записать"
       ],
+      "Recording": [
+        "Запись"
+      ],
+      "Recording your microphone...": [
+        "Идёт запись с микрофона…"
+      ],
       "Refer a friend": [
         "Порекомендуйте другу"
       ],
       "Refresh audio and video tracks": [
         "Обновить аудио- и видеодорожки"
+      ],
+      "Refresh page": [
+        "Обновить страницу"
       ],
       "Refresh screen share track": [
         "Обновить дорожку демонстрации экрана"
@@ -471,8 +756,14 @@
       "Reload": [
         "Перезагрузить"
       ],
+      "Remove ${ name }": [
+        "Удалить ${ name }"
+      ],
+      "Remove attachment": [
+        "Удалить вложение"
+      ],
       "Remove from favorites": [
-        "Убрать из избранных"
+        "Удалить из избранного"
       ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Удалить реакцию ${ emoji }, ${ identities.length } реакция",
@@ -499,7 +790,7 @@
         "Повторно отправить код"
       ],
       "Reset to defaults": [
-        "Сбросить по умолчанию"
+        "Сбросить к значениям по умолчанию"
       ],
       "Restore": [
         "Восстановить"
@@ -512,6 +803,9 @@
       ],
       "Return to dashboard": [
         "Вернуться на панель управления"
+      ],
+      "Return to main room": [
+        "Вернуться в основной зал"
       ],
       "Room": [
         "Комната"
@@ -531,14 +825,23 @@
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "Запланировать в ${ CALENDAR_APP_NAME }"
       ],
+      "Screen share": [
+        "Демонстрация экрана"
+      ],
       "Search countries": [
         "Поиск стран"
+      ],
+      "Self view": [
+        "Своё изображение"
       ],
       "Send an encrypted message": [
         "Отправить зашифрованное сообщение"
       ],
       "Send reply": [
         "Отправить ответ"
+      ],
+      "Send to all rooms": [
+        "Отправить во все комнаты"
       ],
       "Set as album cover": [
         "Сделать обложкой альбома"
@@ -549,11 +852,23 @@
       "Share": [
         "Поделиться"
       ],
+      "Share screen": [
+        "Поделиться экраном"
+      ],
       "Share via link": [
         "Поделиться по ссылке"
       ],
       "Sharing options": [
         "Параметры совместного доступа"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Показать ${ hiddenReplyCount } предыдущий ответ",
+        "Показать ${ hiddenReplyCount } предыдущих ответа",
+        "Показать ${ hiddenReplyCount } предыдущих ответов",
+        "Показать ${ hiddenReplyCount } предыдущего ответа"
+      ],
+      "Show captions": [
+        "Показать субтитры"
       ],
       "Show options": [
         "Показать параметры"
@@ -563,6 +878,9 @@
       ],
       "Show preview": [
         "Показать предпросмотр"
+      ],
+      "Show preview anyway": [
+        "Всё равно показать предпросмотр"
       ],
       "Show timezones": [
         "Показать часовые пояса"
@@ -574,7 +892,10 @@
         "Выйти"
       ],
       "Sign out of all accounts": [
-        "Выйти из всех учётных записей"
+        "Выйти из всех аккаунтов"
+      ],
+      "Simulate output device loss": [
+        "Имитировать потерю устройства вывода"
       ],
       "Simulate reconnection": [
         "Симулировать переподключение"
@@ -585,11 +906,20 @@
       "Skip to main content": [
         "Перейти к основному содержимому"
       ],
+      "Speaker": [
+        "Докладчик"
+      ],
+      "Special Offer": [
+        "Специальное предложение"
+      ],
       "Start an instant meeting": [
         "Начать быструю встречу"
       ],
       "Start meeting": [
         "Начать встречу"
+      ],
+      "Start meeting in browser": [
+        "Начать встречу в браузере"
       ],
       "Start new meeting": [
         "Начать новую встречу"
@@ -633,17 +963,29 @@
       "Tap to unblock audio playback": [
         "Нажмите, чтобы разблокировать воспроизведение аудио"
       ],
+      "Test microphone": [
+        "Проверить микрофон"
+      ],
+      "Test speakers": [
+        "Проверить динамики"
+      ],
       "The current link will stop working.": [
         "Текущая ссылка перестанет работать."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Переключить ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Transcription": [
+        "Расшифровка"
+      ],
       "Try again": [
-        "Попробовать снова"
+        "Повторить"
       ],
       "Try another method": [
-        "Попробуйте другой способ"
+        "Попробовать другой способ"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
-        "Попробуйте сохранить еще раз. Не удалось сохранить из-за: ${ saveError }"
+        "Попробуйте сохранить ещё раз. Не удалось сохранить из-за: ${ saveError }"
       ],
       "Upgrade": [
         "Улучшить"
@@ -651,8 +993,14 @@
       "Upgrade now": [
         "Улучшить сейчас"
       ],
+      "Upload another image": [
+        "Загрузить другое изображение"
+      ],
       "Upload another video": [
         "Загрузить другое видео"
+      ],
+      "Upload image": [
+        "Загрузить изображение"
       ],
       "Upload video": [
         "Загрузить видео"
@@ -667,10 +1015,10 @@
         "Использовать микрофон"
       ],
       "Use recovery code": [
-        "Использовать код восстановлени"
+        "Использовать код восстановления"
       ],
       "Use waiting room with a paid plan": [
-        "Использовать зал ожидания с платным тарифом"
+        "Использовать зал ожидания с платным тарифом."
       ],
       "Verify": [
         "Подтвердить"
@@ -681,17 +1029,38 @@
       "View": [
         "Посмотреть"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Открыть презентацию от ${ presenterName }"
+      ],
       "View invoice": [
-        "Посмотреть счет"
+        "Посмотреть счёт"
+      ],
+      "View security details": [
+        "Открыть информацию о безопасности"
+      ],
+      "View the presentation": [
+        "Открыть презентацию"
+      ],
+      "View whiteboard": [
+        "Открыть доску"
+      ],
+      "View your presentation": [
+        "Открыть свою презентацию"
+      ],
+      "Virtual backgrounds": [
+        "Виртуальные фоны"
       ],
       "Waiting room": [
         "Зал ожидания"
       ],
       "Waiting room disabled": [
-        "Зал ожидания отключен"
+        "Зал ожидания отключён"
       ],
       "Waiting room enabled": [
-        "Зал ожидания включен"
+        "Зал ожидания включён"
+      ],
+      "Whiteboard": [
+        "Доска"
       ],
       "Zoom in": [
         "Увеличить масштаб"
@@ -700,14 +1069,38 @@
         "Уменьшить масштаб"
       ]
     },
+    "Action for camera": {
+      "Continue without it": [
+        "Продолжить без неё"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Продолжить без него"
+      ]
+    },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "Открыть в ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copy of ${ translatedName }"
+      ]
+    },
     "Alt": {
+      "Allow live captions": [
+        "Разрешить живые субтитры"
+      ],
+      "Allow whiteboard": [
+        "Разрешить использование доски"
+      ],
       "Audio settings": [
         "Настройки аудио"
+      ],
+      "Backgrounds": [
+        "Фоны"
       ],
       "Blur background": [
         "Размытие фона"
@@ -724,14 +1117,32 @@
       "Copy meeting link": [
         "Скопировать ссылку на встречу"
       ],
+      "Debug": [
+        "Выполнить отладку"
+      ],
       "Go to dashboard": [
         "Перейти в панель управления"
+      ],
+      "Incoming video": [
+        "Входящее видео"
+      ],
+      "Join and leave sounds": [
+        "Звуки входа и выхода"
       ],
       "Leave Meeting": [
         "Покинуть встречу"
       ],
+      "Live captions": [
+        "Субтитры в реальном времени"
+      ],
       "Lock meeting": [
         "Заблокировать встречу"
+      ],
+      "Meeting timer": [
+        "Таймер встречи"
+      ],
+      "Mirror self view": [
+        "Зеркально отражать своё изображение"
       ],
       "More options": [
         "Дополнительные параметры"
@@ -746,13 +1157,16 @@
         "Открыть поиск участников"
       ],
       "Participant host control options": [
-        "Параметры управления участниками для организатора"
+        "Параметры управления участником для организатора"
       ],
       "Rotate camera": [
         "Повернуть камеру"
       ],
       "Save my name on this device": [
-        "Сохранить мое имя на этом устройстве"
+        "Сохранить моё имя на этом устройстве"
+      ],
+      "Self view": [
+        "Своё изображение"
       ],
       "Stop recording and download.": [
         "Остановить запись и скачать."
@@ -788,6 +1202,12 @@
       "Audio settings": [
         "Настройки аудио"
       ],
+      "Backgrounds": [
+        "Фоны"
+      ],
+      "Blur and personal": [
+        "Размытие и личные фоны"
+      ],
       "Chat": [
         "Чат"
       ],
@@ -797,11 +1217,17 @@
       "Device settings": [
         "Настройки устройства"
       ],
+      "Layouts": [
+        "Виды"
+      ],
       "Meeting details": [
         "Информация о встрече"
       ],
       "Meeting rooms": [
         "Комнаты для встреч"
+      ],
+      "Microphone input level": [
+        "Уровень сигнала микрофона"
       ],
       "Participants": [
         "Участники"
@@ -817,11 +1243,14 @@
       ],
       "Video settings": [
         "Настройки видео"
+      ],
+      "Virtual backgrounds": [
+        "Виртуальные фоны"
       ]
     },
     "Badge": {
       "Active": [
-        "Активно"
+        "Активен"
       ]
     },
     "Browser": {
@@ -832,6 +1261,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Проблема с ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Проблема в консоли администратора"
       ],
       "Application problem": [
         "Проблема в приложении"
@@ -846,22 +1278,22 @@
         "Проблема календаря"
       ],
       "Connection problem": [
-        "Проблема с соединением"
+        "Проблема с подключением"
       ],
       "Contacts problem": [
         "Проблема контактов"
       ],
       "Custom domain problem": [
-        "Проблема своих доменов"
+        "Проблема с пользовательским доменом"
       ],
       "Docs problem": [
-        "Проблема с документами"
+        "Проблема с Docs"
       ],
       "Drive problem": [
         "Проблема Drive"
       ],
       "Feature request": [
-        "Запрос функционала"
+        "Запрос на добавление функции"
       ],
       "Import / export problem": [
         "Проблема импорта / экспорта"
@@ -873,7 +1305,7 @@
         "Проблема с почтой"
       ],
       "Manual setup problem": [
-        "Проблема при ручной установке"
+        "Проблема с ручной настройкой"
       ],
       "Meet problem": [
         "Проблема с Meet"
@@ -882,7 +1314,7 @@
         "Другая"
       ],
       "Pass problem": [
-        "Проблема с Proton Pass"
+        "Проблема с Pass"
       ],
       "Payments problem": [
         "Проблема с платежами"
@@ -900,7 +1332,7 @@
         "Проблема при регистрации"
       ],
       "Slow speed problem": [
-        "Проблема: низкая скорость соединения"
+        "Проблема с низкой скоростью"
       ],
       "Speed problem": [
         "Проблема со скоростью"
@@ -915,7 +1347,7 @@
         "Проблема VPN"
       ],
       "Website access problem": [
-        "Проблема с доступом к сайту"
+        "Проблема с доступом к веб-сайту"
       ]
     },
     "Checkout row": {
@@ -939,7 +1371,7 @@
         "морковный"
       ],
       "cerise": [
-        "вишневый"
+        "вишнёвый"
       ],
       "cobalt": [
         "кобальтовый"
@@ -1121,7 +1553,7 @@
         "Канада"
       ],
       "Cape Verde": [
-        "Острова Зеленого Мыса"
+        "Кабо-Верде"
       ],
       "Cayman Islands": [
         "Каймановы острова"
@@ -1142,7 +1574,7 @@
         "Остров Рождества"
       ],
       "Cocos (Keeling) Islands": [
-        "Кокосовые (Килинговые) острова"
+        "Кокосовые (Килинг) острова"
       ],
       "Colombia": [
         "Колумбия"
@@ -1175,10 +1607,10 @@
         "Кипр"
       ],
       "Czech Republic": [
-        "Чешская Республика"
+        "Чехия"
       ],
       "Côte d'Ivoire": [
-        "Берег Слоновой Кости"
+        "Кот-д’Ивуар"
       ],
       "Denmark": [
         "Дания"
@@ -1298,7 +1730,7 @@
         "Остров Херд и острова Макдональд"
       ],
       "Holy See (Vatican City State)": [
-        "Святой Престол (Государство-Город Ватикан)"
+        "Святой Престол (Государство-город Ватикан)"
       ],
       "Honduras": [
         "Гондурас"
@@ -1520,7 +1952,7 @@
         "Панама"
       ],
       "Papua New Guinea": [
-        "Папуа-Новая Гвинея"
+        "Папуа — Новая Гвинея"
       ],
       "Paraguay": [
         "Парагвай"
@@ -1607,7 +2039,7 @@
         "Сингапур"
       ],
       "Sint Maarten": [
-        "Сен-Мартен"
+        "Синт-Мартен"
       ],
       "Slovakia": [
         "Словакия"
@@ -1718,7 +2150,7 @@
         "Великобритания"
       ],
       "United States": [
-        "Соединенные Штаты Америки"
+        "Соединённые Штаты Америки"
       ],
       "United States Minor Outlying Islands": [
         "Внешние малые острова США"
@@ -1793,38 +2225,278 @@
       ]
     },
     "Error": {
+      "A message is required when reporting copyright infringement or stolen data": [
+        "При сообщении о нарушении авторских прав или о краже данных необходимо указать сообщение."
+      ],
       "An error occurred": [
         "Произошла ошибка"
       ],
+      "Background blur failed. Turn it off and on again.": [
+        "Не удалось включить размытие фона. Выключите и включите его снова."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Размытие фона не поддерживается в этом браузере"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Фоновые эффекты не поддерживаются в этом браузере"
+      ],
+      "Background failed. Pick it again.": [
+        "Не удалось загрузить фон. Выберите его снова."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Достигнут лимит фонов. Удалите один, чтобы добавить другой."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "Фон не добавлен. Проверьте подключение и повторите попытку."
+      ],
+      "Background not added. Try again.": [
+        "Фон не добавлен. Повторите попытку."
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "Не удалось удалить фон. Проверьте подключение и повторите попытку."
+      ],
+      "Background not removed. Try again.": [
+        "Не удалось удалить фон. Повторите попытку."
+      ],
+      "Background not saved in this browser.": [
+        "Фон не сохранён в этом браузере."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Фоны не загрузились. Сейчас нельзя добавить новые."
+      ],
+      "Bookmark password is not available": [
+        "Пароль закладки недоступен."
+      ],
+      "Breakout rooms are already open": [
+        "Сессионные залы уже открыты."
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Не удалось закрыть сессионные комнаты. Повторите попытку."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Не удалось открыть сессионные залы. Повторите попытку."
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "Камера и микрофон не запустились. Попробуйте включить их снова."
+      ],
+      "Camera blocked": [
+        "Камера заблокирована"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "Камера не запустилась. Попробуйте включить её снова."
+      ],
+      "Cannot add photo to album without a valid name": [
+        "Нельзя добавить фото в альбом без корректного имени."
+      ],
+      "Cannot download a folder": [
+        "Нельзя скачать папку."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Нельзя переместить элемент без корректного имени. Сначала переименуйте элемент."
+      ],
+      "Cannot share root folder": [
+        "Нельзя поделиться корневой папкой."
+      ],
+      "Cannot verify the author of this file": [
+        "Не удаётся проверить автора этого файла."
+      ],
+      "Cannot verify who uploaded this file": [
+        "Не удалось проверить, кто загрузил этот файл."
+      ],
+      "Caption language not changed. Try again.": [
+        "Не удалось изменить язык субтитров. Повторите попытку."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "Достигнут лимит символов. Удалите часть текста, чтобы добавить упоминание."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "Достигнут лимит символов. Удалите часть текста, чтобы добавить эмодзи."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Чат недоступен. Обновите страницу, чтобы снова им пользоваться."
+      ],
+      "Check your audio settings and try again.": [
+        "Проверьте настройки звука и повторите попытку."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "Подключение потеряно. Субтитры снова запустятся, когда подключение восстановится."
+      ],
+      "Copy operation aborted": [
+        "Копирование прервано."
+      ],
+      "Copying item to a non-folder is not allowed": [
+        "Нельзя копировать элемент в объект, не являющийся папкой."
+      ],
+      "Could not download the file": [
+        "Не удалось скачать файл"
+      ],
+      "Could not find an available name": [
+        "Не удалось найти свободное имя."
+      ],
+      "Could not load sharing details": [
+        "Не удалось загрузить информацию об общем доступе."
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Не удалось загрузить предпросмотр изображения: ${ message }."
+      ],
+      "Could not read part of this file: ${ message }": [
+        "Не удалось прочитать часть этого файла: ${ message }."
+      ],
+      "Could not unlock the parent folder": [
+        "Не удалось разблокировать родительскую папку."
+      ],
+      "Could not unlock this item": [
+        "Не удалось разблокировать этот элемент."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Не удалось впустить участника. Повторите попытку."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Не удалось впустить участников. Повторите попытку."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Не удалось запретить участнику доступ. Повторите попытку."
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "Не удалось воспроизвести запись на этом динамике."
+      ],
+      "Couldn’t play the test sound on this speaker.": [
+        "Не удалось воспроизвести тестовый звук на этом динамике."
+      ],
+      "Couldn’t prepare the recording": [
+        "Не удалось подготовить запись"
+      ],
+      "Couldn’t start the microphone test.": [
+        "Не удалось запустить проверку микрофона."
+      ],
+      "Couldn’t upload the file.": [
+        "Не удалось загрузить файл."
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "Создание документов вне папок не допускается."
+      ],
+      "Creating files in non-folders is not allowed": [
+        "Нельзя создавать файлы в объектах, не являющихся папками."
+      ],
+      "Creating folders in non-folders is not allowed": [
+        "Нельзя создавать папки внутри элементов, не являющихся папками."
+      ],
+      "Device not found": [
+        "Устройство не найдено."
+      ],
+      "Download failed. Try again.": [
+        "Не удалось скачать. Повторите попытку."
+      ],
       "Email is not valid": [
-        "Эл. почта недействительна"
+        "Некорректный адрес электронной почты"
+      ],
+      "End time must be after start time": [
+        "Время окончания должно быть позже времени начала"
       ],
       "Enter 6 digits": [
-        "Введите 6 цифр"
+        "Введите 6 цифр."
+      ],
+      "Enter a date": [
+        "Введите дату"
+      ],
+      "Enter a meeting name": [
+        "Введите название встречи"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Введите число от 1 до ${ maxRooms }."
+      ],
+      "Enter a time": [
+        "Введите время"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Введите целое число минут или оставьте поле пустым."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Введите ваше имя пользователя без домена (@example.com)"
+        "Введите имя пользователя без домена (@example.com)."
+      ],
+      "Event not deleted. Try again.": [
+        "Не удалось удалить событие. Повторите попытку."
+      ],
+      "Expiration date cannot be in the past": [
+        "Дата окончания срока действия не может быть в прошлом."
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "Не удалось расшифровать ключ закладки: ${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "Не удалось расшифровать имя закладки: ${ message }."
+      ],
+      "Failed to decrypt bookmark password: ${ message }": [
+        "Не удалось расшифровать пароль закладки: ${ message }"
+      ],
+      "Failed to decrypt content key: ${ message }": [
+        "Не удалось расшифровать ключ содержимого: ${ message }"
+      ],
+      "Failed to decrypt item name: ${ message }": [
+        "Не удалось расшифровать название элемента: ${ message }"
+      ],
+      "Failed to decrypt node key: ${ message }": [
+        "Не удалось расшифровать ключ узла: ${ message }."
+      ],
+      "Failed to decrypt revision metadata": [
+        "Не удалось расшифровать метаданные версии."
       ],
       "Failed to decrypt session key": [
         "Не удалось расшифровать ключ сеанса"
       ],
+      "Failed to get invitee keys": [
+        "Не удалось получить ключи приглашённых"
+      ],
+      "Failed to get inviter keys": [
+        "Не удалось получить ключи пригласившего."
+      ],
       "Failed to join meeting. Please try again.": [
-        "Не удалось присоединиться к встрече. Пожалуйста, попробуйте еще раз."
+        "Не удалось присоединиться к встрече. Повторите попытку."
+      ],
+      "Failed to load the membership": [
+        "Не удалось загрузить сведения об участии"
+      ],
+      "Failed to load the membership data": [
+        "Не удалось загрузить данные об участии"
       ],
       "Failed to load the STL preview": [
-        "Не удалось загрузить предварительный просмотр STL"
+        "Не удалось загрузить предпросмотр STL."
       ],
       "Failed to rotate personal meeting link": [
         "Не удалось обновить ссылку на личную встречу"
       ],
+      "Failed to verify invitation": [
+        "Не удалось проверить приглашение."
+      ],
+      "Failed to verify membership": [
+        "Не удалось проверить членство"
+      ],
+      "Feedback not sent. Try again.": [
+        "Обратная связь не отправлена. Повторите попытку."
+      ],
+      "File download failed due to empty response": [
+        "Не удалось скачать файл из-за пустого ответа."
+      ],
+      "File has no revision": [
+        "У файла нет ревизии."
+      ],
+      "Host not changed. Try again.": [
+        "Организатор не изменён. Повторите попытку."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Если вы считаете, что это ошибка, попробуйте присоединиться снова."
+      ],
+      "Image preview not found": [
+        "Предпросмотр изображения не найден."
+      ],
       "Incorrect backup password. Please try again.": [
-        "Неверный пароль резервной копии. Попробуйте еще раз."
+        "Неверный резервный пароль. Повторите попытку."
       ],
       "Incorrect password. Please try again.": [
-        "Неверный пароль. Пожалуйста, попробуйте снова."
+        "Неверный пароль. Повторите попытку."
       ],
       "Incorrect second password. Please try again.": [
-        "Неверный второй пароль. Попробуйте еще раз."
+        "Неверный второй пароль. Повторите попытку."
       ],
       "Invalid URL": [
         "Недействительный URL"
@@ -1832,68 +2504,419 @@
       "Invalid verification code": [
         "Неверный код подтверждения"
       ],
+      "Invitation not found": [
+        "Приглашение не найдено."
+      ],
+      "Item not found": [
+        "Элемент не найден."
+      ],
+      "Legacy public link cannot be updated. Please re-create a new public link.": [
+        "Устаревшую публичную ссылку нельзя обновить. Создайте новую публичную ссылку."
+      ],
+      "Link removed": [
+        "Ссылка удалена"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Субтитры в реальном времени не запустились. Включите их, чтобы повторить попытку."
+      ],
+      "Live captions failed": [
+        "Сбой субтитров в реальном времени"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Не удалось запустить живые субтитры. Включите их, чтобы повторить попытку."
+      ],
+      "Live captions not updated. Try again.": [
+        "Живые субтитры не обновлены. Повторите попытку."
+      ],
+      "Live captions paused": [
+        "Живые субтитры приостановлены"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Живые субтитры остановлены. Включите их, чтобы повторить попытку."
+      ],
+      "Meeting full": [
+        "Достигнут лимит участников"
+      ],
+      "Meeting link not found": [
+        "Ссылка на встречу не найдена"
+      ],
+      "Meeting not created. Try again.": [
+        "Встреча не создана. Повторите попытку."
+      ],
+      "Meeting not locked. Try again.": [
+        "Встреча не заблокирована. Повторите попытку."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Не удалось разблокировать встречу. Повторите попытку."
+      ],
+      "Meeting not updated. Try again.": [
+        "Встреча не обновлена. Повторите попытку."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Сообщение не отправлено. Проверьте подключение и повторите попытку."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Сообщение слишком длинное. Удалите часть текста и повторите попытку."
+      ],
+      "Microphone blocked": [
+        "Микрофон заблокирован"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Микрофон заблокирован. Разрешите доступ к нему в настройках браузера."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Микрофон не запустился. Попробуйте включить его снова."
+      ],
+      "Microphone not detected": [
+        "Микрофон не обнаружен"
+      ],
+      "Missing inviter email": [
+        "Не указан адрес электронной почты пригласившего."
+      ],
       "Missing signature": [
         "Подпись отсутствует"
       ],
+      "Missing signature for ${ signatureType }": [
+        "Отсутствует подпись для ${ signatureType }."
+      ],
+      "Move operation aborted": [
+        "Операция перемещения прервана."
+      ],
+      "Moving item to a non-folder is not allowed": [
+        "Нельзя переместить элемент в объект, не являющийся папкой."
+      ],
+      "Moving root item is not allowed": [
+        "Перемещение корневого элемента не допускается."
+      ],
+      "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
+        "Имя должно содержать не более ${ MAX_NODE_NAME_LENGTH } символа",
+        "Имя должно содержать не более ${ MAX_NODE_NAME_LENGTH } символов",
+        "Имя должно содержать не более ${ MAX_NODE_NAME_LENGTH } символов",
+        "Имя должно содержать не более ${ MAX_NODE_NAME_LENGTH } символа"
+      ],
+      "Name must not be empty": [
+        "Имя не может быть пустым."
+      ],
+      "No camera detected": [
+        "Камера не найдена"
+      ],
+      "No file data was received. Please try again.": [
+        "Данные файла не получены. Повторите попытку."
+      ],
+      "No microphone detected": [
+        "Микрофон не обнаружен"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Не удалось загрузить шумоподавление для проверки микрофона, поэтому запись воспроизводится без него."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Шумоподавление перестало работать и было отключено. Включите его снова в настройках звука."
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "Шумоподавление отключено, так как устройство работает медленно. Включите его снова в настройках звука."
+      ],
       "Not a valid number": [
-        "Номер недействителен"
+        "Некорректное число"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Недостаточно места для хранения в ${ DRIVE_APP_NAME }."
+      ],
+      "Not enough storage space to record. Free up space and try again.": [
+        "Недостаточно места в хранилище для записи. Освободите место и повторите попытку."
+      ],
+      "Not sent. Check your connection.": [
+        "Не отправлено. Проверьте подключение."
+      ],
+      "Only admins can convert external invitations": [
+        "Только администраторы могут преобразовать внешние приглашения."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Записана только часть встречи."
+      ],
+      "Operation aborted": [
+        "Операция прервана."
+      ],
+      "Operation failed, try again later": [
+        "Не удалось выполнить операцию. Повторите попытку позже."
+      ],
+      "Part of the file appears to be corrupted": [
+        "Похоже, часть файла повреждена."
       ],
       "Passwords do not match": [
         "Пароли не совпадают"
       ],
+      "Paste the full meeting link": [
+        "Вставьте полную ссылку на встречу"
+      ],
+      "Personal meeting not created.": [
+        "Не удалось создать личную встречу."
+      ],
+      "Photo is already in the target album": [
+        "Фото уже есть в целевом альбоме."
+      ],
+      "Photo not found": [
+        "Фото не найдено."
+      ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "Выберите изображение JPEG, PNG или WebP."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "Не удалось включить режим «картинка в картинке». Повторите попытку."
+      ],
+      "Reaction not sent. Try again.": [
+        "Реакция не отправлена. Повторите попытку."
+      ],
+      "Recording didn’t start. Try again.": [
+        "Запись не началась. Повторите попытку."
+      ],
+      "Recording not deleted. Try again.": [
+        "Запись не удалена. Повторите попытку."
+      ],
+      "Recording stopped because it could not be saved. We kept it up to this point.": [
+        "Запись остановлена, так как её не удалось сохранить. Сохранена часть до этого момента."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "Запись неожиданно прервалась. Начните новую запись, чтобы продолжить."
+      ],
+      "Renaming root item is not allowed": [
+        "Переименование корневого элемента не допускается."
+      ],
+      "Request aborted": [
+        "Запрос прерван."
+      ],
       "Request timed out": [
         "Время запроса истекло"
+      ],
+      "Room name not updated. Try again.": [
+        "Название комнаты не обновлено. Повторите попытку."
+      ],
+      "Room not deleted. Try again.": [
+        "Комната не удалена. Повторите попытку."
       ],
       "Screen share is not supported on mobile browsers": [
         "Демонстрация экрана не поддерживается в мобильных браузерах"
       ],
+      "Screen share is not supported on your device": [
+        "Демонстрация экрана не поддерживается на этом устройстве."
+      ],
+      "Send or remove the attached file first": [
+        "Сначала отправьте или удалите прикреплённый файл."
+      ],
+      "Setting not saved. Try again.": [
+        "Настройка не сохранена. Повторите попытку."
+      ],
+      "Signature is missing": [
+        "Отсутствует подпись."
+      ],
       "Signature verification failed": [
         "Проверка подписи не удалась"
       ],
+      "Signature verification failed: ${ errorMessage }": [
+        "Не удалось проверить подпись: ${ errorMessage }."
+      ],
+      "Signature verification for ${ signatureType } failed": [
+        "Не удалось проверить подпись для ${ signatureType }."
+      ],
+      "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
+        "Не удалось проверить подпись для ${ signatureType }: ${ errorMessage }"
+      ],
+      "Some file data failed to upload. Please try again.": [
+        "Не удалось загрузить часть данных файла. Повторите попытку."
+      ],
+      "Some file parts failed to upload. Please try again.": [
+        "Не удалось загрузить некоторые части файла. Повторите попытку."
+      ],
+      "Some invitations could not be loaded": [
+        "Не удалось загрузить некоторые приглашения"
+      ],
+      "Some items could not be loaded": [
+        "Не удалось загрузить некоторые элементы."
+      ],
       "Something went wrong": [
         "Что-то пошло не так"
+      ],
+      "Something went wrong while saving it.": [
+        "При сохранении что-то пошло не так."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "Что-то пошло не так, ${ refresh }, чтобы продолжить. Если вы всё ещё видите сообщение об ошибке, свяжитесь с нашей ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "Что-то пошло не так. Пожалуйста, попробуйте еще раз."
+        "Что-то пошло не так. Повторите попытку."
       ],
       "The email addresses do not match": [
         "Адреса электронной почты не совпадают"
       ],
+      "The file is empty": [
+        "Файл пуст."
+      ],
+      "The host didn’t admit you": [
+        "Организатор не допустил вас к встрече"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "Организатор не успел вас впустить. Отправьте новый запрос на присоединение."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "Возможно, ссылка неполная или срок её действия истёк. Проверьте её или начните новую встречу."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Не удалось завершить встречу. Проверьте подключение и повторите попытку."
+      ],
+      "The message could not be sent. Try again.": [
+        "Не удалось отправить сообщение. Повторите попытку."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Не удалось переместить участника. Повторите попытку."
+      ],
+      "The selected microphone is no longer available.": [
+        "Выбранный микрофон больше недоступен."
+      ],
+      "The uploaded file does not match the original. Please try again.": [
+        "Загруженный файл не совпадает с оригиналом. Повторите попытку."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Этот эмодзи нельзя использовать как реакцию. Выберите другой."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "Длина этого поля превысила максимальные ${ maximumLength } символов."
+        "Длина этого поля не может превышать ${ maximumLength } символов."
       ],
       "This field is required": [
         "Это обязательное поле"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "Минимальная длина для этого поля ${ minimumLength } символов."
+        "Для этого поля требуется не менее ${ minimumLength } символов."
+      ],
+      "This file has missing crypto material": [
+        "В этом файле отсутствуют криптографические данные."
+      ],
+      "This file has no version available to download": [
+        "У этого файла нет версии, доступной для скачивания."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Файл слишком большой. Максимальный размер файла — ${ maxSize }."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "Файл слишком большой. Выберите файл размером менее ${ maxMegabytes } МБ."
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "Слишком длинное имя файла. Переименуйте изображение и повторите попытку."
+      ],
+      "This file version could not be uploaded": [
+        "Не удалось загрузить эту версию файла."
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "Не удалось открыть это изображение. Выберите другое."
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Изображение слишком большое. Выберите изображение шириной и высотой не более ${ maxEdge } пикселей."
+      ],
+      "This item has no image preview": [
+        "У этого элемента нет предпросмотра изображения."
+      ],
+      "This item is no longer shared": [
+        "Этот элемент больше не предоставляется в общий доступ."
+      ],
+      "This item is not shared": [
+        "Этот элемент не предоставляется в общий доступ."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Этой встрече нужна последняя версия ${ MEET_APP_NAME }. Перезагрузите страницу и повторите попытку. Если это не поможет, организатор должен завершить встречу и начать её заново."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Сообщение слишком длинное. Сократите его и повторите попытку."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "Чтобы поделиться экраном, разрешите это в настройках браузера, а затем заново присоединитесь к звонку."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "Чтобы использовать их, разрешите доступ к ним в настройках браузера, затем присоединитесь к звонку снова."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "Чтобы использовать камеру, разрешите доступ к ней в настройках браузера, а затем заново присоединитесь к звонку."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Чтобы использовать микрофон, разрешите доступ к нему в настройках браузера, а затем присоединитесь к звонку снова."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Слишком много попыток. Подождите немного и повторите попытку."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Слишком много сообщений. Подождите немного и повторите попытку."
+      ],
+      "Too many server errors, please try again later": [
+        "Слишком много ошибок сервера. Повторите попытку позже."
+      ],
+      "Too many server requests, please try again later": [
+        "Слишком много запросов к серверу. Повторите попытку позже."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Попробуйте, используя только буквы, цифры и _.-"
+        "Попробуйте использовать только буквы, цифры и _.-"
+      ],
+      "Turn live captions off and on again.": [
+        "Выключите живые субтитры и включите их снова."
       ],
       "Unknown error": [
         "Неизвестная ошибка"
       ],
       "Username must begin with a letter or digit": [
-        "Имя пользователя должно начинаться с буквы или цифры"
+        "Имя пользователя должно начинаться с буквы или цифры."
       ],
       "Username must end with a letter or digit": [
-        "Имя пользователя должно заканчиваться буквой или цифрой"
+        "Имя пользователя должно заканчиваться буквой или цифрой."
+      ],
+      "Verification keys are not available": [
+        "Ключи проверки недоступны."
+      ],
+      "Verification keys for ${ signatureType } are not available": [
+        "Ключи проверки для ${ signatureType } недоступны."
+      ],
+      "Wait for the attached file to be sent": [
+        "Дождитесь отправки вложения"
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Не удалось сохранить настройку зала ожидания. Повторите попытку."
       ],
       "We couldn’t send a verification code using this method.": [
         "Нам не удалось отправить код подтверждения этим способом."
       ],
+      "Whiteboard could not be opened. Try again.": [
+        "Не удалось открыть доску. Повторите попытку."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Неправильная фраза для восстановления пароля. Попробуйте снова или используйте другой метод восстановления."
+        "Неверная фраза восстановления. Повторите попытку или используйте другой способ восстановления."
+      ],
+      "You can create public links for your own files only": [
+        "Публичные ссылки можно создавать только для своих файлов."
+      ],
+      "You can only leave items that are shared with you": [
+        "Покинуть можно только элементы, которыми с вами поделились."
+      ],
+      "You can only upload a new version to a file": [
+        "Новую версию можно загрузить только для файла."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Отправить обратную связь можно только для встреч, в которых вы участвовали."
+      ],
+      "You can update a public link for your own files only": [
+        "Обновить публичную ссылку можно только для собственных файлов."
+      ],
+      "You do not have access to this item": [
+        "Нет доступа к этому элементу."
+      ],
+      "You do not have access to this shared item": [
+        "У вас нет доступа к этому общему элементу."
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "В вашем браузере закончилось место для хранения. Мы сохранили запись до этого момента."
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
-        "Похоже, часы вашего устройства не синхронизированы. Пожалуйста, проверьте системное время и попробуйте снова."
+        "Похоже, часы устройства не синхронизированы. Проверьте системное время и повторите попытку."
+      ],
+      "Your microphone is busy. Close other apps or tabs using it, then try again.": [
+        "Микрофон занят. Закройте другие приложения или вкладки, которые его используют, и повторите попытку."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Файлы отправляются слишком быстро. Подождите немного и повторите попытку."
       ]
     },
     "Error message": {
@@ -1919,7 +2942,7 @@
         "Чтобы использовать ${ MAIL_APP_NAME } или ${ CALENDAR_APP_NAME }, переключитесь на веб-версию."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Мы не смогли загрузить эту страницу. Пожалуйста, обновите страницу или проверьте подключение к Интернету."
+        "Не удалось загрузить эту страницу. Обновите страницу или проверьте подключение к интернету."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -1929,7 +2952,16 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Не удалось выполнить аутентификацию с помощью ключа безопасности. Пожалуйста, попробуйте еще раз."
+        "Не удалось выполнить аутентификацию с помощью ключа безопасности. Повторите попытку."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Запрос ключа безопасности был отменён или время ожидания истекло. Повторите попытку."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Этот браузер не поддерживает ключи безопасности. Попробуйте другой браузер."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Не удалось выполнить запрос ключа безопасности на устройстве. Повторите попытку или используйте другой способ входа."
       ]
     },
     "fido2: Info": {
@@ -1938,6 +2970,12 @@
       ],
       "Security key": [
         "Ключ безопасности"
+      ],
+      "Still waiting?": [
+        "Всё ещё ждёте?"
+      ],
+      "Touch your security key to continue.": [
+        "Коснитесь ключа безопасности, чтобы продолжить."
       ]
     },
     "fido2: Label": {
@@ -1950,7 +2988,7 @@
         "байт",
         "байта",
         "байтов",
-        "байтов"
+        "байта"
       ],
       "GB": [
         "ГБ"
@@ -1967,28 +3005,28 @@
     },
     "file size format, long": {
       "Byte": [
-        "Байт",
-        "Байта",
-        "Байтов",
-        "Байтов"
+        "байт",
+        "байта",
+        "байтов",
+        "байта"
       ],
       "Gigabyte": [
         "Гигабайт",
-        "Гигабайт",
-        "Гигабайт",
-        "Гигабайтов"
+        "Гигабайта",
+        "Гигабайтов",
+        "Гигабайта"
       ],
       "Kilobyte": [
-        "Килобайт",
-        "Килобайта",
-        "Килобайтов",
-        "Килобайтов"
+        "килобайт",
+        "килобайта",
+        "килобайтов",
+        "килобайта"
       ],
       "Megabyte": [
         "Мегабайт",
+        "Мегабайта",
         "Мегабайтов",
-        "Мегабайтов",
-        "Мегабайтов"
+        "Мегабайта"
       ],
       "Terabyte": [
         "Терабайт",
@@ -2010,7 +3048,7 @@
         "Большой"
       ],
       "Medium (recommended)": [
-        "Средний (Рекомендуется)"
+        "Средний (рекомендуется)"
       ],
       "Small": [
         "Маленький"
@@ -2029,7 +3067,7 @@
     },
     "Group": {
       "Account": [
-        "Учётная запись"
+        "Аккаунт"
       ],
       "Apps": [
         "Приложения"
@@ -2041,7 +3079,7 @@
         "Другая категория"
       ],
       "Services": [
-        "Службы"
+        "Сервисы"
       ]
     },
     "Header": {
@@ -2057,10 +3095,13 @@
         "${ createAnActionAction } или ${ signInAction }, чтобы планировать встречи"
       ],
       "Talk in total ${ privacyWord }": [
-        "Общайтесь в полной ${ privacyWord }"
+        "Общайтесь — полная ${ privacyWord }"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Приложения ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2071,7 +3112,7 @@
         "Вручную"
       ],
       "No verification method available": [
-        "Нет доступных способов проверки"
+        "Нет доступных способов проверки."
       ],
       "SMS": [
         "СМС"
@@ -2081,35 +3122,89 @@
       " and ": [
         " и "
       ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } человек имеет доступ, но не участвует в звонке",
+        "${ count } человека имеют доступ, но не участвуют в звонке",
+        "${ count } человек имеют доступ, но не участвуют в звонке",
+        "${ count } человека имеют доступ, но не участвуют в звонке"
+      ],
       "${ fileName }: full-size image": [
         "${ fileName }: изображение в полном размере"
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: предпросмотр в низком разрешении"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } и ${ secondSpeakerName } — активные докладчики"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Встреча почти заполнена"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Встреча заполнена"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Эмодзи-реакции ${ LUMO_SHORT_APP_NAME } вам пока недоступны"
+      ],
       "${ maxParticipants } participant limit reached": [
-        "Достигнут лимит в ${ maxParticipants } участн."
+        "Достигнут лимит участников: ${ maxParticipants }"
       ],
       "${ MEET_APP_NAME } needs access so others can see and hear you during the call. You can turn your camera or microphone off at any time.": [
         "Приложению ${ MEET_APP_NAME } нужен доступ, чтобы другие могли видеть и слышать вас во время звонка. Вы можете выключить камеру или микрофон в любое время."
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "Приложению ${ MEET_APP_NAME } нужен доступ к камере, чтобы другие могли видеть вас во время звонка. Вы можете выключить ее в любое время."
+        "Приложению ${ MEET_APP_NAME } нужен доступ к камере, чтобы другие могли видеть вас во время звонка. Вы можете выключить её в любое время."
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
         "Приложению ${ MEET_APP_NAME } нужен доступ к микрофону, чтобы другие могли слышать вас во время звонка. Вы можете выключить его в любое время."
       ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "${ MEET_APP_NAME } требуется доступ к записи экрана, чтобы вы могли поделиться экраном во время звонка. После разрешения macOS попросит заново открыть приложение."
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } требуется WebAssembly: он отключён или недоступен в этом браузере. Включите его или используйте другой браузер."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } требуется WebRTC: он отключён или заблокирован в этом браузере. Включите его, отключите расширения, которые его блокируют, или используйте другой браузер."
+      ],
+      "${ meetingName } has ended": [
+        "Встреча ${ meetingName } завершена"
+      ],
+      "${ mlsMemberCount } member": [
+        "${ mlsMemberCount } участник",
+        "${ mlsMemberCount } участника",
+        "${ mlsMemberCount } участников",
+        "${ mlsMemberCount } участника"
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "Подключён ${ participantCount } участник, а в защищённой группе ${ mlsMemberCountText }. Это может временно происходить, когда кто-то присоединяется или выходит.",
+        "Подключены ${ participantCount } участника, а в защищённой группе ${ mlsMemberCountText }. Это может временно происходить, когда кто-то присоединяется или выходит.",
+        "Подключено ${ participantCount } участников, а в защищённой группе ${ mlsMemberCountText }. Это может временно происходить, когда кто-то присоединяется или выходит.",
+        "Подключено ${ participantCount } участника, а в защищённой группе ${ mlsMemberCountText }. Это может временно происходить, когда кто-то присоединяется или выходит."
+      ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
-        "${ participantName } и еще ${ otherParticipantsCount } записывают встречу"
+        "${ participantName } и ещё ${ otherParticipantsCount } записывают встречу"
       ],
       "${ participantName } is recording": [
         "${ participantName } записывает встречу"
+      ],
+      "${ participantName } joined": [
+        "${ participantName } присоединяется"
+      ],
+      "${ participantName } left": [
+        "${ participantName } уходит"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "Участник ${ participantName } перемещён в зал «${ roomLabel }»."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } запускает доску"
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (вы) ведёте показ"
       ],
       "${ presenterName } is presenting": [
-        "${ presenterName } ведет показ"
+        "${ presenterName } ведёт показ"
       ],
       "${ reactorNames } and others reacted with ${ emoji }": [
         "${ reactorNames } и другие отреагировали: ${ emoji }"
@@ -2121,10 +3216,16 @@
         "${ replyCount } ответ",
         "${ replyCount } ответа",
         "${ replyCount } ответов",
-        "${ replyCount } ответов"
+        "${ replyCount } ответа"
+      ],
+      "${ senderNameNode } mentioned you": [
+        "${ senderNameNode } упоминает вас"
+      ],
+      "${ spotlightParticipantName } is the active speaker": [
+        "${ spotlightParticipantName } — активный докладчик"
       ],
       "${ totalParticipantCount } of up to ${ maxParticipants } participants": [
-        "${ totalParticipantCount } из максимум ${ maxParticipants } участников"
+        "${ totalParticipantCount } из ${ maxParticipants } участников"
       ],
       "${ totalParticipantCount } participant": [
         "${ totalParticipantCount } участник",
@@ -2132,23 +3233,74 @@
         "${ totalParticipantCount } участников",
         "${ totalParticipantCount } участника"
       ],
+      "${ waitingRoomParticipantsCount } person is waiting": [
+        "${ waitingRoomParticipantsCount } человек ожидает",
+        "${ waitingRoomParticipantsCount } человека ожидают",
+        "${ waitingRoomParticipantsCount } человек ожидают",
+        "${ waitingRoomParticipantsCount } человека ожидают"
+      ],
       "(You)": [
-        "(Вы)"
+        "(вы)"
       ],
       "1 reply draft": [
         "1 черновик ответа"
       ],
+      "A participant is presenting": [
+        "Участник демонстрирует экран"
+      ],
+      "A participant joined": [
+        "Участник присоединился"
+      ],
+      "A participant left": [
+        "Участник ушёл"
+      ],
+      "A participant started the whiteboard": [
+        "Участник открыл доску"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Номер телефона может быть использован для подтверждения только одного аккаунта ${ BRAND_NAME }"
+        "Номер телефона может быть использован для подтверждения только одного аккаунта ${ BRAND_NAME }."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Часто это происходит из-за VPN, расширения браузера или рабочей либо учебной сети."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Возможно, VPN, брандмауэр или сеть блокируют соединение, либо наш сервис перегружен."
+      ],
+      "Adding ${ name }": [
+        "Добавление ${ name }"
+      ],
+      "Admit": [
+        "Допустить"
+      ],
+      "Admitting": [
+        "Допускаем"
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "Расширенный режим: настройте каждую константу размытия, затем нажмите «Применить», чтобы перестроить предпросмотр. Переопределения имеют приоритет над значениями из файла и Unleash."
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "После обновления Mac может запросить пароль. Введите пароль, который вы используете для разблокировки Mac, а затем нажмите «Всегда разрешать», чтобы оставаться в аккаунте. ${ learnMore }"
       ],
       "All your changes will be lost.": [
-        "Все ваши изменения будут потеряны."
+        "Все изменения будут потеряны."
+      ],
+      "Allow camera access to preview your background": [
+        "Разрешите доступ к камере для предпросмотра фона."
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Анонимный ${ particle } ${ participantNumber }"
       ],
+      "Anyone with the link can join immediately": [
+        "Любой, у кого есть ссылка, может присоединиться сразу"
+      ],
+      "App didn't open?": [
+        "Приложение не открылось?"
+      ],
+      "Approve participants before they can join": [
+        "Одобряйте участников, прежде чем они присоединятся."
+      ],
       "Are you sure you want to discard your changes?": [
-        "Вы уверены, что хотите отменить изменения?"
+        "Вы уверены, что хотите сбросить изменения?"
       ],
       "Are you sure you want to leave?": [
         "Вы уверены, что хотите выйти?"
@@ -2156,14 +3308,41 @@
       "Are you sure you want to stop recording?": [
         "Вы уверены, что хотите остановить запись?"
       ],
+      "Ask the host to unlock it so you can join.": [
+        "Попросите организатора разблокировать встречу, чтобы присоединиться."
+      ],
       "Attention required": [
         "Требуется внимание"
       ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Звук перестал работать. Вы не слышите других, а они не слышат вас."
+      ],
+      "Author is not provided on public link": [
+        "Автор не указан в публичной ссылке."
+      ],
+      "Available with a paid plan": [
+        "Доступно на тарифе"
+      ],
+      "Background blur initializing": [
+        "Инициализация размытия фона"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Судя по вашему запросу, ИИ-помощник может запросить у вас дополнительную информацию или предложить решение, прежде чем передать вас живому специалисту. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Прежде чем запросить новый код подтверждения, проверьте свою папку спама и убедитесь, что ${ strong } - это корректный адрес."
+        "Прежде чем запросить новый код подтверждения, проверьте свою папку спама и убедитесь, что ${ strong } — это корректный адрес."
+      ],
+      "Breakout rooms are closing": [
+        "Сессионные залы закрываются."
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Сессионные комнаты закроются через ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Сессионные залы открыты."
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Продолжая участие во встрече, вы признаете и соглашаетесь на то, что вас будут записывать."
+        "Продолжая участвовать во встрече, вы соглашаетесь на запись."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
         "Присоединяясь, вы соглашаетесь с нашими ${ termsLink } и ${ privacyLink }."
@@ -2171,23 +3350,53 @@
       "camera": [
         "камера"
       ],
+      "Camera effects": [
+        "Эффекты камеры"
+      ],
+      "Camera is starting": [
+        "Камера запускается"
+      ],
+      "Captions on": [
+        "Субтитры включены"
+      ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "Изменения подготовлены. Примените их, чтобы перестроить предпросмотр с новыми константами."
       ],
       "Chat with everyone": [
         "Чат со всеми"
       ],
+      "Check that you copied the full meeting link and try again.": [
+        "Проверьте, что скопировали полную ссылку на встречу, и повторите попытку."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Проверьте Wi-Fi или мобильный интернет, затем повторите попытку."
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Нажмите «Запросить новый код», и мы отправим новый проверочный код на ${ strong }. Если этот номер телефона неверный, выберите «Изменить» для обновления."
+        "Нажмите «Запросить новый код», чтобы мы отправили новый код подтверждения на ${ strong }. Если этот номер телефона указан неверно, нажмите «Изменить», чтобы исправить его."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Подключите камеру или проверьте системные настройки."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Подключите микрофон или проверьте настройки системы."
+      ],
+      "Connection lost": [
+        "Подключение потеряно"
       ],
       "Connection lost. Reconnecting…": [
         "Подключение прервано. Переподключение…"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Подключение потеряно. До восстановления подключения доска доступна только для чтения."
       ],
       "Copied to clipboard": [
         "Скопировано в буфер обмена"
       ],
       "Could not access the camera.": [
         "Не удалось получить доступ к камере."
+      ],
+      "Could not load the file": [
+        "Не удалось загрузить файл."
       ],
       "Could not start recording.": [
         "Не удалось начать запись."
@@ -2207,6 +3416,9 @@
       "Custom combination": [
         "Пользовательская комбинация"
       ],
+      "Debug": [
+        "Выполнить отладку"
+      ],
       "Decrypting meetings...": [
         "Расшифровка встреч..."
       ],
@@ -2222,6 +3434,9 @@
       "Delete room": [
         "Удалить комнату"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Скидки рассчитываются на основе стандартной месячной цены. По окончании платёжного цикла подписка продлевается по стандартному годовому тарифу."
+      ],
       "Download current logs": [
         "Скачать текущие журналы"
       ],
@@ -2231,11 +3446,17 @@
       "Edit email address": [
         "Изменить адрес электронной почты"
       ],
+      "Enable the camera to preview the custom background.": [
+        "Включите камеру для предпросмотра пользовательского фона."
+      ],
       "End Meeting for everyone?": [
         "Завершить встречу для всех?"
       ],
       "End the meeting for everyone?": [
         "Завершить встречу для всех?"
+      ],
+      "End to end encrypted chat": [
+        "Чат со сквозным шифрованием"
       ],
       "End-to-end encryption is active for audio and video.": [
         "Для аудио и видео активно сквозное шифрование."
@@ -2246,11 +3467,14 @@
       "End-to-end encryption is active for this chat.": [
         "Для этого чата активно сквозное шифрование."
       ],
+      "enter": [
+        "ввод"
+      ],
       "Enter code": [
         "Введите код"
       ],
       "Enter the code from your authenticator app": [
-        "Введите код из приложения-аутентификатора"
+        "Введите код из приложения для аутентификации"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Введите код подтверждения, отправленный на ${ destinationText }."
@@ -2259,22 +3483,49 @@
         "Введите код подтверждения. Цифра ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Введите свой пароль как администратора организации."
+        "Введите свой пароль как администратор организации."
       ],
       "Enter your own password (as trusted contact).": [
         "Введите собственный пароль (как доверенный контакт)."
       ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Ошибка в Epoch ${ epoch }"
+      ],
+      "Event deleted": [
+        "Событие удалено"
+      ],
       "Everyone has been disconnected from the call.": [
         "Все участники были отключены от звонка."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Все участники встречи могут использовать доску."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Всё на доске будет удалено для всех участников встречи."
+      ],
+      "Expires in ${ formattedCountdown }": [
+        "Истекает через ${ formattedCountdown }"
+      ],
       "Failed to apply background blur": [
-        "Не удалось применить размытие фона"
+        "Не удалось применить размытие фона."
+      ],
+      "Failed to apply custom background": [
+        "Не удалось применить пользовательский фон"
       ],
       "Failed to update meeting name": [
         "Не удалось обновить название встречи"
       ],
       "Failed to update meeting schedule": [
         "Не удалось обновить расписание встречи"
+      ],
+      "File no longer available": [
+        "Файл больше недоступен"
       ],
       "Free meeting": [
         "Бесплатная встреча"
@@ -2286,28 +3537,58 @@
         "Получите личную комнату для встреч. Создайте аккаунт, чтобы получить личную ссылку на встречу, которой можно воспользоваться в любое время."
       ],
       "Get a secure meeting link then add it to your calendar": [
-        "Получите защищённую ссылку на встречу и добавьте ее в свой календарь"
+        "Получите защищённую ссылку на встречу, затем добавьте её в календарь"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Получите приложение ${ protonMeet } для компьютера"
+      ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "Получите максимум возможностей с настольным приложением ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Получите приложение для компьютера"
       ],
       "Host": [
         "Организатор"
+      ],
+      "Host has another meeting in progress": [
+        "У организатора идёт другая встреча."
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "Организатор отключил живые субтитры для этой встречи."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "Проведите собственную безопасную встречу. Начните звонок в ${ MEET_APP_NAME } и поделитесь ссылкой, чтобы пригласить любого пользователя. Просто, безопасно и бесплатно."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Если у вас возникли проблемы с созданием аккаунта, пожалуйста, запросите приглашение и мы ответим в течение одного рабочего дня."
+        "Если у вас возникли проблемы с созданием аккаунта, запросите приглашение, и ответим в течение одного рабочего дня."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Если сообщения нет в папке Входящие, проверьте, не попало ли оно в папку Спам."
+        "Если электронного письма нет в почтовом ящике, проверьте папку со спамом."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Если у вас нет доступа к приложению для аутентификации, можно использовать один из 16 резервных кодов восстановления, выданных при настройке двухфакторной аутентификации. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "В сессионной комнате"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "В сессионной комнате · ${ roomLabel }"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "В Firefox откройте ${ configPage } и задайте для ${ preference } значение ${ value }."
+      ],
+      "Incoming video off": [
+        "Входящее видео отключено"
       ],
       "Internet connection lost": [
-        "Подключение к Интернету потеряно"
+        "Подключение к интернету потеряно"
       ],
       "Joined ${ roomNameLabel }": [
         "Присоединился(-ась) к ${ roomNameLabel }"
       ],
       "Learn more": [
-        "Узнать больше"
+        "Подробнее"
       ],
       "Leave meeting and stop sharing?": [
         "Выйти из встречи и прекратить демонстрацию экрана?"
@@ -2330,8 +3611,17 @@
       "Loading ${ appName }": [
         "Загрузка ${ appName }"
       ],
+      "Loading attachment": [
+        "Загрузка вложения"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Подождите пока загружается календарь. Вы будете перенаправлены на нашу платформу для составления расписаний Calendly в новой вкладке."
+        "Подождите, пока загружается календарь. Вы будете перенаправлены на нашу платформу для составления расписаний Calendly в новой вкладке."
+      ],
+      "Loading captions…": [
+        "Загрузка субтитров…"
+      ],
+      "Loading meeting details...": [
+        "Загружаем информацию о встрече…"
       ],
       "Loading meetings...": [
         "Загрузка встреч..."
@@ -2342,11 +3632,20 @@
       "Loading recordings…": [
         "Загрузка записей…"
       ],
+      "Loading video…": [
+        "Загрузка видео…"
+      ],
       "Loading...": [
         "Загрузка..."
       ],
       "Loading…": [
         "Загрузка…"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Журналы помогают понять, что произошло перед возникновением проблемы. Они содержат действия в приложении и сообщения об ошибках, но не содержимое сообщений."
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "Зацикливайте загруженное видео или камеру в реальном времени через размытие фона."
       ],
       "Lower participant's hand": [
         "Опустить руку участника"
@@ -2355,10 +3654,16 @@
         "Общайтесь без ограничений"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Улучшите тарифный план, чтобы удалить лимит в 1 час и собирать до 100 участников."
+        "Встречайтесь без ограничений. Улучшите тариф, чтобы снять ограничение в 1 час и принимать до 100 участников."
+      ],
+      "Meeting almost full": [
+        "Встреча почти заполнена"
       ],
       "Meeting ended": [
         "Встреча завершена"
+      ],
+      "Meeting full": [
+        "Встреча заполнена"
       ],
       "Meeting full (${ maxParticipants } participants)": [
         "Встреча заполнена (участников: ${ maxParticipants })"
@@ -2375,6 +3680,9 @@
       "Meeting recordings aren’t supported in Firefox.": [
         "Запись встреч не поддерживается в Firefox."
       ],
+      "Meeting recordings aren’t supported in Safari private mode.": [
+        "Запись встреч не поддерживается в конфиденциальном режиме Safari."
+      ],
       "Meeting time is up": [
         "Время встречи истекло"
       ],
@@ -2385,7 +3693,10 @@
         "Встреча завершится через ${ timeLeft }"
       ],
       "Member": [
-        "Член"
+        "Участник"
+      ],
+      "Mention from ${ senderName }": [
+        "Упоминание от ${ senderName }"
       ],
       "Message actions": [
         "Действия с сообщением"
@@ -2393,11 +3704,23 @@
       "Message from ${ participantName }": [
         "Сообщение от ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Сообщение отправлено во все залы."
+      ],
       "microphone": [
         "микрофон"
       ],
       "Microphone effects": [
         "Эффекты микрофона"
+      ],
+      "Microphone is starting": [
+        "Микрофон запускается"
+      ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Переходим в сессионный зал «${ roomLabel }»…"
       ],
       "Mute microphone": [
         "Выключить микрофон"
@@ -2426,6 +3749,9 @@
       "No microphone detected": [
         "Микрофон не обнаружен"
       ],
+      "No one can use the whiteboard": [
+        "Никто не может пользоваться доской."
+      ],
       "No publications": [
         "Нет публикаций"
       ],
@@ -2444,14 +3770,41 @@
       "No speaker detected": [
         "Динамик не обнаружен"
       ],
+      "notify everyone here": [
+        "уведомить всех участников"
+      ],
+      "Now using ${ first } and ${ second }.": [
+        "Теперь используются ${ first } и ${ second }."
+      ],
+      "Now using ${ first }, ${ second } and ${ third }.": [
+        "Теперь используются ${ first }, ${ second } и ${ third }."
+      ],
+      "Now using ${ first }.": [
+        "Теперь используется ${ first }."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "В рабочей или учебной сети попросите ИТ-службу разрешить звонки в ${ MEET_APP_NAME }."
+      ],
       "Only meetings you created appear here": [
         "Здесь отображаются только созданные вами встречи"
       ],
+      "Open the window you want to share, then try again.": [
+        "Откройте окно, которым хотите поделиться, и повторите попытку."
+      ],
       "Optional": [
-        "Дополнительно"
+        "Необязательно"
       ],
       "Other accounts": [
         "Другие аккаунты"
+      ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "Другие уже видят ваш экран. Показ предпросмотра может создать эффект бесконечного зеркала."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Другие услышат вас. Микрофон можно отключить в любой момент."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Другие увидят вас. Камеру можно отключить в любой момент."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Наши встречи, зашифрованные сквозным методом, защищают вашу конфиденциальность и дают возможность по-настоящему свободно выражать свои мысли."
@@ -2462,23 +3815,53 @@
       "Participant": [
         "Участник"
       ],
+      "Participant counts don’t match": [
+        "Количество участников не совпадает"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Участники равномерно распределяются по комнатам."
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "Участники могут включать живые субтитры. Свои субтитры включите в разделе «Отображение»."
+      ],
+      "Participants can’t use live captions": [
+        "Участникам недоступны живые субтитры"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "«Участники» показывают, кто подключён сейчас. «Участники MLS» показывают, кто входит в группу безопасности встречи. Эти числа могут ненадолго различаться, но в этот раз различие длится дольше, чем ожидалось."
+      ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
-        "Вставьте ссылку ${ MEET_APP_NAME }, чтобы присоединиться к безопасной встрече"
+        "Вставьте ссылку ${ MEET_APP_NAME }, чтобы присоединиться к безопасной встрече."
+      ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "${ downloadLink } и установите приложение, затем снова нажмите Join в приложении ${ MEET_APP_NAME }."
       ],
       "Please ask the owner to directly invite you to the document.": [
-        "Попросите владельца прямо пригласить вас в документ."
+        "Попросите владельца напрямую пригласить вас к документу."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Включите доступ к ${ microphoneLinkButton }${ andString }${ cameraLinkButton } для оптимальной работы."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Разрешите доступ к камере для наилучшей работы."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Включите доступ к микрофону и камере, чтобы всё работало как можно лучше."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Включите доступ к микрофону, чтобы всё работало как можно лучше."
+      ],
       "Please open the document to view it.": [
         "Откройте документ для просмотра."
       ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "Обновите ${ MEET_APP_NAME }, чтобы продолжить пользоваться приложением. ${ downloadUpdate }"
+      ],
       "Please use another browser or download the file.": [
-        "Пожалуйста, воспользуйтесь другим браузером или загрузите файл."
+        "Воспользуйтесь другим браузером или скачайте файл."
       ],
       "Please wait till your changes are synced with the server.": [
-        "Ожидайте пока изменения синхронизируются с сервером."
+        "Ожидайте, пока изменения синхронизируются с сервером."
       ],
       "Poor connection": [
         "Плохое подключение"
@@ -2490,22 +3873,25 @@
         "Выступает"
       ],
       "Preview failed to be loaded": [
-        "Не удалось загрузить предварительный просмотр"
+        "Не удалось загрузить предпросмотр"
       ],
       "Preview for this file type is currently not supported on this browser.": [
         "Предварительный просмотр для этого типа файлов в настоящее время не поддерживается в этом браузере."
       ],
       "Preview for this file type is not supported": [
-        "Предварительный просмотр файлов этого типа не поддерживается"
+        "Предпросмотр файлов этого типа не поддерживается"
       ],
       "Preview of documents is not yet supported.": [
         "Предпросмотр документов пока не поддерживается."
+      ],
+      "Preview unavailable": [
+        "Предпросмотр недоступен"
       ],
       "privacy": [
         "конфиденциальности"
       ],
       "Public sharing of documents is not yet supported.": [
-        "Публичный обмен документами пока не поддерживается."
+        "Публичный общий доступ к документам пока не поддерживается."
       ],
       "Quick reactions": [
         "Быстрые реакции"
@@ -2513,8 +3899,17 @@
       "Reactions": [
         "Реакции"
       ],
+      "Reconnected": [
+        "Подключение восстановлено"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Не удалось переподключиться. Проверьте подключение к интернету, затем присоединитесь к встрече снова."
+      ],
+      "Reconnecting…": [
+        "Переподключение…"
+      ],
       "Record your meetings": [
-        "Записывайте ваши встречи"
+        "Записывайте встречи"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
         "Запишите оригинальный поток с камеры и рабочую версию размытия фона бок о бок. Остановка записи скачивает оба клипа."
@@ -2526,16 +3921,16 @@
         "Запись удалена"
       ],
       "Recording in progress": [
-        "Идет запись"
+        "Идёт запись"
       ],
       "Recording will begin and attendees will be notified.": [
-        "Запись начнется, и участники получат уведомление."
+        "Запись начнётся, и участники получат уведомление."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
         "Записи хранятся локально в вашем браузере. Скачайте те, которые хотите сохранить, они автоматически удаляются через 30 дней."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "Информация о восстановлении останется на этом устройстве, если вы не решите ее удалить."
+        "Информация о восстановлении останется на этом устройстве, если вы не решите её удалить."
       ],
       "Refresh audio and video tracks": [
         "Обновить аудио- и видеодорожки"
@@ -2546,8 +3941,20 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Обновление страницы или ${ link } автоматически решит большую часть проблем."
       ],
+      "Rejecting": [
+        "Отклоняем"
+      ],
       "Restore": [
         "Восстановить"
+      ],
+      "Returning to the main room…": [
+        "Возвращаемся в основную комнату…"
+      ],
+      "Room deleted": [
+        "Комната удалена"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "Пропустите поток с камеры в реальном времени через обработчик пользовательского фона. Загрузите изображение, чтобы использовать его в качестве фона."
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Запланируйте следующую встречу. Создайте аккаунт, чтобы планировать встречи с помощью своего календаря."
@@ -2564,6 +3971,30 @@
       "Select a speaker": [
         "Выбрать динамик"
       ],
+      "Selected camera has disconnected.": [
+        "Выбранная камера отключилась."
+      ],
+      "Selected devices have disconnected.": [
+        "Выбранные устройства отключились."
+      ],
+      "Selected microphone and camera have disconnected.": [
+        "Выбранные микрофон и камера отключились."
+      ],
+      "Selected microphone and speaker have disconnected.": [
+        "Выбранные микрофон и динамик отключились."
+      ],
+      "Selected microphone has disconnected.": [
+        "Выбранный микрофон отключился."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "Выбранные динамик и камера отключились."
+      ],
+      "Selected speaker has disconnected.": [
+        "Выбранный динамик отключился."
+      ],
+      "Sent a file": [
+        "Файл отправлен"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Серверы недоступны. Попробуйте снова через несколько минут"
       ],
@@ -2571,13 +4002,28 @@
         "Время сеанса истекло"
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Настройте постоянную комнату для встреч для вашей команды или клиентов"
+        "Настройте постоянную комнату для встреч вашей команды или клиентов"
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Настройте автоматическое обновление даты и времени на устройстве, затем повторите попытку."
       ],
       "Share screen": [
         "Поделиться экраном"
       ],
+      "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
+        "Поделитесь этой ссылкой, чтобы пригласить других. Ссылку также можно в любой момент найти в разделе «Информация о встрече» меню «Дополнительные параметры»."
+      ],
+      "Show live captions?": [
+        "Показать субтитры в реальном времени?"
+      ],
       "Sign in": [
         "Войти"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Войдите и заново подключитесь к звонку, чтобы поделиться файлами"
+      ],
+      "Something went wrong. Please try again.": [
+        "Что-то пошло не так. Повторите попытку."
       ],
       "Sort by": [
         "Сортировать по"
@@ -2597,26 +4043,53 @@
       "support team": [
         "служба поддержки"
       ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "Системные настройки → Конфиденциальность и безопасность → Запись экрана"
+      ],
       "Thank you for hosting a premium meeting.": [
         "Спасибо за проведение платной встречи."
       ],
       "Thank you for joining.": [
         "Спасибо за подключение."
       ],
+      "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
+        "Сервис субтитров использует звук встречи. Субтитры видны только вам и не сохраняются."
+      ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+        "Количество скачиваний включает как фактические скачивания, так и случаи предпросмотра файлов."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+        "Размер зашифрованных данных немного больше за счёт дополнительного объёма, который добавляют шифрование и подписи, обеспечивающие безопасность ваших данных."
+      ],
+      "The host has another meeting in progress.": [
+        "У организатора идёт другая встреча."
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Организатор удалил вас из этой встречи. Если это произошло по ошибке, попросите организатора пригласить вас снова."
       ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "Организатор сейчас не на встрече. Количество участников снова совпадёт, когда организатор присоединится."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Организатор отключил доску для этой встречи."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Встреча завершится для всех участников, а доска будет удалена."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Доска заполнена. Удалите несколько фигур, чтобы добавить новые."
+      ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Браузер не поддерживает предварительный просмотр документов PDF. Пожалуйста, скачайте файл."
+        "Браузер не поддерживает предпросмотр документов PDF. Скачайте файл."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Этот браузер не поддерживает сквозное шифрование, которое ${ MEET_APP_NAME } использует для защиты каждой встречи."
       ],
       "This conversation started before you joined.": [
         "Эта цепочка писем началась до того, как вы присоединились."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Размер файла превышает ${ limit }, поэтому его нельзя скачать во время звонка."
       ],
       "This file is too large to preview": [
         "Этот файл слишком большой для предпросмотра"
@@ -2624,14 +4097,35 @@
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Это чат со сквозным шифрованием и эфемерными сообщениями, которые исчезают после окончания звонка."
       ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Слишком большое содержимое для добавления на доску. Попробуйте добавлять меньше за раз."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Эта ссылка откроется в новой вкладке. Продолжайте, только если доверяете сайту."
+      ],
+      "This meeting has a time limit. This call will disconnect soon.": [
+        "У этой встречи есть ограничение по времени. Звонок скоро завершится."
+      ],
+      "This meeting has a waiting room": [
+        "В этой встрече есть зал ожидания."
+      ],
       "This meeting is being recorded": [
         "Эта встреча записывается"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Этой встрече нужна последняя версия ${ MEET_APP_NAME }. Перезагрузите страницу и повторите попытку. Если это не поможет, попросите организатора завершить встречу и начать её заново."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Эта встреча достигла лимита времени бесплатного тарифа. Улучшите тариф, чтобы увеличить длительность встреч в будущих звонках."
       ],
+      "This meeting reached the time limit.": [
+        "Время этой встречи истекло."
+      ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
         "Эта запись будет навсегда удалена с этого устройства. Это действие нельзя отменить."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Обычно это означает потерю подключения. Это должно пройти само."
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
         "Это завершит встречу для всех участников и остановит демонстрацию вашего экрана."
@@ -2642,17 +4136,29 @@
       "This will sign you out of all accounts currently logged in.": [
         "В результате вы выйдете из всех аккаунтов, в которые вы на данный момент вошли."
       ],
+      "Time is up for ${ meetingName }": [
+        "Время встречи ${ meetingName } истекло"
+      ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
-        "Чтобы создать комнату, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**, чтобы мы могли сохранить комнату. Это займет всего несколько секунд."
+        "Чтобы создать комнату, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**, чтобы мы могли сохранить комнату. Это займёт всего несколько секунд."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Для предотвращения распространения спама и иных злоупотреблений нашим сервисом, нам нужно убедиться, что вы человек."
+        "Для борьбы со спамом и злоупотреблениями подтвердите, что вы человек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Чтобы помочь защитить аккаунт, подтвердите, что это действительно вы, прежде чем продолжить."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "Чтобы присоединиться, используйте другой браузер или устройство либо приложение ${ MEET_APP_NAME } на телефоне."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Для перемещения перетаскивайте с помощью инструмента «Рука» или удерживайте пробел при перетаскивании"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
-        "Чтобы запланировать событие, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**, чтобы мы могли сохранить событие. Это займет всего несколько секунд."
+        "Чтобы запланировать событие, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**, чтобы мы могли сохранить событие. Это займёт всего несколько секунд."
       ],
       "To use your personal meeting room, you'll need **a free ${ BRAND_NAME } Account**. This only takes a few seconds.": [
-        "Чтобы использовать личную комнату для встреч, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**. Это займет всего несколько секунд."
+        "Чтобы использовать личную комнату для встреч, вам понадобится **бесплатный аккаунт ${ BRAND_NAME }**. Это займёт всего несколько секунд."
       ],
       "Today — ${ absoluteDate }": [
         "Сегодня — ${ absoluteDate }"
@@ -2660,11 +4166,26 @@
       "Tomorrow — ${ absoluteDate }": [
         "Завтра — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Попробуйте другую сеть, например точку доступа на телефоне."
+      ],
+      "Try these:": [
+        "Попробуйте:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Отключите VPN или прокси-сервер."
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Отключите расширения браузера, например блокировщики рекламы."
+      ],
       "Turn off camera": [
         "Выключить камеру"
       ],
       "Turn on camera": [
         "Включить камеру"
+      ],
+      "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
+        "Включите Firefox в разделе ${ settingsPath }. Затем перезапустите Firefox и снова присоединитесь к звонку."
       ],
       "unlimited meeting": [
         "неограниченные встречи"
@@ -2676,7 +4197,7 @@
         "Включить микрофон"
       ],
       "Unsaved changes": [
-        "Несохраненные изменения"
+        "Несохранённые изменения"
       ],
       "Unsupported file": [
         "Неподдерживаемый файл"
@@ -2685,10 +4206,31 @@
         "Улучшите тариф, чтобы записывать встречи локально."
       ],
       "Upgrade to remove the 1-hour limit and skip the countdown. Enjoy meetings up to 24 hours.": [
-        "Оформите подписку, чтобы убрать ограничение в 1 час и пропустить обратный отсчёт. Проводите встречи до 24 часов."
+        "Улучшите тариф, чтобы убрать ограничение в 1 час и пропустить обратный отсчёт. Проводите встречи до 24 часов."
+      ],
+      "Upload an image to preview it as the background.": [
+        "Загрузите изображение для предпросмотра в качестве фона."
       ],
       "View ": [
         "Просмотреть "
+      ],
+      "Virtual background initializing": [
+        "Инициализация виртуального фона"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Подождите несколько минут на случай, если проблема на нашей стороне."
+      ],
+      "Waiting for speech…": [
+        "Ожидание речи…"
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "Ждём, пока организатор допустит вас. Организатор уведомлён о том, что вы ждёте."
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "Ждём, пока организатор начнёт встречу. Вы присоединитесь, когда он начнёт встречу и допустит вас."
+      ],
+      "Waiting since ${ receivedTime }": [
+        "Ожидает с ${ receivedTime }"
       ],
       "Warning": [
         "Предупреждение"
@@ -2706,25 +4248,46 @@
         "Вы хотите удалить эту комнату?"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Вы хотите получить новый проверочный код или использовать другой метод проверки?"
+        "Хотите получить новый код подтверждения или использовать другой метод проверки?"
       ],
       "Would you like to receive a new verification code?": [
-        "Хотите ли вы получить новый код подтверждения?"
+        "Хотите получить новый код подтверждения?"
       ],
       "Yesterday — ${ absoluteDate }": [
         "Вчера — ${ absoluteDate }"
       ],
+      "You": [
+        "вы"
+      ],
       "You are almost there": [
         "Вы почти у цели"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Встречу для всех можно будет завершить, как только подключение восстановится."
+      ],
       "You can now return to the application to continue": [
-        "Теперь вы можете вернуться в приложение, чтобы продолжить"
+        "Теперь вы можете вернуться в приложение, чтобы продолжить."
+      ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "Можно сохранить до ${ max } собственных фонов."
+      ],
+      "You have too many meetings in progress": [
+        "У вас одновременно идёт слишком много встреч."
+      ],
+      "You joined": [
+        "Вы присоединились"
+      ],
+      "You left ${ meetingName }": [
+        "Вы покинули встречу ${ meetingName }"
       ],
       "You left the meeting": [
         "Вы покинули встречу"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
         "Для использования этой функции вам необходим платный тариф ${ MEET_SHORT_APP_NAME } или Workspace. Обратитесь к администратору вашей организации, чтобы улучшить тариф."
+      ],
+      "You were removed from ${ meetingName }": [
+        "Вас удалили из встречи ${ meetingName }"
       ],
       "You were removed from the meeting": [
         "Вас удалили из встречи"
@@ -2733,33 +4296,143 @@
         "Вы выйдете из встречи. Остальные продолжат участие."
       ],
       "You've been invited to join a secure meeting. Confirm your name and click below to enter.": [
-        "Вас пригласили к защищённой встрече. Подтвердите своё имя и нажмите ниже, чтобы войти."
+        "Вас пригласили присоединиться к защищённой встрече. Подтвердите своё имя и нажмите кнопку ниже, чтобы войти."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Ваш аккаунт ${ BRAND_NAME } в настоящее время приостановлен. По истечении 28 дней электронные письма больше не будут доставляться в ваш почтовый ящик, ссылки на общий доступ к Drive будут заблокированы, и вы не сможете загружать новые файлы. Чтобы возобновить нормальное обслуживание, пожалуйста, оплатите все просроченные счета."
+        "Ваш аккаунт ${ BRAND_NAME } в настоящее время приостановлен. По истечении 28 дней электронные письма больше не будут доставляться в ваш почтовый ящик, ссылки на общий доступ к Drive будут заблокированы, и вы не сможете загружать новые файлы. Чтобы возобновить нормальное обслуживание, оплатите все просроченные счета."
       ],
       "Your always available meeting room": [
-        "Ваша всегда доступная комната для встреч"
+        "Всегда доступная комната для встреч"
+      ],
+      "Your camera is still starting": [
+        "Камера ещё запускается"
       ],
       "Your email will only be used for this one-time verification.": [
-        "Ваш адрес электронной почты будет использован только для этой разовой проверки."
+        "Адрес электронной почты будет использоваться только для этой разовой проверки."
       ],
       "Your meeting is ready": [
         "Встреча готова"
       ],
+      "Your microphone is still starting": [
+        "Микрофон ещё запускается"
+      ],
       "Your phone number will only be used for this one-time verification.": [
-        "Ваш номер телефона будет использоваться только для этой разовой проверки."
+        "Номер телефона будет использоваться только для этой разовой проверки."
+      ],
+      "You’re here": [
+        "Вы здесь"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы в сессионном зале «${ roomLabel }»."
+      ],
+      "You’re sharing your screen": [
+        "Вы показываете экран"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "На встрече остались только вы. Когда вы выйдете, доска будет удалена."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Доска осталась только у вас. Когда вы выйдете из встречи, она будет удалена."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Delete"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } или ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Стрелка"
+      ],
+      "Delete": [
+        "Удалить"
+      ],
+      "Diamond": [
+        "Ромб"
+      ],
+      "Draw": [
+        "Рисовать"
+      ],
+      "Ellipse": [
+        "Эллипс"
+      ],
+      "Eraser": [
+        "Ластик"
+      ],
+      "Frame tool": [
+        "Инструмент «Рамка»"
+      ],
+      "Hand": [
+        "Рука"
+      ],
+      "Laser pointer": [
+        "Лазерная указка"
+      ],
+      "Line": [
+        "Линия"
+      ],
+      "Rectangle": [
+        "Прямоугольник"
+      ],
+      "Redo": [
+        "Повторить"
+      ],
+      "Select all": [
+        "Выбрать всё"
+      ],
+      "Selection": [
+        "Выделение"
+      ],
+      "Text": [
+        "Текст"
+      ],
+      "Undo": [
+        "Отменить"
+      ],
+      "Zoom in": [
+        "Увеличить масштаб"
+      ],
+      "Zoom out": [
+        "Уменьшить масштаб"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Действия"
+      ],
+      "Tools": [
+        "Инструменты"
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Пароль аккаунта ${ BRAND_NAME }"
+      ],
       "${ BRAND_NAME } username": [
         "имя пользователя ${ BRAND_NAME }"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } символов"
       ],
       "${ numberOfStars } star": [
         "${ numberOfStars } звездочка",
         "${ numberOfStars } звездочки",
         "${ numberOfStars } звездочек",
-        "${ numberOfStars } звездочек"
+        "${ numberOfStars } звездочки"
       ],
       "Add optional details": [
         "Добавить дополнительную информацию"
@@ -2770,20 +4443,50 @@
       "Advanced mode": [
         "Расширенный режим"
       ],
+      "Agent": [
+        "Агент"
+      ],
+      "Allow participants to return to the main room": [
+        "Разрешить участникам возвращаться в основной зал"
+      ],
       "Anyone with the link can join": [
         "Присоединиться может любой, у кого есть ссылка"
       ],
+      "Assignment": [
+        "Распределение"
+      ],
       "Attach screenshot(s)": [
-        "Вложить снимок(ки) экрана"
+        "Вложить снимки экрана"
       ],
       "Audio": [
         "Аудио"
       ],
+      "Audio: ${ microphoneLabel }": [
+        "Аудио: ${ microphoneLabel }"
+      ],
       "Authenticator app": [
-        "Приложение-аутентификатор"
+        "Приложение для аутентификации"
+      ],
+      "Auto-detect": [
+        "Автоопределение"
+      ],
+      "Automatic": [
+        "Автоматически"
+      ],
+      "Automatic picture-in-picture": [
+        "Автоматический режим «картинка в картинке»"
+      ],
+      "Beach landscape background": [
+        "Фон «Пляжный пейзаж»"
       ],
       "Blurred (next)": [
         "С размытием (след.)"
+      ],
+      "Blurred office background": [
+        "Размытый офисный фон"
+      ],
+      "Breakout room": [
+        "Сессионная комната"
       ],
       "Browser": [
         "Браузер"
@@ -2796,6 +4499,12 @@
       ],
       "Category": [
         "Категория"
+      ],
+      "Client": [
+        "Клиент"
+      ],
+      "Client version": [
+        "Версия клиента"
       ],
       "Code is 6 digits without spaces": [
         "Код состоит из 6 цифр без пробелов"
@@ -2810,10 +4519,16 @@
         "Скопировать ссылку-приглашение"
       ],
       "Create meeting options": [
-        "Настройки создания встречи"
+        "Параметры создания встречи"
       ],
       "Created": [
         "Создано"
+      ],
+      "Dark ${ BRAND_NAME } background": [
+        "Тёмный фон ${ BRAND_NAME }"
+      ],
+      "Debug": [
+        "Выполнить отладку"
       ],
       "Delete": [
         "Удалить"
@@ -2827,11 +4542,17 @@
       "Does not repeat": [
         "Не повторять"
       ],
+      "Don’t show this message again": [
+        "Больше не показывать это сообщение"
+      ],
       "Download .ics": [
         "Скачать .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "Скачиваем ${ attachment.name }"
+      ],
       "Email address": [
-        "Адрес эл. почты"
+        "Адрес электронной почты"
       ],
       "Emoji picker": [
         "Выбор эмодзи"
@@ -2866,8 +4587,14 @@
       "Every year": [
         "Каждый год"
       ],
+      "everyone": [
+        "все"
+      ],
+      "Fill": [
+        "Заливка"
+      ],
       "Google Calendar": [
-        "Календарь Google"
+        "Google Calendar"
       ],
       "Hide password": [
         "Скрыть пароль"
@@ -2878,17 +4605,41 @@
       "Identity": [
         "Личные данные"
       ],
+      "Image": [
+        "Изображение"
+      ],
       "Include application logs in bug report": [
-        "Включить журналы приложения в отчет об ошибке"
+        "Включить журналы приложения в отчёт об ошибке"
       ],
       "Last used": [
-        "В последний раз использовано"
+        "Последнее использование"
       ],
       "Leave meeting options": [
         "Параметры выхода из встречи"
       ],
+      "Let our AI help with this request": [
+        "Пусть ИИ поможет с этим запросом"
+      ],
+      "Library background": [
+        "Фон из библиотеки"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "Светлый фон ${ BRAND_NAME }"
+      ],
+      "Live caption agent": [
+        "Агент субтитров в реальном времени"
+      ],
+      "Live captions": [
+        "Субтитры в реальном времени"
+      ],
+      "Main room": [
+        "Основная комната"
+      ],
       "Manage recordings": [
         "Управление записями"
+      ],
+      "Manual": [
+        "Вручную"
       ],
       "Meeting ID": [
         "ID встречи"
@@ -2896,23 +4647,35 @@
       "Meeting link": [
         "Ссылка на встречу"
       ],
+      "Mention a participant": [
+        "Упомянуть участника"
+      ],
       "Message": [
         "Сообщение"
+      ],
+      "Message to all rooms": [
+        "Сообщение во все комнаты"
       ],
       "Microphone Active": [
         "Микрофон активен"
       ],
       "Monday to Friday": [
-        "С понедельника по пятницу"
+        "с понедельника по пятницу"
       ],
       "More options": [
         "Дополнительные параметры"
       ],
+      "Mountain landscape background": [
+        "Фон «Горный пейзаж»"
+      ],
       "Muted": [
-        "Звук выключён"
+        "Отключён"
       ],
       "Name": [
         "Имя"
+      ],
+      "Number of rooms": [
+        "Количество комнат"
       ],
       "Operating system": [
         "Операционная система"
@@ -2921,7 +4684,7 @@
         "Версия операционной системы"
       ],
       "Outlook Calendar": [
-        "Календарь Outlook"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Элементы управления участниками"
@@ -2932,11 +4695,20 @@
       "Phone number": [
         "Номер телефона"
       ],
+      "Preview": [
+        "Предпросмотр"
+      ],
       "Raw": [
         "Оригинал"
       ],
+      "Reaction picker": [
+        "Выбор реакции"
+      ],
+      "Reactions": [
+        "Реакции"
+      ],
       "Remember my name on this device": [
-        "Запомнить мое имя на этом устройстве"
+        "Запомнить моё имя на этом устройстве"
       ],
       "Repeat event": [
         "Повторять событие"
@@ -2947,14 +4719,23 @@
       "Reveal password": [
         "Показать пароль"
       ],
+      "Room ${ roomNumber }": [
+        "Комната ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Название комнаты ${ roomNumber }"
+      ],
       "Save my name on this device": [
-        "Сохранить мое имя на этом устройстве"
+        "Сохранить моё имя на этом устройстве"
       ],
       "Schedule meeting": [
         "Запланировать встречу"
       ],
       "Screen share": [
         "Демонстрация экрана"
+      ],
+      "Scrollable content": [
+        "Прокручиваемое содержимое"
       ],
       "Selected Camera": [
         "Выбранная камера"
@@ -2965,6 +4746,9 @@
       "Selected Speaker": [
         "Выбранный динамик"
       ],
+      "Spoken language": [
+        "Язык речи"
+      ],
       "Start date": [
         "Дата начала"
       ],
@@ -2972,13 +4756,25 @@
         "Время начала"
       ],
       "Subscribed": [
-        "Подписаны"
+        "Подписан"
       ],
       "System information": [
         "Сведения о системе"
       ],
+      "Timer in minutes": [
+        "Таймер в минутах"
+      ],
       "Track SID": [
         "SID трека"
+      ],
+      "unknown": [
+        "неизвестный"
+      ],
+      "Uploaded image": [
+        "Загруженное изображение"
+      ],
+      "Uploading ${ file.name }": [
+        "Загружаем ${ file.name }"
       ],
       "Use live camera feed": [
         "Использовать трансляцию с камеры"
@@ -2986,17 +4782,29 @@
       "Use simple selfie segmentation": [
         "Использовать простую сегментацию селфи"
       ],
+      "Use waiting room with a paid plan": [
+        "Зал ожидания доступен на платном тарифе"
+      ],
       "Verification code": [
         "Код подтверждения"
       ],
       "Video": [
         "Видео"
       ],
+      "Video: ${ cameraLabel }": [
+        "Видео: ${ cameraLabel }"
+      ],
       "What happened?": [
         "Что случилось?"
       ],
+      "Whiteboard": [
+        "Доска"
+      ],
+      "Whiteboard menu": [
+        "Меню доски"
+      ],
       "Your password (admin)": [
-        "Ваш пароль (admin)"
+        "Ваш пароль (администратор)"
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (доверенный контакт)"
@@ -3005,6 +4813,9 @@
     "Link": {
       "clearing your browser cache": [
         "очистка кеша браузера"
+      ],
+      "download": [
+        "скачать"
       ],
       "Learn more": [
         "Подробнее"
@@ -3019,10 +4830,114 @@
         "Войти"
       ],
       "terms and conditions": [
-        "правилами и условиями"
+        "условия"
       ],
       "What’s this?": [
         "Что это такое?"
+      ]
+    },
+    "Lumo emoji name": {
+      "Alert": [
+        "Тревога"
+      ],
+      "Browse folders": [
+        "Просмотр папок"
+      ],
+      "Cash": [
+        "Наличные"
+      ],
+      "Celebrate": [
+        "Праздновать"
+      ],
+      "Cheers": [
+        "Ура"
+      ],
+      "Chef's kiss": [
+        "Пальчики оближешь"
+      ],
+      "Coffee": [
+        "Кофе"
+      ],
+      "Cowboy": [
+        "Ковбой"
+      ],
+      "Encrypt": [
+        "Зашифровать"
+      ],
+      "Gaming": [
+        "Игры"
+      ],
+      "Halo": [
+        "Нимб"
+      ],
+      "Happy": [
+        "Весёлый"
+      ],
+      "Love": [
+        "Любовь"
+      ],
+      "Mild panic": [
+        "Лёгкая паника"
+      ],
+      "Mind blown": [
+        "Взрыв мозга"
+      ],
+      "Nine lives": [
+        "Девять жизней"
+      ],
+      "Party": [
+        "Вечеринка"
+      ],
+      "Perk": [
+        "Бонус"
+      ],
+      "Popcorn": [
+        "Попкорн"
+      ],
+      "Rocket": [
+        "Ракета"
+      ],
+      "Sad": [
+        "Грустный"
+      ],
+      "Schrödinger in a box": [
+        "Шрёдингер в коробке"
+      ],
+      "Schrödinger out of the box": [
+        "Шрёдингер вне коробки"
+      ],
+      "Search": [
+        "Искать"
+      ],
+      "Sit": [
+        "Сидит"
+      ],
+      "Slay": [
+        "Отпад"
+      ],
+      "Sleepy": [
+        "Сонный"
+      ],
+      "Sweep": [
+        "Подмести"
+      ],
+      "Thank you": [
+        "Спасибо"
+      ],
+      "Think": [
+        "Думает"
+      ],
+      "This is fine": [
+        "Всё в порядке"
+      ],
+      "Watch left": [
+        "Смотрит влево"
+      ],
+      "Watch right": [
+        "Смотрит вправо"
+      ],
+      "Write": [
+        "Пишет"
       ]
     },
     "meet": {
@@ -3033,7 +4948,7 @@
         "Создать новую комнату"
       ],
       "Meeting rooms can be used at any time": [
-        "Комнатами для встреч можно пользоваться в любое время"
+        "Комнатами для встреч можно пользоваться в любое время."
       ],
       "Save and copy link": [
         "Сохранить и скопировать ссылку"
@@ -3052,6 +4967,82 @@
         "Остаться на встрече"
       ]
     },
+    "Meeting schedule": {
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } и ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "с ${ startDateLabel }, ${ startTimeLabel } по ${ endDateLabel }, ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, с ${ startTimeLabel } до ${ endTimeLabel }"
+      ],
+      "Repeats daily": [
+        "Повторяется ежедневно"
+      ],
+      "Repeats every ${ interval } day": [
+        "Повторяется раз в ${ interval } день",
+        "Повторяется раз в ${ interval } дня",
+        "Повторяется раз в ${ interval } дней",
+        "Повторяется раз в ${ interval } дня"
+      ],
+      "Repeats every ${ interval } month on the ${ ordinalDay }": [
+        "Повторяется раз в ${ interval } месяц: ${ ordinalDay } числа",
+        "Повторяется раз в ${ interval } месяца: ${ ordinalDay } числа",
+        "Повторяется раз в ${ interval } месяцев: ${ ordinalDay } числа",
+        "Повторяется раз в ${ interval } месяца: ${ ordinalDay } числа"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "Повторяется раз в ${ interval } неделю: ${ weekdayName }",
+        "Повторяется раз в ${ interval } недели: ${ weekdayName }",
+        "Повторяется раз в ${ interval } недель: ${ weekdayName }",
+        "Повторяется раз в ${ interval } недели: ${ weekdayName }"
+      ],
+      "Repeats every ${ interval } year on ${ monthDay }": [
+        "Повторяется раз в ${ interval } год: ${ monthDay }",
+        "Повторяется раз в ${ interval } года: ${ monthDay }",
+        "Повторяется раз в ${ interval } лет: ${ monthDay }",
+        "Повторяется раз в ${ interval } года: ${ monthDay }"
+      ],
+      "Repeats every ${ weekdayName }": [
+        "Повторяется еженедельно: ${ weekdayName }"
+      ],
+      "Repeats every weekday": [
+        "Повторяется по будням"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "Повторяется каждый год ${ monthDay }"
+      ],
+      "Repeats monthly": [
+        "Повторяется ежемесячно"
+      ],
+      "Repeats on the ${ ordinalDay } of each month": [
+        "Повторяется ${ ordinalDay } числа каждого месяца"
+      ],
+      "Repeats weekly": [
+        "Повторяется еженедельно"
+      ],
+      "Repeats yearly": [
+        "Повторяется ежегодно"
+      ],
+      "Today · ${ monthDay }": [
+        "Сегодня · ${ monthDay }"
+      ],
+      "Tomorrow · ${ monthDay }": [
+        "Завтра · ${ monthDay }"
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "Повторяется раз в ${ interval } неделю: ${ weekdayList }",
+        "Повторяется раз в ${ interval } недели: ${ weekdayList }",
+        "Повторяется раз в ${ interval } недель: ${ weekdayList }",
+        "Повторяется раз в ${ interval } недели: ${ weekdayList }"
+      ],
+      "Repeats every ${ weekdayList }": [
+        "Повторяется еженедельно: ${ weekdayList }"
+      ]
+    },
     "Notification": {
       "Coming soon": [
         "Скоро"
@@ -3062,11 +5053,20 @@
       "Link copied to clipboard": [
         "Ссылка скопирована в буфер обмена"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Не удалось скопировать ссылку. Скопируйте её из раздела «Мои комнаты»."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Комната создана, но ссылку не удалось скопировать. Скопируйте её из раздела «Мои комнаты»."
+      ],
       "Room name updated": [
         "Имя комнаты обновлено"
       ],
       "Successfully rotated your personal meeting": [
         "Ваша личная встреча обновлена"
+      ],
+      "Thanks! Your feedback has been submitted.": [
+        "Спасибо! Обратная связь отправлена."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -3075,6 +5075,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Всегда"
+      ],
       "Audio was breaking up": [
         "Аудио прерывалось"
       ],
@@ -3082,7 +5085,7 @@
         "Мне не было слышно других"
       ],
       "I couldn't present ": [
-        "Не удавалось показать экран"
+        "Не удалось показать "
       ],
       "I couldn't see others' video": [
         "Видео других участников не было видно"
@@ -3090,22 +5093,31 @@
       "I couldn't see the presentation": [
         "Презентацию не было видно"
       ],
+      "Never": [
+        "Никогда"
+      ],
       "Others couldn't hear me": [
         "Другие меня не слышали"
       ],
       "Others couldn't see my video": [
-        "Другие не видели мое видео"
+        "Другие не видели моё видео"
       ],
       "The presentation was blurry": [
         "Изображение презентации было размытым"
       ],
       "Video quality was poor": [
         "Качество видео было плохим"
+      ],
+      "When I share my screen": [
+        "Когда я показываю экран"
+      ],
+      "When I switch tabs": [
+        "Когда я переключаю вкладки"
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Нечастные пользователи могут быть переведены в разряд администраторов, если у них есть ключи настройки"
+        "Неконфиденциальных пользователей можно назначить администраторами, если у них есть ключи настройки"
       ],
       "Organization key does not exist.": [
         "Ключ организации не существует."
@@ -3117,7 +5129,7 @@
         "Отказано в доступе, права администратора ограничены."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Рядовые пользователи могут быть повышены до администратора при первом входе в систему"
+        "Конфиденциальные пользователи могут быть повышены до администратора при первом входе в систему"
       ],
       "The organization key must be activated first.": [
         "Сначала должен быть активирован ключ организации."
@@ -3136,11 +5148,17 @@
       "A way to contact you": [
         "Способ связаться с вами"
       ],
+      "Add a caption...": [
+        "Добавить подпись…"
+      ],
       "E.g., ": [
         "Например, "
       ],
       "Enter time": [
         "Введите время"
+      ],
+      "Enter your name to join": [
+        "Введите имя, чтобы присоединиться"
       ],
       "Find...": [
         "Поиск..."
@@ -3149,19 +5167,19 @@
         "Загрузка..."
       ],
       "Meeting name, e.g. team sync, project update, etc": [
-        "Название встречи, например, синхронизация команды, обновление по проекту и т. д."
+        "Название встречи, например, синхронизация команды, обновление по проекту и т. д."
       ],
       "Password": [
         "Пароль"
       ],
       "Please describe the problem and include any error messages": [
-        "Пожалуйста, опишите проблему и добавьте все возникавшие сообщения об ошибках"
+        "Опишите проблему и добавьте сообщения об ошибках"
       ],
       "Reply...": [
         "Ответить..."
       ],
       "Room name, e.g. team sync, project update, etc": [
-        "Название комнаты, например, синхронизация команды, обновление по проекту и т. д."
+        "Название комнаты, например, синхронизация команды, обновление по проекту и т. д."
       ],
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "Запланировать в ${ CALENDAR_APP_NAME }"
@@ -3179,7 +5197,30 @@
         "Введите зашифрованное сообщение..."
       ]
     },
+    "Property": {
+      "attributes": [
+        "атрибуты"
+      ],
+      "content key": [
+        "ключ содержимого"
+      ],
+      "hash key": [
+        "хеш-ключ"
+      ],
+      "key": [
+        "ключ"
+      ],
+      "membership": [
+        "членство"
+      ],
+      "name": [
+        "имя"
+      ]
+    },
     "Role": {
+      "Organization Admin": [
+        "Администратор организации"
+      ],
       "Security Admin": [
         "Администратор безопасности"
       ],
@@ -3189,12 +5230,12 @@
     },
     "Safety review": {
       "Review account safety": [
-        "Проверьте безопасность аккаунта"
+        "Проверить безопасность аккаунта"
       ]
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Вход не был успешно завершен."
+        "Не удалось войти."
       ]
     },
     "Select search results": {
@@ -3204,7 +5245,7 @@
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "Bыйти"
+        "Выйти"
       ],
       "Stay signed in": [
         "Оставаться в системе"
@@ -3215,19 +5256,19 @@
         "${ gracePeriodHoursRemaining } час",
         "${ gracePeriodHoursRemaining } часа",
         "${ gracePeriodHoursRemaining } часов",
-        "${ gracePeriodHoursRemaining } часов"
+        "${ gracePeriodHoursRemaining } часа"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } теперь доступен."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "Если вы выйдете из системы до восстановления пароля, вы можете потерять доступ к своему аккаунту."
+        "Если вы выйдете из системы до сброса пароля, вы можете потерять доступ к своему аккаунту."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "Если вы выйдете из системы, не восстановив пароль, вы можете потерять доступ к своему аккаунту."
+        "Если вы выйдете из системы, не сбросив пароль, вы можете потерять доступ к своему аккаунту."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Вы сможете восстановить пароль через ${ boldTimeLeft }."
+        "Вы сможете сбросить пароль через ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -3237,7 +5278,7 @@
     },
     "session_recovery:sign_out:title": {
       "Sign out without password reset?": [
-        "Выйти без восстановления пароля?"
+        "Выйти без сброса пароля?"
       ]
     },
     "sheets_2025:Action": {
@@ -3267,7 +5308,7 @@
         "Перейти к тарифам"
       ],
       "Upgrade": [
-        "Сменить тариф"
+        "Улучшить"
       ]
     },
     "sso": {
@@ -3275,7 +5316,7 @@
         "Войти"
       ],
       "Sign in to your organization": [
-        "Войдите в свою организацию"
+        "Войдите в организацию"
       ],
       "You'll be redirected to your third-party SSO provider.": [
         "Вы будете перенаправлены на вашего стороннего провайдера SSO."
@@ -3285,8 +5326,16 @@
       "No": [
         "Нет"
       ],
+      "Transcribing...": [
+        "Распознаём речь…"
+      ],
       "Yes": [
         "Да"
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "Этот системный агент создаёт субтитры в реальном времени. Он не является участником и не может отправлять сообщения."
       ]
     },
     "Success": {
@@ -3297,7 +5346,7 @@
         "Код отправлен на ${ methodTo }"
       ],
       "Email address copied to clipboard": [
-        "Адрес скопирован в буфер обмена"
+        "Адрес электронной почты скопирован в буфер обмена"
       ],
       "Problem reported": [
         "О проблеме сообщено"
@@ -3350,6 +5399,9 @@
       "Allow microphone": [
         "Разрешить доступ к микрофону"
       ],
+      "Allow screen recording": [
+        "Разрешить запись экрана"
+      ],
       "Are you sure you want to close the preview?": [
         "Вы уверены, что хотите закрыть предпросмотр?"
       ],
@@ -3358,6 +5410,12 @@
       ],
       "Assign a new host": [
         "Назначить нового организатора"
+      ],
+      "Audio and video are blocked": [
+        "Аудио и видео заблокированы"
+      ],
+      "Audio Output Testing": [
+        "Тестирование аудиовыхода"
       ],
       "Available Cameras": [
         "Доступные камеры"
@@ -3368,20 +5426,59 @@
       "Available Speakers": [
         "Доступные динамики"
       ],
+      "Background": [
+        "Фон"
+      ],
+      "Background blur preview": [
+        "Предпросмотр размытия фона"
+      ],
+      "Backgrounds": [
+        "Фоны"
+      ],
+      "Blur and personal": [
+        "Размытие и личные фоны"
+      ],
+      "Breakout rooms": [
+        "Сепаратные комнаты"
+      ],
+      "Browser not supported": [
+        "Браузер не поддерживается"
+      ],
       "Camera and microphone are blocked": [
         "Камера и микрофон заблокированы"
       ],
       "Camera is blocked": [
         "Камера заблокирована"
       ],
+      "Can’t connect to the call": [
+        "Не удалось подключиться к звонку"
+      ],
+      "Can’t join from this browser": [
+        "Невозможно присоединиться из этого браузера"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Chat": [
         "Чат"
+      ],
+      "Clear whiteboard?": [
+        "Очистить доску?"
       ],
       "Constants": [
         "Константы"
       ],
+      "Couldn’t join the meeting": [
+        "Не удалось присоединиться к встрече"
+      ],
+      "Couldn’t start the meeting": [
+        "Не удалось начать встречу"
+      ],
       "Create new room": [
         "Создать новую комнату"
+      ],
+      "Custom background tester": [
+        "Тестирование пользовательского фона"
       ],
       "Date": [
         "Дата"
@@ -3392,6 +5489,12 @@
       "Delete recording?": [
         "Удалить запись?"
       ],
+      "Display": [
+        "Отображение"
+      ],
+      "End meeting for everyone?": [
+        "Завершить встречу для всех?"
+      ],
       "Epoch": [
         "Epoch"
       ],
@@ -3401,20 +5504,32 @@
       "Error at epoch ${ log.epoch }": [
         "Ошибка в Epoch ${ log.epoch }"
       ],
+      "Firefox can’t record your screen": [
+        "Firefox не может записывать экран"
+      ],
       "Help and feedback": [
         "Помощь и обратная связь"
       ],
       "Help center": [
         "Справочный центр"
       ],
+      "Host settings": [
+        "Настройки организатора"
+      ],
       "Human verification": [
-        "Проверка \"Я не робот\""
+        "Проверка пользователя"
+      ],
+      "Incorrect date and time": [
+        "Неверные дата и время"
+      ],
+      "Incorrect meeting password": [
+        "Неверный пароль для встречи"
       ],
       "Info": [
         "Информация"
       ],
       "Invalid verification code": [
-        "Неверный проверочный код"
+        "Неверный код подтверждения"
       ],
       "Invite link": [
         "Ссылка-приглашение"
@@ -3425,14 +5540,17 @@
       "Join meeting": [
         "Присоединиться к встрече"
       ],
+      "Join request expired": [
+        "Срок действия запроса на присоединение истёк"
+      ],
       "Joined at epoch ${ log.epoch }": [
-        "Присоединился(-ась) в Epoch ${ log.epoch }"
+        "Присоединение в Epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
-        "Подключение к встрече с еще ${ participantCount } участником…",
-        "Подключение к встрече с еще ${ participantCount } участниками…",
-        "Подключение к встрече с еще ${ participantCount } участниками…",
-        "Подключение к встрече с еще ${ participantCount } участниками…"
+        "Подключение к встрече с ещё ${ participantCount } участником…",
+        "Подключение к встрече с ещё ${ participantCount } участниками…",
+        "Подключение к встрече с ещё ${ participantCount } участниками…",
+        "Подключение к встрече с ещё ${ participantCount } участниками…"
       ],
       "Keyboard shortcuts": [
         "Сочетания клавиш"
@@ -3440,20 +5558,32 @@
       "Launching Meeting...": [
         "Запуск встречи..."
       ],
+      "Leave and delete the whiteboard?": [
+        "Выйти и удалить доску?"
+      ],
       "Local Participant": [
         "Локальный участник"
       ],
       "Meeting": [
         "Встреча"
       ],
+      "Meeting actions": [
+        "Действия во встрече"
+      ],
       "Meeting created": [
         "Встреча создана"
       ],
       "Meeting details": [
-        "Детали встречи"
+        "Информация о встрече"
       ],
       "Meeting edited": [
         "Встреча изменена"
+      ],
+      "Meeting locked": [
+        "Встреча заблокирована"
+      ],
+      "Message from the host": [
+        "Сообщение от организатора"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
@@ -3464,17 +5594,38 @@
       "Minicalendar": [
         "Миникалендарь"
       ],
+      "MLS members": [
+        "Участники MLS"
+      ],
+      "No camera detected": [
+        "Камера не обнаружена"
+      ],
+      "No microphone detected": [
+        "Микрофон не обнаружен"
+      ],
       "No one is waiting": [
         "Никто не ожидает"
       ],
       "No results found": [
         "Результатов не найдено"
       ],
+      "No screen or window found": [
+        "Экран или окно не найдены"
+      ],
+      "Open external link": [
+        "Открытие внешней ссылки"
+      ],
+      "Participant counts don’t match": [
+        "Количество участников не совпадает"
+      ],
       "Participants": [
         "Участники"
       ],
       "Participants (${ filteredParticipants.length })": [
         "Участники (${ filteredParticipants.length })"
+      ],
+      "People": [
+        "Люди"
       ],
       "Personal meeting room": [
         "Личная комната для встреч"
@@ -3483,10 +5634,13 @@
         "Подготовка вашей записи…"
       ],
       "Preview": [
-        "Предварительный просмотр"
+        "Предпросмотр"
       ],
       "Publications": [
         "Публикации"
+      ],
+      "Quick reactions": [
+        "Быстрые реакции"
       ],
       "Reconnection Testing": [
         "Тестирование переподключения"
@@ -3501,7 +5655,7 @@
         "Записи"
       ],
       "Remote Participants": [
-        "Удаленные участники"
+        "Удалённые участники"
       ],
       "Report a problem": [
         "Сообщить о проблеме"
@@ -3511,6 +5665,9 @@
       ],
       "Schedule a meeting": [
         "Запланировать встречу"
+      ],
+      "Screen share failed": [
+        "Не удалось поделиться экраном"
       ],
       "Screen share is blocked": [
         "Демонстрация экрана заблокирована"
@@ -3527,11 +5684,17 @@
       "Sign out": [
         "Выйти"
       ],
+      "Special offer": [
+        "Специальное предложение"
+      ],
       "Starting meeting as the first participant…": [
         "Встреча начинается, вы — первый участник…"
       ],
       "Stop recording": [
         "Остановить запись"
+      ],
+      "System": [
+        "Система"
       ],
       "Talk confidentially": [
         "Общайтесь конфиденциально"
@@ -3546,13 +5709,31 @@
         "Чтобы открыть предпросмотр этой электронной таблицы, скачайте её."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Чтобы посмотреть предпросмотр этой электронной таблицы, откройте ее в ${ SHEETS_APP_NAME } или скачайте."
+        "Для предпросмотра этой электронной таблицы откройте её в ${ SHEETS_APP_NAME } или скачайте."
       ],
       "Two-factor authentication": [
         "Двухфакторная аутентификация"
       ],
+      "Update required": [
+        "Требуется обновление"
+      ],
+      "Use your camera?": [
+        "Использовать камеру?"
+      ],
+      "Use your microphone?": [
+        "Использовать микрофон?"
+      ],
       "Verify it’s you": [
         "Подтвердите, что это вы"
+      ],
+      "Video and audio": [
+        "Видео и звук"
+      ],
+      "Virtual backgrounds": [
+        "Виртуальные фоны"
+      ],
+      "Waiting for the host": [
+        "Ожидание организатора"
       ],
       "Waiting room": [
         "Зал ожидания"
@@ -3561,10 +5742,13 @@
         "Что пошло не так?"
       ],
       "Your changes are not synced yet": [
-        "Изменения ещё не сохранены"
+        "Изменения ещё не синхронизированы"
       ],
       "Your recording is ready": [
-        "Ваша запись готова"
+        "Запись готова"
+      ],
+      "You’re offline": [
+        "Вы офлайн"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3577,10 +5761,19 @@
         "Создать новую ссылку на встречу. Текущая ссылка перестанет работать."
       ],
       "Instant AI assistance, human expert on hand!": [
-        "Мгновенная помощь ИИ, специалист всегда на связи!"
+        "Мгновенная помощь ИИ, специалист на связи!"
+      ],
+      "People currently connected to the meeting": [
+        "Люди, которые сейчас подключены к встрече"
+      ],
+      "People included in meeting's MLS group": [
+        "Люди, входящие в группу MLS встречи"
       ],
       "Recurring meeting": [
         "Повторяющаяся встреча"
+      ],
+      "Stop sharing your screen to change this setting": [
+        "Остановите демонстрацию экрана, чтобы изменить эту настройку"
       ],
       "You can generate a new meeting link once per day.": [
         "Вы можете создавать новую ссылку на встречу один раз в день."
@@ -3588,12 +5781,21 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Администраторы не могут получить доступ к данным частных пользователей и не могут сбросить их пароль."
+        "Администраторы не могут получить доступ к данным конфиденциальных пользователей и не могут сбросить их пароль."
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Этот пользователь получит права администратора при следующем входе."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Улучшите тариф до того, который поддерживает должности администратора."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Нельзя изменить должность администратора организации, если вы вошли под другим пользователем. Чтобы изменить её, войдите в свой аккаунт."
+      ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Нельзя изменить собственную роль. Попросите другого администратора изменить её за вас."
+        "Нельзя изменить собственные должности. Попросите другого администратора изменить их."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Вы сможете назначать должности, как только пользователь примет приглашение."
@@ -3601,16 +5803,16 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Пароль должен включать по меньшей мере ${ MIN_PASSWORD_LENGTH } символ",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов"
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символ.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символа.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символов.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символа."
       ],
       "Try a shorter username (${ n } character max)": [
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знак)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знака)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)"
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знак).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знака).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знака)."
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -3623,13 +5825,13 @@
         "Подключение занимает больше времени, чем ожидалось"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Отчеты отправляются без сквозного шифрования. Пожалуйста, не указывайте никакой конфиденциальной информации."
+        "Отчёты не зашифрованы сквозным методом. Не отправляйте конфиденциальную информацию."
       ],
       "Trying another route…": [
         "Попытка использовать другой маршрут…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "К сожалению, в данный момент мы не работаем в режиме онлайн. Пожалуйста, заполните форму ниже, чтобы описать вашу проблему, и мы рассмотрим ее и свяжемся с вами, когда будем онлайн."
+        "К сожалению, в данный момент мы не онлайн. Заполните форму ниже, чтобы описать проблему, и мы рассмотрим её и свяжемся с вами, когда снова будем онлайн."
       ]
     }
   }
