@@ -1833,7 +1833,7 @@
         "El archivo «${ file.name }» es demasiado grande. El tamaño máximo permitido es ${ maxSize }."
       ],
       "File uploaded but failed to add to knowledge base": [
-        "Archivo subido, pero no se ha podido añadir al conocimiento base."
+        "Archivo subido, pero no se ha podido añadir a la base de conocimientos."
       ],
       "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
         "El límite debe ser una cantidad entera de al menos ${ formattedSavedAmount }."
@@ -3786,10 +3786,10 @@
         "Archivo «${ file.name }» cargado en ${ DRIVE_APP_NAME }"
       ],
       "File added to knowledge base: ${ result.fileName }": [
-        "Archivo añadido a conocimiento base: ${ result.fileName }"
+        "Archivo añadido a la base de conocimientos: ${ result.fileName }"
       ],
       "File uploaded and added to knowledge base": [
-        "Archivo cargado y añadido al conocimiento base"
+        "Archivo subido y añadido a la base de conocimientos"
       ],
       "File uploaded and indexed for search": [
         "Archivo cargado e indexado para la búsqueda"
@@ -14081,7 +14081,7 @@
         "Etiquetas ilimitadas"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Inicios de sesión, notas y tarjetas de débito o crédito ilimitados"
+        "Inicios de sesión, notas y tarjetas de crédito ilimitados"
       ],
       "Unlimited messages per day": [
         "Mensajes al día ilimitados"
@@ -14342,7 +14342,7 @@
         "Bloquea los recursos de tu empresa frente a Internet pública y hazlos accesibles solo mediante tus puertas de enlace privadas."
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
-        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de débito o crédito, PayPal, criptomonedas y transferencia."
+        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de crédito, PayPal, criptomonedas y transferencia."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
         "En días laborables, recibe soporte del equipo de atención al cliente de ${ BRAND_NAME } en las 24 horas siguientes a la solicitud"
@@ -15656,7 +15656,7 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Crea credenciales seguras de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de débito o crédito, etc."
+        "Crea detalles seguros de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de crédito, etc."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
         "Incluye más de 2950 servidores en más de 65 países. Conecta hasta 10 dispositivos, accede a servicios de streaming de todo el mundo, dispón de protección contra malware y de un bloqueador de anuncios, etc."

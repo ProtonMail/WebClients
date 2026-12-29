@@ -757,7 +757,7 @@
         "Приложение для настольных компьютеров ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
-        "${ storageSize } хранения"
+        "${ storageSize } хранилища"
       ],
       "Unlimited folders, labels and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
@@ -936,7 +936,7 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB } для хранения"
+        "${ maxSpaceTB } хранилища"
       ],
       "${ numberOfUsers } user": [
         "${ numberOfUsers } пользователь",
@@ -945,7 +945,7 @@
         "До ${ numberOfUsers } пользователя"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } для хранения писем"
+        "${ planMaxSpace } хранилища для писем"
       ],
       "Advanced account protection": [
         "Расширенная защита аккаунта"
@@ -966,7 +966,7 @@
         "Зашифрованный менеджер паролей"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранением. Платные функции не включены."
+        "Наш базовый бесплатный тариф со сквозным шифрованием электронной почты и хранилища. Платные функции не включены."
       ],
       "Save ${ upsellSavings }": [
         "Сэкономьте ${ upsellSavings }"
@@ -1818,7 +1818,7 @@
         "Не удалось сохранить автопополнение. Повторите попытку."
       ],
       "Chats can't be saved on this device, possibly because its storage for this app is full. They are still synced to your account.": [
-        "Чаты не удаётся сохранить на этом устройстве: возможно, место для хранения этого приложения заполнено. Они по-прежнему синхронизируются с аккаунтом."
+        "Чаты не удаётся сохранить на этом устройстве: возможно, хранилище этого приложения заполнено. Они по-прежнему синхронизируются с аккаунтом."
       ],
       "Could not download this file.": [
         "Не удалось скачать этот файл."
@@ -3093,7 +3093,7 @@
         "Чтобы получить тариф ${ LUMO_SHORT_APP_NAME }, обратитесь к администратору семейной группы."
       ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
-        "Чтобы начать работу, откройте ${ DRIVE_APP_NAME } и настройте защищённое хранение."
+        "Чтобы начать работу, откройте ${ DRIVE_APP_NAME } и настройте защищённое хранилище."
       ],
       "To refer back to this conversation later, sign in or create an account.": [
         "Чтобы вернуться к этому разговору позже, войдите в систему или создайте аккаунт."
@@ -5282,7 +5282,7 @@
         "Открыть v${ versionNumber }"
       ],
       "Web": [
-        "Сеть"
+        "Веб"
       ],
       "Web presentation": [
         "Веб-презентация"
@@ -12558,7 +12558,7 @@
         "Всего сообщений:"
       ],
       "Total storage": [
-        "Общий объём хранения"
+        "Общий объём хранилища"
       ],
       "Total supported domains": [
         "Всего поддерживаемых доменов"
@@ -12582,7 +12582,7 @@
         "До ${ maxItems } файла"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
-        "Улучшите сейчас, чтобы получить платные функции, продукты и хранение по специальной цене."
+        "Улучшите сейчас, чтобы получить платные функции, продукты и хранилище по специальной цене."
       ],
       "Uploaded": [
         "Загружено"
@@ -13602,7 +13602,7 @@
         "Жёсткость"
       ],
       "Storage": [
-        "Хранение"
+        "Хранилище"
       ],
       "Streaming": [
         "Стриминг"
@@ -14141,7 +14141,7 @@
         "${ size } защищённого хранилища на пользователя"
       ],
       "${ size } storage": [
-        "${ size } хранения"
+        "${ size } хранилища"
       ],
       "${ size } storage per user": [
         "${ size } хранилища на пользователя"
@@ -14450,7 +14450,7 @@
         "До ${ n } пользователей (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "До ${ totalStorageSize } хранения"
+        "До ${ totalStorageSize } хранилища"
       ],
       "Use on up to ${ n } device at once": [
         "Используйте одновременно до ${ n } устройства",
@@ -15939,7 +15939,7 @@
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } хранения на пользователя"
+        "${ planMaxSpace } хранилища на пользователя"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } предоставляет все приложения, все функции, ранний доступ к новым версиям и всё, что нужно для контроля над своими данными и их безопасностью."
@@ -16476,7 +16476,7 @@
         "/месяц"
       ],
       "2 TB of storage to share": [
-        "2 ТБ хранения для совместного использования"
+        "2 ТБ хранилища для совместного использования"
       ],
       "2 user accounts": [
         "2 пользовательских аккаунта"
@@ -16593,7 +16593,7 @@
         "Предыдущие версии"
       ],
       "Storage": [
-        "Хранение"
+        "Хранилище"
       ],
       "Subscribers only": [
         "Только для подписчиков"

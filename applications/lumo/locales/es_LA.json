@@ -918,7 +918,7 @@
         "Todas las funciones premium de ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar y degradar"
+        "Cancelar y cambiar a un plan inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Almacenamiento en la nube e intercambio de archivos grandes"
@@ -1395,7 +1395,7 @@
         "Gestor de contraseñas"
       ],
       "Thanks to zero-access encryption, your saved conversations can only be decoded and read on your device. Neither ${ BRAND_NAME } nor anyone else can see them.": [
-        "Gracias a la encriptación de acceso cero, sus conversaciones guardadas solo se pueden descifrar y leer en su dispositivo. Ni ${ BRAND_NAME } ni nadie más puede verlas."
+        "Gracias al cifrado de acceso cero, sus conversaciones guardadas solo se pueden descifrar y leer en su dispositivo. Ni ${ BRAND_NAME } ni nadie más puede verlas."
       ],
       "Unlimited Custom Lumos": [
         "Lumos personalizados ilimitados"
@@ -2113,7 +2113,7 @@
         "Acceso a búsqueda web"
       ],
       "Zero-access encryption": [
-        "Encriptación de acceso cero"
+        "Cifrado de acceso cero"
       ]
     },
     "collider_2025: Feature": {
@@ -3448,7 +3448,7 @@
         "Flujo de trabajo"
       ],
       "Zero-access encryption": [
-        "Encriptación de acceso cero"
+        "Cifrado de acceso cero"
       ]
     },
     "collider_2025: Label (input tokens)": {
@@ -10931,7 +10931,7 @@
         "Para comenzar, asigne un nombre a su organización."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use esta guía para que su organización se beneficie inmediatamente de la encriptación y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
+        "Use esta guía para que su organización se beneficie inmediatamente del cifrado y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Lamentamos que se vaya. Si tiene un momento, agradeceríamos mucho saber por qué desea cancelar. Sus comentarios nos ayudan a mejorar ${ BRAND_NAME } para todos."
@@ -11927,7 +11927,7 @@
         "¿No aparece nada? No olvide desactivar los bloqueadores de elementos emergentes."
       ],
       "Downgrade": [
-        "Degradar"
+        "Cambiar a un plan inferior"
       ],
       "Download current logs": [
         "Descargar registros actuales"
@@ -12134,7 +12134,7 @@
         "Otras cuentas"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
-        "Los pagos están protegidos con encriptación TLS y las leyes de privacidad suizas."
+        "Los pagos están protegidos con cifrado TLS y las leyes de privacidad suizas."
       ],
       "Please authenticate your payment in the verification tab.": [
         "Autentique el pago en la pestaña de verificación."
@@ -12223,7 +12223,7 @@
         "El recuento de descargas incluye tanto las descargas reales como las veces que se previsualizan los archivos."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Los datos cifrados son un poco más grandes debido a la sobrecarga de la encriptación y las firmas, que garantizan la seguridad de los datos."
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas, que garantizan la seguridad de los datos."
       ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "El índice informa ${ displayDriveDocs } documentos de Drive. Vuelva a indexar o mantenga la sesión abierta después de indexar para ver los detalles aquí."
@@ -12389,7 +12389,7 @@
         "Ya tiene una cuenta gratuita."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder degradar el plan."
+        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder cambiar a un plan inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Puede añadir un dominio o subdominio después en Ajustes."
@@ -12461,7 +12461,7 @@
         "Su próxima fecha de facturación es el ${ renewalTime }. Puede cancelar en cualquier momento. Póngase en contacto con soporte si necesita cambiar de plan de inmediato."
       ],
       "Your payment details are protected with TLS encryption and Swiss privacy laws.": [
-        "Sus detalles de pago están protegidos con la encriptación TLS y las leyes de privacidad suizas."
+        "Sus detalles de pago están protegidos con el cifrado TLS y las leyes de privacidad suizas."
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El número de teléfono solo se usará para esta verificación única."
@@ -14465,7 +14465,7 @@
         "${ n } países"
       ],
       "AES 256-bit VPN encryption": [
-        "Encriptación VPN AES 256-bit"
+        "Cifrado VPN AES 256-bit"
       ],
       "Auto-connect": [
         "Conexión automática"
@@ -15581,7 +15581,7 @@
         "Mantener pago automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea degradar la suscripción o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que degrademos automáticamente la cuenta, lo que provocará la pérdida de muchas funciones."
+        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea cambiar la suscripción a un plan inferior o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que cambiemos automáticamente la cuenta a un plan inferior, lo que provocará la pérdida de muchas funciones."
       ]
     },
     "Subscription saving": {
@@ -15824,7 +15824,7 @@
         "¿Ya tiene un dominio propio?"
       ],
       "Downgrade account": [
-        "Degradar cuenta"
+        "Cambiar la cuenta a un plan inferior"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
         "Descargue las aplicaciones de ${ DRIVE_APP_NAME }"
