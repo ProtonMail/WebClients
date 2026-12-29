@@ -6,8 +6,8 @@ import { deleteAddressKeyAction } from '@proton/account/addressKeys/deleteAddres
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { useModalPromise } from '@proton/atoms/Modal/useModal';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';

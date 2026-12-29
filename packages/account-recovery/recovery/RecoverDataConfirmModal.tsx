@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import { useNotifyErrorHandler } from '@proton/components/hooks/useErrorHandler';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';

@@ -3,8 +3,8 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { deleteBookingPageThunk } from '@proton/calendar/bookings/store';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 
 import { useCalendarDispatch } from '../../../store/hooks';

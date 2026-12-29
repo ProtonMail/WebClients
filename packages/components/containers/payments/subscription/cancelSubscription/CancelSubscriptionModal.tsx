@@ -3,11 +3,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Time } from '@proton/atoms/Time/Time';
 import { getPlanTitle, getRenewalTime } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import Prompt from '../../../../components/prompt/Prompt';
 import type { CancelSubscriptionResult } from './types';
 
 type PromiseHandlers = ModalPromiseHandlers<CancelSubscriptionResult>;

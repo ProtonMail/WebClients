@@ -1,11 +1,10 @@
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
-
-import type { PromptProps } from '../../components/prompt/Prompt';
-import Prompt from '../../components/prompt/Prompt';
 
 interface Props extends Omit<PromptProps, 'title' | 'buttons' | 'children'> {
     domains: Domain[];

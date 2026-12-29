@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Prompt, { type PromptProps } from '@proton/components/components/prompt/Prompt';
+import { Prompt, type PromptProps } from '@proton/atoms/Prompt/Prompt';
 
 interface Props extends Omit<PromptProps, 'children' | 'buttons'> {}
 

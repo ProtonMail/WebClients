@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 
 import RecoverDataConfirmModal from './RecoverDataConfirmModal';
 
@@ -10,8 +10,8 @@ const mockNotifyError = vi.fn();
 
 vi.mock('@proton/features/useFeature', () => ({ default: () => ({ update: mockUpdateFeature }) }));
 vi.mock('@proton/components/hooks/useErrorHandler', () => ({ useNotifyErrorHandler: () => mockNotifyError }));
-vi.mock('@proton/components/components/prompt/Prompt', () => ({
-    default: ({ buttons, onClose }: PromptProps) => {
+vi.mock('@proton/atoms/Prompt/Prompt', () => ({
+    Prompt: ({ buttons, onClose }: PromptProps) => {
         const [confirmButton, cancelButton] = Array.isArray(buttons) ? buttons : [buttons];
         return (
             <>

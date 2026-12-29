@@ -5,7 +5,7 @@ import type { EnrichedIncomingDelegatedAccess } from '@proton/account/delegatedA
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import Prompt, { type PromptProps } from '@proton/components/components/prompt/Prompt';
+import { Prompt, type PromptProps } from '@proton/atoms/Prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 

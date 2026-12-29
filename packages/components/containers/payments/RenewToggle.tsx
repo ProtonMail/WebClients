@@ -6,10 +6,9 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useModal } from '@proton/atoms/Modal/useModal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Autopay } from '@proton/payments/core/constants';
-
-import Prompt from '../../components/prompt/Prompt';
 
 type DisableRenewModalPromiseProps = { onResolve: (result: boolean) => void; onReject: () => void };
 type DisableRenewModalProps = ModalProps & DisableRenewModalPromiseProps;

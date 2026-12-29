@@ -5,7 +5,7 @@ import { render as renderComponent, screen, waitFor, within } from '@testing-lib
 import userEvent from '@testing-library/user-event';
 
 import type { HasLockedData } from '@proton/account/inactiveKeys/actions';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 import type { TelemetryReport } from '@proton/shared/lib/api/telemetry';
 import { TelemetryRecoverySettingsEvents as RecoveryEvent } from '@proton/shared/lib/api/telemetry';
 import { APPS } from '@proton/shared/lib/constants';
@@ -56,8 +56,8 @@ vi.mock('@proton/features/useFeature', () => ({
 vi.mock('@proton/components/hooks/useErrorHandler', () => ({
     useNotifyErrorHandler: () => vi.fn(),
 }));
-vi.mock('@proton/components/components/prompt/Prompt', () => ({
-    default: ({ open, title, buttons }: PromptProps) => {
+vi.mock('@proton/atoms/Prompt/Prompt', () => ({
+    Prompt: ({ open, title, buttons }: PromptProps) => {
         const [confirmButton, cancelButton] = Array.isArray(buttons) ? buttons : [buttons];
         return open ? (
             <dialog open aria-label={typeof title === 'string' ? title : undefined}>

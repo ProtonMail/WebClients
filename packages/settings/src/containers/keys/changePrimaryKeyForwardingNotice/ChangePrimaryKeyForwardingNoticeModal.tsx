@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import noop from '@proton/utils/noop';
 

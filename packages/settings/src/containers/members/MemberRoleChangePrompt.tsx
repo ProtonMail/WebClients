@@ -8,7 +8,7 @@ import type {
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { BRAND_NAME, MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
 
 const ConfirmPromotePrompt = ({

@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 
 import type { selectMnemonicData } from '@proton/account/recovery/mnemonic';
 import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 
 import type { RecoveryKitContentProps } from './RecoveryKitContent';
 import { useUpdateRecoveryKit } from './useUpdateRecoveryKit';
@@ -61,8 +61,8 @@ vi.mock('@proton/atoms/Modal/ModalHeader', () => ({ ModalHeader: () => null }));
 vi.mock('@proton/atoms/Modal/ModalContent', () => ({
     ModalContent: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock('@proton/components/components/prompt/Prompt', () => ({
-    default: ({ open, buttons }: PromptProps) => {
+vi.mock('@proton/atoms/Prompt/Prompt', () => ({
+    Prompt: ({ open, buttons }: PromptProps) => {
         const [continueButton, cancelButton] = Array.isArray(buttons) ? buttons : [buttons];
         return open ? (
             <>

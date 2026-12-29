@@ -6,13 +6,13 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { getHasRecoveryMessage } from '@proton/shared/lib/recoveryFile/storage';
 
 import type { PrivateAuthenticationStore } from '../../containers/app/interface';
-import type { PromptProps } from '../prompt/Prompt';
-import Prompt from '../prompt/Prompt';
 
 export const shouldShowConfirmSignOutModal = ({
     user,

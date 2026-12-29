@@ -2,7 +2,7 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { MARK_AS_STATUS } from '@proton/shared/lib/mail/constants';
 
 import { useMailboxCounter } from '../../../../hooks/mailboxCounter/useMailboxCounter';

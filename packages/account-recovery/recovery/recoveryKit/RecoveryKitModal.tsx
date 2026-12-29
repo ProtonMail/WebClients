@@ -12,7 +12,7 @@ import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 
 import { RecoveryKitContent } from './RecoveryKitContent';

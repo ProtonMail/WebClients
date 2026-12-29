@@ -5,8 +5,8 @@ import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsSelectRow } from '@proton/components/containers/account/SettingsSelectRow';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';

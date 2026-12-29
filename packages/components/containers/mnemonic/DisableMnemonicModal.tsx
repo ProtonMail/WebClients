@@ -5,11 +5,11 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disableMnemonicPhrase } from '@proton/shared/lib/api/settingsMnemonic';
 
-import Prompt from '../../components/prompt/Prompt';
 import AuthModal from '../password/AuthModal';
 
 interface DisableMnemonicModalProps {
