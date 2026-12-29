@@ -39,7 +39,7 @@
         "Descartar notificación"
       ],
       "Export data without password": [
-        "Exporta los datos sin una contraseña"
+        "Exportar datos sin contraseña"
       ],
       "Hide codes": [
         "Ocultar códigos"
@@ -51,7 +51,7 @@
         "Recargar aplicación"
       ],
       "Try again": [
-        "Inténtalo de nuevo"
+        "Reintentar"
       ],
       "Use this password": [
         "Usar esta contraseña"
@@ -77,7 +77,7 @@
         "Continuar de todos modos"
       ],
       "Create a free account": [
-        "Crea una cuenta gratuita"
+        "Crear una cuenta gratuita"
       ],
       "Create a new vault": [
         "Crear una caja fuerte"
@@ -143,7 +143,7 @@
         "Sincronizar entre dispositivos"
       ],
       "Try again": [
-        "Intentar de nuevo"
+        "Reintentar"
       ],
       "Unlock": [
         "Desbloquear"
@@ -160,60 +160,60 @@
         "Necesitarás esta contraseña para desbloquear ${ AUTHENTICATOR_APP_NAME } cada vez que se reinicia."
       ],
       "Your import file is protected by a password. Please enter the password to proceed.": [
-        "El archivo importado está protegido con una contraseña. Por favor ingresa la contraseña para continuar."
+        "El archivo de importación está protegido con una contraseña. Ingresa la contraseña para continuar."
       ]
     },
     "authenticator-2025:Error": {
       "An unknown error occured. Please contact us to resolve this issue.": [
-        "Ha ocurrido un error desconocido. Por favor comunícate con nosotros para solucionar este problema."
+        "Se ha producido un error desconocido. Contacta con nosotros para resolver este problema."
       ],
       "Authentication canceled": [
         "Autenticación cancelada"
       ],
       "Biometric authentication failure (Code: ${ code })": [
-        "Error en la autenticación biométrica (Código: ${ code })"
+        "Error en la autenticación biométrica (código: ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
-        "No se ha podido generar la clave de almacenamiento seguro. Puedes intentar crear una contraseña de bloqueo de la aplicación en su lugar"
+        "No se ha podido generar la clave de almacenamiento seguro. Puedes intentar crear un bloqueo de la aplicación con contraseña en su lugar."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "No se puede usar esta carpeta. Por favor selecciona una carpeta en el directorio home del usuario (${ home })"
+        "No se puede usar esta carpeta. Selecciona una carpeta en el directorio de inicio del usuario (${ home })"
       ],
       "Codes from file \"${ filename }\" could not be imported": [
         "No se pudieron importar los códigos del archivo \"${ filename }\""
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
-        "Error en la migración de la base de datos. Si el problema persiste, por favor comunícate con nuestro equipo de soporte."
+        "Error en la migración de la base de datos. Si el problema persiste, contacta con atención al cliente."
       ],
       "Failed to create export": [
         "Error al crear la exportación"
       ],
       "Failed to import due to wrong password. Please try again.": [
-        "Error al importar debido a una contraseña incorrecta. Por favor inténtalo de nuevo."
+        "No se ha podido importar porque la contraseña no es correcta. Inténtalo de nuevo."
       ],
       "Failed to reorder items": [
         "Error al reordenar los elementos"
       ],
       "Migration failed after updating ${ AUTHENTICATOR_APP_NAME }. You can try again, or backup your data and reset the app to continue.": [
-        "La migración falló después de actualizar ${ AUTHENTICATOR_APP_NAME }. Puedes intentarlo de nuevo, o hacer una copia de seguridad de tus datos y restablecer la aplicacióon para continuar."
+        "La migración ha fallado tras actualizar ${ AUTHENTICATOR_APP_NAME }. Puedes intentarlo de nuevo o hacer una copia de seguridad de tus datos y restablecer la aplicación para continuar."
       ],
       "Passwords do not match": [
-        "Las contraseñas no coinciden"
+        "Las contraseñas no coinciden."
       ],
       "The app couldn’t access your storage key.": [
-        "La aplicación no pudo acceder a tu clave de almacenamiento."
+        "La aplicación no ha podido acceder a tu clave de almacenamiento."
       ],
       "Unable to access your secure storage key due to a system issue.": [
-        "No se pudo acceder a tu clave de almacenamiento debido a un error del sistema."
+        "No se ha podido acceder a tu clave de almacenamiento segura debido a un problema del sistema."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
-        "No se pudo crear tu clave de almacenamiento seguro debido a una limitación del sistema."
+        "No se ha podido crear tu clave de almacenamiento seguro debido a una limitación del sistema."
       ],
       "We couldn't generate your secure storage key.": [
-        "No se pudo generar la clave de almacenamiento seguro."
+        "No se ha podido generar la clave de almacenamiento seguro."
       ],
       "Your storage key appears to be damaged and can't be read.": [
-        "Tu clave de almacenamiento seguro parece estar dañada y no se puede leer."
+        "Tu clave de almacenamiento parece estar dañada y no se puede leer."
       ],
       "Your storage key is missing and needs to be recreated.": [
         "Falta tu clave de almacenamiento y es necesario crearla nuevamente."
@@ -221,8 +221,8 @@
     },
     "authenticator-2025:Import": {
       "${ count } item was skipped. HOTP isn’t currently supported.": [
-        "${ count } elemento fue omitido. HOTP no es compatible actualmente.",
-        "${ count } elementos se omitieron. HOTP no es compatible actualmente."
+        "${ count } elemento se ha omitido. HOTP no es compatible actualmente.",
+        "${ count } elementos se han omitido. HOTP no es compatible actualmente."
       ],
       "Imported ${ totalImports } code": [
         "${ totalImports } código importado",
@@ -243,7 +243,7 @@
         "Código añadido"
       ],
       "Code added but could not be synced": [
-        "El código agregado no se pudo sincronizar"
+        "El código añadido no se pudo sincronizar"
       ],
       "Code deleted": [
         "Código eliminado"
@@ -255,7 +255,7 @@
         "El código modificado no se pudo sincronizar"
       ],
       "Code reordered but could not be synced": [
-        "El código se reordenó pero no se pudo sincronizar"
+        "Se ha reordenado el código, pero no se ha podido sincronizar."
       ],
       "Export created": [
         "Exportación creada"
@@ -273,7 +273,7 @@
         "Error al actualizar los elementos remotos"
       ],
       "Importing codes from ${ paths.length } files...": [
-        "Importando los códigos desde los archivos de ${ paths.length }..."
+        "Importando códigos desde ${ paths.length } archivos..."
       ],
       "Importing codes...": [
         "Importando códigos..."
@@ -285,13 +285,13 @@
         "Bloqueo actualizado"
       ],
       "New version ${ latestVersion.version } is available": [
-        "Una versión nueva de ${ latestVersion.version } está disponible"
+        "La nueva versión ${ latestVersion.version } está disponible"
       ],
       "One-time code copied": [
         "Se ha copiado el código de un solo uso"
       ],
       "Only the last ${ BACKUP_MAX_AMOUNT } daily backups are kept.": [
-        "Sólo se conservan las últimas ${ BACKUP_MAX_AMOUNT } copias de seguridad diarias."
+        "Solo se conservan las últimas ${ BACKUP_MAX_AMOUNT } copias de seguridad diarias."
       ],
       "Plain text": [
         "Texto plano"
@@ -336,13 +336,13 @@
         "Esto creará uno o más códigos QR que puedes usar aquí."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
-        "Desafortunadamente, Authy no soporta la exportación de datos desde su aplicación. Considera comunicarte con Authy para solicitar esta función."
+        "Desafortunadamente, Authy no soporta actualmente la exportación de datos desde su aplicación. Considera comunicarte con Authy para solicitar esta función."
       ],
       "Unfortunately, Microsoft Authenticator doesn’t currently support exporting data from their app. Consider contacting Microsoft to request this feature.": [
-        "Desafortunadamente, Microsoft Authenticator no permite la exportación de datos desde la aplicación. Considera comunicarte con Microsoft para solicitar esta característica."
+        "Desafortunadamente, Microsoft Authenticator no permite actualmente exportar datos desde su aplicación. Considera comunicarte con Microsoft para solicitar esta función."
       ],
       "ZIP": [
-        "Código postal"
+        "ZIP"
       ]
     },
     "authenticator-2025:Label": {
@@ -383,7 +383,7 @@
         "Biometría"
       ],
       "Boxed": [
-        "Empaquetado"
+        "Recuadrado"
       ],
       "Dark": [
         "Oscuro"
@@ -419,10 +419,10 @@
         "Cargando datos de la cuenta..."
       ],
       "Manage your data": [
-        "Gestiona tus datos"
+        "Administra tus datos"
       ],
       "None": [
-        "Nada"
+        "Ninguno"
       ],
       "Once deleted, this code cannot be recovered.": [
         "Una vez eliminado, no podrás recuperar este código."
@@ -480,7 +480,7 @@
         "Crear contraseña"
       ],
       "Delete \"${ displayName }\"": [
-        "Eliminar \"${ displayName }\""
+        "Eliminar «${ displayName }»"
       ],
       "Edit code": [
         "Editar código"
@@ -507,7 +507,7 @@
         "Ajustes"
       ],
       "Sign up": [
-        "Regístrate"
+        "Registrarse"
       ],
       "Storage key issue": [
         "Problema con la clave de almacenamiento"
@@ -518,22 +518,22 @@
     },
     "authenticator-2025:Warning": {
       "Automatic backup was disabled due to missing backup folder (${ backupDirectory })": [
-        "Las copias de seguridad automáticas se han desactivado debido a la falta de la carpeta de respaldo (${ backupDirectory })"
+        "Las copias de seguridad automáticas se han desactivado porque falta la carpeta de copias de seguridad (${ backupDirectory })"
       ],
       "For enhanced security, un-encrypted automatic backup has been disabled. You can re-enable it in the Settings.": [
         "Para mayor seguridad, la copia de seguridad automática no cifrada se ha desactivado. Puedes volver a activarla en los Ajustes."
       ],
       "If you continue without setting up a secure storage key, your data will still be encrypted locally, but the key will be saved less securely.": [
-        "Si continúas sin establecer una clave de almacenamiento seguro, tus datos serán cifrados localmente, pero la clave será guardada de una forma menos segura."
+        "Si continúas sin establecer una clave de almacenamiento seguro, tus datos seguirán cifrados localmente, pero la clave se guardará de forma menos segura."
       ],
       "Nothing to import.": [
         "No hay nada que importar."
       ],
       "Resetting your storage key will erase any local data that hasn’t been synced.": [
-        "Restablecer tu clave de almacenamiento eliminará todos los datos locales que no se hayan sincronizado."
+        "Restablecer tu clave de almacenamiento borrará todos los datos locales que no se hayan sincronizado."
       ],
       "Wrong password. You have ${ remainingCount } attempt left, after that, your data will be erased.": [
-        "Contraseña incorrecta. Te queda ${ remainingCount } intento, después de eso, tus datos serán borrados.",
+        "Contraseña incorrecta. Te queda ${ remainingCount } intento; después de eso, tus datos se borrarán.",
         "Contraseña incorrecta. Te quedan ${ remainingCount } intentos; después de eso, tus datos se borrarán."
       ],
       "You have ${ backupsCount } previous backup on your device that can be removed.": [
@@ -541,14 +541,14 @@
         "Tienes ${ backupsCount } copias de seguridad anteriores en tu dispositivo que se pueden eliminar."
       ],
       "You have ${ remainingCount } attempt left - after that, your data will be erased.": [
-        "Te queda ${ remainingCount } intento - después de eso, tus datos serán borrados.",
+        "Te queda ${ remainingCount } intento - después de eso, tus datos se borrarán.",
         "Te quedan ${ remainingCount } intentos - después de eso, tus datos se borrarán."
       ],
       "You have entered a wrong password.": [
-        "Ingresaste una contraseña incorrecta."
+        "La contraseña no es correcta."
       ],
       "Your data will be erased after 10 failed attempts.": [
-        "Tus datos serán eliminados luego de 10 intentos fallidos."
+        "Los datos se eliminarán después de 10 intentos fallidos."
       ],
       "Your local data is encrypted on-disk, but the encryption key is not securely stored on your system. For better protection, set up secure storage or create an app password.": [
         "Tus datos locales se cifran en el disco, pero la clave de cifrado no se almacena de forma segura en tu sistema. Para una mejor protección, configura el almacenamiento seguro o crea una contraseña de la aplicación."
@@ -576,15 +576,15 @@
         "Vuelve a cargar la página o inténtalo de nuevo más tarde."
       ],
       "Something went wrong": [
-        "Se ha producido un error."
+        "Se ha producido un error"
       ]
     },
     "Info": {
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
-        "Una cuenta de ${ BRAND_NAME } es requerida para activar la sincronización cifrada de extremo a extremo entre dispositivos."
+        "Se requiere una cuenta de ${ BRAND_NAME } para activar la sincronización cifrada de extremo a extremo entre dispositivos."
       ],
       "Internet connection lost": [
-        "Se ha perdido la conexión a internet."
+        "Se ha perdido la conexión a Internet"
       ],
       "Loading": [
         "Cargando"
@@ -593,10 +593,10 @@
         "Protege tus cuentas con una capa adicional de seguridad."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "No se puede acceder a los servidores. Inténtalo de nuevo en unos minutos."
+        "No se puede acceder a los servidores. Inténtalo de nuevo en unos minutos"
       ],
       "Session timed out": [
-        "El tiempo de la sesión ha expirado."
+        "La sesión ha caducado"
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "El texto que intentas pegar es más largo que el máximo permitido de ${ maxLength } caracteres."
@@ -675,7 +675,7 @@
         "El secreto no puede estar vacío."
       ],
       "Title cannot be empty": [
-        "El título no puede estar vacío"
+        "El título no puede estar vacío."
       ]
     },
     "Warning": {
@@ -686,7 +686,7 @@
         "No se ha seleccionado ninguna ubicación de copia de seguridad."
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
-        "Esto creará una copia de seguridad sin cifrar y restablecerá la aplicación para solucionar el error de migración. Deberás importar tus datos desde el archivo de respaldo luego de que el restablecimiento ha finalizado. Elimina el archivo de respaldo una vez has finalizado."
+        "Esto creará una copia de seguridad sin cifrar y restablecerá la aplicación para resolver el fallo de migración. Tendrás que importar los datos desde el archivo de copia de seguridad cuando finalice el restablecimiento. Elimina el archivo de copia de seguridad cuando hayas terminado."
       ]
     }
   }
