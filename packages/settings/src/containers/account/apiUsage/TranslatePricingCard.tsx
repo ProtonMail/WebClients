@@ -1,21 +1,29 @@
 import { c } from 'ttag';
 
 import { TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS, formatCredits } from '@proton/lumo-usage/apiTokenPricing';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
-/** The Translate API's price: input characters only, as that's all it bills */
-const TranslatePricingCard = () => (
-    <section className="flex flex-column gap-2 p-4 mb-6 rounded-lg bg-weak" aria-labelledby="translate-pricing-title">
-        <h3 id="translate-pricing-title" className="m-0 text-rg text-bold">
-            {c('Title').t`Pay as you go`}
-        </h3>
-        <p className="m-0 text-sm color-weak">
-            {c('Info').t`Pay only for the characters you send to translate. Prices in credits per 1M characters.`}
-        </p>
-        <dl className="m-0 flex justify-space-between gap-4">
-            <dt>{c('Label').t`Input`}</dt>
-            <dd className="m-0 text-semibold">{formatCredits(TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS)}</dd>
-        </dl>
-    </section>
-);
+/** The Translate API's price, up front: one rate, for the characters sent to translate */
+const TranslatePricingCard = () => {
+    const price = formatCredits(TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS);
+    return (
+        <section
+            className="flex flex-column gap-2 p-4 mb-6 rounded-lg bg-weak"
+            aria-labelledby="translate-pricing-title"
+        >
+            <h3 id="translate-pricing-title" className="m-0 text-rg text-bold">
+                {c('Title').t`Pricing`}
+            </h3>
+            <p className="m-0">
+                <span className="text-2xl text-semibold">{price}</span>{' '}
+                <span className="color-weak">{c('Info').t`per 1 million characters`}</span>
+            </p>
+            <p className="m-0 text-sm color-weak">
+                {c('Info')
+                    .t`You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${LUMO_SHORT_APP_NAME} API uses.`}
+            </p>
+        </section>
+    );
+};
 
 export default TranslatePricingCard;

@@ -20,28 +20,21 @@ import TableRow from '@proton/components/components/table/TableRow';
 import { getUsersPageAvailability } from '@proton/console/organization/getUsersPageAvailability';
 import useLoading from '@proton/hooks/useLoading';
 import {
-    type ApiMemberUsage,
     filterMembersBySearch,
     getApiMemberUsage,
     getCostLabel,
     getPeriodDates,
     isApiAccessOnForEveryone,
 } from '@proton/lumo-usage/apiUsage';
-import { estimateCharacters, isLumoApiUsage, isTranslateUsage } from '@proton/lumo-usage/productUsage';
 import type { UsageMemberRow } from '@proton/lumo-usage/usage';
-import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
 import { useApiMemberAccess } from '@proton/lumo-usage/useApiMemberAccess';
 import { useApiUsageMembers } from '@proton/lumo-usage/useApiUsageMembers';
 import type { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
 
-import { type ApiUsageApp, getShowsCharacters } from './apiUsageApp';
+import { type ApiUsageApp, getAppUsage } from './apiUsageApp';
 
-/** Keeps the usage of this page's product: Translate's calls on Translate's page, the Lumo API's own on Lumo's */
 const filterMemberRowsByApp = (rows: UsageMemberRow[], app: ApiUsageApp) =>
-    rows.map((row) => ({
-        ...row,
-        Usage: row.Usage.filter(getShowsCharacters(app) ? isTranslateUsage : isLumoApiUsage),
-    }));
+    rows.map((row) => ({ ...row, Usage: getAppUsage(row.Usage, app) }));
 
 const AccessToggle = ({
     id,
@@ -91,7 +84,6 @@ const ApiMembersSection = ({ app, summary }: { app: ApiUsageApp; summary: Return
         permissions: permissions ?? EMPTY_ORG_PERMISSIONS,
     }).users;
 
-    const showsCharacters = getShowsCharacters(app);
     const members = getApiMemberUsage(
         filterMemberRowsByApp(usage.rows, app),
         organizationMembers,
@@ -100,11 +92,8 @@ const ApiMembersSection = ({ app, summary }: { app: ApiUsageApp; summary: Return
     const { enabledByMemberId, hint: accessHint } = memberAccess;
     const isOnForEveryone = isApiAccessOnForEveryone(members, enabledByMemberId);
     const isLoading = summary.isLoading || usage.isLoading || isLoadingMembers || memberAccess.isLoadingOrganization;
-    const usageLabel = showsCharacters ? c('Label').t`Characters` : c('Label').t`Tokens`;
-    const labels = [c('Label').t`Member`, usageLabel, c('Label').t`Credits used`, c('Label').t`API access`];
-
-    const getUsageValue = (member: ApiMemberUsage) =>
-        formatTokenCount(showsCharacters ? estimateCharacters(member.totalTokens) : member.totalTokens);
+    // Usage is shown in credits, what's paid, rather than in tokens or characters
+    const labels = [c('Label').t`Member`, c('Label').t`Credits used`, c('Label').t`API access`];
 
     const getList = () => {
         if (isLoading) {
@@ -135,7 +124,6 @@ const ApiMembersSection = ({ app, summary }: { app: ApiUsageApp; summary: Return
                                             {member.emails[0] ?? member.role}
                                         </span>
                                     </div>,
-                                    getUsageValue(member),
                                     getCostLabel(member.cost),
                                     member.isCurrentMember ? (
                                         <AccessToggle
@@ -162,13 +150,7 @@ const ApiMembersSection = ({ app, summary }: { app: ApiUsageApp; summary: Return
         <>
             <DashboardGridSectionHeader
                 title={c('Title').t`Members`}
-                subtitle={
-                    showsCharacters
-                        ? c('Info')
-                              .t`Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.`
-                        : c('Info')
-                              .t`Tokens and credits used by each member in the last 30 days, and who can use the API.`
-                }
+                subtitle={c('Info').t`Credits used by each member in the last 30 days, and who can use the API.`}
             />
             <DashboardCard>
                 <DashboardCardContent>

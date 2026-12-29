@@ -57,6 +57,11 @@ const getSourceTokenSeries = (source: UsageSource, fill: FillColor): TokenSeries
 const API_TOKEN_SERIES = getSourceTokenSeries('api', 'primary');
 const CHAT_TOKEN_SERIES = getSourceTokenSeries('chat', 'warning');
 
+/** The Translate API has input only: the characters sent to translate, which its usage reports as uncached input */
+export const TRANSLATE_CHARACTER_SERIES: TokenSeries[] = [
+    { ...API_TOKEN_SERIES[0], getLabel: () => c('collider_2025: Label').t`Characters translated` },
+];
+
 export const USAGE_TOKEN_SERIES: Record<'all' | UsageSource, TokenSeries[]> = {
     all: [...API_TOKEN_SERIES, ...CHAT_TOKEN_SERIES],
     api: API_TOKEN_SERIES,

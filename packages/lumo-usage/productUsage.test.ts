@@ -1,9 +1,9 @@
 import {
     TRANSLATE_API_CLIENT_TYPE,
-    estimateCharacters,
+    getTranslatedCharacters,
+    priceTranslateUsage,
     isLumoApiUsage,
     isTranslateUsage,
-    toEstimatedCharacterDay,
 } from './productUsage';
 
 describe('isTranslateUsage', () => {
@@ -34,17 +34,30 @@ describe('isLumoApiUsage', () => {
     });
 });
 
-describe('estimateCharacters', () => {
-    it('counts 3 characters a token', () => {
-        expect(estimateCharacters(0)).toBe(0);
-        expect(estimateCharacters(1_000)).toBe(3_000);
+describe('getTranslatedCharacters', () => {
+    const base = { ClientType: 'api_translate', Model: 'lumo-translate', OutputTokens: 0, Calls: 1, CostMicros: null };
+
+    it('reads the characters billed from the input tokens', () => {
+        expect(getTranslatedCharacters({ ...base, InputTokens: 4_200, CachedInputTokens: 0 })).toBe(4_200);
+        expect(getTranslatedCharacters({ ...base, InputTokens: 4_200 })).toBe(4_200);
     });
 });
 
-describe('toEstimatedCharacterDay', () => {
-    it('turns the token counts of a chart day into characters, and keeps its date and cost', () => {
-        expect(
-            toEstimatedCharacterDay({ date: '2026-12-01', apiUncachedInputTokens: 100, apiOutputTokens: 40, cost: 2 })
-        ).toEqual({ date: '2026-12-01', apiUncachedInputTokens: 300, apiOutputTokens: 120, cost: 2 });
+describe('priceTranslateUsage', () => {
+    const translateEntry = {
+        ClientType: 'api_translate',
+        Model: 'lumo-translate',
+        InputTokens: 2_000_000,
+        OutputTokens: 0,
+        Calls: 1,
+    };
+
+    it("keeps the ledger's cost", () => {
+        expect(priceTranslateUsage({ ...translateEntry, CostMicros: 7 }).CostMicros).toBe(7);
+    });
+
+    it('prices the characters at the published rate when the ledger has no cost', () => {
+        // 2M characters at 5 credits per 1M is 10 credits, 10M micro-credits
+        expect(priceTranslateUsage({ ...translateEntry, CostMicros: null }).CostMicros).toBe(10_000_000);
     });
 });

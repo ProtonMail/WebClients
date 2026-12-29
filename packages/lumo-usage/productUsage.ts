@@ -1,3 +1,4 @@
+import { TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS } from './apiTokenPricing';
 import type { UsageEntry } from './usage';
 
 /** The client type the backend records for calls through the Translate API */
@@ -19,19 +20,18 @@ export const isTranslateUsage = ({ ClientType, Model }: UsageKey) =>
 export const isLumoApiUsage = (entry: UsageKey) => entry.ClientType === 'api' && !isTranslateUsage(entry);
 
 /**
- * The Translate API is billed in tokens, but people think of translated text in characters, so Translate's usage is
- * shown in characters, estimated from the tokens. How many characters a token holds depends on the language and the
- * text, so this can't be exact: it takes 3 rather than the 4 to 5 often quoted, so the estimate leans low rather than
- * overstating how much text was translated.
+ * The Translate API bills the characters of the texts sent to translate, and reports them as the input tokens of its
+ * usage, with no output or cached input (Slim-API's `TranslationBilling`). So a Translate usage entry's input tokens
+ * are its characters, exactly.
  */
-export const ESTIMATED_CHARACTERS_PER_TOKEN = 3;
+export const getTranslatedCharacters = ({ InputTokens, CachedInputTokens = 0 }: UsageEntry) =>
+    InputTokens + CachedInputTokens;
 
-export const estimateCharacters = (tokens: number) => Math.round(tokens * ESTIMATED_CHARACTERS_PER_TOKEN);
-
-/** A day of the usage chart, its token counts turned into estimated characters. Its cost stays as it is. */
-export const toEstimatedCharacterDay = <Day extends { date: string; cost?: number | null }>(day: Day): Day =>
-    Object.fromEntries(
-        Object.entries(day).map(([key, value]) =>
-            key.endsWith('Tokens') && typeof value === 'number' ? [key, estimateCharacters(value)] : [key, value]
-        )
-    ) as Day;
+/**
+ * A Translate usage entry with its cost. The ledger reports none until it has a rate for the Translate model, so the
+ * cost is then worked out from the published price: credits per million characters are micro-credits per character.
+ */
+export const priceTranslateUsage = <Entry extends UsageEntry>(entry: Entry): Entry =>
+    entry.CostMicros === null
+        ? { ...entry, CostMicros: getTranslatedCharacters(entry) * TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS }
+        : entry;
