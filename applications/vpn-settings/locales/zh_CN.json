@@ -7439,7 +7439,7 @@
         "${ userName } 通过 ${ groupName } 拥有此角色"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 提供无限的 **Hide-my-email 别名**，并在您的数据遭到泄露时发出**暗网警报**。"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
@@ -7493,13 +7493,13 @@
         "在所有设备之间**同步验证码**"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分！"
       ],
       "**This will disable 2-factor authentication.**": [
         "**这将禁用 2FA！**"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
       ],
       "**Your recovery email alone doesn't allow you to recover your encrypted data** after you reset your password.": [
         "**重置密码后，仅凭密保邮箱将无法恢复加密数据！**"
@@ -9047,7 +9047,7 @@
         "请填写所有必填项。"
       ],
       "please open a support ticket": [
-        "请打开支持票据"
+        "请提交支持工单"
       ],
       "Please open the document to view it.": [
         "请打开文档查看。"
@@ -9893,7 +9893,7 @@
         "想详细了解？"
       ],
       "Warning: deleting your account is permanent.": [
-        "警告：删除账户为永久性操作。"
+        "警告：删除账户后将无法恢复。"
       ],
       "We advise you to use official ${ VPN_APP_NAME } applications when possible.": [
         "我们建议尽可能使用官方 ${ VPN_APP_NAME } 客户端。"
@@ -10256,7 +10256,7 @@
         "您将无法使用下载的恢复文件恢复锁定的数据。这也会禁用基于设备的恢复。"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll receive the credit reward 1 month after your friend's trial ended.": [
         "您将在好友试用结束 1 个月后获得积分奖励。"
@@ -10434,6 +10434,9 @@
       ],
       "Zoom meeting": [
         "Zoom 会议"
+      ],
+      "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
+        "此消息不会送达支持团队。如果您对我们的服务有疑问或需要我们进一步处理，请联系 ${ supportLink }。"
       ]
     },
     "info": {
@@ -11674,7 +11677,7 @@
         "发生了什么？"
       ],
       "What is the main reason you are deleting your account?": [
-        "您删除账户的主要原因是？"
+        "您删除账户的主要原因是什么？"
       ],
       "Who can send to this group address?": [
         "谁可以向该群组地址发送邮件？"
@@ -14046,7 +14049,7 @@
         "**试用后改变主意了？** 在首次付款后 30 天内取消，我们将退还未使用时间的费用。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**您的完整订阅开始后…** 您仍可在 30 天内取消，并获得按比例退款。"
+        "**您的完整订阅开始后...** 您仍可在 30 天内取消，并获得按比例退款。"
       ],
       "Add a payment method": [
         "添加支付方式"
@@ -14092,6 +14095,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "您的完整 ${ planTitle } 订阅将于 ${ boldEndDate } 开始。"
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "您的 ${ planTitle } 试用将于 ${ boldEndDate } 结束。"
       ]
     },
     "Option": {
@@ -14117,10 +14123,10 @@
         "GNU/Linux"
       ],
       "I found another service that I like better": [
-        "不如别的产品好用"
+        "我找到了更喜欢的其他服务"
       ],
       "I use a different ${ BRAND_NAME } account": [
-        "我要改用其他 ${ BRAND_NAME } 账户"
+        "我使用的是另一个 ${ BRAND_NAME } 账户"
       ],
       "I'd like to merge this account into another one": [
         "我想将此账户合并到另一个账户"
@@ -14132,7 +14138,7 @@
         "iOS"
       ],
       "It's missing a key feature that I need": [
-        "找不到我想要的功能"
+        "缺少我需要的关键功能"
       ],
       "It's too expensive": [
         "价格太贵"
@@ -14918,7 +14924,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "抵扣金将添加到您的余额"
+        "积分将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -15829,7 +15835,7 @@
         "如果您在此日期之前订阅，您将获得 **${ referrerRewardAmount }** 积分。如果您不订阅，您将被降级至 ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } 套餐。"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取抵扣金。"
+        "邀请朋友，获取积分。"
       ],
       "Last chance to explore all the powerful features that **${ planTitle }** has to offer.": [
         "探索 **${ planTitle }** 套餐所有强大功能的最后机会。"
@@ -15844,10 +15850,10 @@
         "通过 ${ name } 共享"
       ],
       "Start earning credits": [
-        "开始赚取抵扣金"
+        "开始赚取积分"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
+        "您最高可获得 **${ maxRewardAmount }** 积分！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -18280,7 +18286,7 @@
     },
     "Success": {
       "Account deleted. Signing out...": [
-        "账户已删除。登出中..."
+        "账户已删除，正在退出..."
       ],
       "Address added": [
         "地址已添加"
@@ -19474,7 +19480,7 @@
         "开通 ${ vpnPlus }，任意选择服务器"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
       ],
       "Get complete privacy coverage": [
         "获取更全面的隐私保护"
@@ -20125,7 +20131,7 @@
         "升级以保留您的高级权益！"
       ],
       "Upgrade your network protection with dedicated servers": [
-        "通过专属服务器升级您的网络防护"
+        "通过专用服务器升级您的网络防护"
       ],
       "Upgrade your privacy": [
         "提升隐私保护"
@@ -21455,6 +21461,14 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "验证成功后请勿删除该 TXT 记录，我们需要根据它确认您是否仍持有该域名。"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 iOS 或 iPadOS ${ nextMinimum } 或更高版本。请更新您的设备或使用其他设备。${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 Safari ${ nextMinimum } 或更高版本。请更新 Safari 或改用受支持的浏览器。${ learnMore }"
       ]
     }
   }
