@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
-import Info from '@proton/components/components/link/Info';
 import type { ESIndexingState } from '@proton/encrypted-search/models/interfaces';
 
 import { useEncryptedSearchContext } from '../../../../containers/EncryptedSearchProvider';

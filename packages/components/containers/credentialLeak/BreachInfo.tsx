@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Info from '../../components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 
 interface BreachInfoProps {
     inModal?: boolean;

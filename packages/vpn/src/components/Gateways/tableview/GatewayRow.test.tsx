@@ -6,7 +6,7 @@ import type { Gateway, GatewayLogical, GatewayServer } from '../../../types/Gate
 import { GatewayRow } from './GatewayRow';
 
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification: vi.fn() }) }));
-vi.mock('@proton/components/components/button/Copy', () => ({ default: () => <button type="button">Copy</button> }));
+vi.mock('@proton/atoms/Copy/Copy', () => ({ Copy: () => <button type="button">Copy</button> }));
 vi.mock('@proton/payments/core/countries', () => ({ getLocalizedCountryByAbbr: (code: string) => code }));
 vi.mock('../../../functions/gatewayHelpers', () => ({
     getFormattedLoad: () => '42%',

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { IcBoltFilled } from '@proton/icons/icons/IcBoltFilled';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { PLANS } from '@proton/payments/core/constants';
 import clsx from '@proton/utils/clsx';
 
-import Info from '../../../../../../components/link/Info';
 import { LogoIconShape, PlanIcon } from '../../PlanIcon';
 import visionaryLogo from '../../logo/plan-visionary-gold.svg';
 

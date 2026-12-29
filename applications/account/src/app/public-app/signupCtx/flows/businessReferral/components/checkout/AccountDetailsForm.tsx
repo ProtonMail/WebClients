@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import Info from '@proton/components/components/link/Info';
 import { BRAND_NAME, CALENDAR_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
 import { SignupType } from '../../../../../signup/interfaces';

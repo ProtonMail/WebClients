@@ -4,11 +4,11 @@ import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import Info from '@proton/components/components/link/Info';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import ChallengeV4 from '@proton/components/containers/challenge/ChallengeV4';

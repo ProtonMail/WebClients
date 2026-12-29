@@ -9,6 +9,7 @@ import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
 import { Href } from '@proton/atoms/Href/Href';
+import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Loader } from '@proton/atoms/Loader/Loader';
@@ -17,7 +18,6 @@ import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import { ProgressRing } from '@proton/charts/ProgressRing';
-import Info from '@proton/components/components/link/Info';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 

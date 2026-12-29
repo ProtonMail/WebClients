@@ -1,6 +1,6 @@
+import { Info } from '@proton/atoms/Info/Info';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import Info from '../../../components/link/Info';
 import { ButtonNumberInput } from './ButtonNumberInput';
 import type { DecreaseBlockedReason, IncreaseBlockedReason } from './helpers';
 

@@ -8,6 +8,7 @@ import { userSettingsActions } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
@@ -26,7 +27,6 @@ import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import { getTOTPData } from '@proton/shared/lib/settings/twoFactor';
 import noop from '@proton/utils/noop';
 
-import Copy from '../../../components/button/Copy';
 import QRCode from '../../../components/image/QRCode';
 import type { ModalProps } from '../../../components/modalTwo/Modal';
 import Modal from '../../../components/modalTwo/Modal';

@@ -3,9 +3,9 @@ import type { CSSProperties, ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
+import { Info } from '@proton/atoms/Info/Info';
 import { Time } from '@proton/atoms/Time/Time';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';

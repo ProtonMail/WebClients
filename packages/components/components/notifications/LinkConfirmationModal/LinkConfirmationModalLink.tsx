@@ -1,11 +1,10 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-
-import Copy from '../../button/Copy';
 
 interface Props {
     link: string;

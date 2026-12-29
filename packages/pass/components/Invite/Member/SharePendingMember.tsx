@@ -3,8 +3,8 @@ import type { FC, ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import { IcCircleSlash } from '@proton/icons/icons/IcCircleSlash';
 import { IcPaperPlane } from '@proton/icons/icons/IcPaperPlane';
 import clsx from '@proton/utils/clsx';

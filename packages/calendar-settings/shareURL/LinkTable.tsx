@@ -3,8 +3,8 @@ import type { MouseEvent } from 'react';
 import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableHeader from '@proton/components/components/table/TableHeader';

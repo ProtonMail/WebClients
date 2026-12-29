@@ -15,10 +15,10 @@ import {
 import { getMetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/helper';
 import type { MetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/interface';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { Info } from '@proton/atoms/Info/Info';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';

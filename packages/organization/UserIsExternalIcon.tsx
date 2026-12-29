@@ -10,7 +10,6 @@ interface Props {
     showCannotPromoteWarning: boolean;
 }
 
-// based on the Info component - packages/components/components/link/Info.tsx
 const UserIsExternalIcon = ({ groupMemberType, showMailWarning, showCannotPromoteWarning }: Props) => {
     const mailMessages: Partial<Record<GROUP_MEMBER_TYPE, string>> = {
         [GROUP_MEMBER_TYPE.INTERNAL_TYPE_EXTERNAL]: c('tooltip').t`Disables end-to-end email encryption for this group`,

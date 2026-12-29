@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Badge } from '@proton/atoms/Badge/Badge';
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { getProtonPassFeatureLifetime } from '@proton/payments-hooks/features/pass';

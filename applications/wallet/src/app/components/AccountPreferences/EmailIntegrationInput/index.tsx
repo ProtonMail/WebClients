@@ -3,9 +3,9 @@ import { useCallback } from 'react';
 import { c } from 'ttag';
 
 import type { WasmApiEmailAddress, WasmApiWalletAccount } from '@proton/andromeda';
+import { Info } from '@proton/atoms/Info/Info';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

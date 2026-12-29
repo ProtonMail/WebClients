@@ -1,3 +1,4 @@
+import { Info } from '@proton/atoms/Info/Info';
 import type { IconSize } from '@proton/icons/types';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -5,7 +6,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import isFunction from '@proton/utils/isFunction';
 
-import Info from '../link/Info';
 import type { UpsellFeatureName } from './constants';
 import { upsellFeatures } from './constants';
 

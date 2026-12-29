@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Info } from '@proton/atoms/Info/Info';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
-import Info from '@proton/components/components/link/Info';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import Table from '@proton/components/components/table/Table';

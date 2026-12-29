@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Info } from '@proton/atoms/Info/Info';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
@@ -18,7 +19,6 @@ import { getSelectFromNCountries, getVpnServers } from '@proton/shared/lib/vpn/f
 import { VPN_SERVERS } from '@proton/shared/lib/vpn/vpnServers';
 import isTruthy from '@proton/utils/isTruthy';
 
-import Info from '../../../../../components/link/Info';
 import { getTelemetryUserTier } from '../../../../../helpers/getTelemetryUserTier';
 import type { GetPlanUpsellArgs, MaybeUpsell } from '../../helpers/dashboard-upsells';
 import { defaultUpsellCycleB2C, getUpsell } from '../../helpers/dashboard-upsells';

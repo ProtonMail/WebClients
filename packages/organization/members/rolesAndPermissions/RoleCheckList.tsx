@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import { getPredefinedRoleName, getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { type OrganizationRole, PREDEFINED_ROLE_NAME } from '@proton/shared/lib/interfaces/OrganizationRole';
 import clsx from '@proton/utils/clsx';

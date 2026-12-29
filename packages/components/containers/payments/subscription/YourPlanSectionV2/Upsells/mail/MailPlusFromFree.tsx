@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Info } from '@proton/atoms/Info/Info';
 import { IcAt } from '@proton/icons/icons/IcAt';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcDesktop } from '@proton/icons/icons/IcDesktop';
@@ -17,7 +18,6 @@ import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscript
 import { DARK_WEB_MONITORING_NAME, DASHBOARD_UPSELL_PATHS } from '@proton/shared/lib/constants';
 import isTruthy from '@proton/utils/isTruthy';
 
-import Info from '../../../../../../components/link/Info';
 import type { GetPlanUpsellArgs } from '../../../helpers/dashboard-upsells';
 import UpsellPanelsV2 from '../../../panels/UpsellPanelsV2';
 import { PlanIcon } from '../../PlanIcon';

@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Copy from '@proton/components/components/button/Copy';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { getSortedProperties } from '@proton/shared/lib/contacts/properties';

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import TableCell from '@proton/components/components/table/TableCell';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';

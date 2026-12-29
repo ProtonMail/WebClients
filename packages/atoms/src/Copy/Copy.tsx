@@ -3,12 +3,13 @@ import { forwardRef } from 'react';
 
 import { c } from 'ttag';
 
-import type { ButtonProps } from '@proton/atoms/Button/Button';
-import { Button } from '@proton/atoms/Button/Button';
-import type { ButtonLikeShape } from '@proton/atoms/Button/ButtonLike';
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcSquares } from '@proton/icons/icons/IcSquares';
 import { copyDomToClipboard, textToClipboard } from '@proton/shared/lib/helpers/browser';
+
+import type { ButtonProps } from '../Button/Button';
+import { Button } from '../Button/Button';
+import type { ButtonLikeShape } from '../Button/ButtonLike';
+import { Tooltip } from '../Tooltip/Tooltip';
 
 interface Props extends Omit<ButtonProps, 'value'> {
     /**
@@ -23,7 +24,7 @@ interface Props extends Omit<ButtonProps, 'value'> {
     shape?: ButtonLikeShape;
 }
 
-const Copy = (
+const CopyBase = (
     { children, value, onCopy, tooltipText, shape = 'outline', ...rest }: Props,
     ref: Ref<HTMLButtonElement>
 ) => {
@@ -48,4 +49,4 @@ const Copy = (
     );
 };
 
-export default forwardRef<HTMLButtonElement, Props>(Copy);
+export const Copy = forwardRef<HTMLButtonElement, Props>(CopyBase);

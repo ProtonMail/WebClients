@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Copy from '@proton/components/components/button/Copy';
 import ItemCheckbox from '@proton/components/containers/items/ItemCheckbox';
 import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
 import { addPlus } from '@proton/shared/lib/helpers/string';

@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
-import Copy from '@proton/components/components/button/Copy';
 import useAssistantTelemetry from '@proton/components/hooks/assistant/useAssistantTelemetry';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';

@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Info } from '@proton/atoms/Info/Info';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { getStorageFeature, getSyncAndBackupFeature, getVersionHistory } from '@proton/payments-hooks/features/drive';
@@ -35,7 +36,6 @@ import type { FreePlanDefault, PlansMap } from '@proton/shared/lib/payments/plan
 import { getSelectFromNCountries, getVpnDevices } from '@proton/shared/lib/vpn/features';
 import { VPN_SERVERS } from '@proton/shared/lib/vpn/vpnServers';
 
-import Info from '../../../../../components/link/Info';
 import DriveLogo from '../../../../../components/logo/DriveLogo';
 import MailLogo from '../../../../../components/logo/MailLogo';
 import PassLogo from '../../../../../components/logo/PassLogo';

@@ -6,7 +6,7 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import type { PostSubscriptionModalComponentProps } from '@proton/components/containers/payments/subscription/postSubscription/interface';
 import useShortDomainAddress from '@proton/components/hooks/mail/useShortDomainAddress';
