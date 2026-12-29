@@ -7,6 +7,7 @@ import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePayme
 import { renderWithProviders } from '@proton/payments-hooks/testing/renderWithProviders';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import { PLANS } from '@proton/payments/core/constants';
+import { WrongBillingAddressError } from '@proton/payments/core/errors';
 import type { PaymentsApi } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
@@ -121,6 +122,34 @@ describe('EditBillingAddressModal', () => {
 
             expect(screen.getByText(renewalNote)).toBeInTheDocument();
         });
+    });
+
+    it.each([
+        ['GST_NOT_REGISTERED', 'This ABN is not registered for GST. Leave this field empty to continue.'],
+        ['UNKNOWN', 'This field is invalid'],
+        [undefined, 'This field is invalid'],
+    ])('clears the ABN error for reason %s when the number is removed', async (VatIdReason, message) => {
+        const { updateFullBillingAddress, onResolve } = renderEditBillingAddressModal({
+            initialFullBillingAddress: {
+                ...createInitialBillingAddress({
+                    CountryCode: 'AU',
+                    ZipCode: '2000',
+                    Company: 'Acme',
+                    City: 'Sydney',
+                    Address: '1 Main Street',
+                }),
+                VatId: 'AU51824753556',
+            },
+        });
+        updateFullBillingAddress.mockRejectedValueOnce(new WrongBillingAddressError({ VatId: 'invalid', VatIdReason }));
+
+        clickSave();
+        expect(await screen.findByText(message)).toBeInTheDocument();
+
+        fireEvent.change(screen.getByTestId('billing-address-vat'), { target: { value: '' } });
+        expect(screen.queryByText(message)).not.toBeInTheDocument();
+        clickSave();
+        await waitFor(() => expect(onResolve).toHaveBeenCalledWith(expect.objectContaining({ VatId: '' })));
     });
 
     describe('extended billing address validation', () => {

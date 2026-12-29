@@ -42,6 +42,7 @@ export type BillingAddressValidationResult = {
     ZipCode?: BillingAddressFieldStatus;
     City?: BillingAddressFieldStatus;
     VatId?: BillingAddressFieldStatus;
+    VatIdReason?: string;
 };
 
 export function backendBillingAddressFieldError(status: BillingAddressFieldStatus | undefined): string {
