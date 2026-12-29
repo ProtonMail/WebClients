@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useContactModals } from '@proton/contacts/hooks/useContactModals';
 import useToggle from '@proton/hooks/useToggle';

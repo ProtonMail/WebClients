@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { Href } from '@proton/atoms/Href/Href';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';

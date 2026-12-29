@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
+import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import clsx from '@proton/utils/clsx';
 
 import type { PublicOf } from '../../../../viewModel/PublicOf';
