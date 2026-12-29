@@ -4,6 +4,7 @@ import {
     ADDRESS_PERMISSION_TYPE,
     ADDRESS_STATUS,
     ADDRESS_TYPE,
+    MEMBER_PRIVATE,
     MEMBER_ROLE,
     MEMBER_TYPE,
 } from '@proton/shared/lib/constants';
@@ -406,6 +407,23 @@ describe('addresses helper functions', () => {
                 isPrimaryAdmin,
             });
         };
+
+        describe('editing an internal address', () => {
+            const address = buildAddress({ Type: ADDRESS_TYPE.TYPE_CUSTOM_DOMAIN, Flags: undefined });
+            const getCanEdit = (member?: Member) =>
+                getPermissions({ addressIndex: 1, member, address, addresses: [address], user: adminUser })
+                    .canEditInternalAddress;
+
+            it("should let an admin edit a non-private member's address, but not a private member's", () => {
+                expect(getCanEdit({ ...otherMember, Private: MEMBER_PRIVATE.READABLE })).toBe(true);
+                expect(getCanEdit({ ...otherMember, Private: MEMBER_PRIVATE.UNREADABLE })).toBe(false);
+            });
+
+            it('should let private users edit their own address', () => {
+                expect(getCanEdit()).toBe(true);
+                expect(getCanEdit({ ...selfMember, Private: MEMBER_PRIVATE.UNREADABLE })).toBe(true);
+            });
+        });
 
         describe('BYOE actions are restricted to the address owner', () => {
             it('should allow the owner to grant permissions and disconnect their own connected BYOE address', () => {

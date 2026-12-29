@@ -124,7 +124,9 @@ export const getPermissions = ({
         }
     }
 
-    const canEditInternalAddress = Type !== ADDRESS_TYPE.TYPE_EXTERNAL;
+    // The API refuses renaming a private member's address: only the member can do it
+    const canEditInternalAddress =
+        Type !== ADDRESS_TYPE.TYPE_EXTERNAL && (isSelf || member.Private === MEMBER_PRIVATE.READABLE);
     const canEditExternalAddress =
         Type === ADDRESS_TYPE.TYPE_EXTERNAL &&
         ConfirmationState !== AddressConfirmationState.CONFIRMATION_CONFIRMED &&
