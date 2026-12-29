@@ -5453,7 +5453,7 @@
         "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, postvak IN en persoon"
+        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
       ],
       "A VPN encrypts your connection and hides your IP address, making it much harder for anyone to track or monitor your browsing.": [
         "Een VPN versleutelt uw verbinding en verbergt uw IP-adres, waardoor het voor iedereen veel moeilijker is om uw browsegedrag te volgen of te monitoren."
@@ -5844,7 +5844,7 @@
         "E-mailadres bewerken"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke domeinregistrar."
+        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke registrar."
       ],
       "Emails are automatically signed": [
         "E-mails zijn automatisch ondertekend"
@@ -6019,7 +6019,7 @@
         "Import onderbroken"
       ],
       "Import mailbox": [
-        "Postvak IN importeren"
+        "Mailbox importeren"
       ],
       "Import paused": [
         "Import onderbroken"
@@ -7562,7 +7562,7 @@
         "Primair"
       ],
       "Revoked": [
-        "Onderbroken"
+        "Ingetrokken"
       ],
       "Trusted": [
         "Vertrouwd"
@@ -8180,7 +8180,7 @@
         "Openstaande uitnodiging"
       ],
       "Performance": [
-        "Prestatie"
+        "Prestaties"
       ],
       "PGP scheme": [
         "PGP-schema"
@@ -9803,7 +9803,7 @@
         "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JanShopper@${ domain } voor shoppingaccounts."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Aangepaste domeinen voor aliassen, extra postvakken IN, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
+        "Aangepaste domeinen voor aliassen, extra mailboxen, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Toegewijde servers met toegewijde IP-adressen kunnen toegevoegd worden aan private gateways om nauwkeurige toegangscontrole mogelijk te maken"
@@ -13271,8 +13271,8 @@
         "Er is meer opslagruimte nodig om de import te voltooien"
       ],
       "Move ${ count } item": [
-        "Verplaats ${ count } item",
-        "Verplaats ${ count } items"
+        "${ count } item verplaatsen",
+        "${ count } items verplaatsen"
       ],
       "My files": [
         "Mijn bestanden"
@@ -13296,7 +13296,7 @@
         "Geen albums met mij gedeeld"
       ],
       "No breaches detected": [
-        "Geen schendingen gedetecteerd"
+        "Geen datalekken gedetecteerd"
       ],
       "No bursts": [
         "Geen bursts"
