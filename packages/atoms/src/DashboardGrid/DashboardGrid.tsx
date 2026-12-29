@@ -43,7 +43,7 @@ export const DashboardGridSection = ({ children, position, spanAll }: DashboardG
 };
 
 export const DashboardGridSectionCta = ({ children }: { children: ReactNode }) => {
-    return <div className="DashboardGrid-SectionCta">{children}</div>;
+    return <div className="DashboardGrid-SectionCta lg:shrink-0">{children}</div>;
 };
 
 export const DashboardGridSectionTitle = ({

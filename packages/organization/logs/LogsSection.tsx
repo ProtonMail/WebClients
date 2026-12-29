@@ -313,43 +313,44 @@ const LogsSection = ({ app = APPS.PROTONACCOUNT, sentinelPath, headingLevel = 2 
                 )}
 
                 {isMonitorOn || hasB2BLogs ? (
-                    // The title, buttons and pagination above the card, as on Session management. A flex column, not a
-                    // DashboardGrid: the grid sizes its rows while the table's container query sees no width, so it
-                    // measures the taller stacked table and stretches the header row to make up the difference
+                    // The title and buttons above the card and the pagination at its bottom, as on Session management.
+                    // A flex column, not a DashboardGrid: the grid sizes its rows while the table's container query sees
+                    // no width, so it measures the taller stacked table and stretches the header row to make up the
+                    // difference
                     <div className="flex flex-column gap-4">
                         <DashboardGridSectionHeader
                             headingLevel={headingLevel}
                             // The span's id names the table for screen readers (LogsTable's aria-labelledby)
                             title={<span id={logsHeadingId}>{c('Title').t`Security logs`}</span>}
                             cta={
-                                <div className="flex flex-wrap items-center gap-4">
-                                    <ButtonGroup>
-                                        <Button loading={loadingRefresh} onClick={handleReload}>
-                                            <IcArrowRotateRight className="mr-2" />
-                                            {c('Action').t`Reload`}
+                                <ButtonGroup>
+                                    <Button loading={loadingRefresh} onClick={handleReload}>
+                                        <IcArrowRotateRight className="mr-2" />
+                                        {c('Action').t`Reload`}
+                                    </Button>
+                                    {canWipeOrExport && (
+                                        <WipeLogsButton
+                                            onWipe={handleWipeWithReload}
+                                            loading={loadingWipe}
+                                            icon={<IcCrossCircle className="mr-2" />}
+                                        />
+                                    )}
+                                    {canWipeOrExport && (
+                                        <Button loading={loadingDownload} onClick={handleExport}>
+                                            <IcArrowDownLine className="mr-2" />
+                                            {c('Action').t`Export`}
                                         </Button>
-                                        {canWipeOrExport && (
-                                            <WipeLogsButton
-                                                onWipe={handleWipeWithReload}
-                                                loading={loadingWipe}
-                                                icon={<IcCrossCircle className="mr-2" />}
-                                            />
-                                        )}
-                                        {canWipeOrExport && (
-                                            <Button loading={loadingDownload} onClick={handleExport}>
-                                                <IcArrowDownLine className="mr-2" />
-                                                {c('Action').t`Export`}
-                                            </Button>
-                                        )}
-                                    </ButtonGroup>
-                                    {pagination}
-                                </div>
+                                    )}
+                                </ButtonGroup>
                             }
                         />
                         <DashboardCard>
                             {/* An organization's log policy covers Sentinel too */}
                             {!hasB2BLogs && <LogsSentinelBanner app={app} sentinelPath={sentinelPath} />}
                             <LogsTable {...logsProps} headingId={logsHeadingId} />
+                            {state.total > PAGE_SIZE && (
+                                <div className="flex justify-end border-top border-weak p-4">{pagination}</div>
+                            )}
                         </DashboardCard>
                     </div>
                 ) : (

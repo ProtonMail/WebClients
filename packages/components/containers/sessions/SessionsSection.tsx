@@ -121,7 +121,7 @@ const SessionsSection = () => {
     );
 
     const revokeSessionsButton = (
-        <Button shape="outline" className="shrink-0" onClick={() => setConfirm(true)} loading={loadingRevokeAll}>
+        <Button shape="outline" onClick={() => setConfirm(true)} loading={loadingRevokeAll}>
             {c('Action').t`Revoke all other sessions`}
         </Button>
     );
