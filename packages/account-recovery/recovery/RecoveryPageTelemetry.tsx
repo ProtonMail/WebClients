@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 
+import { useRecoveryState } from '@proton/account/safetyReview/recoveryState/useRecoveryState';
+
 import { useRecoverySettingsTelemetry } from './recoverySettingsTelemetry';
 
 const RecoveryPageTelemetry = () => {
-    const { sendRecoveryPageLoad, loading } = useRecoverySettingsTelemetry();
+    const { loading } = useRecoveryState();
+    const { sendRecoveryPageLoad } = useRecoverySettingsTelemetry();
     const hasSentPageLoadRef = useRef(false);
 
     useEffect(() => {

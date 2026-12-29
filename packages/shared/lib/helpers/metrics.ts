@@ -234,3 +234,5 @@ export const sendMultipleTelemetryReports = async ({
 export const setMetricsEnabled = (enabled: boolean) => {
     metricsEnabled = enabled;
 };
+
+export const getMetricsEnabled = () => metricsEnabled;

@@ -13,7 +13,7 @@ import { useRecoverySettingsTelemetry } from './recoverySettingsTelemetry';
 interface Props extends Omit<ButtonProps, 'onClick'> {}
 
 const ExportRecoveryFileButton = ({ children = c('Action').t`Download recovery file`, ...rest }: Props) => {
-    const { sendRecoverySettingEnabled } = useRecoverySettingsTelemetry();
+    const { sendRecoverySettingEnabled, sendRecoveryMethodCreatedIfDataLocked } = useRecoverySettingsTelemetry();
     const dispatch = useDispatch();
 
     const [loading, withLoading] = useLoading();
@@ -25,6 +25,7 @@ const ExportRecoveryFileButton = ({ children = c('Action').t`Download recovery f
             if (recoveryFileContents) {
                 await exportRecoveryFile(recoveryFileContents);
                 sendRecoverySettingEnabled({ setting: 'recovery_file_download' });
+                sendRecoveryMethodCreatedIfDataLocked('recovery_file_download');
                 createNotification({ text: c('Info').t`Recovery file downloaded` });
             }
         } catch (error) {

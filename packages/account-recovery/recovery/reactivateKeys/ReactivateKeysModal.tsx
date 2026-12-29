@@ -20,11 +20,11 @@ import type {
 import type { ReactivateKeysContentProps } from './interface';
 import { useReactivateKeysForms } from './useReactivateKeysForms';
 
-interface Props extends ModalProps {
+interface Props extends ModalProps, Pick<ReactivateKeysContentProps, 'entryPoint'> {
     keyReactivationRequests: KeyReactivationRequest[];
 }
 
-const InnerReactivateKeysModal = ({ keyReactivationRequests, ...rest }: Props) => {
+const InnerReactivateKeysModal = ({ keyReactivationRequests, entryPoint, ...rest }: Props) => {
     const [keyReactivationStates] = useState<KeyReactivationRequestState[]>(() =>
         getInitialStates(keyReactivationRequests)
     );
@@ -32,6 +32,7 @@ const InnerReactivateKeysModal = ({ keyReactivationRequests, ...rest }: Props) =
 
     const sharedProps: ReactivateKeysContentProps = {
         keyReactivationStates,
+        entryPoint,
         onLoading: setLoading,
         loading,
         onClose: rest.onClose,

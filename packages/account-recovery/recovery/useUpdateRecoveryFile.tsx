@@ -14,7 +14,7 @@ export const useUpdateRecoveryFile = (
     recoveryFileData: ReturnType<typeof selectRecoveryFileData>,
     { sendSettingEnabledTelemetry = true }: UseUpdateRecoveryFileOptions = {}
 ) => {
-    const { sendRecoverySettingEnabled } = useRecoverySettingsTelemetry();
+    const { sendRecoverySettingEnabled, sendRecoveryMethodCreatedIfDataLocked } = useRecoverySettingsTelemetry();
     const dispatch = useDispatch();
     const [voidRecoveryFilesModal, setVoidRecoveryFilesModalOpen, renderVoidRecoveryFilesModal] = useModalState();
 
@@ -22,6 +22,7 @@ export const useUpdateRecoveryFile = (
         if (await dispatch(updateDeviceRecoverySettingsThunk({ deviceRecovery: checked }))) {
             if (checked && sendSettingEnabledTelemetry) {
                 sendRecoverySettingEnabled({ setting: 'device_recovery' });
+                sendRecoveryMethodCreatedIfDataLocked('device_recovery');
             }
         }
     };

@@ -345,8 +345,16 @@ export enum TelemetryUpgradePageEvents {
 
 export enum TelemetryRecoverySettingsEvents {
     page_load = 'page_load',
+    recovery_overview_loaded = 'recovery_overview_loaded',
     account_safety_review_click = 'account_safety_review_click',
     setting_enabled = 'setting_enabled',
+    locked_data_banner_shown = 'locked_data_banner_shown',
+    locked_data_banner_unlock_click = 'locked_data_banner_unlock_click',
+    locked_data_banner_hide_click = 'locked_data_banner_hide_click',
+    dismissal_canceled = 'dismissal_canceled',
+    dismissal_confirmed = 'dismissal_confirmed',
+    data_recovery_succeeded = 'data_recovery_succeeded',
+    recovery_method_created_while_locked = 'recovery_method_created_while_locked',
 }
 
 export enum TelemetryPasswordReminderEvents {
