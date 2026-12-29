@@ -58,7 +58,9 @@ export const getEventStoreRecordHasEventData = (
 
 export type RecurringEventsCache = Map<string, RecurringCache>;
 export type EventsCache = Map<string, CalendarEventStoreRecord>;
-type FetchCache = Map<string, { promise?: Promise<void>; dateRange: [Date, Date] }>;
+export type DateTuple = [Date, Date];
+
+type FetchCache = Map<string, { promise?: Promise<void>; dateRange: DateTuple }>;
 type FetchUidCache = Map<string, { promise?: Promise<void> }>;
 export interface CalendarEventsCache {
     events: EventsCache;

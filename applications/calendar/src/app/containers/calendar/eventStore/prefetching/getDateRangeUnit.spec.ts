@@ -1,5 +1,4 @@
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
-
+import type { DateTuple } from '../interface';
 import { DateRangeUnit, getDateRangeUnit } from './getDateRangeUnit';
 
 describe('getDateRangeUnit()', () => {

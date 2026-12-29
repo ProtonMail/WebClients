@@ -1,11 +1,12 @@
-import type { MouseEvent } from 'react';
+import type { FocusEvent, MouseEvent } from 'react';
 import { useMemo, useRef, useState } from 'react';
 
 import { getISOWeek } from 'date-fns';
 import { c } from 'ttag';
 
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
+
+import { Tooltip } from '../Tooltip/Tooltip';
 
 /*
     ISO weeks always start on Monday, and they won't match user custom weeks starting on Saturday/Sunday.
@@ -47,7 +48,7 @@ interface Props {
     onClickWeekNumber?: (monday: Date) => void;
     onSelectWeekRange?: (arg: [Date, Date]) => void;
 }
-const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange }: Props) => {
+export const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange }: Props) => {
     const style = {
         '--week-count': numberOfWeeks + 1,
     };
@@ -56,7 +57,7 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
     const rangeStartRef = useRef<Date | undefined>(undefined);
     const rangeEndRef = useRef<Date | undefined>(undefined);
 
-    const handleMouseDown = ({ target }: MouseEvent<HTMLUListElement>) => {
+    const handleMouseDown = ({ target }: MouseEvent<HTMLButtonElement>) => {
         const targetMonday = getTargetMonday(target, weekNumberToMondayMap);
         if (rangeStartRef.current || !targetMonday || !onSelectWeekRange) {
             return;
@@ -84,8 +85,8 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
         document.addEventListener('mouseup', handleMouseUp);
     };
 
-    const handleMouseOver = ({ target }: MouseEvent<HTMLUListElement>) => {
-        const targetMonday = getTargetMonday(target, weekNumberToMondayMap);
+    const handleRangeTarget = ({ currentTarget }: MouseEvent<HTMLButtonElement> | FocusEvent<HTMLButtonElement>) => {
+        const targetMonday = getTargetMonday(currentTarget, weekNumberToMondayMap);
         if (!rangeStartRef.current || !targetMonday || !onSelectWeekRange) {
             return;
         }
@@ -97,8 +98,6 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
                 : [targetMonday, rangeStartRef.current]
         );
     };
-
-    const handleFocus = () => {};
 
     const weekNumberLabels = useMemo(() => {
         return Array.from({ length: numberOfWeeks }, (a, i) => {
@@ -119,9 +118,6 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
                 !onSelectWeekRange && '*:pointer-events-none',
             ])}
             style={style}
-            onMouseDown={handleMouseDown}
-            onMouseOver={handleMouseOver}
-            onFocus={handleFocus}
         >
             <li>
                 <span className="sr-only">{c('Info').t`Week`}</span>
@@ -142,6 +138,9 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
                                     !onClickWeekNumber && 'pointer-events-none',
                                 ])}
                                 onClick={() => onClickWeekNumber?.(monday)}
+                                onMouseDown={handleMouseDown}
+                                onMouseOver={handleRangeTarget}
+                                onFocus={handleRangeTarget}
                             >
                                 <span className="pointer-events-none">{weekNumber}</span>
                             </button>
@@ -152,5 +151,3 @@ const WeekNumbers = ({ days, numberOfWeeks, onClickWeekNumber, onSelectWeekRange
         </ul>
     );
 };
-
-export default WeekNumbers;

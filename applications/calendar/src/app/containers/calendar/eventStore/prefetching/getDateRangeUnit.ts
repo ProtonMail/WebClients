@@ -1,6 +1,6 @@
 import { differenceInDays } from 'date-fns';
 
-import type { DateTuple } from '@proton/components/components/miniCalendar/interface';
+import type { DateTuple } from '../interface';
 
 export enum DateRangeUnit {
     Day = 'day',

@@ -33,7 +33,7 @@ interface Props {
     disableNonHighlightedDates?: boolean;
 }
 
-const MonthDays = ({
+export const MonthDays = memo(function MonthDays({
     days,
     onSelectDate,
     onSelectDateRange,
@@ -50,7 +50,7 @@ const MonthDays = ({
     cellRef,
     highlightedDates,
     disableNonHighlightedDates,
-}: Props) => {
+}: Props) {
     const [temporaryDateRange, setTemporaryDateRange] = useState<[Date, Date | undefined] | undefined>(undefined);
     const rangeStartRef = useRef<Date | undefined>(undefined);
     const rangeEndRef = useRef<Date | undefined>(undefined);
@@ -174,6 +174,4 @@ const MonthDays = ({
             })}
         </ul>
     );
-};
-
-export default memo(MonthDays);
+});

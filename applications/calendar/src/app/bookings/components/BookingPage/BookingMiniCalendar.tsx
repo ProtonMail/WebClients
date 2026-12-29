@@ -13,7 +13,7 @@ import {
 } from 'date-fns';
 
 import { Loader } from '@proton/atoms/Loader/Loader';
-import LocalizedMiniCalendar from '@proton/components/components/miniCalendar/LocalizedMiniCalendar';
+import { LocalizedMiniCalendar } from '@proton/atoms/MiniCalendar/LocalizedMiniCalendar';
 import { getFormattedWeekdays, getWeekStartsOn } from '@proton/shared/lib/date/date';
 import { dateLocale } from '@proton/shared/lib/i18n';
 

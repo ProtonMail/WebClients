@@ -11,6 +11,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { LocalizedMiniCalendar } from '@proton/atoms/MiniCalendar/LocalizedMiniCalendar';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
 import CalendarSelectIcon from '@proton/calendar-settings/calendarSelect/CalendarSelectIcon';
@@ -24,7 +25,6 @@ import ContactDrawerAppButton from '@proton/components/components/drawer/drawerA
 import QuickSettingsAppButton from '@proton/components/components/drawer/drawerAppButtons/QuickSettingsAppButton';
 import ReferralAppButton from '@proton/components/components/drawer/drawerAppButtons/ReferralAppButton';
 import AppLink from '@proton/components/components/link/AppLink';
-import LocalizedMiniCalendar from '@proton/components/components/miniCalendar/LocalizedMiniCalendar';
 import SmartBanner from '@proton/components/components/smartBanner/SmartBanner';
 import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
