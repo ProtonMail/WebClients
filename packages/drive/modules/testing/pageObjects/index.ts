@@ -42,6 +42,7 @@ export {
 export { ContextMenu, ContextMenuButtons } from './internal/ContextMenu';
 export { CopyModal } from './internal/CopyModal';
 export { CreateAlbumModal } from './internal/CreateAlbumModal';
+export { CreateFileModal } from './internal/CreateFileModal';
 export { CreateFolderModal } from './internal/CreateFolderModal';
 export { DeleteAlbumModal } from './internal/DeleteAlbumModal';
 export { DeleteVersionHistoryModal } from './internal/DeleteVersionHistoryModal';

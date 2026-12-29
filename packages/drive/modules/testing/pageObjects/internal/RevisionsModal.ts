@@ -134,6 +134,18 @@ export class RevisionsModal extends BaseModal {
         await this.getPreviousRevisionListItem(time).getByRole('button').click();
     }
 
+    /** Restores the revision whose context menu is open, and confirms it. */
+    async restoreSelectedRevision() {
+        await this.restoreButton.click();
+        await this.submit();
+    }
+
+    async verifyCurrentRevisionTime(time: string) {
+        await this.driver.expect.text(this.currentRevision.getByRole('time'), time, {
+            message: `Current version should be from ${time}`,
+        });
+    }
+
     async deleteRevision() {
         await this.deleteButton.click();
         await this.submit();

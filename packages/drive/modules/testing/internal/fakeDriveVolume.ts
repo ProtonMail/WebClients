@@ -12,6 +12,7 @@ import {
 import { NotificationsText } from '../pageObjects';
 import { createFakeDownloads } from './fakeDownloads';
 import { FakeDriveClient, FakeDrivePhotosClient } from './fakeDriveClients';
+import { serveRevisions } from './fakeRevisions';
 import { createFakeSharing } from './fakeSharing';
 import { serveTrash } from './fakeTrash';
 import { serveUploads } from './fakeUploads';
@@ -35,6 +36,12 @@ export type FakeVolumeItem = {
     share?: { shareUrl: FakeShareUrl };
     /** Shared by another user with this role: in Shared with me instead of My files. Top level only. */
     sharedWithMe?: 'read' | 'read_write';
+    /**
+     * Earlier versions of a file: when each was uploaded (`'2023-06-15T12:00:00Z'`), before the file itself
+     * (2024-01-01), and its size as `content` says (the file's by default). Not in quark: the e2e tests upload the
+     * file again to make one.
+     */
+    revisions?: readonly { creationTime: string; content?: FakeVolumeItem['content'] }[];
     children?: Record<string, FakeVolumeItem>;
 };
 /** A computer, at the top level of the config: quark's device with its synced folders (`folders`). */
@@ -87,6 +94,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * public links are served as the SDK does, uploads as `serveUploads` says, within `availableSpace` when set.
  * The role of a `sharedWithMe` folder is not enforced on writes, and created or copied nodes don't take it.
  * `photos` serves an empty Photos root, which the app loads on start.
+ * File versions (`revisions` of a file) are served as `serveRevisions` says.
  * Downloads serve zero-filled files of the configured size.
  * Anything else throws: stub it on `drive` or `photos` in the test.
  */
@@ -131,6 +139,9 @@ export const createFakeDriveVolume = (
     const sharing = createFakeSharing();
     const { setUrlAccess, withSharing } = sharing;
 
+    const drive = new FakeDriveClient();
+    const revisions = serveRevisions(drive, nodes);
+
     // As the SDK: a share's root carries the user's role and membership, and what is in it inherits the role.
     const getMemberFields = ({ sharedWithMe }: FakeVolumeItem, parentUid: string | undefined) => {
         if (sharedWithMe) {
@@ -168,6 +179,16 @@ export const createFakeDriveVolume = (
                     expiration: expiresIn === undefined ? undefined : new Date(Date.now() + expiresIn * 1000),
                 });
             }
+            item.revisions?.forEach(({ creationTime, content }, index) => {
+                if (node.activeRevision) {
+                    revisions.supersede(node.uid, {
+                        ...node.activeRevision,
+                        uid: `${node.uid}~revision-${index + 1}`,
+                        creationTime: new Date(creationTime),
+                        storageSize: content ? sizeOf(content) : node.activeRevision.storageSize,
+                    });
+                }
+            });
             if (item.children) {
                 addItems(item.children, node.uid, itemPath);
             }
@@ -215,7 +236,6 @@ export const createFakeDriveVolume = (
 
     const shareIds = new Set([root.deprecatedShareId, ...[...devices.values()].map((device) => device.shareId)]);
 
-    const drive = new FakeDriveClient();
     drive.getMyFilesRootFolder = async () => root;
     drive.getNode = getNode;
     // As the app's URLs: `/<share id>/folder/<node id>`. The SDK only loads the share, so any node id gives a uid.
@@ -420,6 +440,13 @@ export const createFakeDriveVolume = (
     drive.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
     const { downloads, createDownloader } = createFakeDownloads();
     drive.getFileDownloader = async (node, signal) => createDownloader(await getNode(node), signal);
+    drive.getFileRevisionDownloader = async (revisionUid, signal) => {
+        const found = revisions.findRevision(revisionUid);
+        if (!found) {
+            throw new ValidationError('Revision not found', 2501);
+        }
+        return createDownloader({ ...found.node, activeRevision: found.revision }, signal);
+    };
     // No invitation yet: the sidebar loads them on start.
     drive.iterateInvitations = async function* () {
         yield* [];
@@ -463,7 +490,14 @@ export const createFakeDriveVolume = (
         getNode,
         findChild,
         hasNode: (uid) => nodes.has(uid),
-        setNode: (node) => nodes.set(node.uid, node),
+        // A new revision keeps the one it replaces as an earlier version.
+        setNode: (node) => {
+            const replaced = nodes.get(node.uid)?.activeRevision;
+            if (replaced && replaced.uid !== node.activeRevision?.uid) {
+                revisions.supersede(node.uid, replaced);
+            }
+            nodes.set(node.uid, node);
+        },
         createFileNode,
         availableSpace,
     });

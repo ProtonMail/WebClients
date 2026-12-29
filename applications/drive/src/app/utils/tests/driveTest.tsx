@@ -25,6 +25,7 @@ import {
     PreviewPage,
     RemoveDeviceModal,
     RenameAlbumModal,
+    RevisionsModal,
     ShareLinkModal,
     ShareModal,
     ShareModalSettings,
@@ -110,6 +111,7 @@ type DriveFixtures = {
     downloads: FakeDownloads;
     cancelAllTransfersModal: CancelAllTransfersModal;
     cancelFailedTransfersModal: CancelFailedTransfersModal;
+    revisionModal: RevisionsModal;
 };
 
 /**
@@ -185,4 +187,5 @@ export const driveTest = test.extend<DriveFixtures>({
     downloads: async ({ app }, provide) => provide(app.downloads),
     cancelAllTransfersModal: async ({}, provide) => provide(new CancelAllTransfersModal(driver)),
     cancelFailedTransfersModal: async ({}, provide) => provide(new CancelFailedTransfersModal(driver)),
+    revisionModal: async ({}, provide) => provide(new RevisionsModal(driver)),
 });
