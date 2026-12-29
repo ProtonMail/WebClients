@@ -13,7 +13,8 @@ import noop from '@proton/utils/noop';
 
 import { type MemberState, memberThunk } from '../member';
 import { getMemberAddresses } from '../members';
-import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
+import type { OrganizationKeyState } from '../organizationKey';
+import { getUsableOrganizationKeyThunk } from '../organizationKey/actions';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import { type AddressesState, addressThunk } from './index';
@@ -42,11 +43,7 @@ export const renameInternalAddressThunk = ({
             if (!member || member.Self) {
                 userKeys = await dispatch(userKeysThunk());
             } else {
-                const organizationKeyResult = await dispatch(organizationKeyThunk());
-                if (!organizationKeyResult.privateKey) {
-                    throw new Error('Unable to decrypt organization key');
-                }
-                organizationKey = organizationKeyResult;
+                organizationKey = await dispatch(getUsableOrganizationKeyThunk());
                 // Only interested in user keys
                 const { memberUserKeys } = await getMemberKeys({ member, memberAddresses: [], organizationKey });
                 userKeys = memberUserKeys;
