@@ -2,14 +2,18 @@ import { MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
 import { ConnectionError, ConnectionErrorReason } from 'livekit-client';
 
 import type { RejoinFailureReasonDimension } from '@proton/meet/telemetry/events';
-import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import { MINUTE, SECOND } from '@proton/shared/lib/constants';
+import { meetingLogger } from '@proton/meet/utils/meetingLogger';
+import { getIsConnectionIssue, getIsTimeoutError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { MINUTE, RETRY_DELAY_MAX, SECOND } from '@proton/shared/lib/constants';
 
+import { classifyMeetingError } from '../utils/classifyMeetingError';
 import { isConnectionTimeoutError } from '../utils/connectionErrors';
 import { toMeetCoreErrorEnum } from '../wasm/meetCoreError';
 import { MeetCoreStalledError } from '../wasm/meetCoreStallRecovery';
 
 export const REJOIN_RETRY_DELAYS_MS = [2 * SECOND, 5 * SECOND, 10 * SECOND, 20 * SECOND];
+
+export const JOIN_RETRY_DELAYS_MS = [2 * SECOND, 5 * SECOND];
 
 // navigator.onLine can stay false on a network that works, so a run still attempts now and then.
 export const OFFLINE_RECHECK_MS = 15 * SECOND;
@@ -72,6 +76,52 @@ const waitForOnlineOrDelay = (delayMs: number, signal: AbortSignal) =>
 
 // nosemgrep: rules_lgpl_javascript_crypto_rule-node-insecure-random-generator -- retry backoff jitter, not security-sensitive
 const withJitter = (delayMs: number) => delayMs * (0.5 + Math.random() / 2);
+
+// A step that already waited out a full request timeout shows its error at once: retrying it could keep the person
+// on the join page for minutes. The in-call rejoin keeps retrying timeouts.
+const isTimeout = (error: unknown) => getIsTimeoutError(error) || isConnectionTimeoutError(error);
+
+// Seconds from the response's Retry-After, as the shared retryHandler reads it, or 0 without one
+const getRetryAfterMs = (error: unknown) => {
+    const retryAfter = (error as { response?: Response } | undefined)?.response?.headers?.get('retry-after');
+    const seconds = parseInt(retryAfter || '0', 10);
+    return Number.isNaN(seconds) || seconds < 0 ? 0 : seconds * SECOND;
+};
+
+export const retryJoinStep = async <T>(
+    step: () => Promise<T>,
+    {
+        signal,
+        isRetryable = isRetryableJoinError,
+    }: {
+        signal: AbortSignal;
+        isRetryable?: (error: unknown) => boolean;
+    }
+): Promise<T> => {
+    for (let retries = 0; ; retries += 1) {
+        try {
+            return await step();
+        } catch (error) {
+            // Like the shared retryHandler, a Retry-After of RETRY_DELAY_MAX or more is not waited out
+            const retryAfterMs = getRetryAfterMs(error);
+            const canRetry =
+                retries < JOIN_RETRY_DELAYS_MS.length &&
+                !signal.aborted &&
+                navigator.onLine &&
+                !isTimeout(error) &&
+                retryAfterMs < RETRY_DELAY_MAX * SECOND &&
+                isRetryable(error);
+            if (!canRetry) {
+                throw error;
+            }
+            meetingLogger.info('Retrying join step', { retry: retries + 1, errorKind: classifyMeetingError(error) });
+            await waitForOnlineOrDelay(Math.max(withJitter(JOIN_RETRY_DELAYS_MS[retries]), retryAfterMs), signal);
+            if (signal.aborted) {
+                throw error;
+            }
+        }
+    }
+};
 
 export const runRejoinAttempts = async (attempt: () => Promise<void>, signal: AbortSignal): Promise<RejoinOutcome> => {
     let attempts = 0;
