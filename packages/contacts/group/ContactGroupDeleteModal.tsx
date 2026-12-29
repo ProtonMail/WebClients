@@ -2,8 +2,8 @@ import { c, msgid } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getDeleteText } from '@proton/components/containers/general/helper';
@@ -76,12 +76,12 @@ const ContactGroupDeleteModal = ({ groupIDs = [], onDelete, ...rest }: Props) =>
             ]}
             {...rest}
         >
-            <Alert className="mb-4" type="info">
+            <Banner className="mb-4" variant="info">
                 {infoMessage}
-            </Alert>
-            <Alert className="mb-4" type="error">
+            </Banner>
+            <Banner className="mb-4" variant="danger">
                 {alertText}
-            </Alert>
+            </Banner>
         </Prompt>
     );
 };

@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -97,14 +97,14 @@ const ContactMergeTableContent = ({
         <>
             <ModalTwoHeader title={c('Title').t`Merge contacts`} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`Use Drag and Drop to rank merging priority between contacts. Uncheck the contacts you do not want to merge.`}
-                </Alert>
-                <Alert className="mb-4" type="warning">
+                </Banner>
+                <Banner className="mb-4" variant="warning">
                     {c('Description')
                         .t`You can mark for deletion the contacts that you do not want neither to merge nor to keep. Deletion will only take place after the merge button is clicked`}
-                </Alert>
+                </Banner>
                 <MergeTable
                     onSortEnd={handleSortEnd}
                     contacts={orderedContacts}

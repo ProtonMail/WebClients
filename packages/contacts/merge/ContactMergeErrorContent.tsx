@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -24,10 +24,9 @@ const ContactMergeErrorContent = ({ model, onClose }: Props) => {
         <>
             <ModalTwoHeader title={c('Title').t`Contact Details`} />
             <ModalTwoContent>
-                <Alert type="warning">
-                    <IcExclamationCircle className="mr-4" />
-                    <span className="mr-4">{error}</span>
-                </Alert>
+                <Banner variant="warning" icon={<IcExclamationCircle />}>
+                    {error}
+                </Banner>
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>

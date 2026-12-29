@@ -2,10 +2,10 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
 import { Row } from '@proton/atoms/Row/Row';
-import Alert from '@proton/components/components/alert/Alert';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
@@ -40,12 +40,12 @@ const ContactClearDataConfirmModal = ({ errorKey, onClearData, ...rest }: Props)
         <ModalTwo {...rest}>
             <ModalTwoHeader title={c('Title').t`Warning`} />
             <ModalTwoContent>
-                <Alert className="mb-4" type="info">{c('Warning')
-                    .t`If you don’t remember your password, it is impossible to re-activate your key. We can help you dismiss the alert banner but in the process you will permanently lose access to all the data encrypted with that key.`}</Alert>
-                <Alert className="mb-4" type="error">
+                <Banner className="mb-4" variant="info">{c('Warning')
+                    .t`If you don’t remember your password, it is impossible to re-activate your key. We can help you dismiss the alert banner but in the process you will permanently lose access to all the data encrypted with that key.`}</Banner>
+                <Banner className="mb-4" variant="danger">
                     {c('Warning')
                         .jt`This action is irreversible. Please enter the word ${boldDanger} in the field to proceed.`}
-                </Alert>
+                </Banner>
                 <Row>
                     <Input
                         value={dangerInput}

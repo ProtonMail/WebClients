@@ -3,10 +3,10 @@ import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
 import { Option } from '@proton/atoms/Option/Option';
-import Alert from '@proton/components/components/alert/Alert';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
@@ -241,10 +241,10 @@ const ContactImportGroups = ({ model, setModel, onClose }: Props) => {
         <form className="modal-two-dialog-container h-full" onSubmit={handleSubmit}>
             <ModalTwoHeader title={c('Title').t`Import groups`} />
             <ModalTwoContent>
-                <Alert className="mb-4">
+                <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.`}
-                </Alert>
+                </Banner>
                 {rows}
             </ModalTwoContent>
             <ModalTwoFooter>
