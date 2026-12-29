@@ -15,8 +15,10 @@ export type ReadFileResult =
     | { ok: false; error: 'unknown-skill' | 'not-found' | 'binary' };
 
 interface SkillToolOptions {
-    /** Handles of the skills the model may load with use_skill; anything else is rejected. */
+    /** Handles of the skills listed in the catalogue. */
     loadableHandles: string[];
+    /** Handles of invoked skills the model may reload. */
+    invokedHandles?: string[];
     /** Handles whose files the model may read, on top of the loadable ones (skills the user invoked). */
     readableHandles?: string[];
     loadSkill: (handle: string) => Promise<LoadedSkill>;
@@ -44,20 +46,23 @@ const echo = (value: string) => value.slice(0, MAX_ECHOED_CHARS);
 
 /*
  * Skill names are private, but tool definitions travel outside the encrypted turns, so the schemas
- * below must never list them. The model learns the names from the catalogue in the system turn.
+ * below must never list them. The system turn provides the catalogue and invoked skill names.
  */
 const useSkillTool = {
     type: 'function',
     function: {
         name: USE_SKILL_TOOL_NAME,
         description:
-            "Load the full instructions of one of the user's skills listed under Available skills. Call it " +
-            'before answering a request that a skill covers, then follow the instructions it returns. Never ' +
-            "mention this tool's name to the user.",
+            'Load the full instructions of an invoked skill or a skill listed under Available skills. For a ' +
+            'matching skill listed under Available skills, call this tool before answering and follow the ' +
+            "instructions it returns. Never mention this tool's name to the user.",
         parameters: {
             type: 'object',
             properties: {
-                name: { type: 'string', description: 'The skill name, exactly as listed under Available skills.' },
+                name: {
+                    type: 'string',
+                    description: 'The skill name as shown in its invoked instructions or under Available skills.',
+                },
             },
             required: ['name'],
             additionalProperties: false,
@@ -112,15 +117,17 @@ const readSkillFileTool = {
 
 export const createSkillToolExecutor = ({
     loadableHandles,
+    invokedHandles = [],
     readableHandles = [],
     loadSkill,
     readFile,
     executeScript,
 }: SkillToolOptions): ClientToolExecutor => {
-    const loadable = new Set(loadableHandles);
+    // Older recovery snapshots only include invoked handles with files, in readableHandles.
+    const loadable = new Set([...loadableHandles, ...invokedHandles, ...readableHandles]);
     const readable = new Set([...loadableHandles, ...readableHandles]);
     const tools: ChatCompletionsFunctionTool[] = [
-        ...(loadable.size ? [useSkillTool] : []),
+        ...(loadableHandles.length || invokedHandles.length ? [useSkillTool] : []),
         ...(readable.size ? [readSkillFileTool] : []),
         ...(readable.size && executeScript ? [executeScriptTool] : []),
     ];
@@ -131,10 +138,8 @@ export const createSkillToolExecutor = ({
             return errorResult('arguments: expected {"name": "<skill name>"}');
         }
         const handle = normalizeHandle(args.name);
-        // Invoked skills are absent from the catalogue because their instructions are already
-        // supplied, but remain valid when the model explicitly requests them again.
-        if (!readable.has(handle)) {
-            return errorResult(`Unknown skill "${echo(args.name)}". Use one of: ${[...readable].join(', ')}`);
+        if (!loadable.has(handle)) {
+            return errorResult(`Unknown skill "${echo(args.name)}". Use one of: ${[...loadable].join(', ')}`);
         }
         const loaded = await loadSkill(handle).catch((): LoadedSkill => ({ instructions: '', files: [] }));
         if (!loaded.instructions.trim()) {

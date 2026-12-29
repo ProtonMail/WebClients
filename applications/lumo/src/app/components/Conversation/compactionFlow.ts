@@ -82,8 +82,10 @@ export type ForwardedSendOptions = AssistantCallOptions & {
 };
 
 export type SkillToolHandles = {
-    /** Skills use_skill may load. */
+    /** Skills listed in the catalogue that use_skill may load. */
     loadable: string[];
+    /** Invoked skills use_skill may reload. Older recovery snapshots may omit this. */
+    invoked?: string[];
     /** Skills the user invoked whose files read_skill_file may also read. */
     readable: string[];
     /** Lumo Desktop's connectors, so a loaded skill learns which tools stand for its `~~placeholders`. */
@@ -168,10 +170,11 @@ export function resolveClientToolExecutor(
     }
 
     const { skillTools } = sendOptions;
-    if (skillTools && (skillTools.loadable.length || skillTools.readable.length)) {
+    if (skillTools && (skillTools.loadable.length || skillTools.invoked?.length || skillTools.readable.length)) {
         executors.push(
             createSkillToolExecutor({
                 loadableHandles: skillTools.loadable,
+                invokedHandles: skillTools.invoked,
                 readableHandles: skillTools.readable,
                 loadSkill: (handle) =>
                     dispatch(
