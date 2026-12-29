@@ -53,6 +53,7 @@ export type UseSearchModuleReturn =
           permanentError: PermanentErrorKind | null;
           // True once any populator's index has been capped. Drives the "Search recent items" UI.
           isIndexPartial: boolean;
+          incrementalUpdateCount: number;
           // Whether the user has already dismissed the one-time partial-index notice.
           isPartialIndexNoticeDismissed: boolean;
           // Permanently dismiss the one-time partial-index notice.
@@ -182,6 +183,7 @@ export const useSearchModule = (): UseSearchModuleReturn => {
             indexingProgress: aggregateIndexingProgress(searchModuleState.indexPopulatorStatuses),
             permanentError: searchModuleState.permanentError,
             isIndexPartial: searchModuleState.isIndexPartial,
+            incrementalUpdateCount: searchModuleState.incrementalUpdateCount,
             isPartialIndexNoticeDismissed: searchModuleState.isPartialIndexNoticeDismissed,
             dismissPartialIndexNotice: async () => {
                 await searchModule.dismissPartialIndexNotice();

@@ -41,7 +41,7 @@ export class IncrementalUpdateTask extends BaseTask {
                 registration.collector.commit(processed);
                 registration.lastEventId = events[processed - 1].eventId;
                 registration.subscriptionTime = Date.now();
-                ctx.notifyIndexingProgress();
+                ctx.notifyIncrementalUpdate();
             }
         } finally {
             ctx.treeSubscriptionRegistry.markIncrementalUpdateComplete(registration);

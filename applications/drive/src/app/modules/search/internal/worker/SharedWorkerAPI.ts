@@ -187,6 +187,7 @@ export class SharedWorkerAPI {
             isSearchable: false,
             permanentError: null,
             indexPopulatorStatuses: [],
+            incrementalUpdateCount: 0,
             isIndexPartial: false,
         });
 
@@ -213,6 +214,7 @@ export class SharedWorkerAPI {
             isSearchable: false,
             permanentError: null,
             indexPopulatorStatuses: [],
+            incrementalUpdateCount: 0,
             isIndexPartial: false,
         });
 
@@ -413,6 +415,7 @@ export class SharedWorkerAPI {
             isSearchable: state.isSearchable,
             permanentError: state.permanentError,
             indexPopulatorStatuses: state.indexPopulatorStatuses,
+            incrementalUpdateCount: state.incrementalUpdateCount,
             isIndexPartial: state.isIndexPartial,
         });
     }

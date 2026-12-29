@@ -1281,6 +1281,7 @@ describe('SharedWorkerAPI integration', () => {
                 isSearchable: false,
                 permanentError: null,
                 indexPopulatorStatuses: [],
+                incrementalUpdateCount: 0,
                 isIndexPartial: false,
             });
         });
@@ -1505,6 +1506,19 @@ describe('SharedWorkerAPI integration', () => {
     });
 
     describe('Scenario: incremental updates', () => {
+        it('broadcasts an incremental update once a renamed file is searchable', async () => {
+            await api.registerClient(USER_ID, CLIENT_A, bridge.asBridge());
+            await state.waitForSearchable();
+
+            bridge.setNode('root-uid', folderWithParent('root-uid', 'My Files'));
+            bridge.setNode('folder-projects', folderWithParent('folder-projects', 'Projects', 'root-uid'));
+            bridge.setNode('report-q1', fileWithParent('report-q1', 'annual-summary.pdf', 'folder-projects'));
+            bridge.emitEvent(SCOPE_ID, nodeEvent(DriveEventType.NodeUpdated, 'report-q1', 'folder-projects'));
+
+            await state.waitUntil((msg) => msg.incrementalUpdateCount === 1);
+            expect((await search(api, 'annual-summary')).map((r) => r.nodeUid)).toEqual(['report-q1']);
+        }, 15_000);
+
         it('node_created makes a new file searchable', async () => {
             await api.registerClient(USER_ID, CLIENT_A, bridge.asBridge());
             await state.waitForSearchable();

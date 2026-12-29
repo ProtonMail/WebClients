@@ -179,6 +179,24 @@ describe('useSearchViewModel', () => {
         expect(mockedSendErrorReportForSearch).not.toHaveBeenCalled();
     });
 
+    it('reruns the current query after an incremental update but ignores progress broadcasts', async () => {
+        const search = makeSearch();
+        const update = (incrementalUpdateCount: number) =>
+            mockedUseSearchModule.mockReturnValue(makeModule({ search, incrementalUpdateCount }) as any);
+        update(0);
+        const { rerender } = renderHook(() => useSearchViewModel());
+        await waitFor(() => expect(search).toHaveBeenCalledTimes(1));
+
+        update(0);
+        rerender();
+        expect(search).toHaveBeenCalledTimes(1);
+
+        update(1);
+        rerender();
+        await waitFor(() => expect(search).toHaveBeenCalledTimes(2));
+        expect(search).toHaveBeenLastCalledWith({ filename: 'test-query' });
+    });
+
     it('calls clearAll again when refreshResults triggers a new search', async () => {
         mockedUseSearchModule.mockReturnValue(makeModule({ search: makeSearch('uid-1') }) as any);
 

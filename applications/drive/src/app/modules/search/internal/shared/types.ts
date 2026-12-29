@@ -47,6 +47,7 @@ export type SearchModuleState = {
     permanentError: PermanentErrorKind | null;
     // Per-populator status (progress, done, version) for UI and maintenance.
     indexPopulatorStatuses: IndexPopulatorStatus[];
+    incrementalUpdateCount: number;
     // True once any populator's index has been capped (initial walk hard-stop or eviction sweep).
     // Sticky, mirrors IndexPopulatorStatus.capped - drives the "Search recent items" UI.
     isIndexPartial: boolean;
