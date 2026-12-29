@@ -217,9 +217,6 @@
       "Learn more": [
         "了解详情"
       ],
-      "Learn more about Bitcoin via Email": [
-        "了解有关 通过电子邮件接收比特币 的更多信息"
-      ],
       "Manage advanced account protections": [
         "管理高级账户保护"
       ],
@@ -261,9 +258,6 @@
       ],
       "Open navigation": [
         "打开导航栏"
-      ],
-      "Open recipient": [
-        "公开接收者"
       ],
       "Pay": [
         "支付"
@@ -312,9 +306,6 @@
       ],
       "Search countries": [
         "搜索国家"
-      ],
-      "Secure your wallet": [
-        "保护你的钱包"
       ],
       "Select ${ planOrAppName }": [
         "选择 ${ planOrAppName }"
@@ -392,7 +383,7 @@
         "重试"
       ],
       "Try another method": [
-        "更换验证方式"
+        "尝试其他验证方式"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "启用 ${ DARK_WEB_MONITORING_NAME }"
@@ -697,11 +688,6 @@
         "每年"
       ]
     },
-    "BIP 21 error": {
-      "Invalid QR code, we only support BIP 21 URI.": [
-        "无效的 QR code，我们仅支持 BIP 21 URI。"
-      ]
-    },
     "bitcoin buy": {
       "${ serviceFeePercentage }% Azteco service fee": [
         "${ serviceFeePercentage }% Azteco 服务费"
@@ -742,12 +728,6 @@
       "Buy Azteco vouchers": [
         "购买 Azteco 优惠券"
       ],
-      "Buying BTC through ${ WALLET_APP_NAME } is currently unavailable to UK residents due to FCA regulations.": [
-        "根据英国金融行为监管局FCA的规定，目前英国居民暂时无法通过 ${ WALLET_APP_NAME } 购买比特币BTC。"
-      ],
-      "Choose a country": [
-        "选择国家/地区"
-      ],
       "Coinbase": [
         "Coinbase"
       ],
@@ -762,9 +742,6 @@
       ],
       "Credit card": [
         "信用卡"
-      ],
-      "Finally, you will complete the Buy process on the provider’s site and any purchased BTC will be sent to a BTC address generated from your wallet account.": [
-        "最后，您将在提供商的网站上完成购买，购买的 BTC 将发送到您的钱包账户生成的 BTC 地址。"
       ],
       "Instant payment": [
         "即时付款"
@@ -789,9 +766,6 @@
       ],
       "Ramp Network": [
         "Ramp 网络"
-      ],
-      "Recipients": [
-        "接收者"
       ],
       "Review": [
         "审核"
@@ -836,12 +810,6 @@
       ]
     },
     "Bitcoin Script Type": {
-      "Legacy": [
-        "Legacy"
-      ],
-      "Legacy Segwit": [
-        "Legacy Segwit"
-      ],
       "Native Segwit": [
         "Native Segwit"
       ],
@@ -852,21 +820,9 @@
     "Bitcoin Script Type Description": {
       "Latest format with enhanced privacy but not as widely adopted. Address starts with \"bc1p\".": [
         "最新格式，隐私性增强，但尚未被广泛采用。地址以“bc1p”开头。"
-      ],
-      "Lower fees and compatible with older systems. Address starts with \"3\".": [
-        "费用较低，且与旧系统兼容。地址以“3”开头。"
-      ],
-      "Original format. Most widely supported but higher fees. Address starts with \"1\".": [
-        "原始格式。支持最广泛但费用较高。地址以“1”开头。"
-      ],
-      "Recommended format with lowest fees. Address starts with \"bc1q\".": [
-        "推荐费用最低的格式。地址以“bc1q”开头。"
       ]
     },
     "Bitcoin send": {
-      "Add recipient": [
-        "添加接收者"
-      ],
       "Invitation could not be sent to recipient. Please check details and try again.": [
         "邀请函无法发送给收件人。请检查详细信息并重试。"
       ],
@@ -876,17 +832,11 @@
       "Invitation sent": [
         "已发出邀请"
       ],
-      "Invitation sent to the recipient": [
-        "邀请已发送给接收者"
-      ],
       "No wallet found": [
         "未找到钱包"
       ],
       "Open QR code reader": [
         "打开二维码阅读器"
-      ],
-      "Recipient email or BTC address": [
-        "接收者的电子邮件或 BTC 地址"
       ],
       "Send invite email": [
         "发送邀请邮件"
@@ -899,9 +849,6 @@
       ],
       "This user may not have a ${ WALLET_APP_NAME } integrated with their email yet. Send them an email to tell them you would like to send them bitcoin.": [
         "此用户可能尚未将 ${ WALLET_APP_NAME } 集成到其电子邮件中。向他们发送电子邮件，告知他们您想向他们发送比特币。"
-      ],
-      "To": [
-        "到"
       ]
     },
     "Bitcoin Signing Type": {
@@ -921,12 +868,6 @@
       ]
     },
     "Bitcoin Unit": {
-      "BTC": [
-        "比特币"
-      ],
-      "mBTC": [
-        "豪比特币"
-      ],
       "Sats": [
         "Sats"
       ]
@@ -947,7 +888,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -996,9 +937,6 @@
       ],
       "Payments problem": [
         "支付问题"
-      ],
-      "Sheets problem": [
-        "表格问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -2115,9 +2053,6 @@
     "Currency select": {
       "Others": [
         "其他"
-      ],
-      "Popular": [
-        "受欢迎的"
       ]
     },
     "customer_support.feature.all": {
@@ -2248,41 +2183,17 @@
       ]
     },
     "Discover": {
-      "${ WALLET_APP_NAME } launch": [
-        "启动 ${ WALLET_APP_NAME }"
-      ],
       "${ WALLET_APP_NAME } security model": [
         "${ WALLET_APP_NAME } 的安全模型"
-      ],
-      "Bitcoin guide for newcomers": [
-        "比特币新手指南"
       ],
       "Bitcoin is an innovative payment network that leverages peer-to-peer transactions to remove the need for a central bank. Bitcoin has revolutionized the core principles of value exchange by showing that a network of fully independent nodes can operate payments in a trustless and secure way.": [
         "比特币是一种创新的支付网络，它利用点对点交易来消除对中央银行的需求。比特币通过展示完全独立的节点网络可以以无需信任且安全的方式进行支付，彻底改变了价值交换的核心原则。"
       ],
-      "Bitcoin via Email": [
-        "通过电子邮件接收比特币"
-      ],
-      "Bitcoin via Email is a unique feature in ${ WALLET_APP_NAME } that makes sending bitcoin as easy as sending an email. Any ${ WALLET_APP_NAME } user can frictionlessly receive bitcoin with their email.": [
-        "通过电子邮件接收比特币是 ${ WALLET_APP_NAME } 的一个独特功能，它使发送比特币变得像发送电子邮件一样简单。任何 ${ WALLET_APP_NAME } 用户都可以通过其电子邮件轻松接收比特币。"
-      ],
       "Discover": [
         "发现"
       ],
-      "How to protect your ${ WALLET_APP_NAME }": [
-        "如何保护你的 ${ WALLET_APP_NAME }"
-      ],
       "We explain why ${ WALLET_APP_NAME } was created and what benefits it can bring to the ${ BRAND_NAME } community.": [
         "我们解释了创建 ${ WALLET_APP_NAME } 的原因以及它能为 ${ BRAND_NAME } 社区带来什么好处。"
-      ],
-      "We review how to secure your wallets and Bitcoin, including important recovery methods in case you ever forget your password.": [
-        "我们审查如何保护您的钱包和比特币，包括重要的恢复方法，以防您忘记您的密码。"
-      ],
-      "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "我们为新手回顾了比特币的一些重要历史和特点。我们还研究了比特币如何实现金融主权和自由。最后，我们探讨了比特币面临的挑战及其未来的潜力。"
-      ],
-      "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
-        "我们审查了使 ${ WALLET_APP_NAME } 成为一个像电子邮件一样易于使用的私密安全钱包的关键功能和安全架构。"
       ],
       "What is Bitcoin?": [
         "比特币是什么？"
@@ -2290,7 +2201,7 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "软件缺陷或质量问题"
+        "Bug 或质量问题"
       ],
       "I do not wish to share": [
         "我不希望分享"
@@ -2320,10 +2231,10 @@
         "其他原因（请评论）"
       ],
       "Subscription is too expensive": [
-        "费用过高"
+        "订阅费太高了"
       ],
       "Switching to a different provider": [
-        "打算改用其他邮箱"
+        "改用其他提供商"
       ],
       "Temporary need, may come back in the future": [
         "临时需要退订，以后可能会重新开通"
@@ -2509,9 +2420,6 @@
       "The amount due has changed. Please try again.": [
         "应付金额已更改，请重试。"
       ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
-      ],
       "The minimum amount of credit that can be added is ${ price }": [
         "充值金额不能低于 ${ price }"
       ],
@@ -2595,9 +2503,6 @@
     "Extended public key": {
       "Descriptor copied to clipboard": [
         "描述符已复制到剪贴板"
-      ],
-      "I want the ${ prefix } instead": [
-        "我想要的是 ${ prefix }。"
       ],
       "Import this descriptor into other wallet software to monitor your balance and generate receiving addresses without exposing your private keys.": [
         "将此描述符导入其他钱包软件，即可监测余额并生成收款地址，同时无需暴露您的私钥。"
@@ -2691,9 +2596,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font size option": {
@@ -3029,9 +2931,6 @@
       "Loading ${ appName }": [
         "正在加载 ${ appName }"
       ],
-      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
-      ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "日志帮助我们了解问题发生前的情况，包含应用操作和错误信息，但不包含消息内容。"
       ],
@@ -3137,9 +3036,6 @@
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "验证过程将在新页面进行，请先关闭弹出窗口屏蔽插件。"
       ],
-      "This address is for Bitcoin via Email": [
-        "此地址是通过电子邮件为比特币使用"
-      ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "这是用户将看到的组织名称或昵称，您可以随时更改。"
       ],
@@ -3150,7 +3046,7 @@
         "此名称之后无法更改。"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "此操作将退出当前登录的所有账户。"
+        "这将使您从当前登录的所有账户中登出。"
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
         "要完成付款，请发送 ${ btcAmountBold } 至以下地址。"
@@ -3168,10 +3064,10 @@
         "存储空间总量"
       ],
       "Total supported domains": [
-        "自有域名总数"
+        "支持的域总数"
       ],
       "Total VPN connections": [
-        "VPN 同时在线设备总数"
+        "VPN连接总数"
       ],
       "UnionPay logo": [
         "UnionPay 标志"
@@ -3207,7 +3103,7 @@
         "我们使用 3-D Secure 来保护您的付款"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我们将在新的浏览器标签页中重定向至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
+        "我们将在新的浏览器标签页中跳转至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "我们将在新标签页中为您打开 PayPal 完成支付，如果您使用了弹窗屏蔽插件，请将其关闭后再继续。"
@@ -3225,7 +3121,7 @@
         "您想重新获取验证码还是更换验证方式？"
       ],
       "Would you like to receive a new verification code?": [
-        "要重新发送验证码吗？"
+        "要重新获取验证码吗？"
       ],
       "Writing assistant": [
         "写作助手"
@@ -3252,7 +3148,7 @@
         "您最多可保留 ${ MAX_CALENDARS_FREE } 份日历。降级前请删除所有共享日历链接，并移除所有使用您共享的日历的 ${ BRAND_NAME } 用户。"
       ],
       "You can now return to the application to continue": [
-        "您现在可以返回到应用程序以继续"
+        "您现在可以返回应用继续操作"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "您可以开启通知功能，以便在新邮件到达此文件夹时获得提醒。"
@@ -3294,7 +3190,7 @@
         "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的邮箱将只会用于此一次性验证。"
+        "您的邮箱仅用于本次一次性验证。"
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
         "下次账单日期为 ${ renewalTime }，您可以随时取消。"
@@ -3303,7 +3199,7 @@
         "下次账单日期为 ${ renewalTime }，您可以随时取消。如需立即更改套餐，请联系支持人员。"
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "您的电话号码将只会用于此一次性验证。"
+        "您的电话号码仅用于本次一次性验证。"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "您订阅的套餐将于 ${ renewalTime } 开始生效，并且每隔 ${ cycle } 个月自动续订。"
@@ -3422,7 +3318,7 @@
         "客户端版本"
       ],
       "Code is 6 digits without spaces": [
-        "验证码是无空格的六位数"
+        "验证码为 6 位数字，不含空格"
       ],
       "Colors": [
         "颜色"
@@ -3443,7 +3339,7 @@
         "复制"
       ],
       "Could you please let us know which provider?": [
-        "您能告诉我们是哪一款邮箱吗？"
+        "请告知我们是哪一个提供商？"
       ],
       "Could you please specify which streaming service?": [
         "您能具体说明是哪家视频平台吗？"
@@ -3763,25 +3659,25 @@
         "包含："
       ],
       "Limited image generation": [
-        "有限的图像生成"
+        "图像生成次数有限"
       ],
       "Limited messages and chat history": [
-        "有限的消息和聊天记录"
+        "消息和聊天记录数量有限"
       ],
       "Limited Skills, Projects, and scheduled tasks": [
-        "有限的技能、项目和计划任务"
+        "技能、项目和计划任务数量有限"
       ],
       "Maximum image generation": [
-        "图像生成数量上限最高"
+        "图像生成次数最多"
       ],
       "Maximum Skills and Projects": [
-        "技能与项目数量上限最高"
+        "技能和项目数量最多"
       ],
       "More image generation": [
         "更多图像生成"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "更多的技能、项目和计划任务"
+        "更多技能、项目和计划任务"
       ],
       "More usage": [
         "更多用量"
@@ -4105,7 +4001,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "Double hop"
+        "双向连接"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -4138,7 +4034,7 @@
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、 ${ CALENDAR_SHORT_APP_NAME }和 ${ DRIVE_SHORT_APP_NAME } 的免费功能"
       ],
       "Fully refundable for 30 days": [
-        "30 天内无理由全额退款"
+        "支持 30 天无条件全额退款"
       ],
       "GDPR data processing agreement": [
         "GDPR 数据处理协议"
@@ -4195,7 +4091,7 @@
         "优先享受客服"
       ],
       "Priority support & live chat": [
-        "优先与客服实时沟通"
+        "优先客服支持与实时在线聊天"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
         "私人 AI 聊天 (${ LUMO_APP_NAME })"
@@ -4237,7 +4133,7 @@
         "代替用户登录"
       ],
       "SMTP submission": [
-        "SMTP 投递邮件"
+        "提交 SMTP"
       ],
       "Split tunneling (Android and Windows)": [
         "线路分离（支持 Android 与 Windows）"
@@ -4255,7 +4151,7 @@
         "经 Tor 连接 VPN"
       ],
       "Two-factor authentication": [
-        "双重验证"
+        "双因素身份验证"
       ],
       "Unlimited devices": [
         "无设备数量限制"
@@ -4856,7 +4752,7 @@
         "计费国家/地区"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Card number": [
         "卡号"
@@ -4904,7 +4800,7 @@
         "使用 ${ IDEAL_WERO_BRAND_NAME } 付款"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "您需要提供付款方式，以便试用期结束后激活订阅。"
+        "您需要提供支付方式，以便试用期结束后激活订阅。"
       ],
       "Plan switch is incompatible for the following reasons:": [
         "套餐切换不兼容，原因如下："
@@ -4979,10 +4875,10 @@
         "您已订阅此套餐，您可以在 ${ subscriptionPlatform } 上更改您的订阅。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
-        "您即将被重定向至 PayPal 以验证付款。"
+        "您即将跳转至 PayPal 验证您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "您即将被重定向以验证付款"
+        "您即将跳转以验证您的付款。"
       ],
       "Your payment is still being processed": [
         "您的付款正在处理中"
@@ -5035,7 +4931,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "积分将添加到账户余额"
+        "抵扣金将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -5290,17 +5186,6 @@
         "接收比特币"
       ]
     },
-    "Recipient details": {
-      "Bitcoin address copied to clipboard": [
-        "比特币地址已复制到剪贴板"
-      ],
-      "BTC address": [
-        "比特币地址"
-      ],
-      "External recipient": [
-        "外部接收者"
-      ]
-    },
     "Role": {
       "Organization Admin": [
         "组织管理员"
@@ -5328,9 +5213,6 @@
       ]
     },
     "Select search results": {
-      "Check your spelling or select a country from the list.": [
-        "检查拼写或从列表中选择一个国家/地区。"
-      ],
       "No results found": [
         "未找到结果"
       ]
@@ -5422,17 +5304,6 @@
       ],
       "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }": [
         "高级版 ${ appName1 }、${ appName2 } 及 ${ appName3 } 账户"
-      ],
-      "Secure streaming": [
-        "安全看视频"
-      ]
-    },
-    "specialoffer: Link": {
-      "Go to subscription plans": [
-        "查看账户等级"
-      ],
-      "Upgrade": [
-        "升级账户"
       ]
     },
     "sso": {
@@ -5710,9 +5581,6 @@
       "Paper wallet funds was successfully imported": [
         "纸钱包资金已成功导入"
       ],
-      "Please grant camera permission to use QR Code scanner": [
-        "请允许使用相机权限，以便启用二维码扫描功能"
-      ],
       "You receive": [
         "您将收到"
       ],
@@ -5927,9 +5795,6 @@
       "Two-factor authentication": [
         "双因素身份验证"
       ],
-      "Upgrade complete!": [
-        "升级完成！"
-      ],
       "Upload and share files": [
         "上传并分享文件"
       ],
@@ -5946,7 +5811,7 @@
         "正在验证您的银行卡..."
       ],
       "Verifying your payment...": [
-        "正在确认支付..."
+        "验证您的支付……"
       ],
       "Wallet": [
         "钱包"
@@ -6028,9 +5893,6 @@
       "Email address is invalid": [
         "邮箱地址不可用"
       ],
-      "Give a name to this sender": [
-        "给此发送者命名"
-      ],
       "Name": [
         "名称"
       ],
@@ -6040,17 +5902,8 @@
       "Save as a contact": [
         "保存为联系人"
       ],
-      "Save sender": [
-        "保存发送者"
-      ],
-      "Transaction sender could not be updated": [
-        "交易发送者无法更新"
-      ],
       "Transaction sender has been updated successfully": [
         "交易发送方已更新成功"
-      ],
-      "Unknown sender": [
-        "未知发送者"
       ]
     },
     "unprivatization": {
@@ -6115,7 +5968,7 @@
         "Hide-my-email 别名"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "新增 ${ BRAND_NAME } 服务，无需额外付费"
@@ -6228,26 +6081,11 @@
       ]
     },
     "Wallet Account": {
-      "Account index": [
-        "账户索引"
-      ],
-      "Add wallet account": [
-        "添加钱包账户"
-      ],
       "Address type": [
         "地址类型"
       ],
       "Cancel": [
         "取消"
-      ],
-      "Create multiple wallet accounts to separate your financial activities for better privacy and organization.": [
-        "创建多个钱包账户来分开您的财务活动，以获得更好的隐私和组织性。"
-      ],
-      "Create wallet account": [
-        "创建钱包账户"
-      ],
-      "Custom account index": [
-        "自定义账户索引"
       ],
       "Custom index": [
         "自定义索引"
@@ -6260,18 +6098,9 @@
       ],
       "Name": [
         "名称"
-      ],
-      "Savings for holiday": [
-        "节假日节省费用"
-      ],
-      "Your account was successfully created": [
-        "您的账户已成功创建"
       ]
     },
     "Wallet account": {
-      "Account Index": [
-        "账户索引"
-      ],
       "Address Type": [
         "地址类型"
       ],
@@ -6280,26 +6109,6 @@
       ],
       "Signing method": [
         "签名方式"
-      ],
-      "This account is already created": [
-        "此账户已创建"
-      ],
-      "We default to Native Segwit, which has the lowest network fees. You can change this to receive bitcoin from other services that only support other types.": [
-        "我们默认使用 Native Segwit，其网络费用最低。您可以更改此设置以从仅支持其他类型的其他服务接收比特币。"
-      ],
-      "We default to the next unused index. You can change this to recover or to skip a previous account.": [
-        "我们默认使用下一个未使用的索引。您可以更改此设置以恢复或跳过上一个账户。"
-      ]
-    },
-    "Wallet buy": {
-      "Missing bitcoin address. Please refresh and try again or contact support": [
-        "缺少比特币地址。请刷新并重试或联系客服"
-      ],
-      "Missing country. Please refresh and try again or contact support": [
-        "缺少国家/地区。请刷新并重试或联系支持人员"
-      ],
-      "Missing quote. Please refresh and try again or contact support": [
-        "缺少引文。请刷新并重试或联系支持人员"
       ]
     },
     "wallet dashboard": {
@@ -6308,12 +6117,6 @@
       ]
     },
     "Wallet dashboard": {
-      "24h change": [
-        "24小时涨幅"
-      ],
-      "All accounts": [
-        "所有账户"
-      ],
       "Buy": [
         "购买"
       ],
@@ -6339,9 +6142,6 @@
       "Backup this wallet's seed phrase": [
         "备份此钱包的种子短语"
       ],
-      "Backup your ${ BRAND_NAME } account data": [
-        "备份您的 ${ BRAND_NAME } 账户数据"
-      ],
       "Discover": [
         "发现"
       ],
@@ -6353,9 +6153,6 @@
       ]
     },
     "Wallet header": {
-      "Secure your wallet": [
-        "保护您的钱包"
-      ],
       "The passphrase is incorrect. Please try again.": [
         "密码不正确，请重试。"
       ],
@@ -6380,17 +6177,9 @@
         "具有相同指纹的钱包已经存在"
       ]
     },
-    "Wallet info": {
-      "This fee incentivizes Bitcoin miners to include your transaction in the blockchain. None of the fee goes to ${ BRAND_NAME }.": [
-        "这笔费用可激励比特币矿工将您的交易纳入区块链。这些费用不会归 ${ BRAND_NAME } 所有。"
-      ]
-    },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
         "钱包密码是您创建的额外密码，用于增强加密货币钱包的安全性。它与您的种子短语一起使用。请妥善保存它，因为丢失它可能会导致您无法使用钱包。"
-      ],
-      "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
-        "钱包种子短语是您的钱包生成的 12 到 24 个单词的序列。它充当主密钥，可让您恢复资金。请妥善保管，切勿与他人共享，因为它可授予您访问资金的权限。"
       ],
       "What’s a wallet passphrase?": [
         "钱包密码是什么？"
@@ -6409,9 +6198,6 @@
       "Email address is not valid": [
         "邮箱地址无效"
       ],
-      "Email address is required": [
-        "邮箱地址必须填写"
-      ],
       "Invitation sent to ${ email }": [
         "邀请已发送至 ${ email }"
       ],
@@ -6423,9 +6209,6 @@
       ],
       "Not now": [
         "以后再说"
-      ],
-      "Please let them know to check their email and follow the instruction to set up their ${ WALLET_APP_NAME } with Bitcoin via Email.": [
-        "请让他们检查电子邮件并按照说明通过电子邮件使用比特币设置他们的${ WALLET_APP_NAME }。"
       ],
       "Send invite email now": [
         "立即发送邀请电子邮件"
@@ -6469,12 +6252,6 @@
       ]
     },
     "Wallet preference": {
-      "Account name": [
-        "账户名称"
-      ],
-      "Accounts": [
-        "账户"
-      ],
       "Cancel": [
         "取消"
       ],
@@ -6490,9 +6267,6 @@
       "Create email address": [
         "创建邮箱地址"
       ],
-      "Delete account": [
-        "删除账户"
-      ],
       "Delete wallet": [
         "删除钱包"
       ],
@@ -6503,9 +6277,6 @@
         "显示名称（可选）"
       ],
       "Email": [
-        "邮箱地址"
-      ],
-      "Email address": [
         "邮箱地址"
       ],
       "Email address created": [
@@ -6519,9 +6290,6 @@
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, you can create a new BTC account so that the new BTC you receive is separated from your existing BTC.": [
         "对于大多数人来说，这并不重要，因为他们是从自己信任的人那里接受收 BTC。但是，如果您担心这一点，您可以创建一个新的 BTC 账户，这样您收到的新 BTC 就会与您现有的 BTC 分开。"
-      ],
-      "My super account": [
-        "我的超级账户"
       ],
       "My super wallet": [
         "我的超级钱包"
@@ -6569,9 +6337,6 @@
       ],
       "Receive Bitcoin via Email": [
         "通过电子邮件接收比特币"
-      ],
-      "Select your currency": [
-        "选择您的货币"
       ]
     },
     "Wallet Receive": {
@@ -6589,9 +6354,6 @@
       ],
       "More options": [
         "更多选项"
-      ],
-      "Receive to": [
-        "接收自"
       ],
       "To prevent a large gap, generating new addresses has been disabled. You can either use this address or a previously generated one": [
         "为防止出现较大的空白，已禁用生成新地址的功能。您可以使用此地址或之前生成的地址"
@@ -6620,9 +6382,6 @@
       ],
       "Add a note": [
         "添加备注"
-      ],
-      "Add private note to myself": [
-        "添加给自己的私人备注"
       ],
       "Address is neither a valid bitcoin or email address": [
         "地址不是有效的比特币地址或邮箱地址"
@@ -6666,17 +6425,11 @@
       "Edit": [
         "编辑"
       ],
-      "Edit recipients": [
-        "编辑接收者"
-      ],
       "Fast": [
         "快速"
       ],
       "High priority": [
         "高优先级"
-      ],
-      "How much are you sending?": [
-        "您正在发送多少？"
       ],
       "Low": [
         "低"
@@ -6684,14 +6437,8 @@
       "Low priority": [
         "低优先级"
       ],
-      "Max recipients per transaction limit reached (${ MAX_RECIPIENTS_PER_TRANSACTIONS })": [
-        "每笔交易的最大接收者人数已达到限制 (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
-      ],
       "Median priority": [
         "中等优先级"
-      ],
-      "Message to recipient (optional)": [
-        "发给接收者的消息（可选）"
       ],
       "Network fees": [
         "网络手续费"
@@ -6705,23 +6452,8 @@
       "One of recipient's amount is below minimum value": [
         "其中一个收件人的金额低于最低值"
       ],
-      "Please grant camera permission to use QRCode scanner": [
-        "请授予相机使用二维码扫描器的权限"
-      ],
       "Please setup an email address in your account settings in order to send messages": [
         "请在账户设置中设置邮箱地址，以便发送信息"
-      ],
-      "Recent recipients": [
-        "近期接收者"
-      ],
-      "Recipient": [
-        "接收者"
-      ],
-      "Recipient has no bitcoin address available": [
-        "接收者没有可用的比特币地址"
-      ],
-      "Recipients": [
-        "接收者"
       ],
       "Remove email": [
         "移除邮箱地址"
@@ -6743,9 +6475,6 @@
       ],
       "Try adding an email address to start sending Bitcoin!": [
         "尝试添加邮箱地址来开始发送比特币！"
-      ],
-      "While you are waiting, invite your family and friends to ${ WALLET_APP_NAME } so you can all send Bitcoin via Email.": [
-        "在等待期间，邀请您的家人和朋友访问 ${ WALLET_APP_NAME }，这样您就可以通过电子邮件发送比特币。"
       ],
       "Who are you sending Bitcoin to?": [
         "您正在向谁发送比特币？"
@@ -6781,17 +6510,8 @@
       ]
     },
     "Wallet Settings": {
-      "Account name changed": [
-        "账户名称已更改"
-      ],
-      "Account was deleted": [
-        "账户已被删除"
-      ],
       "An error occurred while modifying with your Bitcoin via Email address. Please check details and try again.": [
         "在通过邮箱地址修改比特币时发生错误，请检查详细信息并重试。"
-      ],
-      "Bitcoin via Email": [
-        "通过电子邮件接收比特币"
       ],
       "Browser storage cleared. Please refresh the page": [
         "浏览器储存已清除，请刷新页面"
@@ -6822,12 +6542,6 @@
       ],
       "Fiat currency could not be updated. Please try again.": [
         "法定货币无法更新，请重试。"
-      ],
-      "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
-        "将电子邮件链接到此钱包账户，以便其他 ${ WALLET_APP_NAME } 用户可以轻松地将比特币发送到您的电子邮件。"
-      ],
-      "New fiat currency applied": [
-        "适用新法定货币"
       ],
       "Preferred bitcoin unit could not be changed. Please try again.": [
         "首选比特币单位无法更改，请重试。"
@@ -6869,12 +6583,6 @@
       "A passphrase acts as a second password. It cannot be changed or added later. Back it up safely to unlock your wallet each time you log in.": [
         "若使用密码短语充当二级密码，后续将无法更改或添加。请将其安全备份，以便每次登录时解锁您的钱包！"
       ],
-      "Add a passphrase": [
-        "添加密码短语"
-      ],
-      "Add a passphrase (optional)": [
-        "添加密码短语（可选）"
-      ],
       "Bitcoin via Email": [
         "通过电子邮件获取比特币"
       ],
@@ -6883,9 +6591,6 @@
       ],
       "Confirm": [
         "确认"
-      ],
-      "Confirm Passphrase": [
-        "确认密码短语"
       ],
       "Create new wallet": [
         "创建新钱包"
@@ -6920,9 +6625,6 @@
       "Learn more": [
         "了解详情"
       ],
-      "My wallet had a passphrase": [
-        "我的钱包有密码短语"
-      ],
       "Name": [
         "名称"
       ],
@@ -6931,9 +6633,6 @@
       ],
       "Not now": [
         "以后再说"
-      ],
-      "Passphrase": [
-        "密码短语"
       ],
       "Pick a default currency so we can display the value of your Bitcoin transactions using the latest market data at transaction time.": [
         "选择一种默认货币，以便我们可以使用交易时的最新市场数据显示您的比特币交易的价值。"
@@ -6946,12 +6645,6 @@
       ],
       "Seed phrase (12 to 24 words, separated by space)": [
         "种子短语（12 至 24 个单词，以空格分隔）"
-      ],
-      "These 12 words should only be used to recover the assets of this wallet as a last resort, such as if you lose access to your ${ BRAND_NAME } account.": [
-        "这 12 个字应仅作为最后的手段来恢复此钱包的资产，例如当您无法访问您的 ${ BRAND_NAME } 账户时。"
-      ],
-      "This wallet is not decryptable anymore. To get it decryptable again, you need to recover the keys used during its creation in your account. Else you can also remove it to free one wallet space.": [
-        "此钱包不再可被解密。若要再次解密，您需要在账户中恢复创建钱包时使用的密钥。否则，您也可以将其删除以释放一个钱包空间。"
       ],
       "This wallet seems to still have assets.": [
         "此钱包似乎仍有资产。"
@@ -6986,32 +6679,17 @@
       "Wallet seed phrase language is not supported.": [
         "不支持钱包种子短语语言。"
       ],
-      "Wallet seed phrase length is invalid. It should be between 12 and 24 words.": [
-        "钱包种子短语长度无效。应介于 12 到 24 个字之间。"
-      ],
       "Wallet setup": [
         "钱包设置"
       ],
-      "What's a wallet passphrase?": [
-        "钱包密码短语是什么？"
-      ],
       "What's a wallet seed phrase?": [
         "什么是钱包种子短语？"
-      ],
-      "You can use the seed phrase to import your wallet on any wallet app.": [
-        "您可以使用种子短语在任何钱包应用程序上导入您的钱包。"
-      ],
-      "Your keys, your coins.": [
-        "您的钥匙，您的币。"
       ],
       "Your private key": [
         "您的私钥"
       ]
     },
     "Wallet Sidebar": {
-      "Contact Support": [
-        "联系客服"
-      ],
       "Create a new wallet": [
         "创建新钱包"
       ],
@@ -7068,9 +6746,6 @@
       ]
     },
     "Wallet transaction": {
-      "${ address } (me)": [
-        "${ address } (我)"
-      ],
       "+ Add": [
         "+ 添加"
       ],
@@ -7104,9 +6779,6 @@
       "From": [
         "从"
       ],
-      "From: ${ senderOrRecipientName }": [
-        "来自: ${ senderOrRecipientName }"
-      ],
       "In progress": [
         "进行中"
       ],
@@ -7115,9 +6787,6 @@
       ],
       "Loading balance": [
         "正在加载余额"
-      ],
-      "Message to recipient": [
-        "给接收者发消息"
       ],
       "Network fee": [
         "网络手续费"
@@ -7128,17 +6797,11 @@
       "Note to self": [
         "自我备注"
       ],
-      "Private note to myself": [
-        "给我自己的私人备注"
-      ],
       "Receive": [
         "接收"
       ],
       "Save note": [
         "保存备注"
-      ],
-      "Start your journey": [
-        "开始你的旅程"
       ],
       "Status": [
         "状态"
@@ -7148,9 +6811,6 @@
       ],
       "To: ${ senderOrRecipientName }": [
         "收件人：${ senderOrRecipientName }"
-      ],
-      "Total (Amount + fee)": [
-        "总计 (金额 + 手续费)"
       ],
       "Total (sent amount + fee)": [
         "总计（发送金额+手续费）"
@@ -7216,9 +6876,6 @@
       "Upgrade to support financial freedom": [
         "升级以支持财务自由"
       ],
-      "Upgrade your privacy": [
-        "升级您的隐私"
-      ],
       "You have reached your limit": [
         "您已达到上限。"
       ]
@@ -7247,9 +6904,6 @@
       ],
       "You have reached the maximum number of wallets supported by your current plan.": [
         "您已达到当前计划支持的钱包数量上限。"
-      ],
-      "You have reached the maximum number of wallets supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "您已达到当前计划支持的钱包数量上限。请升级以创建更多钱包。您的支持对于我们保护财务隐私和自由的斗争也至关重要。"
       ]
     },
     "Wallet Welcome": {

@@ -25,14 +25,20 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 商店"
       ],
+      "About ${ name }": [
+        "關於 ${ name }"
+      ],
       "Activate recovery": [
-        "啟動還原"
+        "啟用復原"
       ],
       "Add": [
         "加入"
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
-        "添加 ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+        "新增 ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Add ${ name }": [
+        "新增 ${ name }"
       ],
       "Add account": [
         "加入帳號"
@@ -47,7 +53,7 @@
         "套用"
       ],
       "Attach screenshot(s)": [
-        "貼附螢幕截圖"
+        "附加螢幕擷取畫面"
       ],
       "Authenticate": [
         "驗證"
@@ -59,7 +65,7 @@
         "取消"
       ],
       "Cancel subscription": [
-        "取消訂購授權"
+        "取消訂閱"
       ],
       "Cancel trial and pay": [
         "取消試用並付款"
@@ -68,7 +74,7 @@
         "變更密碼"
       ],
       "Chat with us": [
-        "與我們往來對話"
+        "與我們對話"
       ],
       "Close": [
         "關閉"
@@ -80,10 +86,10 @@
         "關閉此橫幅"
       ],
       "Collaborate on documents": [
-        "於文件上合作"
+        "在文件中協作"
       ],
       "Collapse wallets": [
-        "收起 wallets"
+        "收合錢包"
       ],
       "Confirm": [
         "確認"
@@ -92,16 +98,19 @@
         "連線應用程式和裝置"
       ],
       "Connect to video conferencing": [
-        "連接視訊會議"
+        "連線至視訊會議"
+      ],
+      "Connect your domain": [
+        "連線網域"
       ],
       "Continue": [
         "繼續"
       ],
       "Continue to ${ planOrAppName }": [
-        "繼續使用 ${ planOrAppName }"
+        "繼續前往 ${ planOrAppName }"
       ],
       "Copy address": [
-        "複製電子郵件地址"
+        "複製位址"
       ],
       "Copy descriptor": [
         "複製描述元"
@@ -113,7 +122,10 @@
         "複製版本號碼至剪貼簿"
       ],
       "Create folder": [
-        "新建資料夾"
+        "建立資料夾"
+      ],
+      "Create subdomain": [
+        "建立子網域"
       ],
       "Decrease": [
         "減"
@@ -122,7 +134,10 @@
         "刪除"
       ],
       "Dismiss": [
-        "忽略"
+        "關閉"
+      ],
+      "Dismiss notification": [
+        "關閉通知"
       ],
       "Don't show this again": [
         "不再顯示此內容"
@@ -149,16 +164,16 @@
         "編輯手機號碼"
       ],
       "Edit sign-in details": [
-        "編輯登入詳細資訊"
+        "編輯登入詳細資料"
       ],
       "Edit subscription": [
-        "更換授權約期"
+        "編輯訂閱"
       ],
       "Expand wallets": [
-        "展開 wallets"
+        "展開錢包"
       ],
       "Forgot password?": [
-        "忘記密碼?"
+        "忘記密碼？"
       ],
       "Get ${ planOrAppName }": [
         "選用 ${ planOrAppName }"
@@ -173,16 +188,19 @@
         "前往 ${ planOrAppName }"
       ],
       "Go to settings": [
-        "前往設定值頁面"
+        "前往設定"
+      ],
+      "Go to today": [
+        "前往今天"
       ],
       "Got it": [
         "了解"
       ],
       "Help and feedback": [
-        "尋求協助與反映意見"
+        "協助與意見回饋"
       ],
       "Help and resources": [
-        "尋求協助與資源"
+        "協助與資源"
       ],
       "Hide": [
         "隱藏"
@@ -200,22 +218,22 @@
         "輸入助記詞"
       ],
       "Keep my subscription": [
-        "保持訂閱"
+        "保留訂閱"
       ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "Learn more about Bitcoin via Email": [
-        "透過電子郵件了解有關 Bitcoin 的更多資訊"
+        "進一步瞭解 Bitcoin (透過電子郵件)"
       ],
       "Manage advanced account protections": [
-        "管理進階帳戶保護"
+        "管理進階帳號保護"
       ],
       "Manage groups": [
         "管理群組"
       ],
       "Manage users/addresses": [
-        "管理使用者/電子郵件地址"
+        "管理使用者/位址"
       ],
       "More benefits": [
         "更多好處"
@@ -233,16 +251,16 @@
         "更多帳號選項"
       ],
       "Need help?": [
-        "需要說明嗎？"
+        "需要協助嗎？"
       ],
       "Next": [
-        "下一個"
+        "下一步"
       ],
       "Next month": [
         "下個月"
       ],
       "OK": [
-        "好"
+        "確定"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "開啟 ${ CALENDAR_APP_NAME } 設定"
@@ -257,7 +275,10 @@
         "付款"
       ],
       "Pay ${ price } now": [
-        "繳款金額 ${ price }"
+        "立即付款 ${ price }"
+      ],
+      "Preview logs": [
+        "預覽日誌"
       ],
       "Previous": [
         "上一步"
@@ -281,7 +302,7 @@
         "回報問題"
       ],
       "Request a call": [
-        "請求呼叫"
+        "申請通話"
       ],
       "Request a feature": [
         "提出新功能建議"
@@ -296,37 +317,37 @@
         "儲存"
       ],
       "Search countries": [
-        "搜尋國家與地區"
+        "搜尋國家"
       ],
       "Secure your wallet": [
-        "確保您的 wallet 安全"
+        "確保您的錢包安全"
       ],
       "Select ${ planOrAppName }": [
-        "選擇方案 ${ planOrAppName }"
+        "選取 ${ planOrAppName }"
       ],
       "Select billing cycle ${ billingText }": [
-        "選取繳款週期${ billingText }"
+        "選取帳單週期 ${ billingText }"
       ],
       "Select country": [
-        "選擇國家"
+        "選取國家"
       ],
       "Set recovery methods": [
         "設定復原方式"
       ],
       "Set recovery phrase": [
-        "設定還原短語"
+        "設定復原短語"
       ],
       "Set up 2FA": [
-        "設定兩步驟驗證"
+        "設定雙重驗證"
       ],
       "Set up a custom domain": [
-        "設置個自訂域名"
+        "設定自訂網域"
       ],
       "Set up email forwarding": [
-        "設定電子郵件轉發"
+        "設定電子郵件轉寄"
       ],
       "Settings": [
-        "各項設定"
+        "設定"
       ],
       "Share your calendar with your team": [
         "與團隊共享您的行事曆"
@@ -365,13 +386,13 @@
         "送出"
       ],
       "Switch or add account": [
-        "切換或是添加帳號"
+        "切換或新增帳號"
       ],
       "Switch to ${ planName }": [
         "切換至 ${ planName }"
       ],
       "Take a tour": [
-        "瀏覽"
+        "開始導覽"
       ],
       "Try again": [
         "再試一次"
@@ -380,16 +401,16 @@
         "嘗試其它驗證方式"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
-        "啟用${ DARK_WEB_MONITORING_NAME }"
+        "啟用 ${ DARK_WEB_MONITORING_NAME }"
       ],
       "Unlock data": [
         "解鎖資料"
       ],
       "Update recovery file": [
-        "更新還原檔案"
+        "更新復原檔案"
       ],
       "Update recovery phrase": [
-        "更新還原短語"
+        "更新復原短語"
       ],
       "Upgrade": [
         "升級"
@@ -398,28 +419,31 @@
         "立即升級"
       ],
       "Upload and share files": [
-        "上傳並共享檔案"
+        "上載並共享檔案"
       ],
       "Use ${ address.Email }": [
-        "使用：${ address.Email }"
+        "使用 ${ address.Email }"
       ],
       "Use ${ PASS_APP_NAME } for Business": [
         "將 ${ PASS_APP_NAME } 用於商務"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
-        "使用 ${ VPN_SHORT_APP_NAME } 為了資料隱私"
+        "將 ${ VPN_SHORT_APP_NAME } 用於資料隱私"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子網域"
       ],
       "Use a different card": [
         "改用另一張卡"
       ],
       "Use a different payment method": [
-        "改用另一個繳款方式"
+        "改用其它付款方式"
       ],
       "Use authentication code": [
         "使用驗證代碼"
       ],
       "Use recovery code": [
-        "使用復原碼"
+        "使用復原代碼"
       ],
       "Verify": [
         "驗證"
@@ -434,18 +458,18 @@
         "前往知識庫"
       ],
       "What do I get?": [
-        "我的專屬服務方案："
+        "我會獲得什麼？"
       ]
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "${ BRAND_NAME } Scribe 撰寫幫手（供 ${ quantity } 位使用者使用）"
+        "${ BRAND_NAME } 抄寫寫作助理（供 ${ quantity } 位使用者使用）"
       ],
       "${ domains } additional custom domain": [
-        "${ domains }額外自訂網域"
+        "${ domains } 額外自訂網域"
       ],
       "${ ips } dedicated VPN server": [
-        "${ ips } 專用伺服器"
+        "${ ips } 部專用 VPN 伺服器"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
         "${ LUMO_APP_NAME } AI 助理"
@@ -457,34 +481,43 @@
         "${ LUMO_APP_NAME } AI 授權"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } 個席次"
+        "${ LUMO_APP_NAME } 座席"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
+        "${ LUMO_SHORT_APP_NAME } 寫作助理（適用於 ${ quantity } 位使用者）"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 寫作助理座席"
       ],
       "${ price } per dedicated server": [
-        "每專用伺服器${ price }"
+        "每台專用伺服器 ${ price }"
       ],
       "${ price } per domain": [
-        "每網域${ price }"
+        "每個網域 ${ price }"
       ],
       "${ price } per seat": [
-        "${ price } 每席"
+        "${ price } 每座席"
       ],
       "${ price } per user": [
-        "每使用者${ price }"
+        "${ price } 每位使用者"
       ],
       "${ quantity } custom domain": [
         "${ quantity } 個自訂網域"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } ${ LUMO_APP_NAME } AI 授權"
+        "${ seats } 個 ${ LUMO_APP_NAME } AI 授權"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } 個 ${ LUMO_APP_NAME } 授權席次"
+        "${ seats } 個 ${ LUMO_APP_NAME } 座席"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 個 ${ LUMO_SHORT_APP_NAME } 寫作助理座席"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } 授權"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats }撰寫幫手就位"
+        "${ seats } 個撰寫助理座席"
       ],
       "${ users } user": [
         "${ users } 位使用者"
@@ -498,6 +531,9 @@
       "Managed Service Provider": [
         "代管服務供應商"
       ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "具備 Managed Service Provider 附加元件的組織可以建立及管理子組織。"
+      ],
       "Servers": [
         "伺服器"
       ],
@@ -508,15 +544,15 @@
         "撰寫助手"
       ],
       "Writing assistant seats": [
-        "撰寫幫手就位"
+        "撰寫助手座席"
       ]
     },
     "Address list": {
       "Address copied": [
-        "地址已複製"
+        "位址已複製"
       ],
       "Change address": [
-        "找零地址"
+        "找零位址"
       ],
       "Index": [
         "索引"
@@ -528,10 +564,10 @@
         "第 ${ pageNumber } 頁"
       ],
       "Receive address": [
-        "接收地址"
+        "接收位址"
       ],
       "Search exact address": [
-        "搜尋精確地址"
+        "搜尋精確位址"
       ],
       "Search for exact address": [
         "搜尋精確位址"
@@ -549,6 +585,11 @@
         "值"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copy of ${ translatedName }"
+      ]
+    },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
         "${ BRAND_NAME } 應用程式"
@@ -556,30 +597,33 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "使電子郵件生產力至新的等級。讓${ BRAND_NAME }以幫助書寫，回覆至，和校閱您的電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
       ]
     },
     "b2b_trials_2025_Info": {
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews every ${ renewCycle } months. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "在 ${ formattedDate1 } 試用結束後，它會變成付費訂閱，將以${ renewCycle } 自動續訂。若您在 ${ formattedDate2 } 前取消，則不會被收費。"
+        "在 ${ formattedDate1 } 試用結束後，將成為付費訂閱，每 ${ renewCycle } 個月自動續訂。若您在 ${ formattedDate2 } 前取消，則不會收取費用。"
       ],
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews monthly. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "在 ${ formattedDate1 } 試用結束後，它會變成付費訂閱，並將每月自動續訂。若您在 ${ formattedDate2 } 前取消，則不會被收費。"
+        "在 ${ formattedDate1 } 試用結束後，將成為付費訂閱，每月自動續訂。若您在 ${ formattedDate2 } 前取消，則不會收取費用。"
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
-        "您可在試用內享用多達 ${ TRIAL_MAX_DEDICATED_IPS } 臺獨立伺服器。"
+        "您可在試用期內擁有多達 ${ TRIAL_MAX_DEDICATED_IPS } 臺專用伺服器。"
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "您可在試用期內盡情享有多 ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } 席位。"
+        "您可在試用期內擁有多達 ${ TRIAL_MAX_LUMO_SEATS } 個 ${ LUMO_SHORT_APP_NAME } 座席。"
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "您可在試用期內盡情享有多 ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } 撰寫幫手的席位。"
+        "在試用期間，最多可有 ${ TRIAL_MAX_SCRIBE_SEATS } 個 ${ LUMO_SHORT_APP_NAME } 撰寫幫手座席。"
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
-        "您可在鑑賞體驗期內盡情享用多達 ${ TRIAL_MAX_SCRIBE_SEATS } 組 Scribe 帳號。"
+        "您在試用期間最多可擁有 ${ TRIAL_MAX_SCRIBE_SEATS } 個 Scribe 座席。"
       ],
       "You can have up to ${ TRIAL_MAX_USERS } users during the trial period.": [
-        "您可在使用期內盡情享用多達 ${ TRIAL_MAX_USERS } 個使用者。"
+        "您可在試用期內擁有多達 ${ TRIAL_MAX_USERS } 位使用者。"
       ],
       "You cannot add custom domains during the trial period.": [
         "您無法於試用期新增自訂網域。"
@@ -590,10 +634,10 @@
     },
     "b2b_trials_Action": {
       "Cancel subscription": [
-        "取消訂購授權"
+        "取消訂閱"
       ],
       "Keep subscription": [
-        "保留訂購授權"
+        "保留訂閱"
       ]
     },
     "Balance": {
@@ -608,7 +652,7 @@
     },
     "bf2023: Deal details": {
       "Premium Password Manager": [
-        "進階版密碼管理器"
+        "進階版密碼管理程式"
       ]
     },
     "bf2023: Title": {
@@ -626,7 +670,7 @@
     },
     "Billing cycle option": {
       "${ n } month": [
-        "${ n } 月"
+        "${ n } 個月"
       ],
       "${ n } year": [
         "${ n } 年"
@@ -669,10 +713,10 @@
         "${ serviceFeePercentage }% Azteco 服務費用"
       ],
       "${ WALLET_APP_NAME } has partnered with ${ rampLink }, ${ banxaLink } and ${ moonpayLink }, three registered crypto asset services, to facilitate the purchase of BTC. Please enter your region to see the available providers and payment methods.": [
-        "${ WALLET_APP_NAME } 與 ${ rampLink }、${ banxaLink } 和 ${ moonpayLink } 這三間註冊的加密資產服務機構合作，以方便購買 BTC。請輸入您所在的地區以查看可用的服務商和繳款方式。"
+        "${ WALLET_APP_NAME } 與 ${ rampLink }、${ banxaLink } 和 ${ moonpayLink } 這三間註冊的加密資產服務機構合作，以方便購買 BTC。請輸入您所在的地區以查看可用的服務商和付款方式。"
       ],
       "2% bank transfer fee": [
-        "2% 銀行轉帳手續費"
+        "2% 銀行轉帳費用"
       ],
       "4% credit card fee": [
         "4% 信用卡費用"
@@ -717,16 +761,16 @@
         "確認"
       ],
       "Continue": [
-        "下一步"
+        "繼續"
       ],
       "Continue with ${ providerName }": [
-        "繼續使用 ${ providerName } 支付"
+        "以 ${ providerName } 繼續"
       ],
       "Credit card": [
         "信用卡"
       ],
       "Finally, you will complete the Buy process on the provider’s site and any purchased BTC will be sent to a BTC address generated from your wallet account.": [
-        "最後，您將在服務商的網站上完成購買流程，購買的 BTC 將被傳送到您的 wallet 帳戶產生的 BTC 位址裡。"
+        "最後，您將在服務商的網站上完成購買流程，而購買的 BTC 將傳送至由您的錢包帳號產生的 BTC 位址。"
       ],
       "Instant payment": [
         "即時支付"
@@ -744,16 +788,16 @@
         "付款方式為"
       ],
       "Payment details": [
-        "繳款詳細資訊"
+        "付款詳細資料"
       ],
       "Please enter your region to see the available BTC providers and payment methods. Any purchased BTC will be sent to a BTC address of this wallet account.": [
-        "請輸入您的地區以檢視可用的 BTC 提供商和付款方式。購買的任何 BTC 都將傳送到此錢包帳號的 BTC 地址。"
+        "請輸入您的地區以檢視可用的 BTC 供應商和付款方式。購買的任何 BTC 都將傳送到此錢包帳號的 BTC 位址。"
       ],
       "Ramp Network": [
-        "Ramp 網路"
+        "Ramp Network"
       ],
       "Recipients": [
-        "接收者"
+        "收件者"
       ],
       "Review": [
         "檢閱"
@@ -762,7 +806,7 @@
         "顯示詳細資料"
       ],
       "Send": [
-        "送出"
+        "傳送"
       ],
       "This quote is valid for the next 5 minutes": [
         "此報價在接下來的 5 分鐘內有效"
@@ -771,7 +815,7 @@
         "升級至 Visionary 方案以將 Azteco 服務費用降至 3%"
       ],
       "You can also buy BTC on exchanges like ${ binanceLink }, ${ coinbaseLink }, or ${ krakenLink } and then send the BTC to your Receive address.": [
-        "您也可以在 ${ binanceLink }、${ coinbaseLink } 或 ${ krakenLink } 等交易所購買 BTC，然後將 BTC 傳送到您的接收地址。"
+        "您也可以在 ${ binanceLink }、${ coinbaseLink } 或 ${ krakenLink } 等交易所購買 BTC，然後將 BTC 傳送到您的接收位址。"
       ],
       "You got 25% off": [
         "您獲得了 25% 的折扣"
@@ -799,10 +843,10 @@
     },
     "Bitcoin Script Type": {
       "Legacy": [
-        "Legacy"
+        "舊版"
       ],
       "Legacy Segwit": [
-        "Legacy Segwit"
+        "舊版 Segwit"
       ],
       "Native Segwit": [
         "Native Segwit"
@@ -813,16 +857,16 @@
     },
     "Bitcoin Script Type Description": {
       "Latest format with enhanced privacy but not as widely adopted. Address starts with \"bc1p\".": [
-        "最新的格式，具有增強的隱私，但尚未被廣泛採用。地址以「bc1p」開頭。"
+        "最新的格式，具有增強的隱私，但尚未被廣泛採用。位址以「bc1p」開頭。"
       ],
       "Lower fees and compatible with older systems. Address starts with \"3\".": [
-        "費用較低且與舊系統相容。地址以「3」開頭。"
+        "費用較低且與舊系統相容。位址以「3」開頭。"
       ],
       "Original format. Most widely supported but higher fees. Address starts with \"1\".": [
-        "原始格式。支援最廣泛，但手續費較高。地址以「1」開頭。"
+        "原始格式。支援最廣泛，但費用較高。位址以「1」開頭。"
       ],
       "Recommended format with lowest fees. Address starts with \"bc1q\".": [
-        "推薦格式，費用最低。地址以「bc1q」開頭。"
+        "推薦格式，費用最低。位址以「bc1q」開頭。"
       ]
     },
     "Bitcoin send": {
@@ -836,7 +880,7 @@
         "無法傳送邀請。請檢查詳細資料並重試。"
       ],
       "Invitation sent": [
-        "邀請函已寄送"
+        "邀請已傳送"
       ],
       "Invitation sent to the recipient": [
         "邀請已傳送給收件者"
@@ -845,10 +889,10 @@
         "找不到錢包"
       ],
       "Open QR code reader": [
-        "開啟二維碼閱讀器"
+        "開啟 QR Code 閱讀器"
       ],
       "Recipient email or BTC address": [
-        "收件者電子郵件或 BTC 地址"
+        "收件者電子郵件或 BTC 位址"
       ],
       "Send invite email": [
         "傳送邀請電子郵件"
@@ -857,10 +901,10 @@
         "傳送邀請給 ${ email }"
       ],
       "This email is not using a ${ WALLET_APP_NAME } yet. Invite them to create their own wallet for easier transactions.": [
-        "此電子郵件尚未使用 ${ WALLET_APP_NAME }。邀請他們建立自己的錢包以簡化交易。"
+        "此電子郵件尚未使用 ${ WALLET_APP_NAME }。邀請他們建立自己的錢包，讓交易更方便。"
       ],
       "This user may not have a ${ WALLET_APP_NAME } integrated with their email yet. Send them an email to tell them you would like to send them bitcoin.": [
-        "此使用者可能尚未將 ${ WALLET_APP_NAME } 與其電子郵件整合。給他們傳送一封電子郵件，告訴他們您想向他們傳送比特幣。"
+        "此使用者可能尚未將 ${ WALLET_APP_NAME } 與其電子郵件整合。傳送一封電子郵件給他們，告訴他們您想傳送 Bitcoin 給他們。"
       ],
       "To": [
         "收件者"
@@ -893,15 +937,23 @@
         "Sats"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 桌面應用程式"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 疑難問題"
+      ],
+      "Admin Console problem": [
+        "Admin Console 問題"
       ],
       "Application problem": [
         "應用程式問題"
       ],
       "Authenticator problem": [
-        "驗證問題"
+        "Authenticator 問題"
       ],
       "Bridge problem": [
         "Bridge 問題"
@@ -922,10 +974,10 @@
         "Docs 問題"
       ],
       "Drive problem": [
-        "雲端硬碟問題"
+        "Drive 問題"
       ],
       "Feature request": [
-        "提出新功能建議"
+        "功能建議"
       ],
       "Import / export problem": [
         "匯入/匯出問題"
@@ -937,10 +989,10 @@
         "郵件問題"
       ],
       "Manual setup problem": [
-        "手動設置問題"
+        "手動設定問題"
       ],
       "Meet problem": [
-        "遇到問題"
+        "Meet 問題"
       ],
       "Other": [
         "其它"
@@ -964,7 +1016,7 @@
         "註冊問題"
       ],
       "Slow speed problem": [
-        "速度缓慢"
+        "速度緩慢問題"
       ],
       "Speed problem": [
         "速度問題"
@@ -987,7 +1039,7 @@
         "關閉"
       ],
       "Create label": [
-        "創建標籤"
+        "建立標籤"
       ],
       "Discover and set up features": [
         "探索及設定功能"
@@ -996,10 +1048,10 @@
         "稍後提醒我"
       ],
       "Set up other features": [
-        "設置其他功能"
+        "設定其它功能"
       ],
       "Take a tour": [
-        "瀏覽"
+        "開始導覽"
       ]
     },
     "Buy confirm": {
@@ -1041,52 +1093,52 @@
     },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
-        "${ maxSpaceTB }儲存"
+        "${ maxSpaceTB } 儲存空間"
       ],
       "${ numberOfUsers } user": [
         "至多 ${ numberOfUsers } 位使用者"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace }電子郵件儲存"
+        "${ planMaxSpace } 電子郵件儲存空間"
       ],
       "Advanced account protection": [
         "進階的帳號保護"
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
-        "您的頂級質子版服務賴自於 ${ BRAND_NAME } 、 ${ MAIL_SHORT_APP_NAME } 、 ${ PASS_SHORT_APP_NAME } 、 ${ VPN_SHORT_APP_NAME } 、 ${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME }"
+        "來自 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 及 ${ CALENDAR_SHORT_APP_NAME } 的所有進階版功能"
       ],
       "Cancel and downgrade": [
-        "取消並且降級"
+        "取消並降級"
       ],
       "Cloud storage and sharing for large files": [
-        "大型文件雲端儲存與共享"
+        "大型檔案的雲端儲存空間與共享"
       ],
       "Encrypted cloud storage for photos and documents": [
-        "加密雲端儲存給予照片和文件"
+        "適用於照片和文件的加密雲端儲存空間"
       ],
       "Encrypted password manager": [
-        "加密密碼管理"
+        "加密的密碼管理程式"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "我們的基本免費方案包含端對端加密電子郵件和儲存空間。不包含頂級功能。"
+        "我們的基本免費方案包含端對端加密電子郵件和儲存空間。不含進階版功能。"
       ],
       "Save ${ upsellSavings }": [
-        "省下${ upsellSavings }"
+        "省下 ${ upsellSavings }"
       ],
       "Save money with ${ upsellPlanName }": [
-        "透過${ upsellPlanName }省錢"
+        "透過 ${ upsellPlanName } 省錢"
       ],
       "Secure personal and shared calendar": [
-        "安全保護個人及共享行事曆"
+        "安全的個人及共享行事曆"
       ],
       "Try ${ planName }": [
-        "嘗試${ planName }"
+        "嘗試 ${ planName }"
       ],
       "Try ${ upsellPlanName } and retain access to all premium email and calendar features.": [
-        "嘗試${ upsellPlanName }及保持頂級電子郵件和行事曆功能的權限。"
+        "嘗試 ${ upsellPlanName }，並保留所有進階版電子郵件和行事曆功能的存取權。"
       ],
       "Ultra fast and private VPN": [
-        "超快與私有的VPN"
+        "超快且私有的 VPN"
       ]
     },
     "Checkout row": {
@@ -1097,10 +1149,10 @@
         "應付金額"
       ],
       "Amount due after trial": [
-        "試用後的欠款"
+        "試用後應付金額"
       ],
       "Amount due now": [
-        "當前欠款"
+        "目前應付金額"
       ],
       "Subtotal": [
         "小計"
@@ -1109,7 +1161,7 @@
         "${ cycle } 個月小計"
       ],
       "Total": [
-        "總共"
+        "總計"
       ],
       "Total for ${ cycle } month": [
         "${ cycle } 個月總計"
@@ -1131,10 +1183,10 @@
         "基本聊天記錄"
       ],
       "Compliance with data protection regulations": [
-        "遵循資料保護法"
+        "遵循資料保護法規"
       ],
       "Data never used for AI training": [
-        "永遠不會使用於訓練 AI"
+        "資料絕不會用於訓練 AI"
       ],
       "Full chat history with search": [
         "具備搜尋功能的完整聊天記錄"
@@ -1143,16 +1195,19 @@
         "大型檔案上載支援"
       ],
       "Limited daily chats": [
-        "有限每日聊天"
+        "每日聊天次數有限"
       ],
       "Limited favorites": [
         "有限的收藏"
       ],
+      "More daily chats": [
+        "更多每日對話"
+      ],
       "Strict no-logs policy": [
-        "嚴格的無紀錄日誌政策"
+        "嚴格的零日誌政策"
       ],
       "Unlimited favorites for quick access": [
-        "快速存取至無限最愛"
+        "無限收藏，方便快速存取"
       ],
       "Upload and query multiple large files": [
         "上載及查詢多個大型檔案"
@@ -1169,7 +1224,7 @@
     },
     "collider_2025: Info": {
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
-        "${ LUMO_APP_NAME } 是一款隱私優先的人工智慧，可協助您提高效率，同時確保您的資料安全。釋放其全部潛力，並搶先體驗隨著它們推出而帶來的新功能。"
+        "${ LUMO_APP_NAME } 是一款隱私優先的人工智慧，可協助您提高效率，同時確保您的資料安全。釋放其全部潛力，並搶先體驗陸續推出的新功能。"
       ],
       "Add ${ LUMO_APP_NAME }": [
         "新增 ${ LUMO_APP_NAME }"
@@ -1180,8 +1235,11 @@
       "High-speed chats and advanced AI features.": [
         "高速聊天和先進的人工智慧功能。"
       ],
+      "Privacy-first AI assistant": [
+        "隱私優先的 AI 助理"
+      ],
       "Private video calls for the conversations that matter.": [
-        "用於重要交談的私密視訊。"
+        "用於重要對話的私有視訊通話。"
       ]
     },
     "color": {
@@ -1275,7 +1333,7 @@
         "南極洲"
       ],
       "Antigua and Barbuda": [
-        "安提瓜和巴布達"
+        "安地卡及巴布達"
       ],
       "Argentina": [
         "阿根廷"
@@ -1410,7 +1468,7 @@
         "剛果"
       ],
       "Congo (The Democratic Republic of the)": [
-        "剛果(民主共和國)"
+        "剛果（民主共和國）"
       ],
       "Congo, Democratic Republic of the": [
         "剛果民主共和國"
@@ -1479,16 +1537,16 @@
         "衣索比亞"
       ],
       "Falkland Islands": [
-        "福克蘭群島 (馬維納斯群島)"
+        "福克蘭群島"
       ],
       "Falkland Islands (Malvinas)": [
-        "福克蘭群島 (馬維納斯群島)"
+        "福克蘭群島（馬爾維納斯群島）"
       ],
       "Faroe Islands": [
         "法羅群島"
       ],
       "Federated States of Micronesia": [
-        "密克羅尼西亞"
+        "密克羅尼西亞聯邦"
       ],
       "Fiji": [
         "斐濟"
@@ -1629,10 +1687,10 @@
         "吉里巴斯"
       ],
       "Korea (Democratic People's Republic of)": [
-        "北韓(朝鮮民主主義人民共和國)"
+        "北韓（朝鮮民主主義人民共和國）"
       ],
       "Korea (Republic of)": [
-        "南韓(大韓民國)"
+        "南韓（大韓民國）"
       ],
       "Kosovo": [
         "科索沃"
@@ -1731,7 +1789,7 @@
         "蒙特內哥羅"
       ],
       "Montserrat": [
-        "蒙哲臘"
+        "蒙特塞拉特"
       ],
       "Morocco": [
         "摩洛哥"
@@ -1770,7 +1828,7 @@
         "奈及利亞"
       ],
       "Niue": [
-        "紐埃島"
+        "紐埃"
       ],
       "Norfolk Island": [
         "諾福克島"
@@ -1935,7 +1993,7 @@
         "挪威屬斯瓦巴及尖棉"
       ],
       "Swaziland": [
-        "史瓦帝尼"
+        "史瓦濟蘭"
       ],
       "Sweden": [
         "瑞典"
@@ -1947,7 +2005,7 @@
         "敘利亞"
       ],
       "Syrian Arab Republic": [
-        "敘利亞"
+        "敘利亞阿拉伯共和國"
       ],
       "Taiwan": [
         "台灣"
@@ -1959,7 +2017,7 @@
         "坦尚尼亞"
       ],
       "Tanzania, United Republic of": [
-        "坦尚尼亞"
+        "坦尚尼亞聯合共和國"
       ],
       "Thailand": [
         "泰國"
@@ -2037,7 +2095,7 @@
         "美屬維京群島"
       ],
       "Wallis and Futuna": [
-        "瓦利斯群島和富圖那群島"
+        "瓦利斯和富圖那群島"
       ],
       "Western Sahara": [
         "西撒哈拉"
@@ -2062,7 +2120,7 @@
     },
     "Currency select": {
       "Others": [
-        "其他"
+        "其它"
       ],
       "Popular": [
         "熱門"
@@ -2070,32 +2128,32 @@
     },
     "customer_support.feature.all": {
       "For all ${ BRAND_NAME } services": [
-        "所有 ${ BRAND_NAME } 服務"
+        "適用於所有 ${ BRAND_NAME } 服務"
       ]
     },
     "customer_support.feature.drive": {
       "For ${ DRIVE_APP_NAME }": [
-        "為期 ${ DRIVE_APP_NAME }"
+        "適用於 ${ DRIVE_APP_NAME }"
       ]
     },
     "customer_support.feature.mail": {
       "For ${ MAIL_APP_NAME }": [
-        "為期 ${ MAIL_APP_NAME }"
+        "適用於 ${ MAIL_APP_NAME }"
       ]
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "為 ${ MEET_APP_NAME }"
+        "適用於 ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
       "For ${ PASS_APP_NAME }": [
-        "為期 ${ PASS_APP_NAME }"
+        "適用於 ${ PASS_APP_NAME }"
       ]
     },
     "customer_support.feature.vpn": {
       "For ${ VPN_APP_NAME }": [
-        "為期 ${ VPN_APP_NAME }"
+        "適用於 ${ VPN_APP_NAME }"
       ]
     },
     "Cycle": {
@@ -2103,7 +2161,10 @@
         "/月"
       ],
       "/user per month": [
-        "/ 每使用者每月"
+        "/每位使用者每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Date": {
@@ -2126,19 +2187,22 @@
         "${ DRIVE_APP_NAME } 中的 ${ DOCS_SHORT_APP_NAME } 讓您能在安全且已加密的環境中與他人協同工作。"
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
-        "添加資料夾和檔案至 ${ DRIVE_APP_NAME } 和邀請成員瀏覽或編輯。"
+        "將資料夾和檔案新增至 ${ DRIVE_APP_NAME }，並邀請團隊成員檢視或編輯。"
       ],
       "Automatically forward incoming email to another email address.": [
         "自動轉寄傳入的電子郵件到其它電子郵件地址。"
       ],
       "Configure this first to activate your organization and customize your email address.": [
-        "設置此以先啟動您的組織和自訂您的電子郵件地址。"
+        "請先設定此項目，以啟用您的組織並自訂電子郵件地址。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "連線您擁有的網域，或認領 ${ BRAND_NAME } 子網域，即可立即啟用組織。"
       ],
       "Connect your CRM, website, printers, and more.": [
-        "連線至您的 CRM、網站、影印機、和其它。"
+        "連線您的 CRM、網站、印表機等。"
       ],
       "Create groups you can email with a single address.": [
-        "創建您可透單一位址傳送電子郵件的群組"
+        "建立您可用單一位址傳送電子郵件的群組。"
       ],
       "Easily access your email and calendar on desktop and mobile.": [
         "在桌上型電腦和行動裝置上輕鬆存取您的電子郵件與行事曆。"
@@ -2150,31 +2214,31 @@
         "在您的組織中鼓勵使用雙重身分驗證，以獲得額外的安全保護。"
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "確保安全存取組織資料，即使您的團隊是遠端工作或使用公共 WiFi。"
+        "確保安全存取組織資料，即使您的團隊遠端工作或使用公共 WiFi。"
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
         "透過 ${ PROTON_SENTINEL_NAME } 程式，確保您的帳號擁有頂級安全性。"
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
-        "確保您仍可存取至您的帳號及資料就算您忘記您的 ${ BRAND_NAME } 密碼。"
+        "確保即使您忘記 ${ BRAND_NAME } 密碼，仍可存取帳號和資料。"
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
-        "為了讓您的團隊順利加入 ${ BRAND_NAME }，請從 Google、Outlook 及其他服務匯入您的資料。"
+        "為了讓您的團隊順利加入 ${ BRAND_NAME }，請從 Google、Outlook 及其它服務匯入您的資料。"
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "當您的密碼或其他資料在第三方服務中洩漏時取得通知。"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "協助團隊安全地以密碼儲存商務機密和客戶資訊。"
+        "協助您的團隊安全地儲存商務和客戶敏感資訊的密碼。"
       ],
       "Let's you instantly add meeting links to your event invitations.": [
-        "讓您可以立即新增會議連結到您的活動邀請。"
+        "讓您可以立即將會議連結新增至事件邀請。"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "設定所有使用者的帳號，並邀請他們加入 ${ BRAND_NAME }。"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
-        "透過共享行事曆以簡化同步和排程"
+        "共享行事曆可簡化同步與排程。"
       ],
       "To start, give your organization a name.": [
         "若要開始，為貴組織取個名稱。"
@@ -2184,6 +2248,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "很遺憾看到您要離開。如果您有時間，我們非常希望能了解您想要取消的原因。您的意見回饋有助於我們為大家將 ${ BRAND_NAME } 變得更好。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您團隊的電子郵件地址將使用此網域，例如 you@yourdomain.com。"
       ]
     },
     "Discover": {
@@ -2194,13 +2261,13 @@
         "${ WALLET_APP_NAME } 安全模型"
       ],
       "Bitcoin guide for newcomers": [
-        "新手 Bitcoin 指南"
+        "Bitcoin 新進人員指南"
       ],
       "Bitcoin is an innovative payment network that leverages peer-to-peer transactions to remove the need for a central bank. Bitcoin has revolutionized the core principles of value exchange by showing that a network of fully independent nodes can operate payments in a trustless and secure way.": [
-        "Bitcoin 是一種創新的支付網路，它利用點對點交易來消除對中央銀行的需求。Bitcoin 通過展示完全獨立的節點網路可以以無信任且安全的方式進行支付，從而徹底改變了價值交換的核心原則。"
+        "Bitcoin 是一種創新的支付網路，它利用點對點交易來消除對中央銀行的需求。Bitcoin 透過展示完全獨立的節點網路可以以無信任且安全的方式進行支付，從而徹底改變了價值交換的核心原則。"
       ],
       "Bitcoin via Email": [
-        "透過電子郵件的比特幣"
+        "Bitcoin (透過電子郵件)"
       ],
       "Bitcoin via Email is a unique feature in ${ WALLET_APP_NAME } that makes sending bitcoin as easy as sending an email. Any ${ WALLET_APP_NAME } user can frictionlessly receive bitcoin with their email.": [
         "Bitcoin (透過電子郵件) 是 ${ WALLET_APP_NAME } 中的一項獨特功能，它使傳送比特幣變得像傳送電子郵件一樣簡單。任何 ${ WALLET_APP_NAME } 使用者都可以無摩擦地透過其電子郵件接收比特幣。"
@@ -2215,10 +2282,10 @@
         "我們解釋了為什麼要建立 ${ WALLET_APP_NAME } 以及它可以為 ${ BRAND_NAME } 社群帶來什麼好處。"
       ],
       "We review how to secure your wallets and Bitcoin, including important recovery methods in case you ever forget your password.": [
-        "我們回顧了如何保護您的錢包和 Bitcoin，包括在您忘記密碼時的重要復原方法。"
+        "我們回顧了如何保護您的錢包和 Bitcoin，包括忘記密碼時的重要復原方法。"
       ],
       "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "我們為新手回顧了 Bitcoin 的一些重要歷史與功能。我們還探討了 Bitcoin 如何實現財務主權與自由。最後，我們探討了 Bitcoin 面臨的挑戰及其未來的潛力。"
+        "我們為新進人員回顧了 Bitcoin 的一些重要歷史與功能。我們還探討了 Bitcoin 如何實現財務主權與自由。最後，我們探討了 Bitcoin 面臨的挑戰及其未來的潛力。"
       ],
       "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
         "我們回顧了使 ${ WALLET_APP_NAME } 成為像電子郵件一樣易於使用的私有且安全錢包的關鍵功能與安全架構。"
@@ -2229,22 +2296,22 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "臭蟲或品質問題"
+        "錯誤或品質問題"
       ],
       "I do not wish to share": [
         "我不想要共享"
       ],
       "I found a cheaper VPN": [
-        "我找到較便宜的VPN"
+        "我找到較便宜的 VPN"
       ],
       "I found a VPN with better features": [
-        "我找到VPN有更好的功能"
+        "我找到功能更好的 VPN"
       ],
       "I have not managed to connect": [
-        "我還沒打算進行連接"
+        "我一直無法連線"
       ],
       "I only needed a VPN short-term": [
-        "我只有短時間需要VPN"
+        "我只需要短期使用 VPN"
       ],
       "I use a different ${ BRAND_NAME } account": [
         "我使用不同的 ${ BRAND_NAME } 帳號"
@@ -2256,10 +2323,10 @@
         "缺少功能"
       ],
       "Other reason (please comment)": [
-        "其它原因（如果可以，請告訴我們）"
+        "其它原因（請留言說明）"
       ],
       "Subscription is too expensive": [
-        "訂購授權太貴了"
+        "訂閱太貴了"
       ],
       "Switching to a different provider": [
         "切換到不同的提供者"
@@ -2268,7 +2335,7 @@
         "暫時需要，以後可能會回來"
       ],
       "The VPN is too slow": [
-        "此VPN太慢了"
+        "VPN 太慢了"
       ]
     },
     "Downgrade modal exit survey title": {
@@ -2278,18 +2345,18 @@
     },
     "Downgrade warning": {
       "Confirm loss of ${ PASS_APP_NAME } special discount": [
-        "確認失去${ PASS_APP_NAME }的特別折扣"
+        "確認失去 ${ PASS_APP_NAME } 的特別折扣"
       ],
       "Remove discount": [
         "移除折扣"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "您的${ PLAN_NAMES[PLANS.PASS] }訂閱為特殊價格${ price }每年。若降級為免費方案，您將永久失去此折扣，就算未來再次升級。"
+        "您的 ${ PLAN_NAMES[PLANS.PASS] } 訂閱享有每年 ${ price } 的特別價格。若降級為 Free 方案，將永久失去此折扣，即使未來再次升級也一樣。"
       ]
     },
     "Edit billing address form note": {
       "Text fields are optional. The information you provide in this form will only appear on invoices issued in the future and will not affect existing invoices.": [
-        "欄位為選填。您在此表單中提供的資訊將僅顯示於未來發出的發票上，不會影響現有的發票。"
+        "文字欄位為選填。您在此表單中提供的資訊將僅顯示於未來發出的發票上，不會影響現有的發票。"
       ]
     },
     "emergency_access": {
@@ -2298,8 +2365,14 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子網域目前無法使用。請稍後再試，或連線自己擁有的網域。"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
-        "您的帳號名稱是 ${ user.Name }。如果要建立 ${ emailAddress } 這個電子郵件地址，請到「設定」>「身分 \n及地址」>「短網域名稱 (pm.me)」裡面去設定。"
+        "${ user.Name } 是您的使用者名稱。如要建立 ${ emailAddress }，請前往「設定」>「身分與地址」>「短網域名稱 (pm.me)」"
+      ],
+      "A contact with this email address already exists": [
+        "已有聯絡人使用此電子郵件地址"
       ],
       "Amount above the maximum.": [
         "金額高於上限。"
@@ -2308,22 +2381,25 @@
         "金額不得低於 (${ minimumAmount })。"
       ],
       "Bitcoin via Email to self is not supported": [
-        "不支援透過電子郵件向自己發送 Bitcoin"
+        "不支援向自己發送 Bitcoin (透過電子郵件)"
       ],
       "Checkout expired, please try again": [
-        "結帳已逾時，請重試"
+        "結帳已過期，請重試"
       ],
       "Company name or personal name is required": [
-        "公司名稱或個人名稱是需要的"
+        "必須填寫公司名稱或個人姓名"
       ],
       "Contact could not be saved": [
         "無法儲存聯絡人"
       ],
+      "Could not grant access to the organization key": [
+        "無法授予組織金鑰的存取權"
+      ],
       "Editing billing address is not available at the moment. Please try again later.": [
-        "目前不可編輯付款地址。請稍後再試。"
+        "目前無法編輯帳單位址。請稍後再試。"
       ],
       "Email is not valid": [
-        "電郵無效"
+        "電子郵件無效"
       ],
       "Enter 6 digits": [
         "請輸入 6 位驗證碼"
@@ -2332,28 +2408,28 @@
         "輸入不包含網域 (@example.com) 的使用者名稱"
       ],
       "Error connecting to the Bitcoin API.": [
-        "連線到比特幣 API 時發生錯誤。"
+        "連線到 Bitcoin API 時發生錯誤。"
       ],
       "Failed to load subscription data. Please try again later.": [
         "無法載入訂閱資料。請稍後再試。"
       ],
       "Incorrect backup password. Please try again.": [
-        "備份密碼錯誤。請重新再試。"
+        "備份密碼錯誤。請再試一次。"
       ],
       "Incorrect password. Please try again.": [
         "密碼不正確。請再試一次。"
       ],
       "Incorrect second password. Please try again.": [
-        "第二密碼錯誤。請重新再試。"
+        "第二密碼錯誤。請再試一次。"
       ],
       "Input isn't a valid email or bitcoin address": [
-        "輸入的電子郵件或比特幣地址無效"
+        "輸入的電子郵件或 Bitcoin 位址無效"
       ],
       "Invalid code": [
         "代碼無效"
       ],
       "Invalid coupon": [
-        "無效優待券"
+        "優惠券無效"
       ],
       "Invalid IBAN": [
         "國際銀行帳號不正確"
@@ -2362,7 +2438,7 @@
         "郵遞區號無效"
       ],
       "Invalid VAT number": [
-        "錯誤的統一編號"
+        "VAT 號碼無效"
       ],
       "Invalid verification code": [
         "驗證碼無效"
@@ -2389,7 +2465,7 @@
         "請檢查您的 ABN 是否已註冊跨境增值稅"
       ],
       "Please complete the billing details": [
-        "請完成付款詳細資料"
+        "請完成帳單詳細資料"
       ],
       "Please enter a valid postal code": [
         "請輸入有效的郵遞區號"
@@ -2404,49 +2480,52 @@
         "請輸入郵遞區號"
       ],
       "Please select a country": [
-        "請選擇一個國家"
+        "請選取國家"
       ],
       "Please select a state": [
-        "請選擇一個州"
+        "請選取州"
       ],
       "Please select billing country": [
-        "請選擇您的付款國家"
+        "請選取帳單國家"
       ],
       "Please select billing state": [
-        "請選擇您的付款州名"
+        "請選擇帳單州別"
       ],
       "Process aborted": [
         "處理已中止"
       ],
       "Request timed out": [
-        "需求逾時"
+        "請求逾時"
       ],
       "Reverse charge scheme is not supported for this plan": [
-        "此方案不支援逆向徵稅機制"
+        "此方案不支援逆向徵稅 (Reverse charge) 機制。"
       ],
       "Signature verification failed": [
         "簽名驗證失敗"
       ],
       "Something went wrong. Please try again.": [
-        "發生錯誤，請稍後再試。"
+        "發生錯誤，請再試一次。"
       ],
       "Tab closed": [
         "分頁已關閉"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "此子網域已被使用。請選擇其它子網域。"
       ],
       "The amount due has changed. Please try again.": [
         "應付金額已變更。請再試一次。"
       ],
       "The email addresses do not match": [
-        "電子郵件位址不相符"
+        "電子郵件地址不相符"
       ],
       "The minimum amount of credit that can be added is ${ price }": [
-        "每次儲值的最低金額為 ${ price }"
+        "可加值的最低可用額度為 ${ price }"
       ],
       "The passphrases do not match": [
-        "密碼片語不符"
+        "助記詞不相符"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "此欄位還剩下 ${ maximumLength } 個字元。"
+        "此欄位超過 ${ maximumLength } 個字元的上限。"
       ],
       "This field is invalid": [
         "此欄位無效"
@@ -2464,7 +2543,10 @@
         "未知錯誤"
       ],
       "Unknown payment token status": [
-        "未知的付款權仗狀態"
+        "未知的付款權杖狀態"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "請使用小寫字母、數字和連字號。"
       ],
       "Username must begin with a letter or digit": [
         "使用者名稱的開頭必須為字母或數字"
@@ -2479,15 +2561,15 @@
         "我們無法使用此方法傳送驗證碼。"
       ],
       "Wrong billing address": [
-        "錯誤帳單地址"
+        "帳單地址錯誤"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "錯誤的恢復短語。重試或使用其它復原方法。"
+        "復原短語錯誤。請再試一次或改用其它復原方法。"
       ]
     },
     "Error message": {
       "App currently unavailable": [
-        "App 目前無法使用"
+        "應用程式目前無法使用"
       ],
       "Error: ${ errorMessage }": [
         "錯誤：${ errorMessage }"
@@ -2505,7 +2587,7 @@
         "發生錯誤"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "切換至網頁版，以使用${ MAIL_APP_NAME }或${ CALENDAR_APP_NAME }。"
+        "切換至網頁版，以使用 ${ MAIL_APP_NAME } 或 ${ CALENDAR_APP_NAME }。"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "我們無法載入此頁面。請重新整理頁面或檢查您的網際網路連線。"
@@ -2524,7 +2606,7 @@
         "我想要改用 ${ prefix }"
       ],
       "Import this descriptor into other wallet software to monitor your balance and generate receiving addresses without exposing your private keys.": [
-        "將此描述元匯入其他錢包軟體以監控您的餘額並產生接收位址，而無需暴露您的私有金鑰。"
+        "將此描述元匯入其它錢包軟體以監控您的餘額並產生接收位址，無需暴露私有金鑰。"
       ],
       "Public key (${ prefix }) copied to clipboard": [
         "公開金鑰 (${ prefix }) 已複製到剪貼簿"
@@ -2548,15 +2630,30 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "使用您的安全金鑰進行身份驗證時出現問題。請再試一次。"
+        "使用您的安全金鑰驗證時發生錯誤。請再試一次。"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "安全性金鑰要求已取消或逾時。請再試一次。"
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "此瀏覽器不支援安全性金鑰。請改用其它瀏覽器。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "您的裝置無法完成安全性金鑰要求。請再試一次，或改用其它登入方式。"
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "插入連結到您 ${ BRAND_NAME } 帳號的安全金鑰。"
+        "插入連結到您的 ${ BRAND_NAME } 帳號的安全金鑰。"
       ],
       "Security key": [
         "安全金鑰"
+      ],
+      "Still waiting?": [
+        "還在等待嗎？"
+      ],
+      "Touch your security key to continue.": [
+        "請觸碰您的安全性金鑰以繼續。"
       ]
     },
     "fido2: Label": {
@@ -2586,16 +2683,16 @@
         "位元組"
       ],
       "Gigabyte": [
-        "Gigabytes"
+        "十億位元組"
       ],
       "Kilobyte": [
         "千位元組"
       ],
       "Megabyte": [
-        "Megabytes"
+        "百萬位元組"
       ],
       "Terabyte": [
-        "Terabytes"
+        "兆位元組"
       ]
     },
     "Filter notification": {
@@ -2608,7 +2705,7 @@
         "系統預設值"
       ],
       "Theme font": [
-        "選擇布景主題字體"
+        "布景主題字型"
       ]
     },
     "Font size option": {
@@ -2675,11 +2772,14 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 應用程式"
+      ],
       "CAPTCHA": [
-        "CAPTCHA 驗證碼"
+        "CAPTCHA"
       ],
       "Email": [
-        "電郵"
+        "電子郵件"
       ],
       "Manual": [
         "手動"
@@ -2693,67 +2793,76 @@
     },
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }訂閱撰寫扳手"
+        "${ BRAND_NAME } 抄寫寫作助理"
       ],
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } 標記"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } Scribe 撰稿助理"
+        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } 抄寫寫作助理"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
-        "${ LUMO_APP_NAME } 包含撰稿助理"
+        "${ LUMO_APP_NAME } 包含撰寫幫手"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
-        "${ MEET_APP_NAME } 是端對端加密視訊會議的解決方案。添加至您的方案以主持安全會議。"
+        "${ MEET_APP_NAME } 是端對端加密視訊會議的解決方案。新增至您的方案以主持安全會議。"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } 個席次"
+        "${ MEET_APP_NAME } 座席"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "${ PASS_SHORT_APP_NAME }終身方案無續約費，他是單次付費終身存取${ PASS_SHORT_APP_NAME }。"
+        "${ PASS_SHORT_APP_NAME } 終身方案沒有續約價，這是一次性付款，可終身存取 ${ PASS_SHORT_APP_NAME }。"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }. Your ${ planTitle } subscription renewal price and date remain unchanged.": [
-        "${ PASS_SHORT_APP_NAME }終身方案無續約費,他是單次付款終身存取${ PASS_SHORT_APP_NAME }。您${ planTitle }訂閱價格及日期保持不便。"
+        "${ PASS_SHORT_APP_NAME } 終身方案沒有續約價，這是一次性付款，可終身存取 ${ PASS_SHORT_APP_NAME }。您的 ${ planTitle } 訂閱的續約價格與日期維持不變。"
       ],
       "${ plan.Title } requires at least 1 dedicated server ${ serverPricePerMonth }": [
-        "${ plan.Title }要求至少1個獨立伺服器${ serverPricePerMonth }"
+        "${ plan.Title } 要求至少 1 個獨立伺服器 ${ serverPricePerMonth }"
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
-        "${ PROTON_SENTINEL_NAME }透過監控可疑活動以保護您的帳戶。"
+        "${ PROTON_SENTINEL_NAME } 透過專屬監控可疑活動來保護您的帳號。"
       ],
       "${ storage } storage": [
         "${ storage } 儲存空間"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 現在屬於您。可用來建立團隊地址，之後準備好時，隨時可以連線自己的網域。"
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } 隱藏您的流量。 ${ PASS_SHORT_APP_NAME } 隱藏您的身份 - 無限 ** Hide-my-email 別名 ** 和 ** 暗網警告 ** 若您的資料外洩。"
+        "${ VPN_SHORT_APP_NAME } 隱藏您的流量。 ${ PASS_SHORT_APP_NAME } 隱藏您的身分\n— 無限的 **hide-my-email 別名** 和 **暗網警告**，若您的資料曾外洩。"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } 會隱藏您的流量。${ PASS_SHORT_APP_NAME } 會隱藏您的身分，並提供無限的 Hide-my-email 別名，以及資料外洩時的暗網警示。"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } 位成員)"
       ],
       "(${ serverPrice }/month)": [
-        "(${ serverPrice } /月)"
+        "(${ serverPrice }/月)"
       ],
       "1 device per user": [
-        "1 台裝置每位使用者"
+        "每位使用者 1 台裝置"
       ],
       "1 vault per user": [
         "每人 1 個保管庫"
       ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 天退款保證：自購買日起 30 天內取消，並聯絡我們的 ${ customerSupportLink } 以取得退款。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "電話號碼僅能用於驗證一組 ${ BRAND_NAME } 帳號"
+        "電話號碼僅能用於驗證一個 ${ BRAND_NAME } 帳號"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "一位使用者意味著一個帳號與單一使用者名稱、信箱及個人對應"
+        "使用者是指與單一使用者名稱、電子郵件信箱及個人相關聯的帳號"
       ],
       "Account successfully updated": [
         "帳號已成功更新"
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
-        "添加 ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+        "新增 ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "新增 ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
@@ -2762,55 +2871,58 @@
         "地址已複製到剪貼簿"
       ],
       "AI powered assistant to help you craft better emails, quickly and effortlessly.": [
-        "AI驅動撰寫功能以創建更好電子郵件，快速地和有效地。"
+        "AI 驅動的助理，協助您快速輕鬆地撰寫更好的電子郵件。"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey 標誌"
       ],
       "Amount above maximum (${ amount }).": [
-        "金額不得高於 (${ amount })。"
+        "金額超過上限 (${ amount })。"
       ],
       "Amount below minimum (${ amount }).": [
-        "金額不得低於 (${ amount })。"
+        "金額低於最低限額 (${ amount })。"
       ],
       "At the end of your trial ${ boldCancelDate }, you’ll be downgraded to ${ boldProtonFree }. All user accounts will be removed from your organization.": [
         "在您的試用期 ${ boldCancelDate } 結束時，您將降級為 ${ boldProtonFree }。所有使用者帳號將從您的組織中移除。"
       ],
       "Attention required": [
-        "需要您的處理"
+        "需要注意"
       ],
       "Awaiting transaction": [
         "等待交易"
       ],
       "Balance from your previous subscription": [
-        "您先前訂購授權的餘額"
+        "先前訂閱的餘額"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "根據您的問題，AI 助理可能會先詢問更多資訊或提供解決方案，再將您轉接給真人顧問。${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "在申請一組新的驗證碼之前，請檢查您的垃圾郵件資料夾以及 ${ strong } 的位址正確無誤。"
+        "在要求新驗證碼之前，請檢查您的垃圾郵件資料夾，並確認 ${ strong } 是正確的位址。"
       ],
       "Billing cycle: ${ text }": [
-        "繳款單週期：${ text }"
+        "帳單週期：${ text }"
       ],
       "Bitcoin": [
         "Bitcoin"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "按一下「重新傳送驗證碼」向 ${ strong } 傳送新的驗證碼。如此手機號碼不正確，請按一下「編輯」作出修正。"
+        "按一下「要求新驗證碼」，即可將新驗證碼傳送至 ${ strong }。若此手機號碼不正確，請按一下「編輯」加以更正。"
       ],
       "Country code": [
         "國家代碼"
       ],
       "Create a secure cloud for ${ memberCount } member": [
-        "替成員創建一個安全 ${ memberCount } 雲端"
+        "為 ${ memberCount } 位成員建立安全的雲端"
       ],
       "Credit for the unused portion of your previous plan subscription": [
-        "您之前訂購授權方案裡未使用部分的餘額"
+        "您先前方案訂閱未使用部分的可用額度"
       ],
       "Current plan": [
         "當前方案"
       ],
       "Custom email domains": [
-        "自訂電郵網域"
+        "自訂電子郵件網域"
       ],
       "Dedicated servers": [
         "專用伺服器"
@@ -2819,16 +2931,19 @@
         "專用 VPN 伺服器"
       ],
       "default email address": [
-        "預設電子信箱地址"
+        "預設電子郵件地址"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "折扣以標準月繳價格計算。帳單週期結束時，訂閱將以標準年繳價格續訂。"
       ],
       "Discover new features unlocked and start using them right away!": [
-        "探索解鎖的新功能並立即使用!"
+        "探索解鎖的新功能並立即開始使用！"
       ],
       "Discover new features unlocked with ${ planTitle } and start using them right away!": [
-        "探索${ planTitle }解鎖的新功能並立即使用!"
+        "探索透過 ${ planTitle } 解鎖的新功能並立即使用！"
       ],
       "Discover ProtectBuy logo": [
-        "Discover ProtectBuy 商標"
+        "Discover ProtectBuy 標誌"
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "什麼都看不到嗎？記得關閉彈出視窗攔截程式。"
@@ -2837,7 +2952,7 @@
         "降級"
       ],
       "Download current logs": [
-        "下載最近的日誌"
+        "下載目前的日誌"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "現在就下載您最愛的應用程式，隱私隨身帶著走。"
@@ -2846,13 +2961,13 @@
         "每個代碼都只能使用一次"
       ],
       "Edit email address": [
-        "編輯電子郵件位址"
+        "編輯電子郵件地址"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "電郵網域名稱託管服務，僅適用於您已擁有的網域名稱。 ${ BRAND_NAME } 現階段並未提供網域名稱註冊服務。 您的託管服務，可使用任何網域註冊商已註冊的名稱。"
+        "電子郵件託管僅適用於您已擁有的網域。${ BRAND_NAME } 目前未提供網域註冊服務。您可以為在任何網域註冊服務商註冊的網域託管電子郵件。"
       ],
       "Emails moved to Trash and Spam more than 30 days ago will be cleared automatically.": [
-        "電子郵件移至垃圾桶和垃圾郵件將於30天後自動刪除。"
+        "移至垃圾桶和垃圾郵件已超過 30 天的電子郵件將自動清除。"
       ],
       "Enabling auto-deletion…": [
         "啟用自動刪除…"
@@ -2861,16 +2976,16 @@
         "輸入代碼"
       ],
       "Enter the code from your authenticator app": [
-        "輸入驗證應用程式中的驗證代碼"
+        "輸入驗證 app 中的代碼"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "驗證碼已傳送至 ${ destinationText }，請在下方輸入。"
+        "請輸入傳送至 ${ destinationText } 的驗證碼。"
       ],
       "Enter verification code. Digit ${ digit }.": [
         "輸入驗證碼。第 ${ digit } 位數字。"
       ],
       "Enter your own password (as organization admin).": [
-        "輸入您的個人密碼 (組織機構管理員身份)。"
+        "輸入您自己的密碼（作為組織管理員）。"
       ],
       "Enter your own password (as trusted contact).": [
         "輸入您自己的密碼（作為受信任聯絡人）。"
@@ -2879,13 +2994,13 @@
         "全部都在 ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "全部於 ${ planOrAppName } 方案，附加:"
+        "${ planOrAppName } 的所有內容，再加上："
       ],
       "Expired": [
         "已過期"
       ],
       "for ${ price }": [
-        "為 ${ price }"
+        "價格為 ${ price }"
       ],
       "For just ${ bundlePlanPriceInline }": [
         "只要 ${ bundlePlanPriceInline }"
@@ -2893,17 +3008,23 @@
       "Google Pay mark": [
         "Google Pay 標記"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email 別名與暗網警示"
+      ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "若您在創建帳號時遇上問題，請聯絡我們。我們將會於一個工作天內處理您的申請。"
+        "若您在建立帳號時遇到問題，請提出邀請申請，我們會在一個工作天內回覆。"
       ],
       "If you cancel, your ${ planTitle } subscription will not be renewed when it expires on ${ expiryDate }.": [
-        "如果您還是決定取消，現有 ${ planTitle } 授權將不再自動續購，到期日為 ${ expiryDate }"
+        "如果取消，您的 ${ planTitle } 訂閱在 ${ expiryDate } 過期後將不會續訂。"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "若您在收件匣中找不到該電郵，請查看「垃圾郵件」資料夾。"
+        "若您在收件匣中找不到這封電子郵件，請檢查垃圾郵件資料夾。"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "如果您無法存取驗證 app，可使用設定雙重身分驗證時提供的 16 組備份復原代碼中的 1 組。 ${ learnMoreLink }"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
-        "在下一步驟裡，您將可以使用比特幣數位錢包，提交單筆存款。"
+        "在下一步驟中，您將可以使用 Bitcoin 位址提交存款。"
       ],
       "Inherited from parent folder": [
         "繼承自上層資料夾"
@@ -2912,7 +3033,7 @@
         "網際網路連線中斷"
       ],
       "JCB logo": [
-        "JCB 符號"
+        "JCB 標誌"
       ],
       "Learn more": [
         "瞭解詳情"
@@ -2924,7 +3045,10 @@
         "正在載入 ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加載行事曆，請稍後。你將會在新的瀏覽視窗中連接到我們的行程平臺。"
+        "正在載入行事曆，請稍候。您將在新的索引標籤中重新導向至我們的行程安排平台 Calendly。"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "日誌可協助我們瞭解問題發生前的情況。日誌會包含應用程式動作和錯誤訊息，但不會包含訊息內容。"
       ],
       "Mastercard SecureCode logo": [
         "Mastercard SecureCode 標誌"
@@ -2933,13 +3057,13 @@
         "成員"
       ],
       "Messages to all your email addresses will go to your inbox.": [
-        "送至您全部電子郵件地址的訊息將傳至您的收件匣。"
+        "寄送至您所有電子郵件地址的訊息都會進入收件匣。"
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
-        "請命名您的新資料夾，並選取放置的上層資料夾。若您不選取上層資料夾，將以頂層資料夾創建。"
+        "請命名您的新資料夾，並選取要放入的上層資料夾。若您不選取上層資料夾，此新資料夾將建立為頂層資料夾。"
       ],
       "New": [
-        "加入"
+        "新增"
       ],
       "No payment is required at this time.": [
         "此時毋須付款。"
@@ -2951,34 +3075,34 @@
         "找不到相符的結果"
       ],
       "Number of dedicated servers in the organization": [
-        "團隊專用的伺服器數量"
+        "組織中的專用伺服器數量"
       ],
       "Number of dedicated VPN servers in the organization": [
-        "團隊專用的 VPN 伺服器數量"
+        "組織中專用 VPN 伺服器的數量"
       ],
       "or discover other features:": [
-        "或探索其他功能:"
+        "或探索其它功能："
       ],
       "Organization size": [
         "組織規模"
       ],
       "Other accounts": [
-        "其他帳號"
+        "其它帳號"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "支付受 TLS 加密及瑞士隱私法律保護。"
       ],
       "Please authenticate your payment in the verification tab.": [
-        "請在驗證索引標籤中認證您的付款。"
+        "請在驗證索引標籤中驗證您的付款。"
       ],
       "Please fill in all required fields.": [
-        "請填寫所有必填的欄位"
+        "請填寫所有必填的欄位。"
       ],
       "Please try again using a different payment method, or contact your bank.": [
-        "諘換另一個繳款方式再試一次，或聯絡您的銀行尋求協助。"
+        "請使用其它付款方式再試一次，或聯絡您的銀行。"
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "價格計入週期之下所有適用的折扣，以及儲存在您的帳號內未逾期的優惠券。"
+        "價格已包含所有依週期計算的適用折扣，以及儲存在您帳號內未過期的優惠券。"
       ],
       "RECOMMENDED": [
         "推薦"
@@ -2996,43 +3120,49 @@
         "SEPA 付款目前不可用。請稍後再試。"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "無法連線至伺服器。請過幾分鐘後再試"
+        "無法連線至伺服器。請在幾分鐘後再試一次"
       ],
       "Session timed out": [
         "工作階段已逾時"
       ],
       "Setting up ${ feature }…": [
-        "設定${ feature }…"
+        "設定 ${ feature }…"
       ],
       "Setting up your new address…": [
         "正在設定您的新地址…"
       ],
       "Start sharing it with contacts and use it for online services.": [
-        "開始共享此內容和使用於線上服務。"
+        "開始與聯絡人分享這個地址，並用於線上服務。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "子網域建立後即無法變更。"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
-        "提交單筆存款時，可使用以下位址或者掃描 QR 代碼。該筆存入款項在確認後，就會顯示在您的帳號裡。"
+        "請使用以下位址提交存款，或掃描 QR Code。存款經確認後，就會顯示在您的帳號中。"
       ],
       "Subscription auto-renews every ${ cycle } month.": [
-        "每${ cycle }個月自動續訂。"
+        "訂閱每 ${ cycle } 個月自動續訂。"
       ],
       "Subscription auto-renews every month.": [
-        "每月自動續購授權"
+        "訂閱每月自動續約。"
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "感謝您訂閱。立即安全瀏覽。"
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
-        "驗證過程將開新瀏覽器索引標籤。請停用任何使用中的彈出視窗攔截程式。"
+        "驗證過程將開啟新的瀏覽器索引標籤。請停用任何使用中的彈出視窗攔截程式。"
       ],
       "This address is for Bitcoin via Email": [
         "此位址用於 Bitcoin (透過電子郵件)"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
-        "此是貴組織使用者可看見的名稱或暱稱。您可隨時時修正它。"
+        "這是貴組織使用者會看見的名稱或暱稱。您可隨時變更。"
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
-        "此為您新傳送新電子郵件的${ defaultEmailAddress }"
+        "這是您現在用來傳送新郵件的${ defaultEmailAddress }。"
+      ],
+      "This name can't be changed later.": [
+        "此名稱之後無法變更。"
       ],
       "This will sign you out of all accounts currently logged in.": [
         "這麼做會把您所有已登入的帳號登出。"
@@ -3043,29 +3173,38 @@
       "To fight spam and abuse, please verify you are human.": [
         "為防止垃圾郵件及濫用行為，請驗證您是真人。"
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "為協助確保帳號安全，請先確認是您本人再繼續。"
+      ],
       "Total email addresses": [
-        "可使用的電郵位址總數"
+        "電子郵件地址總數"
       ],
       "Total storage": [
-        "總儲存量"
+        "總儲存空間"
       ],
       "Total supported domains": [
-        "可支援的網域總數"
+        "支援的網域總數"
       ],
       "Total VPN connections": [
         "總 VPN 連線數量"
+      ],
+      "UnionPay logo": [
+        "UnionPay 標誌"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "僅可使用字母、數字和連字號。"
       ],
       "Users": [
         "使用者"
       ],
       "Verification may take a few minutes.": [
-        "驗證或需時數分鐘。"
+        "驗證可能需要幾分鐘。"
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
-        "驗證將開新索引標籤，請停用任何彈出式視窗攔截程式。您不會被收費。任何用於驗證信用卡的金額都會馬上退還。"
+        "驗證將會開啟新索引標籤，請停用任何彈出視窗攔截程式。不會向您收費。任何用於驗證卡片的金額都會立即退還。"
       ],
       "Version number successfully copied to clipboard": [
-        "成功地將版本號碼複製到剪貼簿"
+        "版本號碼已複製到剪貼簿"
       ],
       "Visa Secure logo": [
         "Visa Secure 標誌"
@@ -3074,22 +3213,25 @@
         "我們未能處理您的付款。"
       ],
       "We need to authenticate your payment method with your bank.": [
-        "我們需要與您的銀行認證您的繳款方式。"
+        "我們需要與您的銀行驗證您的付款方式。"
       ],
       "We need to authenticate your payment with your bank.": [
-        "我們需要與您的銀行認證您的付款。"
+        "我們需要與您的銀行驗證您的付款。"
       ],
       "We use 3-D Secure to protect your payments": [
-        "我們使用 3D 驗證來保護您的交易安全"
+        "我們使用 3-D Secure 保護您的付款。"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "我們會在新的瀏覽器索引標籤中將您重新導向至 ${ IDEAL_WERO_BRAND_NAME }，以完成此交易。若使用任何彈出視窗封鎖程式，請將其停用以繼續。"
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我們將在瀏覽器的新索引標籤中重新導向到 PayPal 以完成此交易。若您有使用任何彈出式視窗攔截程式，請先停用，然後才繼續。"
+        "我們將在瀏覽器的新索引標籤中將您重新導向至 PayPal 以完成此交易。若您使用任何彈出視窗攔截程式，請停用這些程式以繼續。"
       ],
       "We'll get back to you shortly.": [
         "我們會盡快回覆您。"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "我們將會向 ${ strong } 傳送新的驗證碼"
+        "我們將傳送新驗證碼至 ${ strong }"
       ],
       "Week": [
         "週"
@@ -3103,96 +3245,111 @@
       "Writing assistant": [
         "撰寫幫手"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "寫作助理座席已不再販售。"
+      ],
       "You already have a free account": [
         "您已有一個免費帳號"
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "您已使用超出 ${ downgradedPlanName } 方案的空間，請刪除一些檔案來釋放空間方可降級。"
+        "您使用的儲存空間已超出 ${ downgradedPlanName } 方案所包含的額度。請刪除或移除資料才能降級。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "之後可在設定中新增網域或子網域。"
       ],
       "You can change this anytime in ${ settingsLink }.": [
-        "您隨時都可以在${ settingsLink }中變更。"
+        "您隨時都可以在 ${ settingsLink } 中變更。"
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
-        "您可保留最多 ${ MAX_CALENDARS_FREE } 個行事曆。請先移除已分享的行事曆連結以及任何與其分享行事曆的 ${ BRAND_NAME } 使用者，然後才取消您的 ${ MAIL_SHORT_APP_NAME } 訂閱。"
+        "最多可保留 ${ MAX_CALENDARS_FREE } 個行事曆。請先移除已共享的行事曆連結以及任何曾與其共享行事曆的 ${ BRAND_NAME } 使用者，再取消您的 ${ MAIL_SHORT_APP_NAME } 訂閱。"
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your subscription.": [
-        "您可保留最多 ${ MAX_CALENDARS_FREE } 個行事曆。請先移除已分享的行事曆連結以及任何與其分享行事曆的 ${ BRAND_NAME } 使用者，然後才取消您的訂閱。"
+        "最多可保留 ${ MAX_CALENDARS_FREE } 個行事曆。請先移除已共享的行事曆連結以及任何曾與其共享行事曆的 ${ BRAND_NAME } 使用者，再取消訂閱。"
       ],
       "You can now return to the application to continue": [
         "您現在可以返回應用程式並繼續"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
-        "您可以啟用通知功能，以便在新的電郵訊息送達此資料夾時收到通知。"
+        "您可以啟用通知功能，以便在新的電子郵件訊息送達此資料夾時收到通知。"
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "當您的密碼或其他資料在第三方服務中洩漏時取得通知。"
+        "當密碼或其它資料在第三方服務中洩漏時，您會收到通知。"
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
-        "您有一個試用期 ${ planTitle } 訂購授權。如果您希望在試用期完結後繼續您的訂購授權，請增加一個繳款方式。"
+        "您目前使用 ${ planTitle } 試用訂閱。若希望在試用期結束後繼續訂閱，請新增付款方式。"
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
-        "您有一個試用期 ${ planTitle } 訂購授權。您暫時無需付費。你的訂購授權將會在試用期結束時自動繳付。"
+        "您目前使用 ${ planTitle } 試用訂閱。目前無需付款。訂閱將在試用期結束時自動續訂。"
       ],
       "You may be redirected to your bank’s website.": [
-        "您或會重新導向至您的銀行網站。"
+        "您可能會被重新導向至您的銀行網站。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必須能控制此網域的 DNS 設定，才能驗證所有權。"
       ],
       "You will lose access to ${ planTitle } features on this date.": [
-        "您將於此日失去存取${ planTitle }功能"
+        "您將於此日失去 ${ planTitle } 功能的存取權限。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "屆時我們將於每 ${ renewCycle } 個月，收取 ${ renewAmountStr } 的訂閱費用。 您可隨時取消。"
+        "屆時將每 ${ renewCycle } 個月收取 ${ renewAmountStr } 的訂閱費用。您可隨時取消。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "已凍結您的 ${ BRAND_NAME } 帳號 。 28 日後，收件匣停收電郵，磁碟機共享連結失效，您無法再上載新檔案。 如欲恢復正常服務，請支付所有逾期繳款單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "您的 ${ plan } 訂閱方案將被轉換成 ${ PASS_SHORT_APP_NAME } 終身方案。原訂閱中剩餘的額度將被退回您的帳戶。${ PASS_SHORT_APP_NAME } 終身方案不再需要續約，此次付費將能終身使用 ${ PASS_SHORT_APP_NAME }。"
+        "${ plan } 訂閱將改為 ${ PASS_SHORT_APP_NAME } 終身方案。訂閱中剩餘的餘額將新增至您的帳號。${ PASS_SHORT_APP_NAME } 終身方案無續約價格，只需一次付款即可終身使用 ${ PASS_SHORT_APP_NAME }。"
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
-        "您的帳號目前設定為套用反向收費機制。所選方案不支援此功能。若要繼續，請從帳單位址移除 VAT 號碼，或選取其他方案。"
+        "您的帳號目前設定為套用反向收費機制。所選方案不支援此功能。若要繼續，請從帳單地址移除 VAT 號碼，或選取其它方案。"
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "您的結帳頁面已在新索引標籤中開啟。請在該頁面完成付款，完成後返回此頁面。"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "電子郵件地址結尾將為 @yoursubdomain.${ apex }。請在下方為組織輸入唯一的名稱。"
+      ],
       "Your email will only be used for this one-time verification.": [
-        "您的電郵只會用於此一次性驗證。"
+        "您的電子郵件只會用於此一次性驗證。"
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "您的付款日是 ${ renewalTime }。您可隨時取消。"
+        "下次收費日為 ${ renewalTime }。您可隨時取消。"
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
-        "您下一個收費日為${ renewalTime }。您可隨時取消。若您需要立即變更方案請聯繫客服。"
+        "下次收費日為 ${ renewalTime }。您可隨時取消。如需立即變更方案，請聯絡客戶支援服務。"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "您的方案開始於${ renewalTime }及於${ cycle }月重新開始。"
+        "您的預定方案將於 ${ renewalTime } 開始，之後每 ${ cycle } 個月自動續訂。"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "您的方案開始於${ renewalTime }及於每月重新開始。"
+        "您排定的方案將於 ${ renewalTime } 開始，並將每月自動續訂。"
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "您的訂購授權將於 ${ renewalTime } 自動更新。"
+        "您的訂閱將於 ${ renewalTime } 自動續約。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您團隊的電子郵件地址結尾將為："
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "您將失去存取至 ${ boldPlanTitle } 功能:"
+        "您也將失去 ${ boldPlanTitle } 功能的存取權："
       ]
     },
     "info": {
       "Optional": [
-        "選項"
+        "選填"
       ],
       "Selected color:": [
-        "已選取的色彩:"
+        "已選取的色彩："
       ]
     },
     "Info for cash payment method": {
       "How to send a cash payment?": [
-        "如何傳送現金付款?"
+        "如何傳送現金付款？"
       ],
       "Please find the instructions in the article: ${ howToSendCashArticleUrl }": [
-        "請參見此文章的指示:${ howToSendCashArticleUrl }"
+        "請參見此文章中的指示：${ howToSendCashArticleUrl }"
       ]
     },
     "Info; access rights for shared calendar": {
@@ -3201,35 +3358,44 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 帳號密碼"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 使用者名稱"
       ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } 個字元"
+      ],
       "${ n } month": [
-        "${ n } 月"
+        "${ n } 個月"
       ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
-        "透過終端機安全地存取 ${ PASS_APP_NAME }，適合程式、自動化、和開發流程。"
+        "透過終端機安全地存取 ${ PASS_APP_NAME }，適合用於指令碼、自動化及開發流程。"
       ],
       "Account holder": [
-        "帳戶持有人"
+        "帳號持有人"
+      ],
+      "Account holder name": [
+        "帳戶持有人姓名"
       ],
       "Additional comments": [
         "附加備註"
       ],
       "Address": [
-        "電郵位址"
+        "位址"
       ],
       "Anderson": [
-        "安德松"
+        "陳"
       ],
       "Attach screenshot(s)": [
-        "附加螢幕截圖"
+        "附加螢幕擷取畫面"
       ],
       "Authenticator app": [
         "驗證 app"
       ],
       "Billing cycle": [
-        "繳款單週期"
+        "帳單週期"
       ],
       "Browser": [
         "瀏覽器"
@@ -3238,19 +3404,19 @@
         "瀏覽器版本"
       ],
       "BTC address": [
-        "比特幣位址 (數位錢包)"
+        "BTC 位址"
       ],
       "BTC amount": [
-        "比特幣金額"
+        "BTC 金額"
       ],
       "Built-in 2FA authenticator": [
         "內建雙重驗證驗證器"
       ],
       "Card details": [
-        "信用卡資訊"
+        "卡片詳細資料"
       ],
       "Card holder": [
-        "持卡人"
+        "卡片持有人"
       ],
       "Card number": [
         "卡號"
@@ -3264,6 +3430,12 @@
       "City": [
         "縣市"
       ],
+      "Client": [
+        "用戶端"
+      ],
+      "Client version": [
+        "用戶端版本"
+      ],
       "Code is 6 digits without spaces": [
         "驗證碼為六位數且無空格"
       ],
@@ -3271,7 +3443,7 @@
         "色彩"
       ],
       "Command line interface (CLI)": [
-        "指令介面 (CLI)"
+        "命令列介面 (CLI)"
       ],
       "Company": [
         "公司"
@@ -3280,7 +3452,7 @@
         "公司名稱"
       ],
       "Continue cancelling": [
-        "持續取消"
+        "繼續取消流程"
       ],
       "Copy": [
         "複製"
@@ -3289,7 +3461,7 @@
         "您能告訴我們是哪個提供者嗎？"
       ],
       "Could you please specify which streaming service?": [
-        "您要指定串流服務嗎？"
+        "能否請您說明是哪一個串流服務？"
       ],
       "Could you please specify?": [
         "您可以具體說明嗎？"
@@ -3298,10 +3470,10 @@
         "國家"
       ],
       "Credits": [
-        "額度"
+        "可用額度"
       ],
       "Currency": [
-        "幣別"
+        "貨幣"
       ],
       "Delete": [
         "刪除"
@@ -3313,7 +3485,7 @@
         "網域名稱"
       ],
       "Email address": [
-        "電郵位址"
+        "電子郵件地址"
       ],
       "Expires": [
         "有效期限"
@@ -3331,16 +3503,19 @@
         "隱藏密碼"
       ],
       "IBAN": [
-        "國際銀行帳號"
+        "IBAN"
       ],
       "Include application logs in bug report": [
-        "在錯誤報告中納入應用程式日誌"
+        "在錯誤回報中納入應用程式日誌"
       ],
       "Integrated 2FA authenticator": [
-        "整合雙重驗證"
+        "整合式雙重驗證器"
       ],
       "Last name": [
         "姓"
+      ],
+      "Let our AI help with this request": [
+        "讓我們的 AI 協助處理此請求"
       ],
       "Main": [
         "主要"
@@ -3349,7 +3524,7 @@
         "取消的主要原因"
       ],
       "Navigation": [
-        "巡覽"
+        "導覽"
       ],
       "Notification": [
         "通知"
@@ -3361,19 +3536,22 @@
         "作業系統版本"
       ],
       "Optional": [
-        "自由列席"
+        "選填"
+      ],
+      "Optional add-ons": [
+        "選用的加購項目"
       ],
       "Payer": [
         "付款人"
       ],
       "Payment details": [
-        "付款細節"
+        "付款詳細資料"
       ],
       "Payment method": [
         "付款方式"
       ],
       "Phone number": [
-        "手機號碼"
+        "電話號碼"
       ],
       "Please share any feedback to help us improve.": [
         "請提供任何意見回饋以協助我們改進。"
@@ -3382,13 +3560,16 @@
         "郵遞區號"
       ],
       "Proration": [
-        "按比例分配後"
+        "比例計算"
       ],
       "Reveal password": [
         "顯示密碼"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "可捲動內容"
       ],
       "Show QRCode": [
         "顯示 QR碼"
@@ -3408,20 +3589,23 @@
       "Street address": [
         "街道位址"
       ],
+      "Subdomain name": [
+        "子網域名稱"
+      ],
       "Subscription options": [
-        "訂購授權選項"
+        "訂閱選項"
       ],
       "System information": [
         "系統資訊"
       ],
       "Thomas": [
-        "湯姆斯"
+        "家豪"
       ],
       "Verification code": [
         "驗證碼"
       ],
       "What happened?": [
-        "發生了甚麼問題？"
+        "發生了什麼問題？"
       ],
       "Why would you like to cancel?": [
         "為什麼您想要取消呢？"
@@ -3430,7 +3614,7 @@
         "您的密碼（管理員）"
       ],
       "Your password (trusted contact)": [
-        "您的密碼 (信任的內容)"
+        "您的密碼（受信任聯絡人）"
       ],
       "ZIP code": [
         "郵遞區號"
@@ -3446,10 +3630,10 @@
     },
     "Label/folder modal": {
       "Create folder": [
-        "創建資料夾"
+        "建立資料夾"
       ],
       "Create label": [
-        "創建標籤"
+        "建立標籤"
       ],
       "Edit folder": [
         "編輯資料夾"
@@ -3460,7 +3644,7 @@
     },
     "label/folder notification": {
       "${ Label.Name } created": [
-        "${ Label.Name } 已創建"
+        "${ Label.Name } 已建立"
       ]
     },
     "Link": {
@@ -3470,8 +3654,11 @@
       "clearing your browser cache": [
         "清除瀏覽器快取"
       ],
+      "Customer Support": [
+        "客戶支援服務"
+      ],
       "Enforcing 2FA for organizations": [
-        "強制貴組織雙重驗證"
+        "為組織強制執行雙重驗證"
       ],
       "How to add users": [
         "如何新增使用者"
@@ -3480,7 +3667,7 @@
         "如何新增 Zoom 連結"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
-        "如何於 ${ DOCS_SHORT_APP_NAME } 合作"
+        "如何在 ${ DOCS_SHORT_APP_NAME } 中協作"
       ],
       "How to enable ${ PROTON_SENTINEL_NAME }": [
         "如何啟用 ${ PROTON_SENTINEL_NAME }"
@@ -3489,16 +3676,16 @@
         "如何遷移至 ${ BRAND_NAME }"
       ],
       "How to pay with Bitcoin?": [
-        "如何以比特幣繳款？"
+        "如何使用 Bitcoin 付款？"
       ],
       "How to set up ${ VPN_APP_NAME }": [
         "如何設定 ${ VPN_APP_NAME }"
       ],
       "How to set up a custom domain": [
-        "如何設置個自訂域名"
+        "如何設定自訂網域"
       ],
       "How to set up SMTP": [
-        "如何設置 SMTP"
+        "如何設定 SMTP"
       ],
       "How to share a calendar": [
         "如何共享行事曆"
@@ -3507,22 +3694,22 @@
         "如何透過電子郵件共享"
       ],
       "How to use ${ DARK_WEB_MONITORING_NAME }": [
-        "如何使用${ DARK_WEB_MONITORING_NAME }"
+        "如何使用 ${ DARK_WEB_MONITORING_NAME }"
       ],
       "How to use ${ PASS_APP_NAME } for Business": [
         "如何將 ${ PASS_APP_NAME } 用於商務"
       ],
       "How to use email forwarding": [
-        "如何使用電子郵件轉發"
+        "如何使用電子郵件轉寄"
       ],
       "How to use Groups": [
         "如何使用群組"
       ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "Request an invite": [
-        "需求邀請"
+        "申請邀請"
       ],
       "settings": [
         "設定"
@@ -3545,7 +3732,7 @@
         "正在載入資料"
       ],
       "Loading message": [
-        "正在載入郵件"
+        "正在載入訊息"
       ],
       "Loading send from label": [
         "正在載入「傳送自」標籤"
@@ -3559,24 +3746,91 @@
         "次要金額"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍 Basic 用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "應用程式介面存取，每月 ${ credits } 個可用額度"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "應用程式介面存取，每位使用者每月 ${ credits } 個可用額度"
+      ],
+      "Everything in Basic, and:": [
+        "Basic 方案的所有內容，以及："
+      ],
+      "Everything in Free, and:": [
+        "Free 方案的所有內容，以及："
+      ],
+      "Everything in Plus, and:": [
+        "Plus 方案的所有內容，以及："
+      ],
+      "Extended image generation": [
+        "擴充的圖片生成額度"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "圖片生成數量有限"
+      ],
+      "Limited messages and chat history": [
+        "訊息與聊天記錄有限"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "技能、專案與排程任務數量有限"
+      ],
+      "Maximum image generation": [
+        "圖片生成數量上限"
+      ],
+      "Maximum Skills and Projects": [
+        "技能與專案數量上限"
+      ],
+      "More image generation": [
+        "更多圖片生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多技能、專案和排程任務"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "適合程式設計與建構"
+      ],
+      "For everyday chats": [
+        "適合日常聊天"
+      ],
+      "For getting more done": [
+        "適合想完成更多事的人"
+      ]
+    },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }Scribe撰寫幫手"
+        "${ BRAND_NAME } 抄寫寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
-        "添加${ BRAND_NAME }訂閱撰寫扳手"
+        "新增 ${ BRAND_NAME } 抄寫寫作助理"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "添加 ${ LUMO_SHORT_APP_NAME } 撰寫幫手"
+        "新增 ${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "Add-on with free trial": [
-        "可免費試用的擴充功能"
+        "附免費試用的擴充功能"
       ],
       "for ${ price }": [
-        "${ price } 版"
+        "只需 ${ price }"
       ]
     },
     "meet_2025: Addon": {
@@ -3587,21 +3841,21 @@
         "${ MEET_APP_NAME } 授權"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } 個席次"
+        "${ MEET_APP_NAME } 座席"
       ],
       "${ price } per seat": [
-        "${ price } 每席"
+        "${ price } 每座席"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } ${ MEET_APP_NAME } 席位"
+        "${ seats } ${ MEET_APP_NAME } 座席"
       ]
     },
     "meet_2025: Feature": {
       "${ MEET_APP_NAME }: Confidential video conferencing for the conversations that matter": [
-        "${ MEET_APP_NAME }: 給重要對話保密的視訊"
+        "${ MEET_APP_NAME }：為重要對話提供機密視訊會議"
       ],
       "${ n } active meeting at a time": [
-        "${ n } 個會議同時進行中"
+        "同時可進行 ${ n } 場會議"
       ],
       "${ n } participant": [
         "${ n } 位參與者"
@@ -3613,48 +3867,51 @@
         "60 分鐘會議"
       ],
       "Booking pages": [
-        "預定頁面"
+        "預約頁面"
       ],
       "Browser, mobile, and desktop apps": [
-        "瀏覽器、移動端和桌面應用程式"
+        "瀏覽器、行動裝置和桌面應用程式"
       ],
       "Built-in chat": [
         "內建聊天"
       ],
       "End-to-end encrypted screen sharing and ephemeral in-call chat": [
-        "端對端加密的螢幕共享和臨時通話內聊天"
+        "端對端加密的螢幕共享與通話中的臨時聊天"
       ],
       "Hosts can record meetings locally on their computers": [
-        "主持人可以在他們的電腦上進行會議本地錄製"
+        "主持人可以將會議錄製到自己的電腦上。"
       ],
       "Meeting recording": [
         "會議錄影"
       ],
       "One active meeting at a time": [
-        "單次單個會議進行"
+        "一次僅能進行一場會議"
       ],
       "Screen-sharing": [
         "螢幕共享"
       ],
       "Unlimited meetings per day": [
-        "每日郵件無上限"
+        "每日會議無上限"
       ],
       "Up to ${ n } meeting per day": [
-        "每日至多 ${ n } 個會議"
+        "每日至多 ${ n } 場會議"
       ],
       "Up to ${ n } participant": [
         "至多 ${ n } 位參與者"
       ],
       "Video meetings, ${ n } participant": [
-        "視訊， ${ n } 參與者"
+        "視訊會議，${ n } 位參與者"
       ]
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
         "包含 ${ seats } 座席"
       ],
+      "End-to-end encrypted video calls": [
+        "端對端加密的視訊通話"
+      ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "您可在試用期內盡情享有多 ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } 席位。"
+        "在試用期內，您最多可有 ${ TRIAL_MAX_MEET_SEATS } 個 ${ MEET_SHORT_APP_NAME } 座席。"
       ]
     },
     "New Label form": {
@@ -3673,7 +3930,7 @@
         "頂尖 VPN 速度"
       ],
       "Keep your inbox organized with folders": [
-        "用資料夾讓信箱井然有序"
+        "用資料夾讓收件匣井然有序"
       ],
       "Medium VPN speed": [
         "一般 VPN 速度"
@@ -3689,10 +3946,10 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }Scribe撰寫幫手"
+        "${ BRAND_NAME } 抄寫寫作助手"
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
-        "${ DARK_WEB_MONITORING_NAME } 且 ${ PROTON_SENTINEL_NAME }"
+        "${ DARK_WEB_MONITORING_NAME } 與 ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
@@ -3701,16 +3958,19 @@
         "${ n } 個行事曆"
       ],
       "${ n } calendar per user": [
-        "${ n } 個行事曆分配給每位使用者"
+        "每位使用者 ${ n } 個行事曆"
       ],
       "${ n } custom email domain": [
-        "${ n } 個自訂電郵網域"
+        "${ n } 個自訂電子郵件網域"
+      ],
+      "${ n } device": [
+        "${ n } 部裝置"
       ],
       "${ n } email address": [
-        "${ n } 組電郵位址/別名"
+        "${ n } 個電子郵件地址/別名"
       ],
       "${ n } email address per user": [
-        "${ n } 組電郵位址/每位使用者"
+        "${ n } 個電子郵件地址/每位使用者"
       ],
       "${ n } filter": [
         "${ n } 個篩選器"
@@ -3722,58 +3982,58 @@
         "${ n } 個資料夾和標籤"
       ],
       "${ n } hide-my-email alias": [
-        "${ n } hide-my-email 組別名"
+        "${ n } 個 hide-my-email 別名"
       ],
       "${ n } label": [
         "${ n } 個標籤"
       ],
       "${ n } message per day": [
-        "${ n } 封郵件 / 每天"
+        "每天 ${ n } 則訊息"
       ],
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
-        "每位使用者${ n }個共享${ PASS_SHORT_APP_NAME }保管庫"
+        "每位使用者 ${ n } 個共享 ${ PASS_SHORT_APP_NAME } 保管庫"
       ],
       "${ n } vault": [
-        "${ n } 個保險櫃"
+        "${ n } 個保管庫"
       ],
       "${ n } VPN connection": [
         "${ n } 個 VPN 連線"
       ],
       "${ options }-day file version history": [
-        "історія версій файлів за ${ options } дня"
+        "${ options } 天檔案版本歷史紀錄"
       ],
       "${ PASS_APP_NAME } + SimpleLogin lifetime": [
         "${ PASS_APP_NAME } + SimpleLogin 終身"
       ],
       "${ PASS_APP_NAME } with ${ n } hide-my-email alias": [
-        "包含${ n }個 hide-my-email 別名的 ${ PASS_APP_NAME }"
+        "包含 ${ n } 個 hide-my-email 別名的 ${ PASS_APP_NAME }"
       ],
       "${ PASS_APP_NAME } with unlimited hide-my-email aliases": [
         "包含無限數量 hide-my-email 別名的 ${ PASS_APP_NAME }"
       ],
       "${ PROTON_SENTINEL_NAME } program": [
-        "${ PROTON_SENTINEL_NAME } 方案"
+        "${ PROTON_SENTINEL_NAME } 計畫"
       ],
       "${ size } attachment size": [
         "${ size } 的附件大小"
       ],
       "${ size } of secure storage per user": [
-        "每位使用者${ size }安全空間"
+        "每位使用者 ${ size } 安全儲存空間"
       ],
       "${ size } storage": [
         "${ size } 儲存空間"
       ],
       "${ size } storage per user": [
-        "${ size } 可用空間 / 每位使用者"
+        "每位使用者 ${ size } 儲存空間"
       ],
       "1 user": [
         "1 位使用者"
       ],
       "10-year file version history": [
-        "10年的檔案版本紀錄"
+        "10 年的檔案版本歷史紀錄"
       ],
       "24/7 account management support": [
-        "24/7 帳戶管理支援"
+        "24/7 帳號管理支援"
       ],
       "99.95% SLA": [
         "99.95% 服務層級協議"
@@ -3782,7 +4042,7 @@
         "存取所有國家"
       ],
       "Ad-blocker and malware protection": [
-        "廣告攔截器及惡意軟體防護"
+        "廣告攔截程式及惡意軟體防護"
       ],
       "Admin console": [
         "管理員主控台"
@@ -3791,34 +4051,34 @@
         "管理介面"
       ],
       "Advanced alias features (powered by SimpleLogin)": [
-        "進階別功能(由SimpleLogin驅動)"
+        "進階別名功能（由 SimpleLogin 提供）"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
-        "全部基於${ BRAND_NAME }的服務(${ MAIL_SHORT_APP_NAME },${ VPN_SHORT_APP_NAME },${ PASS_SHORT_APP_NAME })"
+        "所有基本 ${ BRAND_NAME } 服務（${ MAIL_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }）"
       ],
       "Appointment scheduling": [
-        "預定排定中"
+        "預約排程"
       ],
       "Appointment scheduling with ${ n } booking page": [
         "使用 ${ n } 個預約頁面進行預約排程"
       ],
       "Auto-delete Spam and Trash": [
-        "自動清理垃圾郵件及垃圾桶"
+        "自動刪除垃圾郵件及垃圾桶"
       ],
       "Auto-reply": [
         "自動回覆"
       ],
       "Automatic email forwarding": [
-        "自動郵件轉寄"
+        "電子郵件自動轉寄"
       ],
       "Available on all platforms": [
         "所有平台皆可使用"
       ],
       "Calendar sharing": [
-        "行事曆分享"
+        "行事曆共享"
       ],
       "Catch-all": [
-        "全部擷取"
+        "全數收取"
       ],
       "Centralized billing": [
         "集中式計費"
@@ -3827,31 +4087,31 @@
         "合作和共享大型檔案"
       ],
       "Contact groups": [
-        "聯絡人群組"
+        "通訊群組"
       ],
       "Contact groups management": [
-        "聯絡人群組管理"
+        "通訊群組管理"
       ],
       "Custom and secure business email": [
-        "自訂和自訂商用電子郵件"
+        "自訂且安全的商用電子郵件"
       ],
       "Custom email domains": [
-        "自訂電郵網域"
+        "自訂電子郵件網域"
       ],
       "Custom fields": [
         "自訂欄位"
       ],
       "Custom workspace branding": [
-        "自訂工作空間的品牌"
+        "自訂 Workspace 品牌"
       ],
       "Data breach monitoring": [
-        "資料外洩監測"
+        "資料外洩監控"
       ],
       "Data retention policies": [
         "資料保留政策"
       ],
       "Dedicated servers optimized for speed": [
-        "針對速度的獨立伺服器"
+        "為速度最佳化的專用伺服器"
       ],
       "Desktop app": [
         "桌面應用程式"
@@ -3863,22 +4123,22 @@
         "Double hop"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch 匯入小幫手"
+        "Easy Switch 匯入助理"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "電子郵件客戶端支援（透過 IMAP/SMTP）"
+        "電子郵件用戶端支援（透過 IMAP/SMTP）"
       ],
       "Email groups": [
         "電子郵件群組"
       ],
       "Enables HIPAA compliance": [
-        "啟用符合 HIPAA 條例"
+        "可符合 HIPAA 規範"
       ],
       "Encrypted contact details": [
-        "經加密的聯絡人詳細資訊"
+        "已加密的聯絡詳細資訊"
       ],
       "Encrypted VPN servers": [
-        "加密的 VPN 伺服器"
+        "已加密的 VPN 伺服器"
       ],
       "End-to-end encryption": [
         "端對端加密"
@@ -3893,19 +4153,19 @@
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ CALENDAR_SHORT_APP_NAME } 和 ${ DRIVE_SHORT_APP_NAME } 的免費功能"
       ],
       "Fully refundable for 30 days": [
-        "30 天體驗不滿意退款服務"
+        "30 天內全額退款"
       ],
       "GDPR data processing agreement": [
-        "GDRP資料處理協議"
+        "GDPR 資料處理協議"
       ],
       "Group management (coming soon)": [
-        "群組管理(即將推出)"
+        "群組管理（即將推出）"
       ],
       "HTML signatures": [
-        "HTML簽名"
+        "HTML 簽名"
       ],
       "Kill switch/always-on VPN": [
-        "緊急開關 / 永久連線的 VPN"
+        "緊急終止開關/持續運作 VPN"
       ],
       "Limited support": [
         "有限度支援"
@@ -3923,25 +4183,25 @@
         "線上文件編輯器"
       ],
       "Organize items with multiple vaults": [
-        "組織項目與多重保管庫"
+        "使用多個保管庫整理項目"
       ],
       "Passkeys supported": [
-        "密碼金鑰是支援服務"
+        "支援通行密鑰"
       ],
       "Password health": [
-        "密碼穩固性"
+        "密碼堅固性"
       ],
       "Password manager": [
-        "密碼管理員"
+        "密碼管理程式"
       ],
       "Password manager to secure credentials": [
-        "密碼管理器以確保身分安全"
+        "密碼管理程式，保護憑證安全"
       ],
       "Password-protected Emails": [
-        "密碼 - 安全防護的電子郵件"
+        "受密碼保護的電子郵件"
       ],
       "Phone support (${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT }+ users)": [
-        "請支持 (${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } + 使用者)"
+        "電話支援 (${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT }+ 位使用者)"
       ],
       "Priority email support": [
         "優先電子郵件支援"
@@ -3950,16 +4210,16 @@
         "優先支援"
       ],
       "Priority support & live chat": [
-        "優先處理您的客服單與線上聊天客服"
+        "優先支援與即時聊天"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
-        "隱私 AI 對話 (${ LUMO_APP_NAME })"
+        "私有 AI 對話 (${ LUMO_APP_NAME })"
       ],
       "Recover previous file versions": [
         "復原先前的檔案版本"
       ],
       "Regular checkups of your account security. We alert you if you have weak or reused passwords that need to be updated.": [
-        "請定期檢查你的帳戶安全。我們會通知你是否有任何需要更改的弱密碼或重複使用的密碼。"
+        "定期檢查您的帳號安全。若您有需要更新的弱密碼或重複使用的密碼，我們會通知您。"
       ],
       "Require 2FA for organization": [
         "要求組織雙重驗證"
@@ -3968,7 +4228,7 @@
         "路由器支援"
       ],
       "Schedule and snooze emails for any time": [
-        "隨時計畫和延後電子郵件"
+        "可排程及延後電子郵件至任何時間"
       ],
       "Secure Core servers": [
         "Secure Core 伺服器"
@@ -3977,16 +4237,16 @@
         "安全連結分享"
       ],
       "See team's availability": [
-        "查看團隊可用程度"
+        "查看團隊的可用時間"
       ],
       "Send & receive invitations": [
         "傳送並接收邀請"
       ],
       "Share files with no size limit": [
-        "分享檔案無大小限制"
+        "共享檔案無大小限制"
       ],
       "Short domain (@pm.me)": [
-        "短網域 (@pm.me)"
+        "短網域名稱 (@pm.me)"
       ],
       "Sign in as user": [
         "登入為使用者"
@@ -3995,22 +4255,22 @@
         "SMTP 傳送"
       ],
       "Split tunneling (Android and Windows)": [
-        "分隔通道(Android 與 Windows)"
+        "分隔通道 (Android 與 Windows)"
       ],
       "SSO integration": [
         "SSO 整合"
       ],
       "Strict no-logs policy": [
-        "嚴格的無日誌政策"
+        "嚴格的零日誌政策"
       ],
       "Sync and backup all your files across devices": [
-        "於裝置同步及備份您全部的檔案"
+        "在所有裝置間同步及備份您全部的檔案"
       ],
       "Tor over VPN": [
         "經由 VPN 使用 Tor"
       ],
       "Two-factor authentication": [
-        "兩步驟驗證"
+        "雙重身分驗證"
       ],
       "Unlimited devices": [
         "無限裝置數量"
@@ -4027,17 +4287,20 @@
       "Unlimited folders, labels, and filters": [
         "資料夾、標籤和篩選器無上限"
       ],
+      "Unlimited items": [
+        "項目數量無上限"
+      ],
       "Unlimited labels": [
         "無限制標籤"
       ],
       "Unlimited logins, notes and credit cards": [
-        "無限登入，筆記和信用卡"
+        "無限登入資訊、筆記和信用卡"
       ],
       "Unlimited messages per day": [
         "每日郵件無上限"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "每位使用者無限共享${ PASS_SHORT_APP_NAME }保管庫"
+        "每位使用者無限個共享 ${ PASS_SHORT_APP_NAME } 保管庫"
       ],
       "Unlimited vault sharing": [
         "無上限分享保管庫"
@@ -4052,45 +4315,45 @@
         "解鎖串流"
       ],
       "Up to ${ n } user": [
-        "多達 ${ n } 位使用者"
+        "最多 ${ n } 位使用者"
       ],
       "Up to ${ n } user (${ adminsText }, ${ usersText })": [
-        "至多${ n }位使用者(${ adminsText }, ${ usersText })"
+        "至多 ${ n } 位使用者（${ adminsText }，${ usersText }）"
       ],
       "Up to ${ totalStorageSize } storage": [
         "最多至 ${ totalStorageSize } 儲存空間"
       ],
       "Use on up to ${ n } device at once": [
-        "最多同一時間於 ${ n } 裝置"
+        "最多可同時在 ${ n } 部裝置上使用"
       ],
       "User credential management": [
         "使用者憑證管理"
       ],
       "User session management": [
-        "使用者作業階段管理"
+        "使用者工作階段管理"
       ],
       "User storage management": [
-        "使用者儲存管理"
+        "使用者儲存空間管理"
       ],
       "Vault sharing (up to ${ n } person)": [
-        "保管庫共享 (至多 ${ n } 人)"
+        "保管庫共享（至多 ${ n } 人）"
       ],
       "Vault sharing with up to ${ n } person": [
         "至多可與 ${ n } 個人共用保管庫"
       ],
       "VPN with ad-blocker and malware protection": [
-        "VPN 附帶廣告攔截器及惡意軟體防護"
+        "VPN 附帶廣告攔截程式及惡意軟體防護"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
-        "我們會掃描暗網去檢查你的${ BRAND_NAME }地址或别名是否被外洩，並且在發現任何問題時立即通知你。"
+        "我們會掃描暗網，檢查您的 ${ BRAND_NAME } 位址或別名是否已外洩，若發現任何問題會立即通知您。"
       ]
     },
     "new_plans: feature highlight": {
       "${ admins } admin": [
-        "${ admins }位管理員"
+        "${ admins } 位管理員"
       ],
       "${ users } user": [
-        "${ users }位使用者"
+        "${ users } 位使用者"
       ]
     },
     "new_plans: heading": {
@@ -4112,7 +4375,7 @@
         "200 GB 的雲端儲存空間，讓您可以輕鬆儲存、同步及共享檔案。受端對端加密保護。"
       ],
       "Advanced network security and access management with dedicated secure Gateways": [
-        "具有專用安全閘道器的進階網路安全與存取管理"
+        "具有專用安全閘道的進階網路安全與存取管理"
       ],
       "Advanced protection for teams that goes beyond industry standards.": [
         "超越業界標準的團隊進階保護。"
@@ -4121,22 +4384,25 @@
         "所有 ${ BRAND_NAME } 應用程式與其進階功能"
       ],
       "All ${ BRAND_NAME } business apps and premium features to protect your entire business.": [
-        "全部${ BRAND_NAME }企業應用程式和頂級功能以保護整個企業。"
+        "所有 ${ BRAND_NAME } 企業應用程式與進階版功能，保護您整個企業。"
       ],
       "Early access to new apps and features": [
         "搶先體驗新應用程式與功能"
       ],
       "Encrypted email and calendar to get you started.": [
-        "開始使用安全加密電郵和行事曆。"
+        "加密電子郵件和行事曆，協助您開始使用。"
       ],
       "Enhanced security and premium features for teams.": [
-        "為團隊增強安全及頂級功能"
+        "為團隊提供增強的安全性與進階版功能。"
       ],
       "Essential protection and secure collaboration for unlimited users.": [
         "為無限量的使用者提供基本保護與安全協作。"
       ],
       "For next-level password management and identity protection.": [
-        "用於下一個層級的密碼管理與身份保護。"
+        "用於更進階的密碼管理與身分保護。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小型團隊永久免費，可安全共享帳號並管理使用者。"
       ],
       "Pay once, secure your passwords and identity forever.": [
         "一次性付款，永久保護您的密碼和身分。"
@@ -4145,10 +4411,10 @@
         "熱門"
       ],
       "Protect sensitive business information and collaborate securely.": [
-        "保持敏感資料安全及安全地合作。"
+        "保護敏感的商業資訊並安全地協作。"
       ],
       "Protect your family with all premium features of ${ plusTitle } for 6 users.": [
-        "透過${ plusTitle }頂級功能保護家庭及6位使用者。"
+        "透過 ${ plusTitle } 的所有進階功能保護您的家庭，供 6 位使用者使用。"
       ],
       "Protect your family’s privacy with all ${ BRAND_NAME } services combined.": [
         "結合所有 ${ BRAND_NAME } 服務保護您家庭的隱私。"
@@ -4163,53 +4429,59 @@
         "專屬的 VPN 解決方案，提供安全、不設限、高速的網際網路存取。"
       ],
       "The no-cost starter account designed to empower everyone with privacy by default.": [
-        "完全免費的新手版帳號，旨在提供所有人以隱私權為首要使命的服務。"
+        "免費的入門帳號，旨在讓每個人都能享有預設的隱私。"
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
-        "無限隱私與更多儲存空間，最多提供給至多 2 人使用。"
+        "為最多 2 人提供無限隱私與更多儲存空間。"
       ]
     },
     "new_plans: title": {
       "Review subscription": [
-        "檢閱訂購授權"
+        "檢視訂閱"
       ],
       "Review subscription and pay": [
-        "檢視訂購授權與繳款"
+        "檢視訂閱並付款"
       ]
     },
     "new_plans: tooltip": {
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：透過端對端加密保護您的行程安排。包括對自訂行事曆、行事曆共用等的支援。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：建立、編輯及協作處理端對端加密文件。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }：透過加密的雲端儲存保護檔案。包含自動同步、加密的檔案共享、及更多。"
+        "${ DRIVE_APP_NAME }：透過已加密的雲端儲存空間保護檔案。包含自動同步、已加密的檔案共享及更多。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }：透過端對端加密保護您的電子郵件。包含對自訂電子郵件網域、15 個電子郵件位址、無限的 hide-my-email 別名等的支援。"
+        "${ MAIL_APP_NAME }：透過端對端加密保護您的電子郵件。包含對自訂電子郵件網域、15 個電子郵件地址、無限的 hide-my-email 別名等的支援。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：建立、編輯及協作處理端對端加密工作表。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：存取被封鎖的內容並祕密瀏覽。包含 ${ serversAndCountries }、最高 VPN 速度、存取全球串流服務、惡意軟體與廣告攔截程式、快速 BitTorrent 下載等等。"
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "從桌面方便地存取${ MAIL_APP_NAME }和${ CALENDAR_APP_NAME }"
+        "在桌面上輕鬆存取 ${ MAIL_APP_NAME } 和 ${ CALENDAR_APP_NAME }"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
-        "在世界各地輕鬆存取影音串流內容，包括 Netflix、Disney+、Prime Video 等"
+        "從任何地方存取串流服務的內容，包括 Netflix、Disney+ 和 Prime Video"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "電郵位址具有完整的傳送和接收能力。單一使用者可有多組指派的位址；但是一組電郵位址不能指派給多位使用者。"
+        "電子郵件地址具有完整的傳送和接收能力。一個使用者可以獲指派多個位址；但是單一位址不能指派給多位使用者。"
       ],
       "Allows you to access more than one network at the same time, e.g., stream a film from another country while still getting local search results": [
-        "允許您同時存取多個網路，例如：影音串流服務傳輸來自另一個國家的電影，同時仍可獲得當地搜尋結果"
+        "允許您同時存取超過一個網路，例如從另一個國家串流播放電影，同時仍可獲得當地搜尋結果。"
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "可讓您設定收到電子郵件的自動化回應 (自動回覆)"
+        "可讓您為收到的訊息設定自動回應 (自動回覆)"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "自動清除於垃圾桶及垃圾郵件超過30天的訊息"
+        "自動清除垃圾桶及垃圾郵件中超過 30 天的訊息。"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
-        "自動將傳送到您的 ${ MAIL_APP_NAME } 帳號的電子郵件轉寄至任何其他電子郵件地址。"
+        "自動將傳送到您的 ${ MAIL_APP_NAME } 帳號的電子郵件轉寄至任何其它電子郵件地址。"
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
         "目前並不支援大量推廣或程式化電子郵件傳送。我們建議使用專屬的電子郵件服務提供者作此用途。"
@@ -4218,19 +4490,19 @@
         "選擇自訂時間以接收電子郵件提醒，或設定訊息送達時間"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "為您的線上身分創建多個電子郵件位址，例如 JohnShopper@${ domain } 作購物帳號、JohnNews@${ domain } 作新聞訂閱"
+        "為您的線上身分建立多個電子郵件地址，例如 JohnShopper@${ domain } 用於購物帳號、JohnNews@${ domain } 用於新聞訂閱"
       ],
       "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
-        "創建多達 ${ n } 個行事曆或新增好友、家人、同事和組織的行事曆"
+        "建立多達 ${ n } 個行事曆或新增好友、家人、同事和組織的行事曆"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "創建${ n }個電子郵件位址/別名分配至家庭成員。包含線上身分，如，JohnShopper@${ domain }給購物帳號。"
+        "最多可建立 ${ n } 個電子郵件地址/別名，並指派給家庭成員。您可將它們用於線上身分，例如將 JohnShopper@${ domain } 用於購物帳號。"
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "別名自訂網域,額外電子郵件信箱,從別名傳送電子郵件的功能,即其他"
+        "別名的自訂網域、額外電子郵件信箱、從別名傳送電子郵件的功能等"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "具有專用多組 IP 位址的專用伺服器可以新增至私有閘道器，以啟用可微調的存取控制"
+        "具有專用 IP 位址的專用伺服器可以新增至私有閘道，以啟用精細的存取控制"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
         "透過將您的網際網路流量傳遞給多個伺服器來對抗針對 VPN 隱私的威脅"
@@ -4239,115 +4511,115 @@
         "透過將您的網際網路流量傳遞給多個伺服器來對抗針對 VPN 隱私的威脅。"
       ],
       "Easily share your calendars with your family, friends, or colleagues": [
-        "輕鬆與您的家人、好友或同事分享您的行事曆"
+        "輕鬆與家人、好友或同事共享您的行事曆"
       ],
       "Email everyone in a group with a single email address": [
-        "使用一個電子郵件地址給群組中的每位使用者"
+        "使用單一電子郵件地址寄送郵件給群組中的所有人"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "確保您接收所有傳送至您的網域的電子郵件，即使電子郵件位址並不存在、不復存在，或是拼寫有誤"
+        "確保您收到所有傳送至您的網域的電子郵件，即使電子郵件地址不存在、已不存在或拼字有誤"
       ],
       "Force sign-out of user sessions when user credentials are believed to be compromised": [
-        "當使用者認證相信已遭洩露時，強制登出使用者的工作階段"
+        "當使用者憑證疑似已遭洩露時，強制登出使用者的工作階段"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "IMAP 支援僅限透過 ${ MAIL_APP_NAME } Bridge 使用桌面應用程式 (例如 Outlook、Apple Mail、Thunderbird)。目前不支援雲端型 IMAP 整合。"
       ],
       "Increase or reallocate storage for a user": [
-        "替位使用者增加或重新配置儲存空間"
+        "為使用者增加或重新分配儲存空間"
       ],
       "Keep your plans private to you and your family with an encrypted calendar": [
-        "使用加密日曆讓您的方案對您和您的家人保密"
+        "使用已加密的行事曆，讓您的方案僅供您和您的家人檢視"
       ],
       "Keeps you protected by blocking all network connections when you are unexpectedly disconnected from our VPN server.": [
         "當您意外從我們的 VPN 伺服器斷線時，攔截所有網路連線以保持安全。"
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "標籤是簡單的標記，讓您加到郵件上，好以更容易找到或者套用篩選器"
+        "標籤是簡單的標記，您可以將其加到訊息上，讓訊息更容易找到，或便於套用篩選器。"
       ],
       "Lifetime access to ${ PASS_APP_NAME } + SimpleLogin premium features.": [
-        "終身存取${ PASS_APP_NAME }+SimpleLogin頂級功能。"
+        "終身存取 ${ PASS_APP_NAME } + SimpleLogin 進階功能。"
       ],
       "Like a folder, a vault is a convenient way to organize your items": [
         "如同資料夾一樣，保管庫是組織項目的一種便捷方式"
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "關閉公共網路，改為只能透過私有閘道器取用公司資源"
+        "將公司資源鎖定，使其無法從公開網際網路存取，僅能透過私有閘道取用"
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
-        "管理您的訂購授權，包括自訂化您的方案。接受的繳款方式包括信用卡、PayPal、加密貨幣及電匯。"
+        "管理您的訂閱，包括自訂方案。可接受的付款方式包括信用卡、PayPal、加密貨幣及電匯。"
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
-        "凡工作天，於提出需求後 24 小時內取得 ${ BRAND_NAME } 客戶服務團隊的支援"
+        "在工作日，於提出需求後 24 小時內取得 ${ BRAND_NAME } 客戶支援服務團隊的支援"
       ],
       "One VPN connection allows one device to connect to ${ VPN_APP_NAME } at any given time. For instance, to connect a phone and a laptop to ${ VPN_APP_NAME } at the same time, you need two VPN connections.": [
-        "單個 VPN 連線允許您在同一時間將單個裝置連線到 ${ VPN_APP_NAME } 。舉例來說，為了將手機與筆電同時連線至 ${ VPN_APP_NAME } ，您需要兩個 VPN 連線。"
+        "一個 VPN 連線在任何時刻只允許一個裝置連線到 ${ VPN_APP_NAME }。舉例來說，若要同時將手機與筆電連線到 ${ VPN_APP_NAME }，您需要兩個 VPN 連線。"
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
-        "此選項可視作使用者般檢視非私人使用者的收件匣，包括完整郵件和聯絡人詳細資料"
+        "此選項可讓您以使用者的身分檢視非私有使用者的收件匣，包括完整的訊息和聯絡詳細資訊"
       ],
       "Organization management tool that lets admins add and remove users, manage their access to ${ BRAND_NAME } services, and perform other tasks.": [
-        "組織管理工具可讓管理員新增使用者、管理他們存取${ BRAND_NAME }服務，以及進行其他工作"
+        "組織管理工具可讓管理員新增與移除使用者、管理其對 ${ BRAND_NAME } 服務的存取，並執行其它工作。"
       ],
       "Our robust infrastructure ensures you will be able to access your account when you need it": [
-        "我們穩固的基礎架構用在一時，確保您在需要時均能存取到您的帳號"
+        "我們穩固的基礎架構確保您在需要時能存取您的帳號"
       ],
       "Our servers’ hard disks are fully encrypted with multiple password layers so your data is protected even if our hardware is compromised": [
-        "我們以多層密碼完整加密伺服器上的硬碟，即使硬碟被整顆拔走，您的資料仍具備防護力"
+        "我們的伺服器硬碟以多層密碼完整加密，因此即使我們的硬體遭到入侵，您的資料仍受到保護。"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "以標誌、影像、社交媒體圖示、您的聯絡詳情連結等等，個人化您的電子郵件簽名檔"
+        "以標誌、影像、社群媒體圖示、連至您聯絡詳細資訊的連結等，個人化您的電子郵件簽名"
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "${ BRAND_NAME } 客戶服務團隊於歐洲辦公時間內，為 ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } 位或以上使用者的客戶提供電話支援"
+        "${ BRAND_NAME } 客戶支援服務團隊於歐洲辦公時間內，為擁有 ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } 位或以上使用者的客戶提供電話支援"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "防止郵件被 ${ BRAND_NAME } 或第三方存取。能夠讀取郵件的人，就只有寄件者和意指的收件者。"
+        "防止訊息被 ${ BRAND_NAME } 或第三方存取。能夠讀取訊息的人，就只有寄件者和預定的收件者。"
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
-        "保護所有連接至 WiFi 的裝置，這對於不能直接設定 VPN 的裝置非常有效"
+        "保護所有連線至您 WiFi 網路的裝置。如果您有無法直接支援 VPN 設定的裝置，這項功能也很有用。"
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
         "保護您的家人免受有害網站的侵害並存取我們的高速 VPN 伺服器以串流觀看您喜愛的內容"
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "透過別名(轉寄至您的收件匣的隨機生成的電子郵件地址)保護您真的電子郵件地址免於洩漏"
+        "透過別名（會將電子郵件轉寄至您主要收件匣的隨機產生電子郵件地址），保護您真實的電子郵件地址免於被揭露或外洩。"
       ],
       "Provides the highest level of account security protection and specialist support": [
         "提供最高等級的帳號安全保護與專家支援"
       ],
       "Quickly set up out-of-office messages": [
-        "快速設立容後再覆訊息"
+        "快速設定不在辦公室回覆訊息"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "自任何提供者快速轉移您的電子郵件、行事曆或聯絡人"
       ],
       "Requires a code sent to a mobile phone to sign in. This ensures even if a password is compromised, the account stays secure.": [
-        "要求輸入發送至行動電話的代碼才可登入。這確保萬一密碼洩露，帳號仍確保安全。"
+        "需要輸入發送至行動電話的代碼才可登入。這可確保即使密碼外洩，帳號仍維持安全。"
       ],
       "Reset user passwords and reset two-factor authentication on users": [
-        "重設使用者密碼以及使用者的兩步驟認證"
+        "重設使用者密碼，並為使用者重設雙重身分驗證"
       ],
       "Route your internet traffic through the Tor network with a single click": [
         "一按即可把您的網際網路流量繞經 Tor 網路"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "使用加密的雲端存儲保護您的檔案。包含自動同步、加密檔案分享等。"
+        "使用已加密的雲端儲存空間保護您的檔案。包含自動同步、已加密的檔案共享等功能。"
       ],
       "Securely share individual items with anyone (even if they don't use ${ PASS_APP_NAME })": [
-        "與任何人安全地共享單獨項目(就算他們沒有使用${ PASS_APP_NAME })"
+        "與任何人安全地共享個別項目（即使對方未使用 ${ PASS_APP_NAME }）"
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "安全地儲存您的聯絡人詳細資訊，例如電話號碼、位址、生日以及個人備忘。零存取加密，確保即使 ${ BRAND_NAME } 也無法存取。"
+        "安全地儲存您的聯絡人詳細資訊，例如電話號碼、位址、生日以及個人備忘。零存取加密可確保即使 ${ BRAND_NAME } 也無法存取這些資料。"
       ],
       "See the availability of meeting participants and save time scheduling meetings": [
-        "查看可參與會議的人員並儲存會議計畫"
+        "查看會議參與者的可用時間，節省安排會議的時間"
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "創建通訊群組 (每個群組最多100名聯絡人) 可以簡單迅速的將信件寄送給一大群人。"
+        "建立所需數量的通訊群組，即可快速又輕鬆地將電子郵件傳送給一大群人 (每個群組最多 100 名聯絡人)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "設立篩選器，以便為您的電子郵件自動回覆、排序及/或加上標籤"
+        "設定篩選器，自動回覆、排序您的電子郵件，及/或為郵件加上標籤"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "以安全、可分享的連結與任何人分享您的檔案或資料夾"
@@ -4356,40 +4628,40 @@
         "SMTP 允許第三方服務或裝置透過 ${ MAIL_APP_NAME } 傳送郵件。"
       ],
       "Specially designed NetShield protects your device and speeds up your browsing by blocking ads, trackers, and malware": [
-        "NetShield 保護您的裝置並透過攔截廣告、追蹤程式與惡意軟體來加快您的瀏覽速度"
+        "特別設計的 NetShield 保護您的裝置，並透過攔截廣告、追蹤程式與惡意軟體來加快瀏覽速度"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "帳戶空間將在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME }與 ${ PASS_APP_NAME } 之間共用。"
+        "儲存空間可在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME } 與 ${ PASS_APP_NAME } 之間共用。"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "儲存空間乃一併用於 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME } 和 ${ DRIVE_APP_NAME }。管理員可分配不同儲存空間大小予組織中的使用者"
+        "儲存空間由 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME } 和 ${ DRIVE_APP_NAME } 共用。管理員可為組織中的使用者分配不同的儲存空間。"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "帳戶空間將在每位使用者的 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME }與 ${ PASS_APP_NAME } 之間共用。"
+        "使用者可在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME } 與 ${ PASS_APP_NAME } 之間共用儲存空間。"
       ],
       "Support for file-sharing protocols like BitTorrent": [
         "支援檔案分享協定，例如 BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "上傳企業標誌以於${ BRAND_NAME }網頁自訂團隊體驗"
+        "上載您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "我們不保存您的連線階段，且不紀錄任可能危害隱私的中繼資料。"
+        "我們不會保存您線上活動的工作階段使用日誌，也不會記錄可能入侵您隱私的中繼資料。"
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
         "我們致力幫助受 HIPAA/HITECH 法規規範的客戶保障受保護的健康資訊 (PHI)。所有 ${ BRAND_NAME } 企業版客戶均可獲取經簽署的商業夥伴協定 (BAA)。"
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
-        "當您連線到我們的 VPN，您的 DNS 查詢將經由我們的加密通道處理，增強您的線上隱私與安全性。"
+        "當您連線至我們的 VPN 時，您的 DNS 查詢會經由我們已加密的 VPN 通道傳送，提升您的線上隱私與安全性。"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "傳送至其他 ${ MAIL_APP_NAME } 使用者時，將自動加密。傳送至非 ${ MAIL_APP_NAME_TWO } 使用者則需要於傳送前先設定一組密碼。"
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
-        "您可有多於一位管理員。所有管理員可新增並管理使用者，惟僅限主要管理員可控制繳款單管理。"
+        "您可有多於一位管理員。所有管理員可新增並管理使用者，但只有主要管理員可控制帳務。"
       ]
     },
     "new_plans: Upsell attribute": {
@@ -4403,10 +4675,10 @@
         "自動連線"
       ],
       "Boost your storage space to ${ bundleStorage } per user": [
-        "將現有儲存空間加大至 ${ bundleStorage } 予每位使用者"
+        "將每位使用者的儲存空間提升至 ${ bundleStorage }"
       ],
       "Browser extension": [
-        "瀏覽器擴充套件"
+        "瀏覽器延伸功能"
       ],
       "Censorship circumvention": [
         "繞過審查制度"
@@ -4415,13 +4687,13 @@
         "中控面板"
       ],
       "Dedicated server locations in ${ numberOfCountries }+ countries": [
-        "專用伺服器位於${ numberOfCountries }+個國家"
+        "專用伺服器遍布 ${ numberOfCountries }+ 個國家"
       ],
       "Multi-platform support": [
         "多平台支援"
       ],
       "Private gateways": [
-        "私有閘道器"
+        "私有閘道"
       ],
       "Support for ${ n } custom email domain": [
         "支援 ${ n } 組自訂電子郵件網域"
@@ -4429,7 +4701,7 @@
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "因為檔案名稱重複，上傳列表中的一些圖片未被上傳"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
       ]
     },
     "Onboarding Trial": {
@@ -4437,16 +4709,16 @@
         " 參閱我們的 ${ helpCenterLink } 或 ${ contactSupportLink }。"
       ],
       "Add a payment method": [
-        "添加付款方式"
+        "新增付款方式"
       ],
       "Cancel anytime before ${ cancelDate }.": [
-        "於 ${ cancelDate } 前隨時取消。"
+        "在 ${ cancelDate } 之前可隨時取消。"
       ],
       "contact our support team": [
         "聯絡我們的客戶支援團隊"
       ],
       "Continue": [
-        "下一步"
+        "繼續"
       ],
       "Enjoy free business security features until ${ trialEndsOnFormatted }.": [
         "免費享有商業級安全保護功能直到 ${ trialEndsOnFormatted } 止。"
@@ -4454,17 +4726,26 @@
       "help center": [
         "說明中心"
       ],
+      "If you continue after your trial,": [
+        "如果您在試用結束後繼續使用，"
+      ],
       "If you need help,": [
         "如果您需要協助，"
       ],
       "Once your full subscription starts...": [
-        "您的正式訂購授權一旦開始..."
+        "您的完整訂閱開始後..."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "以在試用結束後繼續使用所有功能。"
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "可在 30 天內取消，並取得按比例計算的退款。"
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "您仍然可以在 30 天內取消並獲得按比例的退款。"
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
-        "您可使用 ${ planTitle } 直到試用結束，您將不會被收費。"
+        "您可使用 ${ planTitle } 直到試用結束，且不會被收費。"
       ],
       "Your free trial has started": [
         "您的免費試用已開始"
@@ -4477,23 +4758,23 @@
     },
     "pass_signup_2023: Info": {
       "Secure vault sharing": [
-        "安全分享保管庫"
+        "安全共享保管庫"
       ],
       "Secure vault, item and link sharing": [
-        "安全保管庫、項目和共享連結"
+        "安全共享保管庫、項目和連結"
       ]
     },
     "pass_signup_2023: Title": {
       "${ upsellPlanTitle } plan": [
-        "${ upsellPlanTitle }方案"
+        "${ upsellPlanTitle } 方案"
       ]
     },
     "pass_signup_2024: Info": {
       "${ n } user account": [
-        "${ n }使用者帳號"
+        "${ n } 個使用者帳號"
       ],
       "Activity log": [
-        "活動記錄"
+        "活動日誌"
       ],
       "Admin panel to manage users and subscription": [
         "管理員面板以管理使用者及訂閱"
@@ -4510,7 +4791,7 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "如取有設定金鑰, 非私人用戶便可以提升至管理員"
+        "非私有使用者設定金鑰後，即可提升至管理員。"
       ],
       "Organization key does not exist.": [
         "組織金鑰不存在。"
@@ -4519,7 +4800,7 @@
         "需啟用組織金鑰才能授予管理員權限"
       ],
       "Permission denied, administrator privileges have been restricted.": [
-        "權限被拒，系統管理員權限受限。"
+        "權限遭拒，管理員權限已受限。"
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
         "私有使用者首次登入後即可提升至管理員"
@@ -4531,10 +4812,15 @@
         "在產生新的組織金鑰前，您必須刪除所有群組"
       ],
       "You must privatize all users before generating a new organization key": [
-        "在產生新的組織金鑰前，用戶必須將所有使用者私有化"
+        "您必須先將所有使用者私有化，才能產生新的組織金鑰。"
       ],
       "You need access to the organization key to perform this operation.": [
-        "您要先存取至組織金鑰以完成此操作"
+        "您需要組織金鑰的存取權限才能執行此操作。"
+      ]
+    },
+    "Payment Method": {
+      "Bank Account": [
+        "銀行帳號"
       ]
     },
     "Payment method option": {
@@ -4551,15 +4837,15 @@
         "Google Pay"
       ],
       "New credit/debit card": [
-        "加入信用卡/扣帳卡"
+        "新的信用卡/簽帳金融卡"
       ]
     },
     "Payment.Sepa.Action": {
       "Use company name": [
-        "使用公司名字"
+        "使用公司名稱"
       ],
       "Use personal name": [
-        "使用個人名字"
+        "使用個人姓名"
       ]
     },
     "Payments": {
@@ -4573,13 +4859,13 @@
         "${ rate }% 稅金：${ taxAmountElement }"
       ],
       "Amount due after trial on ${ formattedDate }": [
-        "試用期結束後，於 ${ formattedDate } 付費"
+        "試用期結束後於 ${ formattedDate } 應付金額"
       ],
       "Billing Country": [
         "計費國家"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切換代表您同意我們的 ${ termsLink }."
+        "切換代表您同意我們的 ${ termsLink }。"
       ],
       "Card number": [
         "卡號"
@@ -4588,13 +4874,16 @@
         "目前自動續訂為關閉。若現在變更訂閱，自動續訂將重新啟用。"
       ],
       "CVC": [
-        "CVC"
+        "卡片驗證代碼"
       ],
       "During this time, you will not be able to modify or cancel your subscription. Please wait until your payment is completed before attempting any changes. Thank you for your patience.": [
-        "目前您將暫時無法修改或取消您的訂購授權。請等待付款完成後，再進行修改。感謝您耐心等候。"
+        "在此期間，您將無法修改或取消訂閱。請等待付款完成後，再嘗試進行任何變更。感謝您的耐心等候。"
       ],
       "Edit billing address": [
-        "編輯帳單地址"
+        "編輯帳單位址"
+      ],
+      "Expiry": [
+        "到期日"
       ],
       "Got it": [
         "瞭解"
@@ -4606,7 +4895,7 @@
         "包含 ${ rate }% 稅金"
       ],
       "Including ${ rate }% tax: ${ taxAmountElement }": [
-        "包含 ${ rate }% 稅金${ taxAmountElement }"
+        "包含 ${ rate }% 稅金：${ taxAmountElement }"
       ],
       "Including ${ rate }% taxes": [
         "包含 ${ rate }% 稅金"
@@ -4618,7 +4907,7 @@
         "MM/YY"
       ],
       "More plans are available in other currencies": [
-        "其他貨幣有更多的方案"
+        "其它貨幣有更多的方案"
       ],
       "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
         "透過 ${ IDEAL_WERO_BRAND_NAME } 付款"
@@ -4626,14 +4915,17 @@
       "Payment method required for the subscription to be activated after the trial ends.": [
         "為了讓訂閱在試用期結束後啟用，需要付款方式。"
       ],
+      "Plan switch is incompatible for the following reasons:": [
+        "方案切換不相容，原因如下："
+      ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "請先重新啟用訂閱以減少添加數量。"
+        "請先重新啟用您的訂閱，以減少附加元件的數量。"
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "續約價格可能會根據 ${ termsAndConditionsLink } 調整。"
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "更新價 ${ renewPriceStr }，任何時間都可取消。"
+        "以 ${ renewPriceStr } 續約，隨時可取消。"
       ],
       "Tax ${ rate }%": [
         "稅金 ${ rate }%"
@@ -4642,10 +4934,10 @@
         "稅金 ${ rate }%"
       ],
       "terms and conditions": [
-        "合約條款"
+        "條款及細則"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
-        "此折扣可適用續約訂購 ${ renewalsWithCoupon }。"
+        "此折扣適用於 ${ renewalsWithCoupon } 次續約。"
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "享受特惠折扣價長達 ${ couponRedemptions } 個月。其後每 1 個月將以 ${ renewPriceStr } 自動續約。您可以在任何時候取消。"
@@ -4657,7 +4949,7 @@
         "特殊折扣將套用於第一個月。其後將於每月自動以 ${ renewPriceStr } 續約。您可以在任何時候取消。"
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "享受特惠折扣 ${ priceWithDiscount } ${ couponRedemptions } 個月。而後將以每 1 月 ${ renewPriceStr } 的價格自動續約。您可以在任何時候取消訂閱。"
+        "特惠價 ${ priceWithDiscount } 適用於 ${ couponRedemptions } 個月。其後將以 ${ renewPriceStr } 自動續約 1 個月。您可隨時取消。"
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
         "前 ${ subscriptionLength } 個月，可享優惠價格 ${ priceWithDiscount }。"
@@ -4669,13 +4961,16 @@
         "到期後將自動以 ${ renewPriceStr } 的價格續約 ${ renewalLength } 個月。您可以隨時取消。"
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "此行動將擴增現有訂閱。 您將只被收取先新添加和目前帳單週期剩餘的時間。您訂閱的續訂日期將維持不變。"
+        "此動作會擴展現有訂閱。您只需為新附加項目及目前帳單週期剩餘時間付費。訂閱的續訂日期不會變更。"
       ],
       "This offer is not available with your current plan.": [
-        "抱歉，此優惠無法在您的方案中使用。"
+        "此優惠不適用於您目前的方案。"
       ],
       "This payment method will become your new default for all future renewals.": [
         "此付款方式將成為您未來所有續約的新預設付款方式。"
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "目前無法完成此訂閱。請再試一次。"
       ],
       "Timeout exceeded": [
         "已經逾時"
@@ -4690,13 +4985,13 @@
         "您已訂閱此方案。"
       ],
       "You already have a subscription to this plan. You can change your subscription on ${ subscriptionPlatform }.": [
-        "您已有此方案的訂閱。您可變更訂閱於 ${ subscriptionPlatform }。"
+        "您已有此方案的訂閱。請於 ${ subscriptionPlatform } 變更訂閱。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
         "將會重新導向至 PayPal 驗證您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "將會被重新導向驗證您的付款。"
+        "即將重新導向以驗證您的付款。"
       ],
       "Your payment is still being processed": [
         "您的付款仍在處理中"
@@ -4706,6 +5001,9 @@
       ]
     },
     "Payments.Error": {
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "無法初始化 ${ IDEAL_WERO_BRAND_NAME }。請稍後再試。"
+      ],
       "Invalid card number": [
         "卡號無效"
       ],
@@ -4713,37 +5011,53 @@
         "到期日無效"
       ],
       "Invalid security code": [
-        "無效安全碼"
+        "無效的安全代碼"
+      ],
+      "Please enter the account holder name": [
+        "請輸入帳戶持有人姓名"
       ],
       "Something went wrong. Please try again later.": [
         "發生錯誤。請稍後再試。"
       ],
       "We are unable to authenticate your payment method. Please choose a different payment method or try again.": [
-        "我們無法驗證您的繳款方式. 請選擇別種繳款方式或者再試一次."
+        "我們無法驗證您的付款方式。請選擇其它付款方式或再試一次。"
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
-        "您的信用卡被拒。請嘗試換另一張卡或聯絡您的銀行以授權此收費."
+        "您的卡片遭拒。請改用其它卡片，或聯絡銀行以授權此筆收費。"
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "發生錯誤。${ IDEAL_WERO_BRAND_NAME } 驗證失敗。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
-        "出了點問題。Google Pay 驗證失敗。"
+        "發生錯誤。Google Pay 驗證失敗。"
+      ]
+    },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "確認即表示您授權 ${ BRAND_NAME } 與我們的付款服務供應商 Stripe，透過 SEPA Direct Debit 從此銀行帳號收取您訂閱的未來付款，並授權您的銀行扣取該等款項。您的首筆付款現在由 ${ IDEAL_WERO_BRAND_NAME } 收取。您的方案會自動續訂，直到您取消為止；我們會在每次收款前通知您。針對直接扣款，您可以在扣款日起 8 週內，依據您與銀行的協議條款向銀行申請退款。此條款不適用於您現在透過 ${ IDEAL_WERO_BRAND_NAME } 進行的付款。"
       ]
     },
     "Payments.info": {
       "Credit for the unused portion of your previous plan subscription": [
-        "您之前訂購授權方案裡未使用部分的餘額"
+        "先前方案訂閱未使用部分的可用額度"
       ],
       "Credits will be added to your balance": [
-        "可用額度將會增加到您的餘額"
+        "可用額度將加入您的餘額"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "變更帳單地址可能會影響日後發票的稅額。"
       ]
     },
     "Payments.ModificationWarning": {
       "Are you sure you want to proceed?": [
-        "您確定您要繼續嗎？"
+        "您確定要繼續嗎？"
       ],
       "If you choose to modify your ${ planTitle } plan, you may lose access to some features.": [
-        "若您選擇修改您的 ${ planTitle } 方案，可能會失去對某些功能的存取權。"
+        "若您選擇修改 ${ planTitle } 方案，可能會失去部分功能的存取權。"
       ],
       "Keep ${ planTitle }": [
         "保留 ${ planTitle }"
@@ -4752,17 +5066,17 @@
         "是的，我確定"
       ],
       "Your plan includes this feature already.": [
-        "您的方案以包含此功能。"
+        "您的方案已包含此功能。"
       ]
     },
     "Payments.plan_name": {
       "Free": [
-        "免費"
+        "Free"
       ]
     },
     "Payments.Renewal price dependent on VAT number": {
       "Renewal price is dependent on the billing region and ABN.": [
-        "續訂價格取決於計費區域和 EIN。"
+        "續訂價格取決於計費區域和 ABN。"
       ],
       "Renewal price is dependent on the billing region and Business Number.": [
         "續訂價格取決於計費區域和商務號碼。"
@@ -4775,11 +5089,14 @@
       ]
     },
     "Payments.Saved payment method details": {
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay：卡號結尾為 ${ Last4 }"
+      ],
       "Bank transfer - ${ iban }": [
-        "匯款 - ${ iban }"
+        "銀行轉帳 - ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
-        "Google Pay - 卡片於 ${ Last4 } 結束"
+        "Google Pay - 卡號結尾為 ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -4787,7 +5104,7 @@
         "透過確認此付款，您授權 ${ BRAND_NAME } 和我們的支付服務提供者 Stripe 指示您的銀行從您的帳戶中扣款。根據您與銀行達成的協議條件，您可以在扣款日起 8 週內獲得退款。"
       ],
       "Street address, postal code, and city": [
-        "地址，郵政區碼，及城市"
+        "街道地址、郵遞區號及城市"
       ]
     },
     "Payments.VAT number name": {
@@ -4807,10 +5124,10 @@
         "新增增值稅編號（VAT）"
       ],
       "Business Number": [
-        "營業人統一編號"
+        "商業號碼"
       ],
       "EIN": [
-        "僱主身份識別號碼（EIN）"
+        "EIN"
       ],
       "VAT number": [
         "增值稅編號（VAT）"
@@ -4821,22 +5138,22 @@
         "您的聯絡方式"
       ],
       "Anderson": [
-        "安德松"
+        "陳"
       ],
       "Anything you'd like us to know": [
         "您有沒有什麼想讓我們知道的？"
       ],
       "Anytown": [
-        "城鎮"
+        "台北市"
       ],
       "Company name": [
         "公司名稱"
       ],
       "Confirm passphrase or leave empty": [
-        "確認密碼片語或留空"
+        "確認助記詞或留空"
       ],
       "Cortex Inc.": [
-        "Cortex Inc。"
+        "Cortex Inc."
       ],
       "E.g., ": [
         "例如： "
@@ -4845,13 +5162,13 @@
         "輸入名稱"
       ],
       "Enter a passphrase or leave empty": [
-        "輸入密碼片語或留空"
+        "輸入助記詞或留空"
       ],
       "Gift code": [
         "禮品代碼"
       ],
       "Main street 12": [
-        "街道名稱 12"
+        "中正路 12 號"
       ],
       "Organization name": [
         "組織名稱"
@@ -4860,13 +5177,13 @@
         "密碼"
       ],
       "Please describe the problem and include any error messages": [
-        "請描述問題並附上相關的錯誤訊息 (如有)"
+        "請描述問題，並附上任何錯誤訊息"
       ],
       "Please select a country": [
-        "請選擇一個國家"
+        "請選取國家"
       ],
       "Please select the main reason": [
-        "請選擇主要原因"
+        "請選取主要原因"
       ],
       "Postal code": [
         "郵遞區號"
@@ -4878,13 +5195,13 @@
         "搜尋"
       ],
       "Search parent folder": [
-        "搜尋資料夾主目錄"
+        "搜尋上層資料夾"
       ],
       "Select": [
         "選取"
       ],
       "Select a provider": [
-        "選擇一個供應商"
+        "選取供應商"
       ],
       "Select a reason": [
         "選取理由"
@@ -4893,13 +5210,16 @@
         "選擇國家"
       ],
       "Select state": [
-        "請選州"
+        "選取州"
       ],
       "Thomas": [
-        "湯姆斯"
+        "柏翰"
       ],
       "Your organization name": [
         "貴組織名稱"
+      ],
+      "your-organization": [
+        "your-organization"
       ],
       "yourdomain.com": [
         "yourdomain.com"
@@ -4910,15 +5230,15 @@
     },
     "Plan description": {
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }.": [
-        "您的頂級質子版服務源自於 ${ BRAND_NAME } 、 ${ MAIL_SHORT_APP_NAME } 、 ${ CALENDAR_SHORT_APP_NAME } 、 ${ DRIVE_SHORT_APP_NAME } 、 ${ VPN_SHORT_APP_NAME } 和 ${ PASS_SHORT_APP_NAME }。"
+        "來自 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ CALENDAR_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME } 及 ${ PASS_SHORT_APP_NAME } 的所有進階版功能。"
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
-        "您的頂級質子版服務源自於 ${ BRAND_NAME } 、 ${ MAIL_SHORT_APP_NAME } 、 ${ PASS_SHORT_APP_NAME } 、 ${ VPN_SHORT_APP_NAME } 、 ${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME }"
+        "來自 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 及 ${ CALENDAR_SHORT_APP_NAME } 的所有進階版功能"
       ]
     },
     "Plans": {
       "${ cycle } month": [
-        "${ cycle }個月"
+        "${ cycle } 個月"
       ]
     },
     "plus_block": {
@@ -4926,13 +5246,13 @@
         "身為一位 **${ currentPlanTitle }** 訂閱者，您可透過升級至 **${ upsellPlanTitle }** 方案以解鎖 **${ unlockPlanTitle }** 和更多 ${ BRAND_NAME } 服務。"
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
-        "更多 ${ BRAND_NAME } 服務。${ br } 一個簡單的訂購授權。"
+        "更多 ${ BRAND_NAME } 服務。${ br }一個簡單的訂閱。"
       ],
       "Stay on ${ currentPlanTitle }": [
-        "保持 ${ currentPlanTitle } 方案"
+        "繼續使用 ${ currentPlanTitle }"
       ],
       "Upgrade to ${ upsellPlanTitle }": [
-        "升級至${ upsellPlanTitle }"
+        "升級至 ${ upsellPlanTitle }"
       ]
     },
     "Provider option": {
@@ -4960,20 +5280,20 @@
         "在您的裝置上找不到可用的相機"
       ],
       "Could not run QR code reader": [
-        "無法執行二維碼閱讀器"
+        "無法執行 QR Code 閱讀器"
       ],
       "You need to grant camera permission to be able to activate QRCode scanner": [
-        "您需要授予相機權限才能啟用二維碼掃描器"
+        "您需要授予相機權限才能啟用 QR Code 掃描器"
       ]
     },
     "QRCode reader": {
       "Loading QRCode reader": [
-        "正在載入二維碼閱讀器"
+        "正在載入 QR Code 閱讀器"
       ]
     },
     "Receive bitcoin": {
       "Below is the last generated Bitcoin address. For better privacy, use a different address for each transaction.": [
-        "下方是上次產生的 Bitcoin 地址。為了獲得更好的隱私，請為每筆交易使用不同的地址。"
+        "下方是最近產生的 Bitcoin 位址。為了獲得更好的隱私，請為每筆交易使用不同的位址。"
       ],
       "Receive Bitcoin": [
         "接收 Bitcoin"
@@ -4981,16 +5301,19 @@
     },
     "Recipient details": {
       "Bitcoin address copied to clipboard": [
-        "Bitcoin 地址已複製到剪貼簿"
+        "Bitcoin 位址已複製到剪貼簿"
       ],
       "BTC address": [
-        "比特幣位址"
+        "BTC 位址"
       ],
       "External recipient": [
         "外部收件者"
       ]
     },
     "Role": {
+      "Organization Admin": [
+        "組織管理員"
+      ],
       "Security Admin": [
         "安全管理員"
       ],
@@ -5015,7 +5338,7 @@
     },
     "Select search results": {
       "Check your spelling or select a country from the list.": [
-        "請檢查拼字，或從清單中選擇一個國家。"
+        "請檢查拼字，或從清單中選取國家。"
       ],
       "No results found": [
         "查無結果"
@@ -5023,27 +5346,27 @@
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "退出"
+        "登出"
       ],
       "Stay signed in": [
-        "保存登錄"
+        "保持登入"
       ]
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining }小時"
+        "${ gracePeriodHoursRemaining } 小時"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } 現在可用。"
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "若您在重設密碼前登出，您可能會遺失對您帳號的存取權。"
+        "若您在重設密碼前登出，可能會失去帳號的存取權。"
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "若您並未重設密碼而登出，您可能會遺失對您帳號的存取權。"
+        "若您未重設密碼就登出，可能會失去帳號的存取權。"
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "您將可以在${ boldTimeLeft }重設您的密碼。"
+        "您將可以在 ${ boldTimeLeft } 後重設密碼。"
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5084,7 +5407,7 @@
         "簽署訊息"
       ],
       "Signature": [
-        "簽名檔"
+        "簽名"
       ],
       "Signing type": [
         "簽署類型"
@@ -5098,7 +5421,7 @@
     },
     "specialoffer: Deal details": {
       "Highest VPN speed": [
-        "業界最高 VPN 速率"
+        "最高 VPN 速度"
       ],
       "Premium ${ appName1 }": [
         "進階版 ${ appName1 }"
@@ -5107,7 +5430,7 @@
         "進階版 ${ appName1 } 與 ${ appName2 }"
       ],
       "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }": [
-        "進階 ${ appName1 }、${ appName2 } 與 ${ appName3 }"
+        "進階版 ${ appName1 }、${ appName2 } 與 ${ appName3 }"
       ],
       "Secure streaming": [
         "安全的串流"
@@ -5115,7 +5438,7 @@
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "查看訂購授權"
+        "前往訂閱方案"
       ],
       "Upgrade": [
         "升級"
@@ -5129,12 +5452,12 @@
         "登入您的組織"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "您將被重新導向至您的第三方單一登入提供者。"
+        "您將被重新導向至第三方 SSO 提供者。"
       ]
     },
     "State": {
       "Canceling your subscription, please wait": [
-        "正將您的訂購授權取消，請稍候"
+        "正在取消您的訂閱，請稍候"
       ]
     },
     "Storage": {
@@ -5152,27 +5475,27 @@
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "儲存${ BRAND_NAME }${ MAIL_SHORT_APP_NAME },${ CALENDAR_SHORT_APP_NAME },${ CONTACTS_SHORT_APP_NAME }及${ PASS_SHORT_APP_NAME }生成的資料"
+        "儲存空間用於存放 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ CALENDAR_SHORT_APP_NAME }、${ CONTACTS_SHORT_APP_NAME } 及 ${ PASS_SHORT_APP_NAME } 產生的資料"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "最多至 ${ totalStorageSize } 儲存空間"
+        "最多 ${ totalStorageSize } 的 Drive 儲存空間"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "最多至 ${ totalStorageSize } 郵件儲存空間"
+        "最多 ${ totalStorageSize } 的 Mail 儲存空間"
       ]
     },
     "storage_split: info": {
       "${ app } storage": [
-        "${ app }儲存"
+        "${ app } 儲存空間"
       ],
       "${ app } storage used": [
         "已使用 ${ app } 儲存空間"
       ],
       "${ storage } ${ percentage }% full": [
-        "${ storage }${ percentage }% 滿"
+        "${ storage } ${ percentage }% 已滿"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "若降級，您將失去以下好處。您確定您想要繼續嗎？"
+        "若降級，您將失去以下好處。您確定要繼續嗎？"
       ],
       "For all ${ BRAND_NAME } services": [
         "所有 ${ BRAND_NAME } 服務"
@@ -5181,39 +5504,39 @@
         "已使用的儲存空間"
       ],
       "You still have **${ daysRemaining }** day left on your **${ currentPlanName }** plan.": [
-        "您的**${ currentPlanName }** 方案尚餘 **${ daysRemaining }** 天。"
+        "您的 **${ currentPlanName }** 方案尚餘 **${ daysRemaining }** 天。"
       ],
       "Your ${ appStorage } is almost full": [
         "您的 ${ appStorage } 快滿了"
       ],
       "Your ${ appStorage } is full": [
-        "您的${ appStorage }已滿"
+        "您的 ${ appStorage } 已滿"
       ],
       "Your storage is full": [
         "您的儲存空間已滿"
       ],
       "You’ll lose access to ${ gb } storage and priority support.": [
-        "您將失去存取${ gb }儲存和優先支援。"
+        "您將無法再使用 ${ gb } 儲存空間和優先支援。"
       ],
       "You’ll lose access to additional storage, email addresses, aliases, calendars, as well as priority support.": [
-        "您將喪失以下功能：儲存空間、電子郵件地址、別名、行事曆與我們的全力支援。"
+        "您將無法再使用額外的儲存空間、電子郵件地址、別名、行事曆，以及優先支援。"
       ],
       "You’ll lose access to the highest VPN speed, protection for 10 devices, high-speed streaming, ad-blocker and malware protection, as well as priority support.": [
-        "您將失去存取至最高速的VPN，保護10台裝置，高速串流，廣告攔截和惡意軟體防護及優先支援。"
+        "您將無法再使用最高的 VPN 速度、10 部裝置的防護、高速串流、廣告攔截程式與惡意軟體防護，以及優先支援。"
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "您將不能使用我們的無限密碼記錄、無限的 hide-my-email 別名、高達20個密碼保險箱與我們的全力支援。"
+        "您將無法再使用無限的登入資料與筆記、無限的 hide-my-email 別名、20 個保管庫，以及優先支援。"
       ]
     },
     "Subscription attribute": {
       "${ n } free VPN connection per user": [
-        "每一位用戶${ n }個免費VPN連線"
+        "每位使用者 ${ n } 個免費 VPN 連線"
       ],
       "${ n } high-speed VPN connection": [
-        "${ n } 個極飆速 VPN 連線"
+        "${ n } 個高速 VPN 連線"
       ],
       "${ n } high-speed VPN connection per user": [
-        "${ n } 組極飆速 VPN 連線 / 每一位使用者"
+        "${ n } 個高速 VPN 連線/每位使用者"
       ],
       "${ n } VPN connection": [
         "${ n } 個 VPN 連線"
@@ -5223,31 +5546,43 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "若為 Apple App Store：請登入您的 Apple App Store 帳號，然後選取 ${ subscriptions }。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play：請登入您的 Play 商店帳號，然後點選 ${ subscriptions }。"
+      ],
       "Got it": [
         "明白"
       ],
       "Just sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "請登入您的 Apple App Store 帳號，然後選取「${ subscriptions }」。"
+        "只需登入您的 Apple App Store 帳號，然後選取「${ subscriptions }」。"
       ],
       "Just sign in to your Play Store account, then press ${ subscriptions }.": [
         "請登入您的 Play 商店帳號，然後按一下「${ subscriptions }」。"
       ],
       "Manage your subscription on ${ subscriptionManager }": [
-        "在 ${ subscriptionManager } 中管理您的訂購授權"
+        "在 ${ subscriptionManager } 中管理訂閱"
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "在 Google Play 和 Apple App Store 管理訂閱"
       ],
       "Subscriptions": [
-        "訂購授權"
+        "訂閱"
       ],
       "Your plan was purchased using an Android app. So to make changes to your plan or update your payment details, you’ll need to go to the Google Play Store.": [
-        "您的方案乃購自 Android 應用程式。若要更改您的方案或更新您的付款詳情，請移至 Google Play 商店。"
+        "您的方案是透過 Android 應用程式購買的。若要更改方案或更新付款詳細資料，請移至 Google Play 商店。"
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "您的方案乃購自 iOS 應用程式。若要更改您的方案或更新您的付款詳情，請移至 Apple App Store。"
+        "您的方案是透過 iOS 應用程式購買的。若要更改方案或更新付款詳細資料，請移至 Apple App Store。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "您的方案是透過 Android 和 iOS 應用程式購買的。因此，若要變更方案或更新付款詳細資料，請前往購買各方案時使用的商店。"
       ]
     },
     "subscription downgrading info": {
       "The subscription will be downgraded at the end of the billing cycle.": [
-        "此訂閱將於繳款單週期末被降級"
+        "訂閱將於帳單週期結束時降級。"
       ]
     },
     "Subscription length": {
@@ -5257,24 +5592,24 @@
     },
     "Subscription price": {
       "For ${ totalPrice }": [
-        "為期 ${ totalPrice }"
+        "費用為 ${ totalPrice }"
       ]
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } 可用空間 / 每位使用者"
+        "每位使用者 ${ planMaxSpace } 儲存空間"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
-        "${ planName } 為您提供所有應用程式、所有功能、搶先體驗新版本，以及您掌握資料及其安全性所需的一切。"
+        "${ planName } 提供所有應用程式、所有功能、新版本的搶先體驗，以及掌握資料與其安全性所需的一切。"
       ],
       "${ planNumberOfDomains } custom email domain": [
-        "${ planNumberOfDomains }個電郵網域名稱"
+        "${ planNumberOfDomains } 個自訂電子郵件網域"
       ],
       "${ planNumberOfEmails } email address": [
-        "${ planNumberOfEmails }個電郵位址"
+        "${ planNumberOfEmails } 個電子郵件地址"
       ],
       "Folders, labels, and custom filters": [
-        "資料夾，標籤和自訂過濾規則"
+        "資料夾、標籤和自訂篩選"
       ],
       "Priority support": [
         "優先支援"
@@ -5300,17 +5635,17 @@
         "保留自動付款"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。再者，若您忘記手動進行付款，且所有付款方法的自動付款都已停用，我們可能會降級您的帳號，將導致失去許多功能。"
+        "我們的系統將不再以此付款方式自動向您收費，但您的訂閱仍會在帳單週期結束時續約。若您想降級或變更訂閱，仍須在帳單週期結束前自行辦理。此外，若您忘記手動付款，且所有付款方式的自動付款皆已停用，我們可能會自動降級您的帳號，導致您失去許多功能。"
       ]
     },
     "Subscription saving": {
       "Save ${ priceString }": [
-        "降價 ${ priceString }"
+        "省下 ${ priceString }"
       ]
     },
     "Success": {
       "Billing details updated": [
-        "帳單詳情已更新"
+        "帳單詳細資料已更新"
       ],
       "Code sent to ${ methodTo }": [
         "驗證碼已發送至 ${ methodTo }"
@@ -5319,7 +5654,7 @@
         "已複製到剪貼簿"
       ],
       "Email address copied to clipboard": [
-        "電郵位址已複製到剪貼簿"
+        "電子郵件地址已複製到剪貼簿"
       ],
       "Payment method added": [
         "付款方式已加入"
@@ -5331,7 +5666,7 @@
         "設定已儲存"
       ],
       "Problem reported": [
-        "以回報問題"
+        "問題已回報"
       ],
       "Signature copied to clipboard": [
         "簽名已複製到剪貼簿"
@@ -5340,7 +5675,7 @@
         "驗證成功"
       ],
       "You have successfully canceled your subscription.": [
-        "您已完成取消訂購授權。"
+        "您已成功取消訂閱。"
       ]
     },
     "Suffix": {
@@ -5348,7 +5683,7 @@
         "/月"
       ],
       "/user per month": [
-        "/ 每使用者每月"
+        "/每位使用者每月"
       ]
     },
     "Suffix for price": {
@@ -5356,7 +5691,7 @@
         "每月"
       ],
       "per user per month": [
-        "每月每位用戶"
+        "每月每位使用者"
       ]
     },
     "Sweep paper wallet": {
@@ -5370,13 +5705,13 @@
         "確認並匯入"
       ],
       "Continue": [
-        "下一步"
+        "繼續"
       ],
       "Import paper wallet": [
         "匯入紙錢包"
       ],
       "Invalid private key": [
-        "無效的私鑰"
+        "無效的私有金鑰"
       ],
       "No funds available": [
         "無可用資金"
@@ -5410,13 +5745,13 @@
     },
     "Title": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }訂閱撰寫扳手"
+        "${ BRAND_NAME } 抄寫寫作助理"
       ],
       "${ feature } is now active": [
-        "${ feature }現在為起用狀態"
+        "${ feature } 現已啟用"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
+        "${ LUMO_SHORT_APP_NAME } 寫作助理"
       ],
       "Account restricted": [
         "帳號已受限制"
@@ -5425,7 +5760,7 @@
         "帳號暫時鎖定"
       ],
       "Add credit/debit card": [
-        "加入信用卡/扣帳卡"
+        "加入信用卡/簽帳金融卡"
       ],
       "Add user": [
         "加入使用者"
@@ -5440,28 +5775,34 @@
         "您確定嗎？"
       ],
       "Auto-deletion is active": [
-        "自動刪除為起用狀態"
+        "自動刪除已啟用"
       ],
       "Billing cycle": [
-        "繳款單週期"
+        "帳單週期"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
-        "取消 ${ MAIL_SHORT_APP_NAME } 訂購授權"
+        "取消 ${ MAIL_SHORT_APP_NAME } 訂閱"
       ],
       "Cancel subscription?": [
-        "取消訂購授權?"
+        "取消訂閱？"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Card verification": [
-        "信用卡驗證"
+        "卡片驗證"
       ],
       "Collaborate on documents": [
-        "於文件上合作"
+        "協作文件"
+      ],
+      "Confirm your subdomain": [
+        "確認您的子網域"
       ],
       "Connect apps and devices": [
         "連線應用程式和裝置"
       ],
       "Connect to video conferencing": [
-        "連接視訊會議"
+        "連線至視訊會議"
       ],
       "Connect your custom domain": [
         "連線您的自訂網域"
@@ -5472,8 +5813,14 @@
       "Coupon": [
         "優惠券"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "建立您的 ${ BRAND_NAME } 子網域"
+      ],
       "Currency": [
         "貨幣"
+      ],
+      "Do you already own a domain?": [
+        "您已經擁有網域了嗎？"
       ],
       "Downgrade account": [
         "降級帳號"
@@ -5485,10 +5832,10 @@
         "編輯帳單地址"
       ],
       "Edit credit/debit card": [
-        "編輯信用卡/扣帳卡"
+        "編輯信用卡/簽帳金融卡"
       ],
       "Enable advanced account protection": [
-        "啟用進階帳戶保護"
+        "啟用進階帳號保護"
       ],
       "Enhance security with 2FA": [
         "透過雙重驗證強化安全性"
@@ -5506,13 +5853,13 @@
         "前往設定和復原金鑰"
       ],
       "Help and feedback": [
-        "尋求協助與反映意見"
+        "協助與意見回饋"
       ],
       "Help center": [
         "說明中心"
       ],
       "Human verification": [
-        "真人身分驗證"
+        "真人驗證"
       ],
       "Invalid verification code": [
         "驗證碼無效"
@@ -5545,19 +5892,22 @@
         "重新傳送驗證碼"
       ],
       "Request sent": [
-        "已送出需求"
+        "已送出請求"
       ],
       "Reverse charge not supported": [
-        "不支援倒退修改"
+        "不支援反向收費"
       ],
       "Select a plan": [
-        "請選擇一個方案"
+        "選取方案"
       ],
       "Set recovery methods": [
         "設定復原方式"
       ],
       "Set up email forwarding": [
-        "設定電子郵件轉發"
+        "設定電子郵件轉寄"
+      ],
+      "Set up your email domain": [
+        "設定您的電子郵件網域"
       ],
       "Set up your organization": [
         "設定您的組織"
@@ -5572,28 +5922,28 @@
         "簡化電子郵件發送"
       ],
       "Simplify password management": [
-        "簡化的密碼管理器"
+        "簡化密碼管理"
       ],
       "Special offer": [
         "特別優惠"
       ],
       "Summary": [
-        "總結"
+        "摘要"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
-        "啟用${ DARK_WEB_MONITORING_NAME }"
+        "啟用 ${ DARK_WEB_MONITORING_NAME }"
       ],
       "Two-factor authentication": [
-        "兩步驟驗證"
+        "雙重身分驗證"
       ],
       "Upgrade complete!": [
         "升級完成！"
       ],
       "Upload and share files": [
-        "上傳並共享檔案"
+        "上載並共享檔案"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
-        "使用 ${ VPN_SHORT_APP_NAME } 為了資料隱私"
+        "使用 ${ VPN_SHORT_APP_NAME } 維護資料隱私"
       ],
       "Verification failed": [
         "驗證失敗"
@@ -5608,19 +5958,22 @@
         "正在驗證您的付款..."
       ],
       "Wallet": [
-        "我的錢包"
+        "錢包"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "歡迎使用 ${ BRAND_NAME } 商務版"
       ],
       "You can now create unlimited folders and labels": [
-        "您現在可創建無上限標籤和資料夾"
+        "您現在可以建立無限的資料夾和標籤"
       ],
       "Your plan": [
         "您的方案"
       ],
       "Your shorter address is now ready": [
-        "您的短地址已完成"
+        "您更短的位址已準備就緒"
+      ],
+      "Your subdomain is ready": [
+        "子網域已準備就緒"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5629,17 +5982,35 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "新增資料復原方法，以便在忘記密碼時解鎖您的資料。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "新增復原用電子郵件或電話號碼，以便在忘記密碼時重設密碼。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "建立復原短語，以便在忘記密碼時復原您的資料。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "產生復原短語，以保護您的帳號免於資料遺失。"
+      ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
-        "若您已購買或從我們的支援團隊收到禮品代碼，您可在此輸入。"
+        "若您已購買或從我們的支援團隊收到禮品代碼，可在此輸入。"
       ],
       "Instant AI assistance, human expert on hand!": [
         "即時 AI 協助，真人專家隨時待命！"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分資料已鎖定。請使用復原方法解鎖。"
+      ],
       "The new subscription cycle starts on ${ formattedTime }": [
-        "新的訂購授權週期開始在${ formattedTime }"
+        "新的訂閱週期將於 ${ formattedTime } 開始"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的復原檔案已過期。請下載新的復原檔案，以便仍可復原您的資料。"
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
-        "您的復原短語已過時。取得一個新的以確保您復原您的資料。"
+        "您的復原短語已過時。請取得新的復原短語，以便仍可復原資料。"
       ]
     },
     "tooltip": {
@@ -5647,24 +6018,24 @@
         "${ LUMO_APP_NAME }: 尊重您隱私的 AI 助理"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }：在您的所有裝置上安全登入。包含無限別名、分享、整合 2FA 等。"
+        "${ PASS_APP_NAME }：在您的所有裝置上安全登入。包含無限別名、分享、整合雙重驗證等。"
       ]
     },
     "Unknown sender": {
       "Add a name so you can remember who it was from.": [
-        "新增名稱，以便您記住款項來源。"
+        "新增名稱，以便您記住寄件者是誰。"
       ],
       "Add their email address or leave empty": [
-        "新增他們的電子郵件地址或留空"
+        "新增寄件者的電子郵件地址或留空"
       ],
       "Add their email address to save as contact": [
-        "新增他們的電子郵件地址以儲存為聯絡人"
+        "新增寄件者的電子郵件地址以儲存為聯絡人"
       ],
       "Email address": [
-        "電子郵件位址"
+        "電子郵件地址"
       ],
       "Email address is invalid": [
-        "電子郵件位址無效"
+        "電子郵件地址無效"
       ],
       "Give a name to this sender": [
         "為此寄件者命名"
@@ -5706,8 +6077,17 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "此使用者下次登入時將取得管理員權限。"
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "升級到支援使用管理員角色的方案。"
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "以其他使用者身分登入時，無法變更組織管理員角色。請登入自己的帳號以進行變更。"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "您無法變更自己的角色。請洽其他管理員代為變更。"
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "一旦使用者接受邀請，您便能分配角色。"
@@ -5718,7 +6098,72 @@
         "密碼至少必須包含 ${ MIN_PASSWORD_LENGTH } 個字元"
       ],
       "Try a shorter username (${ n } character max)": [
-        "請輸入一個更短的使用者名稱 (${ n } characters max)"
+        "請嘗試使用更短的使用者名稱（最多 ${ n } 個字元）"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位使用者 ${ devicesPerUser }"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量的 ${ VPN_APP_NAME } 伺服器層級：每部伺服器的共享人數少得多，並使用 ${ BRAND_NAME } 自有的 IP 位址。快速連線會在可用時自動選取這些伺服器。"
+      ],
+      "Calendars": [
+        "行事曆"
+      ],
+      "Custom email domains": [
+        "自訂電子郵件網域"
+      ],
+      "Email addresses": [
+        "電子郵件地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 別名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "名稱源自 2014年讓 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以實現的群眾募資支持者。所有 ${ BRAND_NAME } 進階版服務，都在一個方案中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新的 ${ BRAND_NAME } 服務，不另收費"
+      ],
+      "Password vaults": [
+        "密碼保管庫"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "進階版 Mail、Calendar、Drive 與 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "儲存空間"
+      ],
+      "Subscribers only": [
+        "僅限訂閱者"
+      ],
+      "Ultra servers": [
+        "Ultra 伺服器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 伺服器，專為您保留"
+      ],
+      "Unlimited": [
+        "無限"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "使用者"
+      ],
+      "VPN devices at once": [
+        "可同時連線的 VPN 裝置"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -5732,18 +6177,18 @@
         "價格太貴了"
       ],
       "Other": [
-        "其他"
+        "其它"
       ]
     },
     "VPN Plan Feature": {
       "${ n } device": [
-        "${ n } 臺裝置"
+        "${ n } 部裝置"
       ],
       "${ n } server": [
-        "${ n } 臺伺服器"
+        "${ n }+ 臺伺服器"
       ],
       "${ n } VPN connection": [
-        "${ n } 條VPN連線"
+        "${ n } 條 VPN 連線"
       ],
       "${ numberOfCountries } country": [
         "${ numberOfCountries } 個國家"
@@ -5752,10 +6197,10 @@
         "${ numberOfServers } 臺伺服器，橫跨 ${ numberOfCountries }+ 個國家"
       ],
       "${ numberOfServers } in ${ numberOfCountries } country": [
-        "分布於 ${ numberOfCountries } 國家的 ${ numberOfServers } 台伺服器"
+        "分布於 ${ numberOfCountries } 個國家的 ${ numberOfServers }"
       ],
       "Auto-selects from ${ numberOfCountries } country": [
-        "從 ${ numberOfCountries } 國家自動選擇"
+        "從 ${ numberOfCountries } 個國家自動選擇"
       ],
       "Servers in ${ numberOfCountries }+ country": [
         "伺服器遍布 ${ numberOfCountries }+ 國家"
@@ -5771,7 +6216,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "直達 Secure Core 伺服器、極速 P2P/BitTorrent 下載、匿名連接 VPN、Tor路由以及其它更多功能。"
+        "存取 Secure Core 伺服器、快速 P2P/BitTorrent 下載、Tor over VPN，以及更多功能。"
       ]
     },
     "Wallet": {
@@ -5782,7 +6227,7 @@
         "關閉"
       ],
       "Continue": [
-        "下一步"
+        "繼續"
       ],
       "Could not fetch wallets data": [
         "無法擷取錢包資料"
@@ -5823,7 +6268,7 @@
         "將帳號新增到錢包時發生錯誤。請再試一次。"
       ],
       "If you want to receive Bitcoin via Email with multiple email addresses, then you need to create a wallet account for each email.": [
-        "如果您想透過多個電子郵件地址使用 Bitcoin (透過電子郵件) 接收比特幣，您需要為每個電子郵件建立一個錢包帳號。"
+        "如果您想使用 Bitcoin (透過電子郵件) 以多個電子郵件地址接收比特幣，則需要為每個電子郵件地址建立一個錢包帳號。"
       ],
       "Name": [
         "名稱"
@@ -5860,13 +6305,13 @@
     },
     "Wallet buy": {
       "Missing bitcoin address. Please refresh and try again or contact support": [
-        "比特幣地址遺失。請重新整理後再試一次，或聯繫支援服務。"
+        "缺少比特幣位址。請重新整理並重試，或聯繫支援。"
       ],
       "Missing country. Please refresh and try again or contact support": [
-        "缺少國家/地區資訊。請重新整理並重試，或聯繫支援部門"
+        "缺少國家。請重新整理並重試，或聯繫支援。"
       ],
       "Missing quote. Please refresh and try again or contact support": [
-        "缺少報價。請重新整理並重試，或聯繫支援部門"
+        "缺少報價。請重新整理並重試，或聯繫支援。"
       ]
     },
     "wallet dashboard": {
@@ -5896,10 +6341,10 @@
     },
     "Wallet deletion": {
       "Are you sure you want to delete \"${ wallet.Wallet.Name }\"": [
-        "您確定要刪除「${ wallet.Wallet.Name }」"
+        "您確定要刪除「${ wallet.Wallet.Name }」嗎？"
       ],
       "Are you sure you want to delete this wallet": [
-        "您確定要刪除此錢包"
+        "您確定要刪除此錢包嗎？"
       ]
     },
     "Wallet discover": {
@@ -5913,7 +6358,7 @@
         "探索"
       ],
       "Secure your wallet": [
-        "確保您的 wallet 安全"
+        "確保錢包安全"
       ],
       "Set up 2FA to secure your account": [
         "設定雙重驗證以保護您的帳號"
@@ -5921,7 +6366,7 @@
     },
     "Wallet header": {
       "Secure your wallet": [
-        "確保您的 wallet 安全"
+        "確保錢包安全"
       ],
       "The passphrase is incorrect. Please try again.": [
         "助記詞不正確。請再試一次。"
@@ -5933,10 +6378,10 @@
         "升級"
       ],
       "View change addresses": [
-        "檢視找零地址"
+        "檢視找零位址"
       ],
       "View receive addresses": [
-        "檢視接收地址"
+        "檢視接收位址"
       ],
       "We are having trouble opening your wallet. Please refresh the page or try again later.": [
         "我們在開啟您的錢包時遇到問題。請重新整理網頁或稍後再試。"
@@ -5954,7 +6399,7 @@
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "錢包助記詞是您建立的額外密碼，用於為您的加密貨幣錢包增添安全性。它與您的種子短語協同工作。請安全儲存它，因為丟失它可能會讓您無法存取錢包。"
+        "錢包助記詞是您建立的額外密碼，用於為加密貨幣錢包增添安全性。它與種子短語協同工作。請安全儲存它，因為遺失它可能會導致無法存取錢包。"
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
         "錢包種子短語是由您的錢包產生、包含 12 到 24 個單字的序列。它可作為主金鑰，讓您能復原您的資金。請安全保管，切勿與他人共享，因其可用於存取您的資金。"
@@ -5971,16 +6416,16 @@
         "關閉"
       ],
       "Email address": [
-        "電子郵件位址"
+        "電子郵件地址"
       ],
       "Email address is not valid": [
-        "電郵位址無效"
+        "電子郵件地址無效"
       ],
       "Email address is required": [
-        "電郵位址為必填"
+        "電子郵件地址為必填"
       ],
       "Invitation sent to ${ email }": [
-        "邀請函以發送至 ${ email }"
+        "邀請函已傳送至 ${ email }"
       ],
       "Invite your friends and family to ${ WALLET_APP_NAME } so you can all send Bitcoin via Email.": [
         "邀請您的親友加入 ${ WALLET_APP_NAME }，以便大家都能使用 Bitcoin (透過電子郵件) 進行傳送。"
@@ -5992,7 +6437,7 @@
         "現在不要"
       ],
       "Please let them know to check their email and follow the instruction to set up their ${ WALLET_APP_NAME } with Bitcoin via Email.": [
-        "請通知他們檢查電子郵件，並按照指示透過電子郵件設定他們的 ${ WALLET_APP_NAME } 與 Bitcon。"
+        "請告知他們檢查電子郵件，並依照指示使用 Bitcoin (透過電子郵件) 設定他們的 ${ WALLET_APP_NAME }。"
       ],
       "Send invite email now": [
         "立即傳送邀請電子郵件"
@@ -6001,16 +6446,16 @@
         "感謝支持 ${ WALLET_APP_NAME }！"
       ],
       "This email can receive Bitcoin via Email": [
-        "此電子郵件可以透過 Bitcoin (透過電子郵件) 接收比特幣"
+        "此電子郵件可以接收 Bitcoin (透過電子郵件)"
       ],
       "Warning: the recipient will not be able to send Bitcoin via Email to this email.": [
-        "警告：收件者將無法使用 Bitcoin (透過電子郵件) 傳送比特幣至此電子郵件。"
+        "注意：收件者將無法傳送 Bitcoin (透過電子郵件) 至此電子郵件。"
       ],
       "You need to select an email to send from": [
         "您需要選取用來傳送的電子郵件"
       ],
       "Your email (visible to recipient)": [
-        "您的電子郵件 (對收件者可見)"
+        "您的電子郵件（對收件者可見）"
       ],
       "Your friend's email": [
         "您朋友的電子郵件"
@@ -6018,7 +6463,7 @@
     },
     "Wallet invites": {
       "Invite your friends": [
-        "邀請您的好友"
+        "邀請好友"
       ]
     },
     "Wallet passphrase": {
@@ -6067,22 +6512,22 @@
         "立即刪除錢包"
       ],
       "Display name (optional)": [
-        "顯示名稱 (選填)"
+        "顯示名稱（選填）"
       ],
       "Email": [
-        "電子信箱"
+        "電子郵件"
       ],
       "Email address": [
-        "電子郵件位址"
+        "電子郵件地址"
       ],
       "Email address created": [
         "電子郵件地址已建立"
       ],
       "Email address is invalid": [
-        "電子郵件位址無效"
+        "電子郵件地址無效"
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, we recommend using this primary BTC account without enabling Receive Bitcoin via Email and transacting with your other BTC accounts with Receive Bitcoin via Email enabled. This will improve your blockchain privacy by keeping BTC in this account separate from any BTC that you receive automatically.": [
-        "對於大多數人來說，這並不重要，因為他們是從信任的人那裡接收 BTC。但是，如果您對此感到擔憂，我們建議您使用此主 BTC 帳號，而不啟用「接收 Bitcoin (透過電子郵件)」，並在使用已啟用「接收 Bitcoin (透過電子郵件)」的其他 BTC 帳號進行交易。這將透過將此帳號中的 BTC 與您自動接收的任何 BTC 分開，從而提高您的區塊鏈隱私。"
+        "對於大多數人來說，這並不重要，因為他們是從信任的人那裡接收 BTC。但是，如果您對此感到擔憂，我們建議您使用此主要 BTC 帳號而不啟用「接收 Bitcoin (透過電子郵件)」，並在其它已啟用「接收 Bitcoin (透過電子郵件)」的 BTC 帳號中進行交易。這可將此帳號中的 BTC 與您自動接收的任何 BTC 分開，進而提升您的區塊鏈隱私。"
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, you can create a new BTC account so that the new BTC you receive is separated from your existing BTC.": [
         "對於大多數人來說，這並不重要，因為他們是從信任的人那裡接收 BTC。但是，如果您對此感到擔憂，您可以建立一個新的 BTC 帳號，以便您接收的新 BTC 與您現有的 BTC 分開。"
@@ -6103,7 +6548,7 @@
         "顯示公開金鑰 (XPUB)"
       ],
       "The Bitcoin blockchain is public, meaning every transaction is publicly visible. However, Bitcoin addresses are pseudonymous, meaning the sender and recipient identities are generally unknown.": [
-        "Bitcoin 區塊鏈是公開的，這意味著每筆交易都是公開可見的。然而，Bitcoin 地址是假名的，這意味著寄件者和收件者的身份通常是未知的。"
+        "Bitcoin 區塊鏈是公開的，這意味著每筆交易都是公開可見的。然而，Bitcoin 位址採用假名，這意味著寄件者和收件者的身分通常是未知的。"
       ],
       "View more": [
         "檢視更多"
@@ -6115,7 +6560,7 @@
         "錢包偏好設定"
       ],
       "When you receive Bitcoin via Email, the sender knows one of your Bitcoin addresses as well as your email. Due to Bitcoin's public blockchain, it is theoretically possible for a malicious sender to discover the existence of other BTC that you have if you send BTC from this account.": [
-        "當您透過電子郵件接收 Bitcoin 時，發送者不僅會知道您的電子郵件地址，也會知道您的 Bitcoin 地址。由於 Bitcoin 的區塊鏈是公開透明的，理論上，如果您從這個帳戶發送比特幣，惡意的發送者將有可能追查到您擁有的其他 Bitcoin。"
+        "當您透過電子郵件接收 Bitcoin 時，寄件者會知道您的其中一個 Bitcoin 位址，以及您的電子郵件。由於 Bitcoin 的區塊鏈是公開的，如果您從此帳號傳送 BTC，理論上惡意的寄件者有可能得知您持有其它 BTC。"
       ]
     },
     "Wallet preferences": {
@@ -6126,10 +6571,10 @@
         "預設貨幣"
       ],
       "For better privacy, we recommend ${ walletAccountCreation } for receiving Bitcoin via Email. ${ learnMore }.": [
-        "為了獲得更好的隱私，我們建議使用 ${ walletAccountCreation } 來接收 Bitcoin (透過電子郵件)。${ learnMore }。"
+        "為了獲得更好的隱私，我們建議 ${ walletAccountCreation } 來接收 Bitcoin (透過電子郵件)。${ learnMore }。"
       ],
       "Learn more": [
-        "了解更多"
+        "進一步瞭解"
       ],
       "Local currency": [
         "本地貨幣"
@@ -6143,10 +6588,10 @@
     },
     "Wallet Receive": {
       "Bitcoin address": [
-        "Bitcoin 地址"
+        "Bitcoin 位址"
       ],
       "For better privacy, generate a new address for each transaction.": [
-        "為了獲得更好的隱私，請為每筆交易產生一個新地址。"
+        "為了獲得更好的隱私，請為每筆交易產生一個新位址。"
       ],
       "Generate new address": [
         "產生新位址"
@@ -6169,10 +6614,10 @@
     },
     "Wallet receive": {
       "Address generation in progress": [
-        "正在產生地址"
+        "正在產生位址"
       ],
       "Copy Bitcoin address": [
-        "複製 Bitcoin 地址"
+        "複製 Bitcoin 位址"
       ]
     },
     "Wallet send": {
@@ -6189,16 +6634,16 @@
         "新增備註"
       ],
       "Add private note to myself": [
-        "為自己新增私密備註"
+        "為自己新增私有備註"
       ],
       "Address is neither a valid bitcoin or email address": [
-        "地址既不是有效的 Bitcoin 地址，也不是有效的電子郵件地址"
+        "位址既不是有效的 Bitcoin 位址，也不是有效的電子郵件地址"
       ],
       "Anonymous sender": [
-        "匿名發送者"
+        "匿名寄件者"
       ],
       "Bitcoin address signature could not be verified": [
-        "無法驗證 Bitcoin 地址簽名"
+        "無法驗證 Bitcoin 位址簽名"
       ],
       "Boost transaction": [
         "加速交易"
@@ -6207,16 +6652,16 @@
         "加速交易優先級"
       ],
       "By increasing the network fee, you can prioritize your transaction's speed, helping it get processed and confirmed faster.": [
-        "藉由提高網路費用，您可以優先提高您的交易速度，協助其更快速地完成處理與確認。"
+        "藉由提高網路費用，即可讓您的交易優先處理，協助其更快完成處理與確認。"
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
-        "無法使用二維碼掃描器。請檢查瀏覽器相容性"
+        "無法使用 QR Code 掃描器。請檢查瀏覽器相容性"
       ],
       "Confirm": [
         "確認"
       ],
       "Confirm and send": [
-        "確認並發送"
+        "確認並傳送"
       ],
       "Confirmation speed: ${ label }": [
         "確認速度：${ label }"
@@ -6240,7 +6685,7 @@
         "快速"
       ],
       "High priority": [
-        "首要優先順序"
+        "高優先順序"
       ],
       "How much are you sending?": [
         "您要傳送多少金額？"
@@ -6273,10 +6718,10 @@
         "其中一位收件者的金額低於最低限制金額"
       ],
       "Please grant camera permission to use QRCode scanner": [
-        "請授予相機權限以使用二維碼掃描器"
+        "請授予相機權限以使用 QR Code 掃描器"
       ],
       "Please setup an email address in your account settings in order to send messages": [
-        "請在您的帳戶設定中設定電子郵件地址，以便傳送訊息。"
+        "請在您的帳號設定中設定電子郵件地址，以便傳送訊息。"
       ],
       "Recent recipients": [
         "最近的收件者"
@@ -6285,10 +6730,10 @@
         "收件者"
       ],
       "Recipient has no bitcoin address available": [
-        "收件者沒有可用的 Bitcoin 地址"
+        "收件者沒有可用的 Bitcoin 位址"
       ],
       "Recipients": [
-        "接收者"
+        "收件者"
       ],
       "Remove email": [
         "移除電子郵件"
@@ -6309,10 +6754,10 @@
         "交易已成功傳送"
       ],
       "Try adding an email address to start sending Bitcoin!": [
-        "嘗試新增電子郵件地址以開始傳送 Bitcoin！"
+        "嘗試新增電子郵件地址以開始傳送 Bitcoin。"
       ],
       "While you are waiting, invite your family and friends to ${ WALLET_APP_NAME } so you can all send Bitcoin via Email.": [
-        "在等待的同時，邀請您的家人和朋友加入 ${ WALLET_APP_NAME }，這樣您們就可以透過電子郵件傳送 Bitcoin。"
+        "在等待的同時，邀請您的家人和朋友加入 ${ WALLET_APP_NAME }，這樣大家就能傳送 Bitcoin (透過電子郵件)。"
       ],
       "Who are you sending Bitcoin to?": [
         "您要將 Bitcoin 傳送給誰？"
@@ -6341,7 +6786,7 @@
         "無法廣播交易。請同步您的錢包並重試"
       ],
       "Could not sign transaction": [
-        "無法簽名交易"
+        "無法簽署交易"
       ],
       "You must send at least ${ constrainedMinElement } to each recipient": [
         "您必須向每位收件者傳送至少 ${ constrainedMinElement }"
@@ -6358,7 +6803,7 @@
         "修改您的 Bitcoin (透過電子郵件) 地址時發生錯誤。請檢查詳細資料並重試。"
       ],
       "Bitcoin via Email": [
-        "透過電子郵件的比特幣"
+        "Bitcoin (透過電子郵件)"
       ],
       "Browser storage cleared. Please refresh the page": [
         "已清除瀏覽器儲存空間。請重新整理網頁"
@@ -6367,10 +6812,10 @@
         "新增電子郵件地址後無法填入資金池"
       ],
       "Could not fill the pool after email address replacement": [
-        "更換電子郵件地址後無法填入資金池"
+        "更換電子郵件地址後無法填入位址池"
       ],
       "Create new email address": [
-        "創建新的電子郵件地址"
+        "建立新的電子郵件地址"
       ],
       "Email address could not be added. Please try again.": [
         "無法新增電子郵件地址。請再試一次。"
@@ -6391,7 +6836,7 @@
         "無法更新法定貨幣。請再試一次。"
       ],
       "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
-        "將電子郵件連結到此錢包帳號，以便其他 ${ WALLET_APP_NAME } 使用者可以輕鬆地將比特幣傳送到您的電子郵件。"
+        "將電子郵件連結到此錢包帳號，以便其他 ${ WALLET_APP_NAME } 使用者可以輕鬆地將 Bitcoin 傳送到您的電子郵件。"
       ],
       "New fiat currency applied": [
         "已套用新的法定貨幣"
@@ -6406,7 +6851,7 @@
         "選取可用的電子郵件或建立新的電子郵件地址。"
       ],
       "Select this address": [
-        "選取此地址"
+        "選取此位址"
       ],
       "Wallet account could not be deleted. Please try again.": [
         "無法刪除錢包帳號。請再試一次。"
@@ -6434,16 +6879,16 @@
     },
     "Wallet setup": {
       "A passphrase acts as a second password. It cannot be changed or added later. Back it up safely to unlock your wallet each time you log in.": [
-        "助記詞的作用就像第二個密碼。之後無法更改或新增。請安全備份它，以便在每次登入時解鎖您的錢包。"
+        "助記詞的作用就像第二密碼。之後無法更改或新增。請安全備份它，以便在每次登入時解鎖您的錢包。"
       ],
       "Add a passphrase": [
-        "新增密碼片語"
+        "新增助記詞"
       ],
       "Add a passphrase (optional)": [
-        "新增助記詞 (選填)"
+        "新增助記詞（選填）"
       ],
       "Bitcoin via Email": [
-        "透過電子郵件的比特幣"
+        "Bitcoin (透過電子郵件)"
       ],
       "Choose a name and default currency.": [
         "選擇名稱和預設貨幣。"
@@ -6485,7 +6930,7 @@
         "邀請好友"
       ],
       "Learn more": [
-        "了解更多"
+        "進一步瞭解"
       ],
       "My wallet had a passphrase": [
         "我的錢包有助記詞"
@@ -6494,13 +6939,13 @@
         "名稱"
       ],
       "Never give them to anyone else. ${ BRAND_NAME } will never ask you for them. Write them down carefully and hide it in a safe place.": [
-        "切勿將它們交給任何人。${ BRAND_NAME } 絕不會向您索取它們。請仔細寫下並隱藏在安全的地方。"
+        "切勿將它們交給任何人。${ BRAND_NAME } 絕不會向您索取它們。請仔細寫下並將它們隱藏在安全的地方。"
       ],
       "Not now": [
         "現在不要"
       ],
       "Passphrase": [
-        "驗證驗密語"
+        "助記詞"
       ],
       "Pick a default currency so we can display the value of your Bitcoin transactions using the latest market data at transaction time.": [
         "選擇預設貨幣，以便我們在交易時使用最新的市場數據顯示您的 Bitcoin 交易價值。"
@@ -6515,7 +6960,7 @@
         "種子短語 (12 到 24 個單字，以空格分隔)"
       ],
       "These 12 words should only be used to recover the assets of this wallet as a last resort, such as if you lose access to your ${ BRAND_NAME } account.": [
-        "這 12 個單詞只應在萬不得已的情況下（例如您無法存取您的 ${ BRAND_NAME } 帳戶時），才用於恢復此錢包的資產。"
+        "這 12 個單字只應在萬不得已的情況下（例如您無法存取 ${ BRAND_NAME } 帳號時），才用於復原此錢包的資產。"
       ],
       "This wallet is not decryptable anymore. To get it decryptable again, you need to recover the keys used during its creation in your account. Else you can also remove it to free one wallet space.": [
         "此錢包已無法解密。若要重新解密，您需要在帳號中復原建立錢包時所使用的金鑰。或者，您也可以將其移除，以釋出一個錢包空間。"
@@ -6524,7 +6969,7 @@
         "此錢包似乎仍有資產。"
       ],
       "Transfer your paper wallet funds to your account. Paste your private key or scan your QR code.": [
-        "將您的紙錢包資金轉移到您的帳戶。請貼上您的私鑰或掃描您的 QR 碼。"
+        "將紙錢包資金轉移至您的帳號。請貼上私有金鑰或掃描 QR Code。"
       ],
       "View wallet seed phrase": [
         "檢視錢包種子短語"
@@ -6569,7 +7014,7 @@
         "您可以使用種子短語在任何錢包應用程式上匯入您的錢包。"
       ],
       "Your keys, your coins.": [
-        "自己的私鑰，自己的金幣。"
+        "自己的私鑰，自己的貨幣。"
       ],
       "Your private key": [
         "您的私有金鑰"
@@ -6595,10 +7040,10 @@
         "復原"
       ],
       "Security": [
-        "安全保護"
+        "安全性"
       ],
       "Sign out": [
-        "退出"
+        "登出"
       ],
       "Upgrade": [
         "升級"
@@ -6620,10 +7065,10 @@
         "這是一個自託管的 Bitcoin 錢包，這意味著您購買或接收的任何 BTC 都將完全由您控制。即使是 ${ BRAND_NAME } 也無法扣押您的資產。"
       ],
       "To avoid losing assets due to forgetting your password or other access issues, back up your ${ BRAND_NAME } recovery phrase and wallet seed phrase.": [
-        "為避免因忘記密碼或其他存取問題而丟失資產，請備份您的 ${ BRAND_NAME } 復原短語和錢包種子短語。"
+        "為避免因忘記密碼或其他存取問題而遺失資產，請備份您的 ${ BRAND_NAME } 復原短語和錢包種子短語。"
       ],
       "We have created two BTC accounts for you. A primary account, and a second account for receiving Bitcoin via Email (at ${ emailEl }) from other ${ WALLET_APP_NAME } users.": [
-        "我們已為您建立了兩個 BTC 帳號。一個主帳號，以及第二個用於透過 Bitcoin (透過電子郵件)（在 ${ emailEl }）接收來自其他 ${ WALLET_APP_NAME } 使用者的比特幣的帳號。"
+        "我們已為您建立了兩個 BTC 帳號。一個主帳號，以及第二個帳號，用於在 ${ emailEl } 接收來自其他 ${ WALLET_APP_NAME } 使用者的 Bitcoin (透過電子郵件)。"
       ]
     },
     "Wallet terms and conditions": {
@@ -6631,7 +7076,7 @@
         "接受條款及細則時發生錯誤。請再試一次。"
       ],
       "Terms and conditions were accepted": [
-        "條款及細則已接受"
+        "已接受條款及細則"
       ]
     },
     "Wallet transaction": {
@@ -6651,10 +7096,10 @@
         "金額"
       ],
       "Anonymous sender": [
-        "匿名發送者"
+        "匿名寄件者"
       ],
       "Bitcoin via Email": [
-        "透過電子郵件的比特幣"
+        "Bitcoin (透過電子郵件)"
       ],
       "Boost priority": [
         "加速優先級"
@@ -6678,7 +7123,7 @@
         "進行中"
       ],
       "Loading": [
-        "載入中..."
+        "載入中"
       ],
       "Loading balance": [
         "正在載入餘額"
@@ -6690,7 +7135,7 @@
         "網路費用"
       ],
       "Note": [
-        "備注"
+        "備註"
       ],
       "Note to self": [
         "個人備註"
@@ -6714,7 +7159,7 @@
         "收件者"
       ],
       "To: ${ senderOrRecipientName }": [
-        "收件人：${ senderOrRecipientName }"
+        "收件者：${ senderOrRecipientName }"
       ],
       "Total (Amount + fee)": [
         "總計 (金額 + 費用)"
@@ -6756,7 +7201,7 @@
     },
     "Wallet transactions": {
       "Addresses": [
-        "聯絡位址"
+        "位址"
       ],
       "Transactions": [
         "交易紀錄"
@@ -6778,7 +7223,7 @@
     },
     "Wallet Upgrade": {
       "By continuing, you agree to our ${ termsAndConditionsLink }": [
-        "繼續代表您同意我們的${ termsAndConditionsLink }"
+        "繼續代表您同意我們的 ${ termsAndConditionsLink }"
       ],
       "Upgrade to support financial freedom": [
         "升級以支持財務自由"
@@ -6816,7 +7261,7 @@
         "您已達到目前方案所支援的錢包最大數量。"
       ],
       "You have reached the maximum number of wallets supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "您已達到目前方案支援的錢包數量上限。請升級以建立更多錢包。您的支援對於我們爭取保護財務隱私與自由的鬥爭也至關重要。"
+        "您已達到目前方案支援的錢包數量上限。請升級以建立更多錢包。您的支援對於我們捍衛財務隱私與自由也至關重要。"
       ]
     },
     "Wallet Welcome": {
@@ -6826,27 +7271,27 @@
     },
     "wallet_signup_2024: Info": {
       "${ n } ${ BRAND_NAME } email address": [
-        "${ n }${ BRAND_NAME }電子郵件地址"
+        "${ n } 個 ${ BRAND_NAME } 電子郵件地址"
       ],
       "${ n } account per wallet": [
-        "${ n }錢包每個帳號"
+        "每個錢包 ${ n } 個帳號"
       ],
       "${ n } wallet": [
         "${ n } 錢包"
       ],
       "Bitcoin via Email": [
-        "透過電子郵件的比特幣"
+        "Bitcoin (透過電子郵件)"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
-        "加密及安全的${ MAIL_APP_NAME }電子郵件地址。您可輕鬆地傳送Bitcoin給任何人只需${ BRAND_NAME }名子。"
+        "已加密且安全的 ${ MAIL_APP_NAME } 電子郵件地址。只要知道對方的 ${ BRAND_NAME } 名字，就能輕鬆傳送 Bitcoin 給任何人。"
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "安全地透過電子郵件取代易造成問題的26字元的Bitcoin地址交易Bitcoin"
+        "安全地透過電子郵件交換 Bitcoin，取代複雜且容易出錯的 26 個字元 Bitcoin 位址。"
       ]
     },
     "wallet_signup_2024:app-switcher": {
       "A safer way to hold Bitcoin": [
-        "更安全持有Bitcoin的方法"
+        "更安全持有 Bitcoin 的方法"
       ]
     },
     "wallet_signup_2024:Bug category": {
@@ -6856,7 +7301,7 @@
     },
     "wallet_signup_2024:Wallet setup": {
       "Account ${ indexStr }": [
-        "帳號${ indexStr }"
+        "帳號 ${ indexStr }"
       ],
       "My imported wallet${ indexStr }": [
         "我匯入的錢包${ indexStr }"
@@ -6867,7 +7312,7 @@
     },
     "Warning": {
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "回報未使用端到端加密，請不要傳送任何敏感資訊。"
+        "回報未使用端對端加密，請不要傳送任何敏感資訊。"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "不幸的是，我們目前不在線上。請填寫下面的表單來描述您的問題，我們將會進行調查並在我們重新上線後與您聯絡。"

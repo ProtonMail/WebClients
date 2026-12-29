@@ -86,10 +86,10 @@
         "Stäng denna banner"
       ],
       "Collaborate on documents": [
-        "Samarbeta på dokument"
+        "Samarbeta i dokument"
       ],
       "Collapse wallets": [
-        "Minimera plånböcker"
+        "Fäll ihop plånböcker"
       ],
       "Confirm": [
         "Bekräfta"
@@ -275,7 +275,7 @@
         "Betala"
       ],
       "Pay ${ price } now": [
-        "Betala ${ price } nu"
+        "Betala ${ price }"
       ],
       "Preview logs": [
         "Förhandsgranska loggar"
@@ -287,7 +287,7 @@
         "Föregående månad"
       ],
       "Refer a friend": [
-        "Hänvisa en vän"
+        "Värva en vän"
       ],
       "Refresh the page": [
         "Uppdatera sidan"
@@ -326,7 +326,7 @@
         "Välj ${ planOrAppName }"
       ],
       "Select billing cycle ${ billingText }": [
-        "Välj faktureringsperiod ${ billingText }"
+        "Välj faktureringscykel ${ billingText }"
       ],
       "Select country": [
         "Välj land"
@@ -335,16 +335,16 @@
         "Ställ in återställningsmetoder"
       ],
       "Set recovery phrase": [
-        "Ställ in återställningsfras"
+        "Ange återställningsfras"
       ],
       "Set up 2FA": [
-        "Ställ in 2FA"
+        "Konfigurera 2FA"
       ],
       "Set up a custom domain": [
-        "Ställ in en anpassad domän"
+        "Konfigurera en anpassad domän"
       ],
       "Set up email forwarding": [
-        "Ställ in vidarebefordran av e-post"
+        "Konfigurera vidarebefordran av e-post"
       ],
       "Settings": [
         "Inställningar"
@@ -416,7 +416,7 @@
         "Uppgradera"
       ],
       "Upgrade now": [
-        "Uppgradera nu"
+        "Uppgradera"
       ],
       "Upload and share files": [
         "Ladda upp och dela filer"
@@ -455,7 +455,7 @@
         "Visa faktura"
       ],
       "Visit knowledge base": [
-        "Besök kunskapsbas"
+        "Besök kunskapsbasen"
       ],
       "What do I get?": [
         "Vad får jag?"
@@ -464,7 +464,7 @@
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
         "${ BRAND_NAME } Scribe skrivassistent (för ${ quantity } användare)",
-        "${ BRAND_NAME } Scribe skrivassistent för ${ quantity } användare)"
+        "${ BRAND_NAME } Scribe skrivassistent (för ${ quantity } användare)"
       ],
       "${ domains } additional custom domain": [
         "${ domains } ytterligare anpassad domän",
@@ -485,14 +485,14 @@
         "${ LUMO_APP_NAME } AI-licens"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME }-licenser"
+        "${ LUMO_APP_NAME }-användarplatser"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } skrivassistent (för ${ quantity } användare)",
         "${ LUMO_SHORT_APP_NAME } skrivassistent (för ${ quantity } användare)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistentplatser"
+        "Användarplatser för ${ LUMO_SHORT_APP_NAME } skrivassistent"
       ],
       "${ price } per dedicated server": [
         "${ price } per dedikerad server"
@@ -501,7 +501,7 @@
         "${ price } per domän"
       ],
       "${ price } per seat": [
-        "${ price } per plats"
+        "${ price } per användarplats"
       ],
       "${ price } per user": [
         "${ price } per användare"
@@ -515,20 +515,20 @@
         "${ seats } ${ LUMO_APP_NAME } AI-licenser"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } ${ LUMO_APP_NAME }-licens",
-        "${ seats } ${ LUMO_APP_NAME }-licenser"
+        "${ seats } ${ LUMO_APP_NAME }-användarplats",
+        "${ seats } ${ LUMO_APP_NAME }-användarplatser"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats }${ LUMO_SHORT_APP_NAME } skrivassistentplats",
-        "${ seats }${ LUMO_SHORT_APP_NAME } skrivassistentplatser"
+        "${ seats } användarplats för ${ LUMO_SHORT_APP_NAME } skrivassistent",
+        "${ seats } användarplatser för ${ LUMO_SHORT_APP_NAME } skrivassistent"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME }-licens",
         "${ seats } ${ MEET_APP_NAME }-licenser"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } skrivassistentplats",
-        "${ seats } skrivassistentplatser"
+        "${ seats } användarplats för skrivassistent",
+        "${ seats } användarplatser för skrivassistent"
       ],
       "${ users } user": [
         "${ users } användare",
@@ -544,7 +544,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
+        "Organisationer med tillägget Hanterad tjänsteleverantör kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -564,13 +564,13 @@
         "Adress kopierad"
       ],
       "Change address": [
-        "Ändra adress"
+        "Ändringsadress"
       ],
       "Index": [
         "Index"
       ],
       "Not used": [
-        "Inte använt"
+        "Inte använd"
       ],
       "Page ${ pageNumber }": [
         "Sida ${ pageNumber }"
@@ -626,13 +626,13 @@
         "Du kan ha upp till ${ TRIAL_MAX_DEDICATED_IPS } dedikerad server under provperioden."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-licenser under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-användarplatser under provperioden."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_SCRIBE_SEATS }${ LUMO_SHORT_APP_NAME } \nplatser för skrivassistenter under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_SCRIBE_SEATS } användarplatser för skrivassistenten i ${ LUMO_SHORT_APP_NAME } under provperioden."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
-        "Du kan ha upp till ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-licenser under provperioden."
+        "Du kan ha upp till ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-användarplatser under provperioden."
       ],
       "You can have up to ${ TRIAL_MAX_USERS } users during the trial period.": [
         "Du kan ha upp till ${ TRIAL_MAX_USERS } användare under provperioden."
@@ -674,7 +674,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "${ MAIL_APP_NAME }-app för stationär dator"
+        "${ MAIL_APP_NAME }-skrivbordsapp"
       ],
       "Use your own email domain": [
         "Använd din egen e-postdomän"
@@ -719,12 +719,12 @@
     },
     "BIP 21 error": {
       "Invalid QR code, we only support BIP 21 URI.": [
-        "Ogiltig QR-kod, vi stöder endast BIP 21 URI."
+        "QR-koden är ogiltig. Vi stöder endast BIP 21 URI."
       ]
     },
     "bitcoin buy": {
       "${ serviceFeePercentage }% Azteco service fee": [
-        "${ serviceFeePercentage }% Azteco serviceavgift"
+        "${ serviceFeePercentage } % Aztecos serviceavgift"
       ],
       "${ WALLET_APP_NAME } has partnered with ${ rampLink }, ${ banxaLink } and ${ moonpayLink }, three registered crypto asset services, to facilitate the purchase of BTC. Please enter your region to see the available providers and payment methods.": [
         "${ WALLET_APP_NAME } har ingått partnerskap med ${ rampLink }, ${ banxaLink } och ${ moonpayLink }, tre registrerade tjänster för kryptotillgångar, för att underlätta köpet av BTC. Ange din region för att se tillgängliga leverantörer och betalningsmetoder."
@@ -742,7 +742,7 @@
         "Ett fel inträffade vid bekräftelsen av denna offert, välj en annan leverantör och försök igen."
       ],
       "As a paid user, you are saving ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } on Azteco service fee!": [
-        "Som betald användare sparar du ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } på Aztecos serviceavgift!"
+        "Som betald användare sparar du ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } på Aztecos serviceavgift."
       ],
       "Bank transfer": [
         "Banköverföring"
@@ -754,7 +754,7 @@
         "Binance"
       ],
       "BTC network fee": [
-        "BTC nätverksavgift"
+        "BTC-nätverksavgift"
       ],
       "Buy": [
         "Köp"
@@ -763,7 +763,7 @@
         "Köp Azteco-kuponger"
       ],
       "Buying BTC through ${ WALLET_APP_NAME } is currently unavailable to UK residents due to FCA regulations.": [
-        "Att köpa BTC via ${ WALLET_APP_NAME } är för närvarande inte tillgängligt för invånare i Storbritannien på grund av FCA-regler."
+        "Att köpa BTC via ${ WALLET_APP_NAME } är för närvarande inte tillgängligt för invånare i Storbritannien på grund av FCA-föreskrifter."
       ],
       "Choose a country": [
         "Välj ett land"
@@ -841,7 +841,7 @@
         "Du tar emot"
       ],
       "Your location": [
-        "Din plats"
+        "Plats"
       ]
     },
     "Bitcoin buy": {
@@ -852,7 +852,7 @@
         "Ingen offert tillgänglig för det efterfrågade beloppet"
       ],
       "The selected currency is not supported in your country or the requested amount is too low": [
-        "Den valda valutan stöds inte i ditt land eller så är det begärda beloppet för lågt"
+        "Den valda valutan stöds inte i ditt land eller så är det begärda beloppet för lågt."
       ]
     },
     "Bitcoin Script Type": {
@@ -918,7 +918,7 @@
         "Denna e-post använder inte en ${ WALLET_APP_NAME } ännu. Bjud in dem att skapa sin egen plånbok för enklare transaktioner."
       ],
       "This user may not have a ${ WALLET_APP_NAME } integrated with their email yet. Send them an email to tell them you would like to send them bitcoin.": [
-        "Denna användare kanske inte har en ${ WALLET_APP_NAME } integrerad med sin e-post ännu? Skicka ett e-postmeddelande till denna användare och berätta att du vill skicka Bitcoin till denna."
+        "Denna användare kanske inte har en ${ WALLET_APP_NAME } integrerad med sin e-post ännu. Skicka ett e-postmeddelande till användaren och berätta att du vill skicka bitcoin till den."
       ],
       "To": [
         "Till"
@@ -953,12 +953,12 @@
     },
     "Browser": {
       "${ appName } Desktop application": [
-        "Applikation för stationär dator ${ appName }"
+        "${ appName }-skrivbordsappen"
       ]
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "${ LUMO_SHORT_APP_NAME } problem"
+        "${ LUMO_SHORT_APP_NAME }-problem"
       ],
       "Admin Console problem": [
         "Problem med administratörskonsolen"
@@ -967,7 +967,7 @@
         "Problem med applikation"
       ],
       "Authenticator problem": [
-        "Autentiseringsproblem"
+        "Problem med Authenticator"
       ],
       "Bridge problem": [
         "Problem med Bridge"
@@ -1003,7 +1003,7 @@
         "Problem med e-post"
       ],
       "Manual setup problem": [
-        "Problem med manuell installation"
+        "Problem med manuell konfiguration"
       ],
       "Meet problem": [
         "Problem med Meet"
@@ -1056,13 +1056,13 @@
         "Skapa etikett"
       ],
       "Discover and set up features": [
-        "Upptäck och ställ in funktioner"
+        "Upptäck och konfigurera funktioner"
       ],
       "Remind me later": [
         "Påminn mig senare"
       ],
       "Set up other features": [
-        "Ställ in andra funktioner"
+        "Konfigurera andra funktioner"
       ],
       "Take a tour": [
         "Ta en rundtur"
@@ -1135,7 +1135,7 @@
         "Krypterad lösenordshanterare"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Vårt grundläggande gratispaket med end-to-end krypterad e-post och lagringsutrymme. Inga premiumfunktioner inkluderade."
+        "Vårt grundläggande Free-paket med end-to-end-krypterad e-post och lagringsutrymme. Inga premiumfunktioner inkluderade."
       ],
       "Save ${ upsellSavings }": [
         "Spara ${ upsellSavings }"
@@ -1187,7 +1187,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Mimimera"
+        "Fäll ihop"
       ],
       "Expand": [
         "Expandera"
@@ -1207,7 +1207,7 @@
         "Data används aldrig för AI-träning"
       ],
       "Full chat history with search": [
-        "Fullständig chatthistorik med sök"
+        "Fullständig chatthistorik med sökfunktion"
       ],
       "Large file upload support": [
         "Stöd för stora filuppladdningar"
@@ -1218,8 +1218,11 @@
       "Limited favorites": [
         "Begränsat antal favoriter"
       ],
+      "More daily chats": [
+        "Fler dagliga chattar"
+      ],
       "Strict no-logs policy": [
-        "Strikt policy att inte logga"
+        "Strikt policy om att inte spara några loggar"
       ],
       "Unlimited favorites for quick access": [
         "Obegränsade favoriter för snabb åtkomst"
@@ -1239,7 +1242,7 @@
     },
     "collider_2025: Info": {
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
-        "${ LUMO_APP_NAME } är en AI som prioriterar integritet som hjälper dig att få mer gjort samtidigt som dina data hålls säkra. Lås upp dess fulla potential och njut av förhandstillgång till nya funktioner allt eftersom de introduceras."
+        "${ LUMO_APP_NAME } är en AI som prioriterar integritet och hjälper dig att få mer gjort samtidigt som dina data hålls säkra. Lås upp dess fulla potential och njut av förhandstillgång till nya funktioner allt eftersom de introduceras."
       ],
       "Add ${ LUMO_APP_NAME }": [
         "Lägg till ${ LUMO_APP_NAME }"
@@ -1249,6 +1252,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Chattar med hög hastighet och avancerade AI-funktioner."
+      ],
+      "Privacy-first AI assistant": [
+        "AI-assistent med integritet i första rummet"
       ],
       "Private video calls for the conversations that matter.": [
         "Privata videosamtal för de konversationer som är viktiga."
@@ -1268,7 +1274,7 @@
         "koppar"
       ],
       "enzian": [
-        "lila"
+        "gentiana"
       ],
       "fern": [
         "ormbunke"
@@ -1283,7 +1289,7 @@
         "oliv"
       ],
       "pacific": [
-        "stilla havet"
+        "havsblå"
       ],
       "pickle": [
         "gurka"
@@ -1402,7 +1408,7 @@
         "Bolivia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Karibiska Nederländerna"
+        "Bonaire, Sint Eustatius och Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosnien och Hercegovina"
@@ -1543,7 +1549,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Swaziland"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiopien"
@@ -1630,7 +1636,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard- och McDonaldsöarna"
+        "Heard- och McDonaldöarna"
       ],
       "Holy See (Vatican City State)": [
         "Heliga stolen (Vatikanstaten)"
@@ -1699,10 +1705,10 @@
         "Kiribati"
       ],
       "Korea (Democratic People's Republic of)": [
-        "Korea (Demokratiska folkrepubliken av)"
+        "Korea (Demokratiska folkrepubliken)"
       ],
       "Korea (Republic of)": [
-        "Korea (Republiken av)"
+        "Korea (Republiken)"
       ],
       "Kosovo": [
         "Kosovo"
@@ -1714,7 +1720,7 @@
         "Kirgizistan"
       ],
       "Lao People's Democratic Republic": [
-        "Laos (Demokratiska folkrepubliken)"
+        "Demokratiska folkrepubliken Laos"
       ],
       "Laos": [
         "Laos"
@@ -1735,7 +1741,7 @@
         "Libyen"
       ],
       "Libyan Arab Jamahiriya": [
-        "Libyen"
+        "Libyska arabrepubliken"
       ],
       "Liechtenstein": [
         "Liechtenstein"
@@ -1900,7 +1906,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumänien"
@@ -1927,7 +1933,7 @@
         "Saint Martin (franska delen)"
       ],
       "Saint Pierre and Miquelon": [
-        "Saint Pierre och Miquelon"
+        "Saint-Pierre och Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Saint Vincent och Grenadinerna"
@@ -1978,7 +1984,7 @@
         "Sydafrika"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "Sydgeorgien och södra sandwichöarna"
+        "Sydgeorgien och Sydsandwichöarna"
       ],
       "South Korea": [
         "Sydkorea"
@@ -2017,7 +2023,7 @@
         "Syrien"
       ],
       "Syrian Arab Republic": [
-        "Syriska Arabrepubliken"
+        "Syriska arabrepubliken"
       ],
       "Taiwan": [
         "Taiwan"
@@ -2080,7 +2086,7 @@
         "Storbritannien"
       ],
       "United States": [
-        "Förenta Staterna"
+        "Förenta staterna"
       ],
       "United States Minor Outlying Islands": [
         "Förenta staternas mindre öar i Oceanien och Västindien"
@@ -2104,7 +2110,7 @@
         "Brittiska Jungfruöarna"
       ],
       "Virgin Islands, U.S.": [
-        "Jungfruöarna, USA"
+        "Amerikanska Jungfruöarna"
       ],
       "Wallis and Futuna": [
         "Wallis och Futuna"
@@ -2191,7 +2197,7 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Försenad faktura"
+        "Förfallen faktura"
       ]
     },
     "Description": {
@@ -2202,7 +2208,7 @@
         "Lägg till mappar och filer i ${ DRIVE_APP_NAME } och bjud in gruppmedlemmar att visa eller redigera."
       ],
       "Automatically forward incoming email to another email address.": [
-        "Vidarebefordra automatiskt inkommande e-post till annan e-postadress."
+        "Vidarebefordra automatiskt inkommande e-post till en annan e-postadress."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
@@ -2211,16 +2217,16 @@
         "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
       ],
       "Connect your CRM, website, printers, and more.": [
-        "Anslut din CRM, webbplats, skrivare och mer."
+        "Anslut din CRM, webbplats, skrivare med mera"
       ],
       "Create groups you can email with a single address.": [
         "Skapa grupper du kan skicka e-post till med en enda adress."
       ],
       "Easily access your email and calendar on desktop and mobile.": [
-        "Enkel åtkomst till din e-post och kalender på stationär dator och mobil."
+        "Få enkel åtkomst till din e-post och kalender på skrivbord och mobil."
       ],
       "Easily sync files to the cloud from your desktop and access them from your mobile device.": [
-        "Synkronisera enkelt filer till molnet från din stationära dator och kom åt dem från din mobila enhet."
+        "Synkronisera enkelt filer till molnet från ditt skrivbord och kom åt dem från din mobilenhet."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Uppmuntra användningen av tvåfaktorsautentisering i din organisation för extra säkerhet."
@@ -2229,25 +2235,25 @@
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Säkerställ förstklassig säkerhet för ditt konto med programmet ${ PROTON_SENTINEL_NAME } ."
+        "Säkerställ förstklassig säkerhet för ditt konto med programmet ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Se till att du fortfarande kan komma åt ditt konto och dina data även om du förlorar ditt ${ BRAND_NAME }-lösenord."
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
-        "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
+        "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera dina data från Google, Outlook och andra."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
-        "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Bli aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjälp ditt team att säkert lagra lösenord till känslig företags- och klientinformation."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
-        "Låter dig omedelbart lägga till möteslänkar i dina händelseinbjudningar."
+        "Det låter dig omedelbart lägga till möteslänkar i dina händelseinbjudningar."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Ställ in konton för alla användare och bjud in dem att gå med i ${ BRAND_NAME }."
+        "Konfigurera konton för alla användare och bjud in dem att gå med i ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Förenkla synkronisering och schemaläggning med delade kalendrar."
@@ -2256,13 +2262,13 @@
         "Börja med att ge din organisation ett namn."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Använd den här guiden för att din organisation snabbt ska kunna dra nytta av ${ BRAND_NAME }:s branschledande kryptering och ekosystem för integritet."
+        "Använd den här guiden för att din organisation snabbt ska kunna dra nytta av branschledande kryptering och ekosystem för integritet från ${ BRAND_NAME }."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
+        "Vi tycker att det är tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta. Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
+        "Ditt teams e-postadresser kommer att använda den, t.ex. du@dindomän.se."
       ]
     },
     "Discover": {
@@ -2297,7 +2303,7 @@
         "Vi går igenom hur du säkrar dina plånböcker och Bitcoin, inklusive viktiga återställningsmetoder ifall du någonsin glömmer ditt lösenord."
       ],
       "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "Vi går igenom några viktiga historier och funktioner av Bitcoin för nykomlingar. Vi tittar också på hur Bitcoin möjliggör finansiell suveränitet och frihet. Slutligen utforskar vi utmaningarna som Bitcoin står inför och dess framtida potential."
+        "Vi går igenom viktig historik och funktioner hos Bitcoin för nykomlingar. Vi tittar också på hur Bitcoin möjliggör finansiell suveränitet och frihet. Slutligen utforskar vi utmaningarna som Bitcoin står inför och dess framtida potential."
       ],
       "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
         "Vi går igenom nyckelfunktionerna och säkerhetsarkitekturen som gör ${ WALLET_APP_NAME } till en privat och säker plånbok som är lika enkel att använda som e-post."
@@ -2308,7 +2314,7 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "Buggar eller kvalitetsproblem"
+        "Fel eller kvalitetsproblem"
       ],
       "I do not wish to share": [
         "Jag vill inte dela"
@@ -2320,7 +2326,7 @@
         "Jag hittade en VPN med bättre funktioner"
       ],
       "I have not managed to connect": [
-        "Jag har inte lyckats att ansluta"
+        "Jag har inte lyckats ansluta"
       ],
       "I only needed a VPN short-term": [
         "Jag behövde bara en VPN kortsiktigt"
@@ -2332,13 +2338,13 @@
         "Det gör inte vad jag behöver"
       ],
       "Missing feature(s)": [
-        "Saknade funktion(er)"
+        "Saknade funktioner"
       ],
       "Other reason (please comment)": [
         "Annan anledning (kommentera gärna)"
       ],
       "Subscription is too expensive": [
-        "Prenumeration är för dyrt"
+        "Prenumerationen är för dyr"
       ],
       "Switching to a different provider": [
         "Byter till en annan leverantör"
@@ -2357,13 +2363,13 @@
     },
     "Downgrade warning": {
       "Confirm loss of ${ PASS_APP_NAME } special discount": [
-        "Bekräfta förlust av ${ PASS_APP_NAME } specialrabatt"
+        "Bekräfta att du förlorar specialrabatten för ${ PASS_APP_NAME }"
       ],
       "Remove discount": [
         "Ta bort rabatt"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "Din ${ PLAN_NAMES[PLANS.PASS] }-prenumeration är till ett specialpris på ${ price } per år. Genom att nedgradera till ett Free-paket kommer du förlora rabatten permanent, även om du uppgraderar igen i framtiden."
+        "Din ${ PLAN_NAMES[PLANS.PASS] }-prenumeration har ett specialpris på ${ price } per år. Genom att nedgradera till ett Free-paket förlorar du rabatten permanent, även om du uppgraderar igen i framtiden."
       ]
     },
     "Edit billing address form note": {
@@ -2387,7 +2393,7 @@
         "En kontakt med denna e-postadress finns redan"
       ],
       "Amount above the maximum.": [
-        "Belopp över det maximala."
+        "Beloppet överstiger det maximala."
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "Belopp under minimum (${ minimumAmount })."
@@ -2396,7 +2402,7 @@
         "Bitcoin via e-post till sig själv stöds inte"
       ],
       "Checkout expired, please try again": [
-        "Kassan löpt ut, försök igen"
+        "Kassan har löpt ut. Försök igen."
       ],
       "Company name or personal name is required": [
         "Företagsnamn eller personnamn är obligatoriskt"
@@ -2405,7 +2411,7 @@
         "Kontakten kunde inte sparas"
       ],
       "Could not grant access to the organization key": [
-        "Kunde inte bevilja åtkomst till organisationsnyckeln"
+        "Det gick inte att bevilja åtkomst till organisationsnyckeln."
       ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Redigering av faktureringsadress är inte tillgänglig just nu. Försök igen senare."
@@ -2414,28 +2420,28 @@
         "E-post är inte giltig"
       ],
       "Enter 6 digits": [
-        "Ange 6 siffror"
+        "Ange 6 siffror."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Ange ditt användarnamn utan domänen (@example.com)"
+        "Ange ditt användarnamn utan domänen (@exempel.se)"
       ],
       "Error connecting to the Bitcoin API.": [
         "Fel vid anslutning till Bitcoin API."
       ],
       "Failed to load subscription data. Please try again later.": [
-        "Misslyckades med att ladda prenumerationsdata. Försök igen senare."
+        "Det gick inte att ladda prenumerationsdata. Försök igen senare."
       ],
       "Incorrect backup password. Please try again.": [
         "Felaktigt reservlösenord. Försök igen."
       ],
       "Incorrect password. Please try again.": [
-        "Felaktigt lösenord. Försök igen."
+        "Lösenordet är fel. Försök igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Felaktigt andra lösenord. Försök igen."
+        "Andra lösenordet är fel. Försök igen."
       ],
       "Input isn't a valid email or bitcoin address": [
-        "Inmatning är inte en giltig e-postadress eller Bitcoin-adress"
+        "Inmatningen är inte en giltig e-postadress eller Bitcoin-adress."
       ],
       "Invalid code": [
         "Ogiltig kod"
@@ -2453,7 +2459,7 @@
         "Ogiltigt momsregistreringsnummer"
       ],
       "Invalid verification code": [
-        "Ogiltig verifieringskod"
+        "Verifieringskoden är ogiltig."
       ],
       "Not a valid number": [
         "Inte ett giltigt nummer"
@@ -2462,22 +2468,22 @@
         "Lösenorden matchar inte"
       ],
       "Payment process canceled": [
-        "Betalningsprocess avbruten"
+        "Betalningsprocessen avbröts."
       ],
       "Payment process consumed": [
         "Betalningsprocessen förbrukad"
       ],
       "Payment process failed": [
-        "Betalningsprocess misslyckades"
+        "Det gick inte att genomföra betalningsprocessen."
       ],
       "Payment process not supported": [
         "Betalningsprocessen stöds inte"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
-        "Kontrollera om ditt ABN är registrerat för moms vid gränsöverskridande handel"
+        "Kontrollera om ditt ABN är registrerat för gränsöverskridande moms."
       ],
       "Please complete the billing details": [
-        "Vänligen fyll i faktureringsuppgifterna"
+        "Fyll i faktureringsdetaljerna."
       ],
       "Please enter a valid postal code": [
         "Ange ett giltigt postnummer"
@@ -2492,10 +2498,10 @@
         "Ange postnummer"
       ],
       "Please select a country": [
-        "Välj ett land"
+        "Välj ett land."
       ],
       "Please select a state": [
-        "Välj en delstat"
+        "Välj en delstat."
       ],
       "Please select billing country": [
         "Välj land för fakturering"
@@ -2507,7 +2513,7 @@
         "Process avbruten"
       ],
       "Request timed out": [
-        "Förfrågan gjorde timeout"
+        "Förfrågan tog för lång tid."
       ],
       "Reverse charge scheme is not supported for this plan": [
         "System för omvänd skattskyldighet stöds inte för detta paket"
@@ -2531,7 +2537,7 @@
         "E-postadresserna matchar inte"
       ],
       "The minimum amount of credit that can be added is ${ price }": [
-        "Minsta antal krediter som kan läggas till är ${ price }"
+        "Minsta kreditbelopp som kan läggas till är ${ price }."
       ],
       "The passphrases do not match": [
         "Lösenfraserna matchar inte"
@@ -2543,13 +2549,13 @@
         "Detta fält är ogiltigt"
       ],
       "This field is required": [
-        "Detta fält är obligatoriskt"
+        "Detta fält är obligatoriskt."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Detta fält kräver minst ${ minimumLength } tecken."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Prova använda endast bokstäver, siffror och _.-"
+        "Använd bara bokstäver, siffror och _.-"
       ],
       "Unknown error": [
         "Okänt fel"
@@ -2561,10 +2567,10 @@
         "Använd gemener, siffror och bindestreck."
       ],
       "Username must begin with a letter or digit": [
-        "Användarnamn måste börja med en bokstav eller siffra"
+        "Användarnamn måste börja med en bokstav eller siffra."
       ],
       "Username must end with a letter or digit": [
-        "Användarnamn måste sluta med en bokstav eller siffra"
+        "Användarnamn måste sluta med en bokstav eller siffra."
       ],
       "VAT number must start with ${ prefixes }": [
         "Momsregistreringsnummer måste börja med ${ prefixes }"
@@ -2581,7 +2587,7 @@
     },
     "Error message": {
       "App currently unavailable": [
-        "App är för närvarande inte tillgänglig"
+        "Appen är för närvarande inte tillgänglig"
       ],
       "Error: ${ errorMessage }": [
         "Fel: ${ errorMessage }"
@@ -2648,7 +2654,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -2656,7 +2662,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Infoga en säkerhetsnyckel länkat till ditt ${ BRAND_NAME }-konto."
+        "Infoga en säkerhetsnyckel som är länkad till ditt ${ BRAND_NAME }-konto."
       ],
       "Security key": [
         "Säkerhetsnyckel"
@@ -2665,7 +2671,7 @@
         "Väntar du fortfarande?"
       ],
       "Touch your security key to continue.": [
-        "Tryck din säkerhetsnyckel för att fortsätta."
+        "Tryck på din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -2705,7 +2711,7 @@
         "Kilobyte"
       ],
       "Megabyte": [
-        "Kilobyte",
+        "Megabyte",
         "Megabyte"
       ],
       "Terabyte": [
@@ -2766,10 +2772,10 @@
         "Inte nu"
       ],
       "You are now leaving ${ WALLET_APP_NAME } for ${ providerName } (${ websiteLink }).\nServices related to card payments, bank transfers, and any other fiat transactions are provided by ${ providerName },\na separate third-party platform. By proceeding and procuring services from ${ providerName },\nyou acknowledge that you have read and agreed to ${ providerName }'s Terms of Service (${ termOfUseLink })\nand Privacy and Cookies Policy (${ privacyAndCookiesPolicyLink }).\nFor any questions related to ${ providerName }'s services, please contact ${ providerName } at ${ supportEmailLink }": [
-        "Du lämnar nu ${ WALLET_APP_NAME } för ${ providerName } (${ websiteLink }). Tjänster relaterade till kortbetalningar, banköverföringar och andra fiattransaktioner tillhandahålls av ${ providerName },\nen separat tredjepartsplattform. Genom att fortsätta och erhålla tjänster från ${ providerName }\nbekräftar du att du har läst och godkänner ${ providerName }s användarvillkor (${ termOfUseLink })\n och integritets- och cookiepolicy (${ privacyAndCookiesPolicyLink }).\nVid frågor angående ${ providerName }s tjänster kontakta ${ providerName } på ${ supportEmailLink }"
+        "Du lämnar nu ${ WALLET_APP_NAME } för ${ providerName } (${ websiteLink }).\nTjänster relaterade till kortbetalningar, banköverföringar och andra fiattransaktioner tillhandahålls av ${ providerName },\nen separat tredjepartsplattform. Genom att fortsätta och erhålla tjänster från ${ providerName },\nbekräftar du att du har läst och godkänner användarvillkoren för ${ providerName } (${ termOfUseLink })\noch integritets- och cookiepolicyn (${ privacyAndCookiesPolicyLink }).\nVid frågor angående tjänster från ${ providerName }, kontakta ${ providerName } på ${ supportEmailLink }."
       ],
       "You will now buy an Azteco bitcoin voucher with ${ WALLET_APP_NAME }. This works similar to a gift card and is one of the easiest and most private way to obtain BTC.": [
-        "Du kommer nu köpa en Azteco Bitcoin-kupong med ${ WALLET_APP_NAME }. Detta fungerar på samma sätt som ett presentkort och är ett av de enklaste och mest privata sätten att erhålla BTC."
+        "Du kommer nu att köpa en Azteco Bitcoin-kupong med ${ WALLET_APP_NAME }. Detta fungerar på samma sätt som ett presentkort och är ett av de enklaste och mest privata sätten att erhålla BTC."
       ]
     },
     "Group": {
@@ -2803,7 +2809,7 @@
         "Manuell"
       ],
       "No verification method available": [
-        "Ingen verifieringsmetod tillgänglig"
+        "Ingen verifieringsmetod är tillgänglig."
       ],
       "SMS": [
         "SMS"
@@ -2814,7 +2820,7 @@
         "${ BRAND_NAME } Scribe skrivassistent"
       ],
       "${ IDEAL_WERO_BRAND_NAME } mark": [
-        "${ IDEAL_WERO_BRAND_NAME } märke"
+        "${ IDEAL_WERO_BRAND_NAME }-märke"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inkluderar ${ BRAND_NAME } Scribe-skrivassistent"
@@ -2850,7 +2856,10 @@
         "${ subdomain } är din. Använd den för att skapa teamadresser. Du kan ansluta din egen domän senare, när du är redo."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om dark web** om dina uppgifter någonsin läcker."
+        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om mörka webben** om dina uppgifter någonsin läcker."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet, med obegränsat antal hide-my-email-alias och darkweb-larm om dina uppgifter någon gång läcker."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } medlem)",
@@ -2866,7 +2875,7 @@
         "1 valv per användare"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 dagars pengarna-tillbaka-garanti: avbryt inom 30 dagar efter ditt köp och kontakta vår ${ customerSupportLink }för att få en återbetalning."
+        "30 dagars pengarna-tillbaka-garanti: avbryt inom 30 dagar efter ditt köp och kontakta vår ${ customerSupportLink } för att få en återbetalning."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ett telefonnummer kan endast användas för att verifiera ett ${ BRAND_NAME }-konto"
@@ -2893,13 +2902,13 @@
         "Logga för American Express SafeKey"
       ],
       "Amount above maximum (${ amount }).": [
-        "Belopp över maximum (${ amount })."
+        "Beloppet överstiger maxgränsen (${ amount })."
       ],
       "Amount below minimum (${ amount }).": [
         "Belopp under minimum (${ amount })."
       ],
       "At the end of your trial ${ boldCancelDate }, you’ll be downgraded to ${ boldProtonFree }. All user accounts will be removed from your organization.": [
-        "Vid slutet av din provperiod ${ boldCancelDate }, kommer du att nedgraderas till ${ boldProtonFree }. Alla användarkonton kommer att tas bort från din organisation."
+        "Vid slutet av din provperiod ${ boldCancelDate } kommer du att nedgraderas till ${ boldProtonFree }. Alla användarkonton kommer att tas bort från din organisation."
       ],
       "Attention required": [
         "Uppmärksamhet krävs"
@@ -2917,13 +2926,13 @@
         "Innan du begär en ny verifieringskod, kontrollera din skräppostmapp och kontrollera att ${ strong } är rätt adress."
       ],
       "Billing cycle: ${ text }": [
-        "Faktureringsperiod: ${ text }"
+        "Faktureringscykel: ${ text }"
       ],
       "Bitcoin": [
         "Bitcoin"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klicka på \"Begär ny kod\" för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på \"Redigera\" för att korrigera det."
+        "Klicka på ”Begär ny kod” för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på ”Redigera” för att korrigera det."
       ],
       "Country code": [
         "Landskod"
@@ -2939,7 +2948,7 @@
         "Nuvarande paket"
       ],
       "Custom email domains": [
-        "Anpassade e-domäner"
+        "Anpassade e-postdomäner"
       ],
       "Dedicated servers": [
         "Dedikerade servrar"
@@ -2951,7 +2960,7 @@
         "standard e-postadress"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+        "Rabatter beräknas på det ordinarie månadspriset. Din prenumeration förnyas till ordinarie årspriset när faktureringscykeln löper ut."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Upptäck nya funktioner upplåsta och börja använda dem direkt!"
@@ -2963,7 +2972,7 @@
         "Logga för Discover ProtectBuy"
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
-        "Ser du inget? Kom ihåg att stänga av popup-blockerare."
+        "Ser du inget? Kom ihåg att stänga av pop-up-blockerare."
       ],
       "Downgrade": [
         "Nedgradera"
@@ -2981,7 +2990,7 @@
         "Redigera e-postadress"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-postlagring är endast tillgängligt för domäner som du redan äger. Domänregistrering är för närvarande inte tillgänglig via ${ BRAND_NAME }. Du kan lagra e-post för domäner som är registrerade hos vilken domänregistrator som helst."
+        "E-posthosting är endast tillgänglig för domäner som du redan äger. Domänregistrering är för närvarande inte tillgänglig via ${ BRAND_NAME }. Du kan hosta e-post för domäner som är registrerade hos vilken domänregistrator som helst."
       ],
       "Emails moved to Trash and Spam more than 30 days ago will be cleared automatically.": [
         "E-postmeddelanden flyttade till papperskorgen och skräppost för mer än 30 dagar sedan kommer att rensas automatiskt."
@@ -3025,6 +3034,9 @@
       "Google Pay mark": [
         "Google Pay-märke"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-alias och darkweb-larm"
+      ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Om du har problem med att skapa ditt konto, begär en inbjudan så svarar vi inom en arbetsdag."
       ],
@@ -3035,7 +3047,7 @@
         "Om du inte hittar e-postmeddelandet i din inkorg, kontrollera din skräppostmapp."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
+        "Om du har förlorat åtkomst till din autentiseringsapp kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "I nästa steg kommer du kunna skicka in en insättning med en Bitcoin-adress."
@@ -3044,7 +3056,7 @@
         "Ärvd från överordnad mapp"
       ],
       "Internet connection lost": [
-        "Internetanslutning förlorades"
+        "Internetanslutningen bröts"
       ],
       "JCB logo": [
         "JCB-logga"
@@ -3074,7 +3086,7 @@
         "Meddelanden till alla dina e-postadresser kommer att hamna i din inkorg."
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
-        "Namnge din nya mapp och välj den överordnade mapp du vill lägga den i. Om du inte väljer en överordnad mapp kommer denna nya mapp att skapas som en överordnad mapp."
+        "Namnge din nya mapp och välj den överordnade mapp du vill lägga den i. Om du inte väljer en överordnad mapp kommer denna nya mapp att skapas på översta nivån."
       ],
       "New": [
         "Ny"
@@ -3104,7 +3116,7 @@
         "Andra konton"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
-        "Betalningar är skyddad med TLS-kryptering och schweiziska integritetslagar."
+        "Betalningar är skyddade med TLS-kryptering och schweiziska integritetslagar."
       ],
       "Please authenticate your payment in the verification tab.": [
         "Autentisera din betalning på verifieringsfliken."
@@ -3116,7 +3128,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "Pris inkluderar alla tillämpbara återkommande rabatter och icke-utgångna kuponger som finns lagrat på ditt konto."
+        "Priset inkluderar alla tillämpbara återkommande rabatter och kuponger som inte har löpt ut och som finns lagrade på ditt konto."
       ],
       "RECOMMENDED": [
         "REKOMMENDERAT"
@@ -3125,7 +3137,7 @@
         "Återställningsinformation kommer finnas kvar på denna enhet om du inte väljer att ta bort den."
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
-        "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
+        "Att uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
         "Registrerar din prenumeration…"
@@ -3134,16 +3146,16 @@
         "SEPA-betalningar är inte tillgängliga just nu. Försök igen senare."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servrarna kan inte nås. Försök igen om några minuter"
+        "Servrarna kan inte nås. Försök igen om några minuter."
       ],
       "Session timed out": [
-        "Session timeout"
+        "Sessionen har gått ut"
       ],
       "Setting up ${ feature }…": [
-        "Ställer in ${ feature }…"
+        "Konfigurerar ${ feature } …"
       ],
       "Setting up your new address…": [
-        "Ställer in din nya adress…"
+        "Skapar din nya adress …"
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Börja dela den med kontakter och använd den för onlinetjänster."
@@ -3152,7 +3164,7 @@
         "Underdomäner kan inte ändras efter att de har skapats."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
-        "Skicka in en insättning med följande adress eller skanna QR-koden. Din insättning kommer att återspeglas på ditt konto efter bekräftelse."
+        "Skicka en insättning till följande adress eller skanna QR-koden. Din insättning kommer att synas på ditt konto efter bekräftelse."
       ],
       "Subscription auto-renews every ${ cycle } month.": [
         "Prenumeration förnyas automatiskt varje ${ cycle } månad.",
@@ -3165,7 +3177,7 @@
         "Tack för att du prenumererar. Säker surfning börjar nu."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
-        "Verifieringsprocessen öppnar en ny webbläsarflik. Inaktivera alla aktiva popup-blockerare."
+        "Verifieringsprocessen öppnar en ny webbläsarflik. Inaktivera alla aktiva pop-up-blockerare."
       ],
       "This address is for Bitcoin via Email": [
         "Denna adress är för Bitcoin via e-post"
@@ -3177,13 +3189,13 @@
         "Detta är nu din ${ defaultEmailAddress } för att skicka nya meddelanden."
       ],
       "This name can't be changed later.": [
-        "Detta namn kan inte ändras sen."
+        "Detta namn kan inte ändras senare."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Detta kommer logga ut dig på alla konton som du för närvarande är inloggad på."
+        "Detta loggar ut dig från alla konton som för närvarande är inloggade."
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
-        "För att slutföra din betalning, skicka ${ btcAmountBold } till adressen nedan."
+        "För att slutföra din betalning skickar du ${ btcAmountBold } till adressen nedan."
       ],
       "To fight spam and abuse, please verify you are human.": [
         "För att bekämpa skräppost och missbruk, verifiera att du är människa."
@@ -3237,7 +3249,7 @@
         "Vi använder 3-D Secure för att skydda dina betalningar"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Vi kommer att omdirigera dig till ${ IDEAL_WERO_BRAND_NAME } i en ny webbläsarflik för att slutföra denna transaktion. Om du använder några popup-blockerare, inaktivera dem för att fortsätta."
+        "Vi kommer att omdirigera dig till ${ IDEAL_WERO_BRAND_NAME } i en ny webbläsarflik för att slutföra denna transaktion. Om du använder några pop-up-blockerare, inaktivera dem för att fortsätta."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Vi kommer att omdirigera dig till PayPal i en ny webbläsarflik för att slutföra denna transaktion. Om du använder några popup-blockerare, inaktivera dem för att fortsätta."
@@ -3261,7 +3273,7 @@
         "Skrivassistent"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Platser för skrivassistenten säljs inte längre"
+        "Användarplatser för skrivassistenten säljs inte längre."
       ],
       "You already have a free account": [
         "Du har redan ett gratis konto"
@@ -3284,13 +3296,13 @@
         "Du kan behålla upp till ${ MAX_CALENDARS_FREE } kalendrar. Ta bort delade kalenderlänkar och alla ${ BRAND_NAME }-användare som du delade dina kalendrar med innan du avslutar din prenumeration."
       ],
       "You can now return to the application to continue": [
-        "Du kan nu gå tillbaka till applikationen för att fortsätta"
+        "Du kan nu gå tillbaka till applikationen för att fortsätta."
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan slå på aviseringar för att bli uppmärksammad när nya e-postmeddelanden kommer till denna mapp."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
+        "Du blir aviserad om ditt lösenord eller annan data har läckt från en tredjepartstjänst."
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
         "Du har en provperiod på ${ planTitle }-prenumeration. Om du vill fortsätta med din prenumeration efter provperioden, lägg till en betalningsmetod."
@@ -3302,17 +3314,17 @@
         "Du kan bli omdirigerad till webbplatsen för din bank."
       ],
       "You must control this domain's DNS settings to verify ownership.": [
-        "Du måste kontrollera domänens DNS-inställningar för att verifiera ägarskapet."
+        "Du måste ha kontroll över domänens DNS-inställningar för att verifiera ägarskapet."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
-        "Du kommer förlora åtkomst till ${ planTitle }-funktioner på detta datum."
+        "Du kommer att förlora åtkomst till ${ planTitle }-funktioner på detta datum."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryta när som helst.",
-        "Du kommer sedan att faktureras var ${ renewCycle }:e månader med ${ renewAmountStr }. Du kan avbryta när som helst."
+        "Du kommer sedan att faktureras var ${ renewCycle } månader med ${ renewAmountStr }. Du kan avbryta när som helst."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delade länkar från Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
+        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delningslänkar i Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
@@ -3352,7 +3364,7 @@
         "Ditt teams e-postadresser kommer att sluta på:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Du kommer också förlora åtkomst till ${ boldPlanTitle }-funktioner:"
+        "Du kommer också att förlora åtkomst till ${ boldPlanTitle }-funktioner:"
       ]
     },
     "info": {
@@ -3365,15 +3377,15 @@
     },
     "Info for cash payment method": {
       "How to send a cash payment?": [
-        "Hur skickar man en kontant betalning?"
+        "Hur skickar man en kontantbetalning?"
       ],
       "Please find the instructions in the article: ${ howToSendCashArticleUrl }": [
-        "Hitta instruktionen i artikeln: ${ howToSendCashArticleUrl }"
+        "Hitta instruktionerna i artikeln: ${ howToSendCashArticleUrl }"
       ]
     },
     "Info; access rights for shared calendar": {
       "View only": [
-        "Endast visa"
+        "Endast visning"
       ]
     },
     "Label": {
@@ -3406,7 +3418,7 @@
         "Adress"
       ],
       "Anderson": [
-        "Anderson"
+        "Andersson"
       ],
       "Attach screenshot(s)": [
         "Bifoga skärmdump(ar)"
@@ -3415,7 +3427,7 @@
         "Autentiseringsapp"
       ],
       "Billing cycle": [
-        "Faktureringsperiod"
+        "Faktureringscykel"
       ],
       "Browser": [
         "Webbläsare"
@@ -3457,7 +3469,7 @@
         "Klientversion"
       ],
       "Code is 6 digits without spaces": [
-        "Kod är 6 siffror utan mellanslag"
+        "Koden är 6 siffror utan mellanslag."
       ],
       "Colors": [
         "Färger"
@@ -3529,7 +3541,7 @@
         "Inkludera applikationsloggar i felrapport"
       ],
       "Integrated 2FA authenticator": [
-        "Integrerad 2FA-autentisering"
+        "Integrerad 2FA-autentiserare"
       ],
       "Last name": [
         "Efternamn"
@@ -3558,6 +3570,9 @@
       "Optional": [
         "Valfritt"
       ],
+      "Optional add-ons": [
+        "Valfria tillägg"
+      ],
       "Payer": [
         "Betalare"
       ],
@@ -3571,13 +3586,13 @@
         "Telefonnummer"
       ],
       "Please share any feedback to help us improve.": [
-        "Dela gärna feedback för att hjälpa oss att förbättra."
+        "Dela gärna feedback för att hjälpa oss att bli bättre."
       ],
       "Postal code": [
         "Postnummer"
       ],
       "Proration": [
-        "Proportionell beräkning"
+        "Proration"
       ],
       "Reveal password": [
         "Visa lösenord"
@@ -3625,7 +3640,7 @@
         "Vad hände?"
       ],
       "Why would you like to cancel?": [
-        "Vad vill du avbryta?"
+        "Varför vill du avbryta?"
       ],
       "Your password (admin)": [
         "Ditt lösenord (admin)"
@@ -3669,13 +3684,13 @@
         "Lägg till en presentkod"
       ],
       "clearing your browser cache": [
-        "rensar din webbläsares cache"
+        "rensa din webbläsares cache"
       ],
       "Customer Support": [
-        "Kundtjänst"
+        "Kundsupport"
       ],
       "Enforcing 2FA for organizations": [
-        "Kräver 2FA för organisationer"
+        "Tvinga 2FA för organisationer"
       ],
       "How to add users": [
         "Hur man lägger till användare"
@@ -3696,13 +3711,13 @@
         "Hur betalar man med Bitcoin?"
       ],
       "How to set up ${ VPN_APP_NAME }": [
-        "Hur man ställer in ${ VPN_APP_NAME }"
+        "Konfigurera ${ VPN_APP_NAME }"
       ],
       "How to set up a custom domain": [
-        "Hur man ställer in en anpassad domän"
+        "Hur man konfigurerar en anpassad domän"
       ],
       "How to set up SMTP": [
-        "Hur man ställer in SMTP"
+        "Konfigurera SMTP"
       ],
       "How to share a calendar": [
         "Hur man delar en kalender"
@@ -3735,7 +3750,7 @@
         "Typer av återställningsmetoder"
       ],
       "View on blockchain": [
-        "Visa på blockkedja"
+        "Visa på blockkedjan"
       ],
       "What’s this?": [
         "Vad är detta?"
@@ -3752,7 +3767,7 @@
         "Laddar meddelande"
       ],
       "Loading send from label": [
-        "Laddar \"skickad från\" etikett"
+        "Laddar etiketten ”skickad från”"
       ]
     },
     "Loading": {
@@ -3768,24 +3783,24 @@
         "${ LUMO_SHORT_APP_NAME } Kod"
       ],
       "2x Basic usage": [
-        "2X Basic användning"
+        "2x Basic-användning"
       ],
       "5x Plus usage": [
-        "5x Plus användning"
+        "5x Plus-användning"
       ],
       "API access, with ${ credits } credit a month": [
         "API-åtkomst, med ${ credits } kredit i månaden",
         "API-åtkomst, med ${ credits } krediter i månaden"
       ],
       "API access, with ${ credits } credit a month per user": [
-        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } kredit per månad och användare",
         "API-åtkomst, med ${ credits } krediter per månad och användare"
       ],
       "Everything in Basic, and:": [
-        "Allt i Gratis, och:"
+        "Allt i Basic, och:"
       ],
       "Everything in Free, and:": [
-        "Allt i Gratis-paketet, och:"
+        "Allt i Free, och:"
       ],
       "Everything in Plus, and:": [
         "Allt i Plus, och:"
@@ -3797,13 +3812,13 @@
         "Inkluderar:"
       ],
       "Limited image generation": [
-        "Begränsade bildgenereringar"
+        "Begränsad bildgenerering"
       ],
       "Limited messages and chat history": [
         "Begränsade meddelanden och chatthistorik"
       ],
       "Limited Skills, Projects, and scheduled tasks": [
-        "Begränsade Färdigheter, Projekt och schemalagda uppdrag"
+        "Begränsade färdigheter, projekt och schemalagda uppgifter"
       ],
       "Maximum image generation": [
         "Maximal bildgenerering"
@@ -3812,10 +3827,10 @@
         "Maximala Färdigheter och Projekt"
       ],
       "More image generation": [
-        "Mer bildgenereringar"
+        "Mer bildgenerering"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Mera Färdigheter, Projekt och schemalagda uppdrag"
+        "Fler färdigheter, projekt och schemalagda uppgifter"
       ],
       "More usage": [
         "Mer användning"
@@ -3826,7 +3841,7 @@
         "För kodning och byggande"
       ],
       "For everyday chats": [
-        "För chattar varje dag"
+        "För vardagliga chattar"
       ],
       "For getting more done": [
         "För att få mer gjort"
@@ -3864,7 +3879,7 @@
         "${ MEET_APP_NAME }-användarplatser"
       ],
       "${ price } per seat": [
-        "${ price } per plats"
+        "${ price } per användarplats"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } ${ MEET_APP_NAME }-användarplats",
@@ -3893,13 +3908,13 @@
         "Bokningssidor"
       ],
       "Browser, mobile, and desktop apps": [
-        "Appar för webbläsare, mobil och stationär dator"
+        "Appar för webbläsare, mobil och skrivbord"
       ],
       "Built-in chat": [
         "Inbyggd chatt"
       ],
       "End-to-end encrypted screen sharing and ephemeral in-call chat": [
-        "End-to-end-krypterad skärmdelning och kortvarig chatt i samtal"
+        "End-to-end-krypterad skärmdelning och tillfällig chatt under samtalet"
       ],
       "Hosts can record meetings locally on their computers": [
         "Värdar kan spela in möten lokalt på sina datorer"
@@ -3933,6 +3948,9 @@
       "${ seats } seat included": [
         "${ seats } användarplats inkluderad",
         "${ seats } användarplatser inkluderade"
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end-krypterade videosamtal"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Du kan ha upp till ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-användarplatser under provperioden."
@@ -4028,7 +4046,7 @@
       ],
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
         "${ n } delat ${ PASS_SHORT_APP_NAME }-valv per användare",
-        "${ n } delat ${ PASS_SHORT_APP_NAME }-valv per användare"
+        "${ n } delade ${ PASS_SHORT_APP_NAME }-valv per användare"
       ],
       "${ n } vault": [
         "${ n } valv",
@@ -4059,7 +4077,7 @@
         "${ size } bilagestorlek"
       ],
       "${ size } of secure storage per user": [
-        "${ size } lagringsutrymme per användare"
+        "${ size } säkert lagringsutrymme per användare"
       ],
       "${ size } storage": [
         "${ size } lagringsutrymme"
@@ -4077,7 +4095,7 @@
         "24/7-support för kontohantering"
       ],
       "99.95% SLA": [
-        "99.95 % SLA"
+        "99,95 % SLA"
       ],
       "Access all countries": [
         "Åtkomst till alla länder"
@@ -4086,7 +4104,7 @@
         "Annonsblockerare och skydd mot skadlig kod"
       ],
       "Admin console": [
-        "Administratörspanel"
+        "Adminpanel"
       ],
       "Administration Panel": [
         "Administrationspanel"
@@ -4105,10 +4123,10 @@
         "Mötesbokning med ${ n } bokningssidor"
       ],
       "Auto-delete Spam and Trash": [
-        "Ta automatiskt bort skräppost och papperskorg"
+        "Ta automatiskt bort från Skräppost och Papperskorg"
       ],
       "Auto-reply": [
-        "Automatiskt svar"
+        "Autosvar"
       ],
       "Automatic email forwarding": [
         "Automatisk vidarebefordran av e-post"
@@ -4177,7 +4195,7 @@
         "Aktiverar HIPAA-efterlevnad"
       ],
       "Encrypted contact details": [
-        "Krypterade kontaktdetaljer"
+        "Krypterade kontaktuppgifter"
       ],
       "Encrypted VPN servers": [
         "Krypterade VPN-servrar"
@@ -4207,7 +4225,7 @@
         "HTML-signaturer"
       ],
       "Kill switch/always-on VPN": [
-        "Kill switch/Alltid-på VPN"
+        "Kill switch/alltid aktivt VPN"
       ],
       "Limited support": [
         "Begränsad support"
@@ -4216,7 +4234,7 @@
         "Hantera användarbehörigheter och åtkomst"
       ],
       "Multiple admin roles": [
-        "Flera administratörsroller"
+        "Flera adminroller"
       ],
       "No streaming support": [
         "Inget stöd för streaming"
@@ -4228,7 +4246,7 @@
         "Organisera objekt med flera valv"
       ],
       "Passkeys supported": [
-        "Passkeys stöds"
+        "Passnycklar stöds"
       ],
       "Password health": [
         "Lösenordshälsa"
@@ -4264,13 +4282,13 @@
         "Regelbundna kontroller av din kontosäkerhet. Vi varnar dig om du har svaga eller återanvända lösenord som behöver uppdateras."
       ],
       "Require 2FA for organization": [
-        "Kräver 2FA för organisation"
+        "Kräv 2FA för organisationen"
       ],
       "Router support": [
         "Router-stöd"
       ],
       "Schedule and snooze emails for any time": [
-        "Schemalägg och snooza e-post när som helst"
+        "Schemalägg och skjut upp e-post när som helst"
       ],
       "Secure Core servers": [
         "Secure Core-servrar"
@@ -4303,7 +4321,7 @@
         "SSO-integration"
       ],
       "Strict no-logs policy": [
-        "Strikt policy att inte logga"
+        "Strikt policy om att inte spara några loggar"
       ],
       "Sync and backup all your files across devices": [
         "Synkronisera och säkerhetskopiera alla dina filer mellan enheter"
@@ -4342,16 +4360,16 @@
         "Obegränsat antal meddelanden per dag"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "Obegränsat delade ${ PASS_SHORT_APP_NAME }-valv per användare"
+        "Obegränsat med delade ${ PASS_SHORT_APP_NAME }-valv per användare"
       ],
       "Unlimited vault sharing": [
-        "Obegränsat antal valvdelningar"
+        "Obegränsad delning av valv"
       ],
       "Unlimited vaults": [
         "Obegränsat antal valv"
       ],
       "Unlimited volume/bandwidth": [
-        "Obegränsad bandbredd"
+        "Obegränsad volym/bandbredd"
       ],
       "Unlock streaming": [
         "Lås upp streaming"
@@ -4397,8 +4415,8 @@
     },
     "new_plans: feature highlight": {
       "${ admins } admin": [
-        "${ admins } administratör",
-        "${ admins } administratörer"
+        "${ admins } admin",
+        "${ admins } admins"
       ],
       "${ users } user": [
         "${ users } användare",
@@ -4418,10 +4436,10 @@
         "${ Brand } slutar med ${ Last4 }"
       ],
       "1 TB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
-        "1 TB molnlagring som låter dig enkelt lagra, synkronisera och dela filer. Säkrat med end-to-end-kryptering."
+        "1 TB molnlagringsutrymme som låter dig enkelt lagra, synkronisera och dela filer. Säkrat med end-to-end-kryptering."
       ],
       "200 GB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
-        "200 GB molnlagring som låter dig enkelt lagra, synkronisera och dela filer. Säkrat med end-to-end-kryptering."
+        "200 GB molnlagringsutrymme som låter dig enkelt lagra, synkronisera och dela filer. Säkrat med end-to-end-kryptering."
       ],
       "Advanced network security and access management with dedicated secure Gateways": [
         "Avancerad nätverkssäkerhet och åtkomsthantering med dedikerade säkra gateways"
@@ -4469,16 +4487,16 @@
         "Skydda din familjs integritet med alla ${ BRAND_NAME }-tjänster kombinerade."
       ],
       "Safely access internet from anywhere with essential network monitoring": [
-        "Säker åtkomst till Internet var som helst med väsentlig nätverksövervakning"
+        "Säker åtkomst till internet var som helst med väsentlig nätverksövervakning"
       ],
       "Secure email with advanced features for your everyday communications.": [
         "Säker e-post med avancerade funktioner för din dagliga kommunikation."
       ],
       "The dedicated VPN solution that provides secure, unrestricted, high-speed access to the internet.": [
-        "Den dedikerade VPN-lösningen som ger säker, obegränsad höghastighetsåtkomst till Internet."
+        "Den dedikerade VPN-lösningen som ger säker, obegränsad höghastighetsåtkomst till internet."
       ],
       "The no-cost starter account designed to empower everyone with privacy by default.": [
-        "Gratiskontot designat för att ge alla integritet som standard."
+        "Det kostnadsfria startkontot utformat för att ge alla integritet som standard."
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
@@ -4494,40 +4512,40 @@
     },
     "new_plans: tooltip": {
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
-        "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
+        "${ CALENDAR_APP_NAME }: säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning m.m."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade dokument."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
+        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
+        "${ MAIL_APP_NAME }: säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias m.m."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade kalkylblad."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
-        "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
+        "${ VPN_APP_NAME }: få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, skadlig kod och annonsblockerare, snabba BitTorrent-nedladdningar m.m."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Kom åt ${ MAIL_APP_NAME } och ${ CALENDAR_APP_NAME } bekvämt från ditt skrivbord"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
-        "Få åtkomst till innehåll på streamingtjänster, inklusive Netflix, Disney+, Prime Video, SVT Play och Viaplay var som helst"
+        "Få åtkomst till innehåll på streamingtjänster, inklusive Netflix, Disney+ och Prime Video, var som helst"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "Adresser har full sändnings- och mottagningsförmåga. En användare kan ha flera adresser tilldelade till dem. En enda adress kan dock inte tilldelas till flera användare."
+        "Adresser har full sändnings- och mottagningsförmåga. En användare kan ha flera adresser tilldelade. En enda adress kan dock inte tilldelas flera användare."
       ],
       "Allows you to access more than one network at the same time, e.g., stream a film from another country while still getting local search results": [
         "Ger dig åtkomst till mer än ett nätverk samtidigt, t.ex. streama en film från ett annat land samtidigt som du får lokala sökresultat"
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Låter dig ställa in automatiska svar (autosvar) för dina inkommande meddelanden"
+        "Låter dig konfigurera automatiska svar (autosvar) för dina inkommande meddelanden"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Rensa automatiskt bort meddelanden äldre än 30 dagar från papperskorg och skräppost"
+        "Rensa automatiskt bort meddelanden äldre än 30 dagar från Papperskorg och Skräppost"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Vidarebefordra automatiskt e-post som skickats till ditt ${ MAIL_APP_NAME }-konto till valfri annan e-postadress."
@@ -4539,26 +4557,26 @@
         "Välj anpassade tider för att bli påmind om ett e-postmeddelande eller för att ditt meddelande ska komma fram"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Skapa flera e-postadresser för dina onlineidentiteter, t.ex. JohnShopper@${ domain } för shoppingkonton, JohnNews@${ domain } för nyhetsprenumerationer"
+        "Skapa flera e-postadresser för dina onlineidentiteter, t.ex. KimShopping@${ domain } för shoppingkonton, KimNyheter@${ domain } för nyhetsprenumerationer."
       ],
       "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
         "Skapa upp till ${ n } kalender eller lägg till kalendrar från vänner, familj, kollegor och organisationer",
         "Skapa upp till ${ n } kalendrar eller lägg till kalendrar från vänner, familj, kollegor och organisationer"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Skapa upp till ${ n } e-postadresser/alias som du kan tilldela familjemedlemmar. Använd dem för onlineidentiteter, t.ex. JohnShopper@${ domain } för shoppingkonton."
+        "Skapa upp till ${ n } e-postadresser/alias som du kan tilldela familjemedlemmar. Använd dem för onlineidentiteter, t.ex. KimShoppare@${ domain } för shoppingkonton."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Anpassade domäner för alias, ytterligare brevlådor, möjligheten att skicka e-post från alias och mer"
+        "Anpassade domäner för alias, ytterligare brevlådor, möjligheten att skicka e-post från alias med mera."
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "Dedikerade servrar med dedikerade IP-adresser kan läggas till privata gateways för att möjliggöra finjusterad åtkomstkontroll"
+        "Dedikerade servrar med dedikerade IP-adresser kan läggas till i privata gateways för att möjliggöra finjusterad åtkomstkontroll."
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
-        "Försvarar mot hot mot VPN-integriteten genom att skicka din Internet-trafik via flera servrar"
+        "Skyddar mot hotet mot VPN-integriteten genom att skicka din internettrafik via flera servrar"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers.": [
-        "Försvarar sig mot hotet mot VPN-integritet genom att skicka din Internettrafik genom flera servrar."
+        "Försvarar sig mot hotet mot VPN-integritet genom att skicka din internettrafik genom flera servrar."
       ],
       "Easily share your calendars with your family, friends, or colleagues": [
         "Dela enkelt dina kalendrar med din familj, vänner eller kollegor"
@@ -4570,7 +4588,7 @@
         "Säkerställer att du får all e-post som skickas till din domän, även om e-postadressen inte finns, inte längre finns eller har ett stavfel"
       ],
       "Force sign-out of user sessions when user credentials are believed to be compromised": [
-        "Tvinga utloggning från användares sessioner när användaruppgifterna tros ha äventyrats"
+        "Tvinga utloggning från användares sessioner när användarnas inloggningsuppgifter tros ha äventyrats"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
@@ -4585,7 +4603,7 @@
         "Håller dig skyddad genom att blockera alla nätverksanslutningar när du oväntat kopplas bort från vår VPN-server."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Etiketter är enkla märken som du kan lägga till i meddelanden för att göra dem lättare att hitta eller att tillämpa filter på"
+        "Etiketter är enkla märken som du kan lägga till i meddelanden för att göra dem lättare att hitta eller att tillämpa filter på."
       ],
       "Lifetime access to ${ PASS_APP_NAME } + SimpleLogin premium features.": [
         "Livstidsåtkomst till premiumfunktioner för ${ PASS_APP_NAME } + SimpleLogin."
@@ -4594,43 +4612,43 @@
         "Liksom en mapp är ett valv ett bekvämt sätt att organisera dina objekt"
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Lås ner dina företagsresurser från det offentliga Internet och gör dem endast tillgängliga via dina privata gateways"
+        "Lås ner dina företagsresurser från det offentliga internet och gör dem endast tillgängliga via dina privata gatewayer"
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
         "Hantera din prenumeration, inklusive anpassning av ditt paket. Betalningsmetoder som accepteras är kreditkort, PayPal, kryptovaluta och banköverföring."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
-        "På arbetsdagar får du support från ${ BRAND_NAME } kundsupportteam inom 24 timmar efter förfrågan"
+        "På arbetsdagar får du support från kundsupportteamet hos ${ BRAND_NAME } inom 24 timmar efter förfrågan."
       ],
       "One VPN connection allows one device to connect to ${ VPN_APP_NAME } at any given time. For instance, to connect a phone and a laptop to ${ VPN_APP_NAME } at the same time, you need two VPN connections.": [
-        "En VPN-anslutning tillåter en enhet att ansluta till ${ VPN_APP_NAME } när som helst. Till exempel, för att ansluta en telefon och en bärbar dator till ${ VPN_APP_NAME } samtidigt, behöver du två VPN-anslutningar."
+        "En VPN-anslutning gör att en enhet kan ansluta till ${ VPN_APP_NAME } i taget. Om du till exempel vill ansluta en telefon och en bärbar dator till ${ VPN_APP_NAME } samtidigt behöver du två VPN-anslutningar."
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
         "Möjlighet att visa icke-privata användares inkorgar som användaren själv gör, inklusive fullständiga meddelanden och kontaktuppgifter"
       ],
       "Organization management tool that lets admins add and remove users, manage their access to ${ BRAND_NAME } services, and perform other tasks.": [
-        "Organisationshanteringsverktyg som låter administratörer lägga till och ta bort användare, hantera deras åtkomst till ${ BRAND_NAME }-tjänster och utföra andra uppgifter."
+        "Organisationshanteringsverktyg som gör att en admin kan lägga till och ta bort användare, hantera deras åtkomst till ${ BRAND_NAME }-tjänster och utföra andra uppgifter."
       ],
       "Our robust infrastructure ensures you will be able to access your account when you need it": [
-        "Vår robusta infrastruktur säkerställer att du kommer att kunna komma åt ditt konto när du behöver det"
+        "Vår robusta infrastruktur säkerställer att du kan få åtkomst till ditt konto när du behöver det."
       ],
       "Our servers’ hard disks are fully encrypted with multiple password layers so your data is protected even if our hardware is compromised": [
-        "Våra serverhårddiskar är fullständigt krypterade med flera lösenordslager så att din data är skyddad även om vår hårdvara skulle vara sårbar"
+        "Våra serverhårddiskar är fullständigt krypterade med flera lösenordslager så att din data är skyddad även om vår hårdvara skulle äventyras"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personifiera din e-postsignatur med loggor bilder, ikoner för sociala medier, länkar till dina kontaktuppgifter och mer"
+        "Anpassa din e-postsignatur med loggor, bilder, ikoner för sociala medier, länkar till dina kontaktuppgifter m.m."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "Telefonsupport är tillgänglig från ${ BRAND_NAME } kundtjänst under europeiska öppettider, för kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller fler användare"
+        "Telefonsupport är tillgänglig från kundsupportteam hos ${ BRAND_NAME } under europeisk kontorstid, för kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller fler användare"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Förhindrar meddelanden från åtkomst av ${ BRAND_NAME } eller tredje part. De enda som kan läsa meddelandena är avsändaren och den tilltänkta mottagaren."
+        "Förhindrar att meddelanden läses av ${ BRAND_NAME } eller tredje part. De enda som kan läsa meddelandena är avsändaren och den avsedda mottagaren."
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
         "Skydda alla enheter som är anslutna till ditt WiFi-nätverk. Det är också användbart om du har enheter som inte stöder VPN-inställningar direkt."
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
-        "Skydda din familj från skadliga webbplatser och få åtkomst till våra höghastighets VPN-servrar för att streama ditt favoritinnehåll"
+        "Skydda din familj från skadliga webbplatser och få åtkomst till våra höghastighets-VPN-servrar för att streama ditt favoritinnehåll."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
         "Skydda din riktiga e-postadress från att avslöjas eller läckas med alias (en slumpmässigt genererad e-postadress som vidarebefordrar e-post till din huvudsakliga inkorg)."
@@ -4639,13 +4657,13 @@
         "Tillhandahåller den högsta nivån av kontosäkerhet och support från specialister"
       ],
       "Quickly set up out-of-office messages": [
-        "Ange smidigt frånvaromeddelanden"
+        "Konfigurera frånvaromeddelanden snabbt"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "För över din e-post, kalendrar eller kontakter snabbt från vilken leverantör som helst"
+        "För över din e-post, kalendrar eller kontakter snabbt från vilken leverantör som helst."
       ],
       "Requires a code sent to a mobile phone to sign in. This ensures even if a password is compromised, the account stays secure.": [
-        "Kräver en kod skickat till en mobiltelefon för att logga in. Detta säkerställer att kontot förblir säkert även om ett lösenord komprometteras."
+        "Kräver en kod som skickas till en mobiltelefon för att logga in. Detta säkerställer att kontot förblir säkert även om ett lösenord komprometteras."
       ],
       "Reset user passwords and reset two-factor authentication on users": [
         "Återställ användarlösenord och återställ tvåfaktorsautentisering för användare"
@@ -4654,55 +4672,55 @@
         "Dirigera din internettrafik genom Tor-nätverket med ett enda klick"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ],
       "Securely share individual items with anyone (even if they don't use ${ PASS_APP_NAME })": [
         "Dela enskilda objekt säkert med vem som helst (även om de inte använder ${ PASS_APP_NAME })"
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Lagra dina kontaktdetaljer, såsom telefonnummer, adresser, födelsedagar och personliga anteckningar på ett säkert sätt. Noll-åtkomst-kryptering säkerställer att inte ens ${ BRAND_NAME } kan få tillgång till dem."
+        "Lagra dina kontaktdetaljer, såsom telefonnummer, adresser, födelsedagar och personliga anteckningar, på ett säkert sätt. Nollåtkomstkryptering säkerställer att inte ens ${ BRAND_NAME } kan få åtkomst till dem."
       ],
       "See the availability of meeting participants and save time scheduling meetings": [
-        "Se tillgängligheten för mötesdeltagare och spara tid på att schemalägga möten"
+        "Se tillgängligheten för mötesdeltagare och spara tid på att schemalägga möten."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
         "Skicka e-post till stora grupper snabbt och enkelt genom att skapa så många kontaktgrupper du behöver (upp till 100 kontakter per grupp)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Ställ in filter för att automatisk svara, sortera och/eller etikettera din e-post"
+        "Konfigurera filter för att automatiskt svara på, sortera och/eller etikettera dina e-postmeddelanden."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Dela dina filer eller mappar med vem som helst genom att använda säkra, delningsbara länkar"
+        "Dela dina filer eller mappar med vem som helst genom att använda säkra, delningsbara länkar."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP tillåter tjänster från tredje part eller enheter att skicka e-post via ${ MAIL_APP_NAME }."
       ],
       "Specially designed NetShield protects your device and speeds up your browsing by blocking ads, trackers, and malware": [
-        "Specialdesignade NetShield skyddar din enhet och snabbar upp din surfning genom att blockera annonser, spårare och skadlig kod"
+        "Den specialdesignade NetShield skyddar din enhet och snabbar upp din surfning genom att blockera annonser, spårare och skadlig kod"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } och ${ DRIVE_APP_NAME }. Administratörer kan allokera olika mängder lagringsutrymme till användare i deras organisation"
+        "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } och ${ DRIVE_APP_NAME }. Administratörer kan allokera olika mängder lagringsutrymme till användare i deras organisation."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsutrymme delas mellan användare mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
+        "Lagringsutrymme delas mellan användare i ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
       ],
       "Support for file-sharing protocols like BitTorrent": [
         "Stöd för fildelningsprotokoll som BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Ladda upp ditt företags logga för att anpassa ditt teams upplevelse på webbapparna för ${ BRAND_NAME }"
+        "Ladda upp ditt företags logga för att anpassa ditt teams upplevelse på webbapparna för ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Använd dina egna anpassade e-postdomänadresser, t.ex. du@dittnamn.com"
+        "Använd dina egna anpassade e-postdomänadresser, t.ex. du@dittnamn.se."
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
-        "Vi sparar inga loggar över vad du gör på nätet och vi loggar inte någon metadata som kan äventyra din integritet"
+        "Vi sparar inga loggar över vad du gör online under dina sessioner, och vi loggar inte metadata som kan äventyra din integritet"
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
-        "Vi är angelägna om att hjälpa kunder som omfattas av HIPAA/HITECH-direktiven för att skydda skyddad hälsoinformation (PHI). Signerade BAA är tillgängliga för alla ${ BRAND_NAME } företagskunder."
+        "Vi är angelägna om att hjälpa kunder som omfattas av HIPAA/HITECH-föreskrifter att skydda skyddad hälsoinformation (PHI). Signerade BAA:er är tillgängliga för alla kunder hos ${ BRAND_NAME } for Business."
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
         "När du är ansluten till vår VPN så går dina DNS-förfrågningar via vår krypterade VPN-tunnel, vilket förstärker din integritet och säkerhet"
@@ -4711,7 +4729,7 @@
         "När du skickar till andra ${ MAIL_APP_NAME }-användare sker kryptering automatiskt. För att skicka till icke ${ MAIL_APP_NAME_TWO }-användare måste du ställa in ett lösenord innan du skickar."
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
-        "Du kan ha mer än en administratör. Alla administratörer kan lägga till och hantera användare men endast den primära administratören har kontroll över fakturering."
+        "Du kan ha fler än en admin. Alla adminer kan lägga till och hantera användare, men endast den primära adminen har kontroll över fakturering."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -4744,7 +4762,7 @@
         "Stöd för flera plattformar"
       ],
       "Private gateways": [
-        "Privata gateways"
+        "Privata gatewayer"
       ],
       "Support for ${ n } custom email domain": [
         "Stöd för ${ n } anpassad e-postdomän",
@@ -4788,7 +4806,7 @@
         "När din fullständiga prenumeration startar …"
       ],
       "to keep using all of the features after your trial ends.": [
-        "för att kunna fortsätta använda alla funktioner efter din provperiod slutar."
+        "för att kunna fortsätta använda alla funktioner efter att din provperiod slutar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "du kan avbryta inom 30 dagar och få en proportionell återbetalning."
@@ -4813,7 +4831,7 @@
         "Säker valvdelning"
       ],
       "Secure vault, item and link sharing": [
-        "Säker delning av valv, objekt och länk"
+        "Säker delning av valv, objekt och länkar"
       ]
     },
     "pass_signup_2023: Title": {
@@ -4830,7 +4848,7 @@
         "Aktivitetslogg"
       ],
       "Admin panel to manage users and subscription": [
-        "Administratörspanel för att hantera användare och prenumeration"
+        "Adminpanel för att hantera användare och prenumeration"
       ],
       "Advanced account protection": [
         "Avancerat kontoskydd"
@@ -4844,28 +4862,28 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Icke-privata användare kan befordras till admin när de har inställningsnycklar"
+        "Icke-privata användare kan befordras till admin när de har konfigurerat nycklar."
       ],
       "Organization key does not exist.": [
-        "Organisationsnyckel finns inte."
+        "Organisationsnyckeln finns inte."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Organisationsnyckel måste aktiveras för att ge administratörsrättigheter"
+        "Organisationsnyckeln måste aktiveras för att ge adminrättigheter."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Åtkomst nekad, administratörsrättigheter har begränsats."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Privata användare kan befordras till admin när de har loggat in för första gången"
+        "Privata användare kan befordras till admin när de har loggat in för första gången."
       ],
       "The organization key must be activated first.": [
         "Organisationsnyckeln måste aktiveras först."
       ],
       "You must delete all groups before generating a new organization key": [
-        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel"
+        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel"
+        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel."
       ],
       "You need access to the organization key to perform this operation.": [
         "Du behöver åtkomst till organisationsnyckeln för att utföra denna åtgärd."
@@ -4887,7 +4905,7 @@
         "Bitcoin"
       ],
       "Credit/debit card": [
-        "Kredit/betalkort"
+        "Kredit-/betalkort"
       ],
       "Google Pay": [
         "Google Pay"
@@ -4915,7 +4933,7 @@
         "${ rate } % moms: ${ taxAmountElement }"
       ],
       "${ rate }% taxes: ${ taxAmountElement }": [
-        "${ rate } % moms: ${ taxAmountElement }"
+        "${ rate } % skatter: ${ taxAmountElement }"
       ],
       "Amount due after trial on ${ formattedDate }": [
         "Belopp att betala efter provperioden den ${ formattedDate }"
@@ -4942,7 +4960,7 @@
         "Redigera faktureringsadress"
       ],
       "Expiry": [
-        "Utgång"
+        "Utgångsdatum"
       ],
       "Got it": [
         "Jag förstår"
@@ -4957,10 +4975,10 @@
         "Inklusive ${ rate } % moms: ${ taxAmountElement }"
       ],
       "Including ${ rate }% taxes": [
-        "Inklusive ${ rate } % moms"
+        "Inklusive ${ rate } % skatter"
       ],
       "Including ${ rate }% taxes: ${ taxAmountElement }": [
-        "Inklusive ${ rate }% skatt: ${ taxAmountElement }"
+        "Inklusive ${ rate } % skatter: ${ taxAmountElement }"
       ],
       "MM/YY": [
         "MM/ÅÅ"
@@ -4975,7 +4993,7 @@
         "Betalningsmetod krävs för att prenumerationen ska aktiveras efter provperioden är slut."
       ],
       "Plan switch is incompatible for the following reasons:": [
-        "Prenumerationsbyte är inkompatibelt av följande skäl:"
+        "Paketbyte är inkompatibelt av följande skäl:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Återaktivera först din prenumeration för att minska antalet utökningar."
@@ -5008,25 +5026,25 @@
         "Det speciellt rabatterade priset är giltigt för de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för den första månaden. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
         "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
-        "Det rabatterade priset ${ priceWithDiscount } gäller för den första ${ subscriptionLength } månaden.",
+        "Det rabatterade priset på ${ priceWithDiscount } gäller för den första ${ subscriptionLength } månaden.",
         "Det rabatterade priset på ${ priceWithDiscount } gäller under de första ${ subscriptionLength } månaderna."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltig för den första månaden. Sedan kommer det förnyas den automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset på ${ priceWithDiscount } är giltigt för den första månaden. Sedan förnyas det automatiskt med ${ renewPriceStr } varje månad. Du kan avbryta när som helst."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
         "Därefter förnyas det automatiskt i ${ renewalLength } månad för ${ renewPriceStr }. Du kan avbryta när som helst.",
         "Därefter förnyas det automatiskt i ${ renewalLength } månader för ${ renewPriceStr }. Du kan avbryta när som helst."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Denna åtgärd utökar den befintliga prenumerationen. Du kommer endast att debiteras för de nya utökningarna och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
+        "Denna åtgärd utökar den befintliga prenumerationen. Du kommer endast att debiteras för de nya tilläggen och den återstående tiden av den nuvarande faktureringsperioden. Förnyelsedatumet för din prenumeration kommer inte att ändras."
       ],
       "This offer is not available with your current plan.": [
         "Detta erbjudande är inte tillgängligt med ditt nuvarande paket."
@@ -5044,7 +5062,7 @@
         "Momsnummer"
       ],
       "VAT reverse charge mechanism applies.": [
-        "Mekanism för omvänd moms-skattskyldighet tillämpas."
+        "Mekanism för omvänd skattskyldighet tillämpas."
       ],
       "You already have a subscription to this plan.": [
         "Du har redan en prenumeration på detta paket."
@@ -5062,18 +5080,18 @@
         "Din betalning håller fortfarande på att behandlas"
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
-        "Din prenumeration har för närvarande en befintlig rabatt. Att flytta till denna nya kampanj innebär att den befintliga rabatten inte längre kommer att tillämpas."
+        "Din prenumeration har för närvarande en befintlig rabatt. Att byta till den här nya kampanjen innebär att den befintliga rabatten inte längre kommer att tillämpas."
       ]
     },
     "Payments.Error": {
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
-        "Misslyckades med att initialisera ${ IDEAL_WERO_BRAND_NAME }. Försök igen senare."
+        "Det gick inte att initiera ${ IDEAL_WERO_BRAND_NAME }. Försök igen senare."
       ],
       "Invalid card number": [
         "Ogiltigt kortnummer"
       ],
       "Invalid expiration date": [
-        "Ogiltigt förfallodatum"
+        "Ogiltigt utgångsdatum"
       ],
       "Invalid security code": [
         "Ogiltig säkerhetskod"
@@ -5088,20 +5106,20 @@
         "Vi kan inte autentisera din betalningsmetod. Välj en annan betalningsmetod eller försök igen."
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
-        "Ditt kort nekades Prova ett annat kort eller kontakta din bank för att auktorisera debiteringen."
+        "Ditt kort nekades. Prova ett annat kort eller kontakta din bank för att auktorisera debiteringen."
       ]
     },
     "Payments.error": {
       "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
-        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
+        "Något gick fel. Det gick inte att verifiera ${ IDEAL_WERO_BRAND_NAME }."
       ],
       "Something went wrong. Google Pay verification failed.": [
-        "Något gick fel. Google Pay-verifiering misslyckades."
+        "Något gick fel. Det gick inte att verifiera Google Pay."
       ]
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Genom att bekräfta, ger du ${ BRAND_NAME } och Stripe, vår betalningstjänsteleverantör, tillstånd att dra framtida betalningar för din prenumeration från detta bankkontot via SEPA-autogiro, och din bank tillstånd att genomföra dessa dragningar. Din första betalning sker nu via ${ IDEAL_WERO_BRAND_NAME }. Din prenumeration förnyas automatiskt, tills du säger upp den; vi meddelar dig inför varje dragning. Vid betalningar via autogiro kan du i enlighet med villkoren i ditt avtal med banken begära återbetalning från din bank inom 8 veckor från dragningsdatumet. Detta gäller inte den betalning via ${ IDEAL_WERO_BRAND_NAME } som du genomför nu."
+        "Genom att bekräfta ger du ${ BRAND_NAME } och Stripe, vår betalningstjänsteleverantör, tillstånd att dra framtida betalningar för din prenumeration från detta bankkonto via SEPA-autogiro, och din bank tillstånd att debitera dessa betalningar. Din första betalning sker nu via ${ IDEAL_WERO_BRAND_NAME }. Ditt paket förnyas automatiskt tills du säger upp prenumerationen; vi meddelar dig inför varje dragning. Vid betalningar via autogiro kan du i enlighet med villkoren i ditt avtal med banken begära återbetalning från din bank inom 8 veckor från dragningsdatumet. Detta gäller inte den betalning via ${ IDEAL_WERO_BRAND_NAME } som du genomför nu."
       ]
     },
     "Payments.info": {
@@ -5114,7 +5132,7 @@
     },
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
-        "Att ändra din fakturaadress kan påverka skatter på kommande fakturor."
+        "Att ändra din faktureringsadress kan påverka skatter på kommande fakturor."
       ]
     },
     "Payments.ModificationWarning": {
@@ -5221,7 +5239,7 @@
         "Cortex Inc."
       ],
       "E.g., ": [
-        "T.ex., "
+        "T.ex. "
       ],
       "Enter a name": [
         "Ange ett namn"
@@ -5287,7 +5305,7 @@
         "din-organisation"
       ],
       "yourdomain.com": [
-        "dindomän.com"
+        "dindomän.se"
       ],
       "ZIP code": [
         "Postnummer"
@@ -5343,13 +5361,13 @@
     },
     "QRCode Reader": {
       "Could not find an available camera on your device": [
-        "Kunde inte hitta en tillgänglig kamera på din enhet"
+        "Det gick inte att hitta någon tillgänglig kamera på enheten."
       ],
       "Could not run QR code reader": [
-        "Kunde inte köra QR-kodläsare"
+        "Det gick inte att starta QR-kodläsaren."
       ],
       "You need to grant camera permission to be able to activate QRCode scanner": [
-        "Du måste bevilja kameraåtkomst för att kunna aktivera QR-kodläsare"
+        "Du måste bevilja kameraåtkomst för att kunna aktivera QR-kodläsare."
       ]
     },
     "QRCode reader": {
@@ -5378,7 +5396,7 @@
     },
     "Role": {
       "Organization Admin": [
-        "Organisationsadministratör"
+        "Organisationsadmin"
       ],
       "Security Admin": [
         "Säkerhetsadministratör"
@@ -5394,12 +5412,12 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Inloggning lyckades inte slutföras."
+        "Inloggningen slutfördes inte."
       ]
     },
     "Section": {
       "Org setup and account security": [
-        "Organisationsinställning och kontosäkerhet"
+        "Organisationskonfigurering och kontosäkerhet"
       ]
     },
     "Select search results": {
@@ -5424,7 +5442,7 @@
         "${ gracePeriodHoursRemaining } timmar"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } är nu tillgängligt."
+        "${ passwordReset } är nu tillgänglig."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
         "Om du loggar ut innan du återställer ditt lösenord kan du förlora åtkomsten till ditt konto."
@@ -5433,7 +5451,7 @@
         "Om du loggar ut utan att återställa ditt lösenord kan du förlora åtkomst till ditt konto."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Du kommer att kunna återställa ditt lösenord i ${ boldTimeLeft }."
+        "Du kommer att kunna återställa ditt lösenord om ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5480,7 +5498,7 @@
         "Signeringstyp"
       ],
       "This signature verifies your ownership of this Bitcoin address without revealing your private key.": [
-        "Denna signatur verifierar din äganderätt av denna Bitcoin-adress utan att avslöja din privata nyckel."
+        "Denna signatur verifierar din äganderätt till denna Bitcoin-adress utan att avslöja din privata nyckel."
       ],
       "We default to Electrum signing method because it's the easiest and most common method requested by banks. BIP 137 is used for signing transactions offline and is more advanced.": [
         "Vi använder som standard Electrum-signeringsmetoden eftersom den är den enklaste och vanligaste metoden som efterfrågas av banker. BIP 137 används för att signera transaktioner offline och är mer avancerad."
@@ -5497,7 +5515,7 @@
         "Premium ${ appName1 } och ${ appName2 }"
       ],
       "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }": [
-        "Premium ${ appName1 } och ${ appName2 } och ${ appName3 }"
+        "Premium ${ appName1 }, ${ appName2 } och ${ appName3 }"
       ],
       "Secure streaming": [
         "Säker streaming"
@@ -5519,7 +5537,7 @@
         "Logga in på din organisation"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du kommer omdirigeras till din tredjeparts SSO-leverantör."
+        "Du kommer omdirigeras till din SSO-leverantör från tredje part."
       ]
     },
     "State": {
@@ -5553,16 +5571,16 @@
     },
     "storage_split: info": {
       "${ app } storage": [
-        "${ app } lagringsutrymme"
+        "${ app }-lagringsutrymme"
       ],
       "${ app } storage used": [
-        "${ app } lagringsutrymme använt"
+        "${ app }-lagringsutrymme använt"
       ],
       "${ storage } ${ percentage }% full": [
         "${ storage } ${ percentage } % fullt"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Genom att nedgradera kommer du förlora följande förmåner. Är du säker på att du vill fortsätta?"
+        "Genom att nedgradera kommer du förlora följande förmåner. Vill du verkligen fortsätta?"
       ],
       "For all ${ BRAND_NAME } services": [
         "För alla ${ BRAND_NAME }-tjänster"
@@ -5584,16 +5602,16 @@
         "Ditt lagringsutrymme är fullt"
       ],
       "You’ll lose access to ${ gb } storage and priority support.": [
-        "Du kommer förlora åtkomst till ${ gb } lagringsutrymme och prioriterad support."
+        "Du kommer att förlora åtkomst till ${ gb } lagringsutrymme och prioriterad support."
       ],
       "You’ll lose access to additional storage, email addresses, aliases, calendars, as well as priority support.": [
-        "Du kommer förlora åtkomst till ytterligare lagringsutrymme, e-postadresser, alias, kalendrar samt prioriterad support."
+        "Du kommer att förlora åtkomsten till ytterligare lagringsutrymme, e-postadresser, alias, kalendrar och prioriterad support."
       ],
       "You’ll lose access to the highest VPN speed, protection for 10 devices, high-speed streaming, ad-blocker and malware protection, as well as priority support.": [
-        "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterat support."
+        "Du kommer förlora åtkomst till den högsta VPN-hastigheten, skydd för 10 enheter, streaming i hög hastighet, annonsblockerare och skydd mot skadlig kod samt prioriterad support."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email, 20 valv samt prioriterad support."
+        "Du kommer förlora åtkomst till obegränsat antal inloggningar och anteckningar, obegränsat antal hide-my-email-alias, 20 valv samt prioriterad support."
       ]
     },
     "Subscription attribute": {
@@ -5602,12 +5620,12 @@
         "${ n } gratis VPN-anslutningar per användare"
       ],
       "${ n } high-speed VPN connection": [
-        "${ n } höghastighets VPN-anslutning",
-        "${ n } höghastighets VPN-anslutningar"
+        "${ n } höghastighets-VPN-anslutning",
+        "${ n } höghastighets-VPN-anslutningar"
       ],
       "${ n } high-speed VPN connection per user": [
-        "${ n } höghastighets VPN-anslutning per användare",
-        "${ n } höghastighets VPN-anslutningar per användare"
+        "${ n } höghastighets-VPN-anslutning per användare",
+        "${ n } höghastighets-VPN-anslutningar per användare"
       ],
       "${ n } VPN connection": [
         "${ n } VPN-anslutning",
@@ -5623,7 +5641,7 @@
         "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+        "För Google Play: logga in på ditt Play-butikskonto och tryck sedan på ${ subscriptions }."
       ],
       "Got it": [
         "Förstått"
@@ -5632,16 +5650,16 @@
         "Logga bara in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
       ],
       "Just sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Logga bara in på ditt Play Butik-konto och tryck sedan på ${ subscriptions }"
+        "Logga bara in på ditt konto i Play-butiken och tryck sedan på ${ subscriptions }."
       ],
       "Manage your subscription on ${ subscriptionManager }": [
         "Hantera din prenumeration på ${ subscriptionManager }"
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
-        "Hantera dina prenumerationer på Google Play och Apple App Store"
+        "Hantera prenumerationer på Google Play och Apple App Store"
       ],
       "Subscriptions": [
-        "Prenumeration"
+        "Prenumerationer"
       ],
       "Your plan was purchased using an Android app. So to make changes to your plan or update your payment details, you’ll need to go to the Google Play Store.": [
         "Ditt paket köptes med en Android-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Google Play Butik."
@@ -5655,7 +5673,7 @@
     },
     "subscription downgrading info": {
       "The subscription will be downgraded at the end of the billing cycle.": [
-        "Prenumerationen kommer att nedgraderas i slutet av faktureringsperioden."
+        "Prenumerationen kommer att nedgraderas i slutet av faktureringscykeln."
       ]
     },
     "Subscription length": {
@@ -5695,10 +5713,10 @@
         "Är du säker?"
       ],
       "Auto-pay is disabled": [
-        "Automatisk betalning är inaktiverat"
+        "Automatisk betalning är inaktiverad"
       ],
       "Auto-pay is enabled": [
-        "Automatisk betalning är aktiverat"
+        "Automatisk betalning är aktiverad"
       ],
       "Disable": [
         "Inaktivera"
@@ -5710,7 +5728,7 @@
         "Behåll automatisk betalning"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Dessutom, om du glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
+        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande att förnyas i slutet av faktureringscykeln. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Om du dessutom glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
       ]
     },
     "Subscription saving": {
@@ -5747,7 +5765,7 @@
         "Signatur kopierad till urklipp"
       ],
       "Verification successful": [
-        "Verifiering lyckades"
+        "Verifieringen lyckades."
       ],
       "You have successfully canceled your subscription.": [
         "Du har avbrutit din prenumeration."
@@ -5774,7 +5792,7 @@
         "Avbryt"
       ],
       "Cannot use QR Code scanner. Please check browser compatibility": [
-        "Det går inte att använda QR-kodläsaren. Kontrollera webbläsarens kompatibilitet"
+        "Det går inte att använda QR-kodläsaren. Kontrollera webbläsarens kompatibilitet."
       ],
       "Confirm and import": [
         "Bekräfta och importera"
@@ -5795,13 +5813,13 @@
         "Pappersplånboksmedel har importerats."
       ],
       "Please grant camera permission to use QR Code scanner": [
-        "Bevilja kameraåtkomst för att använda QR-kodläsaren"
+        "Bevilja kameraåtkomst för att använda QR-kodläsaren."
       ],
       "You receive": [
         "Du tar emot"
       ],
       "Your paper wallet has no funds available": [
-        "Din pappersplånbok har inga tillgängliga medel"
+        "Din pappersplånbok har inga tillgängliga medel."
       ],
       "Your paper wallet is not valid. Please check your private key and try again": [
         "Din pappersplånbok är inte giltig. Kontrollera din privata nyckel och försök igen."
@@ -5826,7 +5844,7 @@
         "${ feature } är nu aktivt"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistent"
+        "${ LUMO_SHORT_APP_NAME }-skrivassistent"
       ],
       "Account restricted": [
         "Kontot begränsat"
@@ -5850,7 +5868,7 @@
         "Är du säker?"
       ],
       "Auto-deletion is active": [
-        "Automatisk borttagning är aktivt"
+        "Automatisk borttagning är aktiv"
       ],
       "Billing cycle": [
         "Faktureringscykel"
@@ -5868,7 +5886,7 @@
         "Kortverifiering"
       ],
       "Collaborate on documents": [
-        "Samarbeta på dokument"
+        "Samarbeta i dokument"
       ],
       "Confirm your subdomain": [
         "Bekräfta din underdomän"
@@ -5880,7 +5898,7 @@
         "Anslut till videokonferens"
       ],
       "Connect your custom domain": [
-        "Anslut din anpassad domän"
+        "Anslut din anpassade domän"
       ],
       "Contact us": [
         "Kontakta oss"
@@ -5913,13 +5931,13 @@
         "Aktivera avancerat kontoskydd"
       ],
       "Enhance security with 2FA": [
-        "Förbättra säkerhet med 2FA"
+        "Förbättra säkerheten med 2FA"
       ],
       "Error": [
         "Fel"
       ],
       "Get the apps": [
-        "Skaffa appen"
+        "Skaffa apparna"
       ],
       "Gift": [
         "Gåva"
@@ -5976,16 +5994,16 @@
         "Välj ett paket"
       ],
       "Set recovery methods": [
-        "Ställ in återställningsmetoder"
+        "Konfigurera återställningsmetoder"
       ],
       "Set up email forwarding": [
-        "Ställ in vidarebefordran av e-post"
+        "Konfigurera vidarebefordran av e-post"
       ],
       "Set up your email domain": [
-        "Ställ in din e-postdomän"
+        "Konfigurera din e-postdomän"
       ],
       "Set up your organization": [
-        "Ställ in din organisation"
+        "Konfigurera din organisation"
       ],
       "Share your calendar with your team": [
         "Dela din kalender med ditt team"
@@ -6012,7 +6030,7 @@
         "Tvåfaktorsautentisering"
       ],
       "Upgrade complete!": [
-        "Uppgradering slutförd!"
+        "Uppgradering slutförd"
       ],
       "Upload and share files": [
         "Ladda upp och dela filer"
@@ -6033,7 +6051,7 @@
         "Verifierar din betalning …"
       ],
       "Wallet": [
-        "Wallet"
+        "Plånbok"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Välkommen till ${ BRAND_NAME } för Business"
@@ -6045,7 +6063,7 @@
         "Ditt paket"
       ],
       "Your shorter address is now ready": [
-        "Din kortare adress är redo nu"
+        "Din kortare adress är nu redo"
       ],
       "Your subdomain is ready": [
         "Din underdomän är klar"
@@ -6058,7 +6076,7 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+        "Lägg till en dataåterställningsmetod för att låsa upp dina data om du glömmer bort ditt lösenord."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
@@ -6076,7 +6094,7 @@
         "Omedelbar AI-assistans, mänsklig expert nära till hands!"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+        "En del av dina data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "Den nya prenumerationscykeln startar den ${ formattedTime }"
@@ -6085,7 +6103,7 @@
         "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
-        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa dina data."
       ]
     },
     "tooltip": {
@@ -6093,7 +6111,7 @@
         "${ LUMO_APP_NAME }: AI-assistent som respekterar din integritet"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: Säkra inloggningar på alla dina enheter. Inkluderar obegränsade alias, delning, integrerad 2FA och mer."
+        "${ PASS_APP_NAME }: Säkra inloggningar på alla dina enheter. Inkluderar obegränsade alias, delning, integrerad 2FA m.m."
       ]
     },
     "Unknown sender": {
@@ -6110,7 +6128,7 @@
         "E-postadress"
       ],
       "Email address is invalid": [
-        "E-postadress är ogiltig"
+        "E-postadressen är ogiltig."
       ],
       "Give a name to this sender": [
         "Ge ett namn till denna avsändare"
@@ -6119,7 +6137,7 @@
         "Namn"
       ],
       "Not a Bitcoin via Email transaction.": [
-        "Inte en Bitcoin via e-posttransaktion."
+        "Det här är inte en transaktion med Bitcoin via e-post."
       ],
       "Save as a contact": [
         "Spara som en kontakt"
@@ -6128,7 +6146,7 @@
         "Spara avsändare"
       ],
       "Transaction sender could not be updated": [
-        "Transaktionsavsändare kunde inte uppdateras"
+        "Det gick inte att uppdatera avsändaren för transaktionen."
       ],
       "Transaction sender has been updated successfully": [
         "Transaktionsavsändare har uppdaterats"
@@ -6139,7 +6157,7 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Administratörer kan inte komma åt privata användares data och kan inte återställa deras lösenord."
+        "Admin kan inte få åtkomst till privata användares data och kan inte återställa deras lösenord."
       ],
       "Member activation incomplete": [
         "Medlemsaktivering ofullständig"
@@ -6156,10 +6174,13 @@
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett paket som stöder adminroller."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Du kan inte ändra rollen Organisationsadmin när du är inloggad som en annan användare. Logga in på ditt eget konto för att ändra den."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
+        "Du kan inte ändra dina egna roller. Be en annan admin att ändra dem."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
@@ -6171,8 +6192,8 @@
         "Lösenord måste innehålla minst ${ MIN_PASSWORD_LENGTH } tecken"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)",
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)"
+        "Prova ett kortare användarnamn (max ${ n } tecken)",
+        "Prova ett kortare användarnamn (max ${ n } tecken)"
       ]
     },
     "Visionary upsell": {
@@ -6186,7 +6207,7 @@
         "10 år"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabbanslut väljer dem automatiskt när de finns tillgängliga."
       ],
       "Calendars": [
         "Kalendrar"
@@ -6201,16 +6222,16 @@
         "Hide-my-email-alias"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjligt 2014. Alla premiumtjänster från ${ BRAND_NAME } i ett paket."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
-        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
+        "Nya ${ BRAND_NAME }-tjänster utan extra kostnad"
       ],
       "Password vaults": [
-        "Lösenords-valv"
+        "Lösenordsvalv"
       ],
       "Premium Mail, Calendar, Drive and Pass": [
-        "Premium Mail, Calendar, Drive och Pass"
+        "Premium Mail, Kalender, Drive och Pass"
       ],
       "Previous versions": [
         "Tidigare versioner"
@@ -6298,7 +6319,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN och mer."
+        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN m.m."
       ]
     },
     "Wallet": {
@@ -6312,7 +6333,7 @@
         "Fortsätt"
       ],
       "Could not fetch wallets data": [
-        "Kunde inte hämta plånboksdata"
+        "Det gick inte att hämta plånboksdata."
       ],
       "Syncing new data": [
         "Synkroniserar ny data"
@@ -6347,7 +6368,7 @@
         "Anpassat index"
       ],
       "Error adding account to wallet. Please try again.": [
-        "Det gick inte lägga till konto till plånbok. Försök igen."
+        "Det gick inte att lägga till kontot i plånboken. Försök igen."
       ],
       "If you want to receive Bitcoin via Email with multiple email addresses, then you need to create a wallet account for each email.": [
         "Om du vill ta emot Bitcoin via e-post med flera e-postadresser måste du skapa ett plånbokskonto för varje e-post."
@@ -6356,10 +6377,10 @@
         "Namn"
       ],
       "Savings for holiday": [
-        "Sparar för semester"
+        "Semestersparande"
       ],
       "Your account was successfully created": [
-        "Ditt konto har skapats"
+        "Ditt konto har skapats."
       ]
     },
     "Wallet account": {
@@ -6426,12 +6447,12 @@
         "Är du säker på att du vill ta bort ”${ wallet.Wallet.Name }”?"
       ],
       "Are you sure you want to delete this wallet": [
-        "Är du säker på att du vill ta bort denna plånbok?"
+        "Vill du verkligen ta bort denna plånbok?"
       ]
     },
     "Wallet discover": {
       "Backup this wallet's seed phrase": [
-        "Säkerhetskopiera denna plånboks säkerhetsfras"
+        "Säkerhetskopiera denna plånboks seed-fras"
       ],
       "Backup your ${ BRAND_NAME } account data": [
         "Säkerhetskopiera dina ${ BRAND_NAME }-kontodata"
@@ -6451,7 +6472,7 @@
         "Säkra din plånbok"
       ],
       "The passphrase is incorrect. Please try again.": [
-        "Lösenfrasen är felaktig. Försök igen"
+        "Lösenfrasen är felaktig. Försök igen."
       ],
       "This wallet needs a passphrase to be used.": [
         "Denna plånbok behöver en lösenfras för att användas."
@@ -6476,21 +6497,21 @@
     },
     "Wallet info": {
       "This fee incentivizes Bitcoin miners to include your transaction in the blockchain. None of the fee goes to ${ BRAND_NAME }.": [
-        "Denna avgift uppmuntrar Bitcoin-utvinnare att inkludera din transaktion i blockkedjan. Inget av avgiften går till ${ BRAND_NAME }."
+        "Denna avgift uppmuntrar Bitcoin-utvinnare att inkludera din transaktion i blockkedjan. Ingen del av avgiften går till ${ BRAND_NAME }."
       ]
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "En plånbokslösenfras är ett extralösenord du skapar för att lägga till säkerhet till din kryptovalutaplånbok. Det fungerar tillsammans med din säkerhetsfras. Förvara den säkert då du kan bli utelåst om du tappar bort den."
+        "En lösenfras för plånbok är ett extra lösenord som du skapar för att öka säkerheten i din kryptovalutaplånbok. Den fungerar tillsammans med din återställningsfras. Förvara den säkert, eftersom du kan bli utelåst från din plånbok om du tappar bort den."
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
-        "En plånboks säkerhetsfras är en sekvens av 12 till 24 ord som genereras av din plånbok. Den fungerar som en huvudnyckel som möjliggör återställning av dina medel. Håll det säkert och dela det aldrig eftersom det beviljar åtkomst till dina medel."
+        "En plånboks seed-fras är en sekvens av 12 till 24 ord som genereras av din plånbok. Den fungerar som en huvudnyckel som gör att du kan återställa dina medel. Håll den säker och dela den aldrig, eftersom den ger åtkomst till dina medel."
       ],
       "What’s a wallet passphrase?": [
         "Vad är en plånboks lösenfras?"
       ],
       "What’s a wallet seed phrase?": [
-        "Vad är en plånboks säkerhetsfras?"
+        "Vad är en plånboks seed-fras?"
       ]
     },
     "Wallet invite": {
@@ -6501,7 +6522,7 @@
         "E-postadress"
       ],
       "Email address is not valid": [
-        "E-postadress är inte giltig"
+        "E-postadressen är inte giltig."
       ],
       "Email address is required": [
         "E-postadress är obligatoriskt"
@@ -6519,10 +6540,10 @@
         "Inte nu"
       ],
       "Please let them know to check their email and follow the instruction to set up their ${ WALLET_APP_NAME } with Bitcoin via Email.": [
-        "Be om att man kollar sin e-post och att följa instruktionerna hur man ställer in sin ${ WALLET_APP_NAME } med Bitcoin via e-post."
+        "Säg till dem att kontrollera sin e-post och följa instruktionerna för att konfigurera sin ${ WALLET_APP_NAME } med Bitcoin via e-post."
       ],
       "Send invite email now": [
-        "Skicka e-postinbjudan nu"
+        "Skicka e-postinbjudan"
       ],
       "Thank you for supporting ${ WALLET_APP_NAME }!": [
         "Tack för att du stödjer ${ WALLET_APP_NAME }!"
@@ -6556,7 +6577,7 @@
         "Min plånboks lösenfras"
       ],
       "To use this wallet, you need to input the passphrase": [
-        "För att använda denna plånbok måste du infoga lösenfrasen"
+        "För att använda denna plånbok måste du infoga lösenfrasen."
       ],
       "Wallet passphrase": [
         "Plånbokens lösenfras"
@@ -6576,7 +6597,7 @@
         "Rensa webbläsarlagring"
       ],
       "Copy seed phrase": [
-        "Kopiera säkerhetsfras"
+        "Kopiera seed-fras"
       ],
       "Create email": [
         "Skapa e-post"
@@ -6591,7 +6612,7 @@
         "Ta bort plånbok"
       ],
       "Delete wallet now": [
-        "Ta bort wallet nu"
+        "Ta bort plånboken"
       ],
       "Display name (optional)": [
         "Visningsnamn (valfritt)"
@@ -6606,10 +6627,10 @@
         "E-postadress skapad"
       ],
       "Email address is invalid": [
-        "E-postadress är ogiltig"
+        "E-postadressen är ogiltig."
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, we recommend using this primary BTC account without enabling Receive Bitcoin via Email and transacting with your other BTC accounts with Receive Bitcoin via Email enabled. This will improve your blockchain privacy by keeping BTC in this account separate from any BTC that you receive automatically.": [
-        "För de flesta spelar detta ingen roll eftersom de tar emot BTC från personer de litar på. Men om du är orolig för detta rekommenderar vi att du använder detta primära BTC-konto utan att aktivera Ta emot Bitcoin via e-post och att göra transaktioner med dina andra BTC-konton med Ta emot Bitcoin via e-post aktiverat. Detta kommer att förbättra din integritet på blockchain genom att hålla BTC på detta konto separat från alla BTC som du får automatiskt."
+        "För de flesta spelar detta ingen roll eftersom de tar emot BTC från personer de litar på. Men om du är orolig för detta rekommenderar vi att du använder detta primära BTC-konto utan att aktivera Ta emot Bitcoin via e-post och att göra transaktioner med dina andra BTC-konton med Ta emot Bitcoin via e-post aktiverat. Detta kommer att förbättra din integritet på blockkedjan genom att hålla BTC på detta konto separat från alla BTC som du får automatiskt."
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, you can create a new BTC account so that the new BTC you receive is separated from your existing BTC.": [
         "För de flesta spelar detta ingen roll eftersom de tar emot BTC från personer de litar på. Men om du är orolig för detta kan du skapa ett nytt BTC-konto så att den nya BTC du får separeras från din befintliga BTC."
@@ -6636,7 +6657,7 @@
         "Visa mer"
       ],
       "View wallet seed phrase": [
-        "Visa plånbokens säkerhetsfras"
+        "Visa plånbokens seed-fras"
       ],
       "Wallet preferences": [
         "Plånbokspreferenser"
@@ -6653,7 +6674,7 @@
         "Standardvaluta"
       ],
       "For better privacy, we recommend ${ walletAccountCreation } for receiving Bitcoin via Email. ${ learnMore }.": [
-        "För bättre integritet rekommenderar vi ${ walletAccountCreation } för att ta emot Bitcoin via e-post.${ learnMore }."
+        "För bättre integritet rekommenderar vi ${ walletAccountCreation } för att ta emot Bitcoin via e-post. ${ learnMore }."
       ],
       "Learn more": [
         "Lär dig mer"
@@ -6665,7 +6686,7 @@
         "Ta emot Bitcoin via e-post"
       ],
       "Select your currency": [
-        "Välj din valuta"
+        "Välj valuta"
       ]
     },
     "Wallet Receive": {
@@ -6719,13 +6740,13 @@
         "Lägg till en privat anteckning till mig själv"
       ],
       "Address is neither a valid bitcoin or email address": [
-        "Adressen är varken en giltig Bitcoin- eller e-postadress"
+        "Adressen är varken en giltig Bitcoin- eller e-postadress."
       ],
       "Anonymous sender": [
         "Anonym avsändare"
       ],
       "Bitcoin address signature could not be verified": [
-        "Bitcoin-adressens signatur kunde inte verifieras"
+        "Det gick inte att verifiera Bitcoin-adressens signatur."
       ],
       "Boost transaction": [
         "Boosta transaktion"
@@ -6734,10 +6755,10 @@
         "Öka prioritet för transaktion"
       ],
       "By increasing the network fee, you can prioritize your transaction's speed, helping it get processed and confirmed faster.": [
-        "Genom att öka nätverksavgiften kan du prioritera din transaktions hastighet och hjälpa den att behandlas och bekräftas snabbare."
+        "Genom att öka nätverksavgiften kan du prioritera din transaktionshastighet och hjälpa den att behandlas och bekräftas snabbare."
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
-        "Kan inte använda QRCode-skanner. Kontrollera webbläsarens kompatibilitet"
+        "Det går inte att använda QR-kodläsaren. Kontrollera webbläsarens kompatibilitet."
       ],
       "Confirm": [
         "Bekräfta"
@@ -6749,10 +6770,10 @@
         "Bekräftelsehastighet: ${ label }"
       ],
       "Could not create PSBT": [
-        "Kunde inte skapa PSBT"
+        "Det gick inte att skapa PSBT"
       ],
       "Could not speed up transaction. Please sync your wallet and try again": [
-        "Kunde inte påskynda transaktion. Synkronisera din plånbok och försök igen"
+        "Det gick inte att påskynda transaktionen. Synkronisera plånboken och försök igen."
       ],
       "Current fee": [
         "Nuvarande avgift"
@@ -6779,7 +6800,7 @@
         "Låg prioritet"
       ],
       "Max recipients per transaction limit reached (${ MAX_RECIPIENTS_PER_TRANSACTIONS })": [
-        "Maximalt antal mottagare per transaktion har uppnåtts (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
+        "Maximalt antal mottagare per transaktion har uppnåtts (${ MAX_RECIPIENTS_PER_TRANSACTIONS })."
       ],
       "Median priority": [
         "Medium prioritet"
@@ -6800,10 +6821,10 @@
         "En av mottagarens belopp är under lägsta värde"
       ],
       "Please grant camera permission to use QRCode scanner": [
-        "Bevilja kameraåtkomst för att använda QR-kodläsare"
+        "Bevilja kameraåtkomst för att använda QR-kodläsare."
       ],
       "Please setup an email address in your account settings in order to send messages": [
-        "Ställ in en e-postadress i dina kontoinställningar för att skicka meddelanden"
+        "Konfigurera en e-postadress i kontoinställningarna för att skicka meddelanden"
       ],
       "Recent recipients": [
         "Senaste mottagare"
@@ -6812,7 +6833,7 @@
         "Mottagare"
       ],
       "Recipient has no bitcoin address available": [
-        "Mottagaren har ingen Bitcoin-adress tillgänglig"
+        "Mottagaren har ingen Bitcoin-adress tillgänglig."
       ],
       "Recipients": [
         "Mottagare"
@@ -6824,16 +6845,16 @@
         "Granska"
       ],
       "Send all": [
-        "Skicka alla"
+        "Skicka allt"
       ],
       "The transaction could not be sent. Please try again later": [
-        "Transaktionen kunde inte skickas. Försök igen senare"
+        "Det gick inte att skicka transaktionen. Försök igen senare."
       ],
       "Transaction was successfully boosted": [
         "Prioritet för transaktion ökades"
       ],
       "Transaction was successfully sent": [
-        "Transaktion har skickats"
+        "Transaktionen har skickats."
       ],
       "Try adding an email address to start sending Bitcoin!": [
         "Prova att lägga till en e-postadress för att börja skicka Bitcoin!"
@@ -6866,10 +6887,10 @@
     },
     "Wallet Send": {
       "Could not broadcast transaction. Please sync your wallet and try again": [
-        "Kunde inte sända transaktion. Synkronisera din plånbok och försök igen"
+        "Det gick inte att sända transaktionen. Synkronisera plånboken och försök igen."
       ],
       "Could not sign transaction": [
-        "Kunde inte signera transaktion"
+        "Det gick inte att signera transaktionen."
       ],
       "You must send at least ${ constrainedMinElement } to each recipient": [
         "Du måste skicka minst ${ constrainedMinElement } till varje mottagare"
@@ -6877,52 +6898,52 @@
     },
     "Wallet Settings": {
       "Account name changed": [
-        "Kontonamn bytt"
+        "Kontonamnet har ändrats."
       ],
       "Account was deleted": [
-        "Konto togs bort"
+        "Konto togs bort."
       ],
       "An error occurred while modifying with your Bitcoin via Email address. Please check details and try again.": [
-        "Ett fel uppstod under ändring med din Bitcoin via e-postadress. Kontrollera detaljerna och försök igen."
+        "Ett fel uppstod när adressen för Bitcoin via e-post skulle ändras. Kontrollera detaljerna och försök igen."
       ],
       "Bitcoin via Email": [
         "Bitcoin via e-post"
       ],
       "Browser storage cleared. Please refresh the page": [
-        "Webbläsarlagring rensat. Uppdatera sidan"
+        "Webbläsarens lagringsutrymme har rensats. Uppdatera sidan"
       ],
       "Could not fill the pool after email address addition": [
-        "Kunde inte fylla poolen efter e-postadress lagts till"
+        "Det gick inte att fylla poolen efter att e-postadressen lades till"
       ],
       "Could not fill the pool after email address replacement": [
-        "Kunde inte fylla poolen efter byte av e-postadress"
+        "Det gick inte att fylla poolen efter byte av e-postadress."
       ],
       "Create new email address": [
         "Skapa ny e-postadress"
       ],
       "Email address could not be added. Please try again.": [
-        "E-postadress kunde inte läggas till. Försök igen."
+        "Det gick inte att lägga till e-postadressen. Försök igen."
       ],
       "Email address could not be removed. Please try again.": [
-        "E-postadress kunde inte flyttas. Försök igen."
+        "Det gick inte att ta bort e-postadressen. Försök igen."
       ],
       "Email address has been added": [
-        "E-postadress har lagts till"
+        "E-postadress har lagts till."
       ],
       "Email address has been removed": [
-        "E-postadress har tagits bort"
+        "E-postadress har tagits bort."
       ],
       "Email address has been replaced": [
-        "E-postadress har ersatts"
+        "E-postadress har ersatts."
       ],
       "Fiat currency could not be updated. Please try again.": [
-        "Fiat-valuta kunde inte uppdateras. Försök igen."
+        "Det gick inte att uppdatera fiatvalutan. Försök igen."
       ],
       "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
         "Länka en e-post till detta plånbokskonto så att andra ${ WALLET_APP_NAME }-användare enkelt kan skicka Bitcoin till din e-post."
       ],
       "New fiat currency applied": [
-        "Ny fiat-valuta tillämpad"
+        "Ny fiatvaluta har tillämpats."
       ],
       "Preferred bitcoin unit could not be changed. Please try again.": [
         "Föredragen Bitcoin-enhet kunde inte ändras. Försök igen."
@@ -6937,16 +6958,16 @@
         "Välj denna adress"
       ],
       "Wallet account could not be deleted. Please try again.": [
-        "Plånbokskonto kunde inte tas bort. Försök igen."
+        "Det gick inte att ta bort plånbokskontot. Försök igen."
       ],
       "Wallet account name could not be changed. Please try again.": [
-        "Wallet-kontonamn kunde inte ändras. Försök igen."
+        "Det gick inte att ändra namnet på plånbokskontot. Försök igen."
       ],
       "Wallet could not be deleted. Please try again.": [
         "Plånbok kunde inte tas bort. Försök igen."
       ],
       "Wallet name changed": [
-        "Plånboksnamn ändrad"
+        "Plånboksnamn ändrat"
       ],
       "Wallet name could not be changed. Please try again.": [
         "Plånboksnamn kunde inte ändras. Försök igen."
@@ -6962,7 +6983,7 @@
     },
     "Wallet setup": {
       "A passphrase acts as a second password. It cannot be changed or added later. Back it up safely to unlock your wallet each time you log in.": [
-        "En lösenfras fungerar som ett andra lösenord. Det kan inte ändras eller läggas till senare. Säkerhetskopiera den på ett säkert sätt för att låsa upp din plånbok varje gång du loggar in."
+        "En lösenfras fungerar som ett andra lösenord. Den kan inte ändras eller läggas till senare. Säkerhetskopiera den på ett säkert sätt för att låsa upp din plånbok varje gång du loggar in."
       ],
       "Add a passphrase": [
         "Lägg till en lösenfras"
@@ -6986,7 +7007,7 @@
         "Skapa ny plånbok"
       ],
       "Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover the wallet at a later stage using the seed phrase.": [
-        "Borttagning av denna plånbok kommer ta bort all dess data från ${ BRAND_NAME }s servrar. Du kan återställa plånboken vid ett senare tillfälle med lösenfrasen."
+        "Borttagning av denna plånbok kommer ta bort all dess data från ${ BRAND_NAME }s servrar. Du kan återställa plånboken vid ett senare tillfälle med seed-frasen."
       ],
       "Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover the wallet by reactivating the keys used during wallet creation in your account.": [
         "Borttagning av denna plånbok kommer att ta bort all dess data från ${ BRAND_NAME }s servrar. Du kan återställa plånboken genom att återaktivera nycklarna som användes under plånboksskapandet i ditt konto."
@@ -7034,13 +7055,13 @@
         "Välj en standardvaluta så att vi kan visa värdet på dina Bitcoin-transaktioner med den senaste marknadsinformationen vid transaktionstillfället."
       ],
       "Please transfer your bitcoins to another wallet before deleting. Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover this wallet at a later stage using the seed phrase.": [
-        "Överför dina bitcoins till en annan plånbok innan borttagning. Borttagning av denna plånbok tar bort all dess data från ${ BRAND_NAME }s servrar. Du kan återställa denna plånbok vid ett senare tillfälle med dess seedfras."
+        "Överför dina bitcoins till en annan plånbok innan borttagning. Borttagning av denna plånbok tar bort all dess data från ${ BRAND_NAME }s servrar. Du kan återställa denna plånbok vid ett senare tillfälle med dess seed-fras."
       ],
       "Primary account": [
         "Primärt konto"
       ],
       "Seed phrase (12 to 24 words, separated by space)": [
-        "Säkerhetsfras (12 till 24 ord, separerade med mellanslag)"
+        "Seed-fras (12 till 24 ord, separerade med mellanslag)"
       ],
       "These 12 words should only be used to recover the assets of this wallet as a last resort, such as if you lose access to your ${ BRAND_NAME } account.": [
         "Dessa 12 ord bör endast användas för att återställa tillgångarna i denna plånbok som en sista utväg, till exempel om du förlorar åtkomst till ditt ${ BRAND_NAME }-konto."
@@ -7055,52 +7076,52 @@
         "Överför dina medel från pappersplånboken till ditt konto. Klistra in din privata nyckel eller skanna din QR-kod."
       ],
       "View wallet seed phrase": [
-        "Visa plånbokens säkerhetsfras"
+        "Visa plånbokens seed-fras"
       ],
       "Wallet could not be created. Please try again.": [
         "Plånbok kunde inte skapas. Försök igen."
       ],
       "Wallet seed phrase": [
-        "Plånbokens säkerhetsfras"
+        "Plånbokens seed-fras"
       ],
       "Wallet seed phrase checksum is invalid. We only accept BIP39 seed phrases and do not support Electrum ones.": [
-        "Wallet seed fras checksum är ogiltig. Vi accepterar endast BIP39 seed fraser och stöder inte Electrum seed fraser."
+        "Kontrollsumman för plånbokens seed-fras är ogiltig. Vi accepterar endast seed-fraser enligt BIP39 och stöder inte Electrum-fraser."
       ],
       "Wallet seed phrase contains an unknown word: ${ word }. We only support the BIP39 English word list.": [
-        "Plånbokens säkerhetsfras innehåller ett okänt ord: ${ word }. Vi stödjer endast den engelska ordlistan enligt BIP39."
+        "Plånbokens seed-fras innehåller ett okänt ord: ${ word }. Vi stödjer endast den engelska ordlistan enligt BIP39."
       ],
       "Wallet seed phrase encode the private key that controls your digital assets.": [
-        "Plånbokens säkerhetsfras kodar den privata nyckeln som kontrollerar dina digitala tillgångar."
+        "Plånbokens seed-fras kodar den privata nyckeln som kontrollerar dina digitala tillgångar."
       ],
       "Wallet seed phrase entropy is invalid. It should be between 128 and 256 bits in length.": [
-        "Plånbokens säkerhetsfras entropi är ogiltig. Den bör vara mellan 128 och 256 bitar lång."
+        "Entropin i plånbokens seed-fras är ogiltig. Den bör vara mellan 128 och 256 bitar lång."
       ],
       "Wallet seed phrase is incorrect. Please check it and try again.": [
-        "Plånbokens säkerhetsfras är felaktig. Kontrollera den och försök igen."
+        "Plånbokens seed-fras är felaktig. Kontrollera den och försök igen."
       ],
       "Wallet seed phrase language is not supported.": [
-        "Språket för plånbokens säkerhetsfras stöds inte."
+        "Språket för plånbokens seed-fras stöds inte."
       ],
       "Wallet seed phrase length is invalid. It should be between 12 and 24 words.": [
-        "Längden på plånbokens säkerhetsfras är ogiltig. Den ska vara mellan 12 och 24 ord."
+        "Längden på plånbokens seed-fras är ogiltig. Den ska vara mellan 12 och 24 ord."
       ],
       "Wallet setup": [
-        "Inställning av plånbok"
+        "Konfigurera plånbok"
       ],
       "What's a wallet passphrase?": [
         "Vad är en plånboks lösenfras?"
       ],
       "What's a wallet seed phrase?": [
-        "Vad är en plånboks säkerhetsfras?"
+        "Vad är en plånboks seed-fras?"
       ],
       "You can use the seed phrase to import your wallet on any wallet app.": [
-        "Du kan använda säkerhetsfrasen för att importera din plånbok till valfri plånboksapp."
+        "Du kan använda seed-frasen för att importera din plånbok till valfri plånboksapp."
       ],
       "Your keys, your coins.": [
         "Dina nycklar, dina mynt."
       ],
       "Your private key": [
-        "Din privata nyckel"
+        "Privat nyckel"
       ]
     },
     "Wallet Sidebar": {
@@ -7135,7 +7156,7 @@
         "Användarinställningar"
       ],
       "Wallets": [
-        "Wallets"
+        "Plånböcker"
       ]
     },
     "Wallet sidebar": {
@@ -7145,10 +7166,10 @@
     },
     "Wallet Terms and Conditions": {
       "This is a self-custodial Bitcoin wallet, meaning any BTC you buy or receive will be fully controlled by you. Not even ${ BRAND_NAME } can seize your assets.": [
-        "Detta är en självvårdande Bitcoin-plånbok, vilket innebär att alla BTC du köper eller tar emot kommer att kontrolleras helt av dig. Inte ens ${ BRAND_NAME } kan lägga beslag på dina tillgångar."
+        "Detta är en självförvarande Bitcoin-plånbok, vilket innebär att alla BTC du köper eller tar emot kommer att kontrolleras helt av dig. Inte ens ${ BRAND_NAME } kan lägga beslag på dina tillgångar."
       ],
       "To avoid losing assets due to forgetting your password or other access issues, back up your ${ BRAND_NAME } recovery phrase and wallet seed phrase.": [
-        "För att undvika att förlora tillgångar på grund av att du glömmer ditt lösenord eller andra åtkomstproblem, säkerhetskopiera din plånboks återställningsfras och säkerhetsfras för ${ BRAND_NAME }."
+        "För att undvika att förlora tillgångar på grund av att du glömmer ditt lösenord eller andra åtkomstproblem, säkerhetskopiera din ${ BRAND_NAME }-återställningsfras och plånbokens seed-fras."
       ],
       "We have created two BTC accounts for you. A primary account, and a second account for receiving Bitcoin via Email (at ${ emailEl }) from other ${ WALLET_APP_NAME } users.": [
         "Vi har skapat två BTC-konton åt dig. Ett primärt konto och ett sekundärt konto för att ta emot Bitcoin via e-post (på ${ emailEl }) från andra ${ WALLET_APP_NAME }-användare."
@@ -7156,7 +7177,7 @@
     },
     "Wallet terms and conditions": {
       "Error with Terms and Conditions acceptance. Please try again.": [
-        "Fel vid godkännande av villkoren. Försök igen."
+        "Det gick inte att godkänna användarvillkoren. Försök igen."
       ],
       "Terms and conditions were accepted": [
         "Användarvillkor accepterades"
@@ -7271,7 +7292,7 @@
     },
     "Wallet Transaction": {
       "Could not update transaction label": [
-        "Kunde inte uppdatera transaktionsetikett"
+        "Det gick inte att uppdatera transaktionsetiketten."
       ],
       "Transaction label successfully updated": [
         "Transaktionsetikett uppdaterad"
@@ -7323,13 +7344,13 @@
         "Kontogräns uppnådd"
       ],
       "Contact your administrator to upgrade": [
-        "Kontakta din administratör för att uppgradera"
+        "Kontakta din administratör för att uppgradera."
       ],
       "Expand your address limit": [
-        "Utöka din adressgräns"
+        "Utöka adressgränsen"
       ],
       "Wallet limit reached": [
-        "Gränsen för digital plånbok har uppnåtts"
+        "Gränsen för plånböcker har uppnåtts"
       ],
       "You have reached the maximum number of accounts supported by your current plan.": [
         "Du har nått det maximala antalet konton som stöds av ditt nuvarande paket."
@@ -7338,7 +7359,7 @@
         "Du har nått det maximala antalet konton som stöds av ditt nuvarande paket. Uppgradera för att skapa fler. Ditt stöd kommer också att vara avgörande för vår kamp för att skydda ekonomisk integritet och frihet."
       ],
       "You have reached the maximum number of email addresses supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Du har nått det maximala antalet e-postadresser som stöds av ditt nuvarande paket. Vänligen uppgradera för att skapa fler. Din support kommer också att vara viktig i vår kamp för att skydda ekonomisk integritet och frihet."
+        "Du har nått det maximala antalet e-postadresser som stöds av ditt nuvarande paket. Uppgradera för att skapa fler. Din support kommer också att vara viktig i vår kamp för att skydda ekonomisk integritet och frihet."
       ],
       "You have reached the maximum number of wallets supported by your current plan.": [
         "Du har nått det maximala antalet plånböcker som stöds av ditt nuvarande paket."
@@ -7354,8 +7375,8 @@
     },
     "wallet_signup_2024: Info": {
       "${ n } ${ BRAND_NAME } email address": [
-        "${ n } ${ BRAND_NAME } e-postadress",
-        "${ n } ${ BRAND_NAME } e-postadresser"
+        "${ n } ${ BRAND_NAME }-e-postadress",
+        "${ n } ${ BRAND_NAME }-e-postadresser"
       ],
       "${ n } account per wallet": [
         "${ n } konto per plånbok",
@@ -7369,7 +7390,7 @@
         "Bitcoin via e-post"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
-        "Krypterad och säker ${ MAIL_APP_NAME } e-postadress. Du kan enkelt skicka Bitcoin till vem som helst med bara deras ${ BRAND_NAME }-namn."
+        "Krypterad och säker ${ MAIL_APP_NAME }-e-postadress. Du kan enkelt skicka Bitcoin till vem som helst med bara deras ${ BRAND_NAME }-namn."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
         "Överför Bitcoin på ett säkert sätt via e-post istället för att använda komplexa Bitcoin-adresser med 26 tecken som är känsliga för fel"
@@ -7382,7 +7403,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Wallet-problem"
+        "Plånboksproblem"
       ]
     },
     "wallet_signup_2024:Wallet setup": {

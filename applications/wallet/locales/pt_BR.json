@@ -83,7 +83,7 @@
         "Fechar navegação"
       ],
       "Close this banner": [
-        "Fechar este painel"
+        "Fechar este banner"
       ],
       "Collaborate on documents": [
         "Colaborar em documentos"
@@ -134,10 +134,10 @@
         "Excluir"
       ],
       "Dismiss": [
-        "Descartar"
+        "Dispensar"
       ],
       "Dismiss notification": [
-        "Descartar notificação"
+        "Dispensar notificação"
       ],
       "Don't show this again": [
         "Não mostrar isso novamente"
@@ -149,7 +149,7 @@
         "Baixar os aplicativos do ${ DRIVE_APP_NAME }"
       ],
       "Download logs": [
-        "Registros de downloads"
+        "Baixar registros"
       ],
       "Edit": [
         "Editar"
@@ -164,7 +164,7 @@
         "Editar número de telefone"
       ],
       "Edit sign-in details": [
-        "Editar detalhes de Início de sessão"
+        "Editar detalhes de início de sessão"
       ],
       "Edit subscription": [
         "Editar assinatura"
@@ -197,7 +197,7 @@
         "Entendi"
       ],
       "Help and feedback": [
-        "Ajuda e comentários"
+        "Ajuda e feedback"
       ],
       "Help and resources": [
         "Ajuda e recursos"
@@ -227,7 +227,7 @@
         "Saiba mais sobre Bitcoin via e-mail"
       ],
       "Manage advanced account protections": [
-        "Gerenciar proteções avançada de conta"
+        "Gerenciar proteções avançadas de conta"
       ],
       "Manage groups": [
         "Gerenciar grupos"
@@ -278,7 +278,7 @@
         "Pagar ${ price } agora"
       ],
       "Preview logs": [
-        "Visualização prévia de registros"
+        "Pré-visualizar registros"
       ],
       "Previous": [
         "Anterior"
@@ -296,7 +296,7 @@
         "Remover"
       ],
       "Remove gift code": [
-        "Remover código de vale-presente"
+        "Remover código do vale-presente"
       ],
       "Report a problem": [
         "Relatar um problema"
@@ -374,7 +374,7 @@
         "Encerrar sessão de todas as contas"
       ],
       "Skip": [
-        "Ignorar"
+        "Pular"
       ],
       "Skip to main content": [
         "Pular para o conteúdo principal"
@@ -416,10 +416,10 @@
         "Fazer upgrade"
       ],
       "Upgrade now": [
-        "Atualizar agora"
+        "Fazer upgrade agora"
       ],
       "Upload and share files": [
-        "Enviar e compartilhar arquivo"
+        "Enviar e compartilhar arquivos"
       ],
       "Use ${ address.Email }": [
         "Use ${ address.Email }"
@@ -463,8 +463,8 @@
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ BRAND_NAME } Scribe (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ BRAND_NAME } Scribe (para ${ quantity } usuários)"
+        "Assistente de escrita do ${ BRAND_NAME } Scribe (para ${ quantity } usuário)",
+        "Assistente de escrita do ${ BRAND_NAME } Scribe (para ${ quantity } usuários)"
       ],
       "${ domains } additional custom domain": [
         "${ domains } domínio personalizado adicional",
@@ -482,14 +482,14 @@
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_APP_NAME } AI license": [
-        "${ LUMO_APP_NAME } licença de IA"
+        "Licença de IA do ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "Licenças ${ LUMO_APP_NAME }"
+        "Licenças do ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
         "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
@@ -511,16 +511,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença ${ LUMO_APP_NAME }",
-        "${ seats } licenças ${ LUMO_APP_NAME }"
+        "${ seats } licença do ${ LUMO_APP_NAME }",
+        "${ seats } licenças do ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -541,10 +541,10 @@
         "Domínios"
       ],
       "Managed Service Provider": [
-        "Provedor de serviço gerenciado"
+        "Provedor de serviços gerenciados"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Organizações com o complemento Provedor de Serviços Gerenciados podem criar e gerenciar organizações subsidiárias."
+        "Organizações com o complemento Provedor de serviços gerenciados podem criar e gerenciar organizações subsidiárias."
       ],
       "Servers": [
         "Servidores"
@@ -564,7 +564,7 @@
         "Endereço copiado"
       ],
       "Change address": [
-        "Alterar endereço"
+        "Endereço de troco"
       ],
       "Index": [
         "Índice"
@@ -609,7 +609,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudar você a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
@@ -617,19 +617,19 @@
     },
     "b2b_trials_2025_Info": {
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews every ${ renewCycle } months. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Quando o período de avaliação terminar em ${ formattedDate1 }, ela se tornará uma assinatura paga renovada automaticamente a cada ${ renewCycle } meses. Você não será cobrado se cancelar antes de ${ formattedDate2 }."
+        "Quando o período de avaliação terminar em ${ formattedDate1 }, passará a ser uma assinatura paga renovada automaticamente a cada ${ renewCycle } meses. Não haverá cobrança se cancelar antes de ${ formattedDate2 }."
       ],
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews monthly. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Quando o período de avaliação terminar em ${ formattedDate1 }, ela se tornará uma assinatura paga que é renovada automaticamente mensalmente. Você não será cobrado se cancelar antes de ${ formattedDate2 }."
+        "Quando o período de avaliação terminar em ${ formattedDate1 }, passará a ser uma assinatura paga com renovação automática mensal. Não haverá cobrança se cancelar antes de ${ formattedDate2 }."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -664,7 +664,7 @@
     },
     "bf2023: Deal details": {
       "Premium Password Manager": [
-        "Gerenciador de senha premium"
+        "Gerenciador de senhas premium"
       ]
     },
     "bf2023: Title": {
@@ -702,7 +702,7 @@
         "Cobrado mensalmente"
       ],
       "Lifetime": [
-        "Acesso vitalício"
+        "Vitalício"
       ],
       "Lifetime access": [
         "Acesso vitalício"
@@ -719,7 +719,7 @@
     },
     "BIP 21 error": {
       "Invalid QR code, we only support BIP 21 URI.": [
-        "O código QR no é válido. Apenas suportamos o URI BIP 21."
+        "O código QR não é válido. Apenas suportamos o URI BIP 21."
       ]
     },
     "bitcoin buy": {
@@ -727,10 +727,10 @@
         "Taxa de serviço Azteco de ${ serviceFeePercentage }%"
       ],
       "${ WALLET_APP_NAME } has partnered with ${ rampLink }, ${ banxaLink } and ${ moonpayLink }, three registered crypto asset services, to facilitate the purchase of BTC. Please enter your region to see the available providers and payment methods.": [
-        "${ WALLET_APP_NAME } fez parceria com ${ rampLink }, ${ banxaLink } e ${ moonpayLink }, três serviços registrados de ativos criptográficos, para facilitar a compra de BTC. Informe sua região para ver os provedores e os métodos de pagamento disponíveis."
+        "${ WALLET_APP_NAME } fez parceria com ${ rampLink }, ${ banxaLink } e ${ moonpayLink }, três serviços registrados de ativos criptográficos, para facilitar a compra de BTC. Insira sua região para ver os provedores e os métodos de pagamento disponíveis."
       ],
       "2% bank transfer fee": [
-        "Taxa de transferência bancária de 2%"
+        "Tarifa de transferência bancária de 2%"
       ],
       "4% credit card fee": [
         "Taxa de cartão de crédito de 4%"
@@ -763,7 +763,7 @@
         "Compre vouchers Azteco"
       ],
       "Buying BTC through ${ WALLET_APP_NAME } is currently unavailable to UK residents due to FCA regulations.": [
-        "A compra de BTC através do ${ WALLET_APP_NAME } está atualmente indisponível para os residentes do Reino Unido devido a regulações do FCA"
+        "A compra de BTC através do ${ WALLET_APP_NAME } está atualmente indisponível para os residentes do Reino Unido devido a regulamentos da FCA."
       ],
       "Choose a country": [
         "Escolha um país"
@@ -784,7 +784,7 @@
         "Cartão de crédito"
       ],
       "Finally, you will complete the Buy process on the provider’s site and any purchased BTC will be sent to a BTC address generated from your wallet account.": [
-        "Por fim, você concluirá o processo de compra no site do provedor e qualquer BTC comprado será enviado para um endereço de BTC gerado a partir da sua conta do Wallet."
+        "Por fim, você concluirá o processo de compra no site do provedor e qualquer BTC comprado será enviado para um endereço de BTC gerado a partir da sua conta da carteira."
       ],
       "Instant payment": [
         "Pagamento instantâneo"
@@ -826,7 +826,7 @@
         "Esta cotação é válida pelos próximos 5 minutos"
       ],
       "Upgrade to Visionary plan to reduce Azteco service fee to 3%": [
-        "Atualize para o plano Visionary para reduzir a taxa de serviço da Azteco para 3%"
+        "Faça upgrade para o plano Visionary para reduzir a tarifa de serviço da Azteco para 3%"
       ],
       "You can also buy BTC on exchanges like ${ binanceLink }, ${ coinbaseLink }, or ${ krakenLink } and then send the BTC to your Receive address.": [
         "Você também pode comprar BTC em bolsas como ${ binanceLink }, ${ coinbaseLink } ou ${ krakenLink } e, em seguida, enviar o BTC para seu endereço de recebimento."
@@ -852,7 +852,7 @@
         "Sem cotação disponível para o montante solicitado"
       ],
       "The selected currency is not supported in your country or the requested amount is too low": [
-        "A moeda selecionada não é compatível com o seu país ou o valor solicitado é muito baixo"
+        "A moeda selecionada não é compatível com o seu país ou o valor solicitado é muito baixo."
       ]
     },
     "Bitcoin Script Type": {
@@ -874,13 +874,13 @@
         "Formato mais recente com privacidade aprimorada, mas não tão amplamente adotado. O endereço começa com “bc1p”."
       ],
       "Lower fees and compatible with older systems. Address starts with \"3\".": [
-        "Taxas mais baixas e compatível com sistemas mais antigos. O endereço começa com “3”."
+        "Tarifas mais baixas e compatibilidade com sistemas mais antigos. O endereço começa com “3”."
       ],
       "Original format. Most widely supported but higher fees. Address starts with \"1\".": [
-        "Formato original. Mais amplamente compatível, mas com taxas mais altas. O endereço começa com “1”."
+        "Formato original. Mais amplamente compatível, mas com tarifas mais altas. O endereço começa com “1”."
       ],
       "Recommended format with lowest fees. Address starts with \"bc1q\".": [
-        "Formato recomendado com as menores taxas. O endereço começa com “bc1q”."
+        "Formato recomendado com as menores tarifas. O endereço começa com “bc1q”."
       ]
     },
     "Bitcoin send": {
@@ -900,7 +900,7 @@
         "Convite enviado ao destinatário"
       ],
       "No wallet found": [
-        "Nenhuma carteira foi encontrada."
+        "Nenhuma carteira encontrada"
       ],
       "Open QR code reader": [
         "Abrir leitor de código QR"
@@ -937,7 +937,7 @@
         "Electrum é um formato de assinatura de compatibilidade."
       ],
       "Trezor is the standard signature format according to BIP 137": [
-        "Trezor utiliza o formato de assinatura padrão conforme o BIP 137"
+        "Trezor é o formato de assinatura padrão de acordo com o BIP 137."
       ]
     },
     "Bitcoin Unit": {
@@ -958,7 +958,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema com ${ LUMO_SHORT_APP_NAME }"
+        "Problema no ${ LUMO_SHORT_APP_NAME }"
       ],
       "Admin Console problem": [
         "Problema no console de administrador"
@@ -967,10 +967,10 @@
         "Problema no aplicativo"
       ],
       "Authenticator problem": [
-        "Problema de autenticação"
+        "Problema com o Authenticator"
       ],
       "Bridge problem": [
-        "Problema de bridge"
+        "Problema com o Bridge"
       ],
       "Calendar problem": [
         "Problemas com calendário"
@@ -1000,7 +1000,7 @@
         "Problema na instalação"
       ],
       "Mail problem": [
-        "Problemas no e-mail"
+        "Problema no Mail"
       ],
       "Manual setup problem": [
         "Problema de configuração manual"
@@ -1021,13 +1021,13 @@
         "Problema no Sheets"
       ],
       "Sign in problem": [
-        "Problema no login"
+        "Problema ao iniciar sessão"
       ],
       "Sign up problem": [
-        "Problema no registro"
+        "Problema ao criar conta"
       ],
       "Signup problem": [
-        "Problema de registro"
+        "Problema de cadastro"
       ],
       "Slow speed problem": [
         "Problema com lentidão"
@@ -1082,7 +1082,7 @@
         "Compra concluída"
       ],
       "Purchase finished": [
-        "Transação concluída"
+        "Compra concluída"
       ],
       "Thank you for purchasing an Azteco voucher.\nWe will now redeem your voucher and Azteco will send the BTC to your wallet.\nWe will also send you an email with the purchase details.": [
         "Agradecemos por adquirir um voucher Azteco.\nAgora vamos resgatar seu voucher e a Azteco enviará o BTC para a sua carteira.\nTambém enviaremos um e-mail com os detalhes da compra."
@@ -1099,7 +1099,7 @@
         "Para quaisquer problemas com o processo de compra, entre em contato com ${ support }."
       ],
       "Purchase in progress": [
-        "Transação em andamento"
+        "Compra em andamento"
       ],
       "Thank you for your purchase attempt for an Azteco voucher.\nAs soon as we receive your payment, we will create and redeem the voucher based on BTC price at that time.\nThen Azteco will send the BTC to your wallet.": [
         "Agradecemos pela tentativa de compra de um voucher Azteco.\nAssim que recebermos o seu pagamento, criaremos e resgataremos o voucher com base no preço do BTC naquele momento.\nEm seguida, a Azteco enviará o BTC para a sua carteira."
@@ -1120,7 +1120,7 @@
         "Proteção avançada de conta"
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
-        "Todos os recursos premium para ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, e ${ CALENDAR_SHORT_APP_NAME }"
+        "Todos os recursos premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
         "Cancelar e fazer downgrade"
@@ -1242,7 +1242,7 @@
     },
     "collider_2025: Info": {
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
-        "${ LUMO_APP_NAME } é uma IA que prioriza a privacidade e ajuda você a fazer mais, mantendo seus dados seguros. Desbloqueie todo o potencial e tenha acesso antecipado a novas funcionalidades conforme forem lançadas."
+        "${ LUMO_APP_NAME } é uma IA que prioriza a privacidade e ajuda você a fazer mais, mantendo seus dados seguros. Desbloqueie todo o potencial e tenha acesso antecipado a novos recursos conforme forem lançados."
       ],
       "Add ${ LUMO_APP_NAME }": [
         "Adicionar ${ LUMO_APP_NAME }"
@@ -1252,6 +1252,9 @@
       ],
       "High-speed chats and advanced AI features.": [
         "Bate-papos de alta velocidade e recursos avançados de IA."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistente de IA com foco em privacidade"
       ],
       "Private video calls for the conversations that matter.": [
         "Videochamadas privadas para as conversas importantes."
@@ -1289,7 +1292,7 @@
         "pacífico"
       ],
       "pickle": [
-        "pepininhos"
+        "pepino"
       ],
       "pine": [
         "pinho"
@@ -1378,7 +1381,7 @@
         "Bahrein"
       ],
       "Bangladesh": [
-        "Banglasdesh"
+        "Bangladesh"
       ],
       "Barbados": [
         "Barbados"
@@ -1510,7 +1513,7 @@
         "República Tcheca"
       ],
       "Côte d'Ivoire": [
-        "A Costa do Marfim"
+        "Costa do Marfim"
       ],
       "Denmark": [
         "Dinamarca"
@@ -1546,7 +1549,7 @@
         "Estônia"
       ],
       "Eswatini": [
-        "Suazilândia"
+        "Essuatíni"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -1636,7 +1639,7 @@
         "Ilha Heard e Ilhas McDonald"
       ],
       "Holy See (Vatican City State)": [
-        "Santa Sé (estado da cidade do Vaticano)"
+        "Santa Sé (Estado da Cidade do Vaticano)"
       ],
       "Honduras": [
         "Honduras"
@@ -1669,7 +1672,7 @@
         "Irlanda"
       ],
       "Islamic Republic of Iran": [
-        "República Islâmica do Iran"
+        "República Islâmica do Irã"
       ],
       "Isle of Man": [
         "Ilha de Man"
@@ -1687,7 +1690,7 @@
         "Japão"
       ],
       "Jersey": [
-        "Jérsia"
+        "Jersey"
       ],
       "Jordan": [
         "Jordânia"
@@ -1813,7 +1816,7 @@
         "Moçambique"
       ],
       "Myanmar": [
-        "Birmânia"
+        "Mianmar"
       ],
       "Namibia": [
         "Namíbia"
@@ -1927,7 +1930,7 @@
         "Santa Lúcia"
       ],
       "Saint Martin (French Part)": [
-        "São Martim (Parte Francesa)"
+        "São Martinho (parte francesa)"
       ],
       "Saint Pierre and Miquelon": [
         "São Pedro e Miquelão"
@@ -1963,7 +1966,7 @@
         "Singapura"
       ],
       "Sint Maarten": [
-        "São Martinho"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Eslováquia"
@@ -2008,7 +2011,7 @@
         "Svalbard e Jan Mayen"
       ],
       "Swaziland": [
-        "Reino de Essuatíni"
+        "Suazilândia"
       ],
       "Sweden": [
         "Suécia"
@@ -2020,7 +2023,7 @@
         "Síria"
       ],
       "Syrian Arab Republic": [
-        "Síria"
+        "República Árabe Síria"
       ],
       "Taiwan": [
         "Taiwan"
@@ -2038,13 +2041,13 @@
         "Tailândia"
       ],
       "Timor-Leste": [
-        "Timor Leste"
+        "Timor-Leste"
       ],
       "Togo": [
         "Togo"
       ],
       "Tokelau": [
-        "Toquelau"
+        "Tokelau"
       ],
       "Tonga": [
         "Tonga"
@@ -2107,7 +2110,7 @@
         "Ilhas Virgens Britânicas"
       ],
       "Virgin Islands, U.S.": [
-        "Ilhas Virgens Americanas."
+        "Ilhas Virgens Americanas"
       ],
       "Wallis and Futuna": [
         "Wallis e Futuna"
@@ -2211,10 +2214,10 @@
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
       ],
       "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
-        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
+        "Conecte um domínio próprio ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização imediatamente."
       ],
       "Connect your CRM, website, printers, and more.": [
-        "\"Conecte seu CRM, site, impressoras e outros dispositivos."
+        "Conecte seu CRM, site, impressoras e muito mais."
       ],
       "Create groups you can email with a single address.": [
         "Crie grupos que podem ser contatados por meio de um único endereço de e-mail."
@@ -2262,7 +2265,10 @@
         "Utilize este guia para que sua organização possa rapidamente se beneficiar do ecossistema de criptografia e privacidade de ponta do ${ BRAND_NAME }."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
-        "Lamentamos sua saída. Se tiver um momento, gostaríamos muito de saber o motivo do cancelamento. Seu feedback nos ajuda a fazer a ${ BRAND_NAME } ainda melhor para todos."
+        "Lamentamos sua saída. Se tiver um momento, gostaríamos muito de saber o motivo do cancelamento. Seu feedback nos ajuda a fazer a ${ BRAND_NAME } melhor para todos."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de e-mail da sua equipe vão usá-lo, como você@seudominio.com."
       ]
     },
     "Discover": {
@@ -2276,16 +2282,16 @@
         "Guia de Bitcoin para iniciantes"
       ],
       "Bitcoin is an innovative payment network that leverages peer-to-peer transactions to remove the need for a central bank. Bitcoin has revolutionized the core principles of value exchange by showing that a network of fully independent nodes can operate payments in a trustless and secure way.": [
-        "O Bitcoin é uma rede de pagamentos inovadora que aproveita as transações ponto a ponto para eliminar a necessidade de um banco central. O Bitcoin revolucionou os princípios fundamentais da troca de valores ao mostrar que uma rede de nós totalmente independentes pode operar pagamentos de forma segura e sem confiança."
+        "O Bitcoin é uma rede de pagamentos inovadora que aproveita as transações ponto a ponto para eliminar a necessidade de um banco central. O Bitcoin revolucionou os princípios fundamentais da troca de valores ao mostrar que uma rede de nós totalmente independentes pode operar pagamentos de forma segura e sem necessidade de confiança."
       ],
       "Bitcoin via Email": [
         "Bitcoin via e-mail"
       ],
       "Bitcoin via Email is a unique feature in ${ WALLET_APP_NAME } that makes sending bitcoin as easy as sending an email. Any ${ WALLET_APP_NAME } user can frictionlessly receive bitcoin with their email.": [
-        "Bitcoin via Email é um recurso exclusivo do ${ WALLET_APP_NAME } que torna o envio de bitcoin tão fácil quanto enviar um e-mail. Qualquer usuário do ${ WALLET_APP_NAME } pode receber bitcoin sem problemas com seu e-mail."
+        "Bitcoin via e-mail é um recurso exclusivo do ${ WALLET_APP_NAME } que torna o envio de bitcoin tão fácil quanto enviar um e-mail. Qualquer usuário do ${ WALLET_APP_NAME } pode receber bitcoin sem problemas com seu e-mail."
       ],
       "Discover": [
-        "Descubra"
+        "Descobrir"
       ],
       "How to protect your ${ WALLET_APP_NAME }": [
         "Como proteger seu ${ WALLET_APP_NAME }"
@@ -2297,7 +2303,7 @@
         "Analisamos como proteger suas carteiras e Bitcoin, incluindo métodos importantes de recuperação caso você esqueça sua senha."
       ],
       "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "Revisamos algumas características e a história importante do Bitcoin para iniciantes. Além disso, analisamos como o Bitcoin possibilita a soberania e a liberdade financeira e exploramos os desafios enfrentados pelo Bitcoin e seu potencial futuro."
+        "Revisamos alguns recursos e a história importante do Bitcoin para iniciantes. Além disso, analisamos como o Bitcoin possibilita a soberania e a liberdade financeira. Por fim, exploramos os desafios enfrentados pelo Bitcoin e seu potencial futuro."
       ],
       "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
         "Analisamos os principais recursos e a arquitetura de segurança que fazem do ${ WALLET_APP_NAME } uma carteira privada e segura que é tão fácil de usar quanto o e-mail."
@@ -2308,10 +2314,10 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "Defeitos ou problema de qualidade"
+        "Erros ou problema de qualidade"
       ],
       "I do not wish to share": [
-        "Não quero responder"
+        "Não quero compartilhar"
       ],
       "I found a cheaper VPN": [
         "Achei uma VPN mais barata"
@@ -2332,7 +2338,7 @@
         "Não faz o que preciso"
       ],
       "Missing feature(s)": [
-        "Funções ausentes"
+        "Recursos ausentes"
       ],
       "Other reason (please comment)": [
         "Outro motivo (comente)"
@@ -2344,7 +2350,7 @@
         "Mudando para um provedor diferente"
       ],
       "Temporary need, may come back in the future": [
-        "Trata-se de uma necessidade temporária que pode voltar no futuro."
+        "Necessidade temporária, pode voltar no futuro"
       ],
       "The VPN is too slow": [
         "A VPN é muito lenta"
@@ -2360,7 +2366,7 @@
         "Confirmar a perda do desconto especial do ${ PASS_APP_NAME }"
       ],
       "Remove discount": [
-        "Tirar o desconto"
+        "Remover desconto"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
         "Sua assinatura ${ PLAN_NAMES[PLANS.PASS] } está com um preço especial de ${ price } por ano. Ao fazer downgrade para um plano Free, você perderá o desconto de forma definitiva, mesmo que faça upgrade novamente no futuro."
@@ -2373,27 +2379,30 @@
     },
     "emergency_access": {
       "Trusted contact": [
-        "Contato confiável"
+        "Contato de confiança"
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios da ${ BRAND_NAME } estão indisponíveis agora. Tente novamente mais tarde, ou conecte seu próprio domínio."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
-        "${ user.Name } é seu nome de usuário. Para criar um ${ emailAddress }, vá para Configurações > Identidade e endereços > Domínio curto (pm.me)"
+        "${ user.Name } é seu nome de usuário. Para criar um ${ emailAddress }, vá para Configurações > Identidade e endereços > Domínio curto (pm.me)."
       ],
       "A contact with this email address already exists": [
-        "Já existe um contato com este endereço de e-mail"
+        "Já existe um contato com este endereço de e-mail."
       ],
       "Amount above the maximum.": [
-        "Quantidade acima do máximo."
+        "Valor acima do máximo."
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "Valor abaixo do mínimo (${ minimumAmount })."
       ],
       "Bitcoin via Email to self is not supported": [
-        "Não há suporte para Bitcoin via e-mail para si mesmo"
+        "Não há suporte para Bitcoin via e-mail para você mesmo."
       ],
       "Checkout expired, please try again": [
-        "Pedido expirado. Tente novamente"
+        "Checkout expirado. Tente novamente."
       ],
       "Company name or personal name is required": [
         "É necessário informar o nome da empresa ou o nome pessoal"
@@ -2402,7 +2411,7 @@
         "Não foi possível salvar o contato."
       ],
       "Could not grant access to the organization key": [
-        "Não foi possível obter o acesso a chave da organização"
+        "Não foi possível conceder acesso à chave da organização."
       ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "A edição do endereço de cobrança não está disponível no momento. Tente novamente mais tarde."
@@ -2414,19 +2423,19 @@
         "Insira 6 dígitos"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Insira seu nome de usuário sem o domínio (@example.com)"
+        "Insira seu nome de usuário sem o domínio (@exemplo.com)"
       ],
       "Error connecting to the Bitcoin API.": [
         "Erro ao conectar com a API do Bitcoin."
       ],
       "Failed to load subscription data. Please try again later.": [
-        "Falha ao carregar os dados da assinatura. Tente novamente mais tarde."
+        "Não foi possível carregar os dados da assinatura. Tente novamente mais tarde."
       ],
       "Incorrect backup password. Please try again.": [
         "Senha de backup incorreta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
-        "A senha não é válida. Tente novamente."
+        "A senha está incorreta. Tente novamente."
       ],
       "Incorrect second password. Please try again.": [
         "Segunda senha incorreta. Tente novamente."
@@ -2462,7 +2471,7 @@
         "Processo de pagamento cancelado"
       ],
       "Payment process consumed": [
-        "Processo de pagamento concluído"
+        "Processo de pagamento consumido"
       ],
       "Payment process failed": [
         "Erro no processo de pagamento"
@@ -2471,7 +2480,7 @@
         "Processo de pagamento não suportado"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
-        "Por favor, verifique se o seu ABN está registrado para IVA transfronteiriço"
+        "Verifique se o seu ABN está registrado para IVA transfronteiriço."
       ],
       "Please complete the billing details": [
         "Complete os detalhes de faturamento"
@@ -2552,7 +2561,7 @@
         "Erro desconhecido"
       ],
       "Unknown payment token status": [
-        "Status da token de pagamento desconhecido"
+        "Status do token de pagamento desconhecido"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Use letras minúsculas, números e hifens."
@@ -2564,7 +2573,7 @@
         "O nome de usuário deve terminar com uma letra ou dígito"
       ],
       "VAT number must start with ${ prefixes }": [
-        "O número de IVA deve começar com ${ prefixes }"
+        "O número de IVA deve começar com ${ prefixes }."
       ],
       "We couldn’t send a verification code using this method.": [
         "Não conseguimos enviar um código de verificação usando este método."
@@ -2573,7 +2582,7 @@
         "Endereço de cobrança incorreto"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Frase de recuperação errada. Tente novamente ou use outro método de autenticação."
+        "Frase de recuperação errada. Tente novamente ou use outro método de recuperação."
       ]
     },
     "Error message": {
@@ -2596,7 +2605,7 @@
         "Algo deu errado"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "Para usar o ${ MAIL_APP_NAME } ou ${ CALENDAR_APP_NAME } mude para a versão web."
+        "Para usar o ${ MAIL_APP_NAME } ou ${ CALENDAR_APP_NAME }, mude para a versão web."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Não foi possível carregar esta página. Atualize a página ou verifique sua conexão com a Internet."
@@ -2612,7 +2621,7 @@
         "Descritor copiado para a área de transferência"
       ],
       "I want the ${ prefix } instead": [
-        "Eu quero o ${ prefix } em vez disso."
+        "Quero o ${ prefix } em vez disso"
       ],
       "Import this descriptor into other wallet software to monitor your balance and generate receiving addresses without exposing your private keys.": [
         "Importe este descritor em outro software de carteira para monitorar seu saldo e gerar endereços de recebimento sem expor suas chaves privadas."
@@ -2662,7 +2671,7 @@
         "Ainda esperando?"
       ],
       "Touch your security key to continue.": [
-        "Toque na sua chave de segurança para continuar"
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -2745,7 +2754,7 @@
         "Suporte do ${ WALLET_APP_NAME }"
       ],
       "As soon as your payment is received, ${ WALLET_APP_NAME } will redeem the voucher according to the market price of BTC and network fee at that time.\nThe redeemed BTC will then be sent by ${ azteco } to your wallet.\nFor any questions related to Azteco bitcoin vouchers, please contact ${ support }.": [
-        "Assim que o seu pagamento for recebido, ${ WALLET_APP_NAME } resgatará o voucher de acordo com o preço de mercado do BTC e a taxa de rede naquele momento.\nO BTC resgatado será então enviado por ${ azteco } para a sua carteira.\nPara quaisquer dúvidas relacionadas aos vouchers de bitcoin da Azteco, entre em contato com ${ support }."
+        "Assim que o seu pagamento for recebido, ${ WALLET_APP_NAME } resgatará o voucher de acordo com o preço de mercado do BTC e a tarifa de rede naquele momento.\nO BTC resgatado será então enviado por ${ azteco } para a sua carteira.\nPara quaisquer dúvidas relacionadas aos vouchers de bitcoin da Azteco, entre em contato com ${ support }."
       ],
       "Confirm": [
         "Confirmar"
@@ -2757,7 +2766,7 @@
         "Concluído"
       ],
       "I have read and agree to the disclaimer": [
-        "Eu li e concordo com a exoneração de responsabilidade"
+        "Li e concordo com o aviso legal"
       ],
       "Not now": [
         "Agora não"
@@ -2788,7 +2797,7 @@
     },
     "Human verification method": {
       "${ BRAND_NAME } apps": [
-        "Apps do ${ BRAND_NAME }"
+        "Aplicativos da ${ BRAND_NAME }"
       ],
       "CAPTCHA": [
         "CAPTCHA"
@@ -2814,13 +2823,13 @@
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita da ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência com criptografia de ponta a ponta. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -2843,8 +2852,14 @@
       "${ storage } storage": [
         "${ storage } de armazenamento"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Use-o para criar endereços da equipe. Você pode conectar seu próprio domínio depois, quando quiser."
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } oculta seu tráfego. ${ PASS_SHORT_APP_NAME } oculta sua identidade\n— aliases **hide-my-email ilimitados** e **alertas da dark-web** se seus dados foram vazados."
+        "${ VPN_SHORT_APP_NAME } oculta seu tráfego. ${ PASS_SHORT_APP_NAME } oculta sua identidade\n— **aliases hide-my-email** ilimitados e **alertas da dark-web** se seus dados forem vazados."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } oculta seu tráfego. ${ PASS_SHORT_APP_NAME } oculta sua identidade, com aliases de e-mail hide-my-email ilimitados e alertas de dark web se seus dados forem vazados."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } membro)",
@@ -2866,7 +2881,7 @@
         "Um número de telefone apenas pode ser usado para verificar uma conta da ${ BRAND_NAME }"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Um usuário é uma conta associada com um único nome de usuário, caixa de correio e pessoa"
+        "Um usuário é uma conta associada a um único nome de usuário, caixa de correio e pessoa"
       ],
       "Account successfully updated": [
         "Conta atualizada"
@@ -2887,7 +2902,7 @@
         "Logotipo do American Express SafeKey"
       ],
       "Amount above maximum (${ amount }).": [
-        "O valor total é acima do máximo (${ amount })."
+        "O valor está acima do máximo (${ amount })."
       ],
       "Amount below minimum (${ amount }).": [
         "Valor total abaixo do mínimo (${ amount })."
@@ -2966,7 +2981,7 @@
         "Baixar os registros atuais"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Faça o download do seu aplicativo favorito hoje e leve a privacidade com você para onde quer que você vá."
+        "Baixe seu aplicativo favorito hoje e leve a privacidade com você para onde quer que vá."
       ],
       "Each code can only be used once": [
         "Cada código só pode ser usado uma única vez."
@@ -2990,16 +3005,16 @@
         "Insira o código do seu aplicativo de autenticação."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Digite o código de verificação que foi enviado para ${ destinationText }."
+        "Insira o código de verificação que foi enviado para ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Digite o código de verificação. Insira ${ digit }."
+        "Insira o código de verificação. Dígito ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Digite sua própria senha (como administrador da organização)."
+        "Insira sua própria senha (como administrador da organização)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Digite sua própria senha (como contato de confiança)."
+        "Insira sua própria senha (como contato de confiança)."
       ],
       "Everything in ${ planOrAppName }": [
         "Tudo que está incluso no ${ planOrAppName }"
@@ -3019,23 +3034,26 @@
       "Google Pay mark": [
         "Marca Google Pay"
       ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Aliases do hide-my-email e alertas de dark web"
+      ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Se você estiver tendo problemas para criar sua conta, solicite um convite e nós responderemos no prazo de um dia útil."
+        "Se você estiver tendo problemas para criar sua conta, solicite um convite e responderemos no prazo de um dia útil."
       ],
       "If you cancel, your ${ planTitle } subscription will not be renewed when it expires on ${ expiryDate }.": [
-        "Se você cancelar sua assinatura do ${ planTitle } não será renovada quando expirar em ${ expiryDate }."
+        "Se você cancelar, sua assinatura do ${ planTitle } não será renovada quando expirar em ${ expiryDate }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Se você não encontrar o e-mail na caixa de entrada. Verifique a pasta de spam."
+        "Se você não encontrar o e-mail na caixa de entrada, verifique a pasta de spam."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "If Se você perdeu o acesso ao seu aplicativo de autenticação, pode usar um dos 16 códigos de recuperação de backup fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+        "Se você perdeu o acesso ao seu aplicativo de autenticação, pode usar um dos 16 códigos de recuperação de backup fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "Na próxima etapa, poderá enviar um depósito usando um endereço Bitcoin."
       ],
       "Inherited from parent folder": [
-        "Herdado da pasta acima"
+        "Herdado da pasta pai"
       ],
       "Internet connection lost": [
         "Perda de conexão com a internet"
@@ -3053,13 +3071,13 @@
         "Carregando ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Carregando o calendário, aguarde. Você será redirecionado à nossa plataforma de agendamento Calendly numa nova guia."
+        "Carregando o calendário, aguarde. O redirecionamento para a nossa plataforma de agendamento Calendly será feito em uma nova guia."
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Os registros nos ajudam a entender o que aconteceu antes de o problema ocorrer. Eles incluem ações do aplicativo e mensagens de erro, mas não o conteúdo das mensagens."
       ],
       "Mastercard SecureCode logo": [
-        "Logotipo do MasterCard SecureCode"
+        "Logotipo do Mastercard SecureCode"
       ],
       "Member": [
         "Membro"
@@ -3086,7 +3104,7 @@
         "Número de servidores dedicados na organização"
       ],
       "Number of dedicated VPN servers in the organization": [
-        "Número de servidores VPN dedicados na organização."
+        "Número de servidores VPN dedicados na organização"
       ],
       "or discover other features:": [
         "ou descubra outros recursos:"
@@ -3098,7 +3116,7 @@
         "Outras contas"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
-        "Os pagamentos são protegidos com criptografia TLS e leis de privacidade Suíças."
+        "Os pagamentos são protegidos com criptografia TLS e leis de privacidade suíças."
       ],
       "Please authenticate your payment in the verification tab.": [
         "Autentique seu pagamento na guia de verificação."
@@ -3140,13 +3158,13 @@
         "Configurando seu novo endereço…"
       ],
       "Start sharing it with contacts and use it for online services.": [
-        "Comece a compartilhá-lo com contatos e a usá-lo em serviços online."
+        "Comece a compartilhá-lo com contatos e a usá-lo em serviços on-line."
       ],
       "Subdomains can't be changed after creation.": [
         "Os subdomínios não podem ser alterados depois da criação."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
-        "Envie um depósito usado o seguinte endereço ou escaneie o código QR. O seu depósito aparecerá na sua conta após confirmação."
+        "Envie um depósito usando o seguinte endereço ou escaneie o código QR. O seu depósito aparecerá na sua conta após confirmação."
       ],
       "Subscription auto-renews every ${ cycle } month.": [
         "A assinatura é renovada automaticamente a cada ${ cycle } mês.",
@@ -3174,19 +3192,19 @@
         "Esse nome não pode ser alterado depois."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Isto irá te desconectar de todas as contas atualmente conectadas."
+        "Isso encerrará a sessão de todas as contas conectadas no momento."
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
         "Para completar o seu pagamento, envie ${ btcAmountBold } para o endereço abaixo."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Para combater o spam e/ou abuso, verifique se você é humano."
+        "Para combater o spam e o abuso, verifique se você é humano."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Para ajudar a manter sua conta segura, confirme que é realmente você antes de continuar."
       ],
       "Total email addresses": [
-        "Endereços de e-mail adicionais"
+        "Total de endereços de e-mail"
       ],
       "Total storage": [
         "Total de armazenamento"
@@ -3195,7 +3213,7 @@
         "Total de domínios suportados"
       ],
       "Total VPN connections": [
-        "Conexões VPN adicionais"
+        "Total de conexões VPN"
       ],
       "UnionPay logo": [
         "Logotipo da UnionPay"
@@ -3231,13 +3249,13 @@
         "Usamos 3-D Secure para proteger seus pagamentos"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Vamos redirecioná-lo para ${ IDEAL_WERO_BRAND_NAME } em uma nova guia do navegador para concluir esta transação. Se você usar qualquer bloqueador de pop-up, por favor, desative-os para continuar."
+        "Vamos redirecionar você para ${ IDEAL_WERO_BRAND_NAME } em uma nova guia do navegador para concluir esta transação. Se usar bloqueadores de pop-up, desative-os para continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Vamos redirecioná-lo para o PayPal em uma nova guia do navegador para concluir esta transação. Desative qualquer bloqueador de pop-ups que estiver usando."
+        "Vamos redirecioná-lo para o PayPal em uma nova guia do navegador para concluir esta transação. Desative qualquer bloqueador de pop-ups que estiver usando para continuar."
       ],
       "We'll get back to you shortly.": [
-        "Nós entraremos em contato com você em breve."
+        "Entraremos em contato com você em breve."
       ],
       "We'll send a new verification code to ${ strong }": [
         "Enviaremos um novo código de verificação para ${ strong }"
@@ -3284,10 +3302,10 @@
         "Você pode ativar as notificações para receber alertas quando novas mensagens de e-mail chegarem nesta pasta."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
-        "Você será notificado se sua senha ou outros dados vazarem de um serviço de terceiros."
+        "Você receberá uma notificação se sua senha ou outros dados vazarem de um serviço de terceiros."
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
-        "Você tem uma assinatura de avaliação do ${ planTitle }. Se deseja continuar com sua assinatura após o período de avaliação, adicione uma forma de pagamento."
+        "Você tem uma assinatura de avaliação do ${ planTitle }. Se deseja continuar com sua assinatura após o período de avaliação, adicione um método de pagamento."
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Você tem uma assinatura de avaliação do ${ planTitle }. Nenhum pagamento é necessário no momento. Sua assinatura será renovada automaticamente ao final do período de avaliação."
@@ -3296,14 +3314,14 @@
         "Você pode ser redirecionado para o site do seu banco."
       ],
       "You must control this domain's DNS settings to verify ownership.": [
-        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+        "Você deve controlar as configurações de DNS deste domínio para verificar a propriedade."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Você perderá o acesso aos recursos do ${ planTitle } nessa data."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Você então será cobrado a cada ${ renewCycle } mês em ${ renewAmountStr }. Você pode cancelar a qualquer momento.",
-        "Você então será cobrado a cada ${ renewCycle } meses em ${ renewAmountStr }.Você pode cancelar a qualquer momento."
+        "Você então receberá cobranças de ${ renewAmountStr } a cada ${ renewCycle } mês. Você pode cancelar a qualquer momento.",
+        "Você então receberá cobranças de ${ renewAmountStr } a cada ${ renewCycle } meses. Você pode cancelar a qualquer momento."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Sua conta da ${ BRAND_NAME } está atualmente suspensa. Após 28 dias, os e-mails não serão mais entregues em sua caixa de entrada, seus links de compartilhamento de Drive serão bloqueados e você não poderá enviar novos arquivos. Para retomar o serviço normal, pague quaisquer faturas vencidas."
@@ -3315,7 +3333,10 @@
         "Sua conta está configurada atualmente para aplicar o regime de reverse charge. Isso não é suportado para o plano selecionado. Para prosseguir, remova o número de IVA do endereço de faturamento ou selecione um plano diferente."
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
-        "Seu checkout foi aberto em uma nova guia. Por favor, finalize seu pagamento lá e retorne a esta página quando terminar."
+        "Seu checkout foi aberto em uma nova guia. Finalize seu pagamento lá e retorne a esta página quando terminar."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Seus endereços de e-mail terminarão em @seusubdominio.${ apex }. Insira um nome único para sua organização abaixo."
       ],
       "Your email will only be used for this one-time verification.": [
         "Seu e-mail só será usado para essa verificação única."
@@ -3334,16 +3355,16 @@
         "Seu plano começa em ${ renewalTime } e será renovado automaticamente a cada ${ cycle } meses."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Seu plano começa em ${ renewalTime } e será renovado automaticamente todo mês."
+        "Seu plano agendado começa em ${ renewalTime } e será renovado automaticamente todo mês."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Sua assinatura será renovada automaticamente em ${ renewalTime }."
       ],
       "Your team's email addresses will end in:": [
-        "Os endereços de e-mail sa sua equipe terminará com:"
+        "Os endereços de e-mail da sua equipe terminarão com:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Você também perderá o acesso ao ${ boldPlanTitle } recursos:"
+        "Você também perderá o acesso aos recursos do ${ boldPlanTitle }:"
       ]
     },
     "info": {
@@ -3421,7 +3442,7 @@
         "Valor em BTC"
       ],
       "Built-in 2FA authenticator": [
-        "Autenticador 2FA integrado"
+        "Autenticador A2F integrado"
       ],
       "Card details": [
         "Detalhes do cartão"
@@ -3559,10 +3580,10 @@
         "Detalhes do pagamento"
       ],
       "Payment method": [
-        "Forma de pagamento"
+        "Método de pagamento"
       ],
       "Phone number": [
-        "Número do telefone"
+        "Número de telefone"
       ],
       "Please share any feedback to help us improve.": [
         "Compartilhe qualquer feedback para nos ajudar a melhorar."
@@ -3580,7 +3601,7 @@
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
       ],
       "Scrollable content": [
-        "Conteúdo deslizável"
+        "Conteúdo rolável"
       ],
       "Show QRCode": [
         "Mostrar o código QR"
@@ -3619,10 +3640,10 @@
         "O que aconteceu?"
       ],
       "Why would you like to cancel?": [
-        "Porque você gostaria de cancelar?"
+        "Por que você gostaria de cancelar?"
       ],
       "Your password (admin)": [
-        "Sua senha (admin)"
+        "Sua senha (administrador)"
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
@@ -3636,7 +3657,7 @@
         "Código postal"
       ],
       "ZIP code": [
-        "CEP"
+        "Código postal"
       ]
     },
     "Label/folder modal": {
@@ -3660,7 +3681,7 @@
     },
     "Link": {
       "Add a gift code": [
-        "Adicionar código de vale-presente"
+        "Adicionar código do vale-presente"
       ],
       "clearing your browser cache": [
         "limpando o cache do seu navegador"
@@ -3669,7 +3690,7 @@
         "Suporte ao cliente"
       ],
       "Enforcing 2FA for organizations": [
-        "Impondo a autenticação em dois fatores (2FA) para organizações"
+        "Impondo a autenticação de dois fatores (A2F) para organizações"
       ],
       "How to add users": [
         "Como adicionar usuários"
@@ -3746,7 +3767,7 @@
         "Carregando mensagem"
       ],
       "Loading send from label": [
-        "Carregando envio a partir de etiqueta"
+        "Carregando marcador de envio"
       ]
     },
     "Loading": {
@@ -3768,7 +3789,7 @@
         "5x o uso do plano Plus"
       ],
       "API access, with ${ credits } credit a month": [
-        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } crédito por mês",
         "Acesso à API, com ${ credits } créditos por mês"
       ],
       "API access, with ${ credits } credit a month per user": [
@@ -3782,13 +3803,13 @@
         "Tudo que está incluso no Free, e:"
       ],
       "Everything in Plus, and:": [
-        "Tudo que está incluso no Plus, e:"
+        "Tudo que está incluso no Plus e:"
       ],
       "Extended image generation": [
         "Geração de imagens estendida"
       ],
       "Includes:": [
-        "Incluí:"
+        "Inclui:"
       ],
       "Limited image generation": [
         "Geração de imagens limitada"
@@ -3837,7 +3858,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -3928,6 +3949,9 @@
         "${ seats } licença incluída",
         "${ seats } licenças incluídas"
       ],
+      "End-to-end encrypted video calls": [
+        "Chamadas de vídeo criptografadas de ponta a ponta"
+      ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_MEET_SEATS } licenças do ${ MEET_SHORT_APP_NAME } durante o período de avaliação."
       ]
@@ -3970,7 +3994,7 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -4009,8 +4033,8 @@
         "${ n } pastas e marcadores"
       ],
       "${ n } hide-my-email alias": [
-        "${ n } alias do Hide-my-email",
-        "${ n } aliases do Hide-my-email"
+        "${ n } alias do hide-my-email",
+        "${ n } aliases do hide-my-email"
       ],
       "${ n } label": [
         "${ n } marcador",
@@ -4077,13 +4101,13 @@
         "Acesso a todos os países"
       ],
       "Ad-blocker and malware protection": [
-        "Bloqueio de anuncios e proteção contra malware"
+        "Bloqueador de anúncios e proteção contra malware"
       ],
       "Admin console": [
         "Console de administração"
       ],
       "Administration Panel": [
-        "Painel de Administração"
+        "Painel de administração"
       ],
       "Advanced alias features (powered by SimpleLogin)": [
         "Recursos avançados de alias (com tecnologia do SimpleLogin)"
@@ -4096,7 +4120,7 @@
       ],
       "Appointment scheduling with ${ n } booking page": [
         "Agendamento de compromissos com ${ n } página de agendamento",
-        "Agendamento de compromissos com ${ n } página de agendamentos"
+        "Agendamento de compromissos com ${ n } páginas de agendamento"
       ],
       "Auto-delete Spam and Trash": [
         "Excluir conteúdo de Spam e Lixeira de forma automática"
@@ -4108,10 +4132,10 @@
         "Encaminhamento de e-mail automático"
       ],
       "Available on all platforms": [
-        "Disponível em todas plataformas"
+        "Disponível em todas as plataformas"
       ],
       "Calendar sharing": [
-        "Compartilhar o calendário"
+        "Compartilhamento de calendários"
       ],
       "Catch-all": [
         "Catch-all"
@@ -4153,7 +4177,7 @@
         "Aplicativo para computador"
       ],
       "DNS leak prevention": [
-        "Proteção de vazamento de DNS"
+        "Prevenção de vazamento de DNS"
       ],
       "Double hop": [
         "Double hop"
@@ -4180,19 +4204,19 @@
         "Criptografia de ponta a ponta"
       ],
       "Existing ${ PLAN_NAMES[PLANS.VPN_BUSINESS] } benefits": [
-        "Benefícios atuais do plano ${ PLAN_NAMES[PLANS.VPN_BUSINESS] }"
+        "Benefícios existentes do ${ PLAN_NAMES[PLANS.VPN_BUSINESS] }"
       ],
       "Fast P2P/BitTorrent downloads": [
         "Downloads rápidos de P2P/BitTorrent"
       ],
       "Free features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and ${ DRIVE_SHORT_APP_NAME }": [
-        "Recursos gratuitos da ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, e ${ DRIVE_SHORT_APP_NAME }"
+        "Recursos gratuitos do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } e ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Fully refundable for 30 days": [
         "Totalmente reembolsável por 30 dias"
       ],
       "GDPR data processing agreement": [
-        "Acordo de processamento de dados do RGPD"
+        "Acordo de processamento de dados do GDPR"
       ],
       "Group management (coming soon)": [
         "Gerenciamento de grupo (em breve)"
@@ -4225,7 +4249,7 @@
         "Chaves de acesso suportadas"
       ],
       "Password health": [
-        "Estado da senha"
+        "Integridade da senha"
       ],
       "Password manager": [
         "Gerenciador de senhas"
@@ -4246,16 +4270,16 @@
         "Suporte prioritário"
       ],
       "Priority support & live chat": [
-        "Suporte prioritário e chat ao-vivo"
+        "Suporte prioritário e chat ao vivo"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
-        "Bate-papo de IA Privada (${ LUMO_APP_NAME })"
+        "Bate-papo de IA privada (${ LUMO_APP_NAME })"
       ],
       "Recover previous file versions": [
         "Recuperar versões anteriores de arquivos"
       ],
       "Regular checkups of your account security. We alert you if you have weak or reused passwords that need to be updated.": [
-        "Checagens regulares da segurança da sua conta. Alertamos você caso você tenha senhas fracas ou reutilizadas que precisem ser atualizadas."
+        "Checagens regulares da segurança da sua conta. Alertamos você caso tenha senhas fracas ou reutilizadas que precisem ser atualizadas."
       ],
       "Require 2FA for organization": [
         "Requer A2F para a organização"
@@ -4285,7 +4309,7 @@
         "Domínio curto (@pm.me)"
       ],
       "Sign in as user": [
-        "Início de sessão como usuário"
+        "Iniciar sessão como usuário"
       ],
       "SMTP submission": [
         "Submissão SMTP"
@@ -4330,13 +4354,13 @@
         "Marcadores ilimitados"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Inícios de sessão ilimitados, notas e cartões de crédito"
+        "Logins, notas e cartões de crédito ilimitados"
       ],
       "Unlimited messages per day": [
         "Mensagens ilimitadas por dia"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "Cofres compartilhados ilimitados da ${ PASS_SHORT_APP_NAME } por usuário"
+        "Cofres compartilhados ilimitados do ${ PASS_SHORT_APP_NAME } por usuário"
       ],
       "Unlimited vault sharing": [
         "Compartilhamento de cofre ilimitado"
@@ -4375,18 +4399,18 @@
         "Gerenciamento de armazenamento de usuário"
       ],
       "Vault sharing (up to ${ n } person)": [
-        "Compartilhar do cofre (até ${ n } pessoa)",
-        "Compartilhar cofre (até ${ n } pessoa)"
+        "Compartilhamento de cofre (até ${ n } pessoa)",
+        "Compartilhamento de cofre (até ${ n } pessoas)"
       ],
       "Vault sharing with up to ${ n } person": [
-        "Compartilhar cofres com até ${ n } pessoa",
-        "Compartilhar cofres com até ${ n } pessoas"
+        "Compartilhamento de cofre com até ${ n } pessoa",
+        "Compartilhamento de cofre com até ${ n } pessoas"
       ],
       "VPN with ad-blocker and malware protection": [
         "VPN com bloqueador de anúncios e proteção contra malware"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
-        "Rastreamos a dark web para verificar se seus endereços ou aliases ${ BRAND_NAME } sofreram vazamento e alertarmos você imediatamente se encontrarmos alguma coisa."
+        "Escaneamos a dark web para verificar se seus endereços ou aliases do ${ BRAND_NAME } sofreram vazamento e avisamos você imediatamente se encontrarmos algo."
       ]
     },
     "new_plans: feature highlight": {
@@ -4415,7 +4439,7 @@
         "1 TB de armazenamento em nuvem que permite armazenar, sincronizar e compartilhar arquivos com facilidade. Protegido por criptografia de ponta a ponta."
       ],
       "200 GB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
-        "200 GB de armazenamento em nuvem que permite armazenar, sincronizar e compartilhar arquivos com facilidade. Seguro por criptografia de ponta a ponta."
+        "200 GB de armazenamento em nuvem que permite armazenar, sincronizar e compartilhar arquivos com facilidade. Protegido por criptografia de ponta a ponta."
       ],
       "Advanced network security and access management with dedicated secure Gateways": [
         "Segurança de rede avançada e gerenciamento de acesso com Gateways seguros dedicados"
@@ -4424,10 +4448,10 @@
         "Proteção avançada para equipes que vai além dos padrões da indústria."
       ],
       "All ${ BRAND_NAME } apps and their premium features": [
-        "Todos os aplicativos da ${ BRAND_NAME } e as suas funcionalidades premium"
+        "Todos os aplicativos da ${ BRAND_NAME } e os recursos premium"
       ],
       "All ${ BRAND_NAME } business apps and premium features to protect your entire business.": [
-        "Todos os aplicativos da ${ BRAND_NAME } for Business e recursos premium para proteger a sua empresa."
+        "Todos os aplicativos empresariais da ${ BRAND_NAME } e recursos premium para proteger toda a sua empresa."
       ],
       "Early access to new apps and features": [
         "Acesso antecipado a novos aplicativos e recursos"
@@ -4463,7 +4487,7 @@
         "Proteja a privacidade da sua família com todos os serviços da ${ BRAND_NAME } combinados."
       ],
       "Safely access internet from anywhere with essential network monitoring": [
-        "Acesse a Internet com segurança de qualquer lugar com monitoramento essencial de rede"
+        "Acesse a internet com segurança de qualquer lugar com monitoramento essencial de rede."
       ],
       "Secure email with advanced features for your everyday communications.": [
         "E-mail seguro com recursos avançados para suas comunicações do dia a dia."
@@ -4494,7 +4518,7 @@
         "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja seus arquivos criptografados com armazenamento na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
+        "${ DRIVE_APP_NAME }: proteja seus arquivos com armazenamento criptografado na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Proteja seus e-mails com criptografia de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados hide-my-email e muito mais."
@@ -4503,7 +4527,7 @@
         "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
-        "${ VPN_APP_NAME }: Acesse conteúdo bloqueado e navegue com privacidade. ${ serversAndCountries } inclui VPN de altíssima velocidade, acesso a serviços de streaming de todo o mundo, bloqueador de anúncios e malwares, downloads BitTorrent mais rápidos, e muito mais."
+        "${ VPN_APP_NAME }: Acesse conteúdo bloqueado e navegue com privacidade. Inclui ${ serversAndCountries }, as maiores velocidades de VPN, acesso a serviços de streaming em todo o mundo, malware e bloqueador de anúncios, downloads BitTorrent rápidos e muito mais."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Acesse o ${ MAIL_APP_NAME } e ${ CALENDAR_APP_NAME } com facilidade do seu computador"
@@ -4530,26 +4554,26 @@
         "O envio em massa de e-mails promocionais ou programáticos não tem suporte no momento. Recomendamos o uso de um provedor de serviços de e-mail dedicado para esse caso de uso."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Personalize o horário para receber lembretes sobre um e-mail ou enviar sua mensagem"
+        "Escolha horários personalizados para receber lembretes sobre um e-mail ou para sua mensagem chegar."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "Crie vários endereços de e-mail para suas identidades on-line (por exemplo JoaoLojas@${ domain } para contas de lojas e JoaoNoticias@${ domain } para assinaturas de notícias)"
       ],
       "Create up to ${ n } calendar or add calendars from friends, family, colleagues, and organizations": [
-        "Crie até ${ n } calendário ou adicione calendários de amigos, familiares, colegas e organizações",
-        "Crie até ${ n } calendários ou adicione calendários de amigos, familiares, colegas e organizações"
+        "Crie até ${ n } calendário ou adicione calendários de amigos, familiares, colegas e organizações.",
+        "Crie até ${ n } calendários ou adicione calendários de amigos, familiares, colegas e organizações."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Crie até ${ n } endereços de e-mail ou aliases que você pode atribuir aos membros da sua família. Utilize-os como identidades digitais como, por exemplo, JoaoDasCompras@${ domain } para contas em e-commerce."
+        "Crie até ${ n } endereços de e-mail ou aliases que você pode atribuir aos membros da sua família. Use-os como identidades on-line, por exemplo, JoaoDasCompras@${ domain } para contas de compras."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
         "Domínios personalizados para aliases, caixas de correio adicionais, capacidade de enviar e-mails de aliases e mais"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "Servidores dedicados com endereços IP dedicados podem ser adicionados a gateways privados para permitir o controle de acesso com ajuste fino"
+        "Servidores dedicados com endereços IP dedicados podem ser adicionados a gateways privados para permitir o controle de acesso com ajuste fino."
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
-        "Proteja-se de ameaças à privacidade da VPN ao transmitir seu tráfego de internet por meio de múltiplos servidores"
+        "Protege contra a ameaça à privacidade da VPN ao transmitir seu tráfego de internet por meio de múltiplos servidores"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers.": [
         "Proteja-se de ameaças à privacidade da VPN ao transmitir seu tráfego de internet por meio de múltiplos servidores."
@@ -4567,13 +4591,13 @@
         "Force o encerramento de sessões de usuário quando houver suspeita de que as credenciais de usuário foram comprometidas"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "O suporte a IMAP está limitado ao uso de apps para desktop (por exemplo, Outlook, Apple Mail, Thunderbird) por meio do ${ MAIL_APP_NAME } Bridge. Integrações de IMAP baseadas na nuvem não são compatíveis no momento."
+        "O suporte a IMAP está limitado ao uso de aplicativos para desktop (por exemplo, Outlook, Apple Mail, Thunderbird) por meio do ${ MAIL_APP_NAME } Bridge. Integrações de IMAP baseadas na nuvem não são compatíveis no momento."
       ],
       "Increase or reallocate storage for a user": [
         "Aumente ou realoque o armazenamento para um usuário"
       ],
       "Keep your plans private to you and your family with an encrypted calendar": [
-        "Mantenha seus planos privados para você e sua família com um calendário criptografado"
+        "Mantenha seus planos privados para você e sua família com um calendário criptografado."
       ],
       "Keeps you protected by blocking all network connections when you are unexpectedly disconnected from our VPN server.": [
         "Mantém você protegido ao bloquear todas as conexões de rede quando você é desconectado inesperadamente do nosso servidor VPN."
@@ -4588,7 +4612,7 @@
         "Como uma pasta, um cofre é uma maneira conveniente de organizar seus itens"
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Bloqueie os recursos da sua empresa da Internet pública e torne-os acessíveis apenas através de seus gateways privados"
+        "Bloqueie os recursos da sua empresa contra a internet pública e torne-os acessíveis apenas através de seus gateways privados."
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
         "Gerencie sua assinatura, incluindo a personalização do seu plano. Os métodos de pagamento aceitos são cartão de crédito, PayPal, criptomoeda e transferência eletrônica."
@@ -4597,7 +4621,7 @@
         "Em dias úteis, a equipe de suporte ao cliente da ${ BRAND_NAME } o ajudará em até 24 horas após a sua solicitação."
       ],
       "One VPN connection allows one device to connect to ${ VPN_APP_NAME } at any given time. For instance, to connect a phone and a laptop to ${ VPN_APP_NAME } at the same time, you need two VPN connections.": [
-        "Uma conexão VPN permite que um dispositivo se conecte a ${ VPN_APP_NAME } de cada vez. Por exemplo, para conectar um telefone e um portátil a ${ VPN_APP_NAME } em simultâneo, você precisa de duas conexões VPN."
+        "Uma conexão VPN permite que um dispositivo se conecte a ${ VPN_APP_NAME } por vez. Por exemplo, para conectar um celular e um notebook a ${ VPN_APP_NAME } ao mesmo tempo, são necessárias duas conexões VPN."
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
         "Opção para visualizar caixas de entrada de usuários não privados da mesma forma que o próprio usuário, incluindo a mensagem completa e os detalhes de contato"
@@ -4621,16 +4645,16 @@
         "Impede que as mensagens sejam acessadas pela ${ BRAND_NAME } ou por terceiros. As únicas pessoas que podem ler as mensagens são o remetente e o destinatário pretendido."
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
-        "Proteja todos os dispositivos conectados à sua rede WiFi. Também é útil quando você tem dispositivos que não são diretamente compatíveis com configurações de VPN."
+        "Proteja todos os dispositivos conectados à sua rede Wi-Fi. Também é útil quando você tem dispositivos que não são diretamente compatíveis com configurações de VPN."
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
-        "Proteja sua família de sites perigosos e acesse nossos servidores VPN de alta velocidade para assistir seus conteúdos favoritos"
+        "Proteja sua família de sites perigosos e acesse nossos servidores VPN de alta velocidade para fazer streaming do seu conteúdo favorito."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
         "Proteja seu endereço de e-mail real de ser revelado ou vazado usando aliases (um endereço de e-mail gerado aleatoriamente, que encaminha e-mails para a sua caixa de entrada principal)."
       ],
       "Provides the highest level of account security protection and specialist support": [
-        "Fornece o mais alto nível de proteção segurança de conta e suporte especializado"
+        "Fornece o mais alto nível de proteção e segurança da conta e suporte especializado."
       ],
       "Quickly set up out-of-office messages": [
         "Configure rapidamente mensagens de ausência temporária"
@@ -4648,7 +4672,7 @@
         "Roteie seu tráfego de internet pela rede Tor com um único clique"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja seus arquivos com um armazenamento cloud criptografado. Inclui sincronização automática, compartilhamento de arquivo criptografado, e mais."
+        "Proteja seus arquivos com um armazenamento em nuvem criptografado. Inclui sincronização automática, compartilhamento de arquivos criptografados e mais."
       ],
       "Securely share individual items with anyone (even if they don't use ${ PASS_APP_NAME })": [
         "Compartilhe itens individuais com segurança com qualquer pessoa (mesmo que ela não use ${ PASS_APP_NAME })"
@@ -4675,13 +4699,13 @@
         "Especialmente projetado, o NetShield protege seu dispositivo e acelera sua navegação ao bloquear anúncios, rastreadores e malware"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
+        "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, o ${ CALENDAR_APP_NAME }, o ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, o ${ CALENDAR_APP_NAME } e o ${ DRIVE_APP_NAME }. Os administradores podem alocar quantidades de armazenamento diferentes aos usuários da organização"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "O espaço de armazenamento é compartilhado entre usuários em ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
+        "O espaço de armazenamento é compartilhado entre usuários no ${ MAIL_APP_NAME }, no ${ CALENDAR_APP_NAME }, no ${ DRIVE_APP_NAME } e no ${ PASS_APP_NAME }"
       ],
       "Support for file-sharing protocols like BitTorrent": [
         "Suporte para protocolos de compartilhamento de arquivos como BitTorrent"
@@ -4696,7 +4720,7 @@
         "Não armazenamos registros de uso de sessão com aquilo que você faz on-line e não registramos metadados que possam comprometer sua privacidade"
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
-        "Estamos comprometidos em ajudar os clientes sujeitos às regulamentações da HIPAA/HITECH a garantir a segurança de informações pessoais de saúde (PHI). BAAs assinados estão disponíveis para todos os clientes da ${ BRAND_NAME } para Empresas."
+        "Estamos comprometidos em ajudar os clientes sujeitos aos regulamentos da HIPAA/HITECH a resguardar as informações de saúde protegidas (PHI). BAAs assinados estão disponíveis para todos os clientes da ${ BRAND_NAME } para Empresas."
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
         "Quando você se conecta à nossa VPN, seu DNS faz consultas por meio do nosso túnel VPN criptografado, aumentando sua privacidade e segurança on-line"
@@ -4714,7 +4738,7 @@
         "${ n } países"
       ],
       "AES 256-bit VPN encryption": [
-        "Criptografia AES de 256 bits"
+        "Criptografia AES de 256 bits para VPN"
       ],
       "Auto-connect": [
         "Conexão automática"
@@ -4752,7 +4776,7 @@
     },
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
-        " visite nossa ${ helpCenterLink } ou ${ contactSupportLink }."
+        " visite nosso ${ helpCenterLink } ou ${ contactSupportLink }."
       ],
       "Add a payment method": [
         "Adicionar método de pagamento"
@@ -4761,7 +4785,7 @@
         "Cancele a qualquer momento antes do ${ cancelDate }."
       ],
       "contact our support team": [
-        "Contate nossa equipe de suporte"
+        "contate nossa equipe de suporte"
       ],
       "Continue": [
         "Continuar"
@@ -4791,15 +4815,15 @@
         "Você ainda pode cancelar em até 30 dias e receber um reembolso proporcional."
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
-        "Você pode usar ${ planTitle } até o fim da avaliação e não será cobrado."
+        "Você pode usar ${ planTitle } até o fim da avaliação e não haverá cobrança."
       ],
       "Your free trial has started": [
-        "Sua avaliação gratuita começou."
+        "Sua avaliação gratuita começou"
       ]
     },
     "Option": {
       "No parent folder": [
-        "Nenhuma pasta acima"
+        "Nenhuma pasta pai"
       ]
     },
     "pass_signup_2023: Info": {
@@ -4824,13 +4848,13 @@
         "Registro de atividade"
       ],
       "Admin panel to manage users and subscription": [
-        "Painel administrativo para gerenciar usuários e assinaturas"
+        "Painel administrativo para gerenciar usuários e a assinatura"
       ],
       "Advanced account protection": [
         "Proteção avançada de conta"
       ],
       "File attachments (up to 10GB)": [
-        "Anexar arquivos (até 10 GB)"
+        "Anexos de arquivos (até 10 GB)"
       ],
       "Team policies": [
         "Políticas de equipe"
@@ -4850,7 +4874,7 @@
         "Permissão negada. Os privilégios de administrador foram restringidos."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Usuários privados podem ser promovidos a administradores quando fizerem login pela primeira vez"
+        "Usuários privados podem ser promovidos a administradores quando iniciarem sessão pela primeira vez."
       ],
       "The organization key must be activated first.": [
         "A chave da organização deve ser ativada primeiro."
@@ -4859,7 +4883,7 @@
         "Você deve excluir todos os grupos antes de gerar uma nova chave de organização."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Você deve tornar privados todos os usuários antes de gerar uma nova chave de organização."
+        "É necessário tornar todos os usuários privados antes de gerar uma nova chave da organização."
       ],
       "You need access to the organization key to perform this operation.": [
         "Você precisa ter acesso à chave da organização para realizar esta operação."
@@ -4909,13 +4933,13 @@
         "${ rate }% de imposto: ${ taxAmountElement }"
       ],
       "${ rate }% taxes: ${ taxAmountElement }": [
-        "${ rate }% de imposto: ${ taxAmountElement }"
+        "${ rate }% de impostos: ${ taxAmountElement }"
       ],
       "Amount due after trial on ${ formattedDate }": [
         "Valor devido após a avaliação em ${ formattedDate }"
       ],
       "Billing Country": [
-        "País de Faturamento"
+        "País de faturamento"
       ],
       "By switching, you agree to our ${ termsLink }.": [
         "Ao trocar, você concorda com nossos ${ termsLink }."
@@ -4966,10 +4990,10 @@
         "Pagar com ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "Método de pagamento necessário para que a assinatura seja ativada após o término do período de teste."
+        "Método de pagamento necessário para que a assinatura seja ativada após o término da avaliação."
       ],
       "Plan switch is incompatible for the following reasons:": [
-        "O interruptor de plano é incompatível pelas seguintes razões:"
+        "A troca de plano é incompatível pelos seguintes motivos:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Reative sua assinatura primeiro para diminuir o número de complementos."
@@ -4998,8 +5022,8 @@
         "O preço com desconto especial é válido por ${ couponRedemptions } meses. Depois, ele será renovado automaticamente por ${ renewPriceStr } por 1 mês. Você pode cancelar a qualquer momento."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
-        "O preço com desconto especial é válido para ${ subscriptionLength } mês.",
-        "O preço com desconto especial é valido para os primeiros ${ subscriptionLength } meses."
+        "O preço com desconto especial é válido para o primeiro ${ subscriptionLength } mês.",
+        "O preço com desconto especial é válido para os primeiros ${ subscriptionLength } meses."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "O preço com desconto especial é válido no primeiro mês. Em seguida, ele será renovado automaticamente pelo preço de ${ renewPriceStr } todo mês. Você pode cancelar a qualquer momento."
@@ -5029,7 +5053,7 @@
         "Este se tornará seu novo método de pagamento padrão para todas as futuras renovações."
       ],
       "This subscription can’t be completed right now. Please try again.": [
-        "Esta assinatura não pode ser concluída agora. Por favor, tente de novo."
+        "Esta assinatura não pode ser concluída agora. Tente novamente."
       ],
       "Timeout exceeded": [
         "Tempo limite excedido"
@@ -5044,7 +5068,7 @@
         "Você já assina este plano."
       ],
       "You already have a subscription to this plan. You can change your subscription on ${ subscriptionPlatform }.": [
-        "Você já assina este plano. Você pode mudar sua assinatura na ${ subscriptionPlatform }."
+        "Você já assina este plano. É possível mudar a assinatura em ${ subscriptionPlatform }."
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
         "Em breve você será redirecionado para o PayPal para verificar seu pagamento."
@@ -5061,13 +5085,13 @@
     },
     "Payments.Error": {
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
-        "Falha ao inicializar o ${ IDEAL_WERO_BRAND_NAME }. Tente novamente mais tarde."
+        "Não foi possível inicializar o ${ IDEAL_WERO_BRAND_NAME }. Tente novamente mais tarde."
       ],
       "Invalid card number": [
         "O número do cartão não é válido."
       ],
       "Invalid expiration date": [
-        "Data de validade inválida"
+        "Data de expiração inválida"
       ],
       "Invalid security code": [
         "Código de segurança inválido"
@@ -5076,7 +5100,7 @@
         "Insira o nome do titular da conta"
       ],
       "Something went wrong. Please try again later.": [
-        "Ocorreu um erro. Tente novamente mais tarde."
+        "Algo deu errado. Tente novamente mais tarde."
       ],
       "We are unable to authenticate your payment method. Please choose a different payment method or try again.": [
         "Não conseguimos autenticar seu método de pagamento. Escolha um método de pagamento diferente ou tente novamente."
@@ -5095,7 +5119,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Ao confirmar, você autoriza a ${ BRAND_NAME } e a Stripe, a realizar cobranças futuras da sua assinatura nesta conta bancária via Débito Direto, e autoriza seu banco a debitar esses valores. Seu primeiro pagamento é realizado agora via ${ IDEAL_WERO_BRAND_NAME }. Seu plano é renovado automaticamente até que você o cancele; notificaremos você antes de cada cobrança. Para cobranças via débito direto, você pode solicitar um reembolso ao seu banco em até 8 semanas após a data do débito, conforme os termos do seu contrato com o banco. Isso não se aplica ao pagamento via ${ IDEAL_WERO_BRAND_NAME } que você está realizando agora."
+        "Ao confirmar, você autoriza a ${ BRAND_NAME } e a Stripe, nossa provedora de serviços de pagamento, a realizar cobranças futuras da sua assinatura nesta conta bancária via SEPA Direct Debit, e autoriza seu banco a debitar esses pagamentos. Seu primeiro pagamento é realizado agora via ${ IDEAL_WERO_BRAND_NAME }. Seu plano é renovado automaticamente até que você o cancele; notificaremos você antes de cada cobrança. Para cobranças via débito direto, você pode solicitar um reembolso ao seu banco em até 8 semanas após a data do débito, conforme os termos do seu contrato com o banco. Isso não se aplica ao pagamento via ${ IDEAL_WERO_BRAND_NAME } que você está fazendo agora."
       ]
     },
     "Payments.info": {
@@ -5116,7 +5140,7 @@
         "Tem certeza de que deseja continuar?"
       ],
       "If you choose to modify your ${ planTitle } plan, you may lose access to some features.": [
-        "Se você optar por modificar seu plano ${ planTitle }, você pode perder o acesso a alguns recursos."
+        "Se optar por modificar seu plano ${ planTitle }, pode perder o acesso a alguns recursos."
       ],
       "Keep ${ planTitle }": [
         "Manter o ${ planTitle }"
@@ -5168,7 +5192,7 @@
     },
     "Payments.VAT number name": {
       "ABN": [
-        "Número de empresa australiano (ABN)"
+        "ABN"
       ],
       "Add ABN": [
         "Adicionar ABN"
@@ -5186,7 +5210,7 @@
         "Número comercial"
       ],
       "EIN": [
-        "Número de identificação tributária (EIN)"
+        "EIN"
       ],
       "VAT number": [
         "Número de IVA"
@@ -5200,7 +5224,7 @@
         "Braga"
       ],
       "Anything you'd like us to know": [
-        "Algo que você gostaria que soubéssemos?"
+        "Algo que você gostaria que soubéssemos"
       ],
       "Anytown": [
         "Nova Esperança"
@@ -5215,16 +5239,16 @@
         "Cortex Inc."
       ],
       "E.g., ": [
-        "Ex., "
+        "Ex.: "
       ],
       "Enter a name": [
         "Insira um nome"
       ],
       "Enter a passphrase or leave empty": [
-        "Digite a frase secreta ou deixe vazio"
+        "Insira a frase secreta ou deixe vazio"
       ],
       "Gift code": [
-        "Código de vale-presente"
+        "Código do vale-presente"
       ],
       "Main street 12": [
         "Rua Principal, 12"
@@ -5275,7 +5299,7 @@
         "Andrea"
       ],
       "Your organization name": [
-        "Seu nome da organização"
+        "Nome da sua organização"
       ],
       "your-organization": [
         "sua-organização"
@@ -5289,10 +5313,10 @@
     },
     "Plan description": {
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }.": [
-        "Todos os recursos premium para ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, e ${ PASS_SHORT_APP_NAME }."
+        "Todos os recursos premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } e ${ PASS_SHORT_APP_NAME }."
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
-        "Todos os recursos premium para ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, e ${ CALENDAR_SHORT_APP_NAME }"
+        "Todos os recursos premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ]
     },
     "Plans": {
@@ -5306,7 +5330,7 @@
         "Como assinante do **${ currentPlanTitle }**, você pode desbloquear **${ unlockPlanTitle }** e mais serviços da ${ BRAND_NAME } fazendo upgrade para o **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
-        "Mais serviços da ${ BRAND_NAME }.${ br }assinatura facilitada."
+        "Mais serviços da ${ BRAND_NAME }.${ br }Uma assinatura simples."
       ],
       "Stay on ${ currentPlanTitle }": [
         "Continuar no ${ currentPlanTitle }"
@@ -5337,13 +5361,13 @@
     },
     "QRCode Reader": {
       "Could not find an available camera on your device": [
-        "Não foi possível encontrar uma câmera disponível no seu dispositivo"
+        "Não foi possível encontrar uma câmera disponível no seu dispositivo."
       ],
       "Could not run QR code reader": [
         "Não foi possível executar o leitor de código QR"
       ],
       "You need to grant camera permission to be able to activate QRCode scanner": [
-        "Você precisa conceder permissão à câmera para poder ativar o scanner QRCode"
+        "É necessário conceder permissão à câmera para poder ativar o leitor de código QR."
       ]
     },
     "QRCode reader": {
@@ -5353,7 +5377,7 @@
     },
     "Receive bitcoin": {
       "Below is the last generated Bitcoin address. For better privacy, use a different address for each transaction.": [
-        "Veja abaixo o último endereço de Bitcoin gerado.\nPara ter mais privacidade, use um endereço diferente para cada transação."
+        "Veja abaixo o último endereço de Bitcoin gerado. Para ter mais privacidade, use um endereço diferente para cada transação."
       ],
       "Receive Bitcoin": [
         "Receber Bitcoin"
@@ -5378,7 +5402,7 @@
         "Administrador de segurança"
       ],
       "User Admin": [
-        "Administração de usuário"
+        "Administrador de usuários"
       ]
     },
     "Safety review": {
@@ -5393,12 +5417,12 @@
     },
     "Section": {
       "Org setup and account security": [
-        "Configuração da organização e segurança da conta."
+        "Configuração da organização e segurança da conta"
       ]
     },
     "Select search results": {
       "Check your spelling or select a country from the list.": [
-        "Verifique sua escrita ou escolha um país da lista"
+        "Verifique a ortografia ou selecione um país da lista."
       ],
       "No results found": [
         "Nenhum resultado encontrado"
@@ -5406,7 +5430,7 @@
     },
     "session_recovery:sign_out:action": {
       "Sign out": [
-        "Sair da sessão"
+        "Encerrar sessão"
       ],
       "Stay signed in": [
         "Manter sessão iniciada"
@@ -5418,16 +5442,16 @@
         "${ gracePeriodHoursRemaining } horas"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } está agora disponível"
+        "${ passwordReset } está agora disponível."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "Se você sair antes de redefinir sua senha, você poderá perder o acesso à sua conta."
+        "Se encerrar a sessão antes de redefinir sua senha, poderá perder o acesso à sua conta."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "Se você sair sem redefinir sua senha, você poderá perder o acesso à sua conta."
+        "Se encerrar a sessão sem redefinir sua senha, poderá perder o acesso à sua conta."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Você poderá alterar sua senha em ${ boldTimeLeft }."
+        "Você poderá redefinir sua senha em ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5453,7 +5477,7 @@
         "Copiar assinatura"
       ],
       "Enter or paste the message you want to sign.": [
-        "Digite ou cole a mensagem que você deseje assinar."
+        "Insira ou cole a mensagem que deseja assinar."
       ],
       "Generate signature": [
         "Gerar assinatura"
@@ -5477,12 +5501,12 @@
         "Esta assinatura verifica sua propriedade deste endereço Bitcoin sem revelar sua chave privada."
       ],
       "We default to Electrum signing method because it's the easiest and most common method requested by banks. BIP 137 is used for signing transactions offline and is more advanced.": [
-        "Nós usamos o método de assinatura Electrum por padrão porque é o método mais fácil e comum solicitado pelos bancos. O BIP 137 é utilizado para assinar transações offline e é mais avançado."
+        "Usamos o método de assinatura Electrum por padrão porque é o método mais fácil e comum solicitado pelos bancos. O BIP 137 é utilizado para assinar transações off-line e é mais avançado."
       ]
     },
     "specialoffer: Deal details": {
       "Highest VPN speed": [
-        "VPN de altíssima velocidade"
+        "Velocidade máxima de VPN"
       ],
       "Premium ${ appName1 }": [
         "${ appName1 } Premium"
@@ -5491,7 +5515,7 @@
         "${ appName1 } e ${ appName2 } Premium"
       ],
       "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }": [
-        "${ appName1 } & ${ appName2 } & ${ appName3 } Premium"
+        "Premium ${ appName1 }, ${ appName2 } e ${ appName3 }"
       ],
       "Secure streaming": [
         "Streaming seguro"
@@ -5510,10 +5534,10 @@
         "Iniciar sessão"
       ],
       "Sign in to your organization": [
-        "Iniciar sessão na sua organização."
+        "Iniciar sessão na sua organização"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Você será redirecionado para o seu provedor de SSO de terceiros."
+        "Vamos redirecionar você para o seu provedor de SSO de terceiros."
       ]
     },
     "State": {
@@ -5523,7 +5547,7 @@
     },
     "Storage": {
       "Upgrade storage": [
-        "Ampliar armazenamento"
+        "Fazer upgrade do armazenamento"
       ],
       "Your current storage:": [
         "Seu armazenamento atual:"
@@ -5550,13 +5574,13 @@
         "armazenamento do ${ app }"
       ],
       "${ app } storage used": [
-        "${ app } de armazenamento usado"
+        "Armazenamento usado do ${ app }"
       ],
       "${ storage } ${ percentage }% full": [
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao fazer o downgrade você perderá os seguintes benefícios. Você tem certeza que quer prosseguir?"
+        "Ao fazer o downgrade, você perderá os seguintes benefícios. Tem certeza de que deseja prosseguir?"
       ],
       "For all ${ BRAND_NAME } services": [
         "Para todos os serviços da ${ BRAND_NAME }"
@@ -5569,13 +5593,13 @@
         "Você ainda tem **${ daysRemaining }** dias restantes em seu plano **${ currentPlanName }**."
       ],
       "Your ${ appStorage } is almost full": [
-        "Seu ${ appStorage } está quase cheio"
+        "Seu ${ appStorage } está quase cheio."
       ],
       "Your ${ appStorage } is full": [
         "O ${ appStorage } está cheio."
       ],
       "Your storage is full": [
-        "Seu armazenamento está cheio"
+        "Seu armazenamento está cheio."
       ],
       "You’ll lose access to ${ gb } storage and priority support.": [
         "Você perderá o acesso ao armazenamento de ${ gb } e ao suporte prioritário."
@@ -5614,10 +5638,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecione ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
+        "Para Google Play: inicie sessão na sua conta da Play Store e depois pressione ${ subscriptions }."
       ],
       "Got it": [
         "Entendido"
@@ -5629,19 +5653,19 @@
         "Basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
       ],
       "Manage your subscription on ${ subscriptionManager }": [
-        "Gerencie sua assinatura em ${ subscriptionManager }."
+        "Gerencie sua assinatura em ${ subscriptionManager }"
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
-        "Controle suas assinaturas na Google Play e Apple App Store"
+        "Gerencie suas assinaturas no Google Play e na Apple App Store"
       ],
       "Subscriptions": [
         "Assinaturas"
       ],
       "Your plan was purchased using an Android app. So to make changes to your plan or update your payment details, you’ll need to go to the Google Play Store.": [
-        "Seu plano foi adquirido usando um aplicativo Android. Portanto, para fazer alterações em seu plano ou atualizar seus dados de pagamento, você precisará acessar a Google Play Store."
+        "Seu plano foi adquirido usando um aplicativo Android. Portanto, para fazer alterações no plano ou atualizar os detalhes de pagamento, precisará acessar a Google Play Store."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+        "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações no plano ou atualizar os detalhes de pagamento, precisará acessar a Apple App Store."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
@@ -5649,7 +5673,7 @@
     },
     "subscription downgrading info": {
       "The subscription will be downgraded at the end of the billing cycle.": [
-        "A assinatura será rebaixada ao final do ciclo de cobrança."
+        "A assinatura será rebaixada ao final do ciclo de faturamento."
       ]
     },
     "Subscription length": {
@@ -5667,7 +5691,7 @@
         "${ planMaxSpace } de armazenamento por usuário"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
-        "${ planName } oferece todos os aplicativos, recursos, acesso antecipado a novos lançamentos, e tudo que você precisa para controlar seus dados e segurança."
+        "${ planName } oferece todos os aplicativos e recursos, acesso antecipado a novos lançamentos e tudo que você precisa para controlar seus dados e a segurança deles."
       ],
       "${ planNumberOfDomains } custom email domain": [
         "${ planNumberOfDomains } domínio de e-mail personalizado",
@@ -5686,7 +5710,7 @@
     },
     "Subscription renewal state": {
       "Are you sure?": [
-        "Você tem certeza?"
+        "Tem certeza?"
       ],
       "Auto-pay is disabled": [
         "O pagamento automático está desativado."
@@ -5698,13 +5722,13 @@
         "Desativar"
       ],
       "Enable auto-pay support": [
-        "Ativar suporte de pagamento automático"
+        "Ativar suporte a pagamento automático"
       ],
       "Keep auto-pay": [
         "Manter o pagamento automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Nosso sistema não efetuará mais a cobrança automática usando esse método de pagamento, mas sua assinatura ainda será renovada no final do ciclo de cobrança. Se você quiser fazer downgrade ou alterar sua assinatura, ainda precisará fazer isso antes do final do período de cobrança. Além disso, se você esquecer de fazer um pagamento manual e o pagamento automático estiver desabilitado para todos os métodos de pagamento, podemos rebaixar automaticamente sua conta, o que levará à perda de muitos recursos."
+        "Nosso sistema não efetuará mais a cobrança automática usando esse método de pagamento, mas sua assinatura ainda será renovada no final do ciclo de faturamento. Se você quiser fazer downgrade ou alterar sua assinatura, ainda precisará fazer isso por conta própria antes do final do período de cobrança. Além disso, se você esquecer de fazer um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, podemos fazer downgrade automático da sua conta, o que levará à perda de muitos recursos."
       ]
     },
     "Subscription saving": {
@@ -5714,7 +5738,7 @@
     },
     "Success": {
       "Billing details updated": [
-        "Os detalhes de faturamento forem atualizados"
+        "Detalhes de faturamento atualizados"
       ],
       "Code sent to ${ methodTo }": [
         "Código enviado para ${ methodTo }"
@@ -5735,7 +5759,7 @@
         "Preferência salva"
       ],
       "Problem reported": [
-        "Problema relatado"
+        "Problema reportado"
       ],
       "Signature copied to clipboard": [
         "Assinatura copiada para a área de transferência"
@@ -5768,7 +5792,7 @@
         "Cancelar"
       ],
       "Cannot use QR Code scanner. Please check browser compatibility": [
-        "Não é possível usar o scanner código QR. Verifique a compatibilidade do navegador"
+        "Não é possível usar o scanner de código QR. Verifique a compatibilidade do navegador."
       ],
       "Confirm and import": [
         "Confirmar e importar"
@@ -5780,25 +5804,25 @@
         "Importar carteira de papel"
       ],
       "Invalid private key": [
-        "A chave privada não é valida."
+        "A chave privada não é válida."
       ],
       "No funds available": [
         "Nenhum fundo disponível"
       ],
       "Paper wallet funds was successfully imported": [
-        "Os fundos da carteira de papel foram importados com sucesso"
+        "Os fundos da carteira de papel foram importados com sucesso."
       ],
       "Please grant camera permission to use QR Code scanner": [
-        "Conceda permissão à câmera para usar o scanner código QR"
+        "Conceda permissão de câmera para usar o scanner de código QR."
       ],
       "You receive": [
         "Você recebe"
       ],
       "Your paper wallet has no funds available": [
-        "Sua carteira de papel não tem fundos disponíveis"
+        "Sua carteira de papel não tem fundos disponíveis."
       ],
       "Your paper wallet is not valid. Please check your private key and try again": [
-        "Sua carteira de papel não é válida. Verifique sua chave privada e tente novamente"
+        "Sua carteira de papel não é válida. Verifique sua chave privada e tente novamente."
       ]
     },
     "Tab subscription modal": {
@@ -5820,7 +5844,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "Account restricted": [
         "Conta restrita"
@@ -5838,10 +5862,10 @@
         "Valor a pagar"
       ],
       "Apply gift code": [
-        "Adicionar código de vale-presente"
+        "Aplicar código do vale-presente"
       ],
       "Are you sure?": [
-        "Você tem certeza?"
+        "Tem certeza?"
       ],
       "Auto-deletion is active": [
         "A exclusão automática está ativa."
@@ -5904,7 +5928,7 @@
         "Editar cartão de crédito/débito"
       ],
       "Enable advanced account protection": [
-        "Ativar proteção avançada de conta com"
+        "Ativar proteção avançada de conta"
       ],
       "Enhance security with 2FA": [
         "Aumente a segurança com 2FA"
@@ -5913,7 +5937,7 @@
         "Erro"
       ],
       "Get the apps": [
-        "Obtenha os aplicativos"
+        "Obter os aplicativos"
       ],
       "Gift": [
         "Presente"
@@ -5922,22 +5946,22 @@
         "Entre em configurações e chaves de recuperação"
       ],
       "Help and feedback": [
-        "Ajuda e comentários"
+        "Ajuda e feedback"
       ],
       "Help center": [
-        "Central de ajuda"
+        "Centro de ajuda"
       ],
       "Human verification": [
         "Verificação humana"
       ],
       "Invalid verification code": [
-        "O código de verificação não é válido."
+        "Código de verificação inválido"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migre sua organização para a ${ BRAND_NAME }"
       ],
       "Minicalendar": [
-        "Mini calendário"
+        "Minicalendário"
       ],
       "Network error": [
         "Erro de rede"
@@ -5961,16 +5985,16 @@
         "Solicitar um novo código"
       ],
       "Request sent": [
-        "Pedido enviado"
+        "Solicitação enviada"
       ],
       "Reverse charge not supported": [
-        "Carregamento reverso não suportado"
+        "Reverse charge não suportado"
       ],
       "Select a plan": [
         "Selecione um plano"
       ],
       "Set recovery methods": [
-        "Definir um métodos de recuperação"
+        "Definir métodos de recuperação"
       ],
       "Set up email forwarding": [
         "Configurar encaminhamento de e-mail"
@@ -5979,7 +6003,7 @@
         "Configure seu domínio de e-mail"
       ],
       "Set up your organization": [
-        "Configure a sua organização"
+        "Configure a organização"
       ],
       "Share your calendar with your team": [
         "Compartilhar seu calendário com sua equipe"
@@ -6009,7 +6033,7 @@
         "Upgrade concluído!"
       ],
       "Upload and share files": [
-        "Enviar e compartilhar arquivo"
+        "Enviar e compartilhar arquivos"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar o ${ VPN_SHORT_APP_NAME } para a privacidade de dados"
@@ -6033,7 +6057,7 @@
         "Boas-vindas ao ${ BRAND_NAME } for Business"
       ],
       "You can now create unlimited folders and labels": [
-        "Agora você pode criar pastas e etiquetas ilimitadas."
+        "Agora você pode criar pastas e marcadores ilimitados."
       ],
       "Your plan": [
         "O seu plano"
@@ -6052,7 +6076,7 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Adicione um método de recuperação para recuperação de seus dados se você esquecer sua senha."
+        "Adicione um método de recuperação de dados para desbloquear seus dados caso esqueça sua senha."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Adicione um e-mail ou telefone de recuperação para que você possa redefinir sua senha caso a esqueça."
@@ -6064,7 +6088,7 @@
         "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
       ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
-        "Se você comprou um código de vale-presente ou recebeu um da nossa equipe de suporte, você pode inserir o código aqui."
+        "Se você comprou um código do vale-presente ou recebeu um da nossa equipe de suporte, pode inseri-lo aqui."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Assistência instantânea com IA, com um especialista à disposição!"
@@ -6076,7 +6100,7 @@
         "O novo ciclo de assinatura começa em ${ formattedTime }"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Seu arquivo de recuperação está desatualizada. Baixe uma nova para que você ainda possa recuperar seus dados."
+        "Seu arquivo de recuperação está desatualizado. Baixe um novo para que você ainda possa recuperar seus dados."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
@@ -6087,15 +6111,15 @@
         "${ LUMO_APP_NAME }: assistente de IA que respeita sua privacidade"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: Inícios de sessão seguros em todos os seus dispositivos. Inclui aliases ilimitados, compartilhamento, 2FA integrado e muito mais."
+        "${ PASS_APP_NAME }: Inícios de sessão seguros em todos os seus dispositivos. Inclui aliases ilimitados, compartilhamento, A2F integrado e muito mais."
       ]
     },
     "Unknown sender": {
       "Add a name so you can remember who it was from.": [
-        "Adicione um nome para que você possa se lembrar de quem foi."
+        "Adicione um nome para se lembrar de quem enviou."
       ],
       "Add their email address or leave empty": [
-        "Adicione seu endereço de e-mail ou deixe-o em branco"
+        "Adicione o endereço de e-mail ou deixe em branco"
       ],
       "Add their email address to save as contact": [
         "Adicione o endereço de e-mail para salvar como contato"
@@ -6122,7 +6146,7 @@
         "Salvar remetente"
       ],
       "Transaction sender could not be updated": [
-        "Não foi possível atualizar o remetente da transação"
+        "Não foi possível atualizar o remetente da transação."
       ],
       "Transaction sender has been updated successfully": [
         "O remetente da transação foi atualizado."
@@ -6147,13 +6171,16 @@
     },
     "user_modal": {
       "This user gets administrator rights the next time they sign in.": [
-        "Este usuário receberá direitos de administrador na próxima vez que entrar."
+        "Este usuário receberá direitos de administrador na próxima vez que iniciar sessão."
       ],
       "Upgrade to a supported plan to use admin roles.": [
         "Faça upgrade para um plano suportado para usar funções de administrador."
       ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Você não pode alterar a função de administrador da organização enquanto estiver com a sessão iniciada como outro usuário. Inicie a sessão na sua própria conta para alterá-la."
+      ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Você não pode alterar seus próprios papéis. Peça a outro administrador que os altere."
+        "Você não pode alterar suas próprias funções. Peça a outro administrador que as altere."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Você poderá atribuir funções assim que o usuário aceitar o convite."
@@ -6195,10 +6222,10 @@
         "Aliases do hide-my-email"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Nome em homenagem aos apoiadores do financiamento coletivo que tornaram o ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possível em 2014. Todos os serviços premium da ${ BRAND_NAME }, em um único plano."
+        "Nomeado em homenagem aos apoiadores do crowdfunding que tornaram o ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possível em 2014. Todos os serviços premium da ${ BRAND_NAME }, em um único plano."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
-        "Serviços novos da ${ BRAND_NAME } sem custo adicional"
+        "Novos serviços da ${ BRAND_NAME } sem custo adicional"
       ],
       "Password vaults": [
         "Cofres de senhas"
@@ -6207,7 +6234,7 @@
         "Mail, Calendar, Drive e Pass premium"
       ],
       "Previous versions": [
-        "versões anteriores"
+        "Versões anteriores"
       ],
       "Storage": [
         "Armazenamento"
@@ -6219,7 +6246,7 @@
         "Servidores Ultra"
       ],
       "Ultra servers, reserved for you": [
-        "Servidores Ultra, reservado para você"
+        "Servidores Ultra, reservados para você"
       ],
       "Unlimited": [
         "Ilimitado"
@@ -6267,7 +6294,7 @@
       ],
       "${ numberOfServers } across ${ numberOfCountries } country": [
         "${ numberOfServers } em ${ numberOfCountries } país",
-        "${ numberOfServers } em ${ numberOfCountries } países"
+        "${ numberOfServers } em ${ numberOfCountries }+ países"
       ],
       "${ numberOfServers } in ${ numberOfCountries } country": [
         "${ numberOfServers } em ${ numberOfCountries } país",
@@ -6292,7 +6319,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Acesso a servidores Secure Core, downloads rápidos P2P/BitTorrent, Tor over VPN, e mais."
+        "Acesso a servidores Secure Core, downloads rápidos P2P/BitTorrent, Tor over VPN e mais."
       ]
     },
     "Wallet": {
@@ -6306,7 +6333,7 @@
         "Continuar"
       ],
       "Could not fetch wallets data": [
-        "Não foi possível obter os dados da carteira"
+        "Não foi possível obter os dados das carteiras"
       ],
       "Syncing new data": [
         "Sincronizando novos dados"
@@ -6344,7 +6371,7 @@
         "Ocorreu um erro ao adicionar a conta à carteira. Tente novamente."
       ],
       "If you want to receive Bitcoin via Email with multiple email addresses, then you need to create a wallet account for each email.": [
-        "Se você quer receber Bitcoin via e-mail com vários endereços de e-mail, você precisará criar uma conta de carteira para cada um."
+        "Se quiser receber Bitcoin via e-mail com vários endereços de e-mail, precisará criar uma conta de carteira para cada um."
       ],
       "Name": [
         "Nome"
@@ -6370,13 +6397,13 @@
         "Método de assinatura"
       ],
       "This account is already created": [
-        "Esta conta já foi criada"
+        "Esta conta já foi criada."
       ],
       "We default to Native Segwit, which has the lowest network fees. You can change this to receive bitcoin from other services that only support other types.": [
-        "Definimos Segwit nativo como padrão, o qual tem as taxas de rede mais baixas. Você pode mudar essa configuração para receber bitcoins de outros serviços que aceitam somente outros tipos."
+        "Definimos Segwit nativo como padrão, o qual tem as tarifas de rede mais baixas. Pode mudar essa configuração para receber bitcoins de outros serviços que aceitam somente outros tipos."
       ],
       "We default to the next unused index. You can change this to recover or to skip a previous account.": [
-        "Definimos o próximo índice não usado como padrão. Você pode mudar essa configuração para recuperar ou ignorar uma conta anterior."
+        "Definimos o próximo índice não usado como padrão. Pode mudar essa configuração para recuperar ou pular uma conta anterior."
       ]
     },
     "Wallet buy": {
@@ -6392,12 +6419,12 @@
     },
     "wallet dashboard": {
       "You need to have a positive bitcoin balance with sufficient funds to transact": [
-        "Você precisa ter um saldo positivo de bitcoin com fundos suficientes para fazer a transação"
+        "Você precisa ter um saldo positivo de bitcoin com fundos suficientes para fazer a transação."
       ]
     },
     "Wallet dashboard": {
       "24h change": [
-        "Câmbio 24h"
+        "Variação em 24h"
       ],
       "All accounts": [
         "Todas as contas"
@@ -6417,15 +6444,15 @@
     },
     "Wallet deletion": {
       "Are you sure you want to delete \"${ wallet.Wallet.Name }\"": [
-        "Você tem certeza que deseja excluir ${ wallet.Wallet.Name }\""
+        "Tem certeza de que deseja excluir \"${ wallet.Wallet.Name }\""
       ],
       "Are you sure you want to delete this wallet": [
-        "Tem certeza que deseja excluir esta carteira?"
+        "Tem certeza de que deseja excluir esta carteira?"
       ]
     },
     "Wallet discover": {
       "Backup this wallet's seed phrase": [
-        "Faça o backup da frase-semente desta carteira"
+        "Faça o backup da frase de recuperação desta carteira"
       ],
       "Backup your ${ BRAND_NAME } account data": [
         "Faça backup dos dados de sua conta ${ BRAND_NAME }"
@@ -6457,7 +6484,7 @@
         "Exibir endereços de troco"
       ],
       "View receive addresses": [
-        "Ver o endereço de recebimento"
+        "Ver endereços de recebimento"
       ],
       "We are having trouble opening your wallet. Please refresh the page or try again later.": [
         "Estamos com problemas para abrir sua carteira. Atualize a página ou tente novamente mais tarde."
@@ -6470,15 +6497,15 @@
     },
     "Wallet info": {
       "This fee incentivizes Bitcoin miners to include your transaction in the blockchain. None of the fee goes to ${ BRAND_NAME }.": [
-        "Esta taxa incentiva os mineradores de bitcoins a incluir sua transação no blockchain. Nenhuma das taxas é destinada à ${ BRAND_NAME }."
+        "Esta tarifa incentiva os mineradores de Bitcoin a incluir sua transação no blockchain. Nenhuma parte da tarifa vai para ${ BRAND_NAME }."
       ]
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "Uma frase secreta de carteira é uma senha extra criada para adicionar segurança à sua carteira de criptomoedas que funciona com sua frase-semente. Guarde-a em um local seguro, pois se ela for perdida, você não poderá acessar sua carteira."
+        "Uma frase secreta da carteira é uma senha adicional que você cria para adicionar segurança à sua carteira de criptomoedas. Ela funciona em conjunto com sua frase de recuperação. Guarde-a em um local seguro, pois perdê-la pode bloquear o acesso à sua carteira."
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
-        "Uma frase de recuperação da carteira é uma sequência de 12 a 24 palavras geradas por sua carteira. Ela funciona como uma chave-mestra, permitindo que você recupere seus fundos. Mantenha-a protegida e nunca a compartilhe, pois, ela concede acesso aos seus fundos."
+        "Uma frase de recuperação da carteira é uma sequência de 12 a 24 palavras geradas por sua carteira. Ela funciona como uma chave-mestra, permitindo que você recupere seus fundos. Mantenha-a protegida e nunca a compartilhe, pois ela concede acesso aos seus fundos."
       ],
       "What’s a wallet passphrase?": [
         "O que é uma frase secreta de carteira?"
@@ -6504,7 +6531,7 @@
         "Convite enviado para ${ email }"
       ],
       "Invite your friends and family to ${ WALLET_APP_NAME } so you can all send Bitcoin via Email.": [
-        "Convide seus amigos e familiares para o ${ WALLET_APP_NAME } para que todos possam enviar bitcoins via e-mail."
+        "Convide seus amigos e familiares para o ${ WALLET_APP_NAME } para que todos possam enviar Bitcoin via e-mail."
       ],
       "Invites": [
         "Convites"
@@ -6513,7 +6540,7 @@
         "Agora não"
       ],
       "Please let them know to check their email and follow the instruction to set up their ${ WALLET_APP_NAME } with Bitcoin via Email.": [
-        "Avise que é necessário verificar o e-mail e seguir as instruções para configurar o ${ WALLET_APP_NAME } com Bitcoin por e-mail."
+        "Avise que é necessário verificar o e-mail e seguir as instruções para configurar o ${ WALLET_APP_NAME } com Bitcoin via e-mail."
       ],
       "Send invite email now": [
         "Enviar convite por e-mail agora"
@@ -6525,10 +6552,10 @@
         "Esse e-mail pode receber Bitcoin via e-mail"
       ],
       "Warning: the recipient will not be able to send Bitcoin via Email to this email.": [
-        "Aviso: o destinatário não poderá enviar Bitcoin por e-mail para este e-mail."
+        "Aviso: o destinatário não poderá enviar Bitcoin via e-mail para este e-mail."
       ],
       "You need to select an email to send from": [
-        "Você precisa selecionar um e-mail para enviar"
+        "Você precisa selecionar de qual e-mail enviar"
       ],
       "Your email (visible to recipient)": [
         "Seu e-mail (visível para o destinatário)"
@@ -6547,13 +6574,13 @@
         "A impressão digital não corresponde à armazenada"
       ],
       "My wallet passphrase": [
-        "Minha palavra-passe da carteira"
+        "Minha frase secreta da carteira"
       ],
       "To use this wallet, you need to input the passphrase": [
-        "Para usar esta carteira, é necessário inserir a frase secreta"
+        "Para usar esta carteira, é necessário inserir a frase secreta."
       ],
       "Wallet passphrase": [
-        "Palavra-passe da carteira"
+        "Frase secreta da carteira"
       ]
     },
     "Wallet preference": {
@@ -6603,10 +6630,10 @@
         "O endereço de e-mail não é válido."
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, we recommend using this primary BTC account without enabling Receive Bitcoin via Email and transacting with your other BTC accounts with Receive Bitcoin via Email enabled. This will improve your blockchain privacy by keeping BTC in this account separate from any BTC that you receive automatically.": [
-        "Para a maioria das pessoas, isso não importa porque elas estão recebendo BTC de pessoas em quem confiam. No entanto, se isso causar preocupação, recomendamos usar esta conta BTC primária sem ativar a recepção de Bitcoin via e-mail e realizar transações com suas outras contas BTC com a recepção de Bitcoin via e-mail ativada. Isso melhorará sua privacidade na blockchain ao manter os BTC desta conta separados de quaisquer BTC que você receba automaticamente."
+        "Para a maioria das pessoas, isso não importa porque elas estão recebendo BTC de pessoas em quem confiam. No entanto, se isso causar preocupação, recomendamos usar esta conta BTC principal sem ativar a recepção de Bitcoin via e-mail e realizar transações com suas outras contas BTC com a recepção de Bitcoin via e-mail ativada. Isso melhorará sua privacidade na blockchain ao manter os BTC desta conta separados de quaisquer BTC que você receba automaticamente."
       ],
       "For most people, this does not matter because they are receiving BTC from people they trust. However, if you are worried about this, you can create a new BTC account so that the new BTC you receive is separated from your existing BTC.": [
-        "Para a maioria das pessoas, isso não importa porque elas estão recebendo BTC de pessoas em quem confiam. No entanto, se isso causar preocupação, crie uma conta de BTC para que os novos BTC que recebe sejam separados dos seus BTC existentes."
+        "Para a maioria das pessoas, isso não importa porque elas estão recebendo BTC de pessoas em quem confiam. No entanto, se isso causar preocupação, crie uma nova conta BTC para que os novos BTC que recebe sejam separados dos seus BTC existentes."
       ],
       "My super account": [
         "Minha superconta"
@@ -6656,7 +6683,7 @@
         "Moeda local"
       ],
       "Receive Bitcoin via Email": [
-        "Receba o Bitcoin por e-mail"
+        "Receber Bitcoin via e-mail"
       ],
       "Select your currency": [
         "Selecione sua moeda"
@@ -6682,10 +6709,10 @@
         "Receber para"
       ],
       "To prevent a large gap, generating new addresses has been disabled. You can either use this address or a previously generated one": [
-        "Para evitar uma grande diferença, a geração de novos endereços foi desativada. Você pode usar este endereço ou um previamente gerado."
+        "Para evitar uma grande lacuna, a geração de novos endereços foi desativada. Você pode usar este endereço ou um gerado anteriormente."
       ],
       "To prevent a large gap, you should either use this address or a previously generated one": [
-        "Para evitar uma grande diferença, você deve usar este endereço ou um previamente gerado."
+        "Para evitar uma grande lacuna, você deve usar este endereço ou um gerado anteriormente."
       ]
     },
     "Wallet receive": {
@@ -6701,7 +6728,7 @@
         "${ price } está disponível"
       ],
       "10+ hours": [
-        "Mais de 10 horas"
+        "10+ horas"
       ],
       "Add a message": [
         "Adicionar uma mensagem"
@@ -6713,7 +6740,7 @@
         "Adicionar anotação privada para mim"
       ],
       "Address is neither a valid bitcoin or email address": [
-        "O endereço não é um endereço válido de bitcoin ou de e-mail"
+        "O endereço não é um endereço válido de bitcoin ou de e-mail."
       ],
       "Anonymous sender": [
         "Remetente anônimo"
@@ -6728,10 +6755,10 @@
         "Aumente a prioridade da transação"
       ],
       "By increasing the network fee, you can prioritize your transaction's speed, helping it get processed and confirmed faster.": [
-        "Ao aumentar a taxa de rede, você pode priorizar a velocidade da sua transação, contribuindo para que ela seja processada e confirmada mais rápido."
+        "Ao aumentar a tarifa de rede, você pode priorizar a velocidade da sua transação, contribuindo para que ela seja processada e confirmada mais rápido."
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
-        "Não é possível usar o scanner QRCode. Verifique a compatibilidade do navegador"
+        "Não é possível usar o leitor de código QR. Verifique a compatibilidade do navegador."
       ],
       "Confirm": [
         "Confirmar"
@@ -6746,10 +6773,10 @@
         "Não foi possível criar o PSBT"
       ],
       "Could not speed up transaction. Please sync your wallet and try again": [
-        "Não foi possível acelerar a transação. Sincronize sua carteira e tente novamente"
+        "Não foi possível acelerar a transação. Sincronize sua carteira e tente novamente."
       ],
       "Current fee": [
-        "Taxa atual"
+        "Tarifa atual"
       ],
       "Edit": [
         "Editar"
@@ -6758,7 +6785,7 @@
         "Editar os destinatários"
       ],
       "Fast": [
-        "Rápido"
+        "Rápida"
       ],
       "High priority": [
         "Alta prioridade"
@@ -6767,13 +6794,13 @@
         "Quanto você está enviando?"
       ],
       "Low": [
-        "Baixo"
+        "Baixa"
       ],
       "Low priority": [
         "Prioridade baixa"
       ],
       "Max recipients per transaction limit reached (${ MAX_RECIPIENTS_PER_TRANSACTIONS })": [
-        "O número máximo de destinatários por limite de transação foi atingido (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
+        "O limite máximo de destinatários por transação foi atingido (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
       ],
       "Median priority": [
         "Prioridade média"
@@ -6782,10 +6809,10 @@
         "Mensagem para o destinatário (opcional)"
       ],
       "Network fees": [
-        "Taxas de rede"
+        "Tarifas de rede"
       ],
       "New network fee": [
-        "Nova taxa de rede"
+        "Nova tarifa de rede"
       ],
       "Normal": [
         "Normal"
@@ -6794,10 +6821,10 @@
         "O montante de um destinatário está abaixo do valor mínimo"
       ],
       "Please grant camera permission to use QRCode scanner": [
-        "Conceda permissão à câmera para usar o scanner QRCode"
+        "Conceda permissão à câmera para usar o leitor de código QR."
       ],
       "Please setup an email address in your account settings in order to send messages": [
-        "Configure um endereço de e-mail nas configurações da sua conta para que você possa enviar mensagens"
+        "Configure um endereço de e-mail nas configurações da conta para enviar mensagens."
       ],
       "Recent recipients": [
         "Destinatários recentes"
@@ -6806,7 +6833,7 @@
         "Destinatário"
       ],
       "Recipient has no bitcoin address available": [
-        "O destinatário não tem um endereço de bitcoin disponível"
+        "O destinatário não tem um endereço de bitcoin disponível."
       ],
       "Recipients": [
         "Destinatários"
@@ -6815,7 +6842,7 @@
         "Remover o e-mail"
       ],
       "Review": [
-        "Revisão"
+        "Revisar"
       ],
       "Send all": [
         "Enviar tudo"
@@ -6836,7 +6863,7 @@
         "Enquanto estiver aguardando, convide sua família e amigos para o ${ WALLET_APP_NAME } para que vocês possam enviar bitcoins por e-mail."
       ],
       "Who are you sending Bitcoin to?": [
-        "Para quem você está enviando bitcoins?"
+        "Para quem você está enviando Bitcoin?"
       ],
       "You are sending": [
         "Você está enviando"
@@ -6863,7 +6890,7 @@
         "Não foi possível transmitir a transação. Sincronize sua carteira e tente novamente"
       ],
       "Could not sign transaction": [
-        "Não foi possível assinar a transação"
+        "Não foi possível assinar a transação."
       ],
       "You must send at least ${ constrainedMinElement } to each recipient": [
         "Você deve enviar pelo menos ${ constrainedMinElement } a cada destinatário"
@@ -6871,10 +6898,10 @@
     },
     "Wallet Settings": {
       "Account name changed": [
-        "Nome de conta alterado"
+        "Nome da conta alterado"
       ],
       "Account was deleted": [
-        "A conta foi excluída"
+        "A conta foi excluída."
       ],
       "An error occurred while modifying with your Bitcoin via Email address. Please check details and try again.": [
         "Ocorreu um erro ao modificar seu endereço de Bitcoin via e-mail. Verifique os detalhes e tente novamente."
@@ -6886,13 +6913,13 @@
         "Armazenamento do navegador limpo. Atualize a página."
       ],
       "Could not fill the pool after email address addition": [
-        "Não foi possível preencher o conjunto após a adição do endereço de e-mail"
+        "Não foi possível preencher o conjunto após a adição do endereço de e-mail."
       ],
       "Could not fill the pool after email address replacement": [
         "Não foi possível preencher o conjunto após a substituição do endereço de e-mail"
       ],
       "Create new email address": [
-        "Criar um endereço de e-mail"
+        "Criar novo endereço de e-mail"
       ],
       "Email address could not be added. Please try again.": [
         "Não foi possível adicionar o endereço de e-mail. Tente novamente."
@@ -6901,7 +6928,7 @@
         "Não foi possível remover o endereço de e-mail. Tente novamente."
       ],
       "Email address has been added": [
-        "O endereço de e-mail foi adicionado"
+        "O endereço de e-mail foi adicionado."
       ],
       "Email address has been removed": [
         "O endereço de e-mail foi removido"
@@ -6910,7 +6937,7 @@
         "O endereço de e-mail foi substituído"
       ],
       "Fiat currency could not be updated. Please try again.": [
-        "A moeda fiduciária (Fiat) não pôde ser atualizada. Tente novamente."
+        "A moeda fiduciária não pôde ser atualizada. Tente novamente."
       ],
       "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
         "Vincule um e-mail a essa conta de carteira para que outros usuários de ${ WALLET_APP_NAME } possam enviar bitcoin facilmente para o seu e-mail."
@@ -6925,16 +6952,16 @@
         "A unidade de bitcoin de preferência foi alterada"
       ],
       "Select an available email or create a new email address.": [
-        "Selecione um e-mail disponível ou crie um endereço de e-mail."
+        "Selecione um e-mail disponível ou crie um novo endereço de e-mail."
       ],
       "Select this address": [
         "Selecionar este endereço"
       ],
       "Wallet account could not be deleted. Please try again.": [
-        "A conta da Wallet não pôde ser excluída. Tente novamente."
+        "A conta da carteira não pôde ser excluída. Tente novamente."
       ],
       "Wallet account name could not be changed. Please try again.": [
-        "O nome da conta da Wallet não pôde ser alterado. Tente novamente."
+        "O nome da conta da carteira não pôde ser alterado. Tente novamente."
       ],
       "Wallet could not be deleted. Please try again.": [
         "A carteira não pôde ser excluída. Tente novamente."
@@ -6951,7 +6978,7 @@
     },
     "Wallet settings": {
       "Bitcoin unit": [
-        "Unidade de bitcoin"
+        "Unidade de Bitcoin"
       ]
     },
     "Wallet setup": {
@@ -6962,7 +6989,7 @@
         "Adicionar uma frase secreta"
       ],
       "Add a passphrase (optional)": [
-        "Adicionar uma palavra-passe (opcional)"
+        "Adicionar uma frase secreta (opcional)"
       ],
       "Bitcoin via Email": [
         "Bitcoin via e-mail"
@@ -6992,7 +7019,7 @@
         "Não foi possível vincular o endereço de e-mail à conta da carteira. Tente novamente."
       ],
       "Error creating your wallet account. Please try again.": [
-        "Erro ao criar sua conta de carteira. Tente novamente."
+        "Erro ao criar sua conta da carteira. Tente novamente."
       ],
       "Give a name to this wallet": [
         "Atribua um nome a esta carteira"
@@ -7043,7 +7070,7 @@
         "Esta carteira não é mais descriptografável. Para que ela volte a ser descriptografável, é necessário recuperar as chaves usadas durante a criação na sua conta. Como opção, você também pode removê-la para liberar um espaço de carteira."
       ],
       "This wallet seems to still have assets.": [
-        "Essa carteira tem algum ativo."
+        "Essa carteira parece ainda ter ativos."
       ],
       "Transfer your paper wallet funds to your account. Paste your private key or scan your QR code.": [
         "Transfira os fundos da sua carteira de papel para sua conta. Cole sua chave privada ou escaneie seu código QR."
@@ -7058,16 +7085,16 @@
         "Frase de recuperação da carteira"
       ],
       "Wallet seed phrase checksum is invalid. We only accept BIP39 seed phrases and do not support Electrum ones.": [
-        "A soma de controlo da frase de recuperação da carteira não é válida. Só aceitamos frases de recuperação BIP39 e não suportamos as frases Electrum."
+        "A soma de verificação da frase de recuperação da carteira não é válida. Só aceitamos frases de recuperação BIP39 e não suportamos as frases Electrum."
       ],
       "Wallet seed phrase contains an unknown word: ${ word }. We only support the BIP39 English word list.": [
-        "A frase de recuperação da carteira contém uma palavra desconhecida:${ word }. Apenas suportamos a lista de palavras em inglês BIP39."
+        "A frase de recuperação da carteira contém uma palavra desconhecida: ${ word }. Apenas suportamos a lista de palavras em inglês BIP39."
       ],
       "Wallet seed phrase encode the private key that controls your digital assets.": [
-        "A frase-semente da carteira codifica a chave privada que controla seus ativos digitais."
+        "A frase de recuperação da carteira codifica a chave privada que controla seus ativos digitais."
       ],
       "Wallet seed phrase entropy is invalid. It should be between 128 and 256 bits in length.": [
-        "O nível de entropia ou aleatoriedade da frase de recuperação da carteira não é válido. Está dever ser entre 128 e 256 bits."
+        "A entropia da frase de recuperação da carteira é inválida. Ela deve ter entre 128 e 256 bits."
       ],
       "Wallet seed phrase is incorrect. Please check it and try again.": [
         "A frase de recuperação da carteira está incorreta. Verifique-a e tente novamente."
@@ -7088,7 +7115,7 @@
         "O que é uma frase de recuperação de carteira?"
       ],
       "You can use the seed phrase to import your wallet on any wallet app.": [
-        "Você pode usar a frase-semente para importar sua carteira em qualquer aplicativo de carteira."
+        "Você pode usar a frase de recuperação para importar sua carteira em qualquer aplicativo de carteira."
       ],
       "Your keys, your coins.": [
         "Suas chaves, suas moedas."
@@ -7099,10 +7126,10 @@
     },
     "Wallet Sidebar": {
       "Contact Support": [
-        "Entre em contato com o Suporte"
+        "Entre em contato com o suporte"
       ],
       "Create a new wallet": [
-        "Criar uma carteira"
+        "Criar uma nova carteira"
       ],
       "Discover": [
         "Descobrir"
@@ -7142,10 +7169,10 @@
         "Esta é uma carteira de Bitcoin autocustodial, o que significa que qualquer BTC que você comprar ou receber será totalmente controlado por você. Nem mesmo ${ BRAND_NAME } pode confiscar seus ativos."
       ],
       "To avoid losing assets due to forgetting your password or other access issues, back up your ${ BRAND_NAME } recovery phrase and wallet seed phrase.": [
-        "Para evitar a perda de ativos devido ao esquecimento da senha ou a outros problemas de acesso, faça um backup da frase de recuperação ${ BRAND_NAME } e da frase inicial da carteira."
+        "Para evitar a perda de ativos devido ao esquecimento da senha ou a outros problemas de acesso, faça backup da frase de recuperação ${ BRAND_NAME } e da frase de recuperação da carteira."
       ],
       "We have created two BTC accounts for you. A primary account, and a second account for receiving Bitcoin via Email (at ${ emailEl }) from other ${ WALLET_APP_NAME } users.": [
-        "Criamos duas contas BTC para você. Uma conta principal e uma segunda conta para você receber Bitcoin por e-mail (no ${ emailEl }) de outros usuários do ${ WALLET_APP_NAME }."
+        "Criamos duas contas BTC para você. Uma conta primária e uma segunda conta para você receber Bitcoin via e-mail (em ${ emailEl }) de outros usuários do ${ WALLET_APP_NAME }."
       ]
     },
     "Wallet terms and conditions": {
@@ -7153,7 +7180,7 @@
         "Erro ao aceitar os Termos e Condições. Tente novamente."
       ],
       "Terms and conditions were accepted": [
-        "Os Termos e Condições foram aceitos"
+        "Os termos e condições foram aceitos."
       ]
     },
     "Wallet transaction": {
@@ -7209,7 +7236,7 @@
         "Mensagem para o destinatário"
       ],
       "Network fee": [
-        "Taxa de rede"
+        "Tarifa de rede"
       ],
       "Note": [
         "Nota"
@@ -7239,16 +7266,16 @@
         "Para: ${ senderOrRecipientName }"
       ],
       "Total (Amount + fee)": [
-        "Total (Quantidade + taxa)"
+        "Total (Valor + tarifa)"
       ],
       "Total (sent amount + fee)": [
-        "Total (valor enviado + taxa)"
+        "Total (valor enviado + tarifa)"
       ],
       "Transaction note": [
         "Nota da transação"
       ],
       "Unknown": [
-        "Desconhecida"
+        "Desconhecido"
       ],
       "View more": [
         "Visualizar mais"
@@ -7265,10 +7292,10 @@
     },
     "Wallet Transaction": {
       "Could not update transaction label": [
-        "Não foi possível atualizar a identificação da transação"
+        "Não foi possível atualizar o marcador da transação."
       ],
       "Transaction label successfully updated": [
-        "A identificação da transação foi atualizada."
+        "O marcador da transação foi atualizado."
       ]
     },
     "Wallet Transaction List": {
@@ -7320,7 +7347,7 @@
         "Entre em contato com o administrador para fazer o upgrade"
       ],
       "Expand your address limit": [
-        "Expandir limite de seus endereços"
+        "Expandir o limite de endereços"
       ],
       "Wallet limit reached": [
         "O limite da carteira foi atingido"
@@ -7329,10 +7356,10 @@
         "Você atingiu o número máximo de contas suportadas pelo seu plano atual."
       ],
       "You have reached the maximum number of accounts supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Você atingiu o número máximo de contas aceitas pelo seu plano atual. Faça upgrade para criar mais. Seu apoio também será essencial em nossa luta para proteger a privacidade e liberdade financeiras."
+        "Você atingiu o número máximo de contas suportadas pelo seu plano atual. Faça upgrade para criar mais. Seu apoio também será essencial em nossa luta para proteger a privacidade e liberdade financeiras."
       ],
       "You have reached the maximum number of email addresses supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Você atingiu o número máximo de endereços de e-mail aceito pelo seu plano atual. Faça upgrade para criar mais. Seu apoio também será essencial em nossa luta para proteger a privacidade e liberdade financeiras."
+        "Você atingiu o número máximo de endereços de e-mail aceitos pelo seu plano atual. Faça upgrade para criar mais. Seu apoio também será essencial em nossa luta para proteger a privacidade e a liberdade financeiras."
       ],
       "You have reached the maximum number of wallets supported by your current plan.": [
         "Você atingiu o número máximo de carteiras suportadas pelo seu plano atual."
@@ -7366,7 +7393,7 @@
         "Endereço de e-mail ${ MAIL_APP_NAME } criptografado e seguro. Você pode enviar facilmente Bitcoin para qualquer pessoa usando apenas o nome ${ BRAND_NAME }."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "Troque Bitcoin via e-mail com segurança em vez de usar endereços de Bitcoin complexos de 26 caracteres, que são propensos a erro"
+        "Troque Bitcoin via e-mail com segurança em vez de usar endereços de Bitcoin complexos de 26 caracteres, que são propensos a erro."
       ]
     },
     "wallet_signup_2024:app-switcher": {
@@ -7376,7 +7403,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problema com Wallet"
+        "Problema na carteira"
       ]
     },
     "wallet_signup_2024:Wallet setup": {
@@ -7395,7 +7422,7 @@
         "Os relatórios não são criptografados de ponta a ponta. Não envie nenhuma informação confidencial."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Infelizmente, não estamos on-line no momento. Preencha o formulário abaixo para descrever seu problema. Nós investigaremos e entraremos em contato quando estivermos de volta."
+        "Infelizmente, não estamos on-line no momento. Preencha o formulário abaixo para descrever seu problema, e vamos analisar o caso e entrar em contato quando estivermos on-line novamente."
       ]
     }
   }

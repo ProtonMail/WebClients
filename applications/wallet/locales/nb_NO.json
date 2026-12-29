@@ -29,13 +29,13 @@
         "Om ${ name }"
       ],
       "Activate recovery": [
-        "Aktiver gjennoppretting"
+        "Aktiver gjenoppretting"
       ],
       "Add": [
         "Legg til"
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
-        "Legg til ${ BRAND_NAME }${ PASS_SHORT_APP_NAME }"
+        "Legg til ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
       "Add ${ name }": [
         "Legg til ${ name }"
@@ -50,7 +50,7 @@
         "Legg til kreditt-/debetkort"
       ],
       "Apply": [
-        "Anvend"
+        "Bruk"
       ],
       "Attach screenshot(s)": [
         "Legg ved skjermbilde(r)"
@@ -68,7 +68,7 @@
         "Avbryt abonnement"
       ],
       "Cancel trial and pay": [
-        "Avbryt prøveperioden og betal"
+        "Avbryt prøveversjonen og betal"
       ],
       "Change password": [
         "Endre passord"
@@ -86,7 +86,7 @@
         "Lukk dette banneret"
       ],
       "Collaborate on documents": [
-        "Samarbeid på dokumenter"
+        "Samarbeid om dokumenter"
       ],
       "Collapse wallets": [
         "Skjul lommebøker"
@@ -99,6 +99,9 @@
       ],
       "Connect to video conferencing": [
         "Koble til videokonferanser"
+      ],
+      "Connect your domain": [
+        "Koble til domenet ditt"
       ],
       "Continue": [
         "Fortsett"
@@ -134,16 +137,16 @@
         "Avvis"
       ],
       "Dismiss notification": [
-        "Lukk varsel"
+        "Avvis varsel"
       ],
       "Don't show this again": [
         "Ikke vis dette igjen"
       ],
       "Done": [
-        "Utført"
+        "Ferdig"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Last ned ${ DRIVE_APP_NAME }-appen"
+        "Last ned ${ DRIVE_APP_NAME }-appene"
       ],
       "Download logs": [
         "Last ned logger"
@@ -161,7 +164,7 @@
         "Rediger telefonnummer"
       ],
       "Edit sign-in details": [
-        "Rediger påloggingsinformasjon"
+        "Rediger detaljer for pålogging"
       ],
       "Edit subscription": [
         "Rediger abonnement"
@@ -212,16 +215,16 @@
         "Øk"
       ],
       "Input passphrase": [
-        "Skriv inn passordfrase"
+        "Skriv inn passfrase"
       ],
       "Keep my subscription": [
         "Behold mitt abonnement"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Learn more about Bitcoin via Email": [
-        "Les mer om Bitcoin via E-post"
+        "Finn ut mer om Bitcoin via e-post"
       ],
       "Manage advanced account protections": [
         "Administrer avansert kontobeskyttelse"
@@ -236,7 +239,7 @@
         "Flere fordeler"
       ],
       "More info": [
-        "Mer info"
+        "Mer informasjon"
       ],
       "More info: ${ safeTitle }": [
         "Mer informasjon: ${ safeTitle }"
@@ -468,8 +471,8 @@
         "${ domains } ekstra egendefinerte domener"
       ],
       "${ ips } dedicated VPN server": [
-        "${ ips } dedikert VPN-server",
-        "${ ips } dedikerte VPN-servere"
+        "${ ips } dedikert VPN-tjener",
+        "${ ips } dedikerte VPN-tjenere"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
         "${ LUMO_APP_NAME } KI-assistent"
@@ -482,23 +485,23 @@
         "${ LUMO_APP_NAME } KI-lisens"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } seter"
+        "${ LUMO_APP_NAME } lisenser"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } bruker)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } brukere)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+        "${ LUMO_SHORT_APP_NAME }-skriveassistentlisenser"
       ],
       "${ price } per dedicated server": [
-        "${ price } per dedikert server"
+        "${ price } per dedikert tjener"
       ],
       "${ price } per domain": [
         "${ price } per domene"
       ],
       "${ price } per seat": [
-        "${ price } per sete"
+        "${ price } per lisens"
       ],
       "${ price } per user": [
         "${ price } per bruker"
@@ -512,20 +515,20 @@
         "${ seats } ${ LUMO_APP_NAME } KI-lisenser"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } ${ LUMO_APP_NAME } sete",
-        "${ seats } ${ LUMO_APP_NAME } seter"
+        "${ seats } ${ LUMO_APP_NAME } lisens",
+        "${ seats } ${ LUMO_APP_NAME } lisenser"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
-        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistentlisens",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistentlisenser"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
-        "${ seats } ${ MEET_APP_NAME } sete",
-        "${ seats } ${ MEET_APP_NAME } seter"
+        "${ seats } ${ MEET_APP_NAME }-lisens",
+        "${ seats } ${ MEET_APP_NAME }-lisenser"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } skriveassistentsete",
-        "${ seats } skriveassistentseter"
+        "${ seats } skriveassistentlisens",
+        "${ seats } skriveassistentlisenser"
       ],
       "${ users } user": [
         "${ users } bruker",
@@ -541,10 +544,10 @@
         "Leverandør av administrerte tjenester (MSP)"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Organisasjoner med Managed Service Provider-tillegget kan opprette og administrere datterselskaper."
+        "Organisasjoner med Managed Service Provider-tillegget kan opprette og administrere datterorganisasjoner."
       ],
       "Servers": [
-        "Servere"
+        "Tjenere"
       ],
       "Users": [
         "Brukere"
@@ -553,7 +556,7 @@
         "Skriveassistent"
       ],
       "Writing assistant seats": [
-        "Skriveassistentseter"
+        "Skriveassistentlisenser"
       ]
     },
     "Address list": {
@@ -609,7 +612,7 @@
         "Ta e-postproduktiviteten til nye nivåer. La ${ BRAND_NAME } Scribe hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Ta e-postproduktiviteten til nye nivåer. La ${ LUMO_SHORT_APP_NAME } Scribe hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
+        "Ta e-postproduktiviteten til nye nivåer. La ${ LUMO_SHORT_APP_NAME } hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
       ]
     },
     "b2b_trials_2025_Info": {
@@ -620,25 +623,25 @@
         "Etter at prøveperioden avsluttes på ${ formattedDate1 }, vil den gå over til å bli et betalt abonnement som fornyes automatisk månedlig. Du vil ikke bli belastet hvis du avbryter før ${ formattedDate2 }."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_DEDICATED_IPS } dedikert server i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_DEDICATED_IPS } dedikert server i prøveversjonen."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seter i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-lisenser i prøveversjonen."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } skriveassistentseter i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME }-skriveassistentlisenser i prøveperioden."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-seter i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-lisenser i prøveversjonen."
       ],
       "You can have up to ${ TRIAL_MAX_USERS } users during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_USERS } brukere i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_USERS } brukere i prøveversjonen."
       ],
       "You cannot add custom domains during the trial period.": [
-        "Du kan ikke legge til egendefinerte domener i prøveperioden."
+        "Du kan ikke legge til egendefinerte domener i prøveversjonen."
       ],
       "You have reached the trial limit.": [
-        "Du har nådd prøveperiodegrensen."
+        "Du har nådd grensen for prøveversjonen."
       ]
     },
     "b2b_trials_Action": {
@@ -661,7 +664,7 @@
     },
     "bf2023: Deal details": {
       "Premium Password Manager": [
-        "Premium passordbehandler"
+        "Premium passordapp"
       ]
     },
     "bf2023: Title": {
@@ -721,25 +724,25 @@
     },
     "bitcoin buy": {
       "${ serviceFeePercentage }% Azteco service fee": [
-        "${ serviceFeePercentage }% Azteco-tjenestegebyr"
+        "${ serviceFeePercentage } % Azteco-serviceavgift"
       ],
       "${ WALLET_APP_NAME } has partnered with ${ rampLink }, ${ banxaLink } and ${ moonpayLink }, three registered crypto asset services, to facilitate the purchase of BTC. Please enter your region to see the available providers and payment methods.": [
-        "${ WALLET_APP_NAME } har inngått samarbeid med ${ rampLink }, ${ banxaLink } og ${ moonpayLink }, tre registrerte kryptoaktivatjenester, for å lette kjøpet av BTC. Skriv inn din region for å se tilgjengelige leverandører og betalingsmåter."
+        "${ WALLET_APP_NAME } har inngått samarbeid med ${ rampLink }, ${ banxaLink } og ${ moonpayLink }, tre registrerte kryptoaktivatjenester, for å lette kjøpet av BTC. Vennligst angi regionen din for å se tilgjengelige leverandører og betalingsmåter."
       ],
       "2% bank transfer fee": [
-        "2 % bankoverføringsgebyr"
+        "2 % bankoverføringsavgift"
       ],
       "4% credit card fee": [
-        "4% kredittkortgebyr"
+        "4 % kredittkortavgift"
       ],
       "Amount": [
         "Beløp"
       ],
       "An error occurred while confirming this quote, please select another provider and try again.": [
-        "Det oppstod en feil under bekreftelse av dette tilbudet, velg en annen leverandør og prøv igjen."
+        "Det oppstod en feil under bekreftelse av dette tilbudet. Vennligst velg en annen leverandør og prøv igjen."
       ],
       "As a paid user, you are saving ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } on Azteco service fee!": [
-        "Som betalende bruker sparer du ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } på Aztecos serviceavgift!"
+        "Som betalende bruker sparer du ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } på Aztecos serviceavgift."
       ],
       "Bank transfer": [
         "Bankoverføring"
@@ -748,7 +751,7 @@
         "Banxa"
       ],
       "Binance": [
-        "Binans"
+        "Binance"
       ],
       "BTC network fee": [
         "BTC-nettverksavgift"
@@ -799,10 +802,10 @@
         "Betal med"
       ],
       "Payment details": [
-        "Betalingsinformasjon"
+        "Betalingsdetaljer"
       ],
       "Please enter your region to see the available BTC providers and payment methods. Any purchased BTC will be sent to a BTC address of this wallet account.": [
-        "Skriv inn din region for å se tilgjengelige BTC-leverandører og betalingsmåter. Enhver kjøpt BTC vil bli sendt til en BTC-adresse for denne lommebokkontoen."
+        "Vennligst angi regionen din for å se tilgjengelige BTC-leverandører og betalingsmåter. All BTC som kjøpes vil bli sendt til en BTC-adresse for denne lommebokkontoen."
       ],
       "Ramp Network": [
         "Ramp Network"
@@ -823,13 +826,13 @@
         "Dette tilbudet er gyldig de neste 5 minuttene"
       ],
       "Upgrade to Visionary plan to reduce Azteco service fee to 3%": [
-        "Oppgrader til Visionary-plan for å redusere Azteco-servicegebyret til 3 %"
+        "Oppgrader til Visionary-abonnementet for å redusere Azteco-serviceavgiften til 3 %"
       ],
       "You can also buy BTC on exchanges like ${ binanceLink }, ${ coinbaseLink }, or ${ krakenLink } and then send the BTC to your Receive address.": [
         "Du kan også kjøpe BTC på børser som ${ binanceLink }, ${ coinbaseLink } eller ${ krakenLink } og deretter sende BTC til mottaksadressen din."
       ],
       "You got 25% off": [
-        "Du fikk 25% rabatt"
+        "Du fikk 25 % rabatt"
       ],
       "You pay": [
         "Du betaler"
@@ -838,7 +841,7 @@
         "Du mottar"
       ],
       "Your location": [
-        "Din plassering"
+        "Plassering"
       ]
     },
     "Bitcoin buy": {
@@ -868,16 +871,16 @@
     },
     "Bitcoin Script Type Description": {
       "Latest format with enhanced privacy but not as widely adopted. Address starts with \"bc1p\".": [
-        "Nyeste format med forbedret personvern, men ikke så utbredt. Adressen begynner med \"bc1p\"."
+        "Nyeste format med forbedret personvern, men ikke så utbredt. Adressen begynner med «bc1p»."
       ],
       "Lower fees and compatible with older systems. Address starts with \"3\".": [
-        "Lavere avgifter og kompatibel med eldre systemer. Adressen begynner med \"3\"."
+        "Lavere avgifter og kompatibel med eldre systemer. Adressen begynner med «3»."
       ],
       "Original format. Most widely supported but higher fees. Address starts with \"1\".": [
-        "Opprinnelig format. Mest støttet, men høyere avgifter. Adressen begynner med \"1\"."
+        "Opprinnelig format. Mest støttet, men høyere avgifter. Adressen begynner med «1»."
       ],
       "Recommended format with lowest fees. Address starts with \"bc1q\".": [
-        "Anbefalt format med laveste avgifter. Adressen begynner med \"bc1q\"."
+        "Anbefalt format med laveste avgifter. Adressen begynner med «bc1q»."
       ]
     },
     "Bitcoin send": {
@@ -885,10 +888,10 @@
         "Legg til mottaker"
       ],
       "Invitation could not be sent to recipient. Please check details and try again.": [
-        "Invitasjonen kunne ikke sendes til mottakeren. Sjekk detaljer og prøv igjen."
+        "Invitasjonen kunne ikke sendes til mottakeren. Vennligst sjekk detaljer og prøv igjen."
       ],
       "Invitation could not be sent. Please check details and try again.": [
-        "Invitasjonen kunne ikke sendes. Sjekk detaljer og prøv igjen."
+        "Invitasjonen kunne ikke sendes. Vennligst sjekk detaljer og prøv igjen."
       ],
       "Invitation sent": [
         "Invitasjon sendt"
@@ -934,7 +937,7 @@
         "Electrum er et kompatibilitetssignaturformat."
       ],
       "Trezor is the standard signature format according to BIP 137": [
-        "Trezor er standard signaturformat for BIP 137."
+        "Trezor er standard signaturformat ifølge BIP 137."
       ]
     },
     "Bitcoin Unit": {
@@ -964,7 +967,7 @@
         "Applikasjonsproblem"
       ],
       "Authenticator problem": [
-        "Autentiseringsproblem"
+        "Authenticator-problem"
       ],
       "Bridge problem": [
         "Problem med Bridge"
@@ -982,7 +985,7 @@
         "Egendefinert domeneproblem"
       ],
       "Docs problem": [
-        "Docs problem"
+        "Docs-problem"
       ],
       "Drive problem": [
         "Problem med Drive"
@@ -991,7 +994,7 @@
         "Funksjonsforespørsel"
       ],
       "Import / export problem": [
-        "Import- / eksportproblem"
+        "Import-/eksportproblem"
       ],
       "Installation problem": [
         "Installasjonsproblem"
@@ -1000,7 +1003,7 @@
         "E-postproblem"
       ],
       "Manual setup problem": [
-        "Problem med manuell installasjon"
+        "Problem med manuelt oppsett"
       ],
       "Meet problem": [
         "Problem med Meet"
@@ -1012,10 +1015,10 @@
         "Problem med Pass"
       ],
       "Payments problem": [
-        "Betalingsproblemer"
+        "Betalingsproblem"
       ],
       "Sheets problem": [
-        "Regneark-problem"
+        "Ark-problem"
       ],
       "Sign in problem": [
         "Påloggingsproblem"
@@ -1070,10 +1073,10 @@
         "Kjøp mer Bitcoin"
       ],
       "For any issues with the purchasing process, please contact ${ support }.": [
-        "For eventuelle problemer med kjøpsprosessen, kontakt ${ support }."
+        "For eventuelle problemer med kjøpsprosessen, vennligst kontakt ${ support }."
       ],
       "For any issues with the purchasing process, please contact the partner’s support team.": [
-        "For eventuelle problemer med kjøpsprosessen, kontakt partnerens brukerstøtteteam."
+        "For eventuelle problemer med kjøpsprosessen, vennligst kontakt partnerens støtteteam."
       ],
       "Purchase completed": [
         "Kjøp utført"
@@ -1085,7 +1088,7 @@
         "Takk for at du kjøpte en Azteco-kupong.\nVi vil nå løse inn kupongen din og Azteco vil sende BTC-en til lommeboken din.\nVi vil også sende deg en e-post med kjøpsdetaljene."
       ],
       "Thank you for your purchase attempt with our partner.\nYou can track the status of your order via the confirmation email sent to you by our partner.\nIf the transaction fails, you may try again or choose an alternative partner.": [
-        "Takk for kjøpsforsøket ditt med partneren vår.\nDu kan spore statusen til bestillingen din via bekreftelses-e-posten som er sendt til deg av partneren vår.\nHvis transaksjonen mislykkes, kan du prøve på nytt eller velge en alternativ partner."
+        "Takk for kjøpsforsøket ditt med partneren vår.\nDu kan spore statusen til bestillingen din via e-postbekreftelsen som er sendt til deg av partneren vår.\nHvis transaksjonen mislykkes, kan du prøve på nytt eller velge en alternativ partner."
       ]
     },
     "Buy in progress": {
@@ -1093,7 +1096,7 @@
         "Kjøp mer Bitcoin"
       ],
       "For any issues with the purchasing process, please contact ${ support }.": [
-        "For eventuelle problemer med kjøpsprosessen, kontakt ${ support }."
+        "For eventuelle problemer med kjøpsprosessen, vennligst kontakt ${ support }."
       ],
       "Purchase in progress": [
         "Kjøp pågår"
@@ -1129,10 +1132,10 @@
         "Kryptert skylagring for bilder og dokumenter"
       ],
       "Encrypted password manager": [
-        "Kryptert passordbehandler"
+        "Kryptert passordapp"
       ],
       "Our basic, free plan with end-to-end encrypted email and storage. No premium features included.": [
-        "Vår grunnleggende, gratis plan med ende-til-ende-kryptert e-post og lagring. Ingen premiumfunksjoner inkludert."
+        "Vårt grunnleggende Free-abonnement med ende-til-ende-kryptert e-post og lagring. Ingen premiumfunksjoner inkludert."
       ],
       "Save ${ upsellSavings }": [
         "Spar ${ upsellSavings }"
@@ -1162,7 +1165,7 @@
         "Beløp å betale"
       ],
       "Amount due after trial": [
-        "Beløp som forfaller etter prøvetiden"
+        "Beløp å betale etter prøveversjonen"
       ],
       "Amount due now": [
         "Beløp å betale nå"
@@ -1215,6 +1218,9 @@
       "Limited favorites": [
         "Begrenset antall favoritter"
       ],
+      "More daily chats": [
+        "Flere daglige samtaler"
+      ],
       "Strict no-logs policy": [
         "Strenge retningslinjer mot loggføring"
       ],
@@ -1222,10 +1228,10 @@
         "Ubegrenset antall favoritter for rask tilgang"
       ],
       "Upload and query multiple large files": [
-        "Last opp og vis flere store filer"
+        "Last opp og still spørsmål om flere store filer"
       ],
       "Upload and query small files": [
-        "Last opp og vis små filer"
+        "Last opp og still spørsmål om små filer"
       ],
       "Web search access": [
         "Tilgang til nettsøk"
@@ -1242,10 +1248,13 @@
         "Legg til ${ LUMO_APP_NAME }"
       ],
       "Advanced account and network security in one plan": [
-        "Avansert konto- og nettverkssikkerhet i én plan"
+        "Avansert konto- og nettverkssikkerhet i ett abonnement"
       ],
       "High-speed chats and advanced AI features.": [
         "Høyhastighetschatter og avanserte KI-funksjoner."
+      ],
+      "Privacy-first AI assistant": [
+        "Personvernvennlig AI-assistent"
       ],
       "Private video calls for the conversations that matter.": [
         "Private videosamtaler for samtalene som betyr noe."
@@ -1265,7 +1274,7 @@
         "kobberfarget"
       ],
       "enzian": [
-        "enzian blå"
+        "ensian"
       ],
       "fern": [
         "bregne"
@@ -1280,7 +1289,7 @@
         "oliven"
       ],
       "pacific": [
-        "stillehavet"
+        "stillehavsblå"
       ],
       "pickle": [
         "sylteagurk"
@@ -1378,7 +1387,7 @@
         "Barbados"
       ],
       "Belarus": [
-        "Hviterussland"
+        "Belarus"
       ],
       "Belgium": [
         "Belgia"
@@ -1399,7 +1408,7 @@
         "Bolivia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Bonaire Sint Eustatius og Saba"
+        "Bonaire, Sint Eustatius og Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosnia-Hercegovina"
@@ -1414,7 +1423,7 @@
         "Brasil"
       ],
       "British Indian Ocean Territory": [
-        "Britisk Indiske hav-territorium"
+        "Britisk Indiahavsterritorium"
       ],
       "British Virgin Islands": [
         "De britiske jomfruøyene"
@@ -1426,7 +1435,7 @@
         "Bulgaria"
       ],
       "Burkina Faso": [
-        "Bukina Faso"
+        "Burkina Faso"
       ],
       "Burundi": [
         "Burundi"
@@ -1465,7 +1474,7 @@
         "Christmasøya"
       ],
       "Cocos (Keeling) Islands": [
-        "Cocosøyene (Keeling)"
+        "Kokosøyene (Keeling)"
       ],
       "Colombia": [
         "Colombia"
@@ -1480,7 +1489,7 @@
         "Kongo (Den demokratiske republikken)"
       ],
       "Congo, Democratic Republic of the": [
-        "Kongo, Den demokratiske republikken"
+        "Den demokratiske republikken Kongo"
       ],
       "Cook Islands": [
         "Cookøyene"
@@ -1573,7 +1582,7 @@
         "Fransk Polynesia"
       ],
       "French Southern Territories": [
-        "Franske sørlige territorier"
+        "De franske sørterritorier"
       ],
       "Gabon": [
         "Gabon"
@@ -1711,7 +1720,7 @@
         "Kirgisistan"
       ],
       "Lao People's Democratic Republic": [
-        "Lao den demokratiske folkerepublikken"
+        "Den demokratiske folkerepublikken Laos"
       ],
       "Laos": [
         "Laos"
@@ -1732,7 +1741,7 @@
         "Libya"
       ],
       "Libyan Arab Jamahiriya": [
-        "Libysk arabisk Jamahiriya"
+        "Den libyske arabiske jamahiriya"
       ],
       "Liechtenstein": [
         "Liechtenstein"
@@ -1741,7 +1750,7 @@
         "Litauen"
       ],
       "Luxembourg": [
-        "Luxemburg"
+        "Luxembourg"
       ],
       "Macao": [
         "Macao"
@@ -1771,7 +1780,7 @@
         "Martinique"
       ],
       "Mauritania": [
-        "Mauretania"
+        "Mauritania"
       ],
       "Mauritius": [
         "Mauritius"
@@ -1804,7 +1813,7 @@
         "Marokko"
       ],
       "Mozambique": [
-        "Mozambik"
+        "Mosambik"
       ],
       "Myanmar": [
         "Myanmar"
@@ -1918,13 +1927,13 @@
         "Saint Kitts og Nevis"
       ],
       "Saint Lucia": [
-        "Saint-Lucia"
+        "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
         "Saint-Martin (fransk del)"
       ],
       "Saint Pierre and Miquelon": [
-        "St. Pierre og Miquelon"
+        "Saint-Pierre og Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Saint Vincent og Grenadinene"
@@ -1957,7 +1966,7 @@
         "Singapore"
       ],
       "Sint Maarten": [
-        "Saint-Martin"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Slovakia"
@@ -2026,7 +2035,7 @@
         "Tanzania"
       ],
       "Tanzania, United Republic of": [
-        "Tanzania, forente Republikken"
+        "Tanzania, den forente republikken"
       ],
       "Thailand": [
         "Thailand"
@@ -2071,7 +2080,7 @@
         "Ukraina"
       ],
       "United Arab Emirates": [
-        "Forente Arabiske Emirater"
+        "De forente arabiske emirater"
       ],
       "United Kingdom": [
         "Storbritannia"
@@ -2196,13 +2205,16 @@
         "${ DOCS_SHORT_APP_NAME } i ${ DRIVE_APP_NAME } lar deg samarbeide med andre i et sikkert og kryptert miljø."
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
-        "Legg til mapper og filer til ${ DRIVE_APP_NAME } og inviter teammedlemmer til å se eller redigere."
+        "Legg til mapper og filer i ${ DRIVE_APP_NAME } og inviter teammedlemmer til å se eller redigere."
       ],
       "Automatically forward incoming email to another email address.": [
         "Videresend automatisk innkommende e-post til en annen e-postadresse."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurer dette først for å aktivere organisasjonen din og tilpasse e-postadressen din."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koble til et domene du eier, eller gjør krav på et ${ BRAND_NAME }-subdomene for å aktivere organisasjonen din med en gang."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Koble til CRM-en, nettstedet, skriverne dine og mer."
@@ -2217,19 +2229,19 @@
         "Synkroniser filer enkelt til skyen fra datamaskinen din, og få tilgang til dem fra mobilenheten din."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
-        "Oppmuntre bruken av tofaktorautentisering i organisasjonen din for ekstra sikkerhet."
+        "Oppmuntre til bruk av tofaktorautentisering i organisasjonen din for ekstra sikkerhet."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Sørg for sikker tilgang til organisasjonsdata, selv om teamet ditt er eksternt eller bruker offentlig WiFi."
+        "Sørg for sikker tilgang til organisasjonsdata, selv om teamet ditt jobber eksternt eller bruker offentlig Wi-Fi."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Sørg for førsteklasses sikkerhet for din konto med ${ PROTON_SENTINEL_NAME }-programmet."
+        "Sørg for førsteklasses sikkerhet for kontoen din med ${ PROTON_SENTINEL_NAME }-programmet."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Sørg for at du fortsatt har tilgang til kontoen og dataene dine selv om du mister ${ BRAND_NAME }-passordet ditt."
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
-        "For en sømløs overgang til ${ BRAND_NAME }, importer dataene dine fra Google, Outlook og andre."
+        "For at teamet ditt sømløst skal komme i gang med ${ BRAND_NAME }, importer dataene dine fra Google, Outlook og andre."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Bli varslet hvis passordet ditt eller andre data ble lekket fra en tredjepartstjeneste."
@@ -2238,7 +2250,7 @@
         "Hjelp teamet ditt med å lagre passord til sensitiv forretnings- og klientinformasjon på en sikker måte."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
-        "Lar deg umiddelbart legge til møtekoblinger i hendelsesinvitasjonene dine."
+        "Lar deg umiddelbart legge til møtelenker i hendelsesinvitasjonene dine."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Konfigurer kontoer for alle brukere og inviter dem til å bli med i ${ BRAND_NAME }."
@@ -2250,18 +2262,21 @@
         "For å starte, gi organisasjonen din et navn."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Bruk denne veiledningen for å hjelpe organisasjonen din med å dra nytte av ${ BRAND_NAME }s bransjeledende kryptering og personvernøkosystem."
+        "Bruk denne veiledningen for at organisasjonen din raskt skal få dra nytte av den bransjeledende krypteringen og personvernøkosystemet til ${ BRAND_NAME }."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Vi beklager at du forlater oss. Hvis du har et øyeblikk, setter vi stor pris på å høre hvorfor du ønsker å avbryte abonnementet. Tilbakemeldingen din hjelper oss med å gjøre ${ BRAND_NAME } bedre for alle."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "E-postadressene til teamet ditt vil bruke det, for eksempel deg@dittdomene.no."
       ]
     },
     "Discover": {
       "${ WALLET_APP_NAME } launch": [
-        "${ WALLET_APP_NAME } lansering"
+        "${ WALLET_APP_NAME }-lansering"
       ],
       "${ WALLET_APP_NAME } security model": [
-        "${ WALLET_APP_NAME } sikkerhetsmodell"
+        "${ WALLET_APP_NAME }-sikkerhetsmodell"
       ],
       "Bitcoin guide for newcomers": [
         "Bitcoin-guide for nykommere"
@@ -2288,7 +2303,7 @@
         "Vi gjennomgår hvordan du sikrer lommebøkene og Bitcoin, inkludert viktige gjenopprettingsmetoder i tilfelle du noen gang glemmer passordet ditt."
       ],
       "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "Vi gjennomgår noe viktige historie og funksjoner i Bitcoin for nykommere. Vi ser også på hvordan Bitcoin muliggjør økonomisk suverenitet og frihet. Til slutt utforsker vi utfordringene Bitcoin står overfor og dets fremtidige potensial."
+        "Vi gjennomgår noe viktig historie og noen viktige funksjoner i Bitcoin for nykommere. Vi ser også på hvordan Bitcoin muliggjør økonomisk suverenitet og frihet. Til slutt utforsker vi utfordringene Bitcoin står overfor og dets fremtidige potensial."
       ],
       "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
         "Vi gjennomgår nøkkelfunksjonene og sikkerhetsarkitekturen som gjør ${ WALLET_APP_NAME } til en privat og sikker lommebok som er like enkel å bruke som e-post."
@@ -2305,10 +2320,10 @@
         "Jeg ønsker ikke å dele"
       ],
       "I found a cheaper VPN": [
-        "Jeg fant en billigere VPN"
+        "Jeg fant et billigere VPN"
       ],
       "I found a VPN with better features": [
-        "Jeg fant en VPN med bedre funksjoner"
+        "Jeg fant et VPN med bedre funksjoner"
       ],
       "I have not managed to connect": [
         "Jeg har ikke klart å koble til"
@@ -2338,7 +2353,7 @@
         "Midlertidig behov, kan komme tilbake i fremtiden"
       ],
       "The VPN is too slow": [
-        "VPNet er for tregt"
+        "VPN-et er for tregt"
       ]
     },
     "Downgrade modal exit survey title": {
@@ -2354,7 +2369,7 @@
         "Fjern rabatt"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "Abonnementet ditt på ${ PLAN_NAMES[PLANS.PASS] } har en spesiell pris på ${ price } i året. Hvis du nedgraderer til Free, mister du rabatten for godt, selv om du oppgraderer på nytt i fremtiden."
+        "Abonnementet ditt på ${ PLAN_NAMES[PLANS.PASS] } har en spesiell pris på ${ price } i året. Hvis du nedgraderer til et Free-abonnement, mister du rabatten for godt, selv om du oppgraderer på nytt i fremtiden."
       ]
     },
     "Edit billing address form note": {
@@ -2364,18 +2379,18 @@
     },
     "emergency_access": {
       "Trusted contact": [
-        "Betrodd kontakt"
+        "Klarert kontakt"
       ]
     },
     "Error": {
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
-        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv igjen senere, eller koble til et domene du eier."
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
-        "${ user.Name } er ditt brukernavn. For å opprette ${ emailAddress }, gå til Innstillinger > Identitet og adresser > Kort domene (pm.me)"
+        "${ user.Name } er ditt brukernavn. For å opprette ${ emailAddress }, vennligst gå til Innstillinger > Identitet og adresser > Kort domene (pm.me)"
       ],
       "A contact with this email address already exists": [
-        "En kontakt med denne e-postadressen finnes allerede"
+        "En kontakt med denne e-postadressen finnes allerede."
       ],
       "Amount above the maximum.": [
         "Beløp over maksimum."
@@ -2387,7 +2402,7 @@
         "Bitcoin via e-post til deg selv støttes ikke"
       ],
       "Checkout expired, please try again": [
-        "Utsjekkingen utløpt. Prøv igjen."
+        "Utsjekkingen er utløpt. Vennligst prøv igjen."
       ],
       "Company name or personal name is required": [
         "Firmanavn eller personnavn er obligatorisk"
@@ -2399,31 +2414,31 @@
         "Kunne ikke gi tilgang til organisasjonsnøkkelen"
       ],
       "Editing billing address is not available at the moment. Please try again later.": [
-        "Redigering av faktureringsadresse er ikke tilgjengelig for øyeblikket. Prøv igjen senere."
+        "Redigering av faktureringsadresse er ikke tilgjengelig for øyeblikket. Vennligst prøv igjen senere."
       ],
       "Email is not valid": [
         "E-post er ikke gyldig"
       ],
       "Enter 6 digits": [
-        "Skriv inn 6 sifre"
+        "Angi 6 sifre"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Skriv inn brukernavnet ditt uten domenet (@eksempel.com)"
+        "Angi brukernavnet ditt uten domenet (@eksempel.no)"
       ],
       "Error connecting to the Bitcoin API.": [
         "Feil ved tilkobling til Bitcoin API."
       ],
       "Failed to load subscription data. Please try again later.": [
-        "Kunne ikke laste inn abonnementsdata. Prøv på nytt senere."
+        "Kunne ikke laste inn abonnementsdata. Vennligst prøv igjen senere."
       ],
       "Incorrect backup password. Please try again.": [
-        "Feil reservepassord. Forsøk igjen."
+        "Feil reservepassord. Vennligst prøv igjen."
       ],
       "Incorrect password. Please try again.": [
-        "Feil passord. Prøv igjen."
+        "Feil passord. Vennligst prøv igjen."
       ],
       "Incorrect second password. Please try again.": [
-        "Feil andre passord. Prøv på nytt."
+        "Andre passord er feil. Vennligst prøv igjen."
       ],
       "Input isn't a valid email or bitcoin address": [
         "Inndata er ikke en gyldig e-postadresse eller bitcoin-adresse"
@@ -2456,43 +2471,43 @@
         "Betalingsprosessen ble avbrutt"
       ],
       "Payment process consumed": [
-        "Betalingsprosess forbrukt"
+        "Betalingsprosessen er forbrukt"
       ],
       "Payment process failed": [
         "Betalingsprosessen mislyktes"
       ],
       "Payment process not supported": [
-        "Betalingsprosess støttes ikke"
+        "Betalingsprosessen støttes ikke"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
-        "Sjekk om ABN-nummeret ditt er registrert for grenseoverskridende merverdiavgift"
+        "Vennligst sjekk om ABN-nummeret ditt er registrert for grenseoverskridende merverdiavgift"
       ],
       "Please complete the billing details": [
-        "Fyll ut faktureringsdetaljene"
+        "Vennligst fyll ut faktureringsdetaljene"
       ],
       "Please enter a valid postal code": [
-        "Skriv inn et gyldig postnummer"
+        "Vennligst angi et gyldig postnummer."
       ],
       "Please enter a valid ZIP code": [
-        "Skriv inn et gyldig postnummer"
+        "Vennligst angi en gyldig ZIP-kode."
       ],
       "Please enter postal code": [
-        "Skriv inn postnummer"
+        "Vennligst angi postnummer."
       ],
       "Please enter ZIP code": [
-        "Skriv inn postnummer"
+        "Vennligst angi postnummer."
       ],
       "Please select a country": [
-        "Velg et land"
+        "Vennligst velg et land."
       ],
       "Please select a state": [
-        "Velg en stat"
+        "Vennligst velg en delstat."
       ],
       "Please select billing country": [
-        "Velg faktureringsland"
+        "Vennligst velg faktureringsland."
       ],
       "Please select billing state": [
-        "Velg faktureringsstat"
+        "Vennligst velg faktureringsdelstat."
       ],
       "Process aborted": [
         "Prosessen ble avbrutt"
@@ -2501,28 +2516,31 @@
         "Forespørselen ble tidsavbrutt"
       ],
       "Reverse charge scheme is not supported for this plan": [
-        "Omvendt avgiftsplikt støttes ikke for denne planen"
+        "Omvendt avgiftsplikt støttes ikke for dette abonnementet"
       ],
       "Signature verification failed": [
-        "Signaturbekreftelse mislyktes"
+        "Signaturverifiseringen mislyktes"
       ],
       "Something went wrong. Please try again.": [
-        "Noe gikk galt. Forsøk igjen."
+        "Noe gikk galt. Vennligst prøv igjen."
       ],
       "Tab closed": [
-        "Fane lukket"
+        "Fanen ble lukket"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Underdomenet er i bruk. Velg et annet."
       ],
       "The amount due has changed. Please try again.": [
-        "Det forfalte beløpet er endret. Prøv igjen."
+        "Beløpet som skal betales er endret. Vennligst prøv igjen."
       ],
       "The email addresses do not match": [
         "E-postadressene samsvarer ikke"
       ],
       "The minimum amount of credit that can be added is ${ price }": [
-        "Minimumsbeløpet av kreditt som kan legges til er ${ price }"
+        "Minste kredittbeløp som kan legges til, er ${ price }"
       ],
       "The passphrases do not match": [
-        "Passordfrasene samsvarer ikke"
+        "Passfrasene samsvarer ikke"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dette feltet overskrider maksimalt tillatt ${ maximumLength } tegn."
@@ -2549,16 +2567,16 @@
         "Bruk små bokstaver, tall og bindestreker."
       ],
       "Username must begin with a letter or digit": [
-        "Brukernavn må begynne med en bokstav eller ett tall"
+        "Brukernavn må begynne med en bokstav eller et tall"
       ],
       "Username must end with a letter or digit": [
-        "Brukernavn må ende med en bokstav eller ett tall"
+        "Brukernavn må ende med en bokstav eller et tall"
       ],
       "VAT number must start with ${ prefixes }": [
         "MVA-nummeret må starte med ${ prefixes }"
       ],
       "We couldn’t send a verification code using this method.": [
-        "Vi kunne ikke sende en bekreftelseskode med denne metoden."
+        "Vi kunne ikke sende en verifiseringskode med denne metoden."
       ],
       "Wrong billing address": [
         "Feil faktureringsadresse"
@@ -2569,19 +2587,19 @@
     },
     "Error message": {
       "App currently unavailable": [
-        "App er for øyeblikket utilgjengelig"
+        "Appen er for øyeblikket utilgjengelig"
       ],
       "Error: ${ errorMessage }": [
         "Feil: ${ errorMessage }"
       ],
       "Oops, something went wrong": [
-        "Oops, noe gikk galt"
+        "Ups, noe gikk galt"
       ],
       "Open in browser": [
         "Åpne i nettleser"
       ],
       "Please refresh the page or try again later.": [
-        "Oppdater siden eller forsøk igjen senere."
+        "Vennligst oppdater siden eller forsøk igjen senere."
       ],
       "Something went wrong": [
         "Noe gikk galt"
@@ -2590,7 +2608,7 @@
         "For å bruke ${ MAIL_APP_NAME } eller ${ CALENDAR_APP_NAME }, bytt til nettversjonen."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Vi kunne ikke laste denne siden. Oppdater siden eller undersøk internettforbindelsen din."
+        "Vi kunne ikke laste denne siden. Vennligst oppdater siden eller sjekk internettforbindelsen."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -2630,13 +2648,13 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Prøv igjen."
+        "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Vennligst prøv igjen."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Vennligst prøv igjen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+        "Denne nettleseren støtter ikke sikkerhetsnøkler. Vennligst prøv en annen nettleser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
@@ -2664,7 +2682,7 @@
     "file size format": {
       "byte": [
         "byte",
-        "bytes"
+        "byte"
       ],
       "GB": [
         "GB"
@@ -2681,24 +2699,24 @@
     },
     "file size format, long": {
       "Byte": [
-        "Byte",
-        "Bytes"
+        "byte",
+        "byte"
       ],
       "Gigabyte": [
-        "Gigabyte",
-        "Gigabytes"
+        "gigabyte",
+        "gigabyte"
       ],
       "Kilobyte": [
-        "Kilobyte",
-        "Kilobytes"
+        "kilobyte",
+        "kilobyte"
       ],
       "Megabyte": [
-        "Megabyte",
-        "Megabytes"
+        "megabyte",
+        "megabyte"
       ],
       "Terabyte": [
         "Terabyte",
-        "Terabytes"
+        "Terabyte"
       ]
     },
     "Filter notification": {
@@ -2711,7 +2729,7 @@
         "Systemstandard"
       ],
       "Theme font": [
-        "Temaskrifttype"
+        "Temaets skrifttype"
       ]
     },
     "Font size option": {
@@ -2736,7 +2754,7 @@
         "støtte for ${ WALLET_APP_NAME }"
       ],
       "As soon as your payment is received, ${ WALLET_APP_NAME } will redeem the voucher according to the market price of BTC and network fee at that time.\nThe redeemed BTC will then be sent by ${ azteco } to your wallet.\nFor any questions related to Azteco bitcoin vouchers, please contact ${ support }.": [
-        "Så snart betalingen din er mottatt, vil ${ WALLET_APP_NAME } løse inn kupongen i henhold til markedsprisen på BTC og nettverksavgiften på det tidspunktet.\nDen innløste BTC-en vil deretter bli sendt av ${ azteco } til lommeboken din.\nFor spørsmål knyttet til Azteco Bitcoin-kuponger, kontakt ${ support }."
+        "Så snart betalingen din er mottatt, vil ${ WALLET_APP_NAME } løse inn kupongen i henhold til markedsprisen på BTC og nettverksavgiften på det tidspunktet.\nDen innløste BTC-en vil deretter bli sendt av ${ azteco } til lommeboken din.\nFor spørsmål knyttet til Azteco Bitcoin-kuponger, vennligst kontakt ${ support }."
       ],
       "Confirm": [
         "Bekreft"
@@ -2745,7 +2763,7 @@
         "Ansvarsfraskrivelse"
       ],
       "Done": [
-        "Utført"
+        "Ferdig"
       ],
       "I have read and agree to the disclaimer": [
         "Jeg har lest og godtar ansvarsfraskrivelsen"
@@ -2754,7 +2772,7 @@
         "Ikke nå"
       ],
       "You are now leaving ${ WALLET_APP_NAME } for ${ providerName } (${ websiteLink }).\nServices related to card payments, bank transfers, and any other fiat transactions are provided by ${ providerName },\na separate third-party platform. By proceeding and procuring services from ${ providerName },\nyou acknowledge that you have read and agreed to ${ providerName }'s Terms of Service (${ termOfUseLink })\nand Privacy and Cookies Policy (${ privacyAndCookiesPolicyLink }).\nFor any questions related to ${ providerName }'s services, please contact ${ providerName } at ${ supportEmailLink }": [
-        "Du forlater nå ${ WALLET_APP_NAME } for ${ providerName } (${ websiteLink }). Tjenester knyttet til kortbetalinger, bankoverføringer og andre fiat-transaksjoner leveres av ${ providerName }, en egen tredjepartsplattform. Ved å fortsette og anskaffe tjenester fra ${ providerName }, bekrefter du at du har lest og godtatt ${ providerName }s vilkår for bruk (${ termOfUseLink }) og retningslinjer for personvern og informasjonskapsler (${ privacyAndCookiesPolicyLink }). For spørsmål knyttet til ${ providerName }s tjenester, kontakt ${ providerName } på ${ supportEmailLink }"
+        "Du forlater nå ${ WALLET_APP_NAME } for ${ providerName } (${ websiteLink }).\nTjenester knyttet til kortbetalinger, bankoverføringer og andre fiat-transaksjoner leveres av ${ providerName },\nen egen tredjepartsplattform. Ved å fortsette og anskaffe tjenester fra ${ providerName },\nbekerfter du at du har lest og godtatt bruksvilkårene (${ termOfUseLink })\nog retningslinjene for personvern og informasjonskapsler (${ privacyAndCookiesPolicyLink }) til ${ providerName }.\nFor spørsmål knyttet til tjenestene til ${ providerName }, vennligst kontakt ${ providerName } på ${ supportEmailLink }"
       ],
       "You will now buy an Azteco bitcoin voucher with ${ WALLET_APP_NAME }. This works similar to a gift card and is one of the easiest and most private way to obtain BTC.": [
         "Du vil nå kjøpe en Azteco bitcoin-kupong med ${ WALLET_APP_NAME }. Dette fungerer på samme måte som et gavekort og er en av de enkleste og mest private måtene å få tak i BTC på."
@@ -2808,16 +2826,16 @@
         "${ LUMO_APP_NAME } inkluderer ${ BRAND_NAME } Scribe-skriveassistenten."
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
-        "${ LUMO_APP_NAME } inkluderer Scribe-skriveassistenten."
+        "${ LUMO_APP_NAME } inkluderer skriveassistenten."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
-        "${ MEET_APP_NAME } er en ende-til-ende-kryptert løsning for videokonferanser. Legg den til abonnementet ditt for å verte sikre møter."
+        "${ MEET_APP_NAME } er en ende-til-ende-kryptert løsning for videokonferanser. Legg den til abonnementet ditt for å holde sikre møter."
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } seter"
+        "${ MEET_APP_NAME }-lisenser"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Livsvarig avtale for ${ PASS_SHORT_APP_NAME } har ikke noen fornyelsespris. Det er en engangsbetaling for livsvarig tilgang til ${ PASS_SHORT_APP_NAME }."
@@ -2826,19 +2844,22 @@
         "Livstidsavtale for ${ PASS_SHORT_APP_NAME } har ingen fornyelsespris, det er en engangsbetaling for livstidstilgang til ${ PASS_SHORT_APP_NAME }. Fornyelsesprisen og datoen for ${ planTitle }-abonnementet forblir uendret."
       ],
       "${ plan.Title } requires at least 1 dedicated server ${ serverPricePerMonth }": [
-        "${ plan.Title } krever minst 1 dedikert server ${ serverPricePerMonth }"
+        "${ plan.Title } krever minst 1 dedikert tjener ${ serverPricePerMonth }"
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } beskytter kontoen din med dedikert overvåking av mistenkelig aktivitet."
       ],
       "${ storage } storage": [
-        "${ storage } lagringsplass"
+        "${ storage } lagring"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
-        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+        "${ subdomain } er ditt. Bruk det til å opprette teamadresser. Du kan koble til ditt eget domene senere, når du er klar."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } skjuler trafikken din. ${ PASS_SHORT_APP_NAME } skjule identiteten din\n— ubegrenset antall **hide-my-email-aliaser** og **varsler på det mørke nettet** hvis dataene dine noen gang lekker ut."
+        "${ VPN_SHORT_APP_NAME } skjuler trafikken din. ${ PASS_SHORT_APP_NAME } skjuler identiteten din\n— ubegrenset antall **hide-my-email-aliaser** og **varsler på det mørke nettet** hvis dataene dine noen gang lekker ut."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skjuler trafikken din. ${ PASS_SHORT_APP_NAME } skjuler identiteten din, med ubegrensede Hide-my-email-aliaser og darkweb-varsler hvis dataene dine skulle bli lekket."
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } medlem)",
@@ -2854,19 +2875,19 @@
         "1 hvelv per bruker"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+        "30-dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan bare brukes til å bekrefte en ${ BRAND_NAME }-konto"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "En bruker er en konto assosiert med et enkelt brukernavn, postboks og person"
+        "En bruker er en konto knyttet til ett brukernavn, én innboks og én person"
       ],
       "Account successfully updated": [
         "Konto oppdatert"
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
-        "Legg til ${ BRAND_NAME }${ PASS_SHORT_APP_NAME }"
+        "Legg til ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "Legg til ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
@@ -2878,7 +2899,7 @@
         "KI-drevet assistent for å hjelpe deg med å lage bedre e-poster, raskt og enkelt."
       ],
       "American Express SafeKey logo": [
-        "American Express SafeKey logo"
+        "American Express SafeKey-logo"
       ],
       "Amount above maximum (${ amount }).": [
         "Beløp over maksimum (${ amount })."
@@ -2887,10 +2908,10 @@
         "Beløp under minimum (${ amount })."
       ],
       "At the end of your trial ${ boldCancelDate }, you’ll be downgraded to ${ boldProtonFree }. All user accounts will be removed from your organization.": [
-        "Ved slutten av prøvetiden den ${ boldCancelDate }, blir du nedgradert til ${ boldProtonFree }. Alle brukerkontoer vil bli fjernet fra organisasjonen din."
+        "Ved slutten av prøveversjonen din ${ boldCancelDate } blir du nedgradert til ${ boldProtonFree }. Alle brukerkontoer vil bli fjernet fra organisasjonen din."
       ],
       "Attention required": [
-        "Oppmerksomhet kreves"
+        "Krever oppmerksomhet"
       ],
       "Awaiting transaction": [
         "Avventer transaksjon"
@@ -2911,7 +2932,7 @@
         "Bitcoin"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klikk \"be om ny kode\" for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du \"rediger\" for å rette det opp."
+        "Klikk «Be om ny kode» for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du «Rediger» for å rette det opp."
       ],
       "Country code": [
         "Landskode"
@@ -2921,16 +2942,16 @@
         "Opprett en sikker sky for ${ memberCount } medlemmer"
       ],
       "Credit for the unused portion of your previous plan subscription": [
-        "Kreditt for den ubrukte delen av ditt forrige planabonnement"
+        "Kreditt for den ubrukte delen av det forrige abonnementet ditt"
       ],
       "Current plan": [
-        "Gjeldende plan"
+        "Gjeldende abonnement"
       ],
       "Custom email domains": [
-        "Egendefinerte e-postdomener"
+        "Tilpassede e-postdomener"
       ],
       "Dedicated servers": [
-        "Dedikerte servere"
+        "Dedikerte tjenere"
       ],
       "Dedicated VPN servers": [
         "Dedikerte VPN-servere"
@@ -2948,19 +2969,19 @@
         "Oppdag nye funksjoner låst opp med ${ planTitle } og begynn å bruke dem med en gang!"
       ],
       "Discover ProtectBuy logo": [
-        "Discover ProtectBuy logo"
+        "Discover ProtectBuy-logo"
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
-        "Ser ingenting? Husk å slå av blokkering av sprett-opp-vinduer."
+        "Ser du ingenting? Husk å slå av sprett-opp-blokkeringer."
       ],
       "Downgrade": [
-        "Nedgrader"
+        "Nedgradering"
       ],
       "Download current logs": [
         "Last ned gjeldende logger"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Last ned favorittappen din i dag og ta personvern med deg hvor hen du går."
+        "Last ned favorittappen din i dag og ta personvern med deg overalt hvor du går."
       ],
       "Each code can only be used once": [
         "Hver kode kan bare brukes én gang"
@@ -2969,31 +2990,31 @@
         "Rediger e-postadresse"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-posthotell er kun tilgjengelig for domener du allerede eier. Domeneregistrering er for øyeblikket ikke tilgjengelig gjennom ${ BRAND_NAME }. Du kan verte e-post for domener registrert på alle domeneregistratorer."
+        "E-posthotell er kun tilgjengelig for domener du allerede eier. Domeneregistrering er for øyeblikket ikke tilgjengelig gjennom ${ BRAND_NAME }. Du kan verte e-post for domener registrert hos enhver domeneregistrator."
       ],
       "Emails moved to Trash and Spam more than 30 days ago will be cleared automatically.": [
-        "E-poster flyttet til papirkurv og søppelpost for mer enn 30 dager siden, blir slettet automatisk."
+        "E-poster flyttet til papirkurv og søppelpost for mer enn 30 dager siden blir slettet automatisk."
       ],
       "Enabling auto-deletion…": [
         "Aktiverer automatisk sletting…"
       ],
       "Enter code": [
-        "Skriv inn koden"
+        "Angi kode"
       ],
       "Enter the code from your authenticator app": [
-        "Skriv inn koden fra autentiseringsappen"
+        "Angi koden fra autentiseringsappen"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Skriv inn verifiseringskoden som ble sendt til ${ destinationText }."
+        "Angi verifiseringskoden som ble sendt til ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Skriv inn verifiseringskode. Siffer ${ digit }."
+        "Angi verifiseringskode. Siffer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Skriv inn ditt eget passord (som organisasjonsadministrator)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Skriv inn ditt eget passord (som betrodd kontakt)."
+        "Angi ditt eget passord (som klarert kontakt)."
       ],
       "Everything in ${ planOrAppName }": [
         "Alt i ${ planOrAppName }"
@@ -3011,22 +3032,25 @@
         "For kun ${ bundlePlanPriceInline }"
       ],
       "Google Pay mark": [
-        "Merk Google Pay"
+        "Google Pay-logo"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-aliaser og darkweb-varsler"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Hvis du har problemer med å opprette kontoen din, kan du be om en invitasjon, så svarer vi innen én virkedag."
+        "Hvis du har problemer med å opprette kontoen din, vennligst be om en invitasjon, så svarer vi innen én virkedag."
       ],
       "If you cancel, your ${ planTitle } subscription will not be renewed when it expires on ${ expiryDate }.": [
         "Hvis du avbryter, vil ditt ${ planTitle }-abonnement ikke bli fornyet når det utløper den ${ expiryDate }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Hvis du ikke finner e-posten i innboksen, sjekk søppelpostmappen din."
+        "Hvis du ikke finner e-posten i innboksen, vennligst sjekk søppelpostmappen din."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Hvis du har mistet tilgangen til autentiseringsappen din, kan du bruke én av de 16 reservekodene for gjenoppretting som du fikk da du konfigurerte tofaktorautentisering. ${ learnMoreLink }"
+        "Hvis du har mistet tilgangen til autentiseringsappen din, kan du bruke én av de 16 sikkerhetskopikodene for gjenoppretting som du fikk da du konfigurerte tofaktorautentisering. ${ learnMoreLink }"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
-        "I neste trinn, vil du kunne sende inn et innskudd ved å bruke en Bitcoin-adresse."
+        "I neste trinn vil du kunne sende inn et innskudd ved å bruke en Bitcoin-adresse."
       ],
       "Inherited from parent folder": [
         "Arvet fra overordnet mappe"
@@ -3038,7 +3062,7 @@
         "JCB-logo"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Loading": [
         "Laster"
@@ -3047,13 +3071,13 @@
         "Laster ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Laster inn kalender, vent litt. Du vil bli omdirigert til vår planleggingsplattform Calendly i en ny fane."
+        "Laster inn kalender, vennligst vent. Du vil bli omdirigert til vår planleggingsplattform Calendly i en ny fane."
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Logger hjelper oss å forstå hva som skjedde før problemet oppstod. De inkluderer apphandlinger og feilmeldinger, men ikke noe meldingsinnhold."
       ],
       "Mastercard SecureCode logo": [
-        "Mastercard SecureCode logo"
+        "Mastercard SecureCode-logo"
       ],
       "Member": [
         "Medlem"
@@ -3077,7 +3101,7 @@
         "Ingen resultater funnet"
       ],
       "Number of dedicated servers in the organization": [
-        "Antall dedikerte servere i organisasjonen"
+        "Antall dedikerte tjenere i organisasjonen"
       ],
       "Number of dedicated VPN servers in the organization": [
         "Antall dedikerte VPN-servere i organisasjonen"
@@ -3095,34 +3119,34 @@
         "Betalinger er beskyttet med TLS-kryptering og sveitsiske personvernlover."
       ],
       "Please authenticate your payment in the verification tab.": [
-        "Autentiser betalingen din i verifiseringsfanen."
+        "Vennligst autentiser betalingen din i verifiseringsfanen."
       ],
       "Please fill in all required fields.": [
-        "Fyll ut alle obligatoriske felt."
+        "Vennligst fyll ut alle obligatoriske felt."
       ],
       "Please try again using a different payment method, or contact your bank.": [
-        "Prøv igjen ved å bruke en annen betalingsmåte eller kontakt banken din."
+        "Vennligst prøv igjen med en annen betalingsmåte eller kontakt banken din."
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "Prisen inkluderer alle gjeldende syklus-baserte rabatter og ikke-utløpte kuponger lagret på kontoen din."
+        "Prisen inkluderer alle gjeldende syklusbaserte rabatter og ikke-utløpte kuponger lagret på kontoen din."
       ],
       "RECOMMENDED": [
         "ANBEFALT"
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "Gjennopprettelsesopplysninger vil forbli på denne enheten, med mindre du velger å slette dem."
+        "Gjenopprettelsesopplysninger vil forbli på denne enheten, med mindre du velger å slette dem."
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Oppdatering av siden eller ${ link } løser automatisk de fleste problemer."
       ],
       "Registering your subscription…": [
-        "Registrerer abonnementet ditt…"
+        "Registrerer abonnementet…"
       ],
       "SEPA payments are not available at the moment. Please try again later.": [
-        "SEPA-betalinger er ikke tilgjengelige for øyeblikket. Prøv igjen senere."
+        "SEPA-betalinger er ikke tilgjengelige for øyeblikket. Vennligst prøv igjen senere."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Serverne er utilgjengelige. Prøv på nytt om noen få minutter."
+        "Tjenerne er utilgjengelige. Vennligst prøv igjen om noen få minutter."
       ],
       "Session timed out": [
         "Økten ble tidsavbrutt"
@@ -3134,7 +3158,7 @@
         "Konfigurerer den nye adressen din…"
       ],
       "Start sharing it with contacts and use it for online services.": [
-        "Begynn å dele det med kontakter og bruk det til nettjenester."
+        "Begynn å dele den med kontakter og bruk den til nettjenester."
       ],
       "Subdomains can't be changed after creation.": [
         "Underdomener kan ikke endres etter opprettelse."
@@ -3144,7 +3168,7 @@
       ],
       "Subscription auto-renews every ${ cycle } month.": [
         "Abonnementet fornyes automatisk hver ${ cycle } måned.",
-        "Abonnementet fornyes automatisk hver ${ cycle } måned."
+        "Abonnementet fornyes automatisk hver ${ cycle } måneder."
       ],
       "Subscription auto-renews every month.": [
         "Abonnementet fornyes automatisk hver måned."
@@ -3153,10 +3177,10 @@
         "Takk for at du abonnerer. Sikker surfing starter nå."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
-        "Verifiseringsprosessen vil åpne en ny nettleserfane. Deaktiver alle aktive blokkeringer av sprettoppvinduer."
+        "Verifiseringsprosessen vil åpne en ny nettleserfane. Vennligst deaktiver eventuelle aktive sprett-opp-blokkeringer."
       ],
       "This address is for Bitcoin via Email": [
-        "Denne adressen er Bitcoin via e-post"
+        "Denne adressen er for Bitcoin via e-post"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Dette er et navn eller kallenavn for organisasjonen din som brukerne dine vil se. Du kan endre det når som helst."
@@ -3164,32 +3188,38 @@
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Dette er nå din ${ defaultEmailAddress } for å sende nye meldinger."
       ],
+      "This name can't be changed later.": [
+        "Dette navnet kan ikke endres senere."
+      ],
       "This will sign you out of all accounts currently logged in.": [
         "Dette vil logge deg ut av alle kontoer som for øyeblikket er logget på."
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
-        "For å fullføre betalingen, send ${ btcAmountBold } til adressen nedenfor."
+        "Vennligst send ${ btcAmountBold } til adressen nedenfor for å fullføre betalingen."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
+        "For å bekjempe søppelpost og misbruk, vennligst bekreft at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
+        "For å bidra til å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "Total email addresses": [
         "Totalt antall e-postadresser"
       ],
       "Total storage": [
-        "Total lagringsplass"
+        "Total lagring"
       ],
       "Total supported domains": [
         "Totalt antall domener som støttes"
       ],
       "Total VPN connections": [
-        "Totalt antall VPN-forbindelser"
+        "Totalt antall VPN-tilkoblinger"
       ],
       "UnionPay logo": [
         "UnionPay-logo"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Bruk bare bokstaver, tall og bindestreker."
       ],
       "Users": [
         "Brukere"
@@ -3198,13 +3228,13 @@
         "Verifisering kan ta noen minutter."
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
-        "Verifisering vil åpne en ny fane, deaktiver eventuell blokkering av sprettoppvinduer. Du vil ikke bli belastet. Alle beløp som benyttes for å bekrefte kortet vil bli tilbakebetalt umiddelbart."
+        "Verifiseringen åpner en ny fane, vennligst deaktiver eventuelle popup-blokkere. Du vil ikke bli belastet. Ethvert beløp som brukes til å verifisere kortet, tilbakebetales umiddelbart."
       ],
       "Version number successfully copied to clipboard": [
         "Versjonsnummeret ble kopiert til utklippstavlen"
       ],
       "Visa Secure logo": [
-        "Visa Secure logo"
+        "Visa Secure-logo"
       ],
       "We couldn’t process your payment.": [
         "Vi kunne ikke behandle betalingen din."
@@ -3219,10 +3249,10 @@
         "Vi bruker 3-D Secure for å beskytte dine betalinger"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Vi vil sende deg til ${ IDEAL_WERO_BRAND_NAME } i en ny nettleserfane for å fullføre denne transaksjonen. Dersom du blokkerer sprettoppvinduer, deaktiver blokkeringen for å fortsette."
+        "Vi vil sende deg til ${ IDEAL_WERO_BRAND_NAME } i en ny nettleserfane for å fullføre denne transaksjonen. Dersom du bruker sprett-opp-blokkere, vennligst deaktiver dem for å fortsette."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Vi vil sende deg til PayPal i en ny nettleserfane for å fullføre denne transaksjonen. Dersom du blokkerer sprettoppvinduer, deaktiver blokkeringen for å fortsette."
+        "Vi omdirigerer deg til PayPal i en ny nettleserfane for å fullføre denne transaksjonen. Hvis du bruker blokkering av sprett-opp-vinduer, vennligst deaktiver den for å fortsette."
       ],
       "We'll get back to you shortly.": [
         "Vi vil komme tilbake til deg innen kort tid."
@@ -3243,13 +3273,13 @@
         "Skriveassistent"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Det selges ikke lenger skriveassistentseter."
+        "Skriveassistentlisenser selges ikke lenger."
       ],
       "You already have a free account": [
         "Du har allerede en gratis konto"
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
+        "Du bruker mer lagring enn det som er inkludert i et ${ downgradedPlanName }-abonnement. Vennligst slett eller fjern data for å nedgradere."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Du kan legge til et domene eller underdomene senere i Innstillinger."
@@ -3258,15 +3288,15 @@
         "Du kan endre dette når som helst i ${ settingsLink }."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
-        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalender. Fjern delte kalenderkoblinger og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter ditt ${ MAIL_SHORT_APP_NAME }-abonnementet.",
-        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalendere. Fjern delte kalenderkoblinger og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter ditt ${ MAIL_SHORT_APP_NAME }-abonnementet."
+        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalender. Vennligst fjern delte kalenderlenker og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter ditt ${ MAIL_SHORT_APP_NAME }-abonnement.",
+        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalendere. Vennligst fjern delte kalenderlenker og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter ditt ${ MAIL_SHORT_APP_NAME }-abonnement."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your subscription.": [
-        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalender. Fjern delte kalenderkoblinger og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter abonnementet ditt.",
-        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalendere. Fjern delte kalenderkoblinger og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter abonnementet ditt."
+        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalender. Vennligst fjern delte kalenderlenker og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter abonnementet ditt.",
+        "Du kan beholde opptil ${ MAX_CALENDARS_FREE } kalendere. Vennligst fjern delte kalenderlenker og enhver ${ BRAND_NAME }-bruker som du delte dine kalendere med før du avslutter abonnementet ditt."
       ],
       "You can now return to the application to continue": [
-        "Du kan nå gå tilbake til programmet for å fortsette"
+        "Du kan nå gå tilbake til applikasjonen for å fortsette"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan aktivere varsler for å få varsler når det kommer nye e-postmeldinger i denne mappen."
@@ -3275,32 +3305,35 @@
         "Du blir varslet hvis passordet ditt eller andre data ble lekket fra en tredjepartstjeneste."
       ],
       "You have a trial ${ planTitle } subscription. If you would like to continue your subscription after the trial period, please add a payment method.": [
-        "Du har et prøveabonnement på ${ planTitle }. Hvis du vil fortsette abonnementet etter prøveperioden, må du legge til en betalingsmåte."
+        "Du har et prøveabonnement på ${ planTitle }. Hvis du vil fortsette abonnementet etter prøveperioden, vennligst legg til en betalingsmåte."
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Du har et prøveabonnement på ${ planTitle }. Ingen betaling kreves på dette tidspunktet. Abonnementet ditt fornyes automatisk på slutten av prøveperioden."
       ],
       "You may be redirected to your bank’s website.": [
-        "Du kan bli omdirigert til din banks nettside."
+        "Du kan bli omdirigert til bankens nettsted."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du må ha kontroll over DNS-innstillingene til dette domenet for å verifisere eierskapet."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Du vil miste tilgang til ${ planTitle }-funksjoner på denne datoen."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Du vil da bli fakturert hver ${ renewCycle } måned for ${ renewAmountStr }. Du kan avbryte når som helst.",
-        "Du vil da bli fakturert hver ${ renewCycle } måned for ${ renewAmountStr }. Du kan avbryte når som helst."
+        "Du vil da bli fakturert hver ${ renewCycle }. måned for ${ renewAmountStr }. Du kan avbryte når som helst.",
+        "Du vil da bli fakturert hver ${ renewCycle }. måned for ${ renewAmountStr }. Du kan avbryte når som helst."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "${ BRAND_NAME }-kontoen din er for øyeblikket suspendert. Etter 28 dager blir ikke e-poster lenger levert til innboksen din, dine Drive-delekoblinger blir blokkert, og du kan ikke laste opp nye filer. For å gjenoppta normal tjeneste, betal eventuelle forfalte fakturaer."
+        "${ BRAND_NAME }-kontoen din er for øyeblikket suspendert. Etter 28 dager blir ikke e-poster lenger levert til innboksen din, Drive-delingslenkene dine blir blokkert, og du kan ikke laste opp nye filer. For å gjenoppta normal tjeneste må du vennligst betale eventuelle forfalte fakturaer."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Ditt ${ plan }-abonnement vil bli erstattet med ${ PASS_SHORT_APP_NAME } Lifetime. Den gjenværende saldoen på abonnementet ditt vil bli lagt til kontoen din. ${ PASS_SHORT_APP_NAME } Lifetime har ingen fornyelsespris, det er en engangsbetaling for livstidstilgang til ${ PASS_SHORT_APP_NAME }."
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
-        "Kontoen din er for øyeblikket konfigurert til å bruke ordningen for omvendt avgiftsplikt. Dette støttes ikke for den valgte planen. For å fortsette, fjern enten MVA-nummeret fra faktureringsadressen eller velg en annen plan."
+        "Kontoen din er for øyeblikket konfigurert til å bruke ordningen for omvendt avgiftsplikt. Dette støttes ikke for det valgte abonnementet. For å fortsette, fjern enten MVA-nummeret fra faktureringsadressen eller velg et annet abonnement."
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
-        "Handlekurven din har åpnet i en ny fane. Fullfør betalingen der og kom tilbake til denne siden når du er ferdig."
+        "Kassen din har åpnet i en ny fane. Vennligst fullfør betalingen der og kom tilbake til denne siden når du er ferdig."
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
         "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
@@ -3312,20 +3345,23 @@
         "Din neste faktureringsdato er ${ renewalTime }. Du kan avbryte når som helst."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
-        "Din neste faktureringsdato er ${ renewalTime }. Du kan avbryte når som helst. Ta kontakt med kundestøtte hvis du trenger en umiddelbar planendring."
+        "Din neste faktureringsdato er ${ renewalTime }. Du kan avbryte når som helst. Vennligst kontakt kundestøtte hvis du trenger en umiddelbar abonnementsendring."
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Telefonnummeret ditt vil kun bli brukt til denne engangsbekreftelsen."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Den planlagte planen starter på ${ renewalTime } og fornyes automatisk hver ${ cycle } måned.",
-        "Den planlagte planen starter på ${ renewalTime } og fornyes automatisk hver ${ cycle } måned."
+        "Det planlagte abonnementet starter på ${ renewalTime } og fornyes automatisk hver ${ cycle } måned.",
+        "Det planlagte abonnementet starter på ${ renewalTime } og fornyes automatisk hver ${ cycle } måneder."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Den planlagte planen starter på ${ renewalTime } og fornyes automatisk hver måned."
+        "Det planlagte abonnementet starter på ${ renewalTime } og fornyes automatisk hver måned."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonnementet ditt fornyes automatisk ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "E-postadressene til teamet ditt vil ende på:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Du mister også tilgang til ${ boldPlanTitle }-funksjoner:"
@@ -3341,15 +3377,15 @@
     },
     "Info for cash payment method": {
       "How to send a cash payment?": [
-        "Hvordan sende en kontant betaling?"
+        "Hvordan sende en kontantbetaling?"
       ],
       "Please find the instructions in the article: ${ howToSendCashArticleUrl }": [
-        "Finn instruksjonene i artikkelen: ${ howToSendCashArticleUrl }"
+        "Vennligst finn instruksjonene i artikkelen: ${ howToSendCashArticleUrl }"
       ]
     },
     "Info; access rights for shared calendar": {
       "View only": [
-        "Vis bare"
+        "Kun visning"
       ]
     },
     "Label": {
@@ -3406,13 +3442,13 @@
         "BTC-beløp"
       ],
       "Built-in 2FA authenticator": [
-        "Innebygget 2FA-autentisering"
+        "Innebygd 2FA-autentikator"
       ],
       "Card details": [
-        "Kortopplysninger"
+        "Kortdetaljer"
       ],
       "Card holder": [
-        "Kortinnehaver"
+        "Kortholder"
       ],
       "Card number": [
         "Kortnummer"
@@ -3505,7 +3541,7 @@
         "Inkluder applikasjonslogger i feilrapport"
       ],
       "Integrated 2FA authenticator": [
-        "Integrert 2FA-autentisering"
+        "Integrert 2FA-autentiseringsapp"
       ],
       "Last name": [
         "Etternavn"
@@ -3514,10 +3550,10 @@
         "La vår KI hjelpe med denne forespørselen"
       ],
       "Main": [
-        "Hjem"
+        "Hoved"
       ],
       "Main reason for cancelling": [
-        "Hovedårsaken til kanselleringen"
+        "Hovedårsaken til avbestillingen"
       ],
       "Navigation": [
         "Navigasjon"
@@ -3534,11 +3570,14 @@
       "Optional": [
         "Valgfritt"
       ],
+      "Optional add-ons": [
+        "Valgfrie tillegg"
+      ],
       "Payer": [
         "Betaler"
       ],
       "Payment details": [
-        "Betalingsinformasjon"
+        "Betalingsdetaljer"
       ],
       "Payment method": [
         "Betalingsmåte"
@@ -3577,13 +3616,16 @@
         "Startdato"
       ],
       "State": [
-        "Stat"
+        "Delstat"
       ],
       "Street address": [
         "Gateadresse"
       ],
+      "Subdomain name": [
+        "Underdomenenavn"
+      ],
       "Subscription options": [
-        "Abonnementalternativer"
+        "Abonnementsalternativer"
       ],
       "System information": [
         "Systeminformasjon"
@@ -3601,10 +3643,10 @@
         "Hvorfor ønsker du å avbryte?"
       ],
       "Your password (admin)": [
-        "Ditt passord (admin)"
+        "Passord (administrator)"
       ],
       "Your password (trusted contact)": [
-        "Passordet ditt (betrodd kontakt)"
+        "Passordet ditt (klarert kontakt)"
       ],
       "ZIP code": [
         "Postnummer"
@@ -3642,19 +3684,19 @@
         "Legg til gavekode"
       ],
       "clearing your browser cache": [
-        "tømmer hurtigbufferen til nettleseren"
+        "tømme hurtigbufferen i nettleseren"
       ],
       "Customer Support": [
         "Kundestøtte"
       ],
       "Enforcing 2FA for organizations": [
-        "Anvendelse av A2F for organisasjoner"
+        "Håndheving av 2FA for organisasjoner"
       ],
       "How to add users": [
         "Hvordan legge til brukere"
       ],
       "How to add Zoom links": [
-        "Hvordan legge til Zoom-koblinger"
+        "Hvordan legge til Zoom-lenker"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Hvordan samarbeide i ${ DOCS_SHORT_APP_NAME }"
@@ -3696,7 +3738,7 @@
         "Hvordan bruke grupper"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Request an invite": [
         "Be om en invitasjon"
@@ -3708,10 +3750,10 @@
         "Typer av gjenopprettingsmetoder"
       ],
       "View on blockchain": [
-        "Se på blokkjede"
+        "Se på blokkjeden"
       ],
       "What’s this?": [
-        "Hva er det der?"
+        "Hva er dette?"
       ]
     },
     "Loader": {
@@ -3725,7 +3767,7 @@
         "Laster melding"
       ],
       "Loading send from label": [
-        "Laster sending fra etikett"
+        "Laster etiketten for sendt fra"
       ]
     },
     "Loading": {
@@ -3819,7 +3861,7 @@
         "Legg til ${ LUMO_SHORT_APP_NAME }-skriveassistent"
       ],
       "Add-on with free trial": [
-        "Tillegg med gratis prøveperiode"
+        "Tillegg med gratis prøveversjon"
       ],
       "for ${ price }": [
         "for ${ price }"
@@ -3831,17 +3873,17 @@
         "${ MEET_APP_NAME } (for ${ quantity } brukere)"
       ],
       "${ MEET_APP_NAME } license": [
-        "${ MEET_APP_NAME }-tilgang"
+        "${ MEET_APP_NAME }-lisens"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } seter"
+        "${ MEET_APP_NAME }-lisenser"
       ],
       "${ price } per seat": [
-        "${ price } per sete"
+        "${ price } per lisens"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } ${ MEET_APP_NAME } sete",
-        "${ seats } ${ MEET_APP_NAME } seter"
+        "${ seats } ${ MEET_APP_NAME }-lisens",
+        "${ seats } ${ MEET_APP_NAME }-lisenser"
       ]
     },
     "meet_2025: Feature": {
@@ -3904,11 +3946,14 @@
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
-        "${ seats } sete inkludert",
-        "${ seats } seter inkludert"
+        "${ seats } lisens inkludert",
+        "${ seats } lisenser inkludert"
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-til-ende-krypterte videosamtaler"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kan ha opptil ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seter i prøveperioden."
+        "Du kan ha opptil ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-lisenser i prøveperioden."
       ]
     },
     "New Label form": {
@@ -3927,7 +3972,7 @@
         "Høyeste VPN-hastighet"
       ],
       "Keep your inbox organized with folders": [
-        "Hold din innboks organisert med mapper"
+        "Hold innboksen din organisert med mapper"
       ],
       "Medium VPN speed": [
         "Middels VPN-hastighet"
@@ -4012,7 +4057,7 @@
         "${ n } VPN-tilkoblinger"
       ],
       "${ options }-day file version history": [
-        "${ options }-dag filversjonshistorikk",
+        "${ options }-dags filversjonshistorikk",
         "${ options }-dagers filversjonshistorikk"
       ],
       "${ PASS_APP_NAME } + SimpleLogin lifetime": [
@@ -4032,22 +4077,22 @@
         "${ size } vedleggsstørrelse"
       ],
       "${ size } of secure storage per user": [
-        "${ size } med sikker lagringsplass per bruker"
+        "${ size } med sikker lagring per bruker"
       ],
       "${ size } storage": [
-        "${ size } lagringsplass"
+        "${ size } lagring"
       ],
       "${ size } storage per user": [
-        "${ size } lagringsplass per bruker"
+        "${ size } lagring per bruker"
       ],
       "1 user": [
         "1 bruker"
       ],
       "10-year file version history": [
-        "10-års filversjonshistorikk"
+        "10 års filversjonshistorikk"
       ],
       "24/7 account management support": [
-        "24/7 støtte for kontoadministrasjon"
+        "24/7-støtte for kontoadministrasjon"
       ],
       "99.95% SLA": [
         "99,95% SLA"
@@ -4056,10 +4101,10 @@
         "Få tilgang til alle land"
       ],
       "Ad-blocker and malware protection": [
-        "Annonseblokkering og skadevarebeskyttelse"
+        "Annonseblokkering og beskyttelse mot skadelig programvare"
       ],
       "Admin console": [
-        "Administrasjonskonsoll"
+        "Administratorkonsoll"
       ],
       "Administration Panel": [
         "Administrasjonspanel"
@@ -4081,7 +4126,7 @@
         "Slett automatisk elementer i søppelpost og papirkurv"
       ],
       "Auto-reply": [
-        "Autosvar"
+        "Auto-svar"
       ],
       "Automatic email forwarding": [
         "Automatisk videresending av e-post"
@@ -4111,13 +4156,13 @@
         "Tilpasset og sikker bedrifts-e-post"
       ],
       "Custom email domains": [
-        "Egendefinerte e-postdomener"
+        "Tilpassede e-postdomener"
       ],
       "Custom fields": [
-        "Tilpassede felt"
+        "Egendefinerte felt"
       ],
       "Custom workspace branding": [
-        "Tilpasset merkevarebygging for arbeidsområdet"
+        "Tilpasset Workspace-merkevarebygging"
       ],
       "Data breach monitoring": [
         "Overvåking av datainnbrudd"
@@ -4126,7 +4171,7 @@
         "Retningslinjer for dataoppbevaring"
       ],
       "Dedicated servers optimized for speed": [
-        "Dedikerte servere optimalisert for hastighet"
+        "Dedikerte tjenere optimalisert for hastighet"
       ],
       "Desktop app": [
         "Skrivebordsapp"
@@ -4138,7 +4183,7 @@
         "Double hop"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch importassistent"
+        "Easy Switch-importassistent"
       ],
       "Email client support (via IMAP/SMTP)": [
         "Støtte for e-postklienter (via IMAP/SMTP)"
@@ -4150,10 +4195,10 @@
         "Aktiverer HIPAA-overholdelse"
       ],
       "Encrypted contact details": [
-        "Kryptert kontaktinformasjon"
+        "Krypterte kontaktdetaljer"
       ],
       "Encrypted VPN servers": [
-        "Krypterte VPN-servere"
+        "Krypterte VPN-tjenere"
       ],
       "End-to-end encryption": [
         "Ende-til-ende-kryptering"
@@ -4180,7 +4225,7 @@
         "HTML-signaturer"
       ],
       "Kill switch/always-on VPN": [
-        "Nødstopp/alltid på-VPN"
+        "Nettbryter/alltid på-VPN"
       ],
       "Limited support": [
         "Begrenset støtte"
@@ -4201,16 +4246,16 @@
         "Organiser elementer med flere hvelv"
       ],
       "Passkeys supported": [
-        "Tilgangsnøkler støttes"
+        "Passnøkler støttes"
       ],
       "Password health": [
         "Passordhelse"
       ],
       "Password manager": [
-        "Passordbehandler"
+        "Passordapp"
       ],
       "Password manager to secure credentials": [
-        "Passordbehandling for å sikre legitimasjon"
+        "Passordapp for å sikre påloggingsinformasjon"
       ],
       "Password-protected Emails": [
         "Passordbeskyttede e-poster"
@@ -4225,7 +4270,7 @@
         "Prioritert støtte"
       ],
       "Priority support & live chat": [
-        "Proritert kundestøtte & chat"
+        "Prioritert støtte og livechat"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
         "Privat KI-chat (${ LUMO_APP_NAME })"
@@ -4246,16 +4291,16 @@
         "Planlegg og slumre e-poster når som helst"
       ],
       "Secure Core servers": [
-        "Secure Core-servere"
+        "Secure Core-tjenere"
       ],
       "Secure link sharing": [
-        "Sikker deling av koblinger"
+        "Sikker deling av lenker"
       ],
       "See team's availability": [
         "Se teamets tilgjengelighet"
       ],
       "Send & receive invitations": [
-        "Send & motta invitasjoner"
+        "Send og ta imot invitasjoner"
       ],
       "Share files with no size limit": [
         "Del filer uten størrelsesbegrensning"
@@ -4276,13 +4321,13 @@
         "SSO-integrasjon"
       ],
       "Strict no-logs policy": [
-        "Streng politikk om ingen logger"
+        "Strenge retningslinjer mot loggføring"
       ],
       "Sync and backup all your files across devices": [
         "Synkroniser og sikkerhetskopier alle filene dine på tvers av enheter"
       ],
       "Tor over VPN": [
-        "TOR over VPN"
+        "Tor over VPN"
       ],
       "Two-factor authentication": [
         "Tofaktorautentisering"
@@ -4315,7 +4360,7 @@
         "Ubegrenset antall meldinger per dag"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "Ubegrenset delte ${ PASS_SHORT_APP_NAME }-hvelv per bruker"
+        "Ubegrensede delte ${ PASS_SHORT_APP_NAME }-hvelv per bruker"
       ],
       "Unlimited vault sharing": [
         "Ubegrenset hvelvdeling"
@@ -4338,7 +4383,7 @@
         "Opptil ${ n } brukere (${ adminsText }, ${ usersText })"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Opptil ${ totalStorageSize } lagringsplass"
+        "Opptil ${ totalStorageSize } lagring"
       ],
       "Use on up to ${ n } device at once": [
         "Bruk på opptil ${ n } enhet samtidig",
@@ -4348,7 +4393,7 @@
         "Administrasjon av brukerpåloggingsinformasjon"
       ],
       "User session management": [
-        "Administrasjon av brukerøkt"
+        "Administrasjon av brukerøkter"
       ],
       "User storage management": [
         "Administrasjon av brukerlagring"
@@ -4362,7 +4407,7 @@
         "Deling av hvelv med opptil ${ n } personer"
       ],
       "VPN with ad-blocker and malware protection": [
-        "VPN med annonseblokkering og skadevarebeskyttelse"
+        "VPN med annonseblokkering og beskyttelse mot skadelig programvare"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skanner det mørke nettet for å sjekke om ${ BRAND_NAME }-adressene eller aliasene dine har blitt lekket, og varsler deg umiddelbart hvis vi finner noe."
@@ -4380,10 +4425,10 @@
     },
     "new_plans: heading": {
       "Support": [
-        "Brukerstøtte"
+        "Støtte"
       ],
       "Team management": [
-        "Teamledelse"
+        "Teamadministrasjon"
       ]
     },
     "new_plans: info": {
@@ -4397,13 +4442,13 @@
         "200 GB med skylagring som lar deg lagre, synkronisere og dele filer lett. Sikret med ende-til-ende-kryptering."
       ],
       "Advanced network security and access management with dedicated secure Gateways": [
-        "Avansert nettverkssikkerhet og tilgangsadministrasjon med dedikerte sikre gateway-servere"
+        "Avansert nettverkssikkerhet og tilgangsadministrasjon med dedikerte sikre porttjenere"
       ],
       "Advanced protection for teams that goes beyond industry standards.": [
         "Avansert beskyttelse for team som går utover industristandarder."
       ],
       "All ${ BRAND_NAME } apps and their premium features": [
-        "Alle ${ BRAND_NAME }s apper og deres premium funksjoner"
+        "Alle appene fra ${ BRAND_NAME } og premiumfunksjonene deres"
       ],
       "All ${ BRAND_NAME } business apps and premium features to protect your entire business.": [
         "Alle ${ BRAND_NAME }-forretningsapper og premiumfunksjoner for å beskytte hele virksomheten din."
@@ -4415,13 +4460,13 @@
         "Kryptert e-post og kalender for å komme i gang."
       ],
       "Enhanced security and premium features for teams.": [
-        "Forbedrede sikkerhets- og premiumfunksjoner for team."
+        "Forbedret sikkerhet og premiumfunksjoner for team."
       ],
       "Essential protection and secure collaboration for unlimited users.": [
         "Essensiell beskyttelse og sikkert samarbeid for ubegrensede brukere."
       ],
       "For next-level password management and identity protection.": [
-        "For neste-nivå passordbehandlig og identitetbeskyttelse."
+        "For neste-nivå passordbehandling og identitetsbeskyttelse."
       ],
       "Free forever for small teams to securely share accounts and manage users.": [
         "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
@@ -4448,13 +4493,13 @@
         "Sikker e-post med avanserte funksjoner for daglig kommunikasjon."
       ],
       "The dedicated VPN solution that provides secure, unrestricted, high-speed access to the internet.": [
-        "Den dedikerte VPN-løsningen som sørger for sikker, uinnskrenket, høyhastighets tilgang til internett."
+        "Den dedikerte VPN-løsningen som sørger for sikker og uinnskrenket høyhastighetstilgang til internett."
       ],
       "The no-cost starter account designed to empower everyone with privacy by default.": [
-        "Gratis startpakkekonto utformet til å styrke alle med personvern som standard."
+        "Den kostnadsfrie startkontoen utformet for å gi alle personvern som standard."
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
-        "Ubegrenset privatliv og mer lagringsplass for opptil 2 personer."
+        "Ubegrenset personvern og mer lagring for opptil 2 personer."
       ]
     },
     "new_plans: title": {
@@ -4467,7 +4512,7 @@
     },
     "new_plans: tooltip": {
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
-        "${ CALENDAR_APP_NAME }: sikre tidsplanen din med ende-til-ende-kryptering. Inkluderer støtte for tilpassede kalendere, kalenderdeling og mer."
+        "${ CALENDAR_APP_NAME }: Sikre tidsplanen din med ende-til-ende-kryptering. Inkluderer støtte for tilpassede kalendere, kalenderdeling og mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
         "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
@@ -4476,31 +4521,31 @@
         "${ DRIVE_APP_NAME }: Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for egendefinerte e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
+        "${ MAIL_APP_NAME }: Sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for tilpassede e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
-        "${ VPN_APP_NAME }: Få tilgang til blokkert innhold og surf privat. Inkluderer ${ serversAndCountries }, høyeste VPN-hastigheter, tilgang til strømmetjenester verden over, skadevare og annonseblokkering, raske BitTorrent-nedlastinger og mer."
+        "${ VPN_APP_NAME }: Få tilgang til blokkert innhold og surf privat. Inkluderer ${ serversAndCountries }, høyeste VPN-hastigheter, tilgang til strømmetjenester verden over, skadelig programvare og annonseblokkering, raske BitTorrent-nedlastinger og mer."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Få tilgang til ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } fra skrivebordets bekvemmelighet."
+        "Få tilgang til ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } enkelt fra skrivebordet."
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
-        "Få tilgang til innhold på strømmetjenester, inkludert Netflix, Disney+ og Prime Video fra hvor som helst."
+        "Få tilgang til innhold på strømmetjenester, inkludert Netflix, Disney+ og Prime Video, fra hvor som helst."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Adresser har full mulighet for sending og mottak. En bruker kan ha flere adresser tilordnet; en enkelt adresse kan imidlertid ikke tilordnes flere brukere."
       ],
       "Allows you to access more than one network at the same time, e.g., stream a film from another country while still getting local search results": [
-        "Tillater deg å koble til flere enn ett nettverk samtidig, f.eks., strøm en fil fra et annet land mens du fortsatt får lokale søkeresultater."
+        "Lar deg få tilgang til mer enn ett nettverk samtidig, for eksempel å strømme en film fra et annet land mens du fortsatt får lokale søkeresultater."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Lar deg sette opp automatiske svar (autosvar) for dine innkommende meldinger"
+        "Lar deg konfigurere automatiske svar (auto-svar) for dine innkommende meldinger"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Fjern automatisk e-poster som er eldre enn 30 dager, fra papirkurven og søppelposten."
+        "Tøm automatisk papirkurv og søppelpost for meldinger eldre enn 30 dager."
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Videresend automatisk e-postmeldinger sendt til ${ MAIL_APP_NAME }-kontoen din til en hvilken som helst annen e-postadresse."
@@ -4509,7 +4554,7 @@
         "Massesending av salgsfremmende eller programmatisk e-post støttes for øyeblikket ikke. Vi anbefaler at du bruker en dedikert e-postleverandør for dette brukstilfellet."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Velg egendefinerte tidspunkter for å bli påminnet om en e-postmelding eller for når meldingen skal ankomme."
+        "Velg tilpassede tidspunkter for å bli påminnet om en e-post eller for at meldingen skal ankomme."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "Opprett flere e-postadresser for dine nettbaserte identiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer, JohnNews@${ domain } for nyhetsabonnement"
@@ -4519,19 +4564,19 @@
         "Opprett opptil ${ n } kalendere eller legg til kalendere fra venner, familie, kollegaer og organisasjoner."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
+        "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familiemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Egendefinerte domener for aliaser, ekstra postbokser, muligheten til å sende e-post fra aliaser og mer"
+        "Egendefinerte domener for aliaser, ekstra innbokser, muligheten til å sende e-post fra aliaser og mer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
-        "Dedikerte servere med dedikerte IP-adresser kan legges til private gateway-servere for å muliggjøre finjustert tilgangskontroll"
+        "Dedikerte tjenere med dedikerte IP-adresser kan legges til private porttjenere for å muliggjøre finjustert tilgangskontroll"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers": [
-        "Forsvarer mot trusler til VPN-personvern ved å overføre internettrafikk gjennom flere servere."
+        "Forsvarer VPN-personvernet mot trusselen ved å overføre internettrafikken din gjennom flere tjenere"
       ],
       "Defends against the threat to VPN privacy by passing your internet traffic through multiple servers.": [
-        "Forsvarer mot trusler til VPN-personvern ved å overføre internettrafikk gjennom flere servere."
+        "Beskytter VPN-personvernet mot trusselen ved å sende internettrafikken din gjennom flere tjenere."
       ],
       "Easily share your calendars with your family, friends, or colleagues": [
         "Del kalenderne dine med familie, venner eller kolleger på en enkel måte."
@@ -4546,7 +4591,7 @@
         "Tving utlogging av brukerøkter når brukerpåloggingsinformasjonen antas å være kompromittert"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-støtte er begrenset til bruk av skrivebordsapper (eks. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME }-Bridge. Skybasert IMAP-integrering er for tiden ikke støttet."
+        "IMAP-støtte er begrenset til bruk av skrivebordsapper (f.eks. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Skybaserte IMAP-integrasjoner støttes for tiden ikke."
       ],
       "Increase or reallocate storage for a user": [
         "Øk eller omfordel lagringsplass for en bruker"
@@ -4555,7 +4600,7 @@
         "Hold planene dine private for deg og familien din med en kryptert kalender."
       ],
       "Keeps you protected by blocking all network connections when you are unexpectedly disconnected from our VPN server.": [
-        "Holder deg beskyttet ved å blokkere alle nettverkstilkoblinger når du uventet kobles fra VPN-serveren vår."
+        "Holder deg beskyttet ved å blokkere alle nettverkstilkoblinger når du uventet kobles fra VPN-tjeneren vår."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
         "Etiketter er enkle merker du kan legge til i meldinger for å gjøre dem enklere å finne eller bruke filtre på."
@@ -4567,19 +4612,19 @@
         "På samme måte som en mappe, er et hvelv en praktisk måte å organisere elementene dine på."
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Lås bedriftens ressurser fra det offentlige internett og gjør dem bare tilgjengelige via dine private gatewayer."
+        "Lås ned bedriftens ressurser fra det offentlige internett og gjør dem bare tilgjengelige via dine private porttjenere"
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
-        "Behandle abonnementet ditt, inkludert tilpasning av planen din. Betalingsmåter akseptert er kredittkort, PayPal, kryptovaluta og bankoverføring."
+        "Administrer abonnementet ditt, inkludert tilpasning av abonnementet. Godkjente betalingsmåter er kredittkort, PayPal, kryptovaluta og bankoverføring."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
-        "På virkedager, motta støtte fra ${ BRAND_NAME }-brukerstøtteteamet innen 24 timer etter forespørsler."
+        "På virkedager kan du motta støtte fra ${ BRAND_NAME }-kundestøtteteamet innen 24 timer etter forespørsler."
       ],
       "One VPN connection allows one device to connect to ${ VPN_APP_NAME } at any given time. For instance, to connect a phone and a laptop to ${ VPN_APP_NAME } at the same time, you need two VPN connections.": [
-        "En VPN-forbindelse tillater en enhet å koble til ${ VPN_APP_NAME }-VPN til enhver tid. For eksempel, for å koble en telefon og en bærbar datamaskiin til ${ VPN_APP_NAME }-VPN på samme tidspunkt, vil du trenge to VPN-forbindelser."
+        "En VPN-forbindelse tillater én enhet å koble til ${ VPN_APP_NAME } til enhver tid. For eksempel trenger du to VPN-forbindelser for å koble en telefon og en bærbar datamaskin til ${ VPN_APP_NAME } samtidig."
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
-        "Mulighet for å se innbokser for ikke-private brukere på samme måte som brukeren, inkludert fullstendige meldings- og kontaktdetaljer."
+        "Mulighet for å se innbokser for ikke-private brukere på samme måte som brukeren, inkludert fullstendige meldings- og kontaktdetaljer"
       ],
       "Organization management tool that lets admins add and remove users, manage their access to ${ BRAND_NAME } services, and perform other tasks.": [
         "Organisasjonsadministrasjonsverktøy som lar administratorer legge til og fjerne brukere, administrere tilgangen deres til ${ BRAND_NAME }-tjenester og utføre andre oppgaver."
@@ -4588,22 +4633,22 @@
         "Vår robuste infrastruktur sikrer at du får tilgang til kontoen din når du trenger den"
       ],
       "Our servers’ hard disks are fully encrypted with multiple password layers so your data is protected even if our hardware is compromised": [
-        "Harddiskene til serverne våre er fullstendig kryptert med flere passordlag, slik at dataene er beskyttet selv om maskinvaren vår blir kompromittert."
+        "Harddiskene til tjenerne våre er fullstendig kryptert med flere passordlag, slik at dataene er beskyttet selv om maskinvaren vår blir kompromittert."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Tilpass e-postsignaturen din med logoer, bilder, ikoner for sosiale medier, koblinger til kontaktinformasjonen din og mer."
+        "Tilpass e-postsignaturen din med logoer, bilder, ikoner for sosiale medier, lenker til kontaktdetaljene dine og mer."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "Telefonstøtte er tilgjengelig fra kundestøtteteamet til ${ BRAND_NAME } i europeisk åpningstid for kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller flere brukere."
+        "Telefonstøtte er tilgjengelig fra kundestøtteteamet til ${ BRAND_NAME } i europeisk kontortid for kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller flere brukere"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Forhindrer at meldinger åpnes av ${ BRAND_NAME } eller tredjeparter. De eneste som kan lese meldingene, er avsenderen og den tiltenkte mottakeren."
       ],
       "Protect every device connected to your WiFi network. It’s also useful if you have devices that do not support VPN settings directly.": [
-        "Beskytt alle enheter som er koblet til WiFi-nettverket. Det er også nyttig hvis du har enheter som ikke støtter VPN-innstillinger direkte."
+        "Beskytt alle enheter som er koblet til Wi-Fi-nettverket. Det er også nyttig hvis du har enheter som ikke støtter VPN-innstillinger direkte."
       ],
       "Protect your family from harmful websites and access our high-speed VPN servers to stream your favorite content": [
-        "Beskytt familien mot skadelige nettsteder og få tilgang til våre høyhastighets VPN-servere for å strømme favorittinnholdet ditt."
+        "Beskytt familien mot skadelige nettsteder og få tilgang til våre høyhastighets-VPN-servere for å strømme favorittinnholdet ditt."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
         "Beskytt den virkelige e-postadressen din mot å bli avslørt eller lekket med aliaser (en tilfeldig generert e-postadresse som videresender e-post til hovedinnboksen din)."
@@ -4612,7 +4657,7 @@
         "Gir det høyeste nivået av kontosikkerhetsbeskyttelse og spesialiststøtte"
       ],
       "Quickly set up out-of-office messages": [
-        "Raskt sette opp fraværsmeldinger"
+        "Konfigurer raskt fraværsmeldinger"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Overfør raskt e-post, kalendere eller kontakter fra hvilken som helst leverandør"
@@ -4624,13 +4669,13 @@
         "Tilbakestill brukerpassord og tilbakestill tofaktorautentisering på brukere"
       ],
       "Route your internet traffic through the Tor network with a single click": [
-        "Rut din internetttrafikk gjennom Tor-nettverket med ett enkeltklikk."
+        "Rut din internettrafikk gjennom Tor-nettverket med ett enkeltklikk."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "Securely share individual items with anyone (even if they don't use ${ PASS_APP_NAME })": [
-        "Del enkeltelementer med hvem som helst på en sikker måte (selv om de ikke bruker ${ PASS_APP_NAME })"
+        "Del enkelte elementer med hvem som helst på en sikker måte (selv om de ikke bruker ${ PASS_APP_NAME })"
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
         "Lagre kontaktenes detaljer på en sikker måte, for eksempel telefonnummer, adresse, bursdag og personlige notater. Nulltilgangskryptering sikrer at selv ${ BRAND_NAME } ikke får tilgang til dem."
@@ -4639,13 +4684,13 @@
         "Se tilgjengeligheten til møtedeltakere og spar tid på å planlegge møter"
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Send e-post til store grupper raskt og enkelt ved å opprette så mange kontaktgrupper du trenger (opptil 100 kontakter per gruppe)."
+        "Send e-post til store grupper raskt og enkelt ved å opprette så mange kontaktgrupper som du trenger (opptil 100 kontakter per gruppe)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Sett opp filtre for automatisk å svare på, sortere og / eller merke e-postene dine"
+        "Konfigurer filtre som automatisk svarer på, sorterer og/eller setter etiketter på e-postene dine"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Del filene eller mappene dine med hvem som helst ved å bruke sikre og delbare koblinger."
+        "Del filene eller mappene dine med hvem som helst ved å bruke sikre og delbare lenker"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP tillater tredjepartstjenester eller enheter å sende e-post gjennom ${ MAIL_APP_NAME }."
@@ -4654,37 +4699,37 @@
         "Spesialdesignet NetShield beskytter enheten din og øker hastigheten på surfingen ved å blokkere annonser, sporere og skadelig programvare."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsplass er delt over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
+        "Lagringsplass er delt på tvers av ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "Lagringsplass er delt mellom ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }. Administratorer kan tildele ulike lagringsmengder til brukere i deres organisasjon"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsplass er delt mellom brukere over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
+        "Lagringsplass er delt mellom brukere på tvers av ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
       ],
       "Support for file-sharing protocols like BitTorrent": [
-        "Støtte for fildelingsprotokoller som BitTorrent."
+        "Støtte for fildelingsprotokoller som BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
         "Last opp bedriftens logo for å tilpasse teamopplevelsen på nettappene til ${ BRAND_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Bruk dine egendefinerte e-post-domeneadresser, f.eks., deg@dittnavn.no."
+        "Bruk egne tilpassede e-postdomeneadresser, f.eks. deg@dittnavn.no."
       ],
       "We keep no session usage logs of what you do online, and we do not log metadata that can compromise your privacy": [
         "Vi lagrer ingen øktbrukslogger over hva du gjør på nettet, og vi logger ikke metadata som kan kompromittere personvernet ditt."
       ],
       "We’re committed to helping customers subject to HIPAA/HITECH regulations safeguard protected health information (PHI). Signed BAAs are available for all ${ BRAND_NAME } for Business customers.": [
-        "Vi er forpliktet til å hjelpe kunder som er underlagt HIPAA/HITECH-forskrifter, med å ivareta beskyttet helseinformasjon (PHI). Signerte BAA-er er tilgjengelige for alle ${ BRAND_NAME } for virksomhetskunder."
+        "Vi er forpliktet til å hjelpe kunder som er underlagt HIPAA/HITECH-forskrifter med å ivareta beskyttet helseinformasjon (PHI). Signerte BAA-er er tilgjengelige for alle ${ BRAND_NAME } for virksomhetskunder."
       ],
       "When connected to our VPN, your DNS queries through our encrypted VPN tunnel, adding to your online privacy and security": [
-        "Når du er koblet til VPN-et vårt, gjør DNS-en din spørringer gjennom den krypterte VPN-tunnelen vår, noe som øker personvernet og sikkerheten din på nettet."
+        "Når du er koblet til VPN-et vårt, går DNS-spørringene dine gjennom den krypterte VPN-tunnelen vår, noe som bidrar til personvernet ditt og sikkerheten din på nettet."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Når du sender til andre ${ MAIL_APP_NAME }-brukere, skjer krypteringen automatisk. Sending til brukere som ikke er ${ MAIL_APP_NAME_TWO }-brukere krever at du angir et passord før sending."
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
-        "Du kan ha mer enn en administrator. Alle administratorere kan legge til og behandle brukere, men kun primæradministratoren har kontroll på fakturering."
+        "Du kan ha mer enn en administrator. Alle administratorer kan legge til og administrere brukere, men kun primæradministratoren har kontroll over faktureringen."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -4693,13 +4738,13 @@
         "${ n } land"
       ],
       "AES 256-bit VPN encryption": [
-        "AES 256-biter VPN-kryptering"
+        "AES 256-bits VPN-kryptering"
       ],
       "Auto-connect": [
-        "Koble til automatisk"
+        "Automatisk tilkobling"
       ],
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Øk lagringsplassen din til totalt ${ bundleStorage } per bruker"
+        "Øk lagringsplassen din til ${ bundleStorage } per bruker"
       ],
       "Browser extension": [
         "Nettleserutvidelse"
@@ -4711,17 +4756,17 @@
         "Sentralt kontrollpanel"
       ],
       "Dedicated server locations in ${ numberOfCountries }+ countries": [
-        "Dedikerte serverplasseringer i ${ numberOfCountries }+ land"
+        "Dedikerte tjenerplasseringer i ${ numberOfCountries }+ land"
       ],
       "Multi-platform support": [
-        "Støtte for mange plattformer"
+        "Støtte for flere plattformer"
       ],
       "Private gateways": [
-        "Private gateway-servere"
+        "Private porttjenere"
       ],
       "Support for ${ n } custom email domain": [
-        "Støtte for ${ n } egendefinert e-postdomene",
-        "Støtte for ${ n } egendefinerte e-postdomener"
+        "Støtte for ${ n } tilpasset e-postdomene",
+        "Støtte for ${ n } tilpassede e-postdomener"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4740,7 +4785,7 @@
         "Avbryt når som helst før ${ cancelDate }."
       ],
       "contact our support team": [
-        "kontakt vår brukerstøtte"
+        "kontakt støtteteamet vårt"
       ],
       "Continue": [
         "Fortsett"
@@ -4752,28 +4797,28 @@
         "hjelpesenter"
       ],
       "If you continue after your trial,": [
-        "Hvis du fortsetter etter prøveperioden,"
+        "Hvis du fortsetter etter prøveversjonen,"
       ],
       "If you need help,": [
         "Hvis du trenger hjelp,"
       ],
       "Once your full subscription starts...": [
-        "Når ditt fulle abonnement starter..."
+        "Når det fulle abonnementet ditt starter..."
       ],
       "to keep using all of the features after your trial ends.": [
-        "for å fortsette å bruke alle funksjonene etter at prøveperioden er over."
+        "for å fortsette å bruke alle funksjonene etter at prøveversjonen er over."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
-        "du kan si opp innen 30 dager og få en forholdsmessig refusjon."
+        "kan du si opp innen 30 dager og få en forholdsmessig refusjon."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
-        "Du kan fortsatt kansellere innen 30 dager og få en forholdsmessig refusjon."
+        "Du kan fortsatt avbryte innen 30 dager og få en forholdsmessig refusjon."
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
-        "Du kan bruke ${ planTitle } til prøveperioden avsluttes, og du blir ikke belastet."
+        "Du kan bruke ${ planTitle } frem til prøveversjonen avsluttes, og du blir ikke belastet."
       ],
       "Your free trial has started": [
-        "Din gratis prøveperiode har startet"
+        "Gratis prøveversjon har startet"
       ]
     },
     "Option": {
@@ -4786,12 +4831,12 @@
         "Sikker hvelvdeling"
       ],
       "Secure vault, item and link sharing": [
-        "Sikker deling av hvelv, elementer og koblinger"
+        "Sikker deling av hvelv, elementer og lenker"
       ]
     },
     "pass_signup_2023: Title": {
       "${ upsellPlanTitle } plan": [
-        "${ upsellPlanTitle } plan"
+        "${ upsellPlanTitle }-abonnement"
       ]
     },
     "pass_signup_2024: Info": {
@@ -4803,13 +4848,13 @@
         "Aktivitetslogg"
       ],
       "Admin panel to manage users and subscription": [
-        "Administrasjonspanel for å administrere brukere og abonnement"
+        "Administratorpanel for å administrere brukere og abonnement"
       ],
       "Advanced account protection": [
         "Avansert kontobeskyttelse"
       ],
       "File attachments (up to 10GB)": [
-        "Filvedlegg (opptil 10 GB)"
+        "Filvedlegg (opptil 10 GB)"
       ],
       "Team policies": [
         "Retningslinjer for teamet"
@@ -4817,7 +4862,7 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Ikke-private brukere kan forfremmes til administrator når de har installasjonsnøkler."
+        "Ikke-private brukere kan forfremmes til administrator når de har konfigurert nøkler."
       ],
       "Organization key does not exist.": [
         "Organisasjonsnøkkel eksisterer ikke."
@@ -4826,7 +4871,7 @@
         "Organisasjonsnøkkelen må aktiveres for å gi administratorrettigheter."
       ],
       "Permission denied, administrator privileges have been restricted.": [
-        "Tillatelse nektet, administratorrettigheter er begrenset."
+        "Tilgang nektet, administratorrettigheter er begrenset."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
         "Private brukere kan bli forfremmet til administrator når de har logget på for første gang."
@@ -4838,7 +4883,7 @@
         "Du må slette alle grupper før du genererer en ny organisasjonsnøkkel"
       ],
       "You must privatize all users before generating a new organization key": [
-        "Du må privatisere alle brukere før genererering av en ny organisasjonsnøkkel."
+        "Du må privatisere alle brukere før generering av en ny organisasjonsnøkkel."
       ],
       "You need access to the organization key to perform this operation.": [
         "Du trenger tilgang til organisasjonsnøkkelen for å utføre denne operasjonen."
@@ -4876,7 +4921,7 @@
     },
     "Payments": {
       "${ formattedPrice } (excl. tax)": [
-        "${ formattedPrice } (ekskl. MVA)"
+        "${ formattedPrice } (ekskl. mva.)"
       ],
       "${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% MVA: ${ taxAmountElement }"
@@ -4885,13 +4930,13 @@
         "${ rate }% MVA: ${ taxAmountElement }"
       ],
       "Amount due after trial on ${ formattedDate }": [
-        "Beløp som forfaller etter prøveperioden på ${ formattedDate }"
+        "Beløp som forfaller etter prøveversjonen på ${ formattedDate }"
       ],
       "Billing Country": [
         "Faktureringsland"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "Ved å bytte sier du deg enig med våre ${ termsLink }."
+        "Ved å bytte sier du deg enig i våre ${ termsLink }."
       ],
       "Card number": [
         "Kortnummer"
@@ -4903,16 +4948,19 @@
         "CVC"
       ],
       "During this time, you will not be able to modify or cancel your subscription. Please wait until your payment is completed before attempting any changes. Thank you for your patience.": [
-        "I løpet av denne tiden vil du ikke kunne endre eller kansellere abonnementet ditt. Vent til betalingen er fullført før du prøver å gjøre noen endringer. Takk for tålmodigheten."
+        "I løpet av denne tiden vil du ikke kunne endre eller avbryte abonnementet ditt. Vennligst vent til betalingen er fullført før du prøver å gjøre noen endringer. Takk for tålmodigheten."
       ],
       "Edit billing address": [
         "Rediger faktureringsadresse"
+      ],
+      "Expiry": [
+        "Utløpsdato"
       ],
       "Got it": [
         "Skjønner"
       ],
       "I'm purchasing as a business": [
-        "Jeg kjøper som en bedrift."
+        "Jeg kjøper som en bedrift"
       ],
       "Including ${ rate }% tax": [
         "Inkludert ${ rate }% MVA"
@@ -4930,19 +4978,19 @@
         "MM/ÅÅ"
       ],
       "More plans are available in other currencies": [
-        "Flere planer er tilgjengelige i andre valutaer"
+        "Flere abonnementer er tilgjengelige i andre valutaer"
       ],
       "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
         "Betal med ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "Betalingsmåte kreves for at abonnementet skal aktiveres etter at prøveperioden er over."
+        "Betalingsmåte kreves for at abonnementet skal aktiveres etter at prøveversjonen er over."
       ],
       "Plan switch is incompatible for the following reasons:": [
-        "Planbytte er ikke kompatibel av følgende årsaker:"
+        "Bytte av abonnement er ikke kompatibelt av følgende årsaker:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Aktiver abonnementet på nytt først for å redusere antall tillegg."
+        "Vennligst aktiver abonnementet på nytt først for å redusere antall tillegg."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "Fornyelsespriser kan endres i henhold til ${ termsAndConditionsLink }."
@@ -4968,14 +5016,14 @@
         "Den spesielt rabatterte prisen er gyldig i ${ couponRedemptions } måneder. Deretter fornyes den automatisk til ${ renewPriceStr } for 1 måned. Du kan avbryte når som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
-        "Spesialrabattprisen gjelder for den første måneden [${ subscriptionLength }].",
+        "Den spesielt rabatterte prisen er gyldig den første ${ subscriptionLength } måneden.",
         "Den spesielt rabatterte prisen er gyldig de første ${ subscriptionLength } månedene."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Den spesielt rabatterte prisen er gyldig den første måneden. Da blir den automatisk fornyet til ${ renewPriceStr } hver måned. Du kan avbryte når som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Den spesielt rabatterte prisen på ${ priceWithDiscount } er gyldig for ${ couponRedemptions } måned. Deretter vil den automatisk bli fornyet til ${ renewPriceStr } for 1 måned. Du kan avbryte når som helst.",
+        "Den spesielt rabatterte prisen på ${ priceWithDiscount } er gyldig i ${ couponRedemptions } måned. Deretter vil den automatisk bli fornyet til ${ renewPriceStr } for 1 måned. Du kan avbryte når som helst.",
         "Den spesielt rabatterte prisen på ${ priceWithDiscount } er gyldig i ${ couponRedemptions } måneder. Deretter vil den automatisk bli fornyet til ${ renewPriceStr } for 1 måned. Du kan avbryte når som helst."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
@@ -4986,20 +5034,20 @@
         "Den spesielt rabatterte prisen på ${ priceWithDiscount } er gyldig den første måneden. Da blir den automatisk fornyet til ${ renewPriceStr } hver måned. Du kan avbryte når som helst."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
-        "Da vil den automatisk bli fornyet til ${ renewPriceStr } for ${ renewalLength } måned. Du kan si opp når som helst.",
-        "Da vil den automatisk bli fornyet til ${ renewPriceStr } for ${ renewalLength } måneder. Du kan si opp når som helst."
+        "Da vil den automatisk bli fornyet til ${ renewPriceStr } for ${ renewalLength } måned. Du kan avbryte når som helst.",
+        "Da vil den automatisk bli fornyet til ${ renewPriceStr } for ${ renewalLength } måneder. Du kan avbryte når som helst."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
         "Denne handlingen utvider det eksisterende abonnementet. Du vil kun bli belastet for de nye tilleggene og den gjenværende tiden av den nåværende faktureringssyklusen. Fornyelsesdatoen for abonnementet ditt vil ikke bli endret."
       ],
       "This offer is not available with your current plan.": [
-        "Dette tilbudet er ikke tilgjengelig med din nåværende plan."
+        "Dette tilbudet er ikke tilgjengelig med ditt nåværende abonnement."
       ],
       "This payment method will become your new default for all future renewals.": [
         "Denne betalingsmåten vil bli din nye standard for alle fremtidige fornyelser."
       ],
       "This subscription can’t be completed right now. Please try again.": [
-        "Dette abonnementet kan ikke fullføres akkurat nå. Prøv igjen."
+        "Dette abonnementet kan ikke fullføres akkurat nå. Vennligst prøv igjen."
       ],
       "Timeout exceeded": [
         "Tidsavbrudd overskredet"
@@ -5011,10 +5059,10 @@
         "Omvendt avgiftsplikt gjelder."
       ],
       "You already have a subscription to this plan.": [
-        "Du har allerede et abonnement på denne planen."
+        "Du har allerede et abonnement på dette."
       ],
       "You already have a subscription to this plan. You can change your subscription on ${ subscriptionPlatform }.": [
-        "Du har allerede et abonnement på denne planen. Du kan endre abonnementet ditt på ${ subscriptionPlatform }."
+        "Du har allerede et abonnement på dette. Du kan endre abonnementet ditt på ${ subscriptionPlatform }."
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
         "Du vil snart bli omdirigert til PayPal for å bekrefte betalingen."
@@ -5031,7 +5079,7 @@
     },
     "Payments.Error": {
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
-        "Kunne ikke initialisere ${ IDEAL_WERO_BRAND_NAME }. Prøv på nytt senere."
+        "Kunne ikke initialisere ${ IDEAL_WERO_BRAND_NAME }. Vennligst prøv igjen senere."
       ],
       "Invalid card number": [
         "Ugyldig kortnummer"
@@ -5043,16 +5091,16 @@
         "Ugyldig sikkerhetskode"
       ],
       "Please enter the account holder name": [
-        "Skriv inn kontoinnehaverens navn"
+        "Vennligst angi kontoinnehaverens navn"
       ],
       "Something went wrong. Please try again later.": [
-        "Noe gikk galt. Prøv på nytt senere."
+        "Noe gikk galt. Vennligst prøv igjen senere."
       ],
       "We are unable to authenticate your payment method. Please choose a different payment method or try again.": [
-        "Vi kan ikke godkjenne betalingsmåten din. Velg en annen betalingsmåte, eller prøv på nytt."
+        "Vi kan ikke autentisere betalingsmåten din. Vennligst velg en annen betalingsmåte eller prøv igjen."
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
-        "Kortet ditt ble avslått. Forsøk et annet kort eller kontakt banken din for å autorisere belastingen."
+        "Kortet ditt ble avslått. Vennligst prøv et annet kort eller kontakt banken din for å autorisere belastningen."
       ]
     },
     "Payments.error": {
@@ -5065,7 +5113,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Ved å bekrefte gir du ${ BRAND_NAME } og Stripe, vår betalingstjenesteleverandør, tillatelse til å innkreve fremtidige betalinger for abonnementet ditt fra denne bankkontoen via SEPA AvtaleGiro, og banken din til å debitere disse betalingene. Første betaling gjøres nå av ${ IDEAL_WERO_BRAND_NAME }. Abonnementet fornyes automatisk inntil du kansellerer. Vi varsler deg før hver innkreving. For innkreving via AvtaleGiro kan du be om refusjon fra banken innen 8 uker etter debiteringsdatoen, i henhold til vilkårene i avtalen med banken din. Dette gjelder ikke for ${ IDEAL_WERO_BRAND_NAME }-betalingen du foretar nå."
+        "Ved å bekrefte gir du ${ BRAND_NAME } og Stripe, vår betalingstjenesteleverandør, tillatelse til å innkreve fremtidige betalinger for abonnementet ditt fra denne bankkontoen via SEPA Direct Debit, og banken din til å debitere disse betalingene. Første betaling gjøres nå av ${ IDEAL_WERO_BRAND_NAME }. Abonnementet fornyes automatisk inntil du avbryter. Vi varsler deg før hver innkreving. For direkte debiteringer kan du be om refusjon fra banken innen 8 uker etter debiteringsdatoen, i henhold til vilkårene i avtalen med banken din. Dette gjelder ikke for ${ IDEAL_WERO_BRAND_NAME }-betalingen du foretar nå."
       ]
     },
     "Payments.info": {
@@ -5086,7 +5134,7 @@
         "Er du sikker på at du vil fortsette?"
       ],
       "If you choose to modify your ${ planTitle } plan, you may lose access to some features.": [
-        "Hvis du velger å endre ${ planTitle }-planen din, kan du miste tilgangen til enkelte funksjoner."
+        "Hvis du velger å endre ${ planTitle }-abonnementet ditt, kan du miste tilgang til enkelte funksjoner."
       ],
       "Keep ${ planTitle }": [
         "Behold ${ planTitle }"
@@ -5095,7 +5143,7 @@
         "Ja, jeg er sikker"
       ],
       "Your plan includes this feature already.": [
-        "Planen din inkluderer denne funksjonen allerede."
+        "Abonnementet ditt inkluderer denne funksjonen allerede."
       ]
     },
     "Payments.plan_name": {
@@ -5114,7 +5162,7 @@
         "Fornyelsesprisen avhenger av faktureringsregion og EIN."
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
-        "Fornyelsesprisen avhenger av faktureringsregionen og VAT-nummeret."
+        "Fornyelsesprisen avhenger av faktureringsregionen og MVA-nummeret."
       ]
     },
     "Payments.Saved payment method details": {
@@ -5130,7 +5178,7 @@
     },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
-        "Ved å bekrefte denne betalingen autoriserer du ${ BRAND_NAME } og Stripe, vår betalingstjenesteleverandør, til å instruere banken din om å debitere kontoen din, og banken din til å debitere kontoen din tilsvarende. Du kan få refusjon innen 8 uker fra belastningsdatoen, i henhold til vilkårene i avtalen din med banken."
+        "Ved å bekrefte denne betalingen autoriserer du ${ BRAND_NAME } og Stripe, vår betalingstjenesteleverandør, til å instruere banken din om å debitere kontoen din tilsvarende. Du kan få refusjon innen 8 uker fra belastningsdatoen, i henhold til vilkårene i avtalen din med banken."
       ],
       "Street address, postal code, and city": [
         "Gateadresse, postnummer og by"
@@ -5138,7 +5186,7 @@
     },
     "Payments.VAT number name": {
       "ABN": [
-        "Australsk bedriftsnummer (ABN)"
+        "ABN"
       ],
       "Add ABN": [
         "Legg til ABN"
@@ -5188,7 +5236,7 @@
         "F.eks. "
       ],
       "Enter a name": [
-        "Skriv inn et navn"
+        "Angi et navn"
       ],
       "Enter a passphrase or leave empty": [
         "Angi en passfrase eller la stå tom"
@@ -5197,7 +5245,7 @@
         "Gavekode"
       ],
       "Main street 12": [
-        "Gatenavn 12"
+        "Storgata 12"
       ],
       "Organization name": [
         "Organisasjonsnavn"
@@ -5206,10 +5254,10 @@
         "Passord"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og inkluder eventuelle feilmeldinger"
+        "Vennligst beskriv problemet og ta med eventuelle feilmeldinger"
       ],
       "Please select a country": [
-        "Velg et land"
+        "Vennligst velg et land"
       ],
       "Please select the main reason": [
         "Velg hovedårsaken"
@@ -5247,6 +5295,9 @@
       "Your organization name": [
         "Organisasjonsnavnet ditt"
       ],
+      "your-organization": [
+        "din-organisasjon"
+      ],
       "yourdomain.com": [
         "dittdomene.no"
       ],
@@ -5264,8 +5315,8 @@
     },
     "Plans": {
       "${ cycle } month": [
-        "${ cycle } måneds",
-        "${ cycle } måneders"
+        "${ cycle } måned",
+        "${ cycle } måneder"
       ]
     },
     "plus_block": {
@@ -5304,18 +5355,18 @@
     },
     "QRCode Reader": {
       "Could not find an available camera on your device": [
-        "Finner ikke et tilgjengelig kamera på enheten din"
+        "Kunne ikke finne et tilgjengelig kamera på enheten din"
       ],
       "Could not run QR code reader": [
-        "Kunne ikke kjøre leseren for QR-kode"
+        "Kunne ikke kjøre QR-kodeleseren"
       ],
       "You need to grant camera permission to be able to activate QRCode scanner": [
-        "Du må gi kameratillatelse for å kunne aktivere QR-kode skanner"
+        "Du må gi kameratillatelse for å kunne aktivere QR-kodeskanneren"
       ]
     },
     "QRCode reader": {
       "Loading QRCode reader": [
-        "Laster inn leseren for QR-kode"
+        "Laster inn QR-kodeleseren"
       ]
     },
     "Receive bitcoin": {
@@ -5360,7 +5411,7 @@
     },
     "Section": {
       "Org setup and account security": [
-        "Konfigurasjon av organisasjon og kontosikkerhet"
+        "Organisasjonsoppsett og kontosikkerhet"
       ]
     },
     "Select search results": {
@@ -5394,7 +5445,7 @@
         "Hvis du logger av uten å tilbakestille passordet ditt, kan du miste tilgangen til kontoen din."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Du vil være i stand til å endre passordet ditt om ${ boldTimeLeft }."
+        "Du vil kunne tilbakestille passordet ditt om ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5420,7 +5471,7 @@
         "Kopier signatur"
       ],
       "Enter or paste the message you want to sign.": [
-        "Skriv eller lim inn meldingen du vil signere."
+        "Angi eller lim inn meldingen du vil signere."
       ],
       "Generate signature": [
         "Generer signatur"
@@ -5458,7 +5509,7 @@
         "Premium ${ appName1 } og ${ appName2 }"
       ],
       "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }": [
-        "Premium ${ appName1 } & ${ appName2 } & ${ appName3 }"
+        "Premium ${ appName1 }, ${ appName2 } og ${ appName3 }"
       ],
       "Secure streaming": [
         "Sikker strømming"
@@ -5480,12 +5531,12 @@
         "Logg på organisasjonen"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du blir omdirigert til din tredjeparts SSO-leverandør."
+        "Du blir omdirigert til SSO-leverandøren din hos en tredjepart."
       ]
     },
     "State": {
       "Canceling your subscription, please wait": [
-        "Kansellerer abonnementet ditt, vent litt"
+        "Sier opp abonnementet ditt, vennligst vent"
       ]
     },
     "Storage": {
@@ -5493,7 +5544,7 @@
         "Oppgrader lagringsplass"
       ],
       "Your current storage:": [
-        "Din gjeldende lagringsplass:"
+        "Gjeldende lagring:"
       ]
     },
     "storage_split: action": {
@@ -5503,7 +5554,7 @@
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "Lagringsplass for data generert av ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, og ${ PASS_SHORT_APP_NAME }."
+        "Lagring for data generert av ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } og ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "Opptil ${ totalStorageSize } lagringsplass for Drive"
@@ -5517,10 +5568,10 @@
         "${ app }-lagring"
       ],
       "${ app } storage used": [
-        "Lagringsplass brukt ${ app }"
+        "Lagring brukt av ${ app }"
       ],
       "${ storage } ${ percentage }% full": [
-        "${ storage } ${ percentage }% full"
+        "${ storage } ${ percentage } % full"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
         "Ved å nedgradere vil du miste følgende fordeler. Er du sikker på at du vil fortsette?"
@@ -5529,29 +5580,29 @@
         "For alle ${ BRAND_NAME }-tjenester"
       ],
       "Storage used": [
-        "Lagringsplass brukt"
+        "Lagring brukt"
       ],
       "You still have **${ daysRemaining }** day left on your **${ currentPlanName }** plan.": [
-        "Du har fortsatt **${ daysRemaining }** dag igjen på din **${ currentPlanName }**-plan.",
-        "Du har fortsatt **${ daysRemaining }** dager igjen på din **${ currentPlanName }**-plan."
+        "Du har fortsatt **${ daysRemaining }** dag igjen på **${ currentPlanName }**-abonnementet ditt.",
+        "Du har fortsatt **${ daysRemaining }** dager igjen på **${ currentPlanName }**-abonnementet ditt."
       ],
       "Your ${ appStorage } is almost full": [
-        "Din ${ appStorage } er nesten full"
+        "${ appStorage } er nesten full"
       ],
       "Your ${ appStorage } is full": [
-        "Din ${ appStorage } er full"
+        "${ appStorage } er full"
       ],
       "Your storage is full": [
-        "Lagringsplassen din er full"
+        "Lagringen er full"
       ],
       "You’ll lose access to ${ gb } storage and priority support.": [
         "Du mister tilgangen til ${ gb } lagring og prioritert støtte."
       ],
       "You’ll lose access to additional storage, email addresses, aliases, calendars, as well as priority support.": [
-        "Du mister tilgang til ekstra lagringsplass, e-postadresser, aliaser, kalendere samt prioritert støtte."
+        "Du mister tilgang til ekstra lagring, e-postadresser, aliaser, kalendere samt prioritert støtte."
       ],
       "You’ll lose access to the highest VPN speed, protection for 10 devices, high-speed streaming, ad-blocker and malware protection, as well as priority support.": [
-        "Du mister tilgang til den høyeste VPN-hastigheten, beskyttelse for 10 enheter, høyhastighets strømming, annonseblokkering og beskyttelse mot skadelig programvare, samt prioritert støtte."
+        "Du mister tilgang til den høyeste VPN-hastigheten, beskyttelse for 10 enheter, høyhastighetsstrømming, annonseblokkering og beskyttelse mot skadelig programvare, samt prioritert støtte."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
         "Du mister tilgangen til ubegrensede pålogginger og notater, ubegrensede hide-my-email-aliaser, 20 hvelv samt prioritert støtte."
@@ -5563,12 +5614,12 @@
         "${ n } gratis VPN-forbindelser per bruker"
       ],
       "${ n } high-speed VPN connection": [
-        "${ n } høyhastighets VPN-tilkobling",
-        "${ n } høyhastighets VPN-tilkoblinger"
+        "${ n } høyhastighets-VPN-tilkobling",
+        "${ n } høyhastighets-VPN-tilkoblinger"
       ],
       "${ n } high-speed VPN connection per user": [
-        "${ n } høyhastighets VPN-tilkobling per bruker",
-        "${ n } høyhastighets VPN-tilkoblinger per bruker"
+        "${ n } høyhastighets-VPN-tilkobling per bruker",
+        "${ n } høyhastighets-VPN-tilkoblinger per bruker"
       ],
       "${ n } VPN connection": [
         "${ n } VPN-tilkobling",
@@ -5590,13 +5641,13 @@
         "Skjønner"
       ],
       "Just sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "Bare logg på din Apple App Store-konto, deretter velg ${ subscriptions }."
+        "Bare logg på Apple App Store-kontoen din og velg deretter ${ subscriptions }."
       ],
       "Just sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Bare logg på din Play Store-konto, deretter klikk ${ subscriptions }."
+        "Bare logg på kontoen din i Play Butikk, og trykk deretter på ${ subscriptions }."
       ],
       "Manage your subscription on ${ subscriptionManager }": [
-        "Administrer abonnementet ditt på ${ subscriptionManager }"
+        "Administrer abonnementet på ${ subscriptionManager }"
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
         "Administrer abonnementene dine på Google Play og Apple App Store"
@@ -5605,10 +5656,10 @@
         "Abonnementer"
       ],
       "Your plan was purchased using an Android app. So to make changes to your plan or update your payment details, you’ll need to go to the Google Play Store.": [
-        "Planen din ble kjøpt med en Android-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Google Play Store."
+        "Abonnementet ditt ble kjøpt med en Android-app. Derfor må du gå til Google Play Butikk for å gjøre endringer i abonnementet eller oppdatere betalingsdetaljene dine."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+        "Abonnementet ditt ble kjøpt via en iOS-app. Derfor må du gå til Apple App Store for å gjøre endringer i abonnementet eller oppdatere betalingsdetaljene."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
@@ -5631,24 +5682,24 @@
     },
     "Subscription reminder": {
       "${ planMaxSpace } storage per user": [
-        "${ planMaxSpace } lagringsplass per bruker"
+        "${ planMaxSpace } lagring per bruker"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } gir deg alle apper, alle funksjoner, tidlig tilgang til nye utgivelser og alt du trenger for å ha kontroll over dataene dine og sikkerheten."
       ],
       "${ planNumberOfDomains } custom email domain": [
-        "${ planNumberOfDomains } egendefinert e-postdomene",
-        "${ planNumberOfDomains } egendefinerte e-postdomener"
+        "${ planNumberOfDomains } tilpasset e-postdomene",
+        "${ planNumberOfDomains } tilpassede e-postdomener"
       ],
       "${ planNumberOfEmails } email address": [
         "${ planNumberOfEmails } e-postadresse",
         "${ planNumberOfEmails } e-postadresser"
       ],
       "Folders, labels, and custom filters": [
-        "Mapper, etiketter og egendefinerte filtre"
+        "Mapper, etiketter og tilpassede filtre"
       ],
       "Priority support": [
-        "Prioritert brukerstøtte"
+        "Prioritert støtte"
       ]
     },
     "Subscription renewal state": {
@@ -5681,7 +5732,7 @@
     },
     "Success": {
       "Billing details updated": [
-        "Faktureringsinformasjon oppdatert"
+        "Faktureringsdetaljer oppdatert"
       ],
       "Code sent to ${ methodTo }": [
         "Kode sendt til ${ methodTo }"
@@ -5690,7 +5741,7 @@
         "Kopiert til utklippstavlen"
       ],
       "Email address copied to clipboard": [
-        "E-post kopiert til utklippstavlen"
+        "E-postadresse kopiert til utklippstavlen"
       ],
       "Payment method added": [
         "Betalingsmåte lagt til"
@@ -5735,7 +5786,7 @@
         "Avbryt"
       ],
       "Cannot use QR Code scanner. Please check browser compatibility": [
-        "Kan ikke bruke QR-kodeskanner. Sjekk nettleserkompatibilitet"
+        "Kan ikke bruke QR-kodeskanner. Vennligst sjekk nettleserkompatibilitet"
       ],
       "Confirm and import": [
         "Bekreft og importer"
@@ -5756,7 +5807,7 @@
         "Papirlommebokmidler ble importert"
       ],
       "Please grant camera permission to use QR Code scanner": [
-        "Gi kameraet tillatelse til å bruke QR-kodeskanner"
+        "Vennligst gi kameraet tillatelse til å bruke QR-kodeskanner"
       ],
       "You receive": [
         "Du mottar"
@@ -5765,7 +5816,7 @@
         "Papirlommeboken din har ingen midler tilgjengelig"
       ],
       "Your paper wallet is not valid. Please check your private key and try again": [
-        "Papirlommeboken din er ikke gyldig. Sjekk din private nøkkel og prøv igjen"
+        "Papirlommeboken din er ikke gyldig. Vennligst sjekk din private nøkkel og prøv igjen"
       ]
     },
     "Tab subscription modal": {
@@ -5805,7 +5856,7 @@
         "Skyldig beløp"
       ],
       "Apply gift code": [
-        "Legg til gavekode"
+        "Bruk gavekode"
       ],
       "Are you sure?": [
         "Er du sikker?"
@@ -5829,7 +5880,10 @@
         "Verifisering av kort"
       ],
       "Collaborate on documents": [
-        "Samarbeid på dokumenter"
+        "Samarbeid om dokumenter"
+      ],
+      "Confirm your subdomain": [
+        "Bekreft underdomenet ditt"
       ],
       "Connect apps and devices": [
         "Koble til apper og enheter"
@@ -5846,14 +5900,20 @@
       "Coupon": [
         "Kupong"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Opprett ${ BRAND_NAME }-subdomenet ditt"
+      ],
       "Currency": [
         "Valuta"
+      ],
+      "Do you already own a domain?": [
+        "Eier du allerede et domene?"
       ],
       "Downgrade account": [
         "Nedgrader kontoen"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Last ned ${ DRIVE_APP_NAME }-appen"
+        "Last ned ${ DRIVE_APP_NAME }-appene"
       ],
       "Edit billing address": [
         "Rediger faktureringsadresse"
@@ -5904,7 +5964,7 @@
         "Betaling mislyktes"
       ],
       "Payment verification": [
-        "Betalingsbekreftelse"
+        "Betalingsverifisering"
       ],
       "Processing...": [
         "Behandler..."
@@ -5925,7 +5985,7 @@
         "Omvendt avgiftsplikt støttes ikke"
       ],
       "Select a plan": [
-        "Velg en plan"
+        "Velg et abonnement"
       ],
       "Set recovery methods": [
         "Angi gjenopprettingsmetoder"
@@ -5964,7 +6024,7 @@
         "Tofaktorautentisering"
       ],
       "Upgrade complete!": [
-        "Oppgradering fullført!"
+        "Oppgradering fullført"
       ],
       "Upload and share files": [
         "Last opp og del filer"
@@ -5973,7 +6033,7 @@
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
       ],
       "Verification failed": [
-        "Bekreftelse mislyktes"
+        "Verifisering mislyktes"
       ],
       "Verify it’s you": [
         "Bekreft at det er deg"
@@ -5985,7 +6045,7 @@
         "Verifiserer betalingen din..."
       ],
       "Wallet": [
-        "Wallet"
+        "Lommebok"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Velkommen til ${ BRAND_NAME } for Business"
@@ -5994,10 +6054,13 @@
         "Du kan nå opprette ubegrenset antall mapper og etiketter"
       ],
       "Your plan": [
-        "Din plan"
+        "Ditt abonnement"
       ],
       "Your shorter address is now ready": [
         "Den kortere adressen din er nå klar"
+      ],
+      "Your subdomain is ready": [
+        "Underdomenet er klart"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -6010,7 +6073,7 @@
         "Legg til en datagjenopprettingsmetode for å låse opp dataene dine hvis du glemmer passordet ditt."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Legg til en e-postadresse eller telefon for gjenoppretting slik at du kan tilbakestille passordet ditt hvis du glemmer det."
+        "Legg til en gjenopprettings-e-post eller telefon slik at du kan tilbakestille passordet ditt hvis du glemmer det."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
         "Lag en gjenopprettingsfrase slik at du kan gjenopprette dataene dine hvis du glemmer passordet ditt."
@@ -6025,10 +6088,10 @@
         "Øyeblikkelig KI-assistanse, menneskelig ekspert er klar!"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Noen av dataene dine er låst. Bruk en gjenopprettingsmetode for å låse de opp."
+        "Noen av dataene dine er låst. Bruk en gjenopprettingsmetode for å låse dem opp."
       ],
       "The new subscription cycle starts on ${ formattedTime }": [
-        "Den nye abonnementssyklusen starter ${ formattedTime }"
+        "Den nye abonnementssyklusen starter ${ formattedTime }."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
         "Gjenopprettingsfilen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
@@ -6042,7 +6105,7 @@
         "${ LUMO_APP_NAME }: KI-assistent som respekterer personvernet ditt"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: sikre pålogginger på alle dine enheter. Inkluderer ubegrenset antall aliaser, deling, integrert 2FA og mer."
+        "${ PASS_APP_NAME }: Sikre pålogginger på alle dine enheter. Inkluderer ubegrenset antall aliaser, deling, integrert 2FA og mer."
       ]
     },
     "Unknown sender": {
@@ -6068,7 +6131,7 @@
         "Navn"
       ],
       "Not a Bitcoin via Email transaction.": [
-        "Ikke en Bitcoin via e-post-transaksjon."
+        "Ikke en Bitcoin via e-posttransaksjon."
       ],
       "Save as a contact": [
         "Lagre som en kontakt"
@@ -6094,10 +6157,10 @@
         "Medlemsaktivering ufullstendig"
       ],
       "Organization key must be activated to request data access": [
-        "Organisasjonsnøkkel må være aktivert for å be om datatilgang"
+        "Organisasjonsnøkkel må være aktivert for å be om datatilgang."
       ],
       "The user must have an address to request data access": [
-        "Brukeren må ha en adresse for å be om datatilgang"
+        "Brukeren må ha en adresse for å be om datatilgang."
       ]
     },
     "user_modal": {
@@ -6105,7 +6168,10 @@
         "Denne brukeren får administratorrettigheter neste gang brukeren logger på."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Oppgrader til en støttet plan for å bruke administratorroller."
+        "Oppgrader til et støttet abonnement for å bruke administratorroller."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Du kan ikke endre rollen som organisasjonsadministrator mens du er logget på som en annen bruker. Logg på din egen konto for å endre den."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Du kan ikke endre dine egne roller. Be en annen administrator om å endre dem."
@@ -6135,13 +6201,13 @@
         "10 år"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Et nivå av ${ VPN_APP_NAME }-servere med høyere kapasitet: langt færre deler hver server, og de bruker IP-adresser som eies av ${ BRAND_NAME }. Hurtigtilkobling velger dem automatisk der de er tilgjengelige."
+        "Et nivå med ${ VPN_APP_NAME }-tjenere som har høyere kapasitet: langt færre personer deler hver enkelt, og de bruker IP-adresser som eies av ${ BRAND_NAME }. Hurtigtilkobling velger dem automatisk der de er tilgjengelige."
       ],
       "Calendars": [
         "Kalendere"
       ],
       "Custom email domains": [
-        "Egendefinerte e-postdomener"
+        "Tilpassede e-postdomener"
       ],
       "Email addresses": [
         "E-postadresser"
@@ -6165,7 +6231,7 @@
         "Tidligere versjoner"
       ],
       "Storage": [
-        "Lagringsplass"
+        "Lagring"
       ],
       "Subscribers only": [
         "Kun abonnenter"
@@ -6174,10 +6240,10 @@
         "Ultra-servere"
       ],
       "Ultra servers, reserved for you": [
-        "Ultra-servere, reservert for deg"
+        "Ultra-tjenere, reservert for deg"
       ],
       "Unlimited": [
-        "Unlimited"
+        "Ubegrenset"
       ],
       "Up to ${ limit }": [
         "Opptil ${ limit }"
@@ -6200,7 +6266,7 @@
         "Det er for dyrt"
       ],
       "Other": [
-        "Annen"
+        "Annet"
       ]
     },
     "VPN Plan Feature": {
@@ -6221,8 +6287,8 @@
         "${ numberOfCountries } land"
       ],
       "${ numberOfServers } across ${ numberOfCountries } country": [
-        "${ numberOfServers } over ${ numberOfCountries } land",
-        "${ numberOfServers } over ${ numberOfCountries }+ land"
+        "${ numberOfServers } i ${ numberOfCountries } land",
+        "${ numberOfServers } i ${ numberOfCountries }+ land"
       ],
       "${ numberOfServers } in ${ numberOfCountries } country": [
         "${ numberOfServers } i ${ numberOfCountries } land",
@@ -6247,12 +6313,12 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Tilgang til Secure Core-servere, raske P2P/BitTorrent-nedlastinger, Tor over VPN og mer."
+        "Tilgang til Secure Core-tjenere, raske P2P/BitTorrent-nedlastinger, Tor over VPN og mer."
       ]
     },
     "Wallet": {
       "An error occurred whilst syncing your wallet. Please try again.": [
-        "Det oppstod en feil under synkronisering av lommeboken. Prøv igjen."
+        "Det oppstod en feil under synkronisering av lommeboken. Vennligst prøv igjen."
       ],
       "Close": [
         "Lukk"
@@ -6267,7 +6333,7 @@
         "Synkroniserer nye data"
       ],
       "Your browser or device software does not support ${ WALLET_APP_NAME }. Please update your browser or device. Alternatively, you can use one of our mobile apps.": [
-        "Nettleseren eller enhetsprogramvaren støtter ikke ${ WALLET_APP_NAME }. Oppdater nettleseren eller enheten din. Alternativt kan du bruke en av våre mobilapper."
+        "Nettleseren eller enhetsprogramvaren støtter ikke ${ WALLET_APP_NAME }. Vennligst oppdater nettleseren eller enheten din. Alternativt kan du bruke en av våre mobilapper."
       ]
     },
     "Wallet Account": {
@@ -6296,7 +6362,7 @@
         "Tilpasset indeks"
       ],
       "Error adding account to wallet. Please try again.": [
-        "Feil ved å legge til konto i lommeboken. Prøv igjen."
+        "Feil ved å legge til konto i lommeboken. Vennligst prøv igjen."
       ],
       "If you want to receive Bitcoin via Email with multiple email addresses, then you need to create a wallet account for each email.": [
         "Hvis du vil motta Bitcoin via e-post med flere e-postadresser, må du opprette en lommebokkonto for hver e-post."
@@ -6305,7 +6371,7 @@
         "Navn"
       ],
       "Savings for holiday": [
-        "Besparelser til ferien"
+        "Sparing til ferien"
       ],
       "Your account was successfully created": [
         "Kontoen din ble opprettet"
@@ -6336,18 +6402,18 @@
     },
     "Wallet buy": {
       "Missing bitcoin address. Please refresh and try again or contact support": [
-        "Manglende bitcoin-adresse. Oppdater og prøv igjen eller kontakt kundestøtte"
+        "Manglende Bitcoin-adresse. Vennligst oppdater og prøv igjen, eller kontakt kundestøtte."
       ],
       "Missing country. Please refresh and try again or contact support": [
-        "Manglende land. Oppdater og prøv igjen eller kontakt kundestøtte"
+        "Manglende land. Vennligst oppdater og prøv igjen, eller kontakt kundestøtte."
       ],
       "Missing quote. Please refresh and try again or contact support": [
-        "Manglende tilbud. Oppdater og prøv igjen eller kontakt kundestøtte"
+        "Manglende tilbud. Vennligst oppdater og prøv igjen, eller kontakt kundestøtte."
       ]
     },
     "wallet dashboard": {
       "You need to have a positive bitcoin balance with sufficient funds to transact": [
-        "Du må ha en positiv bitcoin-saldo med tilstrekkelige midler til å handle"
+        "Du må ha en positiv bitcoin-saldo med tilstrekkelige midler til å gjennomføre transaksjoner"
       ]
     },
     "Wallet dashboard": {
@@ -6372,7 +6438,7 @@
     },
     "Wallet deletion": {
       "Are you sure you want to delete \"${ wallet.Wallet.Name }\"": [
-        "Er du sikker du ønsker å slette ${ wallet.Wallet.Name }\"?"
+        "Er du sikker på at du vil slette «${ wallet.Wallet.Name }»"
       ],
       "Are you sure you want to delete this wallet": [
         "Er du sikker på at du vil slette denne lommeboken?"
@@ -6392,7 +6458,7 @@
         "Sikre lommeboken din"
       ],
       "Set up 2FA to secure your account": [
-        "Sett opp 2FA for å sikre kontoen din"
+        "Konfigurer 2FA for å sikre kontoen din"
       ]
     },
     "Wallet header": {
@@ -6400,10 +6466,10 @@
         "Sikre lommeboken din"
       ],
       "The passphrase is incorrect. Please try again.": [
-        "Passordfrasen er feil. Prøv igjen."
+        "Passfrasen er feil. Vennligst prøv igjen."
       ],
       "This wallet needs a passphrase to be used.": [
-        "Denne lommeboken trenger en passordfrase for å kunne brukes."
+        "Denne lommeboken trenger en passfrase for å kunne brukes."
       ],
       "Upgrade": [
         "Oppgrader"
@@ -6415,7 +6481,7 @@
         "Se mottaksadresser"
       ],
       "We are having trouble opening your wallet. Please refresh the page or try again later.": [
-        "Vi har problemer med å åpne lommeboken din. Oppdater siden eller prøv igjen senere."
+        "Vi har problemer med å åpne lommeboken din. Vennligst oppdater siden eller prøv igjen senere."
       ]
     },
     "Wallet import": {
@@ -6425,21 +6491,21 @@
     },
     "Wallet info": {
       "This fee incentivizes Bitcoin miners to include your transaction in the blockchain. None of the fee goes to ${ BRAND_NAME }.": [
-        "Denne avgiften gir Bitcoin-utvinnere insentiv til å inkludere transaksjonen din i blokkjeden. Ingen av avgiftene går til ${ BRAND_NAME }."
+        "Denne avgiften gir Bitcoin-utvinnere et insentiv til å inkludere transaksjonen din i blokkjeden. Ingen del av avgiften går til ${ BRAND_NAME }."
       ]
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "En passordfrase for lommeboken er et ekstra passord du oppretter for å legge til sikkerhet i lommeboken din for kryptovaluta. Det fungerer sammen med gjenopprettingsfrasen din. Oppbevar den trygt, siden å miste den kan låse deg ute av lommeboken."
+        "En passfrase for lommeboken er et ekstra passord du oppretter for å legge til sikkerhet i lommeboken din for kryptovaluta. Den fungerer sammen med gjenopprettingsfrasen din. Oppbevar den trygt, siden å miste den kan låse deg ute av lommeboken."
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
-        "En lommebokgjenopprettingsfrase er en sekvens på 12 til 24 ord generert av lommeboken din. Den fungerer som hovednøkkelen din, slik at du kan få tilbake pengene dine. Oppbevar det trygt og del det aldri siden det gir tilgang til pengene dine."
+        "En gjenopprettingsfrase for lommeboken er en sekvens på 12 til 24 ord generert av lommeboken din. Den fungerer som en hovednøkkel og lar deg gjenopprette midlene dine. Oppbevar den trygt og del den aldri, da den gir tilgang til midlene dine."
       ],
       "What’s a wallet passphrase?": [
-        "Hva er en passordfrase for lommeboken?"
+        "Hva er en passfrase for lommeboken?"
       ],
       "What’s a wallet seed phrase?": [
-        "Hva er en lommebokgjenopprettingsfrase?"
+        "Hva er en gjenopprettingsfrase for lommeboken?"
       ]
     },
     "Wallet invite": {
@@ -6468,7 +6534,7 @@
         "Ikke nå"
       ],
       "Please let them know to check their email and follow the instruction to set up their ${ WALLET_APP_NAME } with Bitcoin via Email.": [
-        "Gi dem beskjed om å sjekke e-posten deres og følg instruksjonene for å sette opp ${ WALLET_APP_NAME } med Bitcoin via e-post."
+        "Vennligst gi dem beskjed om å sjekke e-posten deres og følge instruksjonen for å konfigurere deres ${ WALLET_APP_NAME } med Bitcoin via e-post."
       ],
       "Send invite email now": [
         "Send invitasjons-e-post nå"
@@ -6480,7 +6546,7 @@
         "Denne e-postadressen kan motta Bitcoin via e-post"
       ],
       "Warning: the recipient will not be able to send Bitcoin via Email to this email.": [
-        "Advarsel: Mottakeren kan ikke sende Bitcoin via e-post til denne e-postadressen"
+        "Advarsel: Mottakeren kan ikke sende Bitcoin via e-post til denne e-postadressen."
       ],
       "You need to select an email to send from": [
         "Du må velge en e-postadresse du vil sende fra"
@@ -6499,16 +6565,16 @@
     },
     "Wallet passphrase": {
       "Fingerprint doesn't match stored one": [
-        "Fingeravtrykk samsvarer ikke med lagret fingeravtrykk"
+        "Fingeravtrykket samsvarer ikke med det lagrede"
       ],
       "My wallet passphrase": [
-        "Passordfrasen for lommeboken min"
+        "Passfrasen til lommeboken"
       ],
       "To use this wallet, you need to input the passphrase": [
-        "For å få tilgang til denne lommeboken, må du skrive inn passordfrasen"
+        "For å bruke denne lommeboken må du skrive inn passfrasen"
       ],
       "Wallet passphrase": [
-        "Passfrase til Wallet"
+        "Passfrase for lommebok"
       ]
     },
     "Wallet preference": {
@@ -6564,10 +6630,10 @@
         "For de fleste spiller dette ingen rolle fordi de mottar BTC fra folk de stoler på. Men hvis du er bekymret for dette, kan du opprette en ny BTC-konto slik at den nye BTC du mottar skilles fra din eksisterende BTC."
       ],
       "My super account": [
-        "Min super konto"
+        "Min superkonto"
       ],
       "My super wallet": [
-        "Min super lommebok"
+        "Min superlommebok"
       ],
       "Name": [
         "Navn"
@@ -6579,7 +6645,7 @@
         "Vis offentlig nøkkel (XPUB)"
       ],
       "The Bitcoin blockchain is public, meaning every transaction is publicly visible. However, Bitcoin addresses are pseudonymous, meaning the sender and recipient identities are generally unknown.": [
-        "Bitcoin-blokkjeden er offentlig, noe som betyr at hver transaksjon er offentlig synlig. Bitcoin-adresser er imidlertid pseudonyme, noe som betyr at avsender- og mottakeridentiteten generelt er ukjent."
+        "Bitcoin-blokkjeden er offentlig, noe som betyr at hver transaksjon er offentlig synlig. Bitcoin-adresser er imidlertid pseudonyme, noe som betyr at avsender- og mottakeridentitetene generelt er ukjente."
       ],
       "View more": [
         "Vis mer"
@@ -6596,16 +6662,16 @@
     },
     "Wallet preferences": {
       "creating a new BTC account": [
-        "oppretter en ny BTC-konto"
+        "å opprette en ny BTC-konto"
       ],
       "Default currency": [
-        "Standard valuta"
+        "Standardvaluta"
       ],
       "For better privacy, we recommend ${ walletAccountCreation } for receiving Bitcoin via Email. ${ learnMore }.": [
         "For bedre personvern anbefaler vi ${ walletAccountCreation } for å motta Bitcoin via e-post. ${ learnMore }."
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Local currency": [
         "Lokal valuta"
@@ -6614,7 +6680,7 @@
         "Motta Bitcoin via e-post"
       ],
       "Select your currency": [
-        "Velg din valuta"
+        "Velg valuta"
       ]
     },
     "Wallet Receive": {
@@ -6637,10 +6703,10 @@
         "Motta til"
       ],
       "To prevent a large gap, generating new addresses has been disabled. You can either use this address or a previously generated one": [
-        "For å unngå for store gap, har generering av nye adresser blitt deaktivert. Du kan bruke enten denne adressen eller en tidligere generert adresse"
+        "For å unngå et for stort gap, har generering av nye adresser blitt deaktivert. Du kan bruke enten denne adressen eller en tidligere generert adresse."
       ],
       "To prevent a large gap, you should either use this address or a previously generated one": [
-        "For å unngå for store gap, må du bruke enten denne adressen eller en tidligere generert adresse."
+        "For å unngå et for stort gap, bør du bruke enten denne adressen eller en tidligere generert adresse."
       ]
     },
     "Wallet receive": {
@@ -6680,13 +6746,13 @@
         "Fremskynd transaksjon"
       ],
       "Boost transaction priority": [
-        "Fremskynd transaksjonsprioritet"
+        "Øk transaksjonsprioritet"
       ],
       "By increasing the network fee, you can prioritize your transaction's speed, helping it get processed and confirmed faster.": [
         "Ved å øke nettverksavgiften kan du prioritere transaksjonens hastighet, slik at den blir behandlet og bekreftet raskere."
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
-        "Kan ikke bruke QR-kodeskanner. Sjekk nettleserkompatibilitet"
+        "Kan ikke bruke QR-kodeskanner. Vennligst sjekk nettleserkompatibilitet"
       ],
       "Confirm": [
         "Bekreft"
@@ -6701,7 +6767,7 @@
         "Kunne ikke opprette PSBT"
       ],
       "Could not speed up transaction. Please sync your wallet and try again": [
-        "Kunne ikke fremskynde transaksjonen. Synkroniser lommeboken og prøv igjen"
+        "Kunne ikke fremskynde transaksjonen. Vennligst synkroniser lommeboken og prøv igjen"
       ],
       "Current fee": [
         "Gjeldende avgift"
@@ -6728,7 +6794,7 @@
         "Lav prioritet"
       ],
       "Max recipients per transaction limit reached (${ MAX_RECIPIENTS_PER_TRANSACTIONS })": [
-        "Maksimalt antall mottakere per transaksjonsgrense nådd (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
+        "Grensen for maksimalt antall mottakere per transaksjon er nådd (${ MAX_RECIPIENTS_PER_TRANSACTIONS })"
       ],
       "Median priority": [
         "Middels prioritet"
@@ -6746,13 +6812,13 @@
         "Normal"
       ],
       "One of recipient's amount is below minimum value": [
-        "En av mottakerens beløp er under minimumsverdien"
+        "Ett av mottakerens beløp er under minimumsverdien"
       ],
       "Please grant camera permission to use QRCode scanner": [
-        "Gi kameraet tillatelse til å bruke QR-kodeskanner"
+        "Vennligst gi tillatelse til å bruke kameraet for å bruke QR-kodeskanneren"
       ],
       "Please setup an email address in your account settings in order to send messages": [
-        "Konfigurer en e-postadresse i kontoinnstillingene dine for å sende meldinger"
+        "Vennligst konfigurer en e-postadresse i kontoinnstillingene dine for å sende meldinger"
       ],
       "Recent recipients": [
         "Nylige mottakere"
@@ -6767,16 +6833,16 @@
         "Mottakere"
       ],
       "Remove email": [
-        "Fjern e-postadresse"
+        "Fjern e-post"
       ],
       "Review": [
         "Gjennomgå"
       ],
       "Send all": [
-        "Send alle"
+        "Send alt"
       ],
       "The transaction could not be sent. Please try again later": [
-        "Transaksjonen kunne ikke sendes. Forsøk igjen senere"
+        "Transaksjonen kunne ikke sendes. Vennligst prøv igjen senere."
       ],
       "Transaction was successfully boosted": [
         "Transaksjonen fikk høyere prioritet"
@@ -6800,7 +6866,7 @@
         "Du har ikke nok BTC på denne kontoen til å finansiere transaksjonen og den nødvendige nettverksavgiften på ${ feesToReserveElement }."
       ],
       "You do not have enough funds. Please choose a lower network fee and try again": [
-        "Du har ikke nok midler. Velg en lavere nettverksavgift og prøv igjen"
+        "Du har ikke nok midler. Vennligst velg en lavere nettverksavgift og prøv igjen"
       ],
       "Your Bitcoin is on its way!": [
         "Din Bitcoin er på vei!"
@@ -6815,7 +6881,7 @@
     },
     "Wallet Send": {
       "Could not broadcast transaction. Please sync your wallet and try again": [
-        "Kunne ikke kringkaste transaksjonen. Synkroniser lommeboken og prøv igjen"
+        "Kunne ikke kringkaste transaksjonen. Vennligst synkroniser lommeboken og prøv igjen"
       ],
       "Could not sign transaction": [
         "Kunne ikke signere transaksjonen"
@@ -6832,16 +6898,16 @@
         "Kontoen ble slettet"
       ],
       "An error occurred while modifying with your Bitcoin via Email address. Please check details and try again.": [
-        "Det oppstod en feil under endring med Bitcoin via e-postadresse. Sjekk detaljer og prøv igjen."
+        "Det oppstod en feil ved endring av Bitcoin via e-postadressen din. Vennligst sjekk detaljene og prøv igjen."
       ],
       "Bitcoin via Email": [
         "Bitcoin via e-post"
       ],
       "Browser storage cleared. Please refresh the page": [
-        "Nettleserlagring ryddet. Oppdater siden"
+        "Nettleserlagring ryddet. Vennligst oppdater siden"
       ],
       "Could not fill the pool after email address addition": [
-        "Kunne ikke fylle utvalget etter tilføyelse av e-postadresse"
+        "Kunne ikke fylle adressepoolen etter at e-postadressen ble lagt til"
       ],
       "Could not fill the pool after email address replacement": [
         "Kunne ikke fylle utvalget etter bytte av e-postadresse"
@@ -6850,10 +6916,10 @@
         "Opprett ny e-postadresse"
       ],
       "Email address could not be added. Please try again.": [
-        "E-postadressen kunne ikke legges til. Prøv igjen."
+        "E-postadressen kunne ikke legges til. Vennligst prøv igjen."
       ],
       "Email address could not be removed. Please try again.": [
-        "E-postadressen kunne ikke fjernes. Prøv igjen."
+        "E-postadressen kunne ikke fjernes. Vennligst prøv igjen."
       ],
       "Email address has been added": [
         "E-postadressen er lagt til"
@@ -6865,16 +6931,16 @@
         "E-postadressen er erstattet"
       ],
       "Fiat currency could not be updated. Please try again.": [
-        "Fiat-valutaen kunne ikke oppdateres. Prøv igjen."
+        "Fiat-valutaen kunne ikke oppdateres. Vennligst prøv igjen."
       ],
       "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
         "Koble en e-post til denne lommebokkontoen slik at andre ${ WALLET_APP_NAME }-brukere enkelt kan sende bitcoin til e-posten din."
       ],
       "New fiat currency applied": [
-        "Ny fiat-valuta brukt"
+        "Ny fiat-valuta er tatt i bruk"
       ],
       "Preferred bitcoin unit could not be changed. Please try again.": [
-        "Foretrukket bitcoin-enhet kunne ikke endres. Prøv igjen."
+        "Foretrukket bitcoin-enhet kunne ikke endres. Vennligst prøv igjen."
       ],
       "Preferred bitcoin unit was changed": [
         "Foretrukket bitcoin-enhet ble endret"
@@ -6886,19 +6952,19 @@
         "Velg denne adressen"
       ],
       "Wallet account could not be deleted. Please try again.": [
-        "Lommebokkontoen kunne ikke slettes. Prøv igjen."
+        "Lommebokkontoen kunne ikke slettes. Vennligst prøv igjen."
       ],
       "Wallet account name could not be changed. Please try again.": [
-        "Lommebokkontonavnet kunne ikke endres. Prøv igjen."
+        "Lommebokkontonavnet kunne ikke endres. Vennligst prøv igjen."
       ],
       "Wallet could not be deleted. Please try again.": [
-        "Lommeboken kunne ikke slettes. Prøv igjen."
+        "Lommeboken kunne ikke slettes. Vennligst prøv igjen."
       ],
       "Wallet name changed": [
         "Lommeboknavn endret"
       ],
       "Wallet name could not be changed. Please try again.": [
-        "Lommeboknavnet kunne ikke endres. Prøv igjen."
+        "Lommeboknavnet kunne ikke endres. Vennligst prøv igjen."
       ],
       "Wallet was deleted": [
         "Lommeboken ble slettet"
@@ -6911,13 +6977,13 @@
     },
     "Wallet setup": {
       "A passphrase acts as a second password. It cannot be changed or added later. Back it up safely to unlock your wallet each time you log in.": [
-        "En passordfrase fungerer som et ekstra passord. Den kan ikke endres eller legges til senere. Sikkerhetskopier den trygt for å låse opp lommeboken hver gang du logger på."
+        "En passfrase fungerer som et andre passord. Den kan ikke endres eller legges til senere. Sikkerhetskopier den trygt for å låse opp lommeboken hver gang du logger på."
       ],
       "Add a passphrase": [
-        "Legg til en passordfrase"
+        "Legg til en passfrase"
       ],
       "Add a passphrase (optional)": [
-        "Legg til en passordfrase (valgfritt)"
+        "Legg til en passfrase (valgfritt)"
       ],
       "Bitcoin via Email": [
         "Bitcoin via e-post"
@@ -6929,7 +6995,7 @@
         "Bekreft"
       ],
       "Confirm Passphrase": [
-        "Bekreft passordfrase"
+        "Bekreft passfrase"
       ],
       "Create new wallet": [
         "Opprett ny lommebok"
@@ -6938,22 +7004,22 @@
         "Hvis du sletter denne lommeboken, fjernes alle dataene fra ${ BRAND_NAME } sine servere. Du kan gjenopprette lommeboken på et senere tidspunkt ved å bruke gjenopprettingsfrasen."
       ],
       "Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover the wallet by reactivating the keys used during wallet creation in your account.": [
-        "Hvis du sletter denne lommeboken, fjernes alle dataene fra ${ BRAND_NAME }s servere. Du kan gjenopprette lommeboken ved å reaktivere nøklene som ble brukt under opprettelsen av lommeboken på kontoen."
+        "Hvis du sletter denne lommeboken, fjernes alle dataene fra ${ BRAND_NAME } sine servere. Du kan gjenopprette lommeboken ved å reaktivere nøklene som ble brukt under opprettelsen av lommeboken på kontoen."
       ],
       "Done": [
-        "Fullført"
+        "Ferdig"
       ],
       "Email address could not be linked to wallet account. Please try again.": [
-        "E-postadressen kunne ikke kobles til lommebokkontoen. Prøv igjen."
+        "E-postadressen kunne ikke kobles til lommebokkontoen. Vennligst prøv igjen."
       ],
       "Error creating your wallet account. Please try again.": [
-        "Feil ved oppretting av lommebokkontoen. Prøv igjen."
+        "Feil ved oppretting av lommebokkontoen. Vennligst prøv igjen."
       ],
       "Give a name to this wallet": [
         "Gi denne lommeboken et navn"
       ],
       "Import": [
-        "Importér"
+        "Importer"
       ],
       "Import wallet": [
         "Importer lommebok"
@@ -6962,28 +7028,28 @@
         "Inviter en venn"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "My wallet had a passphrase": [
-        "Lommeboken min hadde en passordfrase"
+        "Lommeboken min hadde en passfrase"
       ],
       "Name": [
         "Navn"
       ],
       "Never give them to anyone else. ${ BRAND_NAME } will never ask you for them. Write them down carefully and hide it in a safe place.": [
-        "Gi dem aldri til noen andre. ${ BRAND_NAME } vil aldri be deg om dem. Skriv dem nøye ned og gjem det på et trygt sted."
+        "Gi dem aldri til noen andre. ${ BRAND_NAME } vil aldri be deg om dem. Skriv dem nøye ned og skjul dem på et trygt sted."
       ],
       "Not now": [
         "Ikke nå"
       ],
       "Passphrase": [
-        "Passordfrase"
+        "Passfrase"
       ],
       "Pick a default currency so we can display the value of your Bitcoin transactions using the latest market data at transaction time.": [
         "Velg en standardvaluta slik at vi kan vise verdien av Bitcoin-transaksjonene dine ved å bruke de nyeste markedsdataene på transaksjonstidspunktet."
       ],
       "Please transfer your bitcoins to another wallet before deleting. Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover this wallet at a later stage using the seed phrase.": [
-        "Overfør bitcoins til en annen lommebok før du sletter. Hvis du sletter denne lommeboken, fjernes alle dataene fra ${ BRAND_NAME }s servere. Du kan gjenopprette denne lommeboken på et senere tidspunkt ved å bruke gjenopprettingsfrasen."
+        "Vennligst overfør bitcoins til en annen lommebok før du sletter. Hvis du sletter denne lommeboken, fjernes alle dataene fra ${ BRAND_NAME } sine servere. Du kan gjenopprette denne lommeboken på et senere tidspunkt ved å bruke gjenopprettingsfrasen."
       ],
       "Primary account": [
         "Primærkonto"
@@ -7007,7 +7073,7 @@
         "Vis gjenopprettingsfrase for lommebok"
       ],
       "Wallet could not be created. Please try again.": [
-        "Lommebok kunne ikke opprettes. Prøv igjen."
+        "Lommebok kunne ikke opprettes. Vennligst prøv igjen."
       ],
       "Wallet seed phrase": [
         "Lommebokgjenopprettingsfrase"
@@ -7016,28 +7082,28 @@
         "Kontrollsummen for gjenopprettingsfrasen for lommeboken er ugyldig. Vi aksepterer kun BIP39-gjenopprettingsfraser og støtter ikke Electrum-fraser."
       ],
       "Wallet seed phrase contains an unknown word: ${ word }. We only support the BIP39 English word list.": [
-        "Lommebokens gjenopprettingsfrase inneholder et ukjent ord: ${ word }. Vi støtter bare BIP39 engelsk ordliste."
+        "Lommebokens gjenopprettingsfrase inneholder et ukjent ord: ${ word }. Vi støtter bare den engelske ordlisten for BIP39."
       ],
       "Wallet seed phrase encode the private key that controls your digital assets.": [
         "En lommeboks gjenopprettingsfrase koder den private nøkkelen som kontrollerer dine digitale eiendeler."
       ],
       "Wallet seed phrase entropy is invalid. It should be between 128 and 256 bits in length.": [
-        "Entropi- eller tilfeldighetsnivået for lommebokgjenopprettingsfrasen er ugyldig. Den må være mellom 128 og 256 biter."
+        "Entropien i lommebokens gjenopprettingsfrase er ugyldig. Den skal være mellom 128 og 256 biter."
       ],
       "Wallet seed phrase is incorrect. Please check it and try again.": [
-        "Lommebokens gjenopprettingsfrase er feil. Sjekk dette og prøv igjen."
+        "Lommebokens gjenopprettingsfrase er feil. Vennligst sjekk den og prøv igjen."
       ],
       "Wallet seed phrase language is not supported.": [
         "Språket for lommebokens gjenopprettingsfrase støttes ikke."
       ],
       "Wallet seed phrase length is invalid. It should be between 12 and 24 words.": [
-        "Lengden på gjenopprettingsfrasen for lommeboken er ugyldig. Den skal være på mellom 12 og 24 ord."
+        "Lengden på gjenopprettingsfrasen for lommeboken er ugyldig. Den skal være mellom 12 og 24 ord."
       ],
       "Wallet setup": [
         "Lommebokoppsett"
       ],
       "What's a wallet passphrase?": [
-        "Hva er en passordfrase for lommeboken?"
+        "Hva er en passfrase for lommeboken?"
       ],
       "What's a wallet seed phrase?": [
         "Hva er en lommebokgjenopprettingsfrase?"
@@ -7046,10 +7112,10 @@
         "Du kan bruke gjenopprettingsfrasen til å importere lommeboken din til en hvilken som helst lommebok-app."
       ],
       "Your keys, your coins.": [
-        "Dine nøkler, dine Bitcoin."
+        "Dine nøkler, dine mynter."
       ],
       "Your private key": [
-        "Din private nøkkel"
+        "Privat nøkkel"
       ]
     },
     "Wallet Sidebar": {
@@ -7075,7 +7141,7 @@
         "Sikkerhet"
       ],
       "Sign out": [
-        "Logg ut"
+        "Logg av"
       ],
       "Upgrade": [
         "Oppgrader"
@@ -7084,7 +7150,7 @@
         "Brukerinnstillinger"
       ],
       "Wallets": [
-        "Wallets"
+        "Lommebøker"
       ]
     },
     "Wallet sidebar": {
@@ -7094,7 +7160,7 @@
     },
     "Wallet Terms and Conditions": {
       "This is a self-custodial Bitcoin wallet, meaning any BTC you buy or receive will be fully controlled by you. Not even ${ BRAND_NAME } can seize your assets.": [
-        "Dette er en selvforvaltende Bitcoin-lommebok, noe som betyr at all BTC du kjøper eller mottar vil bli fullstendig kontrollert av deg. Ikke engang ${ BRAND_NAME } kan beslaglegge eiendelene dine."
+        "Dette er en Bitcoin-lommebok med privat oppbevaring, noe som betyr at all BTC du kjøper eller mottar vil bli fullstendig kontrollert av deg. Ikke engang ${ BRAND_NAME } kan beslaglegge eiendelene dine."
       ],
       "To avoid losing assets due to forgetting your password or other access issues, back up your ${ BRAND_NAME } recovery phrase and wallet seed phrase.": [
         "For å unngå å miste eiendelene dine hvis du glemmer passordet ditt eller har andre tilgangsproblemer, må du sikkerhetskopiere gjenopprettingsfrasen for ${ BRAND_NAME } og gjenopprettingsfrasen for lommeboken."
@@ -7105,7 +7171,7 @@
     },
     "Wallet terms and conditions": {
       "Error with Terms and Conditions acceptance. Please try again.": [
-        "Feil med aksept av vilkår og betingelser. Prøv igjen."
+        "Feil med aksept av vilkår og betingelser. Vennligst prøv igjen."
       ],
       "Terms and conditions were accepted": [
         "Vilkår og betingelser ble akseptert"
@@ -7167,7 +7233,7 @@
         "Nettverksavgift"
       ],
       "Note": [
-        "Merk"
+        "Merknad"
       ],
       "Note to self": [
         "Notat til meg selv"
@@ -7209,7 +7275,7 @@
         "Vis mer"
       ],
       "We are currently experiencing difficulties in calculating network fees. Please try again later. If the issue persists, contact our support team for assistance.": [
-        "Vi har for tiden problemer med å beregne nettavgifter. Prøv igjen senere. Hvis problemet vedvarer, kontakt vår brukerstøtte for å få hjelp."
+        "Vi har for tiden problemer med å beregne nettverksavgifter. Vennligst prøv igjen senere. Hvis problemet vedvarer, kontakt vår brukerstøtte for å få hjelp."
       ],
       "You received": [
         "Du har mottatt"
@@ -7250,12 +7316,12 @@
         "Synkroniser"
       ],
       "Syncing in progress. Please wait": [
-        "Synkronisering pågår. Vent."
+        "Synkronisering pågår. Vennligst vent."
       ]
     },
     "Wallet Upgrade": {
       "By continuing, you agree to our ${ termsAndConditionsLink }": [
-        "Ved å fortsette sier du deg enig med våre ${ termsAndConditionsLink }"
+        "Ved å fortsette godtar du våre ${ termsAndConditionsLink }"
       ],
       "Upgrade to support financial freedom": [
         "Oppgrader for å støtte økonomisk frihet"
@@ -7264,7 +7330,7 @@
         "Oppgrader personvernet"
       ],
       "You have reached your limit": [
-        "Du har nådd grensen din."
+        "Du har nådd grensen din"
       ]
     },
     "Wallet upgrade": {
@@ -7281,19 +7347,19 @@
         "Grense for antall lommebøker nådd"
       ],
       "You have reached the maximum number of accounts supported by your current plan.": [
-        "Du har nådd det maksimale antallet kontoer som støttes av din nåværende plan."
+        "Du har nådd det maksimale antallet kontoer som støttes av ditt nåværende abonnement."
       ],
       "You have reached the maximum number of accounts supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Du har nådd det maksimale antallet kontoer som støttes av din nåværende plan. Oppgrader for å lage flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
+        "Du har nådd det maksimale antallet kontoer som støttes av ditt nåværende abonnement. Vennligst oppgrader for å lage flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
       ],
       "You have reached the maximum number of email addresses supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Du har nådd det maksimale antallet e-postadresser som støttes av din nåværende plan. Oppgrader for å opprette flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
+        "Du har nådd det maksimale antallet e-postadresser som støttes av det nåværende abonnementet ditt. Vennligst oppgrader for å opprette flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
       ],
       "You have reached the maximum number of wallets supported by your current plan.": [
-        "Du har nådd det maksimale antallet lommebøker som støttes av din nåværende plan."
+        "Du har nådd det maksimale antallet lommebøker som støttes av ditt nåværende abonnement."
       ],
       "You have reached the maximum number of wallets supported by your current plan. Please upgrade to create more. Your support will also be essential for our fight to protect financial privacy and freedom.": [
-        "Du har nådd det maksimale antallet lommebøker som støttes av din nåværende plan. Oppgrader for å lage flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
+        "Du har nådd det maksimale antallet lommebøker som støttes av ditt nåværende abonnement. Vennligst oppgrader for å lage flere. Din støtte vil også være avgjørende for vår kamp for å beskytte økonomisk personvern og frihet."
       ]
     },
     "Wallet Welcome": {
@@ -7303,8 +7369,8 @@
     },
     "wallet_signup_2024: Info": {
       "${ n } ${ BRAND_NAME } email address": [
-        "${ n } ${ BRAND_NAME }-epostadresse",
-        "${ n } ${ BRAND_NAME }-epostadresser"
+        "${ n } ${ BRAND_NAME }-e-postadresse",
+        "${ n } ${ BRAND_NAME }-e-postadresser"
       ],
       "${ n } account per wallet": [
         "${ n } konto per lommebok",
@@ -7318,7 +7384,7 @@
         "Bitcoin via e-post"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
-        "Kryptert og sikker ${ MAIL_APP_NAME } e-postadresse. Du kan enkelt sende Bitcoin til hvem som helst med bare deres ${ BRAND_NAME }-navn."
+        "Kryptert og sikker ${ MAIL_APP_NAME }-e-postadresse. Du kan enkelt sende Bitcoin til hvem som helst med bare ${ BRAND_NAME }-navnet."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
         "Utveksle Bitcoin trygt via e-post i stedet for komplekse, 26-tegns Bitcoin-adresser som er utsatt for feil"
@@ -7347,10 +7413,10 @@
     },
     "Warning": {
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Feilrapporter er ikke ende-til-ende-kryptert, ikke send noe sensitiv informasjon."
+        "Feilrapporter er ikke ende-til-ende-kryptert. Vennligst ikke send noe sensitiv informasjon."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Dessverre er vi ikke på nett for øyeblikket. Fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er tilbake på nettet."
+        "Dessverre er vi ikke pålogget for øyeblikket. Vennligst fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er pålogget igjen."
       ]
     }
   }
