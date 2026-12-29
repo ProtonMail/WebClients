@@ -6,9 +6,9 @@ import type { WasmApiWalletAccount } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Info } from '@proton/atoms/Info/Info';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import QRCode from '@proton/components/components/image/QRCode';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import type { IWasmApiWalletData } from '@proton/wallet/types/wasm';
 
 import { Button, Select } from '../../../atoms';

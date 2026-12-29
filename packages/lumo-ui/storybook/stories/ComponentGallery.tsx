@@ -11,6 +11,7 @@ import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
@@ -21,7 +22,6 @@ import DropdownMenuButton from '@proton/components/components/dropdown/DropdownM
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 import NotificationsContainer from '@proton/components/containers/notifications/Container';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 import { IcCross } from '@proton/icons/icons/IcCross';

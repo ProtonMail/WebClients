@@ -11,7 +11,7 @@ import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { IcUsersFilled } from '@proton/icons/icons/IcUsersFilled';

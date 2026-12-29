@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Details from '@proton/components/components/container/Details';
-import Summary from '@proton/components/components/container/Summary';
+import { Details } from '@proton/atoms/Details/Details';
+import { Summary } from '@proton/atoms/Details/Summary';
 
 const meta: Meta<typeof Details> = {
-    title: 'Components/Details',
+    title: 'Atoms/Details',
     component: Details,
     parameters: {
         docs: {

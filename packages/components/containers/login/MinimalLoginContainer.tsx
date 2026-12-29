@@ -13,6 +13,7 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import useLoading from '@proton/hooks/useLoading';
 import type { TwoFactorCredentials } from '@proton/shared/lib/api/auth';
 import { PasswordError, TOTPError } from '@proton/shared/lib/authentication/error';
@@ -23,7 +24,6 @@ import { getAuthentication } from '@proton/shared/lib/webauthn/get';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
-import { Tabs } from '../../components/tabs/Tabs';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import useLocalState from '../../hooks/useLocalState';
 import AuthSecurityKeyContent from '../account/fido/AuthSecurityKeyContent';

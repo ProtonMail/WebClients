@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getStaticURL } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -15,7 +16,6 @@ import type {
 import { HumanVerificationSteps } from '@proton/shared/lib/interfaces/HumanVerification';
 
 import Alert from '../../../components/alert/Alert';
-import { Tabs } from '../../../components/tabs/Tabs';
 import Captcha from './Captcha';
 import CodeMethod from './CodeMethod';
 import OwnershipMethod from './OwnershipMethod';

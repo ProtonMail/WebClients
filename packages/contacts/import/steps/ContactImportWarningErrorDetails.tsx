@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Bordered } from '@proton/atoms/Bordered/Bordered';
-import Details from '@proton/components/components/container/Details';
-import Summary from '@proton/components/components/container/Summary';
+import { Details } from '@proton/atoms/Details/Details';
+import { Summary } from '@proton/atoms/Details/Summary';
 import type { ImportContactError } from '@proton/shared/lib/contacts/errors/ImportContactError';
 
 const ErrorDetail = ({ error, ...rest }: { error: ImportContactError }) => {

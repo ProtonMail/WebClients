@@ -1,7 +1,7 @@
 import type { Participant } from 'livekit-client';
 import { c } from 'ttag';
 
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectParticipantListTab, setParticipantListTab } from '@proton/meet/store/slices/uiStateSlice';
 import { selectWaitingParticipantsCount } from '@proton/meet/store/slices/waitingRoomSlice';

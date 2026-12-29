@@ -3,10 +3,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import type { Tab } from '@proton/atoms/Tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import type { Tab } from '@proton/components/components/tabs/Tabs';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcFire } from '@proton/icons/icons/IcFire';
 
@@ -15,13 +15,13 @@ import charmander from '../../assets/charmander.png';
 import squirtle from '../../assets/squirtle.png';
 
 const meta: Meta<typeof Tabs> = {
-    title: 'Components/Tabs',
+    title: 'Atoms/Tabs',
     component: Tabs,
     parameters: {
         docs: {
             description: {
                 component:
-                    'A tabbed interface component. Supports underline and modern variants, full width, contained mode, sticky tabs, and tab icons.',
+                    'A tabbed interface with underline, modern, and radio variants, optional icons, and controls for width and sticky positioning.',
             },
         },
     },
@@ -119,12 +119,12 @@ export const ModernVariant: Story = {
 };
 
 const toggles = ['fullWidth', 'contained', 'stickyTabs'] as const;
-const variants = ['underline', 'modern'] as const;
+const variants = ['underline', 'modern', 'radio'] as const;
 
 export const Sandbox: Story = {
     render: () => {
         const [selectedToggles, setSelectedToggles] = useState(toggles.map(() => false));
-        const [selectedVariant, setSelectedVariant] = useState(variants[0]);
+        const [selectedVariant, setSelectedVariant] = useState<(typeof variants)[number]>('underline');
         const [index, setIndex] = useState(0);
 
         const tabs: Tab[] = [

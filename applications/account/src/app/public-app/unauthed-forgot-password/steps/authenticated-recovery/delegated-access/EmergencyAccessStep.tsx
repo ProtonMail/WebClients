@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { getInitials } from '@proton/shared/lib/helpers/string';

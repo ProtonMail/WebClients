@@ -5,7 +5,7 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcArrowWithinSquare } from '@proton/icons/icons/IcArrowWithinSquare';
 import { IcLockFilled } from '@proton/icons/icons/IcLockFilled';
 import { useAppState } from '@proton/pass/components/Core/AppStateProvider';

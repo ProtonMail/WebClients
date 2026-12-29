@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Bordered } from '@proton/atoms/Bordered/Bordered';
+import { Details } from '@proton/atoms/Details/Details';
+import { Summary } from '@proton/atoms/Details/Summary';
 import type { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
-import Details from '@proton/components/components/container/Details';
-import Summary from '@proton/components/components/container/Summary';
 import { MAX_UID_CHARS_DISPLAY } from '@proton/shared/lib/calendar/constants';
 import { truncateMore } from '@proton/shared/lib/helpers/string';
 

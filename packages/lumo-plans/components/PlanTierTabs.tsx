@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { CYCLE } from '@proton/payments/core/constants';
 
 import type { BillingCycle } from '../lumoPricing';

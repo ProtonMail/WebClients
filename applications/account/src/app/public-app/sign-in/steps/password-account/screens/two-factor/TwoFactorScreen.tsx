@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import isTruthy from '@proton/utils/isTruthy';
 
 import type { SignInScreen, SignInScreenProps } from '../../../../routes/signInRoute';

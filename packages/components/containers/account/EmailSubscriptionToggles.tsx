@@ -3,6 +3,8 @@ import { Fragment, type ReactNode } from 'react';
 import { useConfig } from '@proton/app-context/useConfig';
 import { DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { Info } from '@proton/atoms/Info/Info';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
+import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { APPS } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
@@ -12,8 +14,6 @@ import {
     getSubscriptionPatchUpdate,
 } from '@proton/shared/lib/helpers/newsletter';
 
-import InputFieldStacked from '../../components/inputFieldStacked/InputFieldStacked';
-import InputFieldStackedGroup from '../../components/inputFieldStacked/InputFieldStackedGroup';
 import Logo from '../../components/logo/Logo';
 import { SettingsIconRow } from './SettingsIconRow';
 import { SettingsValueRow } from './SettingsValueRow';

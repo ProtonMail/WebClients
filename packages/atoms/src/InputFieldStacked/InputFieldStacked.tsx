@@ -16,7 +16,7 @@ interface InputFieldStackedProps {
     style?: React.CSSProperties;
 }
 
-const InputFieldStacked = forwardRef<HTMLDivElement, InputFieldStackedProps>(
+export const InputFieldStacked = forwardRef<HTMLDivElement, InputFieldStackedProps>(
     ({ children, icon, suffix, hasError, isBigger, isGroupElement, classname, style }, ref) => (
         <div
             ref={ref}
@@ -37,5 +37,3 @@ const InputFieldStacked = forwardRef<HTMLDivElement, InputFieldStackedProps>(
 );
 
 InputFieldStacked.displayName = 'InputFieldStacked';
-
-export default InputFieldStacked;

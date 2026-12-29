@@ -3,8 +3,8 @@ import { useRef } from 'react';
 
 import type { InputFieldOwnProps } from '@proton/atoms/InputField/InputField';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import Option from '@proton/components/components/option/Option';
 import type { SearcheableSelectProps as _CoreSearchableSelectProps } from '@proton/components/components/selectTwo/SearchableSelect';
 import CoreSearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';

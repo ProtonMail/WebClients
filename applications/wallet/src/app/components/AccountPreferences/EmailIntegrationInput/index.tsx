@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import type { WasmApiEmailAddress, WasmApiWalletAccount } from '@proton/andromeda';
 import { Info } from '@proton/atoms/Info/Info';
+import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

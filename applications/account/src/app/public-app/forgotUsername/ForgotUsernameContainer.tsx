@@ -8,7 +8,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import PhoneInput from '@proton/components/components/v2/phone/LazyPhoneInput';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useMyCountry from '@proton/components/hooks/useMyCountry';

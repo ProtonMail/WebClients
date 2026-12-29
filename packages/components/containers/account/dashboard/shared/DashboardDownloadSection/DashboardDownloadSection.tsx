@@ -6,6 +6,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
@@ -18,7 +19,6 @@ import DropdownButton from '../../../../../components/dropdown/DropdownButton';
 import DropdownMenu from '../../../../../components/dropdown/DropdownMenu';
 import DropdownMenuLink from '../../../../../components/dropdown/DropdownMenuLink';
 import { DropdownSizeUnit } from '../../../../../components/dropdown/utils';
-import { Tabs } from '../../../../../components/tabs/Tabs';
 import { getTelemetryUserTier } from '../../../../../helpers/getTelemetryUserTier';
 import { mapTelemetryOsVersionWithStore } from '../../../../../helpers/mapTelemetryOsVersionWithStore';
 
