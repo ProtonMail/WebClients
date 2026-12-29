@@ -1,17 +1,40 @@
-import { useState } from 'react';
-
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import type { PromptProps } from '@proton/components/components/prompt/Prompt';
 import Prompt from '@proton/components/components/prompt/Prompt';
+import { useNotifyErrorHandler } from '@proton/components/hooks/useErrorHandler';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
+import useLoading from '@proton/hooks/useLoading';
 
-const RecoverDataConfirmModal = (props: Omit<PromptProps, 'open' | 'title' | 'buttons' | 'children'>) => {
-    const [dismissing, setDismissing] = useState(false);
+interface Props extends Omit<PromptProps, 'title' | 'buttons' | 'children'> {
+    onDismissalCanceled: () => void;
+    onDismissalConfirmed: () => void;
+}
+
+const RecoverDataConfirmModal = ({ onDismissalCanceled, onDismissalConfirmed, onClose, ...props }: Props) => {
+    const [dismissing, withDismissing] = useLoading();
     const { update: setDismissedRecoverDataCard } = useFeature(FeatureCode.DismissedRecoverDataCard);
+    const handleError = useNotifyErrorHandler();
+
+    const handleConfirm = async () => {
+        try {
+            await withDismissing(setDismissedRecoverDataCard(true));
+        } catch (error) {
+            handleError(error);
+            return;
+        }
+
+        onDismissalConfirmed();
+        onClose?.();
+    };
+
+    const handleCancel = () => {
+        onDismissalCanceled();
+        onClose?.();
+    };
 
     const boldDataLocked = (
         <b key="data-locked-bold-text">{
@@ -30,21 +53,13 @@ const RecoverDataConfirmModal = (props: Omit<PromptProps, 'open' | 'title' | 'bu
     return (
         <Prompt
             {...props}
+            onClose={onClose}
             title={c('Title').t`Don't show again?`}
             buttons={[
-                <Button
-                    color="danger"
-                    onClick={async () => {
-                        setDismissing(true);
-                        await setDismissedRecoverDataCard(true);
-                        setDismissing(false);
-                        props.onClose?.();
-                    }}
-                    loading={dismissing}
-                >
+                <Button color="danger" onClick={handleConfirm} loading={dismissing}>
                     {c('Action').t`Don't show again`}
                 </Button>,
-                <Button onClick={props.onClose}>{c('Action').t`Cancel`}</Button>,
+                <Button onClick={handleCancel} disabled={dismissing}>{c('Action').t`Cancel`}</Button>,
             ]}
         >
             <p>

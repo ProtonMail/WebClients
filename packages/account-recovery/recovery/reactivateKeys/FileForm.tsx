@@ -13,13 +13,21 @@ import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { KeyReactivationRequestStateData } from '@proton/shared/lib/keys/reactivation/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { useRecoveryEventTelemetry } from '../recoverySettingsTelemetry';
 import { FileContent } from './FileContent';
 import type { ReactivateKeysContentProps } from './interface';
 import { getKeyReactivationNotification } from './reactivateHelper';
 
 export const FileFormId = 'file-form';
 
-export const FileForm = ({ keyReactivationStates, loading, onLoading, onClose }: ReactivateKeysContentProps) => {
+export const FileForm = ({
+    keyReactivationStates,
+    entryPoint = 'other',
+    loading,
+    onLoading,
+    onClose,
+}: ReactivateKeysContentProps) => {
+    const { sendFileRecoverySucceeded } = useRecoveryEventTelemetry();
     const { validator, onFormSubmit } = useFormErrors();
     const [uploadedFileKeys, setUploadedFileKeys] = useState<ProcessedKey[]>([]);
     const { createNotification } = useNotifications();
@@ -61,9 +69,11 @@ export const FileForm = ({ keyReactivationStates, loading, onLoading, onClose }:
                 })
                 .filter(isTruthy);
 
-            createNotification(
-                getKeyReactivationNotification(await dispatch(reactivateKeysThunk({ keyReactivationRecords: records })))
-            );
+            const result = await dispatch(reactivateKeysThunk({ keyReactivationRecords: records }));
+            createNotification(getKeyReactivationNotification(result));
+            if (result.details.some(({ type }) => type === 'success')) {
+                sendFileRecoverySucceeded(entryPoint);
+            }
 
             onClose?.();
         } catch (error) {

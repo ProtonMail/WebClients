@@ -43,7 +43,7 @@ const getHeader = (text: string, email: string, svg = shield) => {
 };
 
 export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrustedContactModalProps) => {
-    const { sendRecoverySettingEnabled } = useRecoverySettingsTelemetry();
+    const { sendRecoverySettingEnabled, sendRecoveryMethodCreatedIfDataLocked } = useRecoverySettingsTelemetry();
     const dispatch = useDispatch();
     const [loading, withLoading] = useLoading();
     const handleError = useErrorHandler();
@@ -98,6 +98,7 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
                             const delegatedAccess = await dispatch(addDelegatedAccessThunk(payload));
                             if (!addContactInputs.createOutgoingDelegatedAccessData.recoveryContacts.size) {
                                 sendRecoverySettingEnabled({ setting: 'recovery_contacts' });
+                                sendRecoveryMethodCreatedIfDataLocked('recovery_contacts');
                             }
                             setDelegatedAccess(delegatedAccess);
                         } catch (e) {

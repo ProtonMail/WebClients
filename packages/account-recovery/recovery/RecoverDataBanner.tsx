@@ -1,12 +1,16 @@
+import { useEffect } from 'react';
+
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { TelemetryRecoverySettingsEvents } from '@proton/shared/lib/api/telemetry';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import recoverDataBannerLockSvg from './recover-data-banner-lock.svg';
+import { useRecoveryEventTelemetry } from './recoverySettingsTelemetry';
 
 import './RecoverDataBanner.scss';
 
@@ -19,6 +23,12 @@ const kbHref = getKnowledgeBaseUrl('/recover-encrypted-messages-files');
 
 const RecoverDataBanner = ({ onDismiss, onReactivate }: Props) => {
     const isNgc = useIsNgc();
+    const { sendRecoveryEvent } = useRecoveryEventTelemetry();
+
+    useEffect(() => {
+        sendRecoveryEvent(TelemetryRecoverySettingsEvents.locked_data_banner_shown);
+    }, []);
+
     const recoveryMethodLink = (
         <Href key="recovery-method" href={kbHref}>
             {c('Link').t`use a data recovery method`}

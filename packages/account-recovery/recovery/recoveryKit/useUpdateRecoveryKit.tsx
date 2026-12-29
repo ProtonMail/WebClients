@@ -8,7 +8,7 @@ import { useRecoverySettingsTelemetry } from '../recoverySettingsTelemetry';
 import RecoveryKitModal from './RecoveryKitModal';
 
 export const useUpdateRecoveryKit = (mnemonicData: ReturnType<typeof selectMnemonicData>) => {
-    const { sendRecoverySettingEnabled } = useRecoverySettingsTelemetry();
+    const { sendRecoverySettingEnabled, sendRecoveryMethodCreatedIfDataLocked } = useRecoverySettingsTelemetry();
     const [recoveryKitModal, setRecoveryKitModalOpen, renderRecoveryKitModal] = useModalState();
     const [disableMnemonicModal, setDisableMnemonicModalOpen, renderDisableMnemonicModal] = useModalState();
     // Keeps the card hidden until the modal fully closes
@@ -24,7 +24,12 @@ export const useUpdateRecoveryKit = (mnemonicData: ReturnType<typeof selectMnemo
                             setFirstRunModalIsOpen(false);
                             recoveryKitModal.onClose?.();
                         }}
-                        onSuccess={() => sendRecoverySettingEnabled({ setting: 'recovery_phrase' })}
+                        onSuccess={() => {
+                            sendRecoverySettingEnabled({ setting: 'recovery_phrase' });
+                            if (mnemonicData.createMnemonic) {
+                                sendRecoveryMethodCreatedIfDataLocked('recovery_phrase');
+                            }
+                        }}
                     />
                 )}
                 {renderDisableMnemonicModal && <DisableMnemonicModal {...disableMnemonicModal} />}
