@@ -1,6 +1,8 @@
+// @vitest-environment jsdom
+
 import { fireEvent, render } from '@testing-library/react';
 
-import Pagination from './Pagination';
+import { Pagination } from './Pagination';
 
 describe('Pagination component', () => {
     const total = 100;
@@ -39,7 +41,7 @@ describe('Pagination component', () => {
         const options = [].slice.call(document.querySelectorAll('body > .dropdown li'));
         expect(options.length).toBe(Math.ceil(total / limit));
         fireEvent.click(document.querySelector('body > .dropdown li:last-child button'));
-        expect(mockOnSelect).toHaveBeenCalledTimes(1);
+        expect(mockOnSelect).toHaveBeenCalledExactlyOnceWith(10);
     });
 
     it('disables navigation and an already-open page picker while loading', () => {
@@ -65,6 +67,12 @@ describe('Pagination component', () => {
         rerender(<Pagination {...props} />);
         fireEvent.click(getByTitle('Next'));
         expect(onNext).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([0, 10])('renders no controls for a total of %i items', (itemCount) => {
+        const { container } = render(<Pagination total={itemCount} limit={limit} onSelect={vi.fn()} />);
+
+        expect(container).toBeEmptyDOMElement();
     });
 
     it('should not render NEXT and PREVIOUS buttons', () => {
