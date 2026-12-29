@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import type { WasmAccount, WasmAddressDetails, WasmApiWalletAccount } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Copy from '@proton/components/components/button/Copy';
 import QRCode from '@proton/components/components/image/QRCode';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

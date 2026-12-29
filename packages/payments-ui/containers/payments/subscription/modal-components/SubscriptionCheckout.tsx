@@ -8,7 +8,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import Checkout from '@proton/components/containers/payments/Checkout';
 import StartDateCheckoutRow from '@proton/components/containers/payments/StartDateCheckoutRow';
 import { AddonTooltip } from '@proton/components/containers/payments/subscription/modal-components/helpers/AddonTooltip';

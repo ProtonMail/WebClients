@@ -2,8 +2,8 @@ import { format } from 'date-fns';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Copy from '@proton/components/components/button/Copy';
 import PersonalKeyWarningIcon from '@proton/components/components/icon/PersonalKeyWarningIcon';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';

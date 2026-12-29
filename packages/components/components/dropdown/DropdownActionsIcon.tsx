@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import clsx from '@proton/utils/clsx';
 
-import Info from '../link/Info';
 import type { DropdownActionProps } from './DropdownActions';
 import DropdownMenu from './DropdownMenu';
 import DropdownMenuButton from './DropdownMenuButton';

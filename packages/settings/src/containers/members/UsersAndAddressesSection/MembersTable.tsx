@@ -14,9 +14,9 @@ import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/
 import { useConfig } from '@proton/app-context/useConfig';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';

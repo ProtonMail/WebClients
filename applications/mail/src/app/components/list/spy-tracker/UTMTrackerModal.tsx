@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Copy as CopyButton } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
-import CopyButton from '@proton/components/components/button/Copy';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

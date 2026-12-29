@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { Time } from '@proton/atoms/Time/Time';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
 import Alert from '@proton/components/components/alert/Alert';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';

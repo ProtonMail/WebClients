@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
+import { Info } from '@proton/atoms/Info/Info';
 import { Donut } from '@proton/charts/Donut';
 import type { ThemeColor } from '@proton/colors/types';
 import { hasAllProductsB2CPlan, hasDrive, hasDrive1TB, hasMail } from '@proton/payments/core/subscription/helpers';
@@ -37,7 +38,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import AppsLogos from '../../../../../components/appsLogos/AppsLogos';
-import Info from '../../../../../components/link/Info';
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
 import { getSubscriptionPanelText } from '../../helpers/subscriptionPanelHelpers';
 

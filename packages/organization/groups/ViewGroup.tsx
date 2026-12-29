@@ -8,9 +8,9 @@ import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/se
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { PanelHeader } from '@proton/atoms/Panel/PanelHeader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Copy from '@proton/components/components/button/Copy';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';

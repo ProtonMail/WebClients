@@ -4,6 +4,7 @@ import { format, fromUnixTime } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import type { BadgeType } from '@proton/atoms/Badge/Badge';
+import { Info } from '@proton/atoms/Info/Info';
 import type { CYCLE } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency } from '@proton/payments/core/interface';
@@ -25,7 +26,6 @@ import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { hasLifetimeCoupon } from '@proton/shared/lib/payments/coupons';
 
-import Info from '../../../../components/link/Info';
 import { isAutoAssignedPassProfessionalTrial } from '../../../pass/dashboard/helpers';
 import { getSubscriptionManagerName } from '../InAppPurchaseModal';
 

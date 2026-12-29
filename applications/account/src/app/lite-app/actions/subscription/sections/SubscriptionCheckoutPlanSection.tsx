@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { Badge } from '@proton/atoms/Badge/Badge';
+import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import Price from '@proton/components/components/price/Price';
 import CurrencySelector from '@proton/components/containers/payments/CurrencySelector';
 import { AddonTooltip } from '@proton/components/containers/payments/subscription/modal-components/helpers/AddonTooltip';

@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Card } from '@proton/atoms/Card/Card';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
+import { Info } from '@proton/atoms/Info/Info';
 import DrawerAppHeadline from '@proton/components/components/drawer/views/shared/DrawerAppHeadline';
-import Info from '@proton/components/components/link/Info';
 
 import type { PassBridgeAliasItem } from '../../../lib/bridge/types';
 

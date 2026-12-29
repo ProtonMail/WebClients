@@ -3,8 +3,6 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { Href } from '@proton/atoms/Href/Href';
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { IconComponentProps } from '@proton/icons/component';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcInfoCircleFilled } from '@proton/icons/icons/IcInfoCircleFilled';
@@ -12,6 +10,9 @@ import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 import { IcQuestionCircleFilled } from '@proton/icons/icons/IcQuestionCircleFilled';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
+
+import { Href } from '../Href/Href';
+import { Tooltip } from '../Tooltip/Tooltip';
 
 import './Info.scss';
 
@@ -31,7 +32,7 @@ interface Props extends Omit<IconComponentProps, 'title' | 'name' | 'rotate'> {
     openDelay?: number;
 }
 
-const Info = ({
+export const Info = ({
     originalPlacement = 'top',
     url,
     title = undefined,
@@ -60,16 +61,9 @@ const Info = ({
     // The icon's label is plain text: a title with elements in it would read as "[object Object]"
     const label =
         typeof title === 'string' && title ? c('Action').t`More info: ${safeTitle}` : c('Action').t`More info`;
-    const Icon = (() => {
-        if (questionMark && !filled) {
-            return IcQuestionCircle;
-        } else if (questionMark && filled) {
-            return IcQuestionCircleFilled;
-        } else if (!questionMark && filled) {
-            return IcInfoCircleFilled;
-        }
-        return IcInfoCircle;
-    })();
+    const infoIcon = filled ? IcInfoCircleFilled : IcInfoCircle;
+    const questionIcon = filled ? IcQuestionCircleFilled : IcQuestionCircle;
+    const Icon = questionMark ? questionIcon : infoIcon;
 
     if (!title && url) {
         return (
@@ -114,5 +108,3 @@ const Info = ({
         </Tooltip>
     );
 };
-
-export default Info;

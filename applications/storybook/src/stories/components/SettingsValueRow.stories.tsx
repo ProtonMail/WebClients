@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
+import { Info } from '@proton/atoms/Info/Info';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Info from '@proton/components/components/link/Info';
 import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
 import { SettingsValueRow } from '@proton/components/containers/account/SettingsValueRow';
 import { IcCardIdentity } from '@proton/icons/icons/IcCardIdentity';

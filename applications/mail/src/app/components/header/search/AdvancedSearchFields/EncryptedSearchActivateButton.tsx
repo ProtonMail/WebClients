@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useIndexedDBSupport } from '@proton/encrypted-search/useIndexedDBSupport';
 

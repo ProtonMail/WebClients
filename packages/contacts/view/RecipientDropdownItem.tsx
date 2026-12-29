@@ -3,7 +3,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import ProtonBadgeType from '@proton/components/components/protonBadge/ProtonBadgeType';
 import ContactImage from '@proton/components/containers/contacts/ContactImage';
 import { getInitials } from '@proton/shared/lib/helpers/string';

@@ -1,6 +1,8 @@
+// @vitest-environment jsdom
+
 import { render, screen } from '@testing-library/react';
 
-import Info from './Info';
+import { Info } from './Info';
 
 describe('Info', () => {
     it('names its button after a text title', () => {

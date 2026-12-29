@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import type { Input } from '@proton/atoms/Input/Input';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Copy from '@proton/components/components/button/Copy';
 import clsx from '@proton/utils/clsx';
 
 interface Props extends Omit<InputFieldProps<typeof Input>, 'readonly' | 'unstyled'> {}

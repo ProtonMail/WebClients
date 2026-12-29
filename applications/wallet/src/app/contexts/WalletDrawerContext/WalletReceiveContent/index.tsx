@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import type { WasmApiWalletAccount } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { Info } from '@proton/atoms/Info/Info';
 import QRCode from '@proton/components/components/image/QRCode';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
-import Info from '@proton/components/components/link/Info';
 import type { IWasmApiWalletData } from '@proton/wallet/types/wasm';
 
 import { Button, Select } from '../../../atoms';

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import { ADDRESS_STATUS, ADDRESS_TYPE, BRAND_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEAddress } from '@proton/shared/lib/helpers/address';
 import type { Address } from '@proton/shared/lib/interfaces/Address';

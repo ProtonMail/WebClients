@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import DownloadClientCard from '@proton/components/components/downloadClientCard/DownloadClientCard';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';

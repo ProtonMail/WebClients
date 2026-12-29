@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import automaticThemeImg from '../../assets/settings/theme-automatic.svg';

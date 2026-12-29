@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
-import Info from '../../components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
+
 import BreachCombo from './BreachCombo';
 import { encryptedPasswordCode } from './BreachInfo';
 import type { BreachedCombo, ExposedData } from './models';

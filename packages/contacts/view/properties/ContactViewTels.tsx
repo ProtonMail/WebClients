@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import { getSortedProperties } from '@proton/shared/lib/contacts/properties';
 import type { VCardContact } from '@proton/shared/lib/interfaces/contacts/VCard';
 

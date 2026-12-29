@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Info from '@proton/components/components/link/Info';
 import { CALENDAR_SHARE_BUSY_TIME_SLOTS } from '@proton/shared/lib/calendar/constants';
 
 import useBusySlotsAvailable from '../hooks/useBusySlotsAvailable';

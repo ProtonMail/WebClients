@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
-import Info from '@proton/components/components/link/Info';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 import { ATTACHMENT_DISPOSITION } from '@proton/shared/lib/mail/constants';
 

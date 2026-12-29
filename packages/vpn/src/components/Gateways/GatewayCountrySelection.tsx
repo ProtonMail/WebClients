@@ -4,9 +4,9 @@ import { useRef } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import Info from '@proton/components/components/link/Info';
 import { useNow } from '@proton/components/hooks/useNow';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';

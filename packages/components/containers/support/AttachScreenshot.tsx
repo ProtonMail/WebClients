@@ -5,13 +5,13 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
+import { Info } from '@proton/atoms/Info/Info';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { MAX_SIZE_SCREENSHOT } from '@proton/shared/lib/constants';
 import { resize, toBlob } from '@proton/shared/lib/helpers/image';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import removeItem from '@proton/utils/removeIndex';
 
-import Info from '../../components/link/Info';
 import Table from '../../components/table/Table';
 import TableBody from '../../components/table/TableBody';
 import TableCell from '../../components/table/TableCell';

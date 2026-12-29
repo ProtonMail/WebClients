@@ -3,9 +3,9 @@ import type { HTMLProps, ReactNode } from 'react';
 import { addDays, getUnixTime } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { Time } from '@proton/atoms/Time/Time';
-import Info from '@proton/components/components/link/Info';
 import Price from '@proton/components/components/price/Price';
 import {
     PlanCardFeatureList,

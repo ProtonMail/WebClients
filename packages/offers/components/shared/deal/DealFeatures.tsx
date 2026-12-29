@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { Badge } from '@proton/atoms/Badge/Badge';
+import { Info } from '@proton/atoms/Info/Info';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import Info from '@proton/components/components/link/Info';
 import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { StripedList } from '@proton/components/components/stripedList/StripedList';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';

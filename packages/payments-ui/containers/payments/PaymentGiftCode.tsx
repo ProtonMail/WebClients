@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Input } from '@proton/atoms/Input/Input';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
-import Info from '@proton/components/components/link/Info';
 import useToggle from '@proton/hooks/useToggle';
 import { IcGift } from '@proton/icons/icons/IcGift';
 import { IcTrash } from '@proton/icons/icons/IcTrash';

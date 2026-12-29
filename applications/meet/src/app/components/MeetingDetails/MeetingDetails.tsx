@@ -4,8 +4,8 @@ import { useMemo } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
+import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';

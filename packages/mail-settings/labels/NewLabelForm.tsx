@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
-import Info from '@proton/components/components/link/Info';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getColorName } from '@proton/shared/lib/colors';
 import { LABEL_TYPE, MAX_FOLDER_NESTING_LEVEL } from '@proton/shared/lib/constants';

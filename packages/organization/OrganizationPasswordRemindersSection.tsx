@@ -5,9 +5,9 @@ import { usePasswordReminderTelemetry } from '@proton/account/passwordReminder/p
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Info } from '@proton/atoms/Info/Info';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Info from '@proton/components/components/link/Info';
 import PermissionBanner from '@proton/components/components/orgPermissions/PermissionBanner';
 import PermissionTooltip from '@proton/components/components/orgPermissions/PermissionTooltip';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';

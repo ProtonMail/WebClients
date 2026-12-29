@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import Info from '@proton/components/components/link/Info';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';

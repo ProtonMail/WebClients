@@ -1,13 +1,13 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ColorScheme, ThemeModeSetting } from '@proton/theme/constants';
 import { getThemes } from '@proton/theme/themes';
 
-import Info from '../../components/link/Info';
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import ModalTwo from '../../components/modalTwo/Modal';
 import ModalTwoContent from '../../components/modalTwo/ModalContent';

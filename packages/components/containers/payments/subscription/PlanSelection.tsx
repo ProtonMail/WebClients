@@ -3,6 +3,7 @@ import { type ReactElement, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Info } from '@proton/atoms/Info/Info';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { getAllFeatures } from '@proton/payments-hooks/features';
@@ -64,7 +65,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
-import Info from '../../../components/link/Info';
 import CalendarLogo from '../../../components/logo/CalendarLogo';
 import DriveLogo from '../../../components/logo/DriveLogo';
 import MailLogo from '../../../components/logo/MailLogo';

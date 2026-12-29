@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import { SetupOrgSpotlight } from '@proton/components/containers/account/spotlights/passB2bOnboardingSpotlights/PassB2bOnboardingSpotlights';
 import useCanClaimProtonSubdomain from '@proton/components/containers/organization/protonSubdomain/useCanClaimProtonSubdomain';

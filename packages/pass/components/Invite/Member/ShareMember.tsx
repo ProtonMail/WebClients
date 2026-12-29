@@ -2,8 +2,8 @@ import { type FC, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Info from '@proton/components/components/link/Info';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCircleSlash } from '@proton/icons/icons/IcCircleSlash';
 import { IcClock } from '@proton/icons/icons/IcClock';

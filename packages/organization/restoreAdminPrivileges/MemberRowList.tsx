@@ -1,6 +1,6 @@
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
-import Copy from '@proton/components/components/button/Copy';
+import { Copy } from '@proton/atoms/Copy/Copy';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import { getMemberEmailOrName } from '@proton/shared/lib/keys/memberHelper';
 import clsx from '@proton/utils/clsx';

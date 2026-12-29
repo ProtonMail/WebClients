@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
-import Info from '@proton/components/components/link/Info';
+import { Info } from '@proton/atoms/Info/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsCardBody } from '@proton/components/containers/account/SettingsCardSection';

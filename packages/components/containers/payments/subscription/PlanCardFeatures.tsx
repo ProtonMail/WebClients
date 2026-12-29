@@ -3,6 +3,7 @@ import { Fragment, cloneElement, isValidElement, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Info } from '@proton/atoms/Info/Info';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcCross } from '@proton/icons/icons/IcCross';
@@ -17,7 +18,6 @@ import { APPS } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import clsx from '@proton/utils/clsx';
 
-import Info from '../../../components/link/Info';
 import CalendarLogo from '../../../components/logo/CalendarLogo';
 import DriveLogo from '../../../components/logo/DriveLogo';
 import LumoLogo from '../../../components/logo/LumoLogo';
