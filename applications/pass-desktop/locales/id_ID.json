@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } dan ${ remainingCount } kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini dan mengambil tindakan. ${ link }"
+        "${ name } dan ${ remainingCount } kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian dan mengambil tindakan. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } dan 1 kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini dan mengambil tindakan. ${ link }"
+        "${ name } dan 1 kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian dan mengambil tindakan. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Kebocoran potensial ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini dan mengambil tindakan. ${ link }"
+        "Kebocoran potensial ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian dan mengambil tindakan. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Potensi kebocoran dari ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini dan mengambil tindakan. ${ link }"
+        "Potensi kebocoran dari ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian dan mengambil tindakan. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Potensi kebocoran dari ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini. ${ link }"
+        "Potensi kebocoran dari ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Informasi Anda ditemukan pada setidaknya satu insiden kebocoran data. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini dan mengambil tindakan. ${ link }"
+        "Informasi Anda ditemukan pada setidaknya satu kebocoran data. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian dan mengambil tindakan. ${ link }"
       ]
     },
     "Action": {
@@ -110,19 +110,25 @@
         "Blokir kontak"
       ],
       "Bulk delete items from trash": [
-        "Hapus massal item dari tempat sampah"
+        "Hapus massal item dari sampah"
       ],
       "Bulk move items to another vault": [
         "Pindahkan item secara massal ke brankas lain"
       ],
       "Bulk move items to trash": [
-        "Pindahkan massal item ke tempat sampah"
+        "Pindahkan item secara massal ke sampah"
       ],
       "Bulk restore items from trash": [
         "Pulihkan banyak item sekaligus dari sampah"
       ],
+      "Bulk select items": [
+        "Pilih beberapa item sekaligus"
+      ],
       "Cancel": [
-        "Batal"
+        "Batalkan"
+      ],
+      "Cancel bulk selection": [
+        "Batalkan pilihan massal"
       ],
       "Cancel email change": [
         "Batalkan perubahan email"
@@ -140,13 +146,19 @@
         "Periksa pengaturan"
       ],
       "Choose a file or drag it here": [
-        "Pilih berkas atau taruh di sini"
+        "Pilih file atau seret ke sini"
       ],
       "Clear": [
         "Bersihkan"
       ],
+      "Clear item type filter": [
+        "Bersihkan filter jenis item"
+      ],
       "Clear search": [
         "Bersihkan pencarian"
+      ],
+      "Clear sort filter": [
+        "Bersihkan filter pengurutan"
       ],
       "Close": [
         "Tutup"
@@ -159,6 +171,9 @@
       ],
       "Collapse": [
         "Ciutkan"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "Ciutkan peringatan Pass Monitor"
       ],
       "Confirm": [
         "Konfirmasi"
@@ -284,7 +299,7 @@
         "Hapus semua"
       ],
       "Delete it, I will never need it": [
-        "Hapus saja, saya tidak akan pernah membutuhkannya lagi"
+        "Hapus, saya tidak akan pernah membutuhkannya"
       ],
       "Delete mailbox": [
         "Hapus kotak surat"
@@ -311,10 +326,13 @@
         "Nonaktifkan alias ini untuk berhenti menerima email yang terkirim ke alias ini"
       ],
       "Discard": [
-        "Buang"
+        "Hapus"
       ],
       "Dismiss": [
         "Tutup"
+      ],
+      "Dismiss notification": [
+        "Tutup notifikasi"
       ],
       "Do not show again": [
         "Jangan tampilkan lagi"
@@ -331,6 +349,9 @@
       "Done": [
         "Selesai"
       ],
+      "Download for Linux": [
+        "Unduh untuk Linux"
+      ],
       "Download for macOS": [
         "Unduh untuk macOS"
       ],
@@ -344,10 +365,10 @@
         "Gandakan"
       ],
       "Edit": [
-        "Sunting"
+        "Edit"
       ],
       "Edit vault": [
-        "Sunting brankas"
+        "Edit brankas"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktifkan ${ DARK_WEB_MONITORING_NAME }"
@@ -359,7 +380,10 @@
         "Kecualikan dari monitoring"
       ],
       "Expand": [
-        "Lebarkan"
+        "Perluas"
+      ],
+      "Expand Pass Monitor alerts": [
+        "Bentangkan peringatan Pass Monitor"
       ],
       "Export": [
         "Ekspor"
@@ -400,11 +424,17 @@
       "Go back": [
         "Kembali"
       ],
+      "Go to today": [
+        "Buka hari ini"
+      ],
       "Got it": [
         "Dimengerti"
       ],
       "Hide": [
         "Sembunyikan"
+      ],
+      "Hide passwords": [
+        "Sembunyikan kata sandi"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Bagaimana cara mengekspor data saya dari ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
@@ -488,10 +518,10 @@
         "Kelola akses brankas"
       ],
       "Manually sync your data": [
-        "Sinkronkan data Anda secara manual"
+        "Sinkronkan data secara manual"
       ],
       "Mark as resolved": [
-        "Tandai terselesaikan"
+        "Tandai sebagai selesai"
       ],
       "Maximum views": [
         "Jumlah tampilan maksimum"
@@ -511,14 +541,20 @@
       "Move all items": [
         "Pindahkan semua item"
       ],
+      "Move folder": [
+        "Pindahkan folder"
+      ],
       "Move to": [
         "Pindahkan ke"
       ],
       "Move to trash": [
-        "Pindahkan ke sampah"
+        "Pindahkan ke Sampah"
       ],
       "Move to Trash": [
         "Pindahkan ke Sampah"
+      ],
+      "Multiple select": [
+        "Pilih beberapa"
       ],
       "New token": [
         "Token baru"
@@ -541,8 +577,17 @@
       "OK": [
         "OK"
       ],
+      "Open item": [
+        "Buka item"
+      ],
       "Open navigation": [
         "Buka navigasi"
+      ],
+      "Open platform selection dropdown": [
+        "Buka daftar pilihan platform"
+      ],
+      "Open the browser again": [
+        "Buka peramban lagi"
       ],
       "Organize vaults": [
         "Atur brankas"
@@ -575,7 +620,7 @@
         "Verifikasi ulang"
       ],
       "Reactivate now": [
-        "Aktifkan ulang sekarang"
+        "Aktifkan ulang"
       ],
       "Read More": [
         "Baca selengkapnya"
@@ -604,11 +649,17 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Hapus semua tautan yang kedaluwarsa (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Hapus tanggal kedaluwarsa"
+      ],
       "Remove link": [
         "Hapus tautan"
       ],
       "Remove member": [
         "Hapus anggota"
+      ],
+      "Remove passkey": [
+        "Hapus kunci sandi"
       ],
       "Rename": [
         "Ubah nama"
@@ -627,6 +678,9 @@
       ],
       "Reset": [
         "Atur ulang"
+      ],
+      "Reset filters": [
+        "Atur ulang filter"
       ],
       "Reset history": [
         "Atur ulang riwayat"
@@ -655,6 +709,9 @@
       "Saving": [
         "Menyimpan"
       ],
+      "Scan QR code from the current page": [
+        "Pindai kode QR dari halaman ini"
+      ],
       "Section name": [
         "Nama bagian"
       ],
@@ -676,11 +733,17 @@
       "Set access level": [
         "Tentukan tingkat akses"
       ],
+      "Set expiration": [
+        "Atur kedaluwarsa"
+      ],
       "Set expiration time": [
         "Tentukan waktu kedaluwarsa"
       ],
       "Set extra password": [
         "Tetapkan kata sandi tambahan"
+      ],
+      "Set up offline access": [
+        "Siapkan akses luring"
       ],
       "Setup 2FA": [
         "Atur 2FA"
@@ -707,13 +770,19 @@
         "Tampilkan semua"
       ],
       "Show Less": [
-        "Tampilkan Lebih Sedikit"
+        "Tampilkan lebih sedikit"
       ],
       "Show less": [
         "Tampilkan lebih sedikit"
       ],
       "Show more": [
         "Tampilkan lebih banyak"
+      ],
+      "Show passwords": [
+        "Tampilkan kata sandi"
+      ],
+      "Sign in in the app instead": [
+        "Masuk melalui aplikasi saja"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "Masuk dengan ${ BRAND_NAME }"
@@ -736,6 +805,9 @@
       "Submitting report...": [
         "Mengirim laporan..."
       ],
+      "Switch vault": [
+        "Ganti brankas"
+      ],
       "Sync alias": [
         "Sinkronkan alias"
       ],
@@ -744,6 +816,9 @@
       ],
       "To mailbox": [
         "Ke kotak surat"
+      ],
+      "Toggle section": [
+        "Alihkan bagian"
       ],
       "Transfer aliases": [
         "Transfer alias"
@@ -770,7 +845,7 @@
         "Buka blokir kontak"
       ],
       "Understood, I will never need it": [
-        "Saya mengerti, saya tidak akan butuh alias ini lagi"
+        "Saya mengerti, saya tidak akan pernah membutuhkannya"
       ],
       "Unlock": [
         "Buka kunci"
@@ -788,10 +863,10 @@
         "Tingkatkan"
       ],
       "Upgrade now": [
-        "Tingkatkan sekarang"
+        "Tingkatkan"
       ],
       "Upgrade now to share with more people": [
-        "Tingkatkan sekarang untuk berbagi dengan lebih banyak pengguna"
+        "Tingkatkan untuk berbagi dengan lebih banyak pengguna"
       ],
       "Use ${ label } theme": [
         "Gunakan tema ${ label }"
@@ -827,7 +902,7 @@
         "Ya"
       ],
       "Your password manager is not here? Request it.": [
-        "Pengelola kata sandi Anda belum tersedia? Minta sekarang."
+        "Pengelola kata sandi Anda belum tersedia? Ajukan permintaan."
       ]
     },
     "Activity": {
@@ -850,6 +925,16 @@
         "Brankas"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "Aplikasi desktop ${ appName }"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Memindahkan item ke brankas lain akan menghapus tautan aman item tersebut."
+      ]
+    },
     "Button": {
       "More info": [
         "Info selengkapnya"
@@ -860,20 +945,26 @@
         "Ciutkan"
       ],
       "Expand": [
-        "Lebarkan"
+        "Perluas"
       ]
     },
     "Confirm": {
       "Do you want your clipboard automatically cleared after ${ timeoutDurationHumanReadable }?": [
-        "Apakah Anda ingin papan klip Anda dibersihkan secara otomatis setelah ${ timeoutDurationHumanReadable }?"
+        "Apakah Anda ingin papan klip dibersihkan secara otomatis setelah ${ timeoutDurationHumanReadable }?"
       ]
     },
     "Description": {
+      "${ count } more": [
+        "${ count } lainnya"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } tersedia dengan ${ unlimited }. Tingkatkan untuk mendapatkan akses segera."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } tersedia dengan paket berbayar. Tingkatkan akun Anda untuk memperoleh akses ke fitur ini dengan segera."
+        "${ DARK_WEB_MONITORING_NAME } tersedia dengan paket berbayar. Tingkatkan untuk memperoleh akses segera."
       ],
       "${ total } other login uses the same password": [
-        "${ total } login lainnya menggunakan kata sandi yang sama"
+        "${ total } login lainnya menggunakan kata sandi yang sama."
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
         "2FA menambahkan lapisan keamanan tambahan pada login Anda. ${ PASS_APP_NAME } menjadikan 2FA lebih mudah dengan menyimpan dan mengisi kode 2FA Anda secara otomatis."
@@ -882,40 +973,52 @@
         "Tambahkan catatan DNS CNAME berikut ke domain Anda."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "Tambahkan rekaman DNS MX berikut ke domain Anda. Harap perhatikan bahwa ada titik (.) di akhir alamat tujuan. Jika pendaftar domain Anda tidak mengizinkan titik penutup ini, silakan hapus saat menambahkan rekaman DNS."
+        "Tambahkan catatan DNS MX berikut ke domain Anda. Perhatikan bahwa ada titik (.) di akhir alamat tujuan. Jika registrar domain Anda tidak mengizinkan titik penutup ini, hapus saat menambahkan catatan DNS."
       ],
       "Add the following TXT DNS record to your domain.": [
-        "Tambahkan rekaman DNS TXT berikut ke domain Anda."
+        "Tambahkan catatan DNS TXT berikut ke domain Anda."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Alias email berfungsi seperti alamat email, tetapi mengurangi spam dan menjaga agar alamat email asli serta identitas Anda tersembunyi."
       ],
+      "Change these passwords immediately": [
+        "Segera ganti kata sandi ini."
+      ],
       "Change your passwords": [
         "Ubah kata sandi Anda"
+      ],
+      "Check if you're reusing passwords": [
+        "Periksa apakah kata sandi digunakan ulang"
+      ],
+      "Check if your passwords have been exposed": [
+        "Periksa apakah kata sandi Anda telah bocor."
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
+        "Memeriksa ${ compromised.progress.completed } dari ${ compromised.progress.total }"
       ],
       "Create unique passwords": [
         "Hasilkan kata sandi yang unik"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM } adalah metode autentikasi email yang dirancang untuk mencegah pemalsuan email. Menyiapkan DKIM sangat disarankan untuk mengurangi kemungkinan email Anda berakhir di folder Spam penerima."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM } adalah metode autentikasi email yang dirancang untuk mencegah spoofing email. Menyiapkan DKIM sangat disarankan untuk mengurangi kemungkinan email Anda berakhir di folder Spam penerima."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } dirancang untuk melindungi domain dari penggunaan tidak sah, yang umum dikenal sebagai pemalsuan email (email spoofing). Dibangun berdasarkan SPF dan DKIM, kebijakan DMARC memberi tahu server email penerima apa yang harus dilakukan jika kedua metode autentikasi tersebut gagal."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } dirancang untuk melindungi domain dari penggunaan tidak sah, yang umum dikenal sebagai spoofing email. Dibangun berdasarkan SPF dan DKIM, kebijakan DMARC memberi tahu server surat penerima apa yang harus dilakukan jika kedua metode autentikasi tersebut gagal."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
-        "Dapatkan notifikasi jika email, kata sandi, atau data pribadi Anda lainnya bocor."
+        "Dapatkan notifikasi jika email, kata sandi atau data pribadi Anda lainnya bocor."
       ],
       "If you are using a subdomain, e.g. ${ subdomainExample }, you need to use ${ dmarcExampleSubdomain } as the domain instead.": [
         "Jika Anda menggunakan subdomain, misalnya ${ subdomainExample }, Anda perlu menggunakan ${ dmarcExampleSubdomain } sebagai domain."
       ],
       "If you are using a subdomain, e.g. subdomain.domain.com, you need to use ${ domainKeyExampleSubdomain } as the domain instead. That means, if your domain is mail.domain.com you should enter ${ domainKeyExampleMail } as the Domain.": [
-        "Apabila Anda menggunakan subdomain, mis. subdomain.domain.com, Anda perlu untuk menggunakan ${ domainKeyExampleSubdomain } sebagai domain Anda. Hal ini berarti apabila domain Anda adalah mail.domain.com, Anda harus memasukkan ${ domainKeyExampleMail } sebagai nama Domain."
+        "Jika Anda menggunakan subdomain, misalnya subdomain.domain.com, Anda perlu menggunakan ${ domainKeyExampleSubdomain } sebagai domain. Artinya, jika domain Anda adalah mail.domain.com, Anda harus memasukkan ${ domainKeyExampleMail } sebagai Domain."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
         "Jika Anda menggunakan Cloudflare, pastikan untuk tidak memilih opsi Proxy."
       ],
       "Keep your info more secure and private with these guides and tips.": [
-        "Jaga informasi Anda tetap aman dan privat dengan panduan serta tip berikut."
+        "Jaga informasi Anda agar lebih aman dan pribadi dengan panduan serta tip berikut."
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
         "Solusi keamanan canggih kami yang didukung AI, dirancang untuk pengguna yang mencari perlindungan yang ditingkatkan untuk akun mereka. ${ learnMoreLink }"
@@ -924,7 +1027,7 @@
         "Siapkan 2FA untuk keamanan lebih"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
-        "Beberapa registrar DNS mungkin memerlukan jalur rekaman lengkap. Dalam kasus ini, gunakan ${ domain } sebagai nilai domain."
+        "Beberapa registrar DNS mungkin memerlukan jalur catatan lengkap. Dalam kasus ini, gunakan ${ domain } sebagai nilai domain."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
         "Beberapa registrar domain (Namecheap, Cloudflare, dll.) mungkin juga menggunakan \"@\" untuk domain root."
@@ -939,13 +1042,19 @@
         "Dark web adalah bagian tersembunyi dari internet di mana informasi pribadi yang dicuri, seperti identitas, dapat diperjualbelikan."
       ],
       "These items remain at risk": [
-        "Item-item ini akan tetap berisiko"
+        "Item-item ini tetap berisiko."
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
-        "Brankas ini tidak akan dapat diakses dan kontennya tidak akan tersedia untuk Fitur Cari atau Isi Otomatis."
+        "Brankas ini tidak akan dapat diakses dan kontennya tidak akan tersedia untuk Cari atau Isi otomatis."
       ],
       "This account is vulnerable, visit the service and change your password.": [
-        "Akun ini terindikasi rentan. Kunjungi layanan keamanan kami dan ubah kata sandi Anda."
+        "Akun ini rentan. Kunjungi layanan tersebut dan ubah kata sandi Anda."
+      ],
+      "This login password appears in a data breach. Please visit the service and change the password.": [
+        "Kata sandi masuk ini muncul dalam kebocoran data. Silakan kunjungi layanan tersebut dan ganti kata sandinya."
+      ],
+      "This login uses the same password as another item.": [
+        "Kredensial masuk ini menggunakan kata sandi yang sama dengan item lain."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "Layanan ini menawarkan 2FA. Aktifkan untuk keamanan akun tambahan."
@@ -972,8 +1081,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } tidak merespons tepat waktu."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } tidak merespons."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
-        "Berkas ${ provider } tidak dapat diurai. ${ errorDetail }"
+        "File ${ provider } tidak dapat diurai. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Pemeriksaan buka kunci biometrik sedang berlangsung."
       ],
       "A desktop unlock check is already in progress.": [
         "Pemeriksaan pembukaan kunci desktop sedang berlangsung."
@@ -982,34 +1100,43 @@
         "Kepemilikan domain harus diverifikasi terlebih dahulu."
       ],
       "Alias could not be updated at the moment. Please try again later": [
-        "Alias tidak dapat diperbarui untuk saat ini. Silakan coba lagi nanti"
+        "Alias tidak dapat diperbarui untuk saat ini. Silakan coba lagi nanti."
       ],
       "Alias options could not be resolved": [
-        "Opsi alias tidak dapat diselesaikan"
+        "Opsi alias tidak dapat dimuat."
       ],
       "An error occured during the import process": [
-        "Terjadi kesalahan selama proses impor"
+        "Terjadi kesalahan selama proses impor."
       ],
       "An error occurred while resuming your session": [
-        "Terjadi kesalahan saat melanjutkan sesi Anda"
+        "Terjadi kesalahan saat melanjutkan sesi Anda."
       ],
       "Authentication error": [
         "Kesalahan autentikasi"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
-        "Autentikasi gagal. Konfirmasi kata sandi ${ BRAND_NAME } Anda untuk melanjutkan ekspor"
+        "Autentikasi tidak berhasil. Konfirmasi kata sandi ${ BRAND_NAME } Anda untuk melanjutkan ekspor."
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "Autentikasi gagal. Konfirmasikan kata sandi cadangan Anda untuk melanjutkan ekspor"
+        "Autentikasi tidak berhasil. Konfirmasikan kata sandi cadangan untuk melanjutkan ekspor."
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
-        "Autentikasi gagal. Konfirmasikan kata sandi tambahan Anda untuk melanjutkan ekspor"
+        "Autentikasi tidak berhasil. Konfirmasikan kata sandi tambahan untuk melanjutkan ekspor."
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
-        "Autentikasi gagal. Konfirmasikan kata sandi kedua Anda untuk melanjutkan ekspor"
+        "Autentikasi tidak berhasil. Konfirmasi kata sandi kedua Anda untuk melanjutkan ekspor."
+      ],
+      "Biometric authentication cancelled.": [
+        "Autentikasi biometrik dibatalkan."
+      ],
+      "Biometric authentication failed": [
+        "Autentikasi biometrik tidak berhasil."
       ],
       "Biometric authentication failed.": [
-        "Autentikasi biometrik gagal."
+        "Autentikasi biometrik tidak dapat dilakukan."
+      ],
+      "Biometric authentication is not available": [
+        "Autentikasi biometrik tidak tersedia."
       ],
       "Biometric lock credentials do not match.": [
         "Kredensial kunci biometrik tidak cocok."
@@ -1021,40 +1148,43 @@
         "Kunci biometrik tidak dikonfigurasi."
       ],
       "Biometric lock setup failed.": [
-        "Pengaturan kunci biometrik gagal."
+        "Pengaturan kunci biometrik tidak berhasil."
       ],
       "Cannot send invitation at the moment": [
-        "Undangan tidak dapat dikirim untuk saat ini"
+        "Undangan tidak dapat dikirim saat ini."
       ],
       "Cannot send invitations at the moment": [
         "Tidak dapat mengirim undangan saat ini"
       ],
       "Could not confirm this invite at the moment": [
-        "Undangan ini tidak dapat dikonfirmasi saat ini"
+        "Undangan ini tidak dapat dikonfirmasi saat ini."
       ],
       "Could not leave item.": [
         "Item tidak dapat ditinggalkan."
       ],
       "Could not leave vault.": [
-        "Brankas tidak dapat ditinggalkan."
+        "Tidak dapat keluar dari brankas."
       ],
       "Could not load recommendations at the moment.": [
         "Rekomendasi untuk saat ini tidak dapat dimuat."
       ],
       "Could not open created vault": [
-        "Tidak dapat membuka brankas yang dibuat"
+        "Tidak dapat membuka brankas yang dibuat."
       ],
       "Could not open invited vault": [
-        "Brankas yang diundang tidak dapat dibuka"
+        "Brankas undangan tidak dapat dibuka."
       ],
       "Could not open updated vault": [
-        "Brankas yang diperbarui tidak dapat dibuka"
+        "Brankas yang diperbarui tidak dapat dibuka."
       ],
       "Could not resolve share members": [
-        "Tidak dapat menentukan anggota berbagi"
+        "Tidak dapat menentukan anggota berbagi."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Tidak dapat mengambil undangan pengguna untuk brankas \"${ vaultName }\""
+      ],
+      "Could not scan this page.": [
+        "Halaman ini tidak dapat dipindai."
       ],
       "Could not validate addresses at the moment.": [
         "Alamat tidak dapat divalidasi pada saat ini."
@@ -1063,28 +1193,28 @@
         "Tidak dapat memuat instruksi pengaturan agen. Silakan salin token di bawah ini, token tidak akan ditampilkan lagi."
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "File CSV tidak memiliki header yang seharusnya ada: ${ missingHeaders }"
+        "File CSV tidak memiliki header yang seharusnya ada: ${ missingHeaders }."
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "File ekspor ${ PASS_APP_NAME } Anda gagal didekripsi. ${ errorDetail }"
+        "File ekspor ${ PASS_APP_NAME } Anda tidak dapat didekripsi. ${ errorDetail }"
       ],
       "Deleting item failed": [
-        "Item gagal dihapus"
+        "Item tidak dapat dihapus."
       ],
       "Deleting item history failed": [
-        "Gagal menghapus riwayat item"
+        "Riwayat item tidak dapat dihapus."
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "Gagal menghapus brankas \"${ payload.content.name }\""
+        "Brankas \"${ payload.content.name }\" tidak dapat dihapus."
       ],
       "Detected ${ errors.length } corrupted csv row": [
         "${ errors.length } baris CSV yang rusak terdeteksi"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Domain tidak dapat diverifikasi. Silakan pastikan Anda telah menambahkan rekaman DNS yang benar"
+        "Domain tidak dapat diverifikasi. Pastikan catatan DNS yang ditambahkan sudah benar."
       ],
       "Editing item failed": [
-        "Item gagal diedit"
+        "Item tidak dapat diedit."
       ],
       "Email is not valid": [
         "Email tidak valid"
@@ -1093,184 +1223,202 @@
         "File CSV kosong"
       ],
       "Emptying trash failed": [
-        "Sampah gagal dikosongkan"
+        "Sampah tidak dapat dikosongkan."
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
-        "Komunikasi terenkripsi dengan aplikasi desktop ${ PASS_APP_NAME } gagal."
+        "Komunikasi terenkripsi dengan aplikasi desktop ${ PASS_APP_NAME } tidak berhasil."
       ],
       "Encrypted JSON not supported": [
-        "JSON terenkripsi tidak didukung"
+        "JSON terenkripsi tidak didukung."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Masukkan nama pengguna tanpa domain (@example.com)"
+        "Masukkan nama pengguna tanpa domain (@contoh.id)"
       ],
       "Error reporting problem": [
-        "Terjadi masalah saat melaporkan kesalahan"
+        "Terjadi kesalahan saat melaporkan masalah."
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Masa kedaluwarsa harus antara 1 jam dan 1 tahun"
+        "Masa kedaluwarsa harus antara 1 jam dan 1 tahun."
       ],
       "Failed removing the invite.": [
-        "Gagal menghapus undangan."
+        "Undangan tidak dapat dihapus."
       ],
       "Failed resending invite.": [
-        "Gagal mengirim ulang undangan."
+        "Undangan tidak dapat dikirim ulang."
       ],
       "Failed to add email address": [
-        "Alamat email gagal ditambahkan"
+        "Alamat email tidak dapat ditambahkan."
       ],
       "Failed to block the contact": [
-        "Kontak gagal diblokir"
+        "Kontak tidak dapat diblokir."
       ],
       "Failed to cancel mailbox change": [
-        "Gagal membatalkan perubahan kotak surat"
+        "Tidak dapat membatalkan perubahan kotak surat."
       ],
       "Failed to change mailbox": [
-        "Gagal mengubah kotak surat"
+        "Tidak dapat mengubah kotak surat."
       ],
       "Failed to create access token": [
-        "Gagal membuat token akses"
+        "Token akses tidak dapat dibuat."
       ],
       "Failed to create domain": [
-        "Domain gagal dibuat"
+        "Domain tidak dapat dibuat."
       ],
       "Failed to create folder": [
-        "Folder gagal dibuat"
+        "Folder tidak dapat dibuat."
       ],
       "Failed to create new mailbox": [
-        "Gagal membuat kotak surat baru"
+        "Kotak surat baru tidak dapat dibuat."
       ],
       "Failed to create the contact": [
-        "Gagal membuat kontak"
+        "Kontak tidak dapat dibuat."
       ],
       "Failed to delete access token": [
-        "Gagal menghapus token akses"
+        "Token akses tidak dapat dihapus."
       ],
       "Failed to delete domain": [
-        "Domain gagal dihapus"
+        "Domain tidak dapat dihapus."
       ],
       "Failed to delete email address from monitoring": [
-        "Gagal menghapus alamat email dari monitoring"
+        "Alamat email tidak dapat dihapus dari monitoring."
+      ],
+      "Failed to delete folder": [
+        "Folder tidak dapat dihapus."
       ],
       "Failed to delete selected items": [
-        "Item yang dipilih gagal dihapus"
+        "Item yang dipilih tidak dapat dihapus."
       ],
       "Failed to delete the contact": [
-        "Kontak gagal dihapus"
+        "Kontak tidak dapat dihapus."
       ],
       "Failed to delete the mailbox": [
-        "Gagal menghapus kotak surat"
+        "Kotak surat tidak dapat dihapus."
       ],
       "Failed to edit user's access.": [
-        "Akses pengguna gagal diedit."
+        "Akses pengguna tidak dapat diedit."
       ],
       "Failed to load access tokens": [
-        "Gagal memuat token akses"
+        "Tidak dapat memuat token akses."
       ],
       "Failed to load breaches for this address": [
-        "Gagal memuat pembobolan untuk alamat ini"
+        "Pembobolan untuk alamat ini tidak dapat dimuat."
       ],
       "Failed to load breaches for this email alias": [
-        "Gagal memuat pembobolan untuk alias email ini"
+        "Pembobolan untuk alias email ini tidak dapat dimuat."
       ],
       "Failed to load domain settings.": [
-        "Pengaturan domain gagal dimuat."
+        "Pengaturan domain tidak dapat dimuat."
       ],
       "Failed to load item history": [
-        "Riwayat item gagal dimuat"
+        "Riwayat item tidak dapat dimuat."
       ],
       "Failed to load token actions": [
-        "Gagal memuat tindakan token"
+        "Tidak dapat memuat tindakan token."
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Gagal memindahkan semua item dari \"${ payload.content.name }\""
+        "Semua item dari \"${ payload.content.name }\" tidak dapat dipindahkan."
+      ],
+      "Failed to move folder": [
+        "Folder tidak dapat dipindahkan."
       ],
       "Failed to move items": [
-        "Gagal memindahkan item"
+        "Item tidak dapat dipindahkan."
       ],
       "Failed to move items to trash": [
-        "Gagal memindahkan item ke tempat sampah"
+        "Item tidak dapat dipindahkan ke Sampah."
       ],
       "Failed to pin item": [
-        "Item gagal disematkan"
+        "Item tidak dapat disematkan."
       ],
       "Failed to remove user's access.": [
-        "Gagal menghapus akses pengguna."
+        "Akses pengguna tidak dapat dihapus."
       ],
       "Failed to resend verification code": [
-        "Gagal mengirim ulang kode verifikasi"
+        "Kode verifikasi tidak dapat dikirim ulang."
       ],
       "Failed to resend verification for custom email": [
-        "Gagal mengirim ulang verifikasi untuk email khusus"
+        "Verifikasi untuk email khusus tidak dapat dikirim ulang."
       ],
       "Failed to resolve breaches for this address": [
-        "Gagal menyelesaikan pembobolan untuk alamat ini"
+        "Pembobolan untuk alamat ini tidak dapat diselesaikan."
       ],
       "Failed to restore items from trash": [
-        "Item gagal dipulihkan dari sampah"
+        "Item tidak dapat dipulihkan dari Sampah."
       ],
       "Failed to set default mailbox": [
-        "Gagal menetapkan kotak surat bawaan"
+        "Kotak surat bawaan tidak dapat ditetapkan."
       ],
       "Failed to start SSH agent: ${ errorMessage }": [
-        "Gagal menjalankan agen SSH: ${ errorMessage }"
+        "Agen SSH tidak dapat dijalankan: ${ errorMessage }"
       ],
       "Failed to stop SSH agent: ${ errorMessage }": [
-        "Gagal menghentikan agen SSH: ${ errorMessage }"
+        "Agen SSH tidak dapat dihentikan: ${ errorMessage }."
       ],
       "Failed to sync aliases": [
-        "Gagal menyinkronkan alias"
+        "Alias tidak dapat disinkronkan."
       ],
       "Failed to transfer this vault's ownership.": [
-        "Kepemilikan brankas gagal dipindahkan."
+        "Kepemilikan brankas ini tidak dapat dipindahkan."
       ],
       "Failed to unpin item": [
-        "Gagal melepas sematan item"
+        "Sematan item tidak dapat dilepas."
       ],
       "Failed to update catch-all setting.": [
-        "Pengaturan catch-all gagal diperbarui"
+        "Pengaturan serbaguna tidak dapat diperbarui."
       ],
       "Failed to update default domain": [
-        "Domain bawaan gagal diperbarui"
+        "Domain bawaan tidak dapat diperbarui."
       ],
       "Failed to update domain mailboxes.": [
-        "Gagal memperbarui kotak surat domain."
+        "Kotak surat domain tidak dapat diperbarui."
       ],
       "Failed to update domain name.": [
-        "Nama domain gagal diperbarui"
+        "Nama domain tidak dapat diperbarui."
+      ],
+      "Failed to update folder": [
+        "Folder tidak dapat diperbarui."
+      ],
+      "Failed to update members' access expiration.": [
+        "Masa kedaluwarsa akses anggota tidak dapat diperbarui."
       ],
       "Failed to update monitoring settings": [
-        "Pengaturan monitoring gagal diperbarui"
+        "Pengaturan monitoring tidak dapat diperbarui."
       ],
       "Failed to update random prefix generation setting.": [
-        "Pengaturan pembuatan awalan acak gagal diperbarui"
+        "Pengaturan pembuatan awalan acak tidak dapat diperbarui."
       ],
       "Failed to update vault access": [
-        "Gagal memperbarui akses brankas"
+        "Akses brankas tidak dapat diperbarui."
       ],
       "Failed to verify domain": [
-        "Domain gagal diverifikasi"
+        "Domain tidak dapat diverifikasi."
       ],
       "Failed to verify email address": [
-        "Failed to verify email address"
+        "Alamat email tidak dapat diverifikasi."
       ],
       "Failed updating ${ PROTON_SENTINEL_NAME } setting": [
-        "Gagal memperbarui pengaturan ${ PROTON_SENTINEL_NAME }"
+        "Pengaturan ${ PROTON_SENTINEL_NAME } tidak dapat diperbarui."
       ],
       "Failed updating monitoring status for this email address": [
-        "Gagal memperbarui status monitoring untuk alamat email ini"
+        "Status monitoring untuk alamat email ini tidak dapat diperbarui."
+      ],
+      "Failed updating monitoring status for this item": [
+        "Status monitoring item ini tidak dapat diperbarui."
       ],
       "File could not be parsed": [
-        "File tidak dapat diurai"
+        "File tidak dapat diurai."
       ],
       "File does not match expected format": [
-        "File tidak cocok dengan format yang diharapkan"
+        "File tidak cocok dengan format yang diharapkan."
+      ],
+      "Folder name does not match": [
+        "Nama folder tidak cocok."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "Impor untuk brankas \"${ vaultData.name }\" gagal: ${ errorMessage }"
+        "Tidak dapat mengimpor brankas \"${ vaultData.name }\": ${ errorMessage }"
       ],
       "Importing items failed": [
-        "Item gagal diimpor"
+        "Item tidak dapat diimpor."
       ],
       "Inactive secure links could not be removed.": [
         "Tautan aman yang tidak aktif tidak dapat dihapus."
@@ -1288,22 +1436,22 @@
         "Pengelola kata sandi tidak valid"
       ],
       "Invitation could not be accepted": [
-        "Undangan tidak dapat diterima"
+        "Undangan tidak dapat diterima."
       ],
       "Invitation could not be rejected": [
-        "Undangan tidak dapat ditolak"
+        "Undangan tidak dapat ditolak."
       ],
       "Item content cannot exceed 40KB": [
-        "Konten item tidak boleh melebihi 40KB"
+        "Konten item tidak boleh melebihi 40KB."
       ],
       "Item creation failed": [
-        "Item gagal dibuat"
+        "Item tidak dapat dibuat."
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "LastPass akan mengekspor file CSV yang rusak apabila satu atau lebih kolom item Anda mengandung koma, tanda kutip, atau rangkaian baris yang tidak terduga"
+        "LastPass akan mengekspor file CSV yang rusak apabila satu atau lebih kolom item Anda mengandung koma, tanda kutip, atau beberapa baris yang tidak terduga."
       ],
       "Moving item failed": [
-        "Item gagal dipindahkan"
+        "Item tidak dapat dipindahkan."
       ],
       "Name is required": [
         "Nama wajib diisi"
@@ -1315,28 +1463,34 @@
         "Kesalahan jaringan"
       ],
       "Not a valid number": [
-        "Nomor telepon tidak valid"
+        "Angka tidak valid"
       ],
       "Passphrase is incorrect": [
-        "Frasa sandi salah"
+        "Frasa sandi salah."
       ],
       "Passwords do not match": [
         "Kata sandi tidak sesuai"
       ],
       "PIN codes do not match": [
-        "Kode PIN tidak sesuai"
+        "Kode PIN tidak sesuai."
+      ],
+      "Regex invalid": [
+        "Regex tidak valid"
+      ],
+      "Regex unsafe": [
+        "Regex tidak aman"
       ],
       "Request timed out": [
-        "Waktu permintaan habis"
+        "Waktu permintaan habis."
       ],
       "Requesting alias options failed": [
-        "Permintaan pengaturan alias gagal"
+        "Tidak dapat meminta opsi alias."
       ],
       "Restoring item failed": [
-        "Gagal memulihkan item"
+        "Item tidak dapat dipulihkan."
       ],
       "Restoring trashed items failed": [
-        "Item yang dibuang gagal dipulihkan"
+        "Item yang dibuang tidak dapat dipulihkan."
       ],
       "Secure link could not be created.": [
         "Tautan aman tidak dapat dibuat."
@@ -1348,16 +1502,16 @@
         "Server tidak dapat dijangkau. Silakan coba buka kunci ${ PASS_SHORT_APP_NAME } dalam beberapa menit."
       ],
       "Settings update failed": [
-        "Pengaturan gagal diperbarui"
+        "Pengaturan tidak dapat diperbarui."
       ],
       "Signature verification failed": [
-        "Verifikasi tanda tangan gagal"
+        "Tanda tangan tidak dapat diverifikasi."
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
         "Beberapa brankas tidak lagi dapat diakses karena pengaturan ulang kata sandi. Aktifkan ulang kunci akun Anda untuk mendapatkan kembali akses. ${ reactivateLink }"
       ],
       "Something went wrong": [
-        "Terjadi kesalahan"
+        "Terjadi kesalahan."
       ],
       "Something went wrong. Please sign in again.": [
         "Telah terjadi kesalahan. Silakan masuk lagi."
@@ -1378,13 +1532,13 @@
         "Aplikasi desktop ${ PASS_APP_NAME } masuk dengan akun yang berbeda."
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
-        "Aplikasi desktop ${ PASS_APP_NAME } harus masuk log."
+        "Aplikasi desktop ${ PASS_APP_NAME } harus sudah masuk."
       ],
       "The email addresses do not match": [
         "Alamat email tidak sesuai"
       ],
       "The session has expired. Please sign in again.": [
-        "Masa berlaku sesi telah habis. Silakan masuk lagi."
+        "Sesi telah kedaluwarsa. Silakan masuk lagi."
       ],
       "There was an error while removing the secure link. Please try again in a few minutes.": [
         "Terjadi kesalahan saat menghapus tautan aman. Silakan coba lagi dalam beberapa menit."
@@ -1393,28 +1547,31 @@
         "Isi kolom ini melebihi panjang maksimal ${ maximumLength } karakter."
       ],
       "This field is required": [
-        "Kolom ini wajib diisi"
+        "Kolom ini wajib diisi."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Kolom ini harus diisi dengan minimal ${ minimumLength } karakter."
+      ],
+      "This invite is no longer available": [
+        "Undangan ini tidak lagi tersedia."
       ],
       "Too many failed attempts. Please sign in again.": [
         "Terlalu banyak percobaan yang gagal. Silakan masuk kembali."
       ],
       "Trashing item failed": [
-        "Item gagal dibuang"
+        "Item tidak dapat dipindahkan ke Sampah."
       ],
       "Try reaching out to the link owner.": [
-        "Cobalah untuk menghubungi pemilik tautan."
+        "Coba hubungi pemilik tautan."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Cobalah untuk hanya menggunakan huruf, angka, dan tanda _.-"
+        "Gunakan hanya huruf, angka, dan tanda _.-"
       ],
       "Unable to generate an OTP code for this item": [
-        "Tidak dapat membuat kode OTP untuk item ini"
+        "Tidak dapat membuat kode OTP untuk item ini."
       ],
       "Unable to sync": [
-        "Tidak dapat menyinkronkan"
+        "Sinkronisasi tidak dapat dilakukan."
       ],
       "Unknown error": [
         "Kesalahan yang tidak diketahui"
@@ -1426,19 +1583,22 @@
         "Item yang tidak diketahui"
       ],
       "Unlock failure": [
-        "Pembukaan kunci gagal"
+        "Kunci tidak dapat dibuka."
       ],
       "Unsupported ${ PASS_APP_NAME } file format": [
-        "Format file ${ PASS_APP_NAME } tidak didukung"
+        "Format file ${ PASS_APP_NAME } tidak didukung."
       ],
       "Unsupported 1Password file format": [
-        "Format file 1Password tidak didukung"
+        "Format file 1Password tidak didukung."
       ],
       "Unsupported Bitwarden file format": [
-        "Format file Bitwarden tidak didukung"
+        "Format file Bitwarden tidak didukung."
+      ],
+      "Unsupported file type": [
+        "Jenis file tidak didukung"
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "Gagal memperbarui brankas \"${ payload.content.name }\""
+        "Brankas \"${ payload.content.name }\" tidak dapat diperbarui."
       ],
       "Username must begin with a letter or digit": [
         "Nama pengguna harus dimulai dengan huruf atau angka"
@@ -1447,19 +1607,19 @@
         "Nama pengguna harus diakhiri dengan huruf atau angka"
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "Pembuatan brankas \"${ payload.content.name }\" gagal"
+        "Brankas \"${ payload.content.name }\" tidak dapat dibuat."
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Brankas \"${ vaultData.name }\" tidak dapat dibuat"
+        "Brankas \"${ vaultData.name }\" tidak dapat dibuat."
       ],
       "Vault name does not match": [
-        "Nama brankas tidak sesuai"
+        "Nama brankas tidak sesuai."
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
         "Kami menemui masalah pada saat memulai ${ PASS_SHORT_APP_NAME }. Apabila masalah ini terus berlanjut, silakan hubungi dukungan pelanggan kami untuk memperoleh bantuan."
       ],
       "Wrong backup password": [
-        "Kata sandi cadangan salah"
+        "Kata sandi cadangan salah."
       ],
       "Wrong extra password": [
         "Kata sandi tambahan salah"
@@ -1471,10 +1631,10 @@
         "Kode PIN salah. Coba lagi."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Frasa pemulihan salah. Mohon coba lagi atau gunakan metode pemulihan lain."
+        "Frasa pemulihan salah. Coba lagi atau gunakan metode pemulihan lain."
       ],
       "Wrong second password": [
-        "Kata sandi kedua salah"
+        "Kata sandi kedua salah."
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
         "Anda sedang luring. Silakan pulihkan konektivitas untuk membuka ${ PASS_SHORT_APP_NAME }."
@@ -1483,10 +1643,10 @@
         "DNS Anda tidak diatur dengan benar. Rekaman MX yang kami peroleh adalah:"
       ],
       "Your DNS is not correctly set. The TXT record we obtain is:": [
-        "DNS Anda tidak diatur dengan benar. Record TXT yang kami peroleh adalah:"
+        "DNS Anda tidak diatur dengan benar. Catatan TXT yang kami peroleh adalah:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "Kode PIN Anda telah dihapus oleh klien ${ PASS_APP_NAME } lainnya"
+        "Kode PIN Anda telah dihapus oleh klien ${ PASS_APP_NAME } lainnya."
       ]
     },
     "Error message": {
@@ -1508,7 +1668,7 @@
         "Tanpa batasan jumlah alias hide-my-email"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
-        "Pembagian brankas (hingga ${ MAX_VAULT_MEMBERS } pengguna)"
+        "Berbagi brankas (hingga ${ MAX_VAULT_MEMBERS } pengguna)"
       ]
     },
     "file size format": {
@@ -1567,7 +1727,7 @@
         "Sangat besar"
       ],
       "Very small": [
-        "Mungil"
+        "Sangat kecil"
       ]
     },
     "Header": {
@@ -1583,10 +1743,10 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "Item \"${ payload.itemName }\" telah diabaikan"
+        "Item \"${ payload.itemName }\" telah diabaikan."
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "Pembaruan \"${ payload.itemName }\" telah diabaikan"
+        "Pembaruan \"${ payload.itemName }\" telah diabaikan."
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } diblokir"
@@ -1603,8 +1763,11 @@
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount } diteruskan"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } dipilih"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
-        "${ inviterEmail } ingin membagikan suatu item dengan grup yang dikelola."
+        "${ inviterEmail } ingin membagikan suatu item dengan grup yang Anda kelola."
       ],
       "${ inviterEmail } wants to share an item with the group ${ name }.": [
         "${ inviterEmail } ingin membagikan item dengan grup ${ name }."
@@ -1618,6 +1781,9 @@
       "${ n } item": [
         "${ n } item"
       ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } ingin membuka kunci ekstensi peramban"
+      ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } akan selalu dapat diakses"
       ],
@@ -1625,13 +1791,13 @@
         "${ PASS_APP_NAME } akan menampilkan favicon item melalui proxy gambar anonim ${ BRAND_NAME }."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
-        "${ PASS_APP_NAME } akan mengikuti tema sistem Anda."
+        "${ PASS_APP_NAME } akan mengikuti tema sistem."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
         "${ PASS_APP_NAME } akan menghasilkan alamat penerusan (yang juga dikenal dengan istilah alias terbalik) yang dapat Anda salin ke papan klip."
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
-        "${ PASS_APP_NAME } hanya akan mengimpor login, catatan, kartu kredit, dan identitas."
+        "${ PASS_APP_NAME } hanya akan mengimpor login, catatan, kartu kredit dan identitas."
       ],
       "${ PASS_APP_NAME } will use the SSH keys saved in your vaults.": [
         "${ PASS_APP_NAME } akan menggunakan kunci SSH yang disimpan di dalam brankas."
@@ -1643,10 +1809,10 @@
         "${ payload.count } undangan berhasil dikirim"
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
-        "${ PROTON_SENTINEL_NAME } berhasil dinonaktifkan"
+        "${ PROTON_SENTINEL_NAME } dinonaktifkan."
       ],
       "${ PROTON_SENTINEL_NAME } successfully enabled": [
-        "${ PROTON_SENTINEL_NAME } berhasil diaktifkan"
+        "${ PROTON_SENTINEL_NAME } diaktifkan."
       ],
       "${ repliedEmailsCount } sent": [
         "${ repliedEmailsCount } dikirim"
@@ -1660,32 +1826,41 @@
       "(Empty)": [
         "(Kosong)"
       ],
+      "2FA secret key added.": [
+        "Kunci rahasia 2FA ditambahkan."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 hari untuk mencoba fitur premium secara gratis. Hanya selama minggu pertama Anda menggunakan ${ BRAND_NAME }."
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
-        "Kontak dibuat untuk setiap alamat email yang mengirimkan email ke atau menerima email dari ${ aliasEmail }."
+        "Kontak dibuat untuk setiap alamat email yang mengirimkan email ke ${ aliasEmail } atau menerima email darinya."
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "Versi terbaru dari ${ PASS_APP_NAME } telah tersedia. Perbarui aplikasi Anda untuk menikmati berbagai fitur terbaru dan perbaikan bug."
+        "Versi terbaru dari ${ PASS_APP_NAME } telah tersedia. Perbarui aplikasi untuk menikmati fitur terbaru dan perbaikan bug."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Pengguna teknis tetap dapat mengekstraknya dari perangkat, jadi ubah kata sandi saat menghapus akses."
+      ],
+      "Access expires in ${ remaining }": [
+        "Akses kedaluwarsa dalam ${ remaining }."
       ],
       "Access successfully confirmed": [
-        "Akses berhasil dikonfirmasi"
+        "Akses dikonfirmasi."
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
         "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi ${ BRAND_NAME } Anda."
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
-        "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi cadangan Anda."
+        "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi cadangan."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
-        "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi tambahan Anda."
+        "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi tambahan."
       ],
       "Access to ${ PASS_APP_NAME } will always require your second password.": [
         "Akses ke ${ PASS_APP_NAME } akan selalu memerlukan kata sandi kedua Anda."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "Akses ke ${ PASS_APP_NAME } akan memerlukan sidik jari atau PIN perangkat Anda."
+        "Akses ke ${ PASS_APP_NAME } akan memerlukan sidik jari atau PIN perangkat."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
         "Token akses \"${ action.token.Name }\" sudah kedaluwarsa. Jika dihapus, token ini tidak akan ditampilkan lagi."
@@ -1695,6 +1870,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Token akses, yang digunakan bersama dengan ${ passCliLink }, memungkinkan otomatisasi CI/CD atau memberikan agen AI akses terarah yang diperlukan untuk menjalankan tugasnya."
+      ],
+      "Add a payment method so your subscription continues when your trial ends.": [
+        "Tambahkan metode pembayaran agar langganan berlanjut saat uji coba berakhir."
       ],
       "Add your custom email address to monitor:": [
         "Tambahkan alamat email khusus Anda untuk dimonitor:"
@@ -1706,16 +1884,19 @@
         "Setelah mengonfirmasi, Anda akan perlu menerima permintaan izin untuk ${ PASS_APP_NAME }."
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
-        "Setelah data Anda berhasil diimpor, Anda dapat menghapus file CSV yang mengandung kata sandi ini demi keamanan Anda."
+        "Setelah data diimpor, Anda dapat menghapus file CSV yang berisi kata sandi demi keamanan."
+      ],
+      "Alert restored": [
+        "Peringatan dipulihkan"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "Alias berhasil dinonaktifkan. Anda tidak akan lagi menerima email yang terkirim ke ${ item.aliasEmail }"
+        "Alias telah dinonaktifkan. Anda tidak akan lagi menerima email yang dikirim ke ${ item.aliasEmail }."
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "Alias berhasil diaktifkan. Anda sekarang dapat menerima email yang dikirim ke ${ item.aliasEmail }."
+        "Alias telah diaktifkan. Anda dapat menerima email yang dikirim ke ${ item.aliasEmail }."
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
-        "Sinkronisasi alias antar akun ${ BRAND_NAME } dan SimpleLogin Anda sedang aktif."
+        "Sinkronisasi alias antara akun ${ BRAND_NAME } dan SimpleLogin Anda sedang aktif."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
         "Alias di tempat sampah akan tetap meneruskan email. Jika Anda ingin berhenti menerima email di alamat ini, nonaktifkan saja."
@@ -1724,31 +1905,31 @@
         "Alias tidak sinkron (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Alias dengan domain khusus tidak dimonitor. Silakan tambahkan sebagai email khusus untuk monitoring."
+        "Alias dengan domain khusus tidak dimonitor. Tambahkan sebagai email khusus untuk monitoring."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Semua alias yang menggunakan kotak surat ${ emailJSX } juga akan dihapus."
       ],
       "All breaches for this address were resolved": [
-        "Seluruh pembobolan untuk alamat ini telah terselesaikan"
+        "Seluruh pembobolan untuk alamat ini telah diselesaikan."
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
         "Seluruh pembobolan yang ada saat ini akan ditandai telah terselesaikan. Apabila ke depannya terdapat pembobolan data baru, Anda akan menerima notifikasi seputar hal ini."
       ],
       "All inactive secure links were removed": [
-        "Semua tautan aman yang tidak aktif telah dihapus"
+        "Semua tautan aman yang tidak aktif telah dihapus."
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Semua item dari \"${ payload.content.name }\" berhasil dipindahkan"
+        "Semua item dari \"${ payload.content.name }\" dipindahkan."
       ],
       "All items successfully moved": [
-        "Seluruh item berhasil dipindahkan"
+        "Seluruh item telah dipindahkan."
       ],
       "All trashed items permanently deleted": [
-        "Seluruh item yang dibuang dihapus secara permanen"
+        "Seluruh item di Sampah dihapus secara permanen."
       ],
       "All trashed items successfully restored": [
-        "Semua item yang dibuang berhasil dipulihkan"
+        "Semua item yang dibuang dipulihkan."
       ],
       "An item previously shared with you was removed.": [
         "Item yang sebelumnya dibagikan telah dihapus."
@@ -1760,25 +1941,25 @@
         "Apakah Anda yakin ingin menghapus tautan?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
-        "Alias yang dibuat otomatis secara otomatis dimiliki oleh kotak surat berikut:"
+        "Alias yang dibuat secara otomatis menjadi milik kotak surat berikut:"
       ],
       "Auto-lock successfully disabled.": [
-        "Pengunci otomatis berhasil dinonaktifkan."
+        "Kunci otomatis dinonaktifkan."
       ],
       "automatically": [
         "secara otomatis"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Sebelum mengekspor data Anda dengan format ini, silakan buka pengaturan Safari -> tab \"Umum\" -> nonaktifkan pilihan \"Buka file aman setelah mengunduh\". Hal ini akan mencegah Safari untuk secara tidak sengaja mengekstrak file yang diekspor."
+        "Sebelum mengekspor data dengan format ini, silakan buka pengaturan Safari -> tab \"Umum\" -> nonaktifkan pilihan \"Buka file aman setelah mengunduh\". Hal ini akan mencegah Safari mengekstrak file yang diekspor secara tidak benar."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "Antara 60 (1 jam) dan 525600 (1 tahun)"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Kunci biometrik berhasil didaftarkan. Gunakan kunci ini untuk membuka ${ PASS_APP_NAME }"
+        "Kunci biometrik terdaftar. Gunakan untuk membuka kunci ${ PASS_APP_NAME }."
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
-        "Biometrik akan dinonaktifkan dan akan harus diaktifkan lagi."
+        "Biometrik akan dinonaktifkan dan harus diaktifkan lagi."
       ],
       "Breaches detected": [
         "Pembobolan terdeteksi"
@@ -1793,7 +1974,7 @@
         "Autentikator 2FA terintegrasi"
       ],
       "By adding your domain, you can create aliases like hi@my-domain.com.": [
-        "Dengan menambahkan domain Anda, Anda dapat membuat alias seperti halo@domain-saya.com."
+        "Dengan menambahkan domain Anda, Anda dapat membuat alias seperti hi@my-domain.com."
       ],
       "Can be viewed": [
         "Dapat dilihat"
@@ -1822,11 +2003,29 @@
       "Can view this item.": [
         "Dapat melihat item ini."
       ],
+      "Canceled by user": [
+        "Dibatalkan oleh pengguna."
+      ],
+      "Check ignored": [
+        "Pemeriksaan diabaikan"
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
+        "Memeriksa ${ compromised.progress.completed } dari ${ compromised.progress.total } kata sandi"
+      ],
+      "Choose how you want to sign in": [
+        "Pilih cara yang Anda inginkan untuk masuk."
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Pilih brankas untuk \"${ token.Name }\" dan atur Viewer atau Editor untuk masing-masing. Akses Manager (jika ada) ditampilkan hanya baca."
+      ],
       "Confirm your extra password to proceed with its removal.": [
-        "Konfirmasikan kata sandi tambahan Anda untuk melanjutkan penghapusannya."
+        "Konfirmasi kata sandi tambahan Anda untuk melanjutkan penghapusannya."
       ],
       "Congratulations, your access has been confirmed": [
         "Selamat, akses Anda telah dikonfirmasi"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Hubungi admin untuk membuat token akses dan menggunakan ${ PASS_APP_NAME } secara terprogram."
       ],
       "Copied to clipboard": [
         "Disalin ke papan klip"
@@ -1835,19 +2034,19 @@
         "Disalin ke papan klip (kedaluwarsa dalam ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Salin markdown di bawah ini dan kirimkan ke agen AI. Ini satu-satunya saat token akan ditampilkan."
+        "Salin Markdown di bawah ini dan kirimkan ke agen AI. Ini satu-satunya saat token akan ditampilkan."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
-        "Salin token ini sekarang. Demi alasan keamanan, token tidak akan ditampilkan lagi."
+        "Salin token ini. Demi alasan keamanan, token tidak akan ditampilkan lagi."
       ],
       "Coupon successfully applied!": [
-        "Kupon berhasil diterapkan!"
+        "Kupon diterapkan."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "Buat token untuk mengintegrasikan ${ PASS_APP_NAME } dengan skrip dan alat."
       ],
       "Create contact illustration": [
-        "Buat ilustrasi kontak"
+        "Ilustrasi membuat kontak"
       ],
       "Created ${ createdDate }": [
         "Dibuat ${ createdDate }"
@@ -1858,6 +2057,9 @@
       "Created item": [
         "Item yang dibuat"
       ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV menawarkan format yang praktis untuk melihat data. Namun karena kesederhanaannya, sebagian data tidak akan disertakan, seperti kolom khusus, struktur folder, dan sebagainya. Untuk ekspor yang lengkap, kami menyarankan penggunaan format lain."
+      ],
       "Current version": [
         "Versi saat ini"
       ],
@@ -1865,13 +2067,13 @@
         "Mendekripsi data Anda"
       ],
       "Default display name for aliases created with ${ domainDisplay } unless overwritten by the alias display name.": [
-        "Nama tampilan default untuk alias yang dibuat dengan ${ domainDisplay } kecuali jika ditimpa dengan nama tampilan alias."
+        "Nama tampilan bawaan untuk alias yang dibuat dengan ${ domainDisplay } kecuali jika ditimpa oleh nama tampilan alias."
       ],
       "Deleted item": [
         "Item dihapus"
       ],
       "Deleted items will be moved here first": [
-        "Item yang dihapus akan dipindahkan ke sini terlebih dahulu"
+        "Item yang dihapus akan dipindahkan ke sini terlebih dahulu."
       ],
       "Deleting \"${ payload.content.name }\"": [
         "Menghapus \"${ payload.content.name }\""
@@ -1879,11 +2081,14 @@
       "Didn't receive the code?": [
         "Tidak menerima kode?"
       ],
+      "Disabled by your organization": [
+        "Dinonaktifkan oleh organisasi Anda"
+      ],
       "Disabling auto-lock": [
         "Menonaktifkan kunci otomatis"
       ],
       "Disabling auto-lock failed": [
-        "Gagal menonaktifkan penguncian otomatis"
+        "Kunci otomatis tidak dapat dinonaktifkan."
       ],
       "DNS changes could take up to 24 hours to update.": [
         "Perubahan DNS dapat memakan waktu hingga 24 jam untuk diperbarui."
@@ -1904,37 +2109,37 @@
         "Editor"
       ],
       "Email address successfully deleted from monitoring": [
-        "Alamat email berhasil dihapus dari monitoring"
+        "Alamat email dihapus dari monitoring."
       ],
       "Email address successfully excluded from monitoring": [
-        "Alamat email berhasil dikecualikan dari monitoring"
+        "Alamat email dikecualikan dari monitoring."
       ],
       "Email address successfully included in monitoring": [
-        "Alamat email berhasil diikutsertakan dalam monitoring"
+        "Alamat email diikutsertakan dalam monitoring."
       ],
       "Email headers illustration": [
         "Ilustrasi header email"
       ],
       "Email this address and it will appear to be sent from ${ exampleEmail } for example.": [
-        "Kirim email ke alamat ini dan akan terlihat dikirim dari ${ exampleEmail }, misalnya."
+        "Kirim email ke alamat ini dan email tersebut akan terlihat dikirim dari ${ exampleEmail }, misalnya."
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "Email yang dikirim ke alias Anda akan diteruskan ke kotak surat Anda. Suatu alias dapat memiliki lebih dari satu kotak surat: hal ini berguna untuk membagikan alias kepada Anda dan teman Anda."
+        "Email yang dikirim ke alias Anda akan diteruskan ke kotak surat Anda. Suatu alias dapat memiliki lebih dari satu kotak surat: hal ini berguna untuk membagikan alias antara Anda dan teman Anda."
       ],
       "Emptying trash...": [
         "Mengosongkan sampah..."
       ],
       "Enable auto-locking to secure your data": [
-        "Aktifkan penguncian otomatis untuk mengamankan data Anda"
+        "Aktifkan penguncian otomatis untuk mengamankan data."
       ],
       "Enable offline mode to access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Aktifkan mode luring untuk mengakses data ${ PASS_SHORT_APP_NAME } Anda jika koneksi internet Anda terputus atau jika server ${ BRAND_NAME } tidak dapat dijangkau."
       ],
       "Enabling biometrics auto-lock": [
-        "Mengaktifkan penguncian otomatis biometrik"
+        "Mengaktifkan kunci otomatis biometrik"
       ],
       "Enabling biometrics lock failed": [
-        "Gagal mengaktifkan penguncian biometrik"
+        "Kunci biometrik tidak dapat diaktifkan."
       ],
       "Enabling desktop auto-lock": [
         "Mengaktifkan kunci otomatis desktop"
@@ -1943,13 +2148,13 @@
         "Mengaktifkan mode luring..."
       ],
       "Enabling password auto-lock": [
-        "Mengaktifkan penguncian kata sandi otomatis"
+        "Mengaktifkan kunci otomatis kata sandi"
       ],
       "Enabling password lock failed": [
-        "Gagal mengaktifkan penguncian kata sandi"
+        "Kunci kata sandi tidak dapat diaktifkan."
       ],
       "Enabling PIN auto-lock": [
-        "Mengaktifkan penguncian PIN otomatis"
+        "Mengaktifkan kunci otomatis PIN"
       ],
       "Enter the address you want to email.": [
         "Masukkan alamat yang ingin Anda kirimi email."
@@ -1975,26 +2180,44 @@
       "Expires in": [
         "Kedaluwarsa dalam"
       ],
+      "Expires in ${ remaining }": [
+        "Kedaluwarsa dalam ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Kedaluwarsa pada ${ formattedDate }"
       ],
       "Exporting your data...": [
-        "Mengekspor data Anda..."
+        "Mengekspor data..."
       ],
       "Extra password successfully created": [
-        "Kata sandi tambahan berhasil dibuat"
+        "Kata sandi tambahan telah dibuat."
       ],
       "Extra password successfully removed": [
-        "Kata sandi tambahan berhasil dihapus"
+        "Kata sandi tambahan telah dihapus."
       ],
       "Failed updating your vault organization": [
-        "Gagal memperbarui organisasi brankas Anda"
+        "Organisasi brankas tidak dapat diperbarui."
+      ],
+      "Field hidden. You can still autofill it.": [
+        "Kolom disembunyikan. Anda tetap dapat mengisinya secara otomatis."
       ],
       "Fill in the CSV with your data": [
-        "Isi CSV dengan data Anda"
+        "Isi CSV dengan data Anda."
       ],
       "Find \"OpenSSH Authentication Agent\", right-click Properties.": [
-        "Temukan \"Agen Autentikasi OpenSSH\", klik kanan Properti."
+        "Temukan \"OpenSSH Authentication Agent\", klik kanan Properti."
+      ],
+      "Folder \"${ payload.folder.name }\" created": [
+        "Folder \"${ payload.folder.name }\" dibuat"
+      ],
+      "Folder \"${ payload.folder.name }\" moved": [
+        "Folder \"${ payload.folder.name }\" telah dipindahkan."
+      ],
+      "Folder deleted": [
+        "Folder dihapus"
+      ],
+      "Folder renamed to \"${ payload.folder.name }\"": [
+        "Nama folder diubah menjadi \"${ payload.folder.name }\""
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Ikuti langkah-langkah berikut untuk mengimpor data Anda dengan file CSV generik:"
@@ -2003,13 +2226,16 @@
         "Demi alasan keamanan, tindakan ini memerlukan verifikasi identitas."
       ],
       "For security reasons, you need to confirm access to this shared vault": [
-        "Demi alasan keamanan, Anda perlu untuk mengonfirmasi akses ke brankas terbagi ini"
+        "Untuk alasan keamanan, Anda perlu mengonfirmasi akses ke brankas bersama ini."
       ],
       "For security reasons, your access needs to be confirmed": [
-        "Demi alasan keamanan, akses Anda perlu dikonfirmasi"
+        "Demi alasan keamanan, akses Anda perlu dikonfirmasi."
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "Alamat penerusan disalin ke papan klip. Kirim email ke alamat ini dan ${ Email } akan menerimanya."
+      ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Sinkronisasi data penuh untuk meningkatkan performa aplikasi. Terima kasih atas kesabaran Anda."
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Kata sandi yang dihasilkan akan disimpan selama ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } minggu."
@@ -2020,6 +2246,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Dapatkan alias tak terbatas, nikmati fitur eksklusif, dan dukung kami dengan berlangganan Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Dapatkan alias tanpa batas, nikmati fitur eksklusif, dan buka semua layanan premium ${ BRAND_NAME } dengan meningkatkan ke ${ unlimited }."
+      ],
       "here": [
         "di sini"
       ],
@@ -2027,25 +2256,28 @@
         "Berikut cara kerjanya:"
       ],
       "High Priority": [
-        "Prioritas Tinggi"
+        "Prioritas tinggi"
       ],
       "How does monitoring work?": [
-        "Bagaimana cara monitoring ini bekerja?"
+        "Bagaimana cara kerja monitoring?"
       ],
       "Identity confirmed": [
         "Identitas terkonfirmasi"
       ],
       "If you do not plan to use the SSH agent on another paid account, remember to disable this setting before switching to that account.": [
-        "Jika tidak berencana menggunakan agen SSH di akun berbayar lain, harap ingat untuk menonaktifkan pengaturan ini sebelum beralih ke akun tersebut."
+        "Jika tidak berencana menggunakan agen SSH di akun berbayar lain, ingat untuk menonaktifkan pengaturan ini sebelum beralih ke akun tersebut."
+      ],
+      "If you sign your Git commits with your SSH key, also run this command:": [
+        "Jika Anda menandatangani commit Git dengan kunci SSH, jalankan juga perintah ini:"
       ],
       "Import the CSV file below.": [
-        "Impor CSV pada kolom di bawah ini."
+        "Impor file CSV di bawah ini."
       ],
       "Imported on ${ date }": [
         "Diimpor pada tanggal ${ date }"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "Pada ${ PASS_SHORT_APP_NAME }, catatan item dienkripsi dengan kunci enkripsi dan hanya dapat dilihat oleh pengguna yang memiliki akses ke item. Bahkan ${ BRAND_NAME } atau SimpleLogin pun tidak dapat melihat catatan ini."
+        "Pada ${ PASS_SHORT_APP_NAME }, catatan item dienkripsi dengan kunci enkripsi item dan hanya dapat dilihat oleh pengguna yang memiliki akses ke item. Bahkan ${ BRAND_NAME } atau SimpleLogin pun tidak dapat melihat catatan ini."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
         "Instal ${ PASS_APP_NAME } untuk ${ browser.title } agar login Anda dapat terisi otomatis dengan cepat."
@@ -2063,10 +2295,10 @@
         "Undang orang-orang tertentu dan atur izin yang tepat."
       ],
       "Invite successfully removed": [
-        "Undangan berhasil dihapus"
+        "Undangan dihapus."
       ],
       "Invite successfully resent": [
-        "Undangan berhasil dikirim ulang"
+        "Undangan dikirim ulang."
       ],
       "invites the group ${ name } to access items in": [
         "mengundang grup ${ name } untuk mengakses item di"
@@ -2074,47 +2306,53 @@
       "invites you to access items in": [
         "mengundang Anda untuk mengakses item pada"
       ],
+      "iOS and Android Apps": [
+        "Aplikasi iOS dan Android"
+      ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
         "Sepertinya Anda telah masuk ke ${ PASS_APP_NAME }. Apabila Anda mencoba masuk dengan akun lain, silakan keluar dari ekstensi terlebih dahulu."
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "Item \"${ payload.item.data.metadata.name }\" dibuat"
+        "Item \"${ payload.item.data.metadata.name }\" dibuat."
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "Item \"${ payload.item.data.metadata.name }\" diperbarui"
+        "Item \"${ payload.item.data.metadata.name }\" diperbarui."
       ],
       "Item history permanently deleted": [
-        "Riwayat item dihapus secara permanen"
+        "Riwayat item dihapus secara permanen."
       ],
       "Item moved to trash": [
-        "Item dipindahkan ke sampah"
+        "Item dipindahkan ke sampah."
       ],
       "Item permanently deleted": [
-        "Item dihapus secara permanen"
+        "Item dihapus secara permanen."
       ],
       "Item restored": [
-        "Item dipulihkan"
+        "Item dipulihkan."
       ],
       "Item sharing: ${ itemAccessCount } user": [
-        "Pembagian item: ${ itemAccessCount } pengguna"
+        "Berbagi item: ${ itemAccessCount } pengguna"
       ],
       "Item successfully excluded from monitoring": [
-        "Item berhasil dikecualikan dari monitoring"
+        "Item dikecualikan dari monitoring."
       ],
       "Item successfully included in monitoring": [
-        "Item berhasil diikutsertakan dalam monitoring"
+        "Item diikutsertakan dalam monitoring."
       ],
       "Item successfully moved": [
-        "Item berhasil dipindahkan"
+        "Item dipindahkan."
       ],
       "Item successfully pinned": [
-        "Item berhasil disematkan"
+        "Item disematkan."
       ],
       "Item successfully unpinned": [
-        "Item berhasil dilepas sematan"
+        "Sematan item dilepas."
+      ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Tetap dapat mengakses data ${ PASS_SHORT_APP_NAME } saat luring atau saat server ${ BRAND_NAME } tidak dapat dijangkau."
       ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
-        "Pintasan keyboard hanya dapat digunakan pada saat berada di dalam ${ PASS_APP_NAME } dan saat melihat login"
+        "Pintasan keyboard hanya dapat digunakan saat berada di dalam aplikasi desktop ${ PASS_APP_NAME } dan saat melihat item login."
       ],
       "Latest breach on ${ formattedDate }": [
         "Pembobolan terbaru pada ${ formattedDate }"
@@ -2129,7 +2367,7 @@
         "Meninggalkan brankas..."
       ],
       "Let's get you started by creating your first item": [
-        "Mari mulai dengan membuat item pertama Anda"
+        "Mari mulai dengan membuat item pertama Anda."
       ],
       "Loading": [
         "Memuat"
@@ -2144,7 +2382,7 @@
         "Mengeluarkan Anda dari akun..."
       ],
       "Low Priority": [
-        "Prioritas Rendah"
+        "Prioritas rendah"
       ],
       "Make sure to keep ${ PASS_APP_NAME } running (can be minimized) for the SSH agent to stay active. SSH keys with passphrase are currently not supported.": [
         "Pastikan untuk menjaga ${ PASS_APP_NAME } tetap berjalan (dapat diperkecil) agar agen SSH tetap aktif. Kunci SSH dengan frasa sandi saat ini belum didukung."
@@ -2156,31 +2394,43 @@
         "saya"
       ],
       "Medium Priority": [
-        "Prioritas Menengah"
+        "Prioritas menengah"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Anggota akan kehilangan akses pada ${ expirationDate }."
+      ],
+      "Members' access expiration updated": [
+        "Kedaluwarsa akses anggota telah diperbarui."
       ],
       "Monitoring settings successfully updated": [
-        "Pengaturan monitoring berhasil diperbarui"
+        "Pengaturan monitoring diperbarui."
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Lebih dari sekadar pengelola kata sandi, ${ PASS_APP_NAME } melindungi kata sandi dan alamat email pribadi Anda melalui alias email. Didukung oleh teknologi yang sama di balik ${ MAIL_APP_NAME }, data Anda terenkripsi ujung ke ujung dan hanya dapat diakses oleh Anda."
+        "Lebih dari sekadar pengelola kata sandi, ${ PASS_APP_NAME } melindungi kata sandi dan alamat email pribadi Anda melalui alias email. Didukung oleh teknologi yang sama di balik ${ MAIL_APP_NAME }, data Anda terenkripsi secara end-to-end dan hanya dapat diakses oleh Anda."
       ],
       "Move ${ count } item": [
         "Pindahkan ${ count } item"
       ],
       "Moved item to trash": [
-        "Item dipindahkan ke sampah"
+        "Item dipindahkan ke Sampah"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
         "Memindahkan semua item dari \"${ payload.content.name }\""
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Memindahkan item ke brankas lain akan menghapus tautan aman item tersebut."
+      ],
       "Moving items": [
         "Memindahkan item"
       ],
+      "Moving items to another vault will erase their secure links.": [
+        "Memindahkan item ke brankas lain akan menghapus tautan amannya."
+      ],
       "Moving items to trash": [
-        "Memindahkan item ke sampah"
+        "Memindahkan item ke Sampah"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
-        "Perlu untuk mengirim email kepada seseorang, namun tidak ingin mereka sampai melihat alamat email Anda? Siapkan alias kontak."
+        "Perlu mengirim email kepada seseorang, tetapi tidak ingin orang tersebut melihat alamat email Anda? Siapkan alias kontak."
       ],
       "Never": [
         "Tidak pernah"
@@ -2203,11 +2453,17 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Tidak ada kunci SSH yang ditemukan di ${ PASS_SHORT_APP_NAME }. Buat item kunci SSH untuk digunakan dengan agen."
       ],
+      "No vault access": [
+        "Tanpa akses brankas"
+      ],
       "No vaults available.": [
         "Tidak ada brankas yang tersedia."
       ],
       "None": [
         "Tidak ada"
+      ],
+      "None of your saved passwords have appeared in a known data breach.": [
+        "Tidak ada kata sandi tersimpan yang muncul dalam kebocoran data yang diketahui."
       ],
       "None selected": [
         "Tidak ada yang dipilih"
@@ -2219,10 +2475,37 @@
         "Mode luring"
       ],
       "Offline mode could not be enabled at the moment": [
-        "Mode luring tidak dapat diaktifkan saat ini"
+        "Mode luring tidak dapat diaktifkan saat ini."
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
-        "Akses daring ke ${ PASS_APP_NAME } akan memerlukan kode PIN. Anda akan dikeluarkan setelah 3 upaya percobaan yang gagal."
+        "Akses daring ke ${ PASS_APP_NAME } akan memerlukan kode PIN. Anda akan dikeluarkan setelah 3 percobaan gagal."
+      ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Hanya ${ count } item di \"${ folderName }\" yang akan dipindahkan. Item di dalam subfolder tidak akan dipindahkan."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Hanya ${ count } item yang akan dipindahkan. Item di dalam folder tidak akan dipindahkan."
+      ],
+      "Only aliases are shown": [
+        "Hanya alias yang ditampilkan."
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Hanya berlaku untuk anggota non-admin. Admin tetap memiliki akses tanpa batas waktu."
+      ],
+      "Only cards are shown": [
+        "Hanya kartu yang ditampilkan."
+      ],
+      "Only custom items are shown": [
+        "Hanya item khusus yang ditampilkan."
+      ],
+      "Only identities are shown": [
+        "Hanya identitas yang ditampilkan."
+      ],
+      "Only logins are shown": [
+        "Hanya kredensial masuk yang ditampilkan."
+      ],
+      "Only notes are shown": [
+        "Hanya catatan yang ditampilkan."
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Hanya token yang kedaluwarsa dalam 30 hari terakhir yang ditampilkan. Token yang lebih lama otomatis dihapus."
@@ -2231,7 +2514,10 @@
         "Buka \"Layanan\" (bisa menggunakan bilah pencarian Windows atau tekan Win+R dan masukkan services.msc)."
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
-        "Buka pengaturan Safari Anda untuk ekstensi dan pastikan izin situs telah diaktifkan untuk domain ${ BRAND_NAME }"
+        "Buka pengaturan Safari untuk ekstensi dan pastikan izin situs diaktifkan untuk domain ${ BRAND_NAME }."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opsional. Pilih brankas dan atur peran untuk masing-masing: Viewer hanya baca; Editor dapat membuat, mengedit, dan menghapus item, tetapi tidak dapat membagikan brankas atau mengelola anggota. Anda dapat mengubahnya nanti."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Peringatan kami mengutamakan keamanan. Apabila Anda tidak mengenali informasi mana pun yang telah ditandai bocor, Anda dapat mengabaikan laporan ini dengan aman."
@@ -2240,13 +2526,19 @@
         "Pemilik"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "Kepemilikan brankas berhasil dipindahkan. Anda kini tidak lagi menjadi pemilik dari brankas ini."
+        "Kepemilikan brankas dipindahkan. Anda tidak lagi menjadi pemilik brankas ini."
       ],
       "Pass Plus trial": [
         "Uji coba Pass Plus"
       ],
+      "Password hidden. You can still autofill it.": [
+        "Kata sandi disembunyikan. Anda tetap dapat mengisinya secara otomatis."
+      ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Kunci kata sandi berhasil didaftarkan. Gunakan kunci ini untuk membuka ${ PASS_APP_NAME }"
+        "Kunci kata sandi telah didaftarkan. Gunakan kunci ini untuk membuka ${ PASS_APP_NAME }."
+      ],
+      "Passwords hidden": [
+        "Kata sandi disembunyikan"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Kata sandi yang berusia lebih dari ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } minggu akan dihapus dari daftar riwayat secara otomatis."
@@ -2261,40 +2553,40 @@
         "Menghapus item yang dipilih secara permanen"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Kode PIN berhasil didaftarkan. Gunakan kode PIN ini untuk membuka kunci ${ PASS_APP_NAME }"
+        "Kode PIN telah didaftarkan. Gunakan kode PIN ini untuk membuka kunci ${ PASS_APP_NAME }."
       ],
       "Pinning item...": [
         "Menyematkan item..."
       ],
       "Please check your spam folder or try resending the code.": [
-        "Silakan periksa folder spam Anda atau coba kirim ulang kode."
+        "Periksa folder spam atau coba kirim ulang kode."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
-        "Silakan konfirmasi kata sandi ${ BRAND_NAME } Anda untuk mengaktifkan mode luring"
+        "Silakan konfirmasi kata sandi ${ BRAND_NAME } Anda untuk mengaktifkan mode luring."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "Silakan konfirmasikan kata sandi ${ BRAND_NAME } Anda untuk mengekspor data ${ PASS_APP_NAME } milik Anda"
+        "Silakan konfirmasikan kata sandi ${ BRAND_NAME } Anda untuk mengekspor data ${ PASS_APP_NAME } milik Anda."
       ],
       "Please confirm your backup password": [
-        "Silakan konfirmasi kata sandi cadangan Anda"
+        "Silakan konfirmasi kata sandi cadangan."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk mengaktifkan penguncian otomatis dengan kunci biometrik."
+        "Silakan konfirmasi kata sandi cadangan untuk mengaktifkan kunci otomatis dengan biometrik."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk mengunci secara otomatis dengan kata sandi Anda."
+        "Silakan konfirmasi kata sandi cadangan untuk mengaktifkan kunci otomatis dengan kata sandi."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk mengaktifkan mode luring"
+        "Silakan konfirmasi kata sandi cadangan untuk mengaktifkan mode luring."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk mengekspor data ${ PASS_APP_NAME } Anda"
+        "Silakan konfirmasi kata sandi cadangan untuk mengekspor data ${ PASS_APP_NAME }."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk membatalkan kunci Anda saat ini."
+        "Silakan konfirmasi kata sandi cadangan untuk membatalkan pendaftaran kunci saat ini."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Silakan konfirmasi kata sandi cadangan Anda untuk memperbarui waktu penguncian otomatis."
+        "Silakan konfirmasi kata sandi cadangan untuk memperbarui waktu kunci otomatis."
       ],
       "Please confirm your extra password": [
         "Silakan konfirmasi kata sandi tambahan Anda"
@@ -2306,10 +2598,10 @@
         "Silakan konfirmasi kata sandi tambahan Anda untuk mengunci aplikasi secara otomatis dengan kata sandi tambahan Anda."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Silakan konfirmasi kata sandi tambahan Anda untuk mengaktifkan mode luring"
+        "Silakan konfirmasi kata sandi tambahan untuk mengaktifkan mode luring."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
-        "Silakan konfirmasi kata sandi tambahan Anda untuk mengekspor data ${ PASS_APP_NAME } Anda"
+        "Konfirmasi kata sandi tambahan untuk mengekspor data ${ PASS_APP_NAME }."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
         "Silakan konfirmasi kata sandi tambahan Anda untuk menonaktifkan kunci Anda saat ini."
@@ -2321,10 +2613,10 @@
         "Silakan konfirmasi kata sandi Anda"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Harap konfirmasikan sandi Anda untuk mengaktifkan kunci otomatis dengan biometrik."
+        "Harap konfirmasikan kata sandi untuk mengaktifkan kunci otomatis dengan biometrik."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
-        "Harap konfirmasikan sandi Anda untuk mengaktifkan kunci otomatis dengan sandi Anda."
+        "Silakan konfirmasi kata sandi Anda untuk mengaktifkan kunci otomatis dengan kata sandi."
       ],
       "Please confirm your password in order to unregister your current lock.": [
         "Silakan konfirmasi kata sandi Anda untuk menonaktifkan kunci Anda saat ini."
@@ -2333,67 +2625,67 @@
         "Silakan konfirmasi kata sandi Anda untuk memperbarui waktu penguncian otomatis."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "Harap konfirmasikan kode PIN Anda untuk membatalkan pendaftaran kunci saat ini."
+        "Konfirmasikan kode PIN untuk membatalkan pendaftaran kunci saat ini."
       ],
       "Please confirm your PIN code to edit this setting.": [
         "Mohon konfirmasi kode PIN Anda untuk mengedit pengaturan ini."
       ],
       "Please confirm your second password": [
-        "Silakan konfirmasi kata sandi kedua Anda"
+        "Silakan konfirmasi kata sandi kedua Anda."
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
         "Silakan konfirmasi kata sandi kedua Anda untuk mengunci aplikasi secara otomatis dengan biometrik."
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
-        "Mohon konfirmasikan kata sandi kedua Anda untuk mengunci otomatis dengan kata sandi Anda."
+        "Silakan konfirmasi kata sandi kedua Anda untuk mengunci otomatis dengan kata sandi Anda."
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "Silakan konfirmasikan kata sandi kedua Anda untuk mengaktifkan mode luring"
+        "Silakan konfirmasi kata sandi kedua Anda untuk mengaktifkan mode luring."
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "Silakan konfirmasi kata sandi kedua Anda untuk mengekspor data ${ PASS_APP_NAME } milik Anda"
+        "Silakan konfirmasi kata sandi kedua Anda untuk mengekspor data ${ PASS_APP_NAME } milik Anda."
       ],
       "Please confirm your second password in order to unregister your current lock.": [
-        "Silakan konfirmasi kata sandi kedua Anda untuk menonaktifkan kunci Anda saat ini."
+        "Silakan konfirmasi kata sandi kedua Anda untuk menonaktifkan kunci saat ini."
       ],
       "Please confirm your second password in order to update the auto-lock time.": [
-        "Silakan konfirmasikan kata sandi kedua Anda untuk memperbarui waktu penguncian otomatis."
+        "Silakan konfirmasi kata sandi kedua Anda untuk memperbarui waktu kunci otomatis."
       ],
       "Please consider leaving a review.": [
-        "Mohon pertimbangkan untuk memberikan ulasan."
+        "Pertimbangkan untuk memberikan ulasan."
       ],
       "Please contact your administrator": [
-        "Silakan hubungi administrator Anda"
+        "Silakan hubungi administrator Anda."
       ],
       "Please do not close this window": [
-        "Mohon untuk tidak menutup jendela ini"
+        "Jangan tutup jendela ini"
       ],
       "Please enter your current PIN code to continue": [
-        "Silakan masukkan kode PIN Anda saat ini untuk melanjutkan"
+        "Silakan masukkan kode PIN Anda saat ini untuk melanjutkan."
       ],
       "Please follow the steps below to set up your domain.": [
         "Silakan ikuti langkah-langkah di bawah ini untuk menyiapkan domain Anda."
       ],
       "Please keep ${ PASS_APP_NAME } open so the clipboard can be automatically cleared.": [
-        "Harap biarkan ${ PASS_APP_NAME } tetap terbuka agar papan klip dapat dibersihkan secara otomatis."
+        "Biarkan ${ PASS_APP_NAME } tetap terbuka agar papan klip dapat dibersihkan secara otomatis."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
-        "Mohon biarkan jendela ini tetap terbuka saat data Anda sedang diimpor. Proses ini mungkin memerlukan waktu beberapa menit."
+        "Biarkan jendela ini tetap terbuka saat data Anda sedang diimpor. Proses ini mungkin memerlukan waktu beberapa menit."
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "Harap biarkan peramban Anda tetap terbuka agar papan klip dapat dibersihkan secara otomatis."
+        "Biarkan peramban tetap terbuka agar papan klip dapat dibersihkan secara otomatis."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Silakan pastikan jendela yang sebelumnya aktif adalah jendela di mana Anda ingin mengisi otomatis, dan kursor Anda telah terfokus pada kolom login."
+        "Pastikan jendela yang sebelumnya aktif adalah jendela yang ingin Anda isi dengan pengetikan otomatis, dan kursor telah terfokus pada kolom masuk."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "Harap dicatat bahwa setelah dihapus, alias ini tidak dapat dipulihkan. Mungkin Anda ingin menonaktifkan alias saja?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Perlu diperhatikan bahwa setelah dihapus, alias tidak dapat dipulihkan. Alias ini sudah dinonaktifkan dan tidak akan lagi meneruskan email ke kotak masuk Anda."
+        "Perlu diperhatikan bahwa setelah dihapus, alias tidak dapat dipulihkan. Alias ini sudah dinonaktifkan dan tidak akan lagi meneruskan email ke kotak surat Anda."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
-        "Harap gunakan domain jalur lengkap, misalnya my-domain.com atau my-subdomain.my-domain.com jika Anda menggunakan subdomain."
+        "Gunakan domain lengkap, misalnya domainanda.id atau subdomain.domainanda.id jika Anda menggunakan subdomain."
       ],
       "Press Enter to copy": [
         "Tekan Enter untuk menyalin"
@@ -2405,7 +2697,7 @@
         "Diurutkan berdasarkan kolom (judul pertama, lalu nama pengguna atau email, situs web, catatan) dan ketepatan pencocokan (persis, diawali dengan, berisi)."
       ],
       "Read item": [
-        "Baca item"
+        "Item dibaca"
       ],
       "Reconnect": [
         "Hubungkan ulang"
@@ -2420,13 +2712,13 @@
         "Rekaman: MX"
       ],
       "Record: TXT": [
-        "Rekaman: TXT"
+        "Catatan: TXT"
       ],
       "Registering extra password...": [
         "Mendaftarkan kata sandi tambahan..."
       ],
       "Registering PIN lock failed": [
-        "Pendaftaran kunci PIN gagal"
+        "Kunci PIN tidak dapat didaftarkan."
       ],
       "Removing all inactive secure links...": [
         "Menghapus seluruh tautan aman yang tidak aktif..."
@@ -2438,16 +2730,22 @@
         "Menghapus tautan aman..."
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "Mengatur ulang riwayat akan menghapus seluruh versi item lawas secara permanen dan tidak dapat diurungkan."
+        "Mengatur ulang riwayat akan menghapus seluruh versi item sebelumnya secara permanen dan tidak dapat diurungkan."
       ],
       "Restored item from trash": [
-        "Item dipulihkan dari sampah"
+        "Item dipulihkan dari Sampah"
       ],
       "Restoring items from trash": [
-        "Memulihkan item dari sampah"
+        "Memulihkan item dari Sampah"
       ],
       "Restoring trashed items...": [
         "Memulihkan item yang dibuang..."
+      ],
+      "Scan to download": [
+        "Pindai untuk mengunduh"
+      ],
+      "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
+        "Pindai untuk mengunduh ${ PASS_APP_NAME } untuk iOS dan Android."
       ],
       "Secure links": [
         "Tautan aman"
@@ -2465,31 +2763,31 @@
         "Pilih lokasi penyimpanan brankas yang Anda impor."
       ],
       "Selected items permanently deleted": [
-        "Item yang dipilih dihapus secara permanen"
+        "Item yang dipilih dihapus secara permanen."
       ],
       "Selected items successfully moved to trash": [
-        "Item yang dipilih berhasil dipindahkan ke sampah"
+        "Item yang dipilih telah dipindahkan ke Sampah."
       ],
       "Selected items successfully restored from trash": [
-        "Item yang dipilih berhasil dipulihkan dari sampah"
+        "Item yang dipilih telah dipulihkan dari Sampah."
       ],
       "Servers are unreachable": [
         "Server tidak dapat dijangkau"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Server kami sedang tidak dapat dijangkau. Silakan coba lagi dalam beberapa menit"
+        "Server tidak dapat dijangkau. Silakan coba lagi dalam beberapa menit."
       ],
       "Session timed out": [
         "Waktu sesi habis"
       ],
       "Set \"Startup type\" to Disabled, click OK.": [
-        "Atur \"Jenis startup\" ke Dinonaktifkan, klik OK."
+        "Atur \"Startup type\" ke Disabled, klik OK."
       ],
       "Set by your organization": [
         "Ditetapkan oleh organisasi Anda"
       ],
       "Settings successfully updated": [
-        "Pengaturan berhasil diperbarui"
+        "Pengaturan diperbarui."
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
         "Bagikan alias kepada pengguna lainnya dengan menambahkan kotak masuk mereka sebagai kotak surat penerusan."
@@ -2500,47 +2798,68 @@
       "Shared item invitation": [
         "Undangan item yang dibagikan"
       ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "Masuk dan konfirmasi di jendela peramban yang baru saja terbuka. ${ PASS_APP_NAME } akan melanjutkan secara otomatis setelah Anda selesai."
+      ],
       "Sign in to your account": [
         "Masuk ke akun Anda"
       ],
       "Signing you in": [
-        "Memasukkan Anda ke akun"
+        "Sedang masuk"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "Catatan SimpleLogin disimpan pada lokasi yang sama dengan alamat alias, dan walaupun catatan ini terlindung oleh enkripsi, catatan ini tidak terlindung secara E2E — yang berarti bahwa siapa pun yang memiliki akses ke basis data SimpleLogin akan dapat membaca catatan ini."
+        "Catatan SimpleLogin tersimpan bersama di lokasi yang sama dengan alamat alias, dan walaupun catatan ini dilindungi oleh enkripsi saat disimpan, catatan ini tidak dienkripsi end-to-end, yang berarti bahwa siapa pun yang memiliki akses ke basis data SimpleLogin dapat membaca catatan ini."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Cukup gunakan ${ emailBold } saat Anda membutuhkan alias: alias tersebut akan ${ automaticallyBold } dibuat saat pertama kali menerima email. Untuk kontrol yang lebih terperinci, Anda juga dapat menentukan ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Sebagian anggota memiliki akses yang akan kedaluwarsa."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "Memulai ${ PASS_APP_NAME } secara luring akan memerlukan kata sandi ${ BRAND_NAME } Anda."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "Memulai ${ PASS_APP_NAME } secara luring akan memerlukan kata sandi cadangan Anda."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "Memulai ${ PASS_APP_NAME } secara luring akan memerlukan kata sandi tambahan Anda."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Memulai ${ PASS_APP_NAME } secara luring akan memerlukan kata sandi kedua Anda."
+      ],
       "Successfully exported all your items": [
-        "Seluruh item Anda berhasil diekspor"
+        "Semua item telah diekspor."
       ],
       "Successfully left the item": [
-        "Item berhasil ditinggalkan"
+        "Item telah ditinggalkan."
       ],
       "Successfully left the vault": [
-        "Brankas berhasil ditinggalkan"
+        "Brankas ditinggalkan."
       ],
       "Successfully synced all vaults": [
-        "Seluruh brankas berhasil disinkronkan"
+        "Seluruh brankas disinkronkan."
       ],
       "Suggested": [
         "Disarankan"
       ],
+      "Switch to another folder or create an item in this folder": [
+        "Beralih ke folder lain atau buat item di folder ini."
+      ],
       "Switch to another vault or create an item in this vault": [
-        "Ganti ke brankas lain atau buat item dalam brankas ini"
+        "Ganti ke brankas lain atau buat item dalam brankas ini."
       ],
       "Syncing your vaults…": [
-        "Menyinkronkan brankas Anda…"
+        "Menyinkronkan brankas…"
       ],
       "Tap the icon ${ gearIcon } to customize the alias the way you want.": [
         "Ketuk ikon ${ gearIcon } untuk menyesuaikan alias sesuai keinginan Anda."
       ],
       "Test the token by logging in and listing vaults:": [
-        "Uji token dengan masuk dan mencantumkan daftar brankas:"
+        "Uji token dengan masuk dan menampilkan daftar brankas:"
       ],
       "Thank you, the problem has been reported": [
-        "Terima kasih, masalah ini telah dilaporkan"
+        "Terima kasih, masalah ini telah dilaporkan."
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
         "Agen akan diharuskan memberikan alasan untuk setiap tindakan yang dilakukannya, dan setiap tindakan akan dicatat dalam log audit yang dapat ditinjau. Setelah pembuatan token, akan ada instruksi untuk disalin-tempel ke agen AI."
@@ -2558,10 +2877,13 @@
         "File yang diekspor akan dienkripsi menggunakan PGP dan memerlukan frasa sandi yang aman."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Informasi yang terpapar ini dibocorkan oleh layanan pihak ketiga. Informasi Akun ${ BRAND_NAME } Anda tetap aman dan terenkripsi. ${ learnMoreLink }"
+        "Informasi yang terpapar ini dibocorkan oleh layanan pihak ketiga. Informasi akun ${ BRAND_NAME } Anda tetap aman dan terenkripsi. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "Kata sandi tambahan akan diperlukan untuk menggunakan ${ PASS_APP_NAME }. Kata sandi ini berfungsi sebagai kata sandi tambahan di atas kata sandi ${ BRAND_NAME } Anda."
+      ],
+      "The folder is already here": [
+        "Folder sudah ada di sini."
       ],
       "The following ${ totalIgnored } item could not be imported:": [
         "${ totalIgnored } item berikut tidak dapat diimpor:"
@@ -2570,7 +2892,10 @@
         "Grup diundang ke brankas."
       ],
       "The secure link has been removed": [
-        "Tautan aman telah dihapus"
+        "Tautan aman telah dihapus."
+      ],
+      "The sign in was not confirmed in time.": [
+        "Proses masuk tidak dikonfirmasi tepat waktu."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "Teks yang Anda coba tempel lebih panjang dari batas maksimal ${ maxLength } karakter."
@@ -2582,25 +2907,34 @@
         "Kemudian dapat membuka ${ url } untuk menyalin instruksi untuk dikirimkan ke agen AI."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Ekspor ini tidak dienkripsi, dan siapa pun yang memiliki akses ke file hasil ekspor dapat melihat kata sandi Anda. Demi keamanan, harap hapus file tersebut setelah selesai digunakan."
+        "Ekspor ini tidak terenkripsi, dan siapa pun yang memiliki akses ke file hasil ekspor dapat melihat kata sandi Anda. Demi keamanan, harap hapus file tersebut setelah selesai digunakan."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Fitur ini saat ini bersifat eksperimental di Linux. Pastikan sistem Anda mutakhir."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Fitur ini tidak didukung dalam paket Anda. Hubungi admin untuk mendapatkan akses."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Fitur ini tidak didukung dalam paket Anda. Tingkatkan paket untuk membukanya bagi organisasi Anda."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Fitur ini mengharuskan aplikasi desktop ${ PASS_APP_NAME } terinstal dan berjalan selama pengaturan."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
-        "Item ini tidak sedang dibagikan dengan siapa pun. Undang pengguna lain ke item ini untuk saling berbagi item bersama."
+        "Item ini tidak sedang dibagikan dengan siapa pun. Undang orang lain untuk berbagi item ini."
       ],
       "This mailbox will use your previous email.": [
-        "Kotak surat ini akan menggunakan email Anda sebelumnya."
+        "Kotak surat ini akan menggunakan email sebelumnya."
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Ini hanya berlaku untuk pengguna dengan akses lihat, sedangkan editor dan admin selalu dapat melihat kata sandi."
       ],
       "This operation is irreversible.": [
         "Operasi ini tidak dapat diurungkan."
       ],
       "This operation is irreversible. All aliases using the domain ${ domainTextBold } will be deleted. Please note that once deleted, aliases can't be restored.": [
-        "Operasi ini tidak dapat diurungkan. Seluruh alias yang menggunakan domain ${ domainTextBold } akan dihapus. Mohon diperhatikan bahwa setelah dihapus, alias tidak akan lagi dapat dipulihkan."
+        "Operasi ini tidak dapat diurungkan. Seluruh alias yang menggunakan domain ${ domainTextBold } akan dihapus. Perhatikan bahwa setelah dihapus, alias tidak dapat dipulihkan."
       ],
       "This option is currently not available on your browser.": [
         "Pilihan ini untuk saat ini tidak tersedia pada peramban Anda."
@@ -2609,10 +2943,10 @@
         "Opsi ini saat ini tidak tersedia di perangkat Anda."
       ],
       "This setting is disabled on the organization level": [
-        "Pengaturan ini dinonaktifkan pada tingkat organisasi"
+        "Pengaturan ini dinonaktifkan pada tingkat organisasi."
       ],
       "This setting is enforced by your organization": [
-        "Pengaturan ini diwajibkan oleh organisasi Anda"
+        "Pengaturan ini diwajibkan oleh organisasi Anda."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Brankas ini sedang tidak dibagikan dengan siapa pun. Undang orang untuk membagikannya dengan orang lain."
@@ -2621,7 +2955,7 @@
         "Versi ini akan ditambahkan ke riwayat sebagai versi terbaru."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
-        "Tindakan ini akan menolak izin akses perangkat **${ name }** yang mencoba untuk masuk ke akun ${ BRAND_NAME } Anda pada **${ date }**."
+        "Tindakan ini akan menolak perangkat **${ name }** yang mencoba masuk ke akun ${ BRAND_NAME } Anda pada **${ date }**."
       ],
       "Tip: add it to your .bashrc or .zshrc file so it runs automatically when you open the terminal.": [
         "Tip: tambahkan ke file .bashrc atau .zshrc agar dapat berjalan otomatis saat membuka terminal."
@@ -2632,11 +2966,17 @@
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
         "Untuk menjaga agar alamat email pribadi Anda tetap tersembunyi, Anda dapat membuat kontak alias yang menyamarkan alamat Anda."
       ],
+      "To make Git work with ${ PASS_APP_NAME } SSH agent, Git must use Windows OpenSSH. This can be done by running this command:": [
+        "Agar Git dapat bekerja dengan agen SSH ${ PASS_APP_NAME }, Git harus menggunakan Windows OpenSSH. Hal ini dapat dilakukan dengan menjalankan perintah ini:"
+      ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "Untuk migrasi data dari pengelola kata sandi lain, masuk ke pengelola kata sandi yang dimaksud, ekspor data Anda, lalu unggah data ini ke ${ PASS_APP_NAME }. Setelah data selesai diunggah, hapus file yang diekspor."
+        "Untuk migrasi data dari pengelola kata sandi lain, masuk ke pengelola kata sandi yang dimaksud, ekspor data Anda, lalu unggah data ini ke ${ PASS_APP_NAME }. Setelah data diimpor, hapus file yang diekspor."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
-        "Untuk meninjau data Anda yang telah diimpor, klik ikon ${ PASS_APP_NAME } pada bilah toolbar peramban Anda."
+        "Untuk meninjau data yang diimpor, klik ikon ${ PASS_APP_NAME } di toolbar peramban."
+      ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "Untuk menyiapkan buka kunci biometrik, ${ PASS_APP_NAME } memerlukan izin peramban baru."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "Untuk menyiapkan buka kunci biometrik, ${ PASS_APP_NAME } memerlukan izin peramban baru. Setelah disetujui, ekstensi akan dimuat ulang. Silakan buka kembali halaman ini setelahnya."
@@ -2648,22 +2988,25 @@
         "Dipercaya oleh lebih dari 50.000 pengguna bisnis dan 100 juta akun di seluruh dunia."
       ],
       "Unable to copy to clipboard": [
-        "Tidak dapat menyalin ke papan klip"
+        "Tidak dapat menyalin ke papan klip."
       ],
       "Unconfigured": [
         "Tidak diatur"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias tanpa batas, 2FA, pemantau web gelap"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Alias hide-my-email tanpa batasan jumlah dan pengelolaan alias tingkat lanjut"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
-        "Buka kunci ${ PASS_SHORT_APP_NAME } dengan biometrik"
+        "Buka kunci ${ PASS_SHORT_APP_NAME } dengan biometrik."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your ${ BRAND_NAME } password": [
         "Buka kunci ${ PASS_SHORT_APP_NAME } dengan kata sandi ${ BRAND_NAME } Anda"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "Buka kunci ${ PASS_SHORT_APP_NAME } dengan kata sandi cadangan Anda"
+        "Buka kunci ${ PASS_SHORT_APP_NAME } dengan kata sandi cadangan."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
         "Buka kunci ${ PASS_SHORT_APP_NAME } dengan kata sandi tambahan Anda"
@@ -2671,11 +3014,17 @@
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Buka kunci ${ PASS_SHORT_APP_NAME } dengan kata sandi kedua Anda"
       ],
+      "unlock the browser extension": [
+        "membuka kunci ekstensi peramban"
+      ],
       "Unpinning item...": [
         "Melepas sematan item..."
       ],
       "Unverified": [
         "Tidak terverifikasi"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Diperbarui ${ updated } dari ${ payload.targetCount } anggota"
       ],
       "Updated item": [
         "Item yang diperbarui"
@@ -2684,7 +3033,7 @@
         "Memperbarui organisasi brankas..."
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Tingkatkan Sekarang untuk Memperoleh Fitur Premium"
+        "Tingkatkan untuk membuka fitur premium"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Tingkatkan ke ${ PASS_APP_NAME } Plus untuk membuat token akses dan menggunakan ${ PASS_APP_NAME } secara terprogram."
@@ -2692,20 +3041,23 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Tingkatkan ke paket berbayar untuk membuat banyak brankas."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Tingkatkan paket untuk membuat token akses dan menggunakan ${ PASS_APP_NAME } secara terprogram."
+      ],
       "User's access removed": [
-        "Akses pengguna dihapus"
+        "Akses pengguna dihapus."
       ],
       "User's access successfully updated": [
-        "Akses pengguna berhasil diperbarui"
+        "Akses pengguna telah diperbarui."
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Brankas \"${ payload.content.name }\" berhasil dihapus"
+        "Brankas \"${ payload.content.name }\" dihapus."
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "Brankas \"${ payload.share.content.name }\" berhasil dibuat"
+        "Brankas \"${ payload.share.content.name }\" dibuat."
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "Brankas \"${ payload.share.content.name }\" berhasil diperbarui"
+        "Brankas \"${ payload.share.content.name }\" diperbarui."
       ],
       "Vault \"${ share.content.name }\" was removed.": [
         "Brankas \"${ share.content.name }\" telah dihapus."
@@ -2714,16 +3066,19 @@
         "Akses brankas diberikan"
       ],
       "Vault organization successfully updated": [
-        "Organisasi brankas berhasil diperbarui"
+        "Organisasi brankas diperbarui."
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "Pembagian brankas: ${ vaultMembersCount } anggota"
+        "Berbagi brankas: ${ vaultMembersCount } anggota"
       ],
       "Verification code sent.": [
         "Kode verifikasi telah dikirim."
       ],
       "Viewer": [
         "Peninjau"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Pengguna dengan akses lihat masih dapat menggunakan isi otomatis. Namun, mereka tidak dapat melihat atau menyalin kata sandi."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Kami mengalami masalah dalam menyinkronkan data ke ruang penyimpanan lokal Anda. Pastikan Anda memiliki ruang penyimpanan yang cukup agar ${ PASS_SHORT_APP_NAME } berfungsi dengan lancar."
@@ -2743,8 +3098,14 @@
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Saat diaktifkan, Anda masih dapat mengakses data ${ PASS_SHORT_APP_NAME } Anda jika Anda kehilangan konektivitas internet atau jika server ${ BRAND_NAME } tidak dapat dijangkau."
       ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "Saat memindahkan item antarbrankas, kami akan mempertahankan hingga 50 perubahan terakhir yang dilakukan pada setiap item."
+      ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Pada saat mengirim email dari alias ini, email yang bersangkutan akan menampilkan ${ emailSender } sebagai nama pengirimnya."
+      ],
+      "When should members lose access?": [
+        "Kapan akses anggota berakhir?"
       ],
       "You are about to create:": [
         "Anda akan membuat:"
@@ -2753,16 +3114,19 @@
         "Anda juga dapat menetapkan kode PIN untuk membuka kunci ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Anda kini dapat menggunakan kata sandi ${ BRAND_NAME } Anda untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring"
+        "Anda kini dapat menggunakan kata sandi ${ BRAND_NAME } Anda untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Kini dapat menggunakan kata sandi cadangan untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring"
+        "Kini dapat menggunakan kata sandi cadangan untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring."
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Kini dapat menggunakan kata sandi tambahan untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring"
+        "Kini dapat menggunakan kata sandi tambahan untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring."
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Kini dapat menggunakan kata sandi kedua untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring"
+        "Kini dapat menggunakan kata sandi kedua untuk mengakses ${ PASS_SHORT_APP_NAME } secara luring."
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Anda dapat menyiapkan akses luring kapan saja di pengaturan ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Anda tidak dapat mengubah kotak surat untuk alias ini."
@@ -2771,19 +3135,19 @@
         "Anda memiliki ${ aliasCount } alias yang terdapat pada SimpleLogin namun tidak ada pada ${ PASS_APP_NAME }. Apakah Anda ingin menyinkronkan alias ini?"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
-        "Anda memiliki ${ daysRemaining } hari tersisa untuk mencoba fitur ini dan berbagai fitur premium lainnya."
+        "Anda memiliki ${ daysRemaining } hari tersisa untuk mencoba fitur-fitur ini dan fitur premium lainnya."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "Anda telah melebihi jumlah brankas yang tercakup dalam paket langganan Anda. Item yang Anda miliki hanya akan dapat dipindahkan ke dalam dua brankas pertama Anda. Untuk memindahkan item antar seluruh brankas, tingkatkan paket langganan Anda."
+        "Anda telah melebihi jumlah brankas yang tercakup dalam langganan Anda. Item hanya dapat dipindahkan ke dua brankas pertama Anda. Untuk memindahkan item di antara semua brankas, tingkatkan langganan Anda."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
         "Anda telah melebihi jumlah brankas yang termasuk dalam langganan Anda. Item baru hanya dapat dibuat di dua brankas pertama Anda. Untuk membuat item baru di semua brankas, tingkatkan langganan Anda."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "Anda telah mencapai batas jumlah alias yang dapat dibuat. Buat alias tanpa batas saat Anda tingkatkan langganan Anda."
+        "Anda telah mencapai batas jumlah alias yang dapat dibuat. Buat alias tanpa batas saat meningkatkan langganan."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
-        "Anda telah mencapai batas jumlah kartu kredit yang dapat dibuat. Buat kartu kredit tanpa batas saat Anda tingkatkan langganan Anda."
+        "Anda telah mencapai batas jumlah kartu kredit yang dapat dibuat. Buat kartu kredit tanpa batas saat meningkatkan langganan."
       ],
       "You have reached the limit of vaults you can create.": [
         "Anda telah mencapai batas jumlah brankas yang dapat Anda buat."
@@ -2798,7 +3162,7 @@
         "Mungkin perlu memberikan izin aksesibilitas kepada ${ PASS_APP_NAME }."
       ],
       "You need a vault with edit permission before you can import items.": [
-        "Anda butuh brankas dengan izin pengeditan sebelum Anda dapat mengimpor item."
+        "Anda memerlukan brankas dengan izin edit sebelum dapat mengimpor item."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
         "Tidak memiliki akses lagi ke beberapa brankas atau item karena akses grup ${ groupName } telah dihapus."
@@ -2810,13 +3174,13 @@
         "Kini memiliki akses ke \"Brankas ${ vaultName }\" karena grup ${ groupName } telah diberikan akses."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "Anda akan dapat menyesuaikan pengaturan domain Anda (alias email catch-all, nama tampilan alias bawaan, dll...) setelah memverifikasi domain Anda."
+        "Anda akan dapat menyesuaikan pengaturan domain (alias email serbaguna, nama tampilan bawaan untuk alias, dll.) setelah memverifikasi domain Anda."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "Anda akan keluar dari akun dan perlu masuk kembali di semua perangkat Anda yang lain."
       ],
       "You will be notified of data breaches for these email addresses.": [
-        "Anda akan diberi tahu seputar pembobolan data yang terjadi pada alamat email ini."
+        "Anda akan diberi tahu tentang pembobolan data untuk alamat email ini."
       ],
       "You will be notified of data breaches for this email address.": [
         "Anda akan diberi tahu seputar pembobolan data yang terjadi pada alamat email ini."
@@ -2828,10 +3192,10 @@
         "Anda tidak akan lagi diberitahu tentang pembobolan data untuk alamat email ini."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "Anda tidak akan lagi memiliki akses ke fitur berbagi, 2FA, dan fitur-fitur canggih di ${ PASS_APP_NAME }."
+        "Anda tidak akan lagi dapat mengakses fitur berbagi, 2FA, dan fitur-fitur canggih lainnya di ${ PASS_APP_NAME }."
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Anda tidak akan lagi memiliki akses ke fitur berbagi, 2FA, kartu kredit, dan fitur canggih lainnya di ${ PASS_APP_NAME }"
+        "Anda tidak akan lagi memiliki akses ke fitur berbagi, 2FA, kartu kredit, dan fitur-fitur canggih lainnya di ${ PASS_APP_NAME }."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "Anda akan menggunakan PIN ini untuk membuka ${ PASS_APP_NAME } setelah aplikasi terkunci secara otomatis akibat tidak digunakan dalam jangka waktu tertentu."
@@ -2839,20 +3203,32 @@
       "You're invited to a vault.": [
         "Anda diundang ke brankas."
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Akses akan dihapus pada ${ expirationDate }."
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "Akun Anda dibatasi karena organisasi Anda telah memberlakukan autentikasi dua faktor. Silakan aktifkan autentikasi dua faktor di Pengaturan Akun Anda atau hubungi administrator Anda."
+        "Akun Anda dibatasi karena organisasi Anda telah memberlakukan autentikasi dua faktor. Silakan aktifkan autentikasi dua faktor di pengaturan akun atau hubungi administrator Anda."
       ],
       "your domain": [
         "domain Anda"
       ],
       "Your files will be encrypted and then saved": [
-        "File Anda akan dienkripsi lalu disimpan"
+        "File akan dienkripsi lalu disimpan."
       ],
       "Your information was found on ${ displayedDate }": [
         "Informasi Anda ditemukan pada tanggal ${ displayedDate }"
       ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "Organisasi Anda tidak mengizinkan penggunaan kode 2FA yang tersimpan di ${ PASS_APP_NAME }."
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "Organisasi Anda tidak mengizinkan penggunaan kunci sandi yang tersimpan di ${ PASS_APP_NAME }."
+      ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
-        "Organisasi Anda mewajibkan Anda mengamankan akses ke ${ PASS_APP_NAME }"
+        "Organisasi Anda mewajibkan Anda mengamankan akses ke ${ PASS_APP_NAME }."
+      ],
+      "Your session could not be authorized.": [
+        "Sesi tidak dapat diotorisasi."
       ]
     },
     "Keyboard key": {
@@ -2892,10 +3268,13 @@
         "${ forwardCount } penerusan"
       ],
       "${ forwardedEmails }, ${ repliedEmails }, ${ blockedEmails }, in the last 14 days.": [
-        "${ forwardedEmails }, ${ repliedEmails }, dan ${ blockedEmails } dalam 14 hari terakhir."
+        "${ forwardedEmails }, ${ repliedEmails } dan ${ blockedEmails } dalam 14 hari terakhir."
       ],
       "${ hours } hour": [
         "${ hours } jam"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } karakter"
       ],
       "${ minutes } minute": [
         "${ minutes } menit"
@@ -2904,7 +3283,7 @@
         "${ months } bulan"
       ],
       "${ PASS_APP_NAME } recognizes the websites and apps you use and autofills forms with your credentials for you on any browser or device. No need to copy and paste.": [
-        "${ PASS_APP_NAME } mengenali situs web dan aplikasi yang Anda gunakan serta mengisi berbagai formulir dengan kredensial Anda pada peramban atau perangkat apa pun secara otomatis. Anda tidak perlu lagi untuk salin dan tempel."
+        "${ PASS_APP_NAME } mengenali situs web dan aplikasi yang Anda gunakan dan mengisi formulir secara otomatis dengan kredensial Anda pada peramban atau perangkat apa pun. Tidak perlu menyalin dan menempel."
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
@@ -2984,6 +3363,12 @@
       "A-Z": [
         "A-Z"
       ],
+      "Access expires": [
+        "Akses kedaluwarsa"
+      ],
+      "Access settings": [
+        "Pengaturan akses"
+      ],
       "Access tokens": [
         "Token akses"
       ],
@@ -2991,10 +3376,13 @@
         "Akun"
       ],
       "Account Number": [
-        "Nomor Rekening"
+        "Nomor rekening"
       ],
       "Account Type": [
-        "Tipe Akun"
+        "Tipe akun"
+      ],
+      "Add a payment method": [
+        "Tambahkan metode pembayaran"
       ],
       "Add a random prefix for this domain when creating a new alias.": [
         "Tambahkan awalan acak untuk domain ini saat membuat alias baru."
@@ -3032,6 +3420,9 @@
       "All items": [
         "Semua item"
       ],
+      "Allow viewers to see passwords": [
+        "Izinkan penampil melihat kata sandi"
+      ],
       "Alphabetical": [
         "Menurut abjad"
       ],
@@ -3054,16 +3445,16 @@
         "Kata sandi cadangan"
       ],
       "Bank Account": [
-        "Akun Bank"
+        "Akun bank"
       ],
       "Bank Name": [
-        "Nama Bank"
+        "Nama bank"
       ],
       "Basic": [
         "Dasar"
       ],
       "Besides storing your logins, ${ PASS_APP_NAME } protects your identity with an integrated email alias feature. Whenever you sign up for a new online account, ${ PASS_APP_NAME } can automatically create an alias to keep your actual email address protected. ": [
-        "Selain menyimpan login Anda, ${ PASS_APP_NAME } melindungi identitas Anda dengan fitur alias email terintegrasi. Setiap kali Anda mendaftar akun daring baru, ${ PASS_APP_NAME } dapat secara otomatis membuat alias untuk menjaga alamat email asli Anda tetap terlindungi. "
+        "Selain menyimpan informasi masuk Anda, ${ PASS_APP_NAME } melindungi identitas Anda dengan fitur alias email terintegrasi. Setiap kali Anda mendaftar akun daring baru, ${ PASS_APP_NAME } dapat membuat alias secara otomatis untuk menjaga alamat email asli Anda tetap terlindungi. "
       ],
       "Biometrics": [
         "Biometrik"
@@ -3072,10 +3463,10 @@
         "Tanggal lahir"
       ],
       "Browse faster, smarter": [
-        "Jelajahi internet lebih cepat dan cermat"
+        "Jelajahi lebih cepat, lebih cerdas"
       ],
       "Built-in 2FA": [
-        "2FA Bawaan"
+        "2FA bawaan"
       ],
       "Capital letters (A-Z)": [
         "Huruf kapital (A-Z)"
@@ -3093,7 +3484,7 @@
         "Kartu"
       ],
       "Catch-All": [
-        "Catch-All"
+        "Serbaguna"
       ],
       "Check": [
         "Periksa"
@@ -3122,6 +3513,9 @@
       "Company": [
         "Perusahaan"
       ],
+      "Confirm folder name": [
+        "Konfirmasi nama folder"
+      ],
       "Confirm vault name": [
         "Konfirmasi nama brankas"
       ],
@@ -3141,7 +3535,7 @@
         "Negara"
       ],
       "Country or Region": [
-        "Negara atau Wilayah"
+        "Negara atau wilayah"
       ],
       "County": [
         "Kota/Kabupaten"
@@ -3152,17 +3546,20 @@
       "Create a custom item": [
         "Buat item khusus"
       ],
+      "Create a folder": [
+        "Buat folder"
+      ],
       "Create a hide-my-email alias": [
         "Buat alias hide-my-email"
       ],
       "Create a login": [
-        "Buat login"
+        "Buat info masuk"
       ],
       "Create an encrypted note": [
         "Buat catatan terenkripsi"
       ],
       "Create an Identity": [
-        "Buat Identitas"
+        "Buat identitas"
       ],
       "Create lock": [
         "Buat kunci"
@@ -3177,10 +3574,13 @@
         "Kartu kredit"
       ],
       "Crypto Wallet": [
-        "Dompet Kripto"
+        "Dompet kripto"
       ],
       "Custom": [
         "Khusus"
+      ],
+      "Custom date…": [
+        "Tanggal khusus…"
       ],
       "Custom expiration (minutes)": [
         "Masa kedaluwarsa khusus (menit)"
@@ -3192,13 +3592,13 @@
         "Database"
       ],
       "Database Type": [
-        "Tipe Database"
+        "Tipe database"
       ],
       "Date": [
         "Tanggal"
       ],
       "Date of Birth": [
-        "Tanggal Lahir"
+        "Tanggal lahir"
       ],
       "Device": [
         "Perangkat"
@@ -3234,7 +3634,7 @@
         "Surat Izin Mengemudi"
       ],
       "Easily share sensitive information with anyone, even if they don't use ${ PASS_APP_NAME }. You can share a single password, note, or credit card, or multiple items in the same folder.": [
-        "Bagikan informasi sensitif dengan mudah kepada siapa pun, bahkan jika mereka tidak menggunakan ${ PASS_APP_NAME }. Anda dapat membagikan satu kata sandi, catatan, atau kartu kredit, atau beberapa item dalam folder yang sama."
+        "Bagikan informasi sensitif dengan mudah kepada siapa pun, bahkan jika mereka tidak menggunakan ${ PASS_APP_NAME }. Anda dapat membagikan kata sandi tunggal, catatan, atau kartu kredit, atau beberapa item dalam folder yang sama."
       ],
       "Email": [
         "Email"
@@ -3253,6 +3653,9 @@
       ],
       "Email or username": [
         "Email atau nama pengguna"
+      ],
+      "Email suggestions": [
+        "Saran email"
       ],
       "Empty trash": [
         "Kosongkan sampah"
@@ -3285,7 +3688,7 @@
         "Kedaluwarsa dalam"
       ],
       "Expiry Date": [
-        "Tanggal Kedaluwarsa"
+        "Tanggal kedaluwarsa"
       ],
       "Export": [
         "Ekspor"
@@ -3294,7 +3697,7 @@
         "Alamat email tambahan"
       ],
       "Extra fields": [
-        "Kolom Tambahan"
+        "Kolom tambahan"
       ],
       "Extra password": [
         "Kata sandi tambahan"
@@ -3330,16 +3733,16 @@
         "Folder"
       ],
       "For a one-off sharing": [
-        "Untuk pembagian yang hanya satu kali"
+        "Untuk berbagi satu kali"
       ],
       "For security reasons, ${ PASS_SHORT_APP_NAME } automatically locks itself after 10 minutes of inactivity.": [
-        "Demi alasan keamanan, ${ PASS_SHORT_APP_NAME } akan mengunci dirinya sendiri secara otomatis setelah 10 menit tidak aktif."
+        "Untuk alasan keamanan, ${ PASS_SHORT_APP_NAME } mengunci diri secara otomatis setelah 10 menit tanpa aktivitas."
       ],
       "Forwards to": [
         "Teruskan ke"
       ],
       "Free": [
-        "Gratis"
+        "Free"
       ],
       "Free forever": [
         "Gratis selamanya"
@@ -3348,7 +3751,7 @@
         "Pengelola kata sandi gratis dengan perlindungan identitas"
       ],
       "Full Name": [
-        "Nama Lengkap"
+        "Nama lengkap"
       ],
       "Gender": [
         "Jenis kelamin"
@@ -3357,13 +3760,13 @@
         "Umum"
       ],
       "Generic CSV": [
-        "File CSV umum"
+        "CSV umum"
       ],
       "Get Started": [
         "Mulai"
       ],
       "Get the extension for your browser.": [
-        "Dapatkan ekstensi ini untuk peramban Anda"
+        "Dapatkan ekstensi untuk peramban Anda."
       ],
       "Hidden": [
         "Tersembunyi"
@@ -3378,19 +3781,19 @@
         "Tertinggi"
       ],
       "Holder Name": [
-        "Nama Pemegang Akun"
+        "Nama pemegang akun"
       ],
       "Hospital": [
-        "Rumah Sakit"
+        "Rumah sakit"
       ],
       "Host": [
         "Host"
       ],
       "Hostname": [
-        "Nama Host"
+        "Nama host"
       ],
       "How to unlock ${ PASS_SHORT_APP_NAME }": [
-        "Cara membuka ${ PASS_SHORT_APP_NAME }"
+        "Cara membuka kunci ${ PASS_SHORT_APP_NAME }"
       ],
       "https://example.com": [
         "https://example.com"
@@ -3399,10 +3802,10 @@
         "IBAN"
       ],
       "ID Card": [
-        "Kartu Identitas"
+        "Kartu identitas"
       ],
       "ID Card number": [
-        "Nomor KTP"
+        "Nomor kartu identitas"
       ],
       "Identities": [
         "Identitas"
@@ -3420,7 +3823,19 @@
         "Diimpor dari: "
       ],
       "Imported on : ": [
-        "Diimpor pada : "
+        "Diimpor pada: "
+      ],
+      "In 1 day": [
+        "Dalam 1 hari"
+      ],
+      "In 1 month": [
+        "Dalam 1 bulan"
+      ],
+      "In 1 week": [
+        "Dalam 1 minggu"
+      ],
+      "In the past week": [
+        "Dalam 7 hari terakhir"
       ],
       "Include numbers": [
         "Sertakan angka"
@@ -3450,16 +3865,16 @@
         "Alamat IP"
       ],
       "Issuing Authority": [
-        "Otoritas Penerbit"
+        "Otoritas penerbit"
       ],
       "Issuing Country": [
-        "Negara Penerbit"
+        "Negara penerbit"
       ],
       "Issuing State/Country": [
-        "Negara/Negara Bagian Penerbit"
+        "Negara bagian/negara penerbit"
       ],
       "Item ID": [
-        "ID Item"
+        "ID item"
       ],
       "Job title": [
         "Jabatan"
@@ -3486,7 +3901,7 @@
         "Jendela yang lebih besar"
       ],
       "Last 2 weeks": [
-        "2 minggu yang lalu"
+        "2 minggu terakhir"
       ],
       "Last month": [
         "Bulan lalu"
@@ -3504,31 +3919,37 @@
         "Pelajari lebih lanjut"
       ],
       "License": [
-        "Lisensi"
+        "SIM"
       ],
       "License Key": [
-        "Kunci Lisensi"
+        "Kunci lisensi"
       ],
       "License number": [
         "Nomor lisensi"
       ],
       "License Number": [
-        "Nomor Lisensi"
+        "Nomor lisensi"
       ],
       "LinkedIn account": [
         "Akun LinkedIn"
       ],
+      "Linux": [
+        "Linux"
+      ],
       "Login": [
-        "Login"
+        "Info masuk"
       ],
       "Logins": [
         "Login"
+      ],
+      "macOS": [
+        "macOS"
       ],
       "Mailboxes": [
         "Kotak surat"
       ],
       "Make all admins": [
-        "Jadikan semua admin"
+        "Jadikan semua sebagai admin"
       ],
       "Make all editors": [
         "Jadikan semua sebagai editor"
@@ -3537,7 +3958,7 @@
         "Jadikan semua sebagai pengelola"
       ],
       "Make all viewers": [
-        "Jadikan semua peninjau"
+        "Jadikan semua sebagai peninjau"
       ],
       "Make it your own.": [
         "Jadikan milik Anda."
@@ -3546,19 +3967,19 @@
         "tampilan maksimum tercapai"
       ],
       "Medical Conditions": [
-        "Kondisi Kesehatan"
+        "Kondisi kesehatan"
       ],
       "Medical Record": [
-        "Rekaman Medis"
+        "Rekaman medis"
       ],
       "Medications": [
-        "Pengobatan"
+        "Obat-obatan"
       ],
       "Member ID": [
-        "ID Anggota"
+        "ID anggota"
       ],
       "Member Name": [
-        "Nama Anggota"
+        "Nama anggota"
       ],
       "Members": [
         "Anggota"
@@ -3567,10 +3988,13 @@
         "Keanggotaan"
       ],
       "Membership ID": [
-        "ID Keanggotaan"
+        "ID keanggotaan"
       ],
       "Middle name": [
         "Nama tengah"
+      ],
+      "Mixed": [
+        "Campuran"
       ],
       "Modified": [
         "Dimodifikasi"
@@ -3612,7 +4036,7 @@
         "Brankas baru"
       ],
       "New-Old": [
-        "Baru–Lama"
+        "Baru–lama"
       ],
       "Newest to oldest": [
         "Terbaru ke terlama"
@@ -3642,7 +4066,7 @@
         "Mode luring"
       ],
       "Old-New": [
-        "Lama–Baru"
+        "Lama–baru"
       ],
       "Oldest to newest": [
         "Terlama ke terbaru"
@@ -3651,13 +4075,13 @@
         "Pengelola kata sandi open-source untuk perlindungan yang mudah."
       ],
       "Operating System": [
-        "Sistem Operasi"
+        "Sistem operasi"
       ],
       "Organization": [
         "Organisasi"
       ],
       "Organization Name": [
-        "Nama Organisasi"
+        "Nama organisasi"
       ],
       "Other": [
         "Lainnya"
@@ -3672,7 +4096,7 @@
         "Kunci sandi"
       ],
       "Passkeys are an easy and secure alternative to traditional passwords that prevent phishing attacks and make your online experience smoother.  ${ PASS_APP_NAME } supports passkeys on all platforms.": [
-        "Kunci sandi adalah alternatif yang mudah dan aman untuk kata sandi tradisional yang mencegah serangan phishing dan membuat pengalaman daring Anda lebih lancar. ${ PASS_APP_NAME } mendukung kunci sandi di semua platform."
+        "Kunci sandi, alternatif yang mudah dan aman untuk kata sandi tradisional, mencegah serangan phishing dan membuat pengalaman daring Anda lebih lancar. ${ PASS_APP_NAME } mendukung kunci sandi di semua platform."
       ],
       "Passphrase": [
         "Frasa sandi"
@@ -3681,7 +4105,7 @@
         "Paspor"
       ],
       "Passport Number": [
-        "Nomor Paspor"
+        "Nomor paspor"
       ],
       "Passport number": [
         "Nomor paspor"
@@ -3696,7 +4120,7 @@
         "Riwayat kata sandi"
       ],
       "Patient Name": [
-        "Nama Pasien"
+        "Nama pasien"
       ],
       "Permissions": [
         "Izin"
@@ -3729,7 +4153,7 @@
         "Plus"
       ],
       "Points Balance": [
-        "Saldo Poin"
+        "Saldo poin"
       ],
       "Port": [
         "Port"
@@ -3747,13 +4171,13 @@
         "Kunci pribadi"
       ],
       "Private Key": [
-        "Kunci Pribadi"
+        "Kunci pribadi"
       ],
       "Product": [
         "Produk"
       ],
       "Program Name": [
-        "Nama Program"
+        "Nama program"
       ],
       "Protect ${ PASS_APP_NAME } with an extra password": [
         "Lindungi ${ PASS_APP_NAME } dengan kata sandi tambahan"
@@ -3774,7 +4198,7 @@
         "Terkini"
       ],
       "Record Number": [
-        "Nomor Rekaman"
+        "Nomor rekaman"
       ],
       "Reddit handle": [
         "ID pengguna Reddit"
@@ -3798,10 +4222,13 @@
         "Perlihatkan kata sandi"
       ],
       "Reward Program": [
-        "Program Hadiah"
+        "Program hadiah"
       ],
       "Routing Number": [
-        "Nomor Perutean"
+        "Nomor perutean"
+      ],
+      "Scrollable content": [
+        "Konten yang dapat digulir"
       ],
       "Second password": [
         "Kata sandi kedua"
@@ -3813,13 +4240,13 @@
         "Tautan aman"
       ],
       "Secure password sharing": [
-        "Berbagi sandi aman"
+        "Berbagi kata sandi dengan aman"
       ],
       "Securely log in with passkeys": [
         "Masuk dengan aman menggunakan kunci sandi"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions": [
-        "Simpan, bagikan, dan login otomatis ke akun Anda dengan aman menggunakan ${ PASS_APP_NAME }, dengan enkripsi end-to-end yang dipercaya oleh jutaan pengguna"
+        "Simpan, bagikan dan login otomatis ke akun Anda dengan aman menggunakan ${ PASS_APP_NAME }, dengan enkripsi end-to-end yang dipercaya oleh jutaan pengguna."
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions.": [
         "Simpan, bagikan, dan masuk otomatis ke akun Anda secara aman dengan ${ PASS_APP_NAME }, yang menggunakan enkripsi end-to-end yang telah dipercaya oleh jutaan orang."
@@ -3831,10 +4258,13 @@
         "Kode keamanan"
       ],
       "See member and permission overview": [
-        "Lihat ringkasan anggota dan perizinan"
+        "Lihat ringkasan anggota dan izin"
       ],
       "Seed Phrase": [
-        "Frasa Benih"
+        "Frasa benih"
+      ],
+      "Select a date": [
+        "Pilih tanggal"
       ],
       "Select a domain": [
         "Pilih domain"
@@ -3846,7 +4276,7 @@
         "Pilih bahasa yang diinginkan"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "Pilih brankas lokasi alias SimpleLogin akan diimpor"
+        "Pilih brankas tempat alias SimpleLogin akan diimpor"
       ],
       "Select theme": [
         "Pilih tema"
@@ -3855,7 +4285,7 @@
         "Pilih pengelola kata sandi Anda"
       ],
       "Select your theme": [
-        "Pilih tema Anda"
+        "Pilih tema"
       ],
       "Selected": [
         "Dipilih"
@@ -3870,7 +4300,7 @@
         "Bagikan"
       ],
       "Share ID": [
-        "Bagikan ID"
+        "ID berbagi"
       ],
       "Shared": [
         "Dibagikan"
@@ -3894,7 +4324,7 @@
         "Jaminan sosial"
       ],
       "Social Security": [
-        "Nomor Jaminan Sosial"
+        "Jaminan sosial"
       ],
       "Social security number": [
         "Nomor jaminan sosial"
@@ -3909,7 +4339,7 @@
         "Kunci SSH"
       ],
       "SSN": [
-        "NIK (Nomor Induk Kependudukan)"
+        "Nomor jaminan sosial"
       ],
       "Starts with": [
         "Mulai dengan"
@@ -3927,7 +4357,7 @@
         "Alamat jalan"
       ],
       "Street address, P.O. box": [
-        "Alamat jalan, P.O. Box"
+        "Alamat jalan, kotak pos"
       ],
       "Strong": [
         "Kuat"
@@ -3969,7 +4399,7 @@
         "Tingkat/Level"
       ],
       "Tier/Status": [
-        "Tingkatan/Status"
+        "Tingkatan/status"
       ],
       "Time": [
         "Waktu"
@@ -4011,13 +4441,13 @@
         "Aktifkan fitur premium"
       ],
       "Unlock with": [
-        "Buka dengan"
+        "Buka kunci dengan"
       ],
       "Unlock with:": [
         "Buka kunci dengan:"
       ],
       "Unnamed Credit Card": [
-        "Kartu Kredit tidak bernama"
+        "Kartu kredit tanpa nama"
       ],
       "Unnamed custom item": [
         "Item khusus tanpa nama"
@@ -4074,10 +4504,10 @@
         "Akses brankas"
       ],
       "Vault ID": [
-        "ID Brankas"
+        "ID brankas"
       ],
       "Vault, item & link sharing": [
-        "Berbagi brankas, item & tautan"
+        "Berbagi brankas, item dan tautan"
       ],
       "Vaults": [
         "Brankas"
@@ -4098,7 +4528,7 @@
         "Rentan"
       ],
       "Wallet Name": [
-        "Nama Dompet"
+        "Nama dompet"
       ],
       "Weak": [
         "Lemah"
@@ -4115,6 +4545,9 @@
       "WiFi network": [
         "Jaringan WiFi"
       ],
+      "Windows": [
+        "Windows"
+      ],
       "Work details": [
         "Rincian pekerjaan"
       ],
@@ -4125,7 +4558,7 @@
         "Nomor telepon kantor"
       ],
       "X handle": [
-        "Akun X"
+        "ID pengguna X"
       ],
       "Yahoo account": [
         "Akun Yahoo"
@@ -4140,10 +4573,10 @@
         "Domain Anda"
       ],
       "Your passwords. Everywhere.": [
-        "Kata sandi Anda. Di mana pun Anda berada."
+        "Kata sandi Anda. Di mana-mana."
       ],
       "ZIP": [
-        "Kode pos"
+        "ZIP"
       ],
       "ZIP or Postal code": [
         "ZIP atau kode pos"
@@ -4151,10 +4584,10 @@
     },
     "Link": {
       "auto create rules ››": [
-        "buat aturan otomatis ››"
+        "aturan pembuatan otomatis ››"
       ],
       "if your data is leaked": [
-        "apabila data Anda sampai dibocorkan"
+        "apabila data Anda dibocorkan"
       ],
       "Learn more": [
         "Pelajari lebih lanjut"
@@ -4193,7 +4626,7 @@
         "Aturan pencocokan pola wildcard"
       ],
       "You can drag and drop the selected item to another vault": [
-        "Anda dapat menyeret dan melepas item yang dipilih ke brankas lain"
+        "Anda dapat menyeret dan melepas item yang dipilih ke brankas lain."
       ],
       "You selected ${ semiboldText } in this vault.": [
         "Anda memilih ${ semiboldText } dalam brankas ini."
@@ -4202,6 +4635,33 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Perlindungan akun tingkat lanjut"
+      ],
+      "Command line interface (CLI)": [
+        "Antarmuka baris perintah (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Log aktivitas terperinci"
+      ],
+      "Enterprise policies": [
+        "Kebijakan perusahaan"
+      ],
+      "File attachment": [
+        "Lampiran file"
+      ],
+      "Folders and subfolders": [
+        "Folder dan subfolder"
+      ],
+      "Group sharing": [
+        "Berbagi grup"
+      ],
+      "SIEM integration": [
+        "Integrasi SIEM"
+      ],
+      "SSH agent": [
+        "Agen SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO dan SCIM"
       ]
     },
     "Notification": {
@@ -4223,19 +4683,19 @@
         "Tanda hubung"
       ],
       "Memorable Password": [
-        "Kata Sandi yang Mudah Diingat"
+        "Kata sandi yang mudah diingat"
       ],
       "Numbers": [
         "Angka"
       ],
       "Numbers and Symbols": [
-        "Angka dan Simbol"
+        "Simbol dan angka"
       ],
       "Periods": [
         "Titik"
       ],
       "Random Password": [
-        "Kata Sandi Acak"
+        "Kata sandi acak"
       ],
       "Spaces": [
         "Spasi"
@@ -4252,7 +4712,7 @@
         "\"${ filename }\" tidak dapat diimpor."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "\"${ filename }\" terlalu besar untuk diunggah. Ukuran maksimum yang diperkenankan adalah (${ maxFileSizeInMB })"
+        "\"${ filename }\" terlalu besar untuk diunggah. Ukuran maksimum yang diperkenankan adalah (${ maxFileSizeInMB })."
       ],
       "${ filesCount } file": [
         "${ filesCount } file"
@@ -4261,7 +4721,7 @@
         "Lampiran"
       ],
       "Choose a file or drag it here": [
-        "Pilih file atau seret di sini"
+        "Pilih file atau seret ke sini"
       ],
       "Delete ${ deleteFile.state.name }": [
         "Hapus ${ deleteFile.state.name }"
@@ -4279,13 +4739,13 @@
         "Unduh file"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
-        "Karena batasan pada Firefox, ${ PASS_APP_NAME } perlu dibuka pada jendala baru sebelum Anda dapat mengunggah file."
+        "Karena batasan pada Firefox, ${ PASS_APP_NAME } perlu dibuka kembali pada jendela baru sebelum Anda dapat mengunggah file."
       ],
       "Exporting files": [
         "Mengekspor file"
       ],
       "Failed linking files to item": [
-        "File gagal ditautkan ke item"
+        "File tidak dapat ditautkan ke item."
       ],
       "File": [
         "File"
@@ -4294,10 +4754,10 @@
         "Lampiran file"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Apabila diaktifkan, seluruh file Anda akan diunduh pada saat mengekspor. Proses ini dapat memakan waktu sejenak tergantung dari koneksi internet Anda."
+        "Apabila diaktifkan, seluruh file Anda akan diunduh pada saat mengekspor. Proses ini dapat memakan waktu, tergantung pada koneksi internet Anda."
       ],
       "If your data contains file attachments, they will not be imported.": [
-        "Apabila data Anda mengandung lampiran file, data ini tidak akan diimpor."
+        "Apabila data Anda berisi lampiran file, lampiran tersebut tidak akan diimpor."
       ],
       "Include file attachments": [
         "Sertakan lampiran file"
@@ -4312,7 +4772,7 @@
         "Buka jendela baru untuk mengunggah file"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Harap bersabar file Anda sedang diunduh."
+        "Harap bersabar saat file Anda sedang diunduh."
       ],
       "Remove all files": [
         "Hapus semua file"
@@ -4324,13 +4784,13 @@
         "Pulihkan"
       ],
       "Some files are too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "Beberapa file terlalu besar untuk dapat diunggah. Ukuran file maksimal yang diizinkan adalah (${ maxFileSizeInMB })"
+        "Beberapa file terlalu besar untuk dapat diunggah. Ukuran file maksimal yang diizinkan adalah (${ maxFileSizeInMB })."
       ],
       "The exported file attachments will not be encrypted.": [
         "Lampiran file yang diekspor tidak akan dienkripsi."
       ],
       "The file you are trying to import is empty": [
-        "File yang ingin Anda impor kosong"
+        "File yang ingin Anda impor kosong."
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "Fitur ini tidak didukung dalam paket Anda. ${ upgradeLink }"
@@ -4348,15 +4808,20 @@
         "Tingkatkan untuk mendukung lampiran file"
       ],
       "Upload files from your device.": [
-        "Unggah file dari perangkat Anda."
+        "Unggah file dari perangkat."
       ],
       "You can attach files to items for a better organization": [
-        "Anda dapat melampirkan file ke item untuk pengelolaan yang lebih baik"
+        "Anda dapat melampirkan file ke item untuk pengelolaan yang lebih baik."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Dapatkan ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
       "${ plusTitle } Lifetime for ${ plusLifetimePrice }": [
-        "${ plusTitle } Seumur Hidup untuk ${ plusLifetimePrice }"
+        "${ plusTitle } Seumur hidup untuk ${ plusLifetimePrice }"
       ],
       "${ price }/month": [
         "${ price }/bulan"
@@ -4393,7 +4858,7 @@
         "Tambahkan teks"
       ],
       "Alias Display Name": [
-        "Nama Tampilan Alias"
+        "Nama tampilan alias"
       ],
       "Coupon": [
         "Kupon"
@@ -4425,17 +4890,20 @@
       "Enter username": [
         "Masukkan nama pengguna"
       ],
+      "Folder name": [
+        "Nama folder"
+      ],
       "Full Name": [
-        "Nama Lengkap"
+        "Nama lengkap"
       ],
       "me@example.com": [
-        "saya@contoh.com"
+        "saya@contoh.id"
       ],
       "MM/YY": [
         "BB/TT"
       ],
       "my-domain.com": [
-        "domain-saya.com"
+        "domain-saya.id"
       ],
       "Name displayed in emails": [
         "Nama yang ditampilkan di email"
@@ -4450,7 +4918,10 @@
         "Pilih brankas"
       ],
       "Please describe the problem and include any error messages": [
-        "Mohon uraikan masalah Anda dan sertakan pesan kesalahan yang Anda temui"
+        "Uraikan masalah dan sertakan pesan kesalahan yang muncul."
+      ],
+      "Retype \"${ name }\" to confirm deletion": [
+        "Ketik ulang \"${ name }\" untuk mengonfirmasi penghapusan"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Cari ${ pluralItemType } di ${ vaultName }"
@@ -4484,33 +4955,42 @@
       ]
     },
     "Result": {
+      "Enter a URL to check if it matches the current rule": [
+        "Masukkan URL untuk memeriksa apakah URL tersebut cocok dengan aturan saat ini."
+      ],
       "This URL will be blocked from autofill": [
         "URL ini akan diblokir dari isi otomatis"
       ],
       "This URL will NOT be blocked from autofill": [
         "URL ini TIDAK akan diblokir dari isi otomatis"
+      ],
+      "URL doesn't match the rule": [
+        "URL tidak cocok dengan aturan."
+      ],
+      "URL matches the rule": [
+        "URL cocok dengan aturan."
       ]
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } dan ${ remainingCount } kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini. ${ link }"
+        "${ name } dan ${ remainingCount } kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } dan 1 kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini. ${ link }"
+        "${ name } dan 1 kebocoran data potensial lainnya terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } kebocoran potensial terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini. ${ link }"
+        "Kebocoran potensial ${ name } terdeteksi. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Informasi Anda ditemukan pada setidaknya satu insiden kebocoran data. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian kebocoran ini. ${ link }"
+        "Informasi Anda ditemukan pada setidaknya satu kebocoran data. Aktifkan ${ DARK_WEB_MONITORING_NAME } untuk melihat rincian. ${ link }"
       ]
     },
     "sso": {
       "Approve or deny it now": [
-        "Setujui atau tolak permintaan ini sekarang"
+        "Setujui atau tolak permintaan ini"
       ],
       "Enter the confirmation code we sent on your other device.": [
-        "Masukkan kode konfirmasi yang kami kirim ke perangkat lainnya yang Anda miliki."
+        "Masukkan kode konfirmasi yang kami kirimkan ke perangkat Anda yang lain."
       ],
       "If you didn't make this request, cancel it now.": [
         "Apabila Anda tidak mengajukan hal ini, batalkan permintaan ini sekarang juga."
@@ -4525,19 +5005,19 @@
         "Masuk dikonfirmasi"
       ],
       "Sign-in failed": [
-        "Gagal masuk"
+        "Tidak dapat masuk"
       ],
       "Sign-in rejected": [
         "Masuk ditolak"
       ],
       "Sign-in rejection failure": [
-        "Penolakan upaya masuk yang gagal"
+        "Penolakan permintaan masuk tidak berhasil"
       ],
       "Sign-in requested on another device. Was it you?": [
-        "Terdapat permintaan entri masuk pada perangkat lainnya. Apakah ini Anda?"
+        "Ada permintaan masuk di perangkat lain. Apakah itu Anda?"
       ],
       "Sign-in requested on another device. Was it you? ": [
-        "Permintaan masuk di perangkat lain. Apakah Anda? "
+        "Permintaan masuk dari perangkat lain. Apakah Anda yang memintanya? "
       ],
       "Yes, it was me": [
         "Ya, itu saya"
@@ -4582,76 +5062,76 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Sinkronisasi alias berhasil diaktifkan. Alias SimpleLogin mungkin memerlukan waktu untuk tersinkronisasi."
+        "Sinkronisasi alias diaktifkan. Alias SimpleLogin mungkin memerlukan waktu untuk tersinkronisasi."
       ],
       "Catch-all setting successfully disabled": [
-        "Pengaturan catch-all berhasil dinonaktifkan"
+        "Pengaturan serbaguna dinonaktifkan."
       ],
       "Catch-all setting successfully enabled": [
-        "Pengaturan catch-all berhasil diaktifkan"
+        "Pengaturan serbaguna diaktifkan."
       ],
       "Contact successfully blocked": [
-        "Kontak berhasil diblokir"
+        "Kontak diblokir."
       ],
       "Contact successfully created": [
-        "Kontak berhasil dibuat"
+        "Kontak dibuat."
       ],
       "Contact successfully deleted": [
-        "Kontak berhasil dihapus"
+        "Kontak dihapus."
       ],
       "Contact successfully unblocked": [
-        "Kontak berhasil dibuka blokir"
+        "Pemblokiran kontak dibuka."
       ],
       "Default domain successfully updated": [
-        "Domain bawaan berhasil diperbarui"
+        "Domain bawaan diperbarui."
       ],
       "Default mailbox successfully updated": [
-        "Kotak surat bawaan berhasil diperbarui"
+        "Kotak surat bawaan diperbarui."
       ],
       "Display name successfully updated": [
-        "Nama tampilan berhasil diperbarui"
+        "Nama tampilan diperbarui."
       ],
       "Domain ownership verified. You can now set up MX record.": [
-        "Kepemilikan domain diverifikasi. Anda kini dapat mengatur rekaman MX."
+        "Kepemilikan domain diverifikasi. Anda kini dapat menyiapkan catatan MX."
       ],
       "Domain successfully deleted": [
-        "Domain berhasil dihapus."
+        "Domain dihapus."
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Domain berhasil diverifikasi. Domain Anda kini dapat mulai menerima email dan membuat alias"
+        "Domain diverifikasi. Domain dapat mulai menerima email dan membuat alias."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
-        "Item tidak dapat mengandung lebih dari ${ share.targetMaxMembers } pengguna."
+        "Item tidak dapat memiliki lebih dari ${ share.targetMaxMembers } pengguna."
       ],
       "Mailbox change successfully cancelled": [
-        "Perubahan kotak surat berhasil dibatalkan"
+        "Perubahan kotak surat telah dibatalkan."
       ],
       "Mailbox successfully deleted": [
-        "Kotak surat berhasil dihapus"
+        "Kotak surat dihapus."
       ],
       "Mailbox successfully verified": [
-        "Kotak surat berhasil diverifikasi"
+        "Kotak surat diverifikasi."
       ],
       "Mailboxes successfully updated": [
-        "Kotak surat berhasil diperbarui"
+        "Kotak surat diperbarui."
       ],
       "Random prefix generation successfully disabled": [
-        "Pembuatan awalan acak berhasil dinonaktifkan"
+        "Pembuatan awalan acak dinonaktifkan."
       ],
       "Random prefix generation successfully enabled": [
-        "Pembuatan awalan acak berhasil diaktifkan"
+        "Pembuatan awalan acak diaktifkan."
       ],
       "SSH agent successfully started": [
-        "Agen SSH berhasil dijalankan"
+        "Agen SSH telah dijalankan."
       ],
       "SSH agent successfully stopped": [
-        "Agen SSH berhasil dihentikan"
+        "Agen SSH telah dihentikan."
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "Brankas tidak dapat mengandung lebih dari ${ targetMaxMembers } pengguna."
+        "Brankas tidak dapat memiliki lebih dari ${ targetMaxMembers } pengguna."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Email verifikasi dikirim. Silakan periksa kotak masuk Anda untuk memverifikasi kotak surat Anda"
+        "Email verifikasi dikirim. Silakan periksa kotak masuk untuk memverifikasi kotak surat."
       ]
     },
     "Theme": {
@@ -4670,7 +5150,7 @@
         "${ hours } j"
       ],
       "${ hoursInt }.5 h": [
-        "${ hoursInt }.5 j"
+        "${ hoursInt },5 j"
       ],
       "${ minutes } min": [
         "${ minutes } mnt"
@@ -4694,6 +5174,12 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Kedaluwarsa akses"
+      ],
+      "Access tokens are not included in your plan": [
+        "Token akses tidak termasuk dalam paket"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Token akses memerlukan ${ PASS_APP_NAME } Plus"
       ],
@@ -4709,6 +5195,9 @@
       "Activity for \"${ token.Name }\"": [
         "Aktivitas untuk \"${ token.Name }\""
       ],
+      "Add an account": [
+        "Tambah akun"
+      ],
       "Add custom domain": [
         "Tambahkan domain khusus"
       ],
@@ -4716,7 +5205,7 @@
         "Tambahkan kotak surat"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
-        "Sesuaikan perilaku isi otomatis untuk mengubah lokasi saran masuk diberikan."
+        "Sesuaikan perilaku isi otomatis untuk mengubah tempat saran masuk diberikan."
       ],
       "Agent setup instructions": [
         "Instruksi pengaturan agen"
@@ -4749,7 +5238,7 @@
         "Izin peramban diperlukan"
       ],
       "Cancel changing your email?": [
-        "Batalkan mengubah email Anda?"
+        "Batalkan perubahan email?"
       ],
       "Change mailbox email": [
         "Ubah email kotak surat"
@@ -4760,6 +5249,12 @@
       "Clear clipboard": [
         "Bersihkan papan klip"
       ],
+      "Compromised password": [
+        "Kata sandi yang bocor"
+      ],
+      "Compromised passwords": [
+        "Kata sandi yang bocor"
+      ],
       "Confirm extra password": [
         "Konfirmasi kata sandi tambahan"
       ],
@@ -4767,7 +5262,7 @@
         "Konfirmasi identitas"
       ],
       "Confirm PIN code": [
-        "Konfirmasikan kode PIN"
+        "Konfirmasi kode PIN"
       ],
       "Confirm your email": [
         "Konfirmasi email Anda"
@@ -4775,17 +5270,26 @@
       "Contacts": [
         "Kontak"
       ],
+      "Continue in your browser": [
+        "Lanjutkan di peramban"
+      ],
       "Create a vault": [
         "Buat brankas"
       ],
       "Create contact": [
         "Buat kontak"
       ],
+      "Create folder in \"${ vaultName }\"": [
+        "Buat folder di \"${ vaultName }\""
+      ],
       "Create new access token": [
         "Buat token akses baru"
       ],
       "Create PIN code": [
         "Buat kode PIN"
+      ],
+      "Create subfolder in \"${ folderName }\"": [
+        "Buat subfolder di \"${ folderName }\""
       ],
       "Created": [
         "Dibuat"
@@ -4809,7 +5313,7 @@
         "Bawaan"
       ],
       "Default Display Name": [
-        "Nama Tampilan Bawaan"
+        "Nama tampilan bawaan"
       ],
       "Delete ${ deletedItemsCount } item?": [
         "Hapus ${ deletedItemsCount } item?"
@@ -4820,23 +5324,29 @@
       "Delete domain": [
         "Hapus domain"
       ],
+      "Delete folder \"${ name }\"?": [
+        "Hapus folder \"${ name }\"?"
+      ],
       "Delete mailbox": [
         "Hapus kotak surat"
       ],
       "Delete this item?": [
         "Hapus item ini?"
       ],
+      "Delete vault \"${ name }\"?": [
+        "Hapus brankas \"${ name }\"?"
+      ],
       "Did you know?": [
         "Tahukah Anda?"
       ],
       "Discard changes?": [
-        "Batalkan perubahan?"
+        "Hapus perubahan?"
       ],
       "DKIM (Optional)": [
-        "DKIM (Opsional)"
+        "DKIM (opsional)"
       ],
       "DMARC (Optional)": [
-        "DMARC (Opsional)"
+        "DMARC (opsional)"
       ],
       "Domain": [
         "Domain"
@@ -4857,7 +5367,7 @@
         "Masukkan kata sandi ${ BRAND_NAME } Anda"
       ],
       "Enter your backup password": [
-        "Masukkan kata sandi cadangan Anda"
+        "Masukkan kata sandi cadangan"
       ],
       "Enter your extra password": [
         "Masukkan kata sandi tambahan Anda"
@@ -4872,7 +5382,13 @@
         "Item yang dikecualikan"
       ],
       "Folder options": [
-        "Pengaturan folder"
+        "Opsi folder"
+      ],
+      "Get mobile and desktop apps": [
+        "Dapatkan aplikasi seluler dan desktop"
+      ],
+      "Get mobile apps": [
+        "Dapatkan aplikasi seluler"
       ],
       "Get Started": [
         "Mulai"
@@ -4910,8 +5426,11 @@
       "Item": [
         "Item"
       ],
+      "Keep your subscription active": [
+        "Jaga agar langganan tetap aktif"
+      ],
       "Last autofill": [
-        "Pengisian otomatis terakhir"
+        "Isi otomatis terakhir"
       ],
       "Last modified": [
         "Terakhir diubah"
@@ -4949,11 +5468,29 @@
       "Minicalendar": [
         "Kalender mini"
       ],
+      "Missing 2FA": [
+        "Tidak ada 2FA"
+      ],
       "Modified": [
         "Diubah"
       ],
+      "Move \"${ folderName }\" to": [
+        "Pindahkan \"${ folderName }\" ke"
+      ],
+      "Move ${ count } item to ${ target }": [
+        "Pindahkan ${ count } item ke ${ target }"
+      ],
       "Move ${ trashedItemsCount } item to trash?": [
-        "Pindahkan ${ trashedItemsCount } item ke sampah?"
+        "Pindahkan ${ trashedItemsCount } item ke Sampah?"
+      ],
+      "Move all items to \"${ target }\"?": [
+        "Pindahkan semua item ke \"${ target }\"?"
+      ],
+      "Move all items?": [
+        "Pindahkan semua item?"
+      ],
+      "Move item to \"${ target }\"": [
+        "Pindahkan item ke \"${ target }\""
       ],
       "MX record": [
         "Rekaman MX"
@@ -4963,6 +5500,9 @@
       ],
       "No access tokens yet": [
         "Belum ada token akses"
+      ],
+      "No compromised passwords": [
+        "Tidak ada kata sandi yang bocor"
       ],
       "No excluded items": [
         "Tidak ada item yang dikecualikan"
@@ -4974,7 +5514,7 @@
         "Tidak ada kata sandi yang tidak aman"
       ],
       "No items selected": [
-        "Tidak ada item yang dipilih"
+        "Tidak ada item yang dipilih."
       ],
       "No reused passwords": [
         "Tidak ada kata sandi yang digunakan ulang"
@@ -4985,14 +5525,20 @@
       "No shared secure links": [
         "Tidak ada tautan aman yang dibagikan"
       ],
+      "Not included in your plan": [
+        "Tidak termasuk dalam paket"
+      ],
       "Open pagination": [
         "Buka paginasi"
       ],
       "Organize vaults": [
-        "Organisir brankas"
+        "Atur brankas"
       ],
       "Our welcome gift to you": [
         "Hadiah sambutan kami untuk Anda"
+      ],
+      "Pass Monitor": [
+        "Pass Monitor"
       ],
       "Passkey": [
         "Kunci sandi"
@@ -5022,13 +5568,13 @@
         "Disematkan (${ items.length })"
       ],
       "Please note that once deleted, the alias can't be restored.": [
-        "Mohon diperhatikan bahwa setelah dihapus, alias ini tidak akan lagi dapat dipulihkan."
+        "Perlu diperhatikan bahwa setelah dihapus, alias tidak dapat dipulihkan."
       ],
       "Previous": [
         "Sebelumnya"
       ],
       "Random Prefix Generation": [
-        "Pembuatan Awalan Acak"
+        "Pembuatan awalan acak"
       ],
       "Recommended actions": [
         "Tindakan yang direkomendasikan"
@@ -5045,6 +5591,9 @@
       "Remove secure link?": [
         "Hapus tautan aman?"
       ],
+      "Rename folder": [
+        "Ubah nama folder"
+      ],
       "Reset history for this item?": [
         "Atur ulang riwayat untuk item ini?"
       ],
@@ -5059,6 +5608,9 @@
       ],
       "Reused ${ count } time": [
         "Digunakan ulang ${ count } kali"
+      ],
+      "Reused password": [
+        "Kata sandi digunakan ulang"
       ],
       "Reused passwords": [
         "Kata sandi yang digunakan ulang"
@@ -5075,6 +5627,9 @@
       "Select the default domain for aliases": [
         "Pilih domain bawaan untuk alias"
       ],
+      "Set expiration time": [
+        "Atur waktu kedaluwarsa"
+      ],
       "Set extra password": [
         "Tetapkan kata sandi tambahan"
       ],
@@ -5084,11 +5639,14 @@
       "Set up 2FA for more security": [
         "Siapkan 2FA untuk keamanan lebih"
       ],
+      "Set up offline access": [
+        "Siapkan akses luring"
+      ],
       "Settings": [
         "Pengaturan"
       ],
       "Setup ${ PASS_APP_NAME } SSH Agent": [
-        "Pengaturan Agen SSH ${ PASS_APP_NAME }"
+        "Pengaturan agen SSH ${ PASS_APP_NAME }"
       ],
       "Share vaults with your team": [
         "Bagikan brankas dengan tim Anda"
@@ -5102,11 +5660,17 @@
       "Shared via": [
         "Dibagikan via"
       ],
+      "Sign in timed out": [
+        "Waktu masuk habis"
+      ],
+      "Signing you in": [
+        "Sedang masuk"
+      ],
       "Something went wrong": [
         "Terjadi kesalahan"
       ],
       "SPF (Optional)": [
-        "SPF (Opsional)"
+        "SPF (opsional)"
       ],
       "SSH Agent": [
         "Agen SSH"
@@ -5127,7 +5691,7 @@
         "Sinkronkan alias"
       ],
       "Sync your aliases from SimpleLogin": [
-        "Sinkronkan alias Anda dari SimpleLogin"
+        "Sinkronkan alias dari SimpleLogin"
       ],
       "Test a URL against this rule": [
         "Uji URL terhadap aturan ini"
@@ -5139,13 +5703,28 @@
         "Sampah kosong"
       ],
       "Unlock ${ brandNameJSX }": [
-        "Buka kunci ${ brandNameJSX } sekarang"
+        "Buka kunci ${ brandNameJSX }"
+      ],
+      "Unlock Pass Plus": [
+        "Buka Pass Plus"
       ],
       "Unverified": [
         "Tidak terverifikasi"
       ],
       "Update available": [
         "Pembaruan tersedia"
+      ],
+      "Upgrade to check for compromised passwords": [
+        "Tingkatkan untuk memeriksa kata sandi yang bocor"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Tingkatkan paket untuk memeriksa 2FA nonaktif"
+      ],
+      "Upgrade to check for reused passwords": [
+        "Tingkatkan untuk memeriksa kata sandi yang digunakan ulang"
+      ],
+      "Upgrade your plan": [
+        "Tingkatkan paket"
       ],
       "URL matching": [
         "Pencocokan URL"
@@ -5154,10 +5733,10 @@
         "Brankas"
       ],
       "Vault shared with a group you administer": [
-        "Brankas dibagikan dengan grup yang dikelola"
+        "Brankas dibagikan dengan grup yang Anda kelola"
       ],
       "Vault shared with you": [
-        "Vault dibagikan kepada Anda"
+        "Brankas dibagikan kepada Anda"
       ],
       "Visible vaults": [
         "Brankas yang terlihat"
@@ -5192,6 +5771,9 @@
       "Your exposed information": [
         "Informasi Anda yang terpapar"
       ],
+      "Your folder is empty": [
+        "Folder ini kosong"
+      ],
       "Your new access token": [
         "Token akses baru Anda"
       ],
@@ -5199,7 +5781,7 @@
         "Brankas Anda kosong"
       ],
       "Your welcome gift": [
-        "Hadiah selamat datang Anda"
+        "Hadiah selamat datang"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Anda akan menghapus ${ aliasCount } alias secara permanen."
@@ -5207,7 +5789,7 @@
     },
     "Title_cloned_item": {
       "copy": [
-        "salin"
+        "salinan"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5220,7 +5802,7 @@
         "Tidak semua informasi yang tercantum di sini terpapar untuk seluruh pengguna."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
-        "Kecuali kata sandi ini didekripsi, kata sandi yang terenkripsi akan tetap aman bahkan apabila terpapar."
+        "Kecuali jika didekripsi, kata sandi yang terenkripsi akan tetap aman bahkan apabila terpapar."
       ]
     },
     "Upsell": {
@@ -5230,7 +5812,7 @@
     },
     "Validation": {
       "Domain URL is invalid": [
-        "URL domain tidak valid"
+        "URL domain tidak valid."
       ],
       "Duplicated URL": [
         "URL duplikat"
@@ -5242,16 +5824,16 @@
         "Rahasia OTP atau URI tidak valid"
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Kata sandi harus mengandung setidaknya ${ MIN_PASSWORD_LENGTH } karakter"
+        "Kata sandi harus mengandung setidaknya ${ MIN_PASSWORD_LENGTH } karakter."
       ],
       "Section name cannot be empty": [
-        "Nama bagian tidak dapat dikosongkan"
+        "Nama bagian tidak dapat dikosongkan."
       ],
       "Try a shorter username (${ n } character max)": [
-        "Cobalah nama pengguna yang lebih pendek (maksimal ${ n } karakter)"
+        "Cobalah nama pengguna yang lebih pendek (maksimal ${ n } karakter)."
       ],
       "URL already exists": [
-        "URL sudah ada"
+        "URL sudah ada."
       ],
       "URL cannot be empty": [
         "URL tidak boleh kosong"
@@ -5269,6 +5851,18 @@
       "${ BRAND_NAME } password is required": [
         "Kata sandi ${ BRAND_NAME } wajib diisi"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } folder digabungkan ke folder induknya karena tingkat penumpukan maksimum telah tercapai."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } folder tidak diimpor karena folder induknya mencapai jumlah maksimum subfolder. Item di dalamnya diimpor ke folder terdekat yang tersedia."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } folder tidak diimpor karena brankas ini mencapai batas folder. Item di dalamnya diimpor ke folder terdekat yang tersedia."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "${ failed } folder tidak dapat dibuat. Item di dalamnya diimpor ke folder terdekat yang tersedia."
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong } memberikan kendali yang kuat, tetapi satu kesalahan saja dapat menyebabkan isi otomatis mencocokkan dan mengisi data pada situs web penipuan atau phishing."
       ],
@@ -5276,16 +5870,22 @@
         "Mode luring ${ PASS_SHORT_APP_NAME } dinonaktifkan."
       ],
       "2 consecutive dots are not allowed": [
-        "Dua titik berturut-turut tidak diizinkan"
+        "Dua titik berturut-turut tidak diizinkan."
       ],
       "A description of the problem is required": [
         "Deskripsi masalah wajib diisi"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Token akses dibuat, tetapi beberapa izin brankas tidak dapat diterapkan. Gunakan Kelola akses brankas untuk mencoba lagi."
       ],
       "Addresses already invited.": [
         "Alamat sudah diundang."
       ],
       "Aliases in trash will continue forwarding emails.": [
-        "Alias di tempat sampah akan tetap meneruskan email."
+        "Alias di Sampah akan tetap meneruskan email."
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "Semua item di folder ini, termasuk subfolder, akan dihapus. Tindakan ini tidak dapat diurungkan."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
         "Seluruh item yang telah Anda buang ke sampah akan dihapus secara permanen. Tindakan ini tidak dapat diurungkan."
@@ -5297,7 +5897,7 @@
         "Terjadi kesalahan saat mengimpor data Anda."
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
-        "Apakah Anda yakin ingin memindahkan ${ trashedItemsCount } item ke sampah?"
+        "Apakah Anda yakin ingin memindahkan ${ trashedItemsCount } item ke Sampah?"
       ],
       "Are you sure you want to permanently delete ${ deletedItemsCount } item?": [
         "Apakah Anda yakin ingin menghapus ${ deletedItemsCount } item secara permanen?"
@@ -5306,22 +5906,22 @@
         "Apakah Anda yakin ingin menghapus item ini secara permanen?"
       ],
       "At least one email address is required": [
-        "Setidaknya satu alamat email diperlukan"
+        "Setidaknya satu alamat email diperlukan."
       ],
       "Cannot contain a dot at the beginning": [
-        "Alias tidak dapat dimulai dengan titik"
+        "Alias tidak dapat dimulai dengan titik."
       ],
       "Cannot contain a dot at the end": [
-        "Alias tidak dapat diakhiri dengan titik"
+        "Alias tidak dapat diakhiri dengan titik."
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "Kotak surat untuk alias ini tidak dapat diambil saat ini"
+        "Kotak surat untuk alias ini tidak dapat diambil saat ini."
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "Peringatan: Anda tidak akan dapat mengakses akun ${ PASS_APP_NAME } Anda jika Anda kehilangan kata sandi ini."
+        "Peringatan: Anda tidak akan dapat mengakses akun ${ PASS_APP_NAME } jika kehilangan kata sandi ini."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Tidak dapat membuat brankas \"${ vaultName }\""
+        "Tidak dapat membuat brankas \"${ vaultName }\"."
       ],
       "Could not send invitations to the following addresses:": [
         "Undangan tidak dapat dikirimkan ke alamat berikut:"
@@ -5345,61 +5945,67 @@
         "Email tidak boleh kosong"
       ],
       "Email is required": [
-        "Email wajib diisi"
+        "Email wajib diisi."
       ],
       "Empty note": [
         "Catatan kosong"
       ],
       "Expiration Date is not in the format MM/YY": [
-        "Tanggal Kedaluwarsa bukan dalam format BB/TT"
+        "Tanggal kedaluwarsa tidak dalam format MM/YY."
       ],
       "Extra password cannot be empty": [
-        "Kata sandi tambahan tidak boleh kosong"
+        "Kata sandi tambahan tidak boleh kosong."
       ],
       "Extra password is required": [
         "Kata sandi tambahan wajib diisi"
       ],
       "Extra password should have at least 8 characters": [
-        "Kata sandi tambahan harus mengandung setidaknya 8 karakter"
+        "Kata sandi tambahan harus mengandung setidaknya 8 karakter."
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "Gagal melakukan penulisan otomatis. Pastikan ${ PASS_APP_NAME } memiliki izin yang diperlukan, lalu coba lagi (${ error })."
+        "Penulisan otomatis tidak dapat dilakukan. Pastikan ${ PASS_APP_NAME } memiliki izin yang diperlukan, lalu coba lagi (${ error })."
       ],
       "Failed to load breaches.": [
-        "Gagal memuat pembobolan."
+        "Pembobolan tidak dapat dimuat."
+      ],
+      "Folder name is required": [
+        "Nama folder wajib diisi."
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "Berikan akses ke papan klip untuk mengaktifkan pembersihan otomatis kata sandi dan data yang disalin."
       ],
       "Identity could not be confirmed": [
-        "Identitas tidak dapat dikonfirmasi"
+        "Identitas tidak dapat dikonfirmasi."
       ],
       "Invalid alias prefix": [
-        "Awalan alias tidak valid"
+        "Awalan alias tidak valid."
       ],
       "Invalid code": [
-        "Kode tidak valid"
+        "Kode tidak valid."
       ],
       "Invalid email": [
-        "Email tidak valid"
+        "Email tidak valid."
       ],
       "Invalid email addresses.": [
         "Alamat email tidak valid."
       ],
       "Inviting email addresses outside organization is not allowed.": [
-        "Alamat email di luar organisasi tidak diizinkan."
+        "Mengundang alamat email di luar organisasi tidak diizinkan."
       ],
       "Maximum length is ${ maxLength } character": [
-        "Panjang maksimum adalah ${ maxLength } karakter"
+        "Panjang maksimum adalah ${ maxLength } karakter."
       ],
       "Missing alias prefix": [
-        "Awalan alias tidak ada"
+        "Awalan alias tidak ada."
       ],
       "Missing alias suffix": [
-        "Akhiran alias hilang"
+        "Akhiran alias hilang."
       ],
       "Move to trash": [
         "Pindahkan ke sampah"
+      ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "Memindahkan folder ke sini akan melebihi tingkat penyarangan folder maksimum."
       ],
       "No items": [
         "Tidak ada item"
@@ -5412,6 +6018,9 @@
       ],
       "No password manager selected": [
         "Tidak ada pengelola kata sandi yang dipilih"
+      ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Kode QR tidak ditemukan. Pastikan kode terlihat di halaman, lalu coba lagi."
       ],
       "No results": [
         "Tidak ada hasil"
@@ -5429,7 +6038,7 @@
         "Setelah disinkronkan, menghapus alias di ${ PASS_SHORT_APP_NAME } akan ikut menghapus alias yang sama pada SimpleLogin."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
-        "Alias hanya dapat mengandung karakter alfanumerik yang ditulis dalam huruf kecil, titik, tanda hubung, dan garis bawah"
+        "Alias hanya dapat mengandung karakter alfanumerik yang ditulis dalam huruf kecil, titik, tanda hubung dan garis bawah."
       ],
       "Passphrase is required": [
         "Frasa sandi wajib diisi"
@@ -5438,25 +6047,25 @@
         "Kata sandi tidak sesuai"
       ],
       "Please check that the extension is properly installed and enabled": [
-        "Silakan periksa jika ekstensi telah terpasang dengan benar dan aktif"
+        "Silakan periksa apakah ekstensi sudah terpasang dan diaktifkan dengan benar"
       ],
       "Please contact us to investigate the issue": [
-        "Silakan hubungi kami untuk menyelidiki masalah ini"
+        "Silakan hubungi kami untuk menyelidiki isu ini"
       ],
       "Please note that once deleted, aliases can't be restored": [
-        "Mohon diperhatikan bahwa setelah dihapus, alias tidak akan lagi dapat dipulihkan"
+        "Mohon diperhatikan bahwa setelah dihapus, alias tidak akan lagi dapat dipulihkan."
       ],
       "Please update the extension to its latest version": [
         "Silakan perbarui ekstensi ke versi terkini"
       ],
       "Please verify your email address in order to use email aliases": [
-        "Silakan verifikasi alamat email Anda untuk dapat menggunakan fitur alias email"
+        "Silakan verifikasi alamat email Anda untuk dapat menggunakan alias email."
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
         "Menghapus kata sandi tambahan Anda akan mengeluarkan Anda dari semua perangkat dan mengakhiri semua sesi aktif."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Laporan yang masuk tidak dienkripsi secara end-to-end. Mohon untuk tidak mengirimkan informasi sensitif apa pun."
+        "Laporan tidak terenkripsi secara end-to-end. Mohon tidak mengirimkan informasi sensitif apa pun."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "Beberapa item saat ini dibagikan. Menghapus item ini akan menghapus akses untuk semua pengguna lain."
@@ -5471,7 +6080,7 @@
         "Agen SSH memerlukan penggunaan kunci SSH, yang tidak tersedia dalam paket Anda."
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "Awalan alias tidak boleh melebihi 40 karakter"
+        "Awalan alias tidak boleh melebihi 40 karakter."
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
         "Alias ini \"${ aliasEmail }\" sedang digunakan pada login \"${ relatedLoginName }\"."
@@ -5483,13 +6092,16 @@
         "Item ini tidak dapat disarankan untuk isi otomatis karena \"${ neverModeDescriptionStrong }\". Tambahkan URL lain jika ingin item ini diisi otomatis."
       ],
       "This item is currently shared. Deleting it will remove access for all other users.": [
-        "Item ini sedang dibagikan. Menghapus item ini akan menghilangkan akses untuk semua pengguna lain."
+        "Item ini sedang dibagikan. Menghapus item ini akan menghapus akses untuk semua pengguna lain."
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Item ini saat ini dibagikan. Memindahkannya ke brankas lain akan menghapus akses untuk semua pengguna lain."
       ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Kode QR ini bukan kode 2FA. Buka halaman dengan kode QR pengaturan 2FA, lalu coba lagi."
+      ],
       "Title is required": [
-        "Judul wajib diisi"
+        "Judul wajib diisi."
       ],
       "Too many attempts": [
         "Terlalu banyak percobaan"
@@ -5498,13 +6110,19 @@
         "Transfer kepemilikan brankas ini ke ${ email }?"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Tidak dapat masuk ke ${ PASS_APP_NAME }. ${ additionalMessage }."
+        "Tidak dapat masuk ke ${ PASS_APP_NAME }. ${ additionalMessage }"
+      ],
+      "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
+        "Brankas \"${ name }\" dan semua item di dalamnya akan dihapus secara permanen. Tindakan ini tidak dapat diurungkan."
       ],
       "Vault name is required": [
-        "Nama brankas wajib diisi"
+        "Nama brankas wajib diisi."
       ],
       "Verification code is required": [
-        "Kode verifikasi wajib diisi"
+        "Kode verifikasi wajib diisi."
+      ],
+      "You can't move a folder into itself or its subfolders": [
+        "Folder tidak dapat dipindahkan ke folder itu sendiri atau ke subfoldernya."
       ],
       "You have reached the limit of members who can access this item.": [
         "Anda telah mencapai batas jumlah anggota yang dapat mengakses item ini."
@@ -5525,7 +6143,7 @@
         "Anda memiliki perubahan yang belum disimpan."
       ],
       "You must select at least one mailbox": [
-        "Anda harus memilih setidaknya satu kotak surat"
+        "Anda harus memilih setidaknya satu kotak surat."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "Anda akan kehilangan akses ke item ini beserta dengan seluruh rinciannya. Apakah Anda yakin ingin melanjutkan?"
@@ -5533,17 +6151,26 @@
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "Anda tidak akan lagi memiliki akses ke brankas ini. Untuk dapat kembali bergabung dengan brankas ini, Anda akan memerlukan undangan baru."
       ],
+      "You've reached the maximum folder nesting level": [
+        "Tingkat penumpukan folder maksimum telah tercapai."
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "Jumlah folder maksimum di tingkat ini telah tercapai."
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "Jumlah folder maksimum untuk brankas ini telah tercapai."
+      ],
       "Your administrator needs to create a vault for you before you can create items": [
-        "Administrator Anda harus membuatkan brankas untuk Anda sebelum Anda dapat membuat item"
+        "Administrator Anda perlu membuatkan brankas sebelum Anda dapat membuat item."
       ],
       "Your organization does not allow creating a vault": [
-        "Organisasi Anda tidak mengizinkan pembuatan brankas"
+        "Organisasi Anda tidak mengizinkan pembuatan brankas."
       ],
       "Your organization does not allow sharing individual items": [
-        "Organisasi Anda tidak mengizinkan pembagian item secara individual"
+        "Organisasi Anda tidak mengizinkan berbagi item secara individual."
       ],
       "Your session could not be authorized.": [
-        "Sesi Anda tidak dapat diautorisasi."
+        "Sesi Anda tidak dapat diotorisasi."
       ],
       "Your session could not be resumed.": [
         "Sesi Anda tidak dapat dilanjutkan."
@@ -5558,7 +6185,7 @@
         "Langganan Anda tidak mengizinkan Anda membuat lebih banyak brankas."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "Langganan Anda tidak mengizinkan Anda untuk membuat beberapa brankas. Semua item akan diimpor ke brankas pertama Anda. Untuk mengimpor ke beberapa brankas, tingkatkan langganan Anda."
+        "Langganan tidak mengizinkan Anda membuat beberapa brankas. Semua item akan diimpor ke brankas pertama. Untuk mengimpor ke beberapa brankas, tingkatkan langganan."
       ]
     }
   }
