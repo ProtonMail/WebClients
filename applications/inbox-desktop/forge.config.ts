@@ -1,12 +1,15 @@
 import { config as dotenvConf } from "dotenv";
 dotenvConf({ path: [".env", ".env.default"] });
 
+import { access } from "node:fs/promises";
 import { AutoUnpackNativesPlugin } from "@electron-forge/plugin-auto-unpack-natives";
 import { FusesPlugin } from "@electron-forge/plugin-fuses";
 import { WebpackPlugin } from "@electron-forge/plugin-webpack";
 import type { ForgeConfig } from "@electron-forge/shared-types";
+import SentryCli from "@sentry/cli";
 import { lockLinuxAppModes } from "@proton/desktop/forge/linuxModes";
 import { getAppTransportSecuity, getExtraResource, getIco, getIcon, getName, isBetaRelease } from "./src/utils/config";
+import { getSentryDist, getSentryRelease } from "./src/utils/sentryRelease";
 
 import { FuseV1Options, FuseVersion } from "@electron/fuses";
 import { mainConfig } from "./webpack.main.config";
@@ -14,6 +17,48 @@ import { rendererConfig } from "./webpack.renderer.config";
 import pkg from "./package.json";
 
 let currentArch = "";
+
+const uploadSourceMaps = async (arch: string) => {
+    const dist = getSentryDist();
+    if (!process.env.SENTRY_AUTH_TOKEN || !dist) {
+        return;
+    }
+
+    // Forge compiles a universal build once for arm64, then copies the same JS to x64.
+    const bundleArch = arch === "universal" ? "arm64" : arch;
+    const mainBundleDir = `${__dirname}/.webpack/${bundleArch}/main`;
+    const release = getSentryRelease(true);
+    const sentryCli = new SentryCli(`${__dirname}/sentry.properties`);
+
+    try {
+        // sentry-cli exits with 0 when it finds nothing to upload.
+        await access(`${mainBundleDir}/index.cjs.map`);
+        await sentryCli.releases.new(release);
+        // Not releases.uploadSourceMaps(): in this version it resolves even when the upload fails.
+        await sentryCli.execute(
+            [
+                "releases",
+                "files",
+                release,
+                "upload-sourcemaps",
+                mainBundleDir,
+                "--dist",
+                dist,
+                // The path of the main bundle in the stack traces the app sends.
+                "--url-prefix",
+                "app:///.webpack/main",
+                "--ext",
+                "cjs",
+                "--ext",
+                "map",
+            ],
+            false,
+        );
+    } catch (error) {
+        // A Sentry outage must not block a build.
+        console.warn(`WARNING: Sentry source map upload failed for ${release} (${dist})`, error);
+    }
+};
 
 const config: ForgeConfig = {
     hooks: {
@@ -23,6 +68,9 @@ const config: ForgeConfig = {
                 return;
             }
             currentArch = arch;
+        },
+        postPackage: async (_config, { arch }) => {
+            await uploadSourceMaps(arch);
         },
     },
     packagerConfig: {
